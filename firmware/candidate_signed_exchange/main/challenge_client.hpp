@@ -14,6 +14,7 @@ struct ChallengeEntropyPort {
 class ChallengeClient final {
     friend class LocalClientExchange;
     friend class LocalIssuedService;
+    friend class LocalIssuedRuntime;
     friend class ChallengeTcp;
     candidate::CredentialPort credentials_;
     ChallengeEntropyPort entropy_;

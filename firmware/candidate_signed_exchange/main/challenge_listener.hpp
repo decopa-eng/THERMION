@@ -1,5 +1,6 @@
 #pragma once
 #include "challenge_tcp.hpp"
+#include "platform_entropy.hpp"
 namespace thm::qualification {
 // Isolated loopback only. A trusted caller reserves the token independently;
 // neither TCP nor raw network events establish identity. Owns its signer for
@@ -88,6 +89,7 @@ public:
 // A successful exchange releases its slot; terminal connection failures
 // close the listener and require explicit reconstruction of the endpoints.
 class LocalIssuedService final {
+    friend class LocalIssuedRuntime;
     ChallengeClient& client_;
     ChallengeListener& listener_;
     std::optional<LocalIssuedExchange> exchange_{};
@@ -104,5 +106,40 @@ public:
     [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick> server_now,
         std::optional<candidate::NetworkTick> client_now) noexcept;
     void cancel(std::optional<candidate::NetworkTick> client_now) noexcept;
+};
+// SDK-compatible, non-actuating local lifetime composition. The external
+// provision, network, status, mode and entropy authorities outlive this
+// owner. Seeds are copied at construction and the copies erased; no seed
+// is retained for restart. A retired runtime must be explicitly rebuilt.
+class LocalIssuedRuntime final {
+    PlatformEntropy entropy_;
+    ChallengeClient client_;
+    ChallengeListener listener_;
+    LocalIssuedService service_;
+    bool started_{},retired_{},busy_{};
+    void shutdown() noexcept;
+    [[nodiscard]] bool idle_current(std::optional<candidate::NetworkTick> server_now,
+        std::optional<candidate::NetworkTick> client_now) noexcept;
+public:
+    LocalIssuedRuntime(PeerProvisionOwner&,candidate::NetworkStatusPort,candidate::ApiStatusPort,
+        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey client_seed,
+        candidate::AuthKey server_seed,EntropyAuthorityPort={}) noexcept;
+    LocalIssuedRuntime(LocalIssuedRuntime const&)=delete;
+    LocalIssuedRuntime& operator=(LocalIssuedRuntime const&)=delete;
+    [[nodiscard]] bool open(candidate::NetworkTick expiry,std::optional<candidate::NetworkTick> server_now,
+        std::optional<candidate::NetworkTick> client_now) noexcept;
+    [[nodiscard]] bool begin(candidate::ApiOperation,std::uint64_t mode_generation,
+        candidate::NetworkTick server_deadline,std::optional<candidate::NetworkTick> server_now,
+        candidate::NetworkTick client_deadline,std::optional<candidate::NetworkTick> client_now,
+        bool local_approval) noexcept;
+    [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick> server_now,
+        std::optional<candidate::NetworkTick> client_now) noexcept;
+    // Call while idle to observe live authority loss without issuing an
+    // operation or sampling entropy. No idle poll can dispatch a request.
+    [[nodiscard]] bool poll_idle(std::optional<candidate::NetworkTick> server_now,
+        std::optional<candidate::NetworkTick> client_now) noexcept;
+    [[nodiscard]] bool active() const noexcept{return service_.exchange_.has_value();}
+    [[nodiscard]] bool running() const noexcept{return started_&&!retired_;}
+    void stop() noexcept;
 };
 }

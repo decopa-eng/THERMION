@@ -119,11 +119,17 @@ using namespace thm::qualification;
             if(listener.open(5,0)||listener.port())return 13;
         }
         {
+            LocalIssuedRuntime runtime(provisioning,wifi.port(),{},modes,5,{},{});
+            if(runtime.open(5,0,0)||runtime.begin(ApiOperation::status,0,5,0,5,0,true)||
+               runtime.step(0,0).claim||runtime.poll_idle(0,0))return 20;
+            runtime.stop();
+        }
+        {
+            // Existing standalone service cancel stays linked for the
+            // explicit fixture API; no live authority or socket exists.
             ChallengeClient client(provisioning,{},{});
             ChallengeListener listener(wifi.port(),provisioning,{},modes,5,{});
             LocalIssuedService service(client,listener);
-            if(service.begin(ApiOperation::status,0,5,0,5,0,true)||
-               service.step(0,0).claim)return 20;
             service.cancel(0);
         }
     }

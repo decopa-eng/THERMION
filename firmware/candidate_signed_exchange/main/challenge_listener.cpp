@@ -271,4 +271,67 @@ void LocalIssuedService::cancel(std::optional<NetworkTick> client_now) noexcept 
     exchange_->cancel(client_now);
     exchange_.reset();
 }
+LocalIssuedRuntime::LocalIssuedRuntime(PeerProvisionOwner& issuer,NetworkStatusPort network,
+    ApiStatusPort status,thm::MockModes& modes,NetworkTick ttl,AuthKey client_seed,
+    AuthKey server_seed,EntropyAuthorityPort authority) noexcept:
+    entropy_(authority),client_(issuer,client_seed,entropy_.port()),
+    listener_(network,issuer,status,modes,ttl,server_seed),service_(client_,listener_){
+    // Both input snapshots existed before any provider callback.
+    sodium_memzero(client_seed.data(),client_seed.size());
+    sodium_memzero(server_seed.data(),server_seed.size());
+}
+void LocalIssuedRuntime::shutdown() noexcept {
+    retired_=true;
+    // Destructor-based exact-token cancellation uses the last client
+    // observation, never the server clock or an invented tick.
+    service_.exchange_.reset();
+    listener_.stop();
+    client_.retire();
+}
+bool LocalIssuedRuntime::idle_current(std::optional<NetworkTick> server_now,
+    std::optional<NetworkTick> client_now) noexcept {
+    // No active exchange: awaiting() observes the client without making
+    // a reservation, and listener.step() observes but cannot dispatch.
+    if(client_.awaiting(client_now)||!client_.ready_||client_.retired_)return false;
+    (void)listener_.step(server_now);
+    return listener_.port()!=0;
+}
+bool LocalIssuedRuntime::open(NetworkTick expiry,std::optional<NetworkTick> server_now,
+    std::optional<NetworkTick> client_now) noexcept {
+    if(busy_||started_||retired_)return false;
+    Busy busy(busy_);started_=true;
+    if(!entropy_.configured()||client_.awaiting(client_now)||!client_.ready_||
+       client_.retired_||!listener_.open(expiry,server_now)){
+        shutdown();return false;
+    }
+    return true;
+}
+bool LocalIssuedRuntime::begin(ApiOperation operation,std::uint64_t mode_generation,
+    NetworkTick server_deadline,std::optional<NetworkTick> server_now,
+    NetworkTick client_deadline,std::optional<NetworkTick> client_now,bool local_approval) noexcept {
+    if(busy_||!running()||active())return false;
+    Busy busy(busy_);
+    if(service_.begin(operation,mode_generation,server_deadline,server_now,client_deadline,client_now,local_approval))return true;
+    if(!listener_.port()||!client_.ready_||client_.retired_)shutdown();
+    return false;
+}
+ChallengeTcpResult LocalIssuedRuntime::step(std::optional<NetworkTick> server_now,
+    std::optional<NetworkTick> client_now) noexcept {
+    if(busy_||!running()||!active())return {};
+    Busy busy(busy_);
+    auto result=service_.step(server_now,client_now);
+    if(result.progress!=ChallengeTcpProgress::pending&&result.progress!=ChallengeTcpProgress::verified)shutdown();
+    return result;
+}
+bool LocalIssuedRuntime::poll_idle(std::optional<NetworkTick> server_now,
+    std::optional<NetworkTick> client_now) noexcept {
+    if(busy_||!running()||active())return false;
+    Busy busy(busy_);
+    if(!idle_current(server_now,client_now)){shutdown();return false;}
+    return true;
+}
+void LocalIssuedRuntime::stop() noexcept {
+    if(busy_||retired_)return;
+    Busy busy(busy_);shutdown();
+}
 }

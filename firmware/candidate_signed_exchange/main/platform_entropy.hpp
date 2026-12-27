@@ -18,6 +18,14 @@ public:
     explicit PlatformEntropy(EntropyAuthorityPort authority={}) noexcept:authority_(authority){}
     PlatformEntropy(PlatformEntropy const&)=delete;
     PlatformEntropy& operator=(PlatformEntropy const&)=delete;
+    // Configuration check only: does not assert a live physical lease.
+    [[nodiscard]] bool configured() const noexcept {
+#ifdef ESP_PLATFORM
+        return authority_.context&&authority_.generation;
+#else
+        return bool(authority_.context)==bool(authority_.generation);
+#endif
+    }
     // Output is all-zero on failure, including callback mutation of caller storage.
     [[nodiscard]] ChallengeEntropyPort port() noexcept;
 };

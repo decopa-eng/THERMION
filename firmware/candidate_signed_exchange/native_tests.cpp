@@ -1500,12 +1500,16 @@ void peer_provision_tests(){
             }
             check(result.progress==ChallengeTcpProgress::verified&&result.claim,
                   "fresh generation bound issuance verified");
-            // The application service now owns issuance and both endpoints.
-            LocalIssuedService service(rotated_client,rotated_listener);
+            // Transition from the explicit fixture path to a runtime that
+            // owns the entropy adapter, both endpoints and the service slot.
+            rotated_listener.stop();
+            LocalIssuedRuntime service(issuer,local_wifi.port(),status_port,local_modes,5,seed,server_seed);
+            check(service.open(9,0,100)&&service.poll_idle(0,100)&&!service.active(),
+                  "runtime opens and observes idle authority");
             check(!service.begin(ApiOperation::status,0,5,0,110,100,false)&&
                   !service.begin(ApiOperation::stop,1,5,0,110,100,true)&&
-                  rotated_listener.accept_once({L::http,id,1,2},5,0)==ChallengeAccept::pending,
-                  "service refuses missing approval and denied operation without connection");
+                  !service.active()&&service.running(),
+                  "runtime refuses missing approval and denied operation");
             check(service.begin(ApiOperation::status,0,5,0,110,100,true)&&
                   !service.begin(ApiOperation::status,0,5,0,110,100,true),
                   "service issues exactly one active exchange");
@@ -1526,16 +1530,22 @@ void peer_provision_tests(){
                 if(counted.reads==before)usleep(1000);
             }
             check(progress==ChallengeTcpProgress::pending&&counted.reads>before&&
-                  rotated_client.awaiting(100)&&rotated_listener.port(),
+                  service.active()&&service.running(),
                   "paired signed response dispatched before client verification");
             check(service.step(4,100).progress==ChallengeTcpProgress::refused&&
-                  !rotated_listener.port()&&!rotated_client.awaiting(100)&&
+                  !service.running()&&!service.active()&&
                   !service.step(4,100).claim&&
                   !service.begin(ApiOperation::status,0,5,4,110,100,true),
-                  "service post-send expiry suppresses claim and closes both endpoints");
+                  "runtime post-send expiry suppresses claim and retires both endpoints");
         }
-        check(issuer.revoke(2,4,true)&&!issuer.issue_bound_request(ApiOperation::status,0,5,4,true),
-              "revoked issuer refuses");
+        {
+            LocalIssuedRuntime idle(issuer,local_wifi.port(),local_status.port(),local_modes,5,seed,server_seed);
+            check(idle.open(9,4,100)&&idle.poll_idle(4,100),"explicit fresh runtime starts idle");
+            check(issuer.revoke(2,4,true)&&!idle.poll_idle(4,100)&&!idle.running()&&!idle.active()&&
+                  !idle.open(9,4,100)&&!idle.begin(ApiOperation::status,0,5,4,110,100,true)&&
+                  !issuer.issue_bound_request(ApiOperation::status,0,5,4,true),
+                  "idle revocation retires runtime without reopening or issuance");
+        }
     }
     {
         // A trusted issuance fixes intent, not just the operation number.

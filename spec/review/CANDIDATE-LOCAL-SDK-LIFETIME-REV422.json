@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "revision": 422,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "ba64d9fe09baf361a769a0cc78c53f55879e7ef1",
+  "task": "INT-344-B",
+  "change": "Own platform entropy adapter, provision-bound client/listener and service in a fixed local runtime; explicit activation, active/idle polls and terminal key/socket cleanup.",
+  "tests": "Migrate existing service positive and expiry tests; targeted idle revocation and no reopen. ESP32-C3 isolated link, existing two native profiles; no unrelated manual reruns.",
+  "previous_ci": {
+    "rev421": {
+      "run_id": 52128746409,
+      "jobs_successful": 3,
+      "native_checks": 6850,
+      "parser_tests": 14,
+      "target_job": 161190344118,
+      "flash_text_delta_vs_rev420": 1310,
+      "resource_growth_vs_rev398": {
+        "flash_text": 12014,
+        "flash_rodata": 296
+      }
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev422 CI and resource measurements pending. Runtime holds fixed endpoint/service storage; no runtime RAM or CPU savings claimed.",
+    "External authorities must outlive runtime; owner-provided separate clocks and serialized polling remain required. Entropy lease configuration is not proof of actual lease quality. No physical entropy enablement, rollback-resistant physical anchor, external network/TLS, target execution, physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
