@@ -10,23 +10,44 @@ struct PeerProvision {
 };
 using ProvisionBytes=std::array<std::uint8_t,187>;
 [[nodiscard]] ProvisionBytes encode_peer_provision(candidate::AuthKey const& scope,PeerProvision const&) noexcept;
-// Serialized volatile trust boundary. Root and scope are out-of-band trust
-// inputs. No claim of secure storage, hardware identity or restart replay protection.
+// Public replay checkpoint. Provider must supply a trusted, atomic,
+// rollback-resistant compare-and-replace operation. Never restore authority
+// from a checkpoint. The default constructor below is volatile only.
+struct ProvisionCheckpoint {
+    candidate::AuthKey root{},scope{};
+    std::uint64_t generation{};
+    candidate::AuthEpoch last_epoch{};
+    constexpr bool operator==(ProvisionCheckpoint const&) const noexcept=default;
+};
+struct ProvisionCheckpointPort {
+    void* context{};
+    std::optional<ProvisionCheckpoint> (*load)(void*) noexcept{};
+    bool (*replace)(void*,ProvisionCheckpoint const&,ProvisionCheckpoint const&) noexcept{};
+};
+// Serialized trust boundary. Root and scope are out-of-band inputs.
+// The journal-backed overload requires an existing trusted checkpoint,
+// including explicit generation-zero initialization by a separate authority.
 class PeerProvisionOwner final {
     candidate::AuthKey root_,scope_;
-    std::uint64_t generation_{};
+    ProvisionCheckpoint checkpoint_{};
+    ProvisionCheckpointPort journal_{};
+    bool journaled_{},busy_{};
     std::optional<PeerProvision> active_{};
     std::optional<candidate::NetworkTick> last_{};
     bool retired_{};
     [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool advance(ProvisionCheckpoint const&) noexcept;
+    void retire() noexcept;
 public:
     PeerProvisionOwner(candidate::AuthKey root,candidate::AuthKey scope) noexcept;
+    PeerProvisionOwner(candidate::AuthKey root,candidate::AuthKey scope,ProvisionCheckpointPort) noexcept;
     PeerProvisionOwner(PeerProvisionOwner const&)=delete;
     PeerProvisionOwner& operator=(PeerProvisionOwner const&)=delete;
     [[nodiscard]] bool install(PeerProvision,candidate::AuthSignature,std::uint64_t expected,
         std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
     [[nodiscard]] bool revoke(std::uint64_t expected,std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
-    [[nodiscard]] std::optional<PeerProvision> current() const noexcept{return active_;}
+    [[nodiscard]] bool tick(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] std::optional<PeerProvision> current() const noexcept{return busy_?std::nullopt:active_;}
     [[nodiscard]] candidate::CredentialPort port() const & noexcept;
     candidate::CredentialPort port() const &&=delete;
 };

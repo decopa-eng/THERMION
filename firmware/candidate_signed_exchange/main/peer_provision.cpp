@@ -3,6 +3,9 @@
 #include <limits>
 namespace thm::qualification {
 using namespace candidate;
+namespace {
+struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
+}
 ProvisionBytes encode_peer_provision(AuthKey const& scope,PeerProvision const& p) noexcept {
     ProvisionBytes out{};std::size_t i{};
     constexpr std::array<std::uint8_t,16> domain{'T','H','M','-','P','R','O','V','I','S','I','O','N','-','V','1'};
@@ -14,43 +17,75 @@ ProvisionBytes encode_peer_provision(AuthKey const& scope,PeerProvision const& p
     out[i++]=static_cast<std::uint8_t>(c.lane);out[i++]=static_cast<std::uint8_t>(c.status);out[i++]=static_cast<std::uint8_t>(c.stop);
     return out;
 }
-PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope) noexcept:root_(root),scope_(scope){
+PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope) noexcept:root_(root),scope_(scope),checkpoint_{root,scope,0,{}}{
     retired_=sodium_init()<0||crypto_core_ed25519_is_valid_point(root_.data())!=1||!nonzero_auth_bytes(scope_);
+}
+PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope,ProvisionCheckpointPort journal) noexcept:
+    PeerProvisionOwner(root,scope){
+    journaled_=true;journal_=journal;
+    if(retired_||!journal_.context||!journal_.load||!journal_.replace){retire();return;}
+    Busy busy(busy_);
+    auto saved=journal_.load(journal_.context);
+    if(!saved||saved->root!=root_||saved->scope!=scope_||
+       (!saved->generation&&nonzero_auth_bytes(saved->last_epoch))){retire();return;}
+    checkpoint_=*saved;
+    // A restart always starts with no active authorization.
+}
+void PeerProvisionOwner::retire() noexcept {retired_=true;active_.reset();}
+bool PeerProvisionOwner::advance(ProvisionCheckpoint const& next) noexcept {
+    if(journaled_){
+        // No volatile fallback. Hide active record during the callback.
+        if(!journal_.replace(journal_.context,checkpoint_,next)){retire();return false;}
+        auto stored=journal_.load(journal_.context);
+        if(stored!=next){retire();return false;}
+    }
+    checkpoint_=next;return true;
+}
+bool PeerProvisionOwner::tick(std::optional<NetworkTick> now) noexcept {
+    if(busy_)return false;
+    Busy busy(busy_);return observe(now);
 }
 bool PeerProvisionOwner::observe(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
-    if(!now||(last_&&*now<*last_)){retired_=true;active_.reset();return false;}
+    if(!now||(last_&&*now<*last_)){retire();return false;}
     last_=now;
     if(active_&&*now>=active_->credential.expiry)active_.reset();
     return true;
 }
 bool PeerProvisionOwner::install(PeerProvision p,AuthSignature signature,std::uint64_t expected,
     std::optional<NetworkTick> now,bool local) noexcept {
-    if(!observe(now)||!local||expected!=generation_||generation_==std::numeric_limits<std::uint64_t>::max())return false;
+    if(busy_)return false;
+    Busy busy(busy_);
+    if(!observe(now)||!local||expected!=checkpoint_.generation||checkpoint_.generation==std::numeric_limits<std::uint64_t>::max())return false;
     auto const& c=p.credential;
-    if(c.generation!=generation_+1||!nonzero_auth_bytes(c.epoch)||!c.network.link||!c.network.address||
+    if(c.generation!=checkpoint_.generation+1||!nonzero_auth_bytes(c.epoch)||!c.network.link||!c.network.address||
        !c.session||c.expiry<=*now||c.lane!=TransportLane::http||(!c.status&&!c.stop)||
        c.key==root_||p.server_pin==root_||c.key==p.server_pin||
        crypto_core_ed25519_is_valid_point(c.key.data())!=1||
        crypto_core_ed25519_is_valid_point(p.server_pin.data())!=1||
-       (active_&&active_->credential.epoch==c.epoch))return false;
+       checkpoint_.last_epoch==c.epoch)return false;
     auto bytes=encode_peer_provision(scope_,p);
     if(crypto_core_ed25519_is_valid_point(signature.data())!=1||
        crypto_sign_verify_detached(signature.data(),bytes.data(),static_cast<unsigned long long>(bytes.size()),root_.data())!=0)return false;
-    generation_=c.generation;active_=p;return true;
+    auto next=checkpoint_;next.generation=c.generation;next.last_epoch=c.epoch;
+    if(!advance(next))return false;
+    active_=p;return true;
 }
 bool PeerProvisionOwner::revoke(std::uint64_t expected,std::optional<NetworkTick> now,bool local) noexcept {
-    if(!observe(now)||!local||expected!=generation_)return false;
+    if(busy_)return false;
+    Busy busy(busy_);
+    if(!observe(now)||!local||expected!=checkpoint_.generation)return false;
     active_.reset();
-    if(generation_==std::numeric_limits<std::uint64_t>::max())retired_=true;
-    else ++generation_;
-    return true;
+    if(checkpoint_.generation==std::numeric_limits<std::uint64_t>::max()){retire();return true;}
+    auto next=checkpoint_;++next.generation;
+    return advance(next);
 }
 CredentialPort PeerProvisionOwner::port() const & noexcept {
     return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
         auto const& self=*static_cast<PeerProvisionOwner const*>(p);
-        if(!self.active_)return {};
-        return self.active_->credential;
+        auto active=self.current();
+        if(!active)return {};
+        return active->credential;
     }};
 }
 }

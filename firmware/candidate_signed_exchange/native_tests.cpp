@@ -1052,5 +1052,66 @@ void peer_provision_tests(){
     check(!owner.revoke(3,1,true)&&!owner.current()&&!owner.install(changed,next,2,3,true),"clock rollback retires provisioning");
     PeerProvisionOwner expired(root,scope);
     check(!expired.install(record,sig,0,10,true),"exclusive installation expiry");
+    {
+        PeerProvisionOwner lease(root,scope);
+        check(lease.install(record,sig,0,0,true)&&lease.tick(10)&&!lease.current()&&!lease.port().current(),"explicit expiry clears views");
+        auto reuse=record;reuse.credential.generation=2;reuse.credential.expiry=20;
+        check(!lease.install(reuse,sign_record(scope,reuse),1,10,true),"expired epoch cannot immediately return");
+        reuse.credential.epoch[0]=9;
+        check(lease.install(reuse,sign_record(scope,reuse),1,10,true)&&lease.revoke(2,11,true),"new epoch after expiry and revoke");
+        reuse.credential.generation=4;
+        check(!lease.install(reuse,sign_record(scope,reuse),3,11,true),"revoked epoch cannot immediately return");
+    }
+    struct Journal {
+        std::optional<ProvisionCheckpoint> saved;
+        bool fail{},lie{};
+        PeerProvisionOwner* owner{};
+        bool hidden{};
+    };
+    Journal journal{ProvisionCheckpoint{root,scope,0,{}}};
+    ProvisionCheckpointPort port{&journal,[](void* p) noexcept{
+        return static_cast<Journal*>(p)->saved;
+    },[](void* p,ProvisionCheckpoint const& before,ProvisionCheckpoint const& after) noexcept{
+        auto& x=*static_cast<Journal*>(p);
+        if(x.owner)x.hidden=!x.owner->current()&&!x.owner->port().current()&&!x.owner->tick(0);
+        if(x.fail||x.saved!=before)return false;
+        if(!x.lie)x.saved=after;
+        return true;
+    }};
+    {
+        PeerProvisionOwner first(root,scope,port);journal.owner=&first;
+        check(first.install(record,sig,0,0,true)&&journal.hidden&&journal.saved->generation==1,"checkpoint written before publication");
+        check(first.revoke(1,1,true)&&journal.saved->generation==2&&!first.current(),"revocation checkpoint");
+        journal.owner=nullptr;
+    }
+    {
+        PeerProvisionOwner restored(root,scope,port);journal.owner=&restored;
+        check(!restored.current()&&!restored.install(record,sig,0,0,true),"restart does not restore old authority");
+        auto reuse=record;reuse.credential.generation=3;
+        check(!restored.install(reuse,sign_record(scope,reuse),2,0,true),"restart rejects last epoch reuse");
+        reuse.credential.epoch[0]=9;
+        auto valid=sign_record(scope,reuse);
+        check(restored.install(reuse,valid,2,0,true)&&journal.saved->generation==3,"fresh signed generation after restart");
+        journal.fail=true;
+        check(!restored.revoke(3,1,true)&&!restored.current(),"failed journal revoke retires");
+        journal.fail=false;
+        check(!restored.install(reuse,valid,2,1,true),"journal failure no volatile fallback");
+        journal.owner=nullptr;
+    }
+    {
+        PeerProvisionOwner restored(root,scope,port);
+        auto next_record=record;next_record.credential.generation=4;next_record.credential.epoch[0]=10;
+        auto next_signature=sign_record(scope,next_record);
+        journal.lie=true;
+        check(!restored.install(next_record,next_signature,3,0,true)&&!restored.current(),"false commit acknowledgement denied by readback");
+        journal.lie=false;
+    }
+    {
+        PeerProvisionOwner mismatched(root,other_scope,port);
+        check(!mismatched.tick(0)&&!mismatched.current(),"journal scope mismatch");
+        journal.saved.reset();
+        PeerProvisionOwner missing(root,scope,port);
+        check(!missing.tick(0)&&!missing.current(),"no implicit journal initialization");
+    }
 }
 int main(){peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
