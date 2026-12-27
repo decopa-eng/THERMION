@@ -41,13 +41,17 @@ bool ChallengeClient::observe(std::optional<NetworkTick> now) noexcept {
         retire();return false;
     }
     last_now_=now;
-    if(pending_&&pending_->expired(*now))pending_.reset();
+    if(pending_&&(pending_->expired(*now)||!signing_current()))pending_.reset();
     return true;
 }
 PeerProvisionOwner* ChallengeClient::provision_owner() const noexcept {
     // Only the explicit bound constructor sets this flag, and its immutable
     // checked credential port context is the original provisioning owner.
     return provisioned_?const_cast<PeerProvisionOwner*>(static_cast<PeerProvisionOwner const*>(credentials_.context)):nullptr;
+}
+bool ChallengeClient::signing_current() const noexcept {
+    auto const* owner=provision_owner();
+    return !owner||(bound_&&owner->signed_operation_current(*bound_,watermark_));
 }
 bool ChallengeClient::request_allowed(ApiRequest const& request) const noexcept {
     auto const token=request.token;
@@ -84,6 +88,9 @@ std::optional<ChallengeRequestBytes> ChallengeClient::begin(ApiRequest request,N
     if(credentials_.current()!=bound_){retire();return {};}
     recent_entropy_[entropy_slot_]=random;
     entropy_slot_=(entropy_slot_+1)%recent_entropy_.size();
+    // Preserve the sampled entropy history even if a newer client consumed
+    // an operation inside the entropy or credential provider callback.
+    if(!signing_current())return {};
     ChallengeRequest wire{{bound_->generation,bound_->epoch,request,{}},{},{}};
     for(std::size_t i=0;i<random.size();++i)wire.challenge[i]=random[i];
     // Distinct within this owner by operation; detect repeated samples

@@ -1795,6 +1795,62 @@ void peer_provision_tests(){
             }
         }
     }
+    {
+        // Shared client signing supersession, both during a provider
+        // callback and while a valid older response is outstanding.
+        PeerProvisionOwner authority(root,scope);
+        NetworkStatusOwner wifi(20);thm::MockModes modes(7);
+        ApiModeStatusOwner status(modes,3);PlatformEntropy entropy;
+        check(authority.install(record,sig,0,0,true)&&
+              wifi.submit({id,1,0,LinkPhase::addressed},0),"client supersession fixture");
+        thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);
+        check(status.capture(ev),"client supersession status");
+        auto first=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        auto second=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        if(!first||!second)std::abort();
+        ChallengeClient newer(authority,seed,entropy.port());
+        struct Context {
+            ChallengeClient& newer;
+            ApiRequest request;
+            std::optional<ChallengeRequestBytes> wire{};
+            unsigned calls{};
+        } ctx{newer,*second};
+        ChallengeEntropyPort callback{&ctx,[](void* p,ChallengeEntropy& out) noexcept{
+            auto& x=*static_cast<Context*>(p);
+            ++x.calls;
+            out.fill(static_cast<std::uint8_t>(x.calls));
+            if(x.calls==1)x.wire=x.newer.begin(x.request,110,100);
+            return true;
+        }};
+        ChallengeClient older(authority,seed,callback);
+        SignedReplyServer server(wifi.port(),authority,status.port(),modes,5,server_seed);
+        check(!older.begin(*first,110,100)&&ctx.calls==1&&ctx.wire&&
+              !older.awaiting(100)&&newer.awaiting(100),
+              "entropy callback supersedes older signing without publishing wire");
+        check(!older.begin(*first,110,100)&&ctx.calls==1,"superseded signing cannot retry");
+        if(!ctx.wire)std::abort();
+        auto reply=server.handle_wire(second->token,*ctx.wire,true,0);
+        check(reply&&newer.finish(std::span(reply->bytes).first(reply->size),true,101),
+              "newer callback signing reply verified");
+        auto third=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        auto fourth=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        if(!third||!fourth)std::abort();
+        auto older_wire=older.begin(*third,110,101);
+        check(older_wire.has_value(),"older peer remains usable for fresh operation");
+        if(!older_wire)std::abort();
+        auto old_reply=server.handle_wire(third->token,*older_wire,true,0);
+        check(old_reply.has_value(),"valid older signed response captured");
+        if(!old_reply)std::abort();
+        auto newer_wire=newer.begin(*fourth,110,101);
+        check(newer_wire.has_value(),"newer signing supersedes pending older response");
+        if(!newer_wire)std::abort();
+        check(!older.finish(std::span(old_reply->bytes).first(old_reply->size),true,102)&&
+              !older.awaiting(102)&&!older.cancel(102),
+              "superseded pending client cannot publish even valid older response");
+        reply=server.handle_wire(fourth->token,*newer_wire,true,0);
+        check(reply&&newer.finish(std::span(reply->bytes).first(reply->size),true,102),
+              "current client response verified after pending supersession");
+    }
     PeerProvisionOwner owner(root,scope);
     check(!owner.install(record,sig,0,0,false)&&!owner.current(),"local approval required");
     auto other_scope=scope;other_scope[0]^=1;

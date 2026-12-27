@@ -26,6 +26,7 @@ class ChallengeClient final {
     std::uint64_t watermark_{};
     bool busy_{},ready_{},retired_{},provisioned_{};
     [[nodiscard]] PeerProvisionOwner* provision_owner() const noexcept;
+    [[nodiscard]] bool signing_current() const noexcept;
     void retire() noexcept;
     [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool request_allowed(candidate::ApiRequest const&) const noexcept;
