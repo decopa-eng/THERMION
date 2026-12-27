@@ -6,6 +6,7 @@
 #include "signed_reply_server.hpp"
 #include "challenge_client.hpp"
 #include "challenge_tcp.hpp"
+#include "challenge_listener.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -769,6 +770,61 @@ void challenge_tcp_tests(){
      check(c.step(101).progress==T::refused&&closed_fd(cf),"rotation retires waiting client");
      check(s.step(0).progress==T::refused&&closed_fd(sf)&&!server.public_key(),"rotation retires waiting server");}
 }
+void challenge_listener_tests(){
+    using namespace thm::qualification;
+    using A=ChallengeAccept;using T=ChallengeTcpProgress;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"challenge listener setup");
+    thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);check(status.capture(ev),"challenge listener capture");
+    unsigned counter{};ChallengeEntropyPort source{&counter,[](void* p,ChallengeEntropy& out) noexcept{out.fill(static_cast<std::uint8_t>(++*static_cast<unsigned*>(p)));return true;}};
+    ChallengeClient client(store.port(),pin,seed,source);ChallengeTcp tcp(client);
+    ChallengeListener listener(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+    SessionToken t{L::http,id,1,1};
+    check(listener.open(9,0)&&listener.port()&&!listener.open(9,0),"challenge listener open once");
+    if(!listener.port())std::abort();
+    auto port=listener.port();
+    check(listener.accept_once(t,5,0)==A::pending,"empty accept does not burn");
+    check(listener.accept_once(t,10,0)==A::rejected,"deadline ceiling");
+    auto wrong=t;++wrong.session;
+    check(listener.accept_once(wrong,5,0)==A::rejected,"wrong session");
+    auto pump=[](auto& x,NetworkTick now){ChallengeTcpResult result{T::pending,{}};
+        for(unsigned i=0;i<200&&result.progress==T::pending;++i){result=x.step(now);if(result.progress==T::pending)usleep(1000);}
+        return result;};
+    {LocalClient peer(port);auto fd=peer.fd;peer.fd=-1;
+     check(listener.accept_once(t,5,0)==A::accepted&&listener.accept_once(t,5,0)==A::rejected,"single active accept");
+     check(tcp.begin_client(OwnedStream(fd),{t,ApiOperation::status,0,5},110,100),"client through listener");
+     check(pump(listener,0).progress==T::sent,"listener signs response");
+     auto result=pump(tcp,100);check(result.claim&&result.claim->claim().claim==ClaimedReply::status,"actual listener verified response");
+     check(listener.accept_once(t,5,0)==A::rejected,"completed reservation burned");}
+    ++t.operation;
+    {LocalClient peer(port);check(listener.accept_once(t,5,0)==A::accepted,"legacy peer accepted");
+     check(peer.write("HTTP/1.1 200 OK\r\n\r\n"),"legacy frame");
+     check(pump(listener,0).progress==T::refused&&peer.closed_without_data(),"legacy has no fallback");
+     check(listener.accept_once(t,5,0)==A::rejected,"malformed accepted reservation burned");}
+    ++t.operation;
+    {LocalClient peer(port);check(listener.accept_once(t,2,0)==A::accepted,"idle connection");
+     check(listener.step(2).progress==T::refused&&peer.closed_without_data(),"idle timeout closes");
+     check(listener.accept_once(t,5,2)==A::rejected,"timeout reservation burned");}
+    ++t.operation;
+    {LocalClient peer(port);check(listener.accept_once(t,5,2)==A::accepted,"next fresh operation");
+     LocalClient queued(port);auto next=epoch;next[0]=8;
+     check(store.install({2,key,next,id,L::http,1,10,true,true},1,true),"listener rotation");
+     check(listener.step(2).progress==T::refused&&peer.closed_without_data()&&queued.closed_without_data(),"rotation closes active and queue");
+     check(!listener.port()&&!listener.open(9,2)&&listener.accept_once(t,5,2)==A::retired,"permanent retirement");}
+    {ChallengeListener missing(wifi.port(),store.port(),status.port(),modes,5,{});
+     check(!missing.open(9,2)&&!missing.port(),"invalid signer no socket");}
+    {ChallengeListener exp(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+     check(exp.open(4,2)&&exp.step(4).progress==T::refused&&!exp.port(),"listener exact expiry");}
+    {ChallengeListener reg(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+     check(reg.open(9,4)&&reg.step(3).progress==T::refused&&!reg.port()&&!reg.open(9,5),"clock regression permanent");}
+    {ChallengeListener stopped(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+     check(stopped.open(9,4),"stop setup");if(!stopped.port())std::abort();
+     LocalClient peer(stopped.port());stopped.stop();
+     check(!stopped.port()&&peer.closed_without_data()&&!stopped.open(9,4),"explicit stop closes queue");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

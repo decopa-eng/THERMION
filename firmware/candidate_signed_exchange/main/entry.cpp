@@ -6,6 +6,7 @@
 #include "signed_reply_server.hpp"
 #include "challenge_client.hpp"
 #include "challenge_tcp.hpp"
+#include "challenge_listener.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -37,6 +38,11 @@ int exchange_fixture() noexcept {
     if(client_tcp.begin_client(thm::qualification::OwnedStream{}, {},5,0)||server_tcp.begin_server(thm::qualification::OwnedStream{}, {},5,0)||
        client_tcp.step(0).claim||server_tcp.step(0).claim)return 9;
     client_tcp.cancel(0);server_tcp.cancel(0);
+    thm::qualification::ChallengeListener challenge_listener(wifi.port(),store.port(),{},modes,5,{});
+    if(challenge_listener.open(5,0)||challenge_listener.port()||
+       challenge_listener.accept_once({},5,0)!=thm::qualification::ChallengeAccept::retired||
+       challenge_listener.step(0).claim)return 10;
+    challenge_listener.stop();
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

@@ -13,6 +13,7 @@ struct DetachedServerReply {
 // no key export, no actual transport or persistent storage. A mock STOP
 // result is not a physical acknowledgement. One lifetime per credential.
 class SignedReplyServer final {
+    friend class ChallengeListener;
     candidate::NetworkStatusPort network_;
     candidate::CredentialPort credentials_;
     std::optional<candidate::ApiCredential> bound_;

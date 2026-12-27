@@ -1,5 +1,5 @@
 set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
-idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp"
+idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp" "challenge_listener.cpp"
     "${FW}/candidate_signed_target/main/fixture.cpp" "${FW}/candidate_signed_target/main/sodium_signature_grant.cpp"
     "${FW}/software_candidate/components/thm_wifi/network_status_owner.cpp"
     "${FW}/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp"

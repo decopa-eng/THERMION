@@ -7,6 +7,7 @@ class OwnedStream final {
     friend class OwnedLoopbackExchange;
     friend class LoopbackListener;
     friend class ChallengeTcp;
+    friend class ChallengeListener;
     int fd_{-1};
     void reset() noexcept;
 public:
