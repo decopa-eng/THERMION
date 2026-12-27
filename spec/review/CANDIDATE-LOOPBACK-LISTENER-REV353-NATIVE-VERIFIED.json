@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "revision": 353,
+  "status": "CREDENTIAL_BOUND_LISTENER_NATIVE_VERIFIED_TARGET_PENDING",
+  "policy": "THM-POL-002",
+  "candidate_receipt": {
+    "path": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV353-CORRECTED.json",
+    "blob_sha": "c2ac1a224c596e45a3d17e09ae5cb539a9edca35"
+  },
+  "tested_commit": "d58ee92e060b10a0ae5536e811ad6702f15824cf",
+  "ci": {
+    "run_id": 52064935643,
+    "jobs": [
+      {
+        "id": 160986266316,
+        "profile": "OFF",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "checks": 134
+      },
+      {
+        "id": 160986265987,
+        "profile": "ON",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "checks": 134
+      }
+    ],
+    "total_checks": 268,
+    "total_passed": 268,
+    "new_checks_per_profile": 28,
+    "policy_identical": true,
+    "first_party_warning_and_sanitizer_error_markers": 0,
+    "target_job": {
+      "id": 160986266277,
+      "status": "in_progress",
+      "conclusion": null,
+      "verified": false
+    }
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "limitations": [
+    "Local IPv4 only, no external network, TLS, production listener, actual radio or hardware execution. Network identity is supplied by existing logical owner; observed loss is detected on serialized calls only, not upstream loss supervision or true SDK provider. Caller must preserve one owner lifetime per store and valid monotonic time. No product/physical/independent admission.",
+    "Serialized observation contract only; no proof of atomic cross-task changes, upstream Wi-Fi loss, actual target execution or production authentication. No physical incident. Previous verified receipt remains immutable."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
