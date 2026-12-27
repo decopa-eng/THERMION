@@ -78,7 +78,7 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
         (void)server_->handle_wire({}, {},false,now);
         if(!server_->public_key()){close_stream(now);return {};}
     }
-    if(*now>=deadline_){close_stream(now);return {};}
+    if(*now>=deadline_||(client_&&!client_->awaiting(now))){close_stream(now);return {};}
     const auto capacity=client_?input_.size():challenged_request_size+1;
     auto n=recv(stream_.fd_,input_.data()+used_,capacity-used_,MSG_DONTWAIT);
     if(n<0){
@@ -93,7 +93,7 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     auto data=std::span(input_).first(used_);
     if(client_){
         auto claim=client_->finish(data,true,now);
-        close_stream(now);
+        stream_.reset();used_=0;token_={};deadline_=0;
         return {claim?ChallengeTcpProgress::verified:ChallengeTcpProgress::refused,claim};
     }
     auto reply=server_->handle_wire(token_,data,true,now);

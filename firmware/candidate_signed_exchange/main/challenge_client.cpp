@@ -82,6 +82,11 @@ std::optional<VerifiedReplyClaim> ChallengeClient::finish(std::span<std::uint8_t
     auto reply=finish_challenge_reply(*pending_,std::span(snapshot).first(size),eof&&fits,now);
     pending_.reset();return reply;
 }
+bool ChallengeClient::awaiting(std::optional<NetworkTick> now) noexcept {
+    if(busy_)return false;
+    Busy busy(busy_);
+    return observe(now)&&pending_.has_value();
+}
 bool ChallengeClient::cancel(std::optional<NetworkTick> now) noexcept {
     if(busy_)return false;
     Busy busy(busy_);

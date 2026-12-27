@@ -728,8 +728,12 @@ void challenge_tcp_tests(){
     ++t.operation;
     {TcpPair p;int cf=p.client;check(c.begin_client(take_client(p),req(),110,101),"forged reply begin");
      // Read until client's write EOF before responding with a legacy HTTP reply.
-     std::array<char,256> buf{};auto n=recv(p.server,buf.data(),buf.size(),MSG_DONTWAIT);
-     check(n>0,"request received");
+     std::array<char,256> buf{};std::size_t received=0;bool eof=false;
+     for(unsigned i=0;i<8&&p.readable(p.server);++i){
+         auto n=recv(p.server,buf.data(),buf.size(),MSG_DONTWAIT);
+         if(n==0){eof=true;break;}if(n<0)break;received+=static_cast<std::size_t>(n);
+     }
+     check(eof&&received==challenged_request_size,"request and half close received");
      constexpr std::string_view legacy="HTTP/1.1 200 OK\r\n\r\n";
      check(send(p.server,legacy.data(),legacy.size(),MSG_NOSIGNAL)==static_cast<ssize_t>(legacy.size())&&shutdown(p.server,SHUT_WR)==0,"legacy reply");
      auto result=pump(c,101);check(result.progress==T::refused&&!result.claim&&closed_fd(cf),"no legacy fallback");}
@@ -738,8 +742,20 @@ void challenge_tcp_tests(){
      check(pump(s,0).progress==T::sent&&modes.view().stop_asserted(),"mock STOP only");
      auto result=pump(c,101);check(result.claim&&result.claim->claim().claim==ClaimedReply::mock_stop,"verified TCP mock claim");}
     ++t.operation;
-    {TcpPair p;int sf=p.server;check(s.begin_server(p.release(),t,5,0),"rotation server wait");
+    {TcpPair p;auto frame=client.begin(req(),110,101);
+     if(!frame)std::abort();
+     check(s.begin_server(p.release(),t,5,0),"fragmented begin");
+     std::string_view data(reinterpret_cast<char const*>(frame->data()),frame->size());
+     check(p.send_request(data.substr(0,17)),"fragment one");
+     check(s.step(0).progress==T::pending,"partial no dispatch");
+     check(p.send_request(data.substr(17)),"remaining request");
+     check(s.step(0).progress==T::pending&&s.step(0).progress==T::pending,"complete without EOF no dispatch");
+     check(shutdown(p.client,SHUT_WR)==0&&pump(s,0).progress==T::sent,"EOF permits dispatch");
+     check(client.cancel(101),"test reservation cleared");}
+    ++t.operation;
+    {TcpPair p;int cf=p.client,sf=p.server;check(s.begin_server(p.release(),t,5,0)&&c.begin_client(take_client(p),req(),110,101),"rotation both waiting");
      auto next=epoch;next[0]=8;check(store.install({2,key,next,id,L::http,1,10,true,true},1,true),"TCP rotate");
+     check(c.step(101).progress==T::refused&&closed_fd(cf),"rotation retires waiting client");
      check(s.step(0).progress==T::refused&&closed_fd(sf)&&!server.public_key(),"rotation retires waiting server");}
 }
 }

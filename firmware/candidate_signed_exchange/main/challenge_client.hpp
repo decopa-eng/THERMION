@@ -34,6 +34,7 @@ public:
         candidate::NetworkTick local_deadline,std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] std::optional<VerifiedReplyClaim> finish(std::span<std::uint8_t const>,
         bool eof,std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool awaiting(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool cancel(std::optional<candidate::NetworkTick>) noexcept;
 };
 }
