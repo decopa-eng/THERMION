@@ -123,5 +123,20 @@ int exchange_fixture() noexcept {
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM
+// Object-file evidence only. Unreferenced section must be garbage-collected
+// from the linked fixture. Extracted before any target execution.
+[[gnu::used,gnu::section(".thm_layout_evidence")]]
+static const std::uint32_t thm_layout_evidence[]{
+    0x54484d31U,1U,
+    sizeof(thm::qualification::ChallengeClient),
+    sizeof(thm::qualification::layout_evidence::PreviousChallengeClientLayout),
+    sizeof(thm::candidate::SignedApiIngress),
+    sizeof(thm::qualification::layout_evidence::PreviousSignedIngressLayout),
+    sizeof(thm::qualification::SignedReplyServer),
+    sizeof(thm::qualification::layout_evidence::PreviousCompactServerLayout),
+    sizeof(thm::qualification::layout_evidence::PreviousSignedServerLayout),
+    sizeof(thm::qualification::PeerProvisionOwner),
+    sizeof(thm::qualification::layout_evidence::PreviousProvisionOwnerLayout),
+};
 extern "C" void app_main(){if(exchange_fixture()!=0)std::abort();}
 #endif

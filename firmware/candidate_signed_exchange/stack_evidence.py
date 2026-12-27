@@ -1,6 +1,7 @@
 """GCC per-function stack frame evidence; not a call-chain or runtime bound."""
 from pathlib import Path
 import re
+import struct
 
 
 def object_path(command, args, build):
@@ -107,3 +108,27 @@ def verify_resource_environment(baseline, actual):
         if not baseline.get(key) or baseline[key] != actual.get(key):
             raise ValueError(f"incompatible resource environment: {key}")
     return {key: actual[key] for key in keys}
+
+
+def parse_layout_evidence(raw):
+    """Fixed 11-word little-endian ESP32-C3 object-section ABI, no runtime."""
+    if len(raw) != 44:
+        raise ValueError("invalid layout evidence length")
+    magic, version, client, old_client, ingress, old_ingress, server, compact, old_server, provision, old_provision = struct.unpack("<11I", raw)
+    if magic != 0x54484d31 or version != 1:
+        raise ValueError("invalid layout evidence header")
+    rows = {
+        "client": (client, old_client, 8),
+        "signed_ingress": (ingress, old_ingress, 256),
+        "signed_server": (server, old_server, 256),
+        "signed_server_vs_compact": (server, compact, 128),
+        "provision_owner": (provision, old_provision, 64),
+    }
+    for name, (current, previous, minimum) in rows.items():
+        if not 0 < current < previous <= 65536 or previous-current < minimum:
+            raise ValueError(f"invalid layout savings: {name}")
+    return {"scope": "TARGET_COMPILER_SIZEOF_RECONSTRUCTED_PRIOR_LAYOUTS",
+            "objects": {name: {"current_bytes": current, "previous_bytes": previous,
+                               "saved_bytes": previous-current}
+                        for name, (current, previous, _) in rows.items()},
+            "runtime_executed": False, "additive": False}

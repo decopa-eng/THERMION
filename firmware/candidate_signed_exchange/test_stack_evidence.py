@@ -1,7 +1,8 @@
+import struct
 import tempfile
 import unittest
 from pathlib import Path
-from stack_evidence import parse_stack_usage, stack_for_command, compare_resources, RESOURCE_SECTIONS, verify_resource_environment
+from stack_evidence import parse_stack_usage, stack_for_command, compare_resources, RESOURCE_SECTIONS, verify_resource_environment, parse_layout_evidence
 
 
 class StackEvidenceTests(unittest.TestCase):
@@ -74,6 +75,23 @@ class StackEvidenceTests(unittest.TestCase):
             del changed[key]
             with self.subTest(missing=key), self.assertRaises(ValueError):
                 verify_resource_environment(baseline, changed)
+
+    def test_target_layout_evidence(self):
+        words = [0x54484d31, 1, 600, 608, 500, 780, 800, 960, 1100, 280, 344]
+        raw = struct.pack("<11I", *words)
+        evidence = parse_layout_evidence(raw)
+        self.assertEqual(evidence["objects"]["signed_server"]["saved_bytes"], 300)
+        self.assertFalse(evidence["runtime_executed"])
+        self.assertFalse(evidence["additive"])
+        for malformed in (raw[:-1], raw+b"\x00"):
+            with self.assertRaises(ValueError):
+                parse_layout_evidence(malformed)
+        for index, value in ((0, 0), (1, 2), (2, 0), (3, 607), (5, 755),
+                             (7, 927), (8, 1055), (10, 343)):
+            bad = words.copy()
+            bad[index] = value
+            with self.subTest(index=index), self.assertRaises(ValueError):
+                parse_layout_evidence(struct.pack("<11I", *bad))
 
 
 if __name__ == "__main__":

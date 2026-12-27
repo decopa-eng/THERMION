@@ -1,7 +1,7 @@
 """Audit isolated component resolution and link; not target runtime."""
-import hashlib,json,os,pathlib,re,shlex,shutil,subprocess,sys
+import hashlib,json,os,pathlib,re,shlex,shutil,subprocess,sys,tempfile
 import yaml
-from stack_evidence import stack_for_command, compare_resources, verify_resource_environment
+from stack_evidence import stack_for_command, compare_resources, verify_resource_environment, object_path, parse_layout_evidence
 root=pathlib.Path(sys.argv[1]).resolve()
 sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -19,7 +19,7 @@ for p in component.rglob("*"):
     if p.is_file(): inventory[p.relative_to(component).as_posix()]=digest(p)
 tree_hash=hashlib.sha256(json.dumps(inventory,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 expected={"candidate_signed_exchange/main/entry.cpp","candidate_signed_exchange/main/signed_http_exchange.cpp","candidate_signed_exchange/main/owned_loopback_exchange.cpp","candidate_signed_exchange/main/loopback_listener.cpp","candidate_signed_exchange/main/unverified_http_reply.cpp","candidate_signed_exchange/main/signed_reply_verifier.cpp","candidate_signed_exchange/main/signed_reply_server.cpp","candidate_signed_exchange/main/challenge_wire.cpp","candidate_signed_exchange/main/challenge_client.cpp","candidate_signed_exchange/main/challenge_tcp.cpp","candidate_signed_exchange/main/challenge_listener.cpp","candidate_signed_exchange/main/platform_entropy.cpp","candidate_signed_exchange/main/peer_provision.cpp","candidate_signed_exchange/main/blob_checkpoint.cpp","candidate_signed_target/main/fixture.cpp","candidate_signed_target/main/sodium_signature_grant.cpp","software_candidate/components/thm_wifi/network_status_owner.cpp","software_candidate/components/thm_mqtt/mqtt_message_reader.cpp","software_candidate/components/thm_http/http_api_wire.cpp","software_candidate/components/thm_mqtt/mqtt_api_wire.cpp","software_candidate/components/thm_websocket/websocket_api_wire.cpp","software_candidate/components/thm_api/api_wire_input.cpp","software_candidate/components/thm_web_ui/web_ui_proof.cpp","software_candidate/components/thm_http/api_eof_socket_ingress.cpp","software_candidate/components/thm_api/signed_http_socket_owner.cpp","software_candidate/components/thm_api/native_api_ingress.cpp","software_candidate/components/thm_api/signed_api_ingress.cpp","software_candidate/components/thm_modes/remote_stop_owner.cpp","software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp","host/components/thm_modes/mock_modes.cpp","candidate_sodium/main/sodium_verifier.cpp"}
-found={};stack={};external=0;sdk_count=0;compilers=set()
+found={};stack={};external=0;sdk_count=0;compilers=set();layout_object=None
 for c in json.loads((root/"build/compile_commands.json").read_text()):
     p=pathlib.Path(c["file"])
     if not p.is_absolute():p=pathlib.Path(c["directory"])/p
@@ -37,6 +37,8 @@ for c in json.loads((root/"build/compile_commands.json").read_text()):
     compilers.add(str(pathlib.Path(shutil.which(compiler[0]) or compiler[0]).resolve()))
     found[rel]=digest(p)
     stack[rel]=stack_for_command(c,args,(root/"build").resolve())
+    if rel=="candidate_signed_exchange/main/entry.cpp":
+        layout_object=object_path(c,args,(root/"build").resolve())
 assert set(found)==expected and set(stack)==expected and external and sdk_count
 elf=root/"build/thm_candidate_signed_exchange.elf"
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)
@@ -51,6 +53,15 @@ for line in size.splitlines():
     m=re.match(r"^\s*(\.[\w.]+)\s+(\d+)\s+\d+\s*$",line)
     if m:sections[m[1]]=int(m[2])
 assert sections
+assert ".thm_layout_evidence" not in sections, "layout instrumentation leaked into linked ELF"
+assert layout_object is not None
+with tempfile.TemporaryDirectory() as tmp:
+    raw=pathlib.Path(tmp)/"layout.bin"
+    copied=pathlib.Path(tmp)/"entry.copy.o"
+    subprocess.run(["riscv32-esp-elf-objcopy","--dump-section",f".thm_layout_evidence={raw}",str(layout_object),str(copied)],check=True)
+    layouts=parse_layout_evidence(raw.read_bytes())
+layouts["object_sha256"]=digest(layout_object)
+print("THERMION_SIGNED_EXCHANGE_TARGET_LAYOUT "+json.dumps(layouts,sort_keys=True))
 print("THERMION_SIGNED_EXCHANGE_TARGET_LINK "+json.dumps({"scope":"ISOLATED_SIGNED_EXCHANGE_LINK_ONLY","component_version":dep["version"],"component_hash":dep["component_hash"],"dependency_lock_sha256":digest(root/"dependencies.lock"),"component_tree_sha256":tree_hash,"component_files":len(inventory),"license_hashes":license_files,"first_party":found,"dependency_units":external,"sdk_units":sdk_count,"elf_sha256":digest(elf),"elf_bytes":elf.stat().st_size,"section_bytes":sections,"runtime_executed":False,"authentication_admitted":False,"physical_operation_authorized":False},sort_keys=True))
 
 print("THERMION_SIGNED_EXCHANGE_STACK "+json.dumps({"scope":"FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY","units":stack,"call_chain_bound":False,"runtime_executed":False},sort_keys=True))

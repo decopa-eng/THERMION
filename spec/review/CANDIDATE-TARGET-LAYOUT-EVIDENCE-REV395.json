@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "revision": 395,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "f025600d8c2119c23474a43aa9c86deecdb3fa3a",
+  "task": "INT-344-B",
+  "change": "Extract target compiler sizeof evidence from exact entry object, require unlinked instrumentation and strict format/savings validation; report non-additive object sizes.",
+  "tests": "Parser exact sizes, malformed lengths/headers, each reduction threshold; native and ESP32-C3 compile-time layout assertions.",
+  "previous_ci": {
+    "rev394": {
+      "run_id": 52100709562,
+      "native_checks": 5982,
+      "native_jobs_successful": 2,
+      "host_server_bytes": 952,
+      "compact_layout_bytes": 1120,
+      "previous_layout_bytes": 1256,
+      "target": "pending at intake"
+    }
+  },
+  "correction": "Do not add nested SignedApiIngress saving to SignedReplyServer saving as aggregate RAM; reference layouts differ and are reconstructed.",
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev395 CI and target layout extraction pending.",
+    "Compiler sizeof evidence is not runtime RAM or historical binary measurement; previous layouts reconstructed.",
+    "No physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

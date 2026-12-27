@@ -67,6 +67,17 @@ struct PreviousCompactServerLayout {
     bool busy,ready,retired;
     SignedApiIngress ingress;
 };
+// Rev375 original provisioning owner member layout.
+struct PreviousProvisionOwnerLayout {
+    AuthKey root,scope;
+    ProvisionCheckpoint checkpoint;
+    ProvisionCheckpointPort journal;
+    bool journaled,busy;
+    std::optional<PeerProvision> active;
+    std::optional<NetworkTick> last;
+    bool retired;
+};
+static_assert(sizeof(PeerProvisionOwner)+64<=sizeof(PreviousProvisionOwnerLayout));
 static_assert(sizeof(SignedReplyServer)+128<=sizeof(PreviousCompactServerLayout));
 static_assert(sizeof(SignedReplyServer)+256<=sizeof(PreviousSignedServerLayout));
 static_assert(sizeof(ChallengeClient)+sizeof(NetworkTick)<=sizeof(PreviousChallengeClientLayout));
