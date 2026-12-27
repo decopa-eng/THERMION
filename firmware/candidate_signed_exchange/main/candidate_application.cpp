@@ -205,6 +205,19 @@ bool CandidateApplication::inspect_update(SignedImageView image,bool local_appro
     if(busy_||closed_||!local_approval)return false;
     Busy busy(busy_);
     if(service_.running()||!modes_.view().stop_asserted())return false;
+    return inspect_image_raw(image);
+}
+CandidateMaintenanceView CandidateApplication::maintenance_preflight(SignedImageView image,bool approval) noexcept {
+    if(busy_||closed_||!approval)return {};
+    Busy busy(busy_);
+    if(service_.running()||!network_allowed()||!modes_.view().stop_asserted()||!refresh())return {};
+    const bool verified=inspect_image_raw(image);
+    const auto mode=modes_.view();
+    // The actual core has no admitted sensor/protection/backend evidence.
+    // Never treat STOP, stored history or a valid image as safety clearance.
+    return {verified,mode.ready&&!mode.terminal,decision_.current==0&&decision_.latched==0,false};
+}
+bool CandidateApplication::inspect_image_raw(SignedImageView image) noexcept {
     // The caller owns the immutable bytes for this synchronous inspection.
     // Never retain the borrowed span or a successful verification result.
     image_view_=image;

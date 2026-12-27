@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "revision": 448,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "7382cbb009ffcc204735029baf878cc77bc54845",
+  "task": "INT-344-B",
+  "change": "Target-equivalent RAM-only update fixture now composes actual existing maintenance mode and safety owners, explicit local intent, synthetic sensor observations, protection/quiescence gates and STOP generation revocation instead of unconditional safety callback. Common application exposes a fresh non-authorizing maintenance preflight report; a signed image is distinct from readiness, safety and backend admission. ConfiguredUpdateOwner rejects stale/future, malformed boot evidence before recording candidate history.",
+  "previous_ci": {
+    "revision": 447,
+    "commit": "7382cbb009ffcc204735029baf878cc77bc54845",
+    "run_id": 52171747699,
+    "jobs_successful": 3,
+    "native_checks": 7118,
+    "simulated_update_checks": 136,
+    "parser_tests": 14,
+    "target_job": 161328222376,
+    "first_party_units": 63,
+    "elf_sha256": "8474ebf81e4fe83961997e66db4cb68ffe070ab780148d5f6e5f5813b1741014"
+  },
+  "tests": "Existing target-equivalent native fixture exercises signed image without intent, unknown quiescence refusal, signed transfer with real mock maintenance owners, rollback, STOP generation change and loss of quiescence drain. Common root preflight explicit local approval and no physical grant. Existing config-status suite includes raw borrowed boot port stale/future/invalid validation and fresh confirmation/rollback. ESP32-C3 link verifies actual owner symbols. Existing automatic jobs only.",
+  "limitations": [
+    "Exact Rev448 CI pending. Synthetic sensor/protection samples confined to separate RAM fixture; application preflight never grants execution or issues a lease. No physical maintenance admission, OTA write, actual boot evidence or rollback operation. BootEvidenceOwner remains responsible for identity generation continuity at the source; this correction adds consumer freshness and shape validation, not a replacement for the owner.",
+    "Actual network credentials, external printer transport, real storage/boot partition provisioning and physical acceptance remain open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

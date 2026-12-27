@@ -63,7 +63,14 @@ MaintenanceStatus ConfiguredUpdateOwner::observe(std::optional<Tick> now) noexce
     }
     auto b=boot_.current(now);
     status_.running.reset();
-    if(!b||b->security!=BootSecurity::verified||b->running.generation<=r.rollback.generation){
+    // A borrowed boot port is not necessarily wrapped by BootEvidenceOwner.
+    // Never restamp a stale/future sample or count malformed evidence as a
+    // seen candidate (which would incorrectly establish rollback history).
+    if(!b||b->observed_at!=*now||b->security!=BootSecurity::verified||
+       b->running.generation<=r.rollback.generation||!known_slot(b->running.slot)||
+       !known_digest(b->running.digest)||
+       (b->validation!=BootValidation::pending&&b->validation!=BootValidation::confirmed&&
+        b->validation!=BootValidation::rejected)){
         status_.phase=MaintenancePhase::unknown;return status_;
     }
     status_.running=b->running;

@@ -184,6 +184,32 @@ int main(){
     check(no_receipt.observe(0).phase==P::unknown,"missing receipt cannot imply clean or drained");
     ++unproven.req.intent.sequence;
     check(!no_receipt.request(unproven.req,0)&&unproven.storage.state()==c::LeaseState::idle,"unknown release history blocks automatic replacement");
+    // The status consumer must itself reject bad evidence, even if its
+    // borrowed port does not validate the SDK sample as BootEvidenceOwner does.
+    Fixture raw;raw.record.schema=2;
+    check(raw.config.reload(0),"raw boot port fixture");
+    c::ConfiguredUpdateOwner direct(raw.update,raw.config.port(),
+        {&raw,[](void* p,std::optional<c::Tick>) noexcept -> std::optional<c::BootEvidence>{
+            return static_cast<Fixture*>(p)->boot;
+        }},
+        {&raw,[](void* p) noexcept{return static_cast<Fixture*>(p)->selection;}},raw.witness.evidence());
+    auto raw_ticket=direct.request(raw.req,0);
+    if(!raw_ticket){check(false,"raw boot lease");return 1;}
+    check(direct.complete(*raw_ticket,true,0)==R::released,"raw boot release");
+    raw.selection=c::SelectionEvidence{*raw_ticket,raw.req.image,0};
+    check(direct.observe(0).phase==P::selected,"raw boot selection");
+    raw.boot.running={2,c::BootSlot::b,digest(2)};
+    check(direct.observe(1).phase==P::unknown&&!direct.observe(1).running,"stale candidate cannot confirm");
+    raw.boot.observed_at=2;
+    check(direct.observe(1).phase==P::unknown&&!direct.observe(1).running,"future candidate cannot confirm");
+    raw.boot.observed_at=1;raw.boot.validation=static_cast<c::BootValidation>(255);
+    check(direct.observe(1).phase==P::unknown&&!direct.observe(1).running,"invalid validation cannot mark candidate seen");
+    raw.boot.running={3,c::BootSlot::a,digest(1)};raw.boot.validation=c::BootValidation::confirmed;
+    check(direct.observe(1).phase==P::unknown,"invalid candidate evidence cannot establish rollback history");
+    raw.boot.running={4,c::BootSlot::b,digest(2)};raw.boot.observed_at=2;
+    check(direct.observe(2).phase==P::confirmed,"fresh valid candidate can confirm");
+    raw.boot.running={5,c::BootSlot::a,digest(1)};raw.boot.observed_at=3;
+    check(direct.observe(3).phase==P::rolled_back,"fresh valid rollback");
     std::printf("THERMION_SOFTWARE_CONFIG_STATUS %u/%u\n",n-failed,n);
     return failed?1:0;
 }

@@ -3121,6 +3121,11 @@ void application_image_inspection_tests(){
           !app.running()&&app.mode().stop_asserted()&&!app.mode().ready&&
           !app.thermal().heater.applied()&&!app.thermal().fan.applied(),
           "independent image vector verifies without execution authority");
+    const auto preflight=app.maintenance_preflight(image,true);
+    check(preflight.image_verified&&!preflight.mode_ready&&!preflight.safety_clear&&
+          !preflight.physical_backend_admitted&&app.mode().stop_asserted(),
+          "valid signature is not maintenance admission");
+    check(!app.maintenance_preflight(image,false).image_verified,"preflight requires explicit local approval");
     bytes[0]^=1;
     check(!app.inspect_update(image,true),"changed candidate bytes refused");
     bytes[0]^=1;

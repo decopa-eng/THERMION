@@ -34,6 +34,14 @@ struct CandidateLocalStorage {
     thm::FaultStoragePort faults{};
     std::uint64_t fault_domain{};
 };
+// Maintenance preflight is a diagnostic snapshot, not a lease or grant.
+// A verified image can still be refused by mode and safety.
+struct CandidateMaintenanceView {
+    bool image_verified{};
+    bool mode_ready{};
+    bool safety_clear{};
+    bool physical_backend_admitted{}; // always false in this root
+};
 // Borrowed synthetic profile transaction providers; no SSID/password,
 // implicit SDK setup or production credential store. Same monotonic epoch.
 struct CandidateWifiSetup {
@@ -77,6 +85,7 @@ class CandidateApplication final {
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
     [[nodiscard]] bool refresh() noexcept;
+    [[nodiscard]] bool inspect_image_raw(candidate::SignedImageView) noexcept;
     void stop_raw() noexcept;
 public:
     CandidateApplication(thm::MockSafetyConfig config,thm::NumericMockConfig numeric,
@@ -124,6 +133,7 @@ public:
     // confirms only the signed bytes against the construction-time policy;
     // it is not maintenance authority, a lease, or an update command.
     [[nodiscard]] bool inspect_update(candidate::SignedImageView image,bool local_approval) noexcept;
+    [[nodiscard]] CandidateMaintenanceView maintenance_preflight(candidate::SignedImageView image,bool local_approval) noexcept;
     // Setup is a pre-network-use transaction. Once a printer or service
     // has been admitted, require a new application lifetime for profile
     // changes. Testing, canceled or uncertain setup blocks both network
