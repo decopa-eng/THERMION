@@ -1,0 +1,102 @@
+#include "signed_http_exchange.hpp"
+#include <cerrno>
+#include "thm/api_wire.hpp"
+#include <sys/socket.h>
+#include <unistd.h>
+#include <string>
+#include "thm/api_signature_grant.hpp"
+#include "thm/api_credential_owner.hpp"
+#include "thm/native_api_ingress.hpp"
+#include "thm/remote_stop_owner.hpp"
+#include "thm/api_mode_status_owner.hpp"
+#include "thm/network_session_owner.hpp"
+#include "thm/network_status_owner.hpp"
+#include <openssl/evp.h>
+#include <memory>
+#include <cstdio>
+#include <cstdlib>
+using namespace thm::candidate;
+namespace {
+unsigned n{},failed{};
+void check(bool b,char const* label){++n;if(!b){++failed;std::fprintf(stderr,"FAIL %s\n",label);}}
+using L=TransportLane;using O=ApiOutcome;using R=SessionResult;
+// Public RFC 8032 test key; never a production credential.
+constexpr AuthKey seed{0x9d,0x61,0xb1,0x9d,0xef,0xfd,0x5a,0x60,0xba,0x84,0x4a,0xf4,0x92,0xec,0x2c,0xc4,0x44,0x49,0xc5,0x69,0x7b,0x32,0x69,0x19,0x70,0x3b,0xac,0x03,0x1c,0xae,0x7f,0x60};
+constexpr AuthKey key{0xd7,0x5a,0x98,0x01,0x82,0xb1,0x0a,0xb7,0xd5,0x4b,0xfe,0xd3,0xc9,0x64,0x07,0x3a,0x0e,0xe1,0x72,0xf3,0xda,0xa6,0x23,0x25,0xaf,0x02,0x1a,0x68,0xf7,0x07,0x51,0x1a};
+constexpr AuthEpoch epoch{1,2,3};
+SignedApiProof sign(ApiRequest r,std::uint64_t generation=1,AuthEpoch e=epoch){
+    SignedApiProof p{generation,e,r,{}};auto bytes=encode_auth(p);
+    std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,seed.data(),seed.size()),EVP_PKEY_free);
+    std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+    std::size_t size=p.signature.size();
+    if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||EVP_DigestSign(ctx.get(),p.signature.data(),&size,bytes.data(),bytes.size())!=1||size!=p.signature.size())std::abort();
+    return p;
+}
+
+using P=SignedSocketProgress;
+struct Pair {
+    int fd[2]{-1,-1};
+    Pair(){if(socketpair(AF_UNIX,SOCK_STREAM,0,fd))std::abort();}
+    ~Pair(){for(auto f:fd)if(f>=0)close(f);}
+    Pair(Pair const&)=delete;Pair& operator=(Pair const&)=delete;
+    bool send_bytes(std::string_view bytes){
+        while(!bytes.empty()){auto n=send(fd[1],bytes.data(),bytes.size(),MSG_NOSIGNAL);if(n<=0)return false;bytes.remove_prefix(static_cast<std::size_t>(n));}
+        return true;
+    }
+};
+std::string frame(SignedApiProof const& proof){
+    auto body=encode_web_ui_proof(proof);if(!body)std::abort();
+    std::string s="POST /v2/api HTTP/1.1\r\nHost: thermion.local\r\nContent-Type: application/octet-stream\r\nContent-Length: 122\r\n\r\n";
+    s.append(reinterpret_cast<char const*>(body->bytes.data()),body->size);return s;
+}
+
+using thm::qualification::SignedHttpExchange;
+using X=thm::qualification::ExchangeProgress;
+std::string read_reply(int fd){
+    std::array<char,256> bytes{};auto k=recv(fd,bytes.data(),bytes.size(),MSG_DONTWAIT);
+    if(k<0){check(errno==EAGAIN||errno==EWOULDBLOCK,"empty receive");return {};}
+    return {bytes.data(),static_cast<std::size_t>(k)};
+}
+void exercise(){
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    SignedHttpExchange owner(wifi.port(),store.port(),status.port(),modes,5);
+    NetworkIdentity id{1,1};SessionToken t{L::http,id,1,1};
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0),"network");
+    check(store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"credential");
+    thm::ModeEvidence ev{0,7,true,true};auto ready=modes.observe(ev);
+    check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==thm::ModeResult::admitted_mock&&status.capture(ev),"mode");
+    constexpr std::string_view header="HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\nConnection: close\r\nContent-Length: ";
+    auto deliver=[&](ApiOperation op,bool bad,X expected){
+        Pair p;auto proof=sign({t,op,op==ApiOperation::stop?modes.view().generation:0,5});
+        if(bad)proof.signature[0]^=1;
+        check(owner.begin(p.fd[0],t,5,0),"begin");
+        check(owner.step(0)==X::pending&&read_reply(p.fd[1]).empty(),"no pre-input reply");
+        auto bytes=frame(proof);check(p.send_bytes(bytes)&&owner.step(0)==X::pending&&read_reply(p.fd[1]).empty(),"no pre-EOF reply");
+        check(shutdown(p.fd[1],SHUT_WR)==0,"half close");
+        check(owner.step(0)==expected,"result");
+        auto r=read_reply(p.fd[1]);
+        check(owner.step(0)==X::closed_without_reply&&read_reply(p.fd[1]).empty()&&!owner.begin(p.fd[0],t,5,0),"no repeat");
+        ++t.operation;return r;
+    };
+    std::string expected(header);expected+="28\r\n\r\n";
+    std::array<char,28> body{};body[0]=2;body[1]=1;body[2]=3;body[3]=5;body[11]=static_cast<char>(modes.view().generation);body[27]=9;
+    expected.append(body.data(),body.size());
+    check(deliver(ApiOperation::status,false,X::replied)==expected,"exact binary status response");
+    check(deliver(ApiOperation::stop,true,X::closed_without_reply).empty()&&!modes.view().stop_asserted(),"bad signature no reply or STOP");
+    expected=std::string(header)+"2\r\n\r\n";expected.push_back(2);expected.push_back(2);
+    check(deliver(ApiOperation::stop,false,X::replied)==expected&&modes.view().stop_asserted(),"mock STOP receipt");
+    check(status.capture(ev),"capture stopped");
+    {Pair p;check(owner.begin(p.fd[0],t,5,0)&&owner.cancel()&&!owner.begin(p.fd[0],t,5,0),"cancel consumes operation");++t.operation;}
+    {Pair p;auto bytes=frame(sign({t,ApiOperation::status,0,5}));
+     check(owner.begin(p.fd[0],t,5,0)&&p.send_bytes(bytes)&&owner.step(0)==X::pending,"staged valid");
+     check(store.revoke(1,true)&&shutdown(p.fd[1],SHUT_WR)==0,"revoke");
+     check(owner.step(0)==X::closed_without_reply&&read_reply(p.fd[1]).empty(),"revoked silence");++t.operation;}
+    check(store.install({2,key,epoch,id,L::http,1,10,true,true},0,true),"new generation");
+    {Pair p;auto bytes=frame(sign({t,ApiOperation::status,0,5},2));
+     check(owner.begin(p.fd[0],t,5,0)&&p.send_bytes(bytes)&&owner.step(0)==X::pending,"staged new");
+     check(wifi.submit({{1,2},2,1,LinkPhase::addressed},1)&&shutdown(p.fd[1],SHUT_WR)==0,"address changed");
+     check(owner.step(1)==X::closed_without_reply&&read_reply(p.fd[1]).empty(),"retired identity silence");}
+}
+}
+int exchange_fixture() noexcept;
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
