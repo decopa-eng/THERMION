@@ -104,7 +104,8 @@ using namespace thm::qualification;
 #endif
     {
         PeerProvisionOwner provisioning({},{});
-        if(provisioning.install({}, {},0,0,true)||provisioning.revoke(0,0,true)||provisioning.port().current()||
+        if(provisioning.install_package({},0,0,true)||provisioning.install({}, {},0,0,true)||
+           provisioning.revoke(0,0,true)||provisioning.port().current()||
            provisioning.issue_local_request(ApiOperation::status,0,5,0,true))return 12;
         {
             SignedReplyServer server(wifi.port(),provisioning,{},modes,5,{});

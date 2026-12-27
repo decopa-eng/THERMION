@@ -6,14 +6,14 @@ namespace thm::qualification {
 using namespace candidate;
 namespace {
 struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
+constexpr std::array<std::uint8_t,16> provision_domain{'T','H','M','-','P','R','O','V','I','S','I','O','N','-','V','1'};
 }
 ProvisionBytes encode_peer_provision(AuthKey const& scope,PeerProvision const& p) noexcept {
     ProvisionBytes out{};std::size_t i{};
-    constexpr std::array<std::uint8_t,16> domain{'T','H','M','-','P','R','O','V','I','S','I','O','N','-','V','1'};
     auto bytes=[&](auto const& v){for(auto b:v)out[i++]=b;};
     auto u64=[&](std::uint64_t v){for(unsigned shift=64;shift;){shift-=8;out[i++]=static_cast<std::uint8_t>(v>>shift);}};
     auto const& c=p.credential;
-    bytes(domain);bytes(scope);u64(c.generation);bytes(c.key);bytes(c.epoch);bytes(p.server_pin);
+    bytes(provision_domain);bytes(scope);u64(c.generation);bytes(c.key);bytes(c.epoch);bytes(p.server_pin);
     u64(c.network.link);u64(c.network.address);u64(c.session);u64(c.expiry);
     out[i++]=static_cast<std::uint8_t>(c.lane);out[i++]=static_cast<std::uint8_t>(c.status);out[i++]=static_cast<std::uint8_t>(c.stop);
     return out;
@@ -126,6 +126,31 @@ bool PeerProvisionOwner::install(PeerProvision p,AuthSignature signature,std::ui
     auto next=checkpoint_;next.generation=c.generation;next.last_epoch=c.epoch;
     if(!advance(next))return false;
     issued_operation_=client_operation_=server_operation_=0;active_=p;return true;
+}
+bool PeerProvisionOwner::install_package(std::span<std::uint8_t const> data,std::uint64_t expected,
+    std::optional<NetworkTick> now,bool local) noexcept {
+    if(busy_||retired_||!local||data.size()!=ProvisionPackageBytes{}.size())return false;
+    // Fixed lengths are checked before reading; reject noncanonical booleans
+    // rather than normalizing them before signature verification.
+    if(!std::equal(provision_domain.begin(),provision_domain.end(),data.begin())||
+       !std::equal(checkpoint_.scope.begin(),checkpoint_.scope.end(),
+                   data.begin()+provision_domain.size()))return false;
+    std::size_t i=provision_domain.size()+checkpoint_.scope.size();
+    PeerProvision p{};AuthSignature signature{};
+    auto read=[&](auto& v){for(auto& byte:v)byte=data[i++];};
+    auto u64=[&](){std::uint64_t value{};for(unsigned j=0;j<8;++j)value=(value<<8U)|data[i++];return value;};
+    auto& credential=p.credential;
+    credential.generation=u64();read(credential.key);read(credential.epoch);read(p.server_pin);
+    credential.network.link=u64();credential.network.address=u64();credential.session=u64();credential.expiry=u64();
+    const auto lane=data[i++],status=data[i++],stop=data[i++];
+    if(lane!=static_cast<std::uint8_t>(TransportLane::http)||status>1||stop>1)return false;
+    credential.lane=TransportLane::http;credential.status=status==1;credential.stop=stop==1;
+    if(i!=ProvisionBytes{}.size())return false;
+    read(signature);
+    if(i!=data.size())return false;
+    // Both snapshots are complete before install invokes the journal.
+    // The existing typed path verifies the same canonical signed bytes.
+    return install(p,signature,expected,now,local);
 }
 bool PeerProvisionOwner::revoke(std::uint64_t expected,std::optional<NetworkTick> now,bool local) noexcept {
     if(busy_)return false;

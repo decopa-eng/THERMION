@@ -11,6 +11,9 @@ struct PeerProvision {
     constexpr bool operator==(PeerProvision const&) const noexcept=default;
 };
 using ProvisionBytes=std::array<std::uint8_t,187>;
+// Detached Ed25519 signature appended to the existing canonical transcript.
+// No new signing domain, private material, transport or storage authority.
+using ProvisionPackageBytes=std::array<std::uint8_t,ProvisionBytes{}.size()+candidate::AuthSignature{}.size()>;
 [[nodiscard]] ProvisionBytes encode_peer_provision(candidate::AuthKey const& scope,PeerProvision const&) noexcept;
 // Public replay checkpoint. Provider must supply a trusted, atomic,
 // rollback-resistant compare-and-replace operation. Never restore authority
@@ -101,6 +104,11 @@ public:
     PeerProvisionOwner(PeerProvisionOwner const&)=delete;
     PeerProvisionOwner& operator=(PeerProvisionOwner const&)=delete;
     [[nodiscard]] bool install(PeerProvision,candidate::AuthSignature,std::uint64_t expected,
+        std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
+    // Exact transcript || signature from an external provisioning process.
+    // Parse and snapshot before callbacks; same install authority and
+    // durable generation checks as the typed entry. No automatic approval.
+    [[nodiscard]] bool install_package(std::span<std::uint8_t const>,std::uint64_t expected,
         std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
     [[nodiscard]] bool revoke(std::uint64_t expected,std::optional<candidate::NetworkTick> now,bool local_approval) noexcept;
     [[nodiscard]] bool tick(std::optional<candidate::NetworkTick>) noexcept;

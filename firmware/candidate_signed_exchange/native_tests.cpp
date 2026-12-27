@@ -2527,13 +2527,42 @@ void peer_provision_tests(){
                 auto* live=restarted.authority();
                 if(!live)std::abort();
                 const auto writes=disk.stages;
-                check(!live->current()&&!live->install(record,sig,0,0,true)&&disk.stages==writes,
-                      "NVS restart refuses old signed grant without writing");
+                const auto package_for=[&](AuthKey const& scope_id,PeerProvision const& value){
+                    ProvisionPackageBytes package{};
+                    const auto transcript=encode_peer_provision(scope_id,value);
+                    const auto signature=sign_record(scope_id,value); // independent OpenSSL signer
+                    std::copy(transcript.begin(),transcript.end(),package.begin());
+                    std::copy(signature.begin(),signature.end(),package.begin()+transcript.size());
+                    return package;
+                };
+                const auto old=package_for(scope,record);
+                check(!live->current()&&!live->install_package(old,1,0,true)&&disk.stages==writes,
+                      "NVS restart refuses old signed package without writing");
                 auto rotated=record;
                 rotated.credential.generation=2;rotated.credential.epoch[0]^=0x55;
-                check(live->install(rotated,sign_record(scope,rotated),1,0,true)&&
+                const auto package=package_for(scope,rotated);
+                auto wrong_scope=scope;wrong_scope[0]^=1;
+                const auto foreign=package_for(wrong_scope,rotated);
+                auto bad_domain=package;bad_domain[0]^=1;
+                auto bad_lane=package;bad_lane[184]=255;
+                auto bad_flag=package;bad_flag[185]=2;
+                auto bad_signature=package;bad_signature.back()^=1;
+                std::array<std::uint8_t,ProvisionPackageBytes{}.size()+1> oversized{};
+                std::copy(package.begin(),package.end(),oversized.begin());
+                check(!live->install_package(std::span(package).first(package.size()-1),1,0,true)&&
+                      !live->install_package(oversized,1,0,true)&&
+                      !live->install_package(bad_domain,1,0,true)&&
+                      !live->install_package(foreign,1,0,true)&&
+                      !live->install_package(bad_lane,1,0,true)&&
+                      !live->install_package(bad_flag,1,0,true)&&
+                      !live->install_package(bad_signature,1,0,true)&&
+                      !live->install_package(package,1,0,false)&&
+                      !live->install_package(package,0,0,true)&&
+                      !live->current()&&disk.stages==writes,
+                      "signed package rejects malformed, foreign, unapproved or stale inputs without writes");
+                check(live->install_package(package,1,0,true)&&live->current()==rotated&&
                       restarted.checkpoint_generation(0)==2&&disk.stages==writes+1,
-                      "NVS restart admits only fresh signed generation");
+                      "NVS restart admits only fresh canonical signed package");
                 anchor.saved.reset();
                 check(!restarted.checkpoint_generation(0)&&!restarted.authority()&&
                       !live->current()&&disk.live==0,
