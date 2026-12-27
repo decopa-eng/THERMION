@@ -8,16 +8,16 @@ template<class T> pa::AdvisoryPatch<T> confirm(pa::AdvisoryPatch<T> const& old,p
     return old;
 }
 }
-NativeAdvisory ModesAdvisoryReader::recheck(NativeAdvisory const& cached,NetworkIdentity id,pa::PrinterSession expected,
+NativeAdvisory ModesAdvisoryReader::recheck(NativeAdvisory const& cached,NetworkIdentity id,TransportLane lane,pa::PrinterSession expected,
     std::optional<NetworkTick> now,NetworkTick age) const noexcept {
     auto live=source_.current(now);
     auto const& old=cached.observation;auto const& v=live.observation;
     if(!now||!age||!id.link||!id.address||id.link!=expected.link||cached.network!=id||live.network!=id||
-       old.identity!=expected||v.identity!=expected||!old.evaluated_at||*old.evaluated_at>*now||v.evaluated_at!=now)return {};
+       cached.lane!=lane||live.lane!=lane||old.identity!=expected||v.identity!=expected||!old.evaluated_at||*old.evaluated_at>*now||v.evaluated_at!=now)return {};
     pa::PrinterAdvisory result{expected,now,
         confirm(old.activity,v.activity,cached.revisions.activity,live.revisions.activity,*old.evaluated_at,*now,age),
         confirm(old.progress_permille,v.progress_permille,cached.revisions.progress,live.revisions.progress,*old.evaluated_at,*now,age),
         confirm(old.chamber_milli_c,v.chamber_milli_c,cached.revisions.chamber,live.revisions.chamber,*old.evaluated_at,*now,age)};
-    return {id,result,{result.activity?live.revisions.activity:0,result.progress_permille?live.revisions.progress:0,result.chamber_milli_c?live.revisions.chamber:0}};
+    return {id,lane,result,{result.activity?live.revisions.activity:0,result.progress_permille?live.revisions.progress:0,result.chamber_milli_c?live.revisions.chamber:0}};
 }
 }
