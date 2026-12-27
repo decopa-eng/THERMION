@@ -578,6 +578,16 @@ void signed_server_tests(){
               EVP_DigestVerify(ctx.get(),response->signature.data(),response->signature.size(),transcript->bytes.data(),transcript->size)==1,"independent OpenSSL verifies server signature");
     }
     check(!server.handle(proof,nonce,0),"same operation cannot sign twice");
+    // A valid status with a different operation must not reuse the old
+    // staged token or old signature, and remains independently verifiable.
+    ++t.operation;proof=sign({t,ApiOperation::status,0,5});
+    auto second_status=server.handle(proof,nonce,0);
+    check(second_status.has_value(),"fresh staged token and body after consumed status");
+    if(second_status){
+        SignedReplyVerifier verifier(server_pin,proof,nonce,20,10);
+        check(verifier.finish(std::span(second_status->response.bytes).first(second_status->response.size),
+              second_status->signature,true,11).has_value(),"fresh staged proof verifies");
+    }
     ++t.operation;proof=sign({t,ApiOperation::stop,modes.view().generation,5});
     auto malformed_proof=proof;malformed_proof.generation=0;
     check(!server.handle(malformed_proof,nonce,0)&&!modes.view().stop_asserted()&&server.public_key()==server_pin,
@@ -713,6 +723,8 @@ void client_lifecycle(){
         sizeof(ChallengeClient),sizeof(layout_evidence::PreviousChallengeClientLayout));
     std::printf("THERMION_SIGNED_INGRESS_BYTES %zu previous_layout %zu\n",
         sizeof(SignedApiIngress),sizeof(layout_evidence::PreviousSignedIngressLayout));
+    std::printf("THERMION_SIGNED_SERVER_BYTES %zu previous_layout %zu\n",
+        sizeof(SignedReplyServer),sizeof(layout_evidence::PreviousSignedServerLayout));
     constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
     constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
     constexpr NetworkIdentity id{1,1};

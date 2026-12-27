@@ -1,5 +1,6 @@
 #pragma once
 #include "challenge_client.hpp"
+#include "signed_reply_server.hpp"
 #include "thm/signed_api_ingress.hpp"
 
 namespace thm::qualification::layout_evidence {
@@ -34,6 +35,21 @@ struct PreviousSignedIngressLayout {
     RemoteStopOwner stop;
     NativeApiIngress ingress;
 };
+// Reconstructed Rev392 server layout, with the full staged SessionPayload.
+struct PreviousSignedServerLayout {
+    NetworkStatusPort network;
+    CredentialPort credentials;
+    PeerProvisionOwner* provision;
+    std::optional<ApiCredential> bound;
+    AuthKey public_key;
+    std::array<std::uint8_t,64> secret;
+    std::optional<SessionPayload> staged;
+    std::optional<NetworkTick> last_now;
+    std::uint64_t operation;
+    bool busy,ready,retired;
+    SignedApiIngress ingress;
+};
+static_assert(sizeof(SignedReplyServer)+128<=sizeof(PreviousSignedServerLayout));
 static_assert(sizeof(ChallengeClient)+sizeof(NetworkTick)<=sizeof(PreviousChallengeClientLayout));
 static_assert(sizeof(SignedApiIngress)+session_capacity<=sizeof(PreviousSignedIngressLayout));
 }

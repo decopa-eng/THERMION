@@ -1,7 +1,6 @@
 #include "signed_reply_server.hpp"
 #include "thm/api_wire.hpp"
 #include <sodium.h>
-#include <utility>
 namespace thm::qualification {
 using namespace candidate;
 namespace {
@@ -11,7 +10,12 @@ SessionReadPort SignedReplyServer::input() noexcept {
     return {this,[](void* p,SessionToken token,std::optional<NetworkTick> now) noexcept -> std::optional<SessionPayload>{
         auto& s=*static_cast<SignedReplyServer*>(p);
         if(!s.busy_||!s.staged_||s.staged_->token!=token||s.last_now_!=now)return {};
-        return std::exchange(s.staged_,std::nullopt);
+        std::optional<SessionPayload> payload(std::in_place);
+        payload->token=s.staged_->token;
+        payload->size=s.staged_->bytes.size();
+        for(std::size_t i=0;i<payload->size;++i)payload->bytes[i]=s.staged_->bytes[i];
+        s.staged_.reset(); // Single consumption before the reader returns.
+        return payload;
     }};
 }
 CredentialPort SignedReplyServer::scoped_credentials() const noexcept {
@@ -93,12 +97,11 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
        !token.operation||token.operation<=operation_)return {};
     operation_=token.operation;
     if(!nonzero_auth_bytes(nonce))return {};
-    // Construct the sole staged payload directly in owner storage. No
-    // temporary full SessionPayload; invalid input never reaches ingress.
+    // Store precisely the signed body, not the generic 256-byte capacity.
+    static_assert(api_wire_body_size==signed_api_request_size);
     staged_.emplace();
     staged_->token=token;
-    staged_->size=api_wire_body_size;
-    if(!write_web_ui_proof(std::span(staged_->bytes).first(api_wire_body_size),proof)){
+    if(!write_web_ui_proof(staged_->bytes,proof)){
         staged_.reset();return {};
     }
     auto reply=ingress_.handle(token,now);
