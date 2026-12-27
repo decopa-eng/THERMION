@@ -22,7 +22,7 @@ class ChallengeListener final {
     void retire() noexcept;
 public:
     ChallengeListener(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
-        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey const& seed) noexcept;
+        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed) noexcept;
     ~ChallengeListener();
     ChallengeListener(ChallengeListener const&)=delete;
     ChallengeListener& operator=(ChallengeListener const&)=delete;

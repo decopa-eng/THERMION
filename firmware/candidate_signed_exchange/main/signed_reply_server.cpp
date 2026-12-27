@@ -22,12 +22,16 @@ CredentialPort SignedReplyServer::scoped_credentials() const noexcept {
     }};
 }
 SignedReplyServer::SignedReplyServer(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,
-    thm::MockModes& m,NetworkTick ttl,AuthKey const& seed) noexcept:
+    thm::MockModes& m,NetworkTick ttl,AuthKey seed) noexcept:
     network_(n),credentials_(c),bound_(c.current()),ingress_(TransportLane::http,input(),n,scoped_credentials(),s,m,ttl){
     static_assert(crypto_sign_SECRETKEYBYTES==64&&crypto_sign_SEEDBYTES==32&&crypto_sign_PUBLICKEYBYTES==32);
-    if(!bound_||bound_->lane!=TransportLane::http||!bound_->generation||!nonzero_auth_bytes(seed)||
-       sodium_init()<0||crypto_sign_seed_keypair(public_.data(),secret_.data(),seed.data())!=0||
-       public_==bound_->key||crypto_core_ed25519_is_valid_point(public_.data())!=1){retire();return;}
+    // The value parameter was captured before any credential callback.
+    const bool derived=bound_&&bound_->lane==TransportLane::http&&bound_->generation&&
+       nonzero_auth_bytes(seed)&&sodium_init()>=0&&
+       crypto_sign_seed_keypair(public_.data(),secret_.data(),seed.data())==0&&
+       public_!=bound_->key&&crypto_core_ed25519_is_valid_point(public_.data())==1;
+    sodium_memzero(seed.data(),seed.size());
+    if(!derived){retire();return;}
     ready_=true;
 }
 void SignedReplyServer::retire() noexcept {

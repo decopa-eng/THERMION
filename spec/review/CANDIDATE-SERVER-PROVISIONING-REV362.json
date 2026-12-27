@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "revision": 362,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "cfc13ac44e4caed6bc334ad00f3775e663c9be1a",
+  "task": "INT-344-B",
+  "previous_verified": "spec/review/CANDIDATE-CHALLENGE-LISTENER-REV360-VERIFIED.json",
+  "previous_candidate": "spec/review/CANDIDATE-CLIENT-PROVISIONING-REV361.json",
+  "previous_ci": {
+    "run_id": 52092315424,
+    "observed": "All three jobs in progress before Rev362; not verified."
+  },
+  "finding": "Signer and listener seed references were read after credential-provider callbacks, including the outer listener callback.",
+  "change": "Capture seed by value at each constructor entry, explicitly erase each local parameter via sodium_memzero on all constructor return paths. Caller remains responsible for its original. No guarantee of erasure of compiler-generated copies.",
+  "regression": "Direct server input zeroing after snapshot with original pin verification, initial invalid seed substitution denial; listener input zeroing and existing actual signed TCP response, initial invalid seed substitution denial.",
+  "scope": "Isolated native and target-link candidate, no physical operation.",
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact native and target-link CI pending.",
+    "No trusted key provisioning, hardware RNG, TLS, persistent replay, actual target execution or independent/product admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

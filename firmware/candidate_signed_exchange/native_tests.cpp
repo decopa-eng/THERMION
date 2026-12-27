@@ -492,6 +492,27 @@ void signed_server_tests(){
      check(!invalid.public_key(),"client key reuse refused");}
     SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5,server_seed);
     check(server.public_key()==server_pin,"derived public key matches independent pin");
+    {
+        auto supplied=server_seed;
+        struct MutatingSeed {CredentialPort source;AuthKey* input;AuthKey replacement;};
+        MutatingSeed context{store.port(),&supplied,{}};
+        CredentialPort port{&context,[](void const* p) noexcept -> std::optional<ApiCredential>{
+            auto const& x=*static_cast<MutatingSeed const*>(p);
+            *x.input=x.replacement;return x.source.current();
+        }};
+        SignedReplyServer original(wifi.port(),port,status.port(),modes,5,supplied);
+        check(!nonzero_auth_bytes(supplied)&&original.public_key()==server_pin,"server seed captured before provider");
+        auto proof=sign({{L::http,id,1,1},ApiOperation::status,0,5});
+        auto reply=original.handle(proof,nonce,0);
+        check(reply.has_value(),"server snapshot signs actual response");
+        if(reply){
+            SignedReplyVerifier verify(server_pin,proof,nonce,20,10);
+            check(verify.finish(std::span(reply->response.bytes).first(reply->response.size),reply->signature,true,11).has_value(),"server snapshot verifies against original pin");
+        }
+        context.replacement=server_seed;
+        SignedReplyServer invalid(wifi.port(),port,status.port(),modes,5,supplied);
+        check(supplied==server_seed&&!invalid.public_key(),"provider cannot replace initially invalid server seed");
+    }
     SessionToken t{L::http,id,1,1};
     auto proof=sign({t,ApiOperation::status,0,5});
     auto response=server.handle(proof,nonce,0);
@@ -808,7 +829,21 @@ void challenge_listener_tests(){
     thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);check(status.capture(ev),"challenge listener capture");
     unsigned counter{};ChallengeEntropyPort source{&counter,[](void* p,ChallengeEntropy& out) noexcept{out.fill(static_cast<std::uint8_t>(++*static_cast<unsigned*>(p)));return true;}};
     ChallengeClient client(store.port(),pin,seed,source);ChallengeTcp tcp(client);
-    ChallengeListener listener(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+    auto supplied=server_seed;
+    struct MutatingSeed {CredentialPort source;AuthKey* input;AuthKey replacement;};
+    MutatingSeed context{store.port(),&supplied,{}};
+    CredentialPort port_source{&context,[](void const* p) noexcept -> std::optional<ApiCredential>{
+        auto const& x=*static_cast<MutatingSeed const*>(p);
+        *x.input=x.replacement;return x.source.current();
+    }};
+    ChallengeListener listener(wifi.port(),port_source,status.port(),modes,5,supplied);
+    check(!nonzero_auth_bytes(supplied),"listener provider changes caller seed");
+    {
+        context.replacement=server_seed;
+        ChallengeListener invalid(wifi.port(),port_source,status.port(),modes,5,supplied);
+        check(supplied==server_seed&&!invalid.open(9,0)&&!invalid.port(),"provider cannot replace initially invalid listener seed");
+        context.replacement={};
+    }
     SessionToken t{L::http,id,1,1};
     check(listener.open(9,0)&&listener.port()&&!listener.open(9,0),"challenge listener open once");
     if(!listener.port())std::abort();

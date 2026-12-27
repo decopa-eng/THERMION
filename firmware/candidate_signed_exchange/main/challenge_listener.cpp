@@ -1,6 +1,7 @@
 #include "challenge_listener.hpp"
 #include <cerrno>
 #include <fcntl.h>
+#include <sodium.h>
 #ifdef ESP_PLATFORM
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
@@ -21,8 +22,12 @@ CredentialPort ChallengeListener::scoped_credentials() const noexcept {
     }};
 }
 ChallengeListener::ChallengeListener(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,
-    thm::MockModes& m,NetworkTick ttl,AuthKey const& seed) noexcept:
-    network_(n),credentials_(c),bound_(c.current()),server_(n,scoped_credentials(),s,m,ttl,seed),transport_(server_){}
+    thm::MockModes& m,NetworkTick ttl,AuthKey seed) noexcept:
+    network_(n),credentials_(c),bound_(c.current()),server_(n,scoped_credentials(),s,m,ttl,seed),transport_(server_){
+    // The listener's own copy survives its first credential callback.
+    // The signer independently erases its copy; erase ours on every path.
+    sodium_memzero(seed.data(),seed.size());
+}
 ChallengeListener::~ChallengeListener(){retire();}
 void ChallengeListener::retire() noexcept {
     retired_=true;active_=false;port_=0;

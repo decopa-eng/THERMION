@@ -9,7 +9,8 @@ struct DetachedServerReply {
     candidate::AuthSignature signature{};
 };
 // Isolated serialized server composition. Takes a separately provisioned
-// seed by reference; caller owns and erases that seed. No raw signing port,
+// seed by value to isolate provider callbacks; erase the local copy after
+// derivation. Caller owns and erases the original. No raw signing port,
 // no key export, no actual transport or persistent storage. A mock STOP
 // result is not a physical acknowledgement. One lifetime per credential.
 class SignedReplyServer final {
@@ -29,7 +30,7 @@ class SignedReplyServer final {
     candidate::SignedApiIngress ingress_;
 public:
     SignedReplyServer(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
-        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey const& seed) noexcept;
+        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed) noexcept;
     ~SignedReplyServer();
     SignedReplyServer(SignedReplyServer const&)=delete;
     SignedReplyServer& operator=(SignedReplyServer const&)=delete;
