@@ -295,14 +295,53 @@ void listener_lifecycle(){
      LoopbackListener missing(n.port(),c.port(),{},m,5);
      check(!missing.open(9,0)&&!missing.port(),"no source readiness");}
     {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
-     check(n.submit({id,1,0,LinkPhase::addressed},0),"expiry setup");
+     check(n.submit({id,1,0,LinkPhase::addressed},0)&&c.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"expiry setup");
      LoopbackListener exp(n.port(),c.port(),{},m,5);
      check(exp.open(2,0)&&exp.accept_once({L::http,id,1,1},2,2)==A::retired&&!exp.port(),"idle exact expiry");}
     {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
-     check(n.submit({id,1,1,LinkPhase::addressed},1),"clock setup");
+     check(n.submit({id,1,1,LinkPhase::addressed},1)&&c.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"clock setup");
      LoopbackListener reg(n.port(),c.port(),{},m,5);
      check(reg.open(9,1)&&reg.step(0)==X::closed_without_reply&&!reg.port()&&!reg.open(9,2),"clock regression permanent");}
 }
+void listener_credential_lifetime(){
+    constexpr NetworkIdentity id{1,1};
+    constexpr SessionToken t{L::http,id,1,1};
+    auto fresh_epoch=epoch;fresh_epoch[0]^=0x40;
+    for(unsigned scenario=0;scenario<3;++scenario){
+        NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);ApiModeStatusOwner status(m,3);
+        check(n.submit({id,1,0,LinkPhase::addressed},0)&&c.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"rotation setup");
+        thm::ModeEvidence ev{0,7,true,true};auto ready=m.observe(ev);
+        check(m.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==thm::ModeResult::admitted_mock&&status.capture(ev),"rotation mode");
+        LoopbackListener listener(n.port(),c.port(),status.port(),m,5);
+        check(listener.open(9,0),"rotation listener");
+        LocalClient client(listener.port());
+        if(scenario==1)check(listener.accept_once(t,5,0)==A::accepted,"active before rotation");
+        if(scenario==2)check(c.revoke(1,true),"idle revoke");
+        else check(c.install({2,key,fresh_epoch,id,L::http,1,10,true,true},1,true),"replace listener credential");
+        if(scenario==1){
+            check(client.write(frame(sign({t,ApiOperation::stop,m.view().generation,5},2,fresh_epoch))),"replacement request");
+            check(listener.step(0)==X::closed_without_reply&&client.read().empty(),"active retirement");
+        }else{
+            // The queued connection must not enter the replacement authority.
+            check(listener.accept_once(t,5,0)==A::retired,"queued retirement");
+        }
+        check(!listener.port()&&!listener.open(9,0)&&!m.view().stop_asserted(),"permanent closure without STOP");
+    }
+    {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
+     check(n.submit({id,1,0,LinkPhase::addressed},0),"address only");
+     LoopbackListener listener(n.port(),c.port(),{},m,5);
+     check(!listener.open(9,0)&&!listener.port(),"missing credential forbids listener");}
+    {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
+     check(n.submit({id,1,0,LinkPhase::addressed},0)&&c.install({1,key,epoch,id,L::http,1,5,true,true},0,true),"short credential");
+     LoopbackListener listener(n.port(),c.port(),{},m,5);
+     check(!listener.open(6,0)&&!listener.port(),"listener cannot outlive credential");}
+    {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
+     check(n.submit({id,1,0,LinkPhase::addressed},0)&&c.install({1,key,epoch,id,L::http,1,5,true,true},0,true),"equal credential");
+     LoopbackListener listener(n.port(),c.port(),{},m,5);
+     check(listener.open(5,0),"equal expiry allowed");
+     check(listener.accept_once({L::http,id,2,1},4,0)==A::rejected,"wrong credential session");
+     check(listener.step(5)==X::closed_without_reply&&!listener.port(),"credential boundary closes");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

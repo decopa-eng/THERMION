@@ -13,16 +13,24 @@ using namespace candidate;
 namespace {
 struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
 }
+CredentialPort LoopbackListener::scoped_credentials() const noexcept {
+    return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
+        auto const& self=*static_cast<LoopbackListener const*>(p);
+        auto live=self.credentials_.current();
+        return self.bound_&&live==self.bound_?live:std::nullopt;
+    }};
+}
 LoopbackListener::LoopbackListener(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,
-    thm::MockModes& m,NetworkTick ttl) noexcept:network_(n),exchange_(n,c,s,m,ttl){}
+    thm::MockModes& m,NetworkTick ttl) noexcept:network_(n),credentials_(c),exchange_(n,scoped_credentials(),s,m,ttl){}
 LoopbackListener::~LoopbackListener(){retire();}
 void LoopbackListener::retire() noexcept {
-    retired_=true;active_=false;port_=0;identity_.reset();
+    retired_=true;active_=false;port_=0;identity_.reset();bound_.reset();
     listener_.reset();(void)exchange_.cancel();
 }
 bool LoopbackListener::live(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
-    if(!now||(last_now_&&*now<*last_now_)||!identity_||*now>=expiry_||
+    if(!now||(last_now_&&*now<*last_now_)||!identity_||!bound_||*now>=expiry_||*now>=bound_->expiry||
+       credentials_.current()!=bound_||
        addressed_identity(network_.current(now),now)!=identity_){
         retire();return false;
     }
@@ -34,7 +42,10 @@ bool LoopbackListener::open(NetworkTick expiry,std::optional<NetworkTick> now) n
     if(!now||expiry<=*now){retire();return false;}
     identity_=addressed_identity(network_.current(now),now);
     expiry_=expiry;last_now_=now;
-    if(!identity_){retire();return false;}
+    bound_=credentials_.current();
+    if(!identity_||!bound_||!bound_->generation||!bound_->session||bound_->network!=identity_||
+       bound_->lane!=TransportLane::http||!nonzero_auth_bytes(bound_->key)||!nonzero_auth_bytes(bound_->epoch)||
+       (!bound_->status&&!bound_->stop)||expiry>bound_->expiry){retire();return false;}
     listener_.fd_=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
     if(!listener_.valid()){retire();return false;}
     auto fd=listener_.fd_;
@@ -56,7 +67,7 @@ LocalAccept LoopbackListener::accept_once(SessionToken t,NetworkTick expiry,std:
     if(busy_)return LocalAccept::rejected;
     Busy b(busy_);
     if(!opened_||!live(now))return LocalAccept::retired;
-    if(active_||t.network!=identity_||t.lane!=TransportLane::http||!t.session||!t.operation||
+    if(active_||t.network!=identity_||t.lane!=TransportLane::http||t.session!=bound_->session||!t.operation||
        expiry<=*now||expiry>expiry_)return LocalAccept::rejected;
     auto fd=accept(listener_.fd_,nullptr,nullptr);
     if(fd<0){

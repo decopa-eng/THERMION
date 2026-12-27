@@ -7,6 +7,8 @@ namespace thm::qualification {
 enum class LocalAccept : std::uint8_t { pending, accepted, rejected, retired };
 class LoopbackListener final {
     candidate::NetworkStatusPort network_;
+    candidate::CredentialPort credentials_;
+    std::optional<candidate::ApiCredential> bound_{};
     OwnedLoopbackExchange exchange_;
     OwnedStream listener_{};
     std::optional<candidate::NetworkIdentity> identity_{};
@@ -14,6 +16,7 @@ class LoopbackListener final {
     candidate::NetworkTick expiry_{};
     bool opened_{},active_{},retired_{},busy_{};
     std::uint16_t port_{};
+    [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;
     [[nodiscard]] bool live(std::optional<candidate::NetworkTick>) noexcept;
     void retire() noexcept;
 public:
