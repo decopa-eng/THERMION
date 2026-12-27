@@ -49,7 +49,7 @@ SignedReplyServer::SignedReplyServer(NetworkStatusPort n,PeerProvisionOwner& own
     if(!bound_||!owner.matches_pair(*bound_,public_))retire();
 }
 void SignedReplyServer::retire() noexcept {
-    ready_=false;retired_=true;staged_=nullptr;bound_.reset();
+    ready_=false;retired_=true;staged_=nullptr;accepted_operation_=0;bound_.reset();
     sodium_memzero(secret_.data(),secret_.size());
 }
 SignedReplyServer::~SignedReplyServer(){retire();}
@@ -108,8 +108,11 @@ std::optional<DetachedServerReply> SignedReplyServer::handle_snapshot(SignedApiP
     if(token.network!=bound_->network||token.lane!=TransportLane::http||token.session!=bound_->session||
        !token.operation||token.operation<=operation_)return {};
     if(provision_){
-        if(proof.generation!=bound_->generation||proof.epoch!=bound_->epoch||
-           !provision_->consume_operation(*bound_,token.operation,false))return {};
+        if(proof.generation!=bound_->generation||proof.epoch!=bound_->epoch)return {};
+        const auto accepted=std::exchange(accepted_operation_,0);
+        if(accepted){
+            if(accepted!=token.operation||!provision_->accepted_operation_current(*bound_,accepted))return {};
+        }else if(!provision_->consume_operation(*bound_,token.operation,false))return {};
     }
     operation_=token.operation;
     if(!nonzero_auth_bytes(nonce))return {};

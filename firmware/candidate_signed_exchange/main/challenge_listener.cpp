@@ -99,8 +99,15 @@ ChallengeAccept ChallengeListener::accept_snapshot(SessionToken t,NetworkTick de
     // An accepted connection burns the reservation even if its frame is bad,
     // times out or transport cannot take ownership. Polls without accept do not.
     watermark_=t.operation;
+    if(provision_){
+        // No provider callback since the eligibility check and accept.
+        // Burn the shared operation before another peer can accept it.
+        if(!provision_->consume_operation(*bound_,t.operation,false)){retire();return ChallengeAccept::retired;}
+        server_.accepted_operation_=t.operation;
+    }
     if(!live(now))return ChallengeAccept::retired;
     if(!transport_.begin_server(static_cast<OwnedStream&&>(incoming),t,deadline,now)){
+        server_.accepted_operation_=0;
         if(!server_.public_key()){retire();return ChallengeAccept::retired;}
         return ChallengeAccept::rejected;
     }
@@ -114,7 +121,9 @@ ChallengeTcpResult ChallengeListener::step(std::optional<NetworkTick> now) noexc
 ChallengeTcpResult ChallengeListener::step_active(std::optional<NetworkTick> now) noexcept {
     if(!opened_||!live(now)||!active_)return {};
     auto result=transport_.step(now);
-    if(result.progress!=ChallengeTcpProgress::pending)active_=false;
+    if(result.progress!=ChallengeTcpProgress::pending){
+        active_=false;server_.accepted_operation_=0;
+    }
     if(!server_.public_key())retire();
     return result;
 }

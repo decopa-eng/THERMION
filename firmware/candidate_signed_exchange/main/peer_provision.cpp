@@ -158,6 +158,10 @@ bool PeerProvisionOwner::consume_operation(ApiCredential const& credential,std::
     (client?client_operation_:server_operation_)=operation;
     return true;
 }
+bool PeerProvisionOwner::accepted_operation_current(ApiCredential const& credential,std::uint64_t operation) const noexcept {
+    return !busy_&&!retired_&&active_&&active_->credential==credential&&
+        operation&&operation==server_operation_;
+}
 std::optional<ApiCredential> PeerProvisionOwner::checked_at(std::optional<NetworkTick> now) noexcept {
     if(busy_)return {};
     Busy busy(busy_);

@@ -27,6 +27,9 @@ class SignedReplyServer final {
     candidate::SignedApiProof const* staged_{};
     std::optional<candidate::NetworkTick> last_now_{};
     std::uint64_t operation_{};
+    // Private one-shot grant from this signer's owning listener. Shared
+    // consumption occurs at actual accept, not at reserve or empty poll.
+    std::uint64_t accepted_operation_{};
     bool busy_{},ready_{},retired_{};
     [[nodiscard]] candidate::SessionReadPort input() noexcept;
     [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;

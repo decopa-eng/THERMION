@@ -60,6 +60,9 @@ class PeerProvisionOwner final {
     // read, with no intervening provider callback. Not a network grant.
     [[nodiscard]] bool operation_available(candidate::ApiCredential const&,std::uint64_t,bool client) const noexcept;
     [[nodiscard]] bool consume_operation(candidate::ApiCredential const&,std::uint64_t,bool client) noexcept;
+    // A listener may dispatch only its own already consumed accept grant,
+    // and only until a newer shared server operation supersedes it.
+    [[nodiscard]] bool accepted_operation_current(candidate::ApiCredential const&,std::uint64_t) const noexcept;
     // Passive construction snapshots only, not live authority. The peers
     // independently use checked_port() and confirm the complete bound pair
     // after construction-time provider callbacks.

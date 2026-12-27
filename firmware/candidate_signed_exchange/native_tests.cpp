@@ -1438,6 +1438,82 @@ void peer_provision_tests(){
         check(issuer.revoke(2,0,true)&&!issuer.issue_local_request(ApiOperation::status,0,5,0,true),
               "revoked issuer refuses");
     }
+    {
+        // Independent authority and clocks: abandon one accepted operation
+        // and supersede another while two listeners have active sockets.
+        PeerProvisionOwner authority(root,scope);
+        NetworkStatusOwner local_wifi(20);thm::MockModes local_modes(7);
+        ApiModeStatusOwner local_status(local_modes,3);PlatformEntropy local_entropy;
+        check(authority.install(record,sig,0,0,true)&&
+              local_wifi.submit({id,1,0,LinkPhase::addressed},0),"accepted operation fixture");
+        thm::ModeEvidence ev{0,7,true,true};(void)local_modes.observe(ev);
+        check(local_status.capture(ev),"accepted operation status fixture");
+        ChallengeClient client(authority,seed,local_entropy.port());
+        auto first=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        check(first.has_value(),"accepted abandon request issued");
+        if(!first)std::abort();
+        auto first_wire=client.begin(*first,110,100);
+        check(first_wire.has_value()&&client.cancel(100),"accepted abandon request signed");
+        if(!first_wire)std::abort();
+        {
+            ChallengeListener abandoned(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
+            check(abandoned.open(9,0)&&abandoned.reserve(first->token,5,0)&&
+                  abandoned.poll_reserved(0).progress==ChallengeTcpProgress::pending,
+                  "empty poll leaves reservation available for actual accept");
+            if(!abandoned.port())std::abort();
+            LocalClient peer(abandoned.port());
+            check(abandoned.poll_reserved(0).progress==ChallengeTcpProgress::pending,"reserved socket accepted");
+            // Another listener must refuse the token before the first
+            // connection has sent any bytes, not just after dispatch.
+            ChallengeListener parallel(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
+            check(parallel.open(9,0)&&!parallel.reserve(first->token,5,0)&&
+                  parallel.accept_once(first->token,5,0)==ChallengeAccept::rejected,
+                  "parallel listener refuses already accepted operation");
+            abandoned.stop();
+            check(peer.closed_without_data(),"abandoned accepted socket closes without response");
+        }
+        {
+            ChallengeListener recreated(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
+            SignedReplyServer direct(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
+            check(recreated.open(9,0)&&!recreated.reserve(first->token,5,0)&&
+                  !direct.handle_wire(first->token,*first_wire,true,0),
+                  "accepted undispatched operation cannot replay after recreation");
+        }
+        auto second=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        auto third=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        if(!second||!third)std::abort();
+        auto second_wire=client.begin(*second,110,100);
+        check(second_wire.has_value()&&client.cancel(100),"older overlapping request signed");
+        auto third_wire=client.begin(*third,110,100);
+        check(third_wire.has_value(),"newer overlapping request signed");
+        if(!second_wire||!third_wire)std::abort();
+        ChallengeListener older(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
+        ChallengeListener newer(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
+        check(older.open(9,0)&&newer.open(9,0),"two independent listeners open");
+        if(!older.port()||!newer.port())std::abort();
+        LocalClient old_peer(older.port());LocalClient new_peer(newer.port());
+        check(older.accept_once(second->token,5,0)==ChallengeAccept::accepted&&
+              newer.accept_once(third->token,5,0)==ChallengeAccept::accepted,"new accept supersedes previous grant");
+        const auto bytes=[](ChallengeRequestBytes const& x){
+            return std::string_view(reinterpret_cast<char const*>(x.data()),x.size());
+        };
+        check(old_peer.write(bytes(*second_wire))&&new_peer.write(bytes(*third_wire)),"overlapping frames sent");
+        auto pump=[](ChallengeListener& listener){
+            auto result=ChallengeTcpProgress::pending;
+            for(unsigned i=0;i<200&&result==ChallengeTcpProgress::pending;++i){
+                result=listener.step(0).progress;
+                if(result==ChallengeTcpProgress::pending)usleep(1000);
+            }
+            return result;
+        };
+        check(pump(older)==ChallengeTcpProgress::refused&&old_peer.closed_without_data(),
+              "superseded accept grant cannot dispatch");
+        check(pump(newer)==ChallengeTcpProgress::sent,"current accept grant dispatches once");
+        auto response=new_peer.read();
+        check(client.finish(std::span(reinterpret_cast<std::uint8_t const*>(response.data()),response.size()),true,101).has_value(),
+              "current accepted signed reply verified");
+        check(!newer.reserve(third->token,5,0),"successful grant cannot be reused");
+    }
     PeerProvisionOwner owner(root,scope);
     check(!owner.install(record,sig,0,0,false)&&!owner.current(),"local approval required");
     auto other_scope=scope;other_scope[0]^=1;
