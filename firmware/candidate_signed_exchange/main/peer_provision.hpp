@@ -1,5 +1,6 @@
 #pragma once
 #include "thm/api_credentials.hpp"
+#include <span>
 namespace thm::qualification {
 // Public-only signed configuration. Scope is a separately provisioned,
 // deployment-specific identifier. No private key, storage or enrollment UI.
@@ -19,6 +20,11 @@ struct ProvisionCheckpoint {
     candidate::AuthEpoch last_epoch{};
     constexpr bool operator==(ProvisionCheckpoint const&) const noexcept=default;
 };
+// Canonical public checkpoint: 112 data bytes and SHA-256 corruption
+// checksum. The checksum is not authentication or rollback resistance.
+using CheckpointBytes=std::array<std::uint8_t,144>;
+[[nodiscard]] CheckpointBytes encode_checkpoint(ProvisionCheckpoint const&) noexcept;
+[[nodiscard]] std::optional<ProvisionCheckpoint> decode_checkpoint(std::span<std::uint8_t const>) noexcept;
 struct ProvisionCheckpointPort {
     void* context{};
     std::optional<ProvisionCheckpoint> (*load)(void*) noexcept{};

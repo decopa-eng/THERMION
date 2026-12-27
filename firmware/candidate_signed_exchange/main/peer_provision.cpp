@@ -17,6 +17,35 @@ ProvisionBytes encode_peer_provision(AuthKey const& scope,PeerProvision const& p
     out[i++]=static_cast<std::uint8_t>(c.lane);out[i++]=static_cast<std::uint8_t>(c.status);out[i++]=static_cast<std::uint8_t>(c.stop);
     return out;
 }
+namespace {
+constexpr std::array<std::uint8_t,8> checkpoint_magic{'T','H','M','C','P','0','0','1'};
+constexpr std::size_t checkpoint_payload=112;
+}
+CheckpointBytes encode_checkpoint(ProvisionCheckpoint const& p) noexcept {
+    CheckpointBytes out{};std::size_t i{};
+    auto append=[&](auto const& v){for(auto b:v)out[i++]=b;};
+    append(checkpoint_magic);append(p.root);append(p.scope);
+    for(unsigned shift=64;shift;){shift-=8;out[i++]=static_cast<std::uint8_t>(p.generation>>shift);}
+    append(p.last_epoch);
+    static_assert(checkpoint_payload+crypto_hash_sha256_BYTES==CheckpointBytes{}.size());
+    crypto_hash_sha256(out.data()+checkpoint_payload,out.data(),checkpoint_payload);
+    return out;
+}
+std::optional<ProvisionCheckpoint> decode_checkpoint(std::span<std::uint8_t const> data) noexcept {
+    if(data.size()!=CheckpointBytes{}.size())return {};
+    for(std::size_t i=0;i<checkpoint_magic.size();++i)if(data[i]!=checkpoint_magic[i])return {};
+    std::array<std::uint8_t,crypto_hash_sha256_BYTES> digest{};
+    crypto_hash_sha256(digest.data(),data.data(),checkpoint_payload);
+    if(sodium_memcmp(digest.data(),data.data()+checkpoint_payload,digest.size())!=0)return {};
+    ProvisionCheckpoint out{};std::size_t i=checkpoint_magic.size();
+    auto read=[&](auto& v){for(auto& b:v)b=data[i++];};
+    read(out.root);read(out.scope);
+    for(unsigned j=0;j<8;++j)out.generation=(out.generation<<8U)|data[i++];
+    read(out.last_epoch);
+    if(!nonzero_auth_bytes(out.scope)||crypto_core_ed25519_is_valid_point(out.root.data())!=1||
+       (!out.generation&&nonzero_auth_bytes(out.last_epoch)))return {};
+    return out;
+}
 PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope) noexcept:root_(root),scope_(scope),checkpoint_{root,scope,0,{}}{
     retired_=sodium_init()<0||crypto_core_ed25519_is_valid_point(root_.data())!=1||!nonzero_auth_bytes(scope_);
 }
@@ -49,6 +78,9 @@ bool PeerProvisionOwner::observe(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
     if(!now||(last_&&*now<*last_)){retire();return false;}
     last_=now;
+    // Detect deletion or replacement by another storage user before any
+    // authorized transition. Caller must tick in its serialized dispatch loop.
+    if(journaled_&&journal_.load(journal_.context)!=checkpoint_){retire();return false;}
     if(active_&&*now>=active_->credential.expiry)active_.reset();
     return true;
 }

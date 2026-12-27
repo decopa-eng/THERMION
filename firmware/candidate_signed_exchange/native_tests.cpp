@@ -9,6 +9,7 @@
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
 #include "peer_provision.hpp"
+#include "host_checkpoint_file.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -1061,6 +1062,37 @@ void peer_provision_tests(){
         check(lease.install(reuse,sign_record(scope,reuse),1,10,true)&&lease.revoke(2,11,true),"new epoch after expiry and revoke");
         reuse.credential.generation=4;
         check(!lease.install(reuse,sign_record(scope,reuse),3,11,true),"revoked epoch cannot immediately return");
+    }
+    {
+        ProvisionCheckpoint initial{root,scope,0,{}};
+        auto bytes=encode_checkpoint(initial);
+        check(decode_checkpoint(bytes)==initial,"canonical checkpoint round trip");
+        for(std::size_t i=0;i<bytes.size();++i){
+            auto corrupt=bytes;corrupt[i]^=1;
+            check(!decode_checkpoint(corrupt),"single byte checkpoint corruption");
+            check(!decode_checkpoint(std::span(bytes).first(i)),"checkpoint truncation");
+        }
+        char dir[]="/tmp/thm-checkpoint-XXXXXX";
+        if(!mkdtemp(dir))std::abort();
+        int fd=open(dir,O_RDONLY|O_DIRECTORY|O_CLOEXEC);if(fd<0)std::abort();
+        {
+            HostCheckpointFile file(fd);
+            check(!file.load()&&file.initialize(initial)&&!file.initialize(initial),"explicit file initialization only once");
+            PeerProvisionOwner first(root,scope,file.test_port());
+            check(first.install(record,sig,0,0,true)&&file.load()->generation==1,"actual file install and durable readback");
+            check(first.revoke(1,1,true)&&file.load()->generation==2,"actual file revoke");
+        }
+        {
+            HostCheckpointFile file(fd);
+            PeerProvisionOwner restarted(root,scope,file.test_port());
+            check(!restarted.current()&&!restarted.install(record,sig,0,0,true),"actual file reopen denies old generation");
+            auto fresh=record;fresh.credential.generation=3;fresh.credential.epoch[0]=9;
+            check(restarted.install(fresh,sign_record(scope,fresh),2,0,true),"actual file fresh generation");
+            check(unlinkat(fd,"checkpoint.bin",0)==0&&!restarted.tick(1)&&!restarted.current(),"deleted live checkpoint retires");
+            check(symlinkat("/dev/null",fd,"checkpoint.bin")==0&&!file.load(),"symlink checkpoint denied");
+            check(unlinkat(fd,"checkpoint.bin",0)==0,"fixture symlink cleanup");
+        }
+        check(close(fd)==0&&rmdir(dir)==0,"native checkpoint fixture cleanup");
     }
     struct Journal {
         std::optional<ProvisionCheckpoint> saved;
