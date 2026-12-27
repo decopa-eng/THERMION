@@ -20,6 +20,6 @@ target_include_directories(thm_signed_http_socket PUBLIC "${CAND}/thm_api/includ
 target_link_libraries(thm_signed_http_socket PUBLIC thm_candidate_signed_api thm_api_wire_input)
 find_package(OpenSSL 3.0 REQUIRED COMPONENTS Crypto)
 add_executable(thm_signed_http_socket_tests ../tests/signed_http_socket_tests.cpp)
-target_link_libraries(thm_signed_http_socket_tests PRIVATE thm_signed_http_socket thm_candidate_credentials thm_native_api_status thm_candidate_wifi OpenSSL::Crypto)
+target_link_libraries(thm_signed_http_socket_tests PRIVATE thm_signed_http_socket thm_candidate_credentials thm_native_api_status thm_candidate_wifi thm_web_ui_proof OpenSSL::Crypto)
 add_test(NAME software_signed_http_socket COMMAND thm_signed_http_socket_tests)
 set_tests_properties(software_signed_http_socket PROPERTIES TIMEOUT 15)
