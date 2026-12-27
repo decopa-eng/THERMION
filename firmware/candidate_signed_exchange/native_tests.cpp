@@ -10,6 +10,7 @@
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
 #include "platform_clock.hpp"
+#include "station_network_events.hpp"
 #include "peer_provision.hpp"
 #include "host_checkpoint_file.hpp"
 #include "blob_checkpoint.hpp"
@@ -1552,10 +1553,16 @@ void peer_provision_tests(){
             if(!now||!expiry)std::abort();
             auto clocked=record;clocked.credential.expiry=*expiry;
             PeerProvisionOwner clocked_issuer(root,scope);
-            NetworkStatusOwner clocked_wifi(10000000);thm::MockModes clocked_modes(7);
+            StationNetworkEvents clocked_wifi(10000000);thm::MockModes clocked_modes(7);
             ApiModeStatusOwner clocked_status(clocked_modes,10000000);
-            check(clocked_issuer.install(clocked,sign_record(scope,clocked),0,now,true)&&
-                  clocked_wifi.submit({id,1,*now,LinkPhase::addressed},now),"platform clock owners share epoch");
+            check(!clocked_wifi.consume(StationEvent::ipv4_ready,now)&&
+                  !addressed_identity(clocked_wifi.port().current(now),now)&&
+                  clocked_wifi.consume(StationEvent::associated,now)&&
+                  !addressed_identity(clocked_wifi.port().current(now),now)&&
+                  clocked_wifi.consume(StationEvent::ipv4_ready,now)&&
+                  addressed_identity(clocked_wifi.port().current(now),now)==id&&
+                  clocked_issuer.install(clocked,sign_record(scope,clocked),0,now,true),
+                  "ordered station events establish platform-clock identity");
             thm::ModeEvidence ev{*now,7,true,true};(void)clocked_modes.observe(ev);
             check(clocked_status.capture(ev),"platform clock status captured");
             struct RuntimeLease {std::uint64_t generation{};unsigned reads{};};
@@ -1622,6 +1629,29 @@ void peer_provision_tests(){
                   !revoked.begin_for(ApiOperation::status,0,1000000,true)&&
                   !clocked_issuer.issue_bound_request(ApiOperation::status,0,*expiry,tick,true),
                   "idle revocation retires platform-clock runtime");
+            // New authority and runtime before real provider loss; a
+            // disconnected station must not resurrect from late IP events.
+            auto rotated=clocked;rotated.credential.generation=3;
+            rotated.credential.epoch[0]^=0x33;
+            tick=platform_monotonic_tick();
+            check(clocked_issuer.install(rotated,sign_record(scope,rotated),2,tick,true),
+                  "station loss fresh signed authority");
+            PlatformIssuedRuntime network_loss(clocked_issuer,clocked_wifi.port(),clocked_status.port(),
+                clocked_modes,10000000,seed,server_seed,lease_port);
+            check(network_loss.open_until(*expiry),"station loss runtime open");
+            tick=platform_monotonic_tick();
+            check(clocked_wifi.consume(StationEvent::disconnected,tick)&&
+                  !network_loss.poll_idle()&&!network_loss.running()&&
+                  !clocked_wifi.consume(StationEvent::ipv4_ready,platform_monotonic_tick()),
+                  "station disconnect retires runtime and refuses late IP");
+            tick=platform_monotonic_tick();
+            check(clocked_wifi.consume(StationEvent::associated,tick)&&
+                  clocked_wifi.consume(StationEvent::ipv4_ready,tick)&&
+                  addressed_identity(clocked_wifi.port().current(tick),tick)==NetworkIdentity{2,1},
+                  "reassociation creates a new logical identity");
+            check(!clocked_wifi.consume(StationEvent::stream_lost,tick)&&
+                  !clocked_wifi.port().current(tick)&&!clocked_wifi.consume(StationEvent::associated,tick),
+                  "lost event stream terminally denies network authority");
         }
     }
     {

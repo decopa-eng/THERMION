@@ -10,6 +10,7 @@
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
 #include "platform_clock.hpp"
+#include "station_network_events.hpp"
 #include "peer_provision.hpp"
 #include "blob_checkpoint.hpp"
 #include "thm/network_status_owner.hpp"
@@ -89,6 +90,8 @@ using namespace thm::qualification;
         // qualification image is not executed by CI.
         auto tick=platform_monotonic_tick();
         if(!platform_deadline(tick,1000000))return 21;
+        SdkStationEvents station(nullptr,1000000);
+        if(station.consume(IP_EVENT,IP_EVENT_STA_GOT_IP,nullptr,tick)||station.port().current(tick))return 22;
         // Link fixture intentionally never grants a physical entropy lease.
         PlatformEntropy entropy;
         auto entropy_port=entropy.port();ChallengeEntropy sample{};
