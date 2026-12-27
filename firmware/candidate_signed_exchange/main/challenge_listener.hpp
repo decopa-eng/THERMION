@@ -9,6 +9,7 @@ class ChallengeListener final {
     candidate::NetworkStatusPort network_;
     candidate::CredentialPort credentials_;
     std::optional<candidate::ApiCredential> bound_;
+    bool opened_{},active_{},retired_{},busy_{};
     SignedReplyServer server_;
     ChallengeTcp transport_;
     OwnedStream listener_{};
@@ -16,7 +17,6 @@ class ChallengeListener final {
     candidate::NetworkTick expiry_{};
     std::uint64_t watermark_{};
     std::uint16_t port_{};
-    bool opened_{},active_{},retired_{},busy_{};
     [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;
     [[nodiscard]] bool live(std::optional<candidate::NetworkTick>) noexcept;
     void retire() noexcept;

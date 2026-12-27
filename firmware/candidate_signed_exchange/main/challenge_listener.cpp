@@ -22,7 +22,7 @@ CredentialPort ChallengeListener::scoped_credentials() const noexcept {
 }
 ChallengeListener::ChallengeListener(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,
     thm::MockModes& m,NetworkTick ttl,AuthKey const& seed) noexcept:
-    network_(n),credentials_(c),bound_(c.current()),server_(n,scoped_credentials(),s,m,ttl),transport_(server_){}
+    network_(n),credentials_(c),bound_(c.current()),server_(n,scoped_credentials(),s,m,ttl,seed),transport_(server_){}
 ChallengeListener::~ChallengeListener(){retire();}
 void ChallengeListener::retire() noexcept {
     retired_=true;active_=false;port_=0;
