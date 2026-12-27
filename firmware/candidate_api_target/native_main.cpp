@@ -61,6 +61,16 @@ void socket_tests(){
         if(frame)check(frame->size==122&&frame->token==token&&frame->bytes[0]==2,"unverified V2 bytes");
         check(!in.take_unverified(0)&&in.step(0)==Q::retired,"one use");
     }
+    { // A datagram zero-length receive must never be treated as stream EOF.
+        int fds[2]{};if(socketpair(AF_UNIX,SOCK_DGRAM,0,fds))std::abort();
+        NetworkStatusOwner wifi(20);check(wifi.submit({id,1,0,LinkPhase::addressed},0),"network");
+        ApiEofSocketIngress in(wifi.port(),fds[0],token,5);
+        check(in.step(0)==Q::retired&&!in.take_unverified(0),"datagram refused");
+        close(fds[0]);close(fds[1]);
+        int unconnected=socket(AF_INET,SOCK_STREAM,0);if(unconnected<0)std::abort();
+        ApiEofSocketIngress other(wifi.port(),unconnected,token,5);
+        check(other.step(0)==Q::retired&&!other.take_unverified(0),"unconnected refused");close(unconnected);
+    }
     // Ready frame is not allowed to survive an identity change before take.
     Pair p;NetworkStatusOwner wifi(20);check(wifi.submit({id,1,0,LinkPhase::addressed},0),"network");
     ApiEofSocketIngress in(wifi.port(),p.fd[0],token,5);

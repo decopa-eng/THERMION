@@ -19,6 +19,10 @@ ApiSocketProgress ApiEofSocketIngress::step(std::optional<NetworkTick> now) noex
        addressed_identity(network_.current(now),now)!=token_.network)return retire();
     last_now_=now;
     if(!started_){
+        int type{};socklen_t type_len=sizeof(type);
+        sockaddr_storage peer{};socklen_t peer_len=sizeof(peer);
+        if(getsockopt(fd_,SOL_SOCKET,SO_TYPE,&type,&type_len)!=0||type_len!=sizeof(type)||type!=SOCK_STREAM||
+           getpeername(fd_,reinterpret_cast<sockaddr*>(&peer),&peer_len)!=0||!peer_len)return retire();
         if(session_.begin(token_.network,token_.session,expiry_,now)!=SessionResult::accepted)return retire();
         started_=true;
     }
@@ -43,7 +47,9 @@ std::optional<SessionPayload> ApiEofSocketIngress::take_unverified(std::optional
     if(!ready_)return {};
     ready_=false;
     if(!now||*now>=expiry_||(last_now_&&*now<*last_now_)||
-       addressed_identity(network_.current(now),now)!=token_.network)return {};
+       addressed_identity(network_.current(now),now)!=token_.network){
+        (void)session_.cancel(token_,now);return {};
+    }
     auto result=wire_.read(token_,now);
     auto notification=session_.notify(token_,result.has_value(),now);
     if(!result||notification!=SessionResult::notified)return {};
