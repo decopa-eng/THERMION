@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "revision": 348,
+  "status": "CORRECTED_SIGNED_SODIUM_CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "55dbf7248d46d289b25a86011be73bb2d56dfa03",
+  "candidate_commit": "9c58a692bb4b50a1165c5f1e90caf0ae354eaee7",
+  "previous_verified_receipt": "spec/review/CANDIDATE-SODIUM-REV347-VERIFIED.json",
+  "previous_continuity_workflows": {
+    "successful": 3,
+    "total": 3,
+    "runs": [
+      52059346683,
+      52059346725,
+      52059346664
+    ]
+  },
+  "new_source_blobs": {
+    ".github/workflows/software-signed-sodium-target.yml": "ea70fe1cfa6fd852dc9b69b68c67e6462cb56405",
+    "firmware/candidate_signed_target/CMakeLists.txt": "ac6fa5667d5d3cfe187e19161c8cd6a915463d11",
+    "firmware/candidate_signed_target/README.md": "24c0f9ee6c2b8ead3641a2fe0f57d7bfe26ef25a",
+    "firmware/candidate_signed_target/audit_link.py": "5477fe68d00ed3d25dd182b7848130c7866852c8",
+    "firmware/candidate_signed_target/check_policy.py": "7382d4eee83dbb0d06cfa1b46000a50298f8d15b",
+    "firmware/candidate_signed_target/main/CMakeLists.txt": "572d66eb088a526a0a656c75be33ac22933b5229",
+    "firmware/candidate_signed_target/main/entry.cpp": "78a8f0185b8d56f4a33bbe2be2108bfb54b4fe17",
+    "firmware/candidate_signed_target/main/fixture.cpp": "6c815f5e1657773718f9c6cc36f8a20990524448",
+    "firmware/candidate_signed_target/main/idf_component.yml": "046bc22bc26c043b4fb26e2aeb21c6ca3edf1e88",
+    "firmware/candidate_signed_target/main/sodium_signature_grant.cpp": "237a892efadc300ad0a128e57869fb0a315b5e8f",
+    "firmware/candidate_signed_target/native_main.cpp": "72a3e86696239a9274a0cbcf667ddc0d63b0d929",
+    "firmware/candidate_signed_target/sdkconfig.defaults": "ff5526652ec9e051198c1c22ca51f592c9d7619d"
+  },
+  "technical_change": "Alternative isolated implementation of existing first-party ApiSignatureGrant crypto helper uses qualified libsodium public API, verifies canonical prime-subgroup non-small-order public key and R, pure Ed25519 detached verification. Exact existing authorization and port implementation body required identical by prebuild guard; no bypass or downgrade. Existing API and signed socket owners, mode/credential and wire sources unchanged. Native same target fixture plus existing auth, signed API, three-lane API wire and signed socket suites against alternate backend with independent OpenSSL test signer. ESP32-C3 GNU C++23 link with pinned previously observed component hash/tree/license before offline compile, exact 18 first-party units and required symbols. No target runtime.",
+  "dependency_pin": {
+    "version": "1.0.22~1",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_tree_sha256": "4fd7b3e98dfb72d4c91dd1e4fdc3bcce698176a1e7392ba6f0862ac4e6cf94c2",
+    "license_hashes": {
+      "LICENSE": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683",
+      "libsodium/LICENSE": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683"
+    },
+    "host_sha256": "51b93737bf62e8549b0e94dce0fba92169e31c8ecc160883460a9bdaa6d2c298"
+  },
+  "ci": {
+    "run_id": 52059860818,
+    "jobs": [
+      {
+        "id": 160970189880,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160970189968,
+        "name": "native (ON)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160970190044,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Inspect exact native and target link results; fix any deviations. Then continue actual SDK transport and authentication integration; final runtime and field qualification separate."
+    }
+  ],
+  "limitations": [
+    "Isolated profile only, stricter point checks deliberately reject mixed-order inputs; valid normal key/signature wire protocol unchanged, confirm regressions. Host archive distinct from ESP port, upstream dependency not sanitizer-instrumented. No product dependency admission, target execution, TLS/live listener, actual credential, output or flash permission."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "previous_candidate": {
+    "path": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348.json",
+    "blob_sha": "fcf77082bc11ab6400d647823279a2678b7cdc6c",
+    "commit": "dbd21429458508d53928f8498cfc33370b589b36"
+  },
+  "review_correction": {
+    "initial_run": 52059663032,
+    "initial_jobs": [
+      {
+        "id": 160969534095,
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160969534366,
+        "conclusion": "failure"
+      },
+      {
+        "id": 160969534312,
+        "conclusion": "failure"
+      }
+    ],
+    "observed": "Missing explicit <string_view> include in first-party fixture caused native ON and SDK compile failures; authorization body identity and exact dependency pin checks passed in initial SDK job.",
+    "fix": "Added explicit include; matrix fail-fast disabled so both profiles return independent results. Historical pins unchanged."
+  }
+}

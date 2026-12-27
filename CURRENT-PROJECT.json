@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Verify exact isolated signed sodium composition, including policy body and content pin; continue SDK transport, no target execution or product admission. Physical tests last.",
+    "next": "Inspect corrected Rev348 exact CI run 52059860818, including native regression and target link; no pass assumed. Continue non-actuating integration.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85441,9 +85441,9 @@
       "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1"
     },
     "signed_sodium_target": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348.json",
-      "commit": "dbd21429458508d53928f8498cfc33370b589b36",
-      "run_id": 52059663032,
+      "receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-CORRECTED.json",
+      "commit": "9c58a692bb4b50a1165c5f1e90caf0ae354eaee7",
+      "run_id": 52059860818,
       "verified": false,
       "authentication_admitted": false
     }
