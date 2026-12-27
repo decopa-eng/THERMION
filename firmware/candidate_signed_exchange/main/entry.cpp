@@ -42,6 +42,10 @@ using namespace thm::qualification;
        service.local_stop()!=thm::LocalStopStatus::delivered_mock)return 25;
     const auto display=service.local_display();
     if(display.heater_applied()||display.fan_rotation())return 25;
+    if(service.select_printer({}, {})||
+       service.begin_printer({1,1},1,5)||
+       service.submit_printer({TransportLane::http,{1,1},1,1},{},5)||
+       service.printer_view().network)return 25;
     service.stop();service.close();
     return service.running()?25:0;
 }

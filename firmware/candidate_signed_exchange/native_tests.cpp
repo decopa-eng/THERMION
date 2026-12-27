@@ -2991,4 +2991,76 @@ void peer_provision_tests(){
               "idle preflight detects network callback deletion by final combined read");
     }
 }
-int main(){peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+#ifdef THERMION_TEST_NVS
+void application_printer_tests(){
+    using namespace thm::qualification;
+    using P=pa::PrinterProvider;using A=pa::PrinterActivity;
+    struct Case {P provider;std::string_view body;TransportLane lane;};
+    constexpr std::array cases{
+        Case{P::bambu,R"({"print":{"command":"push_status","gcode_state":"RUNNING","mc_percent":50}})",TransportLane::mqtt},
+        Case{P::klipper,R"({"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}})",TransportLane::http},
+        Case{P::prusa,R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})",TransportLane::http},
+        Case{P::snapmaker,R"({"status":"RUNNING","printStatus":"Printing","progress":0.5})",TransportLane::http}};
+    for(auto const& test:cases){
+        NetworkStatusOwner wifi(10000000);
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
+        const pa::AdvisoryConfig config{{test.provider,11,22},true,true,false,10000000,0,0};
+        auto bad=config;bad.chamber_supported=true;
+        const std::string_view serial=test.provider==P::bambu?"ABC123":"";
+        const auto profile=test.provider==P::snapmaker?SnapmakerProfile::legacy_printing_only:SnapmakerProfile::unconfirmed;
+        check(!app.select_printer(wifi.port(),bad,serial,profile)&&
+              app.select_printer(wifi.port(),config,serial,profile)&&
+              !app.select_printer(wifi.port(),config,serial,profile)&&
+              !app.begin_printer({1,1},1,1000000),"one selected passive provider, no implicit network");
+        const auto now=platform_monotonic_tick();
+        if(!now)std::abort();
+        constexpr NetworkIdentity id{1,1};
+        check(wifi.submit({id,1,*now,LinkPhase::addressed},now)&&
+              app.begin_printer(id,1,5000000),"explicit application printer session");
+        auto frame_for=[&](std::string_view body){
+            if(test.lane==TransportLane::http)
+                return std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
+                    "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
+            constexpr std::string_view topic="device/ABC123/report";
+            const auto length=2+topic.size()+body.size();
+            std::string frame(1,static_cast<char>(0x30));
+            if(length>=128){
+                frame.push_back(static_cast<char>((length%128)|0x80));
+                frame.push_back(static_cast<char>(length/128));
+            }else frame.push_back(static_cast<char>(length));
+            frame.push_back(0);frame.push_back(static_cast<char>(topic.size()));
+            frame.append(topic);frame.append(body);return frame;
+        };
+        auto send=[&](SessionToken token,std::string_view body){
+            const auto frame=frame_for(body);
+            return app.submit_printer(token,{reinterpret_cast<std::uint8_t const*>(frame.data()),frame.size()},1000000);
+        };
+        SessionToken token{test.lane,id,1,1};
+        auto wrong=token;wrong.lane=test.lane==TransportLane::http?TransportLane::mqtt:TransportLane::http;
+        check(!send(wrong,test.body)&&send(token,test.body)&&!send(token,test.body),
+              "exact protocol lane, bounded frame, one use");
+        const auto report=app.printer_view();
+        check(report.network==id&&report.lane==test.lane&&report.observation.identity&&
+              report.observation.identity->source==config.source&&
+              report.observation.activity&&report.observation.activity->value==A::printing&&
+              report.observation.progress_permille&&report.observation.progress_permille->value==500&&
+              !report.observation.chamber_milli_c&&report.revisions.activity==1&&
+              app.mode().stop_asserted()&&!app.mode().ready&&!app.thermal().heater.applied()&&
+              !app.thermal().fan.applied()&&!app.running(),"passive provider cannot grant thermal or service authority");
+        check(app.local_stop()==thm::LocalStopStatus::delivered_mock&&
+              app.printer_view().observation.identity==report.observation.identity,
+              "STOP independent of passive printer observation");
+        ++token.operation;
+        check(!send(token,"{bad")&&!app.printer_view().network&&
+              !app.begin_printer(id,2,1000000),"malformed started frame terminally retires provider");
+        app.close();
+        check(!app.printer_view().network&&!app.select_printer(wifi.port(),config,serial,profile)&&
+              !app.begin_printer(id,3,1000000)&&!send(token,test.body),"closed application denies printer input");
+    }
+}
+#endif
+int main(){
+#ifdef THERMION_TEST_NVS
+application_printer_tests();
+#endif
+peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

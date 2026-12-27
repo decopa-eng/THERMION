@@ -10,6 +10,7 @@
 #include "thm/mock_local_ui.hpp"
 #include "thm/mock_config.hpp"
 #include "thm/mock_fault_journal.hpp"
+#include "candidate_printer.hpp"
 #include "thm/api_mode_status_owner.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
@@ -51,6 +52,7 @@ class CandidateApplication final {
     thm::MockLocalUi local_ui_;
     thm::MockConfig preferences_;
     thm::MockFaultJournal faults_;
+    CandidatePrinter printer_;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
@@ -90,6 +92,13 @@ public:
     [[nodiscard]] thm::ConfigOutcome update_preferences(thm::ConfigUpdate request) noexcept;
     [[nodiscard]] thm::FaultRestoreView restore_fault_history() noexcept;
     [[nodiscard]] thm::FaultJournalOutcome record_fault_history(bool local_approval) noexcept;
+    // Passive printer reports are a separate observation lane. No command,
+    // local mode, thermal or physical authority; STOP needs no printer I/O.
+    [[nodiscard]] bool select_printer(candidate::NetworkStatusPort,candidate::pa::AdvisoryConfig,
+        std::string_view serial={},candidate::SnapmakerProfile=candidate::SnapmakerProfile::unconfirmed) noexcept;
+    [[nodiscard]] bool begin_printer(candidate::NetworkIdentity,std::uint64_t,candidate::NetworkTick) noexcept;
+    [[nodiscard]] bool submit_printer(candidate::SessionToken,std::span<std::uint8_t const>,candidate::NetworkTick) noexcept;
+    [[nodiscard]] candidate::NativeAdvisory printer_view() noexcept;
     void stop() noexcept;
     void close() noexcept;
 };

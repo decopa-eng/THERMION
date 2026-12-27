@@ -178,13 +178,30 @@ bool CandidateApplication::poll_idle() noexcept {
     Busy busy(busy_);
     return service_.running()&&!service_.active()&&refresh()&&service_.poll_idle();
 }
+bool CandidateApplication::select_printer(NetworkStatusPort network,pa::AdvisoryConfig config,
+    std::string_view serial,SnapmakerProfile profile) noexcept {
+    if(busy_||closed_)return false;
+    Busy busy(busy_);return printer_.select(network,config,serial,profile);
+}
+bool CandidateApplication::begin_printer(NetworkIdentity id,std::uint64_t session,NetworkTick duration) noexcept {
+    if(busy_||closed_)return false;
+    Busy busy(busy_);return printer_.begin(id,session,duration);
+}
+bool CandidateApplication::submit_printer(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick duration) noexcept {
+    if(busy_||closed_)return false;
+    Busy busy(busy_);return printer_.submit(token,frame,duration);
+}
+NativeAdvisory CandidateApplication::printer_view() noexcept {
+    if(busy_||closed_)return {};
+    Busy busy(busy_);return printer_.view();
+}
 void CandidateApplication::stop() noexcept {
     if(busy_||closed_)return;
     Busy busy(busy_);stop_raw();
 }
 void CandidateApplication::close() noexcept {
     if(busy_||closed_)return;
-    Busy busy(busy_);closed_=true;stop_raw();service_.close();
+    Busy busy(busy_);closed_=true;stop_raw();printer_.close();service_.close();
 }
 }
 #endif

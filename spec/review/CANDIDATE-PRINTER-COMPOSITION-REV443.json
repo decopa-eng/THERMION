@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "revision": 443,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "d498ff81e543c159dd037041a814a02e6711c7b2",
+  "task": "INT-344-B",
+  "change": "Compose four existing original read-only vendor subset owners through one selected in-place variant in the common root. Explicit selection, session, complete bounded frame and captured local clock; no simultaneous providers, no fallback or heap allocation by composition. No printer commands, discovery, sockets, source authentication or thermal authority. Started but unconfirmed frame terminally retires selected owner; STOP has no printer I/O; close destroys selected owner.",
+  "previous_ci": {
+    "revision": 442,
+    "commit": "d498ff81e543c159dd037041a814a02e6711c7b2",
+    "run_id": 52166748243,
+    "jobs_successful": 3,
+    "native_checks": 6980,
+    "parser_tests": 14,
+    "target_job": 161312139881,
+    "first_party_units": 45,
+    "elf_sha256": "2b032298e445fc0c9ea73440c7cd2948c51167a043b1570b2954d312f09c36c5"
+  },
+  "tests": "Extend existing two native profiles with a single common-root case per provider: selection, explicit network/session, wrong lane, one-use actual HTTP/MQTT frame, known progress, no chamber or output authority, STOP independence, malformed retirement and close. Existing ESP32-C3 target compile/link inventory. No duplicate provider decoder suites manually launched.",
+  "limitations": [
+    "Exact Rev443 CI pending. Complete frames supplied externally; no live printer discovery, external transport, TLS, credentials, product capability or physical compatibility. One provider selected per application lifetime; a started unconfirmed frame requires recreation of the application for a new session. This conservative qualification boundary is not a final reconnect policy.",
+    "Remaining update integration and real local preference/fault backend qualification open. Large manifest transfer deferred."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
