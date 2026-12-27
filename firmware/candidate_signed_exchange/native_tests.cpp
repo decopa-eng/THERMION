@@ -2488,7 +2488,9 @@ void peer_provision_tests(){
                       "NVS authority read-only then writable admission");
                 auto* live=authority.authority();
                 if(!live)std::abort();
-                check(!live->current()&&live->install(record,sig,0,0,true)&&disk.saved==encode_checkpoint(next)&&
+                check(authority.checkpoint_generation(0)==0&&!live->current()&&
+                      live->install(record,sig,0,0,true)&&authority.checkpoint_generation(0)==1&&
+                      disk.saved==encode_checkpoint(next)&&
                       disk.stages==1&&disk.commits==1&&anchor.saved==checkpoint_anchor(next),
                       "NVS authority signed install advances anchored record");
                 // Exercise the existing bound runtime with this durable
@@ -2513,8 +2515,29 @@ void peer_provision_tests(){
                       !live->current()&&!live->checked_port().current()&&!runtime.poll_idle(0,100)&&
                       !runtime.running()&&!authority.open_existing("thm_trust","peer",root,scope,trusted,0),
                       "NVS authority close retires borrowed owner and runtime");
-                check(disk.saved==encode_checkpoint(next)&&anchor.saved==checkpoint_anchor(next),
+                check(disk.saved==encode_checkpoint(next)&&anchor.saved==checkpoint_anchor(next)&&
+                      !authority.checkpoint_generation(0),
                       "local authority close does not persist revocation");
+            }
+            {
+                NvsProvisionAuthority restarted;
+                check(restarted.open_existing("thm_trust","peer",root,scope,trusted,0)&&
+                      restarted.checkpoint_generation(0)==1,
+                      "NVS restart reports verified durable generation");
+                auto* live=restarted.authority();
+                if(!live)std::abort();
+                const auto writes=disk.stages;
+                check(!live->current()&&!live->install(record,sig,0,0,true)&&disk.stages==writes,
+                      "NVS restart refuses old signed grant without writing");
+                auto rotated=record;
+                rotated.credential.generation=2;rotated.credential.epoch[0]^=0x55;
+                check(live->install(rotated,sign_record(scope,rotated),1,0,true)&&
+                      restarted.checkpoint_generation(0)==2&&disk.stages==writes+1,
+                      "NVS restart admits only fresh signed generation");
+                anchor.saved.reset();
+                check(!restarted.checkpoint_generation(0)&&!restarted.authority()&&
+                      !live->current()&&disk.live==0,
+                      "NVS generation observation denies lost anchor and closes journal");
             }
             // Deny missing namespace and mismatched anchor before opening
             // a writable handle. Neither can create or change a record.

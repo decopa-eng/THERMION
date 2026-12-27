@@ -179,7 +179,7 @@ using namespace thm::qualification;
         if(authority.authority()||authority.open_existing("thm_trust","peer",{}, {}, {},0)||
            authority.authority())return 24;
         authority.close();
-        if(authority.authority())return 24;
+        if(authority.authority()||authority.checkpoint_generation(0))return 24;
     }
 #endif
     {

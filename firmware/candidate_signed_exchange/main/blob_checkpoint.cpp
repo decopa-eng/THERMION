@@ -190,6 +190,16 @@ PeerProvisionOwner* NvsProvisionAuthority::authority() & noexcept {
     if(busy_||closed_||!owner_||owner_->busy_||owner_->retired_)return nullptr;
     return &*owner_;
 }
+std::optional<std::uint64_t> NvsProvisionAuthority::checkpoint_generation(
+    std::optional<candidate::NetworkTick> now) noexcept {
+    auto* owner=authority();
+    if(!owner)return {};
+    Busy busy(busy_);
+    if(!owner->tick(now)){
+        closed_=true;journal_.close();return {};
+    }
+    return owner->checkpoint_.generation;
+}
 void NvsProvisionAuthority::close() noexcept {
     if(busy_||(owner_&&owner_->busy_))return;
     Busy busy(busy_);

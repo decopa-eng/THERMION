@@ -121,6 +121,10 @@ public:
         std::optional<candidate::NetworkTick> now) noexcept;
     [[nodiscard]] PeerProvisionOwner* authority() & noexcept;
     PeerProvisionOwner* authority() &&=delete;
+    // Live durable generation, not a grant or install reservation.
+    // Initialized zero is distinct from absence.
+    [[nodiscard]] std::optional<std::uint64_t> checkpoint_generation(
+        std::optional<candidate::NetworkTick> now) noexcept;
     // Local terminal retirement, not a persistent signed revocation.
     // A previously borrowed owner remains alive but permanently denies.
     void close() noexcept;

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": 435,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "2a53b6dee8ba9c3058ecfbf3bc0d65992c2ed76b",
+  "task": "INT-344-B",
+  "change": "Live checked durable generation observation; reopen existing anchored record and require fresh signed provisioning.",
+  "tests": "Existing NVS lifecycle: zero and updated generation, close, reopen, refuse old grant/no write, fresh signed generation and anchor loss. Existing profiles and target link only.",
+  "previous_ci": {
+    "revision": 434,
+    "commit": "2a53b6dee8ba9c3058ecfbf3bc0d65992c2ed76b",
+    "run_id": 52138073583,
+    "jobs_successful": 3,
+    "native_checks": 6936,
+    "parser_tests": 14,
+    "target_job": 161220282531,
+    "resource_delta_vs_rev433": {
+      "flash_text": 732,
+      "flash_rodata": 0,
+      "static_dram": 0,
+      "iram_text": 0
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev435 CI pending. Generation observation is not authorization or reservation. Synthetic NVS/anchor do not qualify physical persistence.",
+    "No external networking/TLS, hardware entropy, target execution or product/physical/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
