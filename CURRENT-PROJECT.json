@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Verify exact Rev352 loopback listener CI; continue non-actuating SDK integration with no raw Wi-Fi authority, physical tests last.",
+    "next": "Inspect corrected Rev352 exact native and target CI, preserve initial failure evidence. Continue non-actuating integration.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85477,9 +85477,9 @@
       "first_party_units": 20
     },
     "loopback_listener": {
-      "receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV352.json",
-      "commit": "b74c6389d26d5dcde6b6625183ce3cb49a824598",
-      "run_id": 52063565472,
+      "receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV352-CORRECTED.json",
+      "commit": "16fabaf1e82488f5c7799f917d59908254625962",
+      "run_id": 52063788167,
       "verified": false,
       "authentication_admitted": false
     }

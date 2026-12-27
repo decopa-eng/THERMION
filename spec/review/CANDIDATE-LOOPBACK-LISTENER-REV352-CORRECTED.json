@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "revision": 352,
+  "status": "CORRECTED_LOCAL_LISTENER_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "a948fd00cecce67c6199c8cf734a3632bb7f775d",
+  "candidate_commit": "16fabaf1e82488f5c7799f917d59908254625962",
+  "previous_verified_receipt": {
+    "path": "spec/review/CANDIDATE-OWNED-LOOPBACK-REV351-VERIFIED.json",
+    "blob_sha": "05e304a46cb8ed02aca08a04c8913223f0628c38"
+  },
+  "previous_continuity_workflows": [
+    {
+      "id": 52062797867,
+      "name": "Neutral specification consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52062797869,
+      "name": "Documentation consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52062797851,
+      "name": "Development workflow consistency",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "changed_source_blobs": {
+    ".github/workflows/software-signed-exchange.yml": "9729faccc89ba885ae3cc1ca0c11daa0123641ab",
+    "firmware/candidate_signed_exchange/README.md": "03d3cb30b2dc48ba647c16cc4c1822a8e9ac0f2d",
+    "firmware/candidate_signed_exchange/audit_link.py": "e802cf8697973568fa02c233503b48a6a337912b",
+    "firmware/candidate_signed_exchange/main/CMakeLists.txt": "ec49139051894b98647f09b0aa8c198343886a73",
+    "firmware/candidate_signed_exchange/main/entry.cpp": "5850dccc0c8abcb84fe1720149d429e084a9ddbc",
+    "firmware/candidate_signed_exchange/main/loopback_listener.cpp": "b3d56774d2ccaffe22673e742d5e0780820b3d2d",
+    "firmware/candidate_signed_exchange/main/loopback_listener.hpp": "861ae619baff6454a4f0ed8ecdd135b1eab3c89d",
+    "firmware/candidate_signed_exchange/main/owned_loopback_exchange.hpp": "cfacf022395e2782b87ae3c8918e7f84c906b61c",
+    "firmware/candidate_signed_exchange/native_tests.cpp": "d4230af28c1846f55bba37a658a9a7b24dbee6d0"
+  },
+  "technical_change": "Original one-lifetime IPv4 loopback TCP listener using OS/SDK socket, nonblocking accept, ephemeral port and backlog one, one active accepted stream transferred to existing OwnedLoopbackExchange. Explicit prior addressed identity and listener expiry, permanent retirement on observed loss/identity change or clock regression, no rearm; caller supplies token, no new network authority. Actual native TCP client tests for response/EOF, token replay, idle expiry, active retirement, single client and missing identity. No prior historical evidence rewritten.",
+  "ci": {
+    "run_id": 52063788167,
+    "jobs": [
+      {
+        "id": 160982629625,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160982629879,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160982629888,
+        "name": "native (ON)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Verify exact native and target CI and fix defects; continue bounded integration. Existing SDK raw callback producer attribution remains unestablished; no repeated research solely to simulate it."
+    }
+  ],
+  "limitations": [
+    "Local IPv4 only, no external network, TLS, production listener, actual radio or hardware execution. Network identity is supplied by existing logical owner; observed loss is detected on serialized calls only, not upstream loss supervision or true SDK provider. Caller must preserve one owner lifetime per store and valid monotonic time. No product/physical/independent admission."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "previous_candidate": {
+    "path": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV352.json",
+    "blob_sha": "ffaeccd50c48a99a617cb080bbc4f8d67654a341",
+    "commit": "b74c6389d26d5dcde6b6625183ce3cb49a824598"
+  },
+  "review_correction": {
+    "initial_run": 52063565472,
+    "observed": "Native OFF 104/106: test set observed_at=0 but submitted at logical tick 1, correctly rejected by unchanged NetworkStatusOwner; subsequent clock regression test could not start.",
+    "fix": "Set event observed_at=1 to match submission; actual listener source unchanged; both native profiles rerun."
+  }
+}
