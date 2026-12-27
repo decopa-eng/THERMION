@@ -733,6 +733,75 @@ void client_lifecycle(){
             }
         }
     }
+    // Provider callbacks are allowed to modify their own caller-owned
+    // buffers during synchronous reads. Both protocol directions must
+    // authenticate the exact pre-callback snapshot, never the later bytes.
+    {
+        struct RequestMutation {
+            NetworkStatusPort source;
+            ChallengeRequestBytes* target{};
+            ChallengeRequestBytes replacement{};
+            unsigned changes{};
+        } request_mutation{wifi.port()};
+        NetworkStatusPort network{&request_mutation,[](void* p,std::optional<NetworkTick> now) noexcept{
+            auto& x=*static_cast<RequestMutation*>(p);
+            if(x.target){
+                *x.target=x.replacement;
+                x.target=nullptr;++x.changes;
+            }
+            return x.source.current(now);
+        }};
+        struct ReplyMutation {
+            CredentialPort source;
+            ChallengeReplyBytes* target{};
+            ChallengeReplyBytes replacement{};
+            unsigned changes{};
+        } reply_mutation{store.port()};
+        CredentialPort credentials{&reply_mutation,[](void const* p) noexcept{
+            auto& x=*const_cast<ReplyMutation*>(static_cast<ReplyMutation const*>(p));
+            if(x.target){
+                *x.target=x.replacement;
+                x.target=nullptr;++x.changes;
+            }
+            return x.source.current();
+        }};
+        Entropy snapshot_entropy;auto snapshot_source=source;snapshot_source.context=&snapshot_entropy;
+        SignedReplyServer snapshot_server(network,store.port(),status.port(),modes,5,server_seed);
+        ChallengeClient snapshot_client(credentials,pin,seed,snapshot_source);
+        auto snapshot_token=t;
+        for(unsigned attempt=0;attempt<2;++attempt){
+            snapshot_token.operation=1+attempt;
+            auto wire=snapshot_client.begin({snapshot_token,ApiOperation::status,0,5},110,100+attempt);
+            if(!wire)std::abort();
+            auto original=*wire;
+            auto corrupted=original;corrupted.back()^=1;
+            // First valid->invalid, then invalid->valid, with an independently
+            // reserved operation. Mutation of binding cannot change the decision.
+            *wire=attempt?corrupted:original;
+            request_mutation.target=&*wire;
+            request_mutation.replacement=attempt?original:corrupted;
+            auto response=snapshot_server.handle_wire(snapshot_token,*wire,true,0);
+            check(request_mutation.changes==attempt+1&&*wire==request_mutation.replacement,
+                  "network callback changed request backing bytes");
+            check(response.has_value()==(attempt==0),"server verifies original wire snapshot");
+            if(attempt){
+                response=snapshot_server.handle_wire(snapshot_token,original,true,0);
+                check(response.has_value(),"failed challenge binding never dispatches or consumes signer operation");
+            }
+            if(!response)std::abort();
+            auto valid_reply=*response;
+            auto bad_reply=valid_reply;bad_reply.bytes[bad_reply.size-1]^=1;
+            *response=attempt?bad_reply:valid_reply;
+            reply_mutation.target=&*response;
+            reply_mutation.replacement=attempt?valid_reply:bad_reply;
+            auto result=snapshot_client.finish(std::span(response->bytes).first(response->size),true,101);
+            check(reply_mutation.changes==attempt+1&&response->bytes==reply_mutation.replacement.bytes,
+                  "credential callback changed response backing bytes");
+            check(result.has_value()==(attempt==0),"client verifies original response snapshot");
+            check(!snapshot_client.finish(std::span(valid_reply.bytes).first(valid_reply.size),true,101),
+                  "snapshot verification attempt consumes reservation");
+        }
+    }
     auto first=client.begin(req(),110,100);
     check(first&&entropy.calls==1&&entropy.nested_denied,"first reservation and reentry");
     check(!client.begin(req(),110,100)&&entropy.calls==1,"one outstanding");
