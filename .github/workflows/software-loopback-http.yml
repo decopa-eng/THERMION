@@ -1,0 +1,47 @@
+name: Software loopback HTTP native verification
+on:
+  push:
+    paths:
+      - 'firmware/software_candidate/**'
+      - 'tools/offline/printer_advisory_model.hpp'
+      - 'tools/offline/printer_advisory_schema.hpp'
+      - 'tools/offline/bounded_json_syntax.hpp'
+      - 'firmware/host/components/thm_modes/**'
+      - 'firmware/host/components/thm_config/**'
+      - 'firmware/host/components/thm_safety/**'
+      - 'firmware/host/components/thm_sensor/**'
+      - 'firmware/host/components/thm_contracts/**'
+      - '.github/workflows/software-loopback-http.yml'
+  pull_request:
+    paths:
+      - 'firmware/software_candidate/**'
+      - 'tools/offline/printer_advisory_model.hpp'
+      - 'tools/offline/printer_advisory_schema.hpp'
+      - 'tools/offline/bounded_json_syntax.hpp'
+      - 'firmware/host/components/thm_modes/**'
+      - 'firmware/host/components/thm_config/**'
+      - 'firmware/host/components/thm_safety/**'
+      - 'firmware/host/components/thm_sensor/**'
+      - 'firmware/host/components/thm_contracts/**'
+      - '.github/workflows/software-loopback-http.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Identify native crypto dependency
+        run: openssl version
+      - name: Compile and test actual linked native modules
+        run: |
+          set -euo pipefail
+          cmake -S firmware/software_candidate/loopback_http -B /tmp/thm-loopback-http -DTHM_SANITIZERS=${{ matrix.sanitizer }}
+          cmake --build /tmp/thm-loopback-http --parallel 2
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir /tmp/thm-loopback-http -V
