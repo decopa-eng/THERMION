@@ -1,0 +1,2 @@
+# PSA Ed25519 capability probe
+Pinned SDK build/link and effective macro evidence only. The API identifiers in the PSA header do not prove Edwards-curve support. Uses the public RFC 8032 verification vector, with a corrupted negative vector, in an unexecuted target specimen. No algorithm substitution, application grant, TLS, private keys or device execution. CI must not treat successful link as cryptographic implementation or acceptance. No BIN publication or flashing.
