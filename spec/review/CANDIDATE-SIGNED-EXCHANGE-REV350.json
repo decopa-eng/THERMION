@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "revision": 350,
+  "status": "CREDENTIAL_LIFETIME_HARDENING_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "0a95d4dd1d4bb780e6d1f9f541f06d1c9f38ea82",
+  "candidate_commit": "814a18d2f7787d3e4a75cdb1535050d6cfc24e78",
+  "previous_verified_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV349-VERIFIED.json",
+  "modified_source_blobs": {
+    "firmware/candidate_signed_exchange/README.md": "53b8f08a742c99bab09c11c32c61717b2411043b",
+    "firmware/candidate_signed_exchange/main/signed_http_exchange.cpp": "7d14400d0c4036a3cae5f72d9c2ca68c30c04f24",
+    "firmware/candidate_signed_exchange/main/signed_http_exchange.hpp": "69b6d1a39fef42e037418b82ffb18e7d744724fc",
+    "firmware/candidate_signed_exchange/native_tests.cpp": "1d4ef58e46f38e525ab78c008083e966516438d3"
+  },
+  "review_finding": "Rev349 captured original credential for reply, but inner signed grant read live store; a newly signed operation on an already-open socket could execute after credential replacement even though response suppressed. Mock-only; not a physical incident.",
+  "correction": "Scoped CredentialPort supplies actual inner grant only when live credential equals connection snapshot; missing/invalid credential refuses begin and burns reserved operation; changed credential/network or expiry retires before dispatch. Preserve clock terminal behavior. Regression exercises replacement-signed STOP on old socket, fresh socket success, missing credentials, expiry and monotonic clock retirement. Original authorization body and pinned dependency unchanged.",
+  "ci": {
+    "run_id": 52061486604,
+    "jobs": [
+      {
+        "id": 160975324006,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160975324305,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160975324387,
+        "name": "native (ON)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "limitations": [
+    "Candidate response wire is newly defined, not production protocol; EOF/half-close request fixture remains. No live listener, TLS, response authenticity, actual credential, target execution, physical actuation, product or independent acceptance. One-shot partial response is discarded by caller closing socket; mock STOP may already be logically applied even if reply write fails. Caller owns fresh stable connected descriptor; no multithread use. External C library not sanitizer-instrumented.",
+    "This revision changes four previously Rev349-pinned files; historical receipts remain tied to their exact commits, not evidence for this candidate. Serialized provider contract, not concurrency proof."
+  ],
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Inspect exact corrected CI, then continue SDK transport lifecycle. No raw Wi-Fi attribution or product acceptance."
+    }
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
