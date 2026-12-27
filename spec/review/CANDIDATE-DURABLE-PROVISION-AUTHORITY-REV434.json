@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": 434,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "ec1b4b8df981970230e6c511223906c75e373ac8",
+  "task": "INT-344-B",
+  "change": "One-shot durable NVS provisioning authority owns admitted journal and stable peer owner, forbids volatile fallback, terminal local close retires borrowed owner before closing storage.",
+  "tests": "Migrate existing NVS positive signed install to actual local signed TCP runtime using durable owner, close retires runtime and preserves durable checkpoint; existing missing/mismatch negative admission and commit fault cases retained.",
+  "previous_ci": {
+    "revision": 433,
+    "run_id": 52137453699,
+    "jobs_successful": 3,
+    "native_checks": 6926,
+    "parser_tests": 14,
+    "target_job": 161218289487,
+    "resource_growth_vs_rev398": {
+      ".dram0.bss": 72,
+      ".dram0.data": 64,
+      ".flash.rodata": 5640,
+      ".flash.text": 34390,
+      ".iram0.text": 876
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev434 CI pending. Synthetic NVS and anchor test calls; local close is not durable revocation. Caller must serialize lifecycle outside provider callbacks and retain owner until borrowed peers are destroyed.",
+    "No actual hardware NVS/anchor, entropy lease, external network/TLS, target execution or physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

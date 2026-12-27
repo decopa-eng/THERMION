@@ -175,6 +175,11 @@ using namespace thm::qualification;
            durable.load(durable.context))return 23;
         PeerProvisionOwner unavailable({}, {}, durable);
         if(unavailable.current())return 23;
+        NvsProvisionAuthority authority;
+        if(authority.authority()||authority.open_existing("thm_trust","peer",{}, {}, {},0)||
+           authority.authority())return 24;
+        authority.close();
+        if(authority.authority())return 24;
     }
 #endif
     {

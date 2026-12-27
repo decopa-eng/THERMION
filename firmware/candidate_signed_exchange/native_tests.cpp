@@ -2482,19 +2482,39 @@ void peer_provision_tests(){
             nvs_test_store=&disk;
             anchor.saved=checkpoint_anchor(initial);
             {
-                NvsProvisionJournal journal;auto port=journal.port();
-                check(!port.load(port.context)&&journal.open_existing("thm_trust","peer",root,scope,trusted)&&
+                NvsProvisionAuthority authority;
+                check(!authority.authority()&&authority.open_existing("thm_trust","peer",root,scope,trusted,0)&&
                       disk.ro==1&&disk.rw==1&&disk.closes==1&&disk.live==2&&disk.stages==0,
-                      "NVS existing journal read-only then writable admission");
-                PeerProvisionOwner live(root,scope,port);
-                check(live.install(record,sig,0,0,true)&&disk.saved==encode_checkpoint(next)&&
+                      "NVS authority read-only then writable admission");
+                auto* live=authority.authority();
+                if(!live)std::abort();
+                check(!live->current()&&live->install(record,sig,0,0,true)&&disk.saved==encode_checkpoint(next)&&
                       disk.stages==1&&disk.commits==1&&anchor.saved==checkpoint_anchor(next),
-                      "NVS journal signed install advances anchored record");
-                journal.close();
-                check(disk.live==0&&disk.closes==2&&!port.load(port.context)&&
-                      !live.checked_port().current()&&!live.current()&&
-                      !journal.open_existing("thm_trust","peer",root,scope,trusted),
-                      "NVS close revokes borrowed ports and refuses reopen");
+                      "NVS authority signed install advances anchored record");
+                // Exercise the existing bound runtime with this durable
+                // owner, rather than creating a second volatile owner.
+                NetworkStatusOwner wifi(20);thm::MockModes modes(7);
+                ApiModeStatusOwner status(modes,3);
+                check(wifi.submit({id,1,0,LinkPhase::addressed},0),"NVS authority runtime network");
+                thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);
+                check(status.capture(ev),"NVS authority runtime status");
+                LocalIssuedRuntime runtime(*live,wifi.port(),status.port(),modes,5,seed,server_seed);
+                check(runtime.open(9,0,100)&&runtime.begin(ApiOperation::status,0,5,0,110,100,true),
+                      "NVS authority runtime starts signed exchange");
+                ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
+                for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
+                    result=runtime.step(0,100);
+                    if(result.progress==ChallengeTcpProgress::pending)usleep(1000);
+                }
+                check(result.progress==ChallengeTcpProgress::verified&&result.claim,
+                      "NVS authority runtime verifies signed response");
+                authority.close();
+                check(disk.live==0&&disk.closes==2&&!authority.authority()&&
+                      !live->current()&&!live->checked_port().current()&&!runtime.poll_idle(0,100)&&
+                      !runtime.running()&&!authority.open_existing("thm_trust","peer",root,scope,trusted,0),
+                      "NVS authority close retires borrowed owner and runtime");
+                check(disk.saved==encode_checkpoint(next)&&anchor.saved==checkpoint_anchor(next),
+                      "local authority close does not persist revocation");
             }
             // Deny missing namespace and mismatched anchor before opening
             // a writable handle. Neither can create or change a record.
@@ -2502,11 +2522,11 @@ void peer_provision_tests(){
                 disk=NvsTestStore{encode_checkpoint(initial)};
                 disk.missing=scenario==0;
                 anchor.saved=checkpoint_anchor(next);
-                NvsProvisionJournal journal;
-                check(!journal.open_existing("thm_trust","peer",root,scope,trusted)&&
-                      disk.ro==1&&disk.rw==0&&disk.live==0&&disk.stages==0&&
+                NvsProvisionAuthority authority;
+                check(!authority.open_existing("thm_trust","peer",root,scope,trusted,0)&&
+                      !authority.authority()&&disk.ro==1&&disk.rw==0&&disk.live==0&&disk.stages==0&&
                       disk.closes==(scenario==0?0U:1U),
-                      "NVS failed read-only admission never opens writable");
+                      "NVS failed read-only admission never exposes authority or opens writable");
             }
             // Both records individually match their anchor but differ
             // across handles: the exact admitted snapshot must still win.

@@ -103,5 +103,27 @@ public:
     ProvisionCheckpointPort port() &&=delete;
     void close() noexcept;
 };
+// SDK composition: an authority can be borrowed only after the existing
+// anchored journal has admitted it. No volatile fallback or restored
+// active grant. All borrowed peers must be destroyed before this owner.
+// Serialized owner task only; never close from a provider callback.
+class NvsProvisionAuthority final {
+    NvsProvisionJournal journal_;
+    std::optional<PeerProvisionOwner> owner_{};
+    bool attempted_{},closed_{},busy_{};
+public:
+    NvsProvisionAuthority() noexcept=default;
+    ~NvsProvisionAuthority();
+    NvsProvisionAuthority(NvsProvisionAuthority const&)=delete;
+    NvsProvisionAuthority& operator=(NvsProvisionAuthority const&)=delete;
+    [[nodiscard]] bool open_existing(std::string_view partition,std::string_view name_space,
+        candidate::AuthKey root,candidate::AuthKey scope,CheckpointAnchorPort,
+        std::optional<candidate::NetworkTick> now) noexcept;
+    [[nodiscard]] PeerProvisionOwner* authority() & noexcept;
+    PeerProvisionOwner* authority() &&=delete;
+    // Local terminal retirement, not a persistent signed revocation.
+    // A previously borrowed owner remains alive but permanently denies.
+    void close() noexcept;
+};
 #endif
 }

@@ -171,5 +171,33 @@ ProvisionCheckpointPort NvsProvisionJournal::port() & noexcept {
             return static_cast<NvsProvisionJournal*>(p)->replace(old,next);
         }};
 }
+NvsProvisionAuthority::~NvsProvisionAuthority(){close();}
+bool NvsProvisionAuthority::open_existing(std::string_view partition,std::string_view name_space,
+    candidate::AuthKey root,candidate::AuthKey scope,CheckpointAnchorPort anchor,
+    std::optional<candidate::NetworkTick> now) noexcept {
+    if(busy_||attempted_||closed_)return false;
+    Busy busy(busy_);attempted_=true;
+    if(!now||!journal_.open_existing(partition,name_space,root,scope,anchor)){
+        closed_=true;return false;
+    }
+    owner_.emplace(root,scope,journal_.port());
+    if(!owner_->tick(now)){
+        owner_->retire();journal_.close();closed_=true;return false;
+    }
+    return true;
+}
+PeerProvisionOwner* NvsProvisionAuthority::authority() & noexcept {
+    if(busy_||closed_||!owner_||owner_->busy_||owner_->retired_)return nullptr;
+    return &*owner_;
+}
+void NvsProvisionAuthority::close() noexcept {
+    if(busy_||(owner_&&owner_->busy_))return;
+    Busy busy(busy_);
+    closed_=true;
+    // Revoke local access before releasing storage. Keep the owner alive
+    // so existing peer references can observe terminal denial safely.
+    if(owner_)owner_->retire();
+    journal_.close();
+}
 #endif
 }

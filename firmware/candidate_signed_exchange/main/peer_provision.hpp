@@ -61,6 +61,7 @@ class PeerProvisionOwner final {
     friend class SignedReplyServer;
     friend class ChallengeListener;
     friend class LocalClientExchange;
+    friend class NvsProvisionAuthority;
     // Single copy of immutable root/scope, retained across transitions.
     ProvisionCheckpoint checkpoint_{};
     // Keep the 64-bit counter next to the aligned checkpoint, before
