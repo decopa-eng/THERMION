@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "revision": 347,
+  "status": "ISOLATED_DEPENDENCY_NATIVE_AND_TARGET_LINK_VERIFIED",
+  "policy": "THM-POL-002",
+  "candidate_receipt": {
+    "path": "spec/review/CANDIDATE-SODIUM-REV347.json",
+    "blob_sha": "661276590922043cdb5e93dbce6106117f3d1ac5"
+  },
+  "tested_commit": "2ef9bd159ea52336f77a1d4330b798497f8cb606",
+  "ci": {
+    "run_id": 52059173335,
+    "jobs": [
+      {
+        "id": 160967944544,
+        "profile": "OFF",
+        "checks": 214,
+        "conclusion": "success",
+        "checkout_verified": true
+      },
+      {
+        "id": 160967944777,
+        "profile": "ON",
+        "checks": 214,
+        "conclusion": "success",
+        "checkout_verified": true
+      },
+      {
+        "id": 160967944887,
+        "profile": "ESP32-C3",
+        "conclusion": "success",
+        "checkout_verified": true
+      }
+    ],
+    "native_checks": 428,
+    "sanitizer_error_markers": 0,
+    "upstream_libtool_warnings": "convenience-library version-info ignored; first-party wrapper/tests only sanitizer-instrumented"
+  },
+  "result": {
+    "authentication_admitted": false,
+    "component_files": 733,
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_tree_sha256": "4fd7b3e98dfb72d4c91dd1e4fdc3bcce698176a1e7392ba6f0862ac4e6cf94c2",
+    "component_version": "1.0.22~1",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "dependency_units": 132,
+    "elf_bytes": 4445052,
+    "elf_sha256": "80bc4a51dc9fceccc0702ede2fbbe17653195f9bc79b04b3db06dfbdccfd11e2",
+    "first_party": {
+      "main/entry.cpp": "7a6d49ac6b91eb7fa0971151c85d48e521b9e1398adf93a72a066131cf75bba4",
+      "main/sodium_verifier.cpp": "7a0a2a810179f14009228a74d23927b7167e84dc33d15d8a2eaa78395fae47a0",
+      "main/vectors.cpp": "92e35f8aec468261f16d6e62f9f9b8507b30a0a18ba3e8173d73dca92d006bef"
+    },
+    "license_hashes": {
+      "LICENSE": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683",
+      "libsodium/LICENSE": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683"
+    },
+    "physical_operation_authorized": false,
+    "runtime_executed": false,
+    "scope": "ISOLATED_DEPENDENCY_LINK_ONLY",
+    "sdk_units": 456,
+    "section_bytes": {
+      ".comment": 47,
+      ".debug_abbrev": 168325,
+      ".debug_aranges": 24136,
+      ".debug_frame": 76768,
+      ".debug_info": 1522622,
+      ".debug_line": 948179,
+      ".debug_line_str": 2043,
+      ".debug_loc": 744794,
+      ".debug_loclists": 12958,
+      ".debug_ranges": 90784,
+      ".debug_rnglists": 1063,
+      ".debug_str": 225345,
+      ".dram0.bss": 4112,
+      ".dram0.data": 7124,
+      ".dram0.dummy": 32256,
+      ".dram0.heap_start": 0,
+      ".flash.appdesc": 256,
+      ".flash.init_array": 184,
+      ".flash.rodata": 59260,
+      ".flash.tdata": 16,
+      ".flash.text": 138578,
+      ".flash_rodata_dummy": 196608,
+      ".iram0.bss": 0,
+      ".iram0.data": 0,
+      ".iram0.end": 0,
+      ".iram0.text": 31942,
+      ".iram0.text_end": 314,
+      ".noinit": 0,
+      ".noload": 4,
+      ".riscv.attributes": 81,
+      ".rtc.force_fast": 0,
+      ".rtc.force_slow": 36,
+      ".rtc.text": 0,
+      ".rtc_noinit": 0,
+      ".rtc_reserved": 24
+    }
+  },
+  "dependency_review": {
+    "reviewed_date": "2026-12-27",
+    "registry_version": "1.0.22~1",
+    "upstream_newer": "1.0.23 (2026-12-21)",
+    "scope": "Public release/advisory review, not vulnerability-free assurance. Registry remains 1.0.22~1. CVE-2025-69277 affects older point validation prior to fix; upstream 1.0.22 postdates fix, exact ESP content remains separately pinned and target runtime not established. 1.0.23 changelog includes performance and feature updates; no proof that all possible security issues are excluded. Require strict subgroup/canonical point validation in alternative grant. No product dependency admission.",
+    "sources": [
+      "https://components.espressif.com/components/espressif/libsodium",
+      "https://fossies.org/diffs/libsodium/1.0.22_vs_1.0.23/ChangeLog-diff.html",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-69277",
+      "https://doc.libsodium.org/installation",
+      "https://github.com/jedisct1/libsodium-doc/blob/master/advanced/point-arithmetic.md"
+    ]
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "limitations": [
+    "First registry resolution is not a prior content pin; no dependency admission or target runtime evidence. Host library version matches upstream point release, not the identical ESP port. Sanitizers do not instrument upstream C build in this candidate. No actual device execution, real credentials, physical actuation or independent/product acceptance.",
+    "ELF section sizes are isolated static accounting, not incremental application Flash or measured RAM/CPU. No target execution, product dependency admission or actual field results."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
