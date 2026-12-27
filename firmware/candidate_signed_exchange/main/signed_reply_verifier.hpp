@@ -1,0 +1,33 @@
+#pragma once
+#include "unverified_http_reply.hpp"
+#include "thm/api_credentials.hpp"
+namespace thm::qualification {
+using ReplyChallenge=candidate::AuthEpoch;
+struct ReplyTranscript {
+    std::array<std::uint8_t,445> bytes{};
+    std::size_t size{};
+};
+[[nodiscard]] std::optional<ReplyTranscript> encode_reply_transcript(
+    candidate::AuthKey const& server,candidate::SignedApiProof const& request,
+    ReplyChallenge const&,std::span<std::uint8_t const> response) noexcept;
+// Cryptographic provenance of the claimed response ONLY. No authorization,
+// trusted clock, physical status, or actual actuation acknowledgement.
+struct VerifiedReplyClaim { UnverifiedHttpReply claim; };
+// One-shot verifier. Caller provisions a trusted server pin, exact locally
+// issued proof and unique unpredictable challenge. No server signing, RNG,
+// persistent replay ledger, TLS or challenge exchange in this specimen.
+class SignedReplyVerifier final {
+    candidate::AuthKey server_;
+    candidate::SignedApiProof request_;
+    ReplyChallenge challenge_;
+    candidate::NetworkTick start_{},deadline_{};
+    bool pending_{};
+public:
+    SignedReplyVerifier(candidate::AuthKey const&,candidate::SignedApiProof const&,ReplyChallenge const&,
+        candidate::NetworkTick local_deadline,std::optional<candidate::NetworkTick> local_now) noexcept;
+    SignedReplyVerifier(SignedReplyVerifier const&)=delete;
+    SignedReplyVerifier& operator=(SignedReplyVerifier const&)=delete;
+    [[nodiscard]] std::optional<VerifiedReplyClaim> finish(std::span<std::uint8_t const>,
+        candidate::AuthSignature const&,bool eof,std::optional<candidate::NetworkTick> local_now) noexcept;
+};
+}

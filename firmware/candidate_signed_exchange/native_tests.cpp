@@ -2,6 +2,7 @@
 #include "owned_loopback_exchange.hpp"
 #include "loopback_listener.hpp"
 #include "unverified_http_reply.hpp"
+#include "signed_reply_verifier.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -393,6 +394,67 @@ void response_parser(){
     check(parse(stop,ApiOperation::stop).has_value()&&!parse(stop)&&!parse(stop,ApiOperation::stop,false),"STOP syntax only");
     check(!parse(stop+"x",ApiOperation::stop),"STOP trailing");
 }
+void signed_reply_tests(){
+    using namespace thm::qualification;
+    // Distinct public RFC8032 test vector 2 key; no real server secret.
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey server_key{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr ReplyChallenge nonce{1,2,3,4};
+    auto request=sign({{L::http,{1,1},1,1},ApiOperation::status,0,5});
+    constexpr std::string_view header="HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\nConnection: close\r\nContent-Length: ";
+    std::string wire(header);wire+="28\r\n\r\n";
+    std::array<char,28> body{};body[0]=2;body[1]=1;body[2]=3;body[3]=5;body[11]=3;body[27]=9;
+    wire.append(body.data(),body.size());
+    auto bytes=[](std::string_view s){return std::span<std::uint8_t const>(reinterpret_cast<std::uint8_t const*>(s.data()),s.size());};
+    auto signer=[&](std::span<std::uint8_t const> message){
+        std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,server_seed.data(),server_seed.size()),EVP_PKEY_free);
+        std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+        AuthSignature sig{};std::size_t size=sig.size();
+        if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
+           EVP_DigestSign(ctx.get(),sig.data(),&size,message.data(),message.size())!=1||size!=sig.size())std::abort();
+        return sig;
+    };
+    // Independently assemble the protocol transcript in the test, not via production encoder.
+    std::string expected="THERMION-REPLY-V1";
+    auto append=[&](auto const& arr){expected.append(reinterpret_cast<char const*>(arr.data()),arr.size());};
+    append(server_key);append(encode_auth(request));append(request.signature);append(nonce);
+    expected.push_back(static_cast<char>(wire.size()>>8));expected.push_back(static_cast<char>(wire.size()));expected+=wire;
+    auto transcript=encode_reply_transcript(server_key,request,nonce,bytes(wire));
+    check(transcript&&transcript->size==expected.size()&&
+          std::string_view(reinterpret_cast<char const*>(transcript->bytes.data()),transcript->size)==expected,"canonical signed response transcript");
+    auto sig=signer(bytes(expected));
+    {SignedReplyVerifier verifier(server_key,request,nonce,20,10);
+     auto out=verifier.finish(bytes(wire),sig,true,11);
+     check(out&&out->claim.claim==ClaimedReply::status&&out->claim.generation==3,"pinned server valid response");
+     check(!verifier.finish(bytes(wire),sig,true,11),"response consumed");}
+    auto reject=[&](AuthKey const& pin,SignedApiProof const& req,ReplyChallenge const& challenge,
+        std::string_view response,AuthSignature const& signature,bool eof=true,std::optional<NetworkTick> now=11){
+        SignedReplyVerifier verifier(pin,req,challenge,20,10);
+        return !verifier.finish(bytes(response),signature,eof,now)&&!verifier.finish(bytes(wire),sig,true,11);
+    };
+    for(std::size_t i=0;i<sig.size();++i){auto bad=sig;bad[i]^=1;check(reject(server_key,request,nonce,wire,bad),"server signature mutation");}
+    for(std::size_t i=0;i<wire.size();++i){auto bad=wire;bad[i]^=1;check(reject(server_key,request,nonce,bad,sig),"signed response mutation");}
+    for(std::size_t i=0;i<nonce.size();++i){auto bad=nonce;bad[i]^=1;check(reject(server_key,request,bad,wire,sig),"challenge mutation");}
+    for(std::size_t i=0;i<request.signature.size();++i){auto bad=request;bad.signature[i]^=1;check(reject(server_key,bad,nonce,wire,sig),"request signature mutation");}
+    auto changed=request;++changed.request.token.operation;
+    check(reject(server_key,changed,nonce,wire,sig),"wrong operation token");
+    changed=request;++changed.generation;check(reject(server_key,changed,nonce,wire,sig),"wrong generation");
+    changed=request;changed.epoch[0]^=1;check(reject(server_key,changed,nonce,wire,sig),"wrong epoch");
+    changed=request;changed.request.expiry++;check(reject(server_key,changed,nonce,wire,sig),"wrong request expiry");
+    check(reject(key,request,nonce,wire,sig),"client key is not server pin");
+    check(reject({},request,nonce,wire,sig)&&reject(server_key,request,{},wire,sig),"empty pin or challenge");
+    check(reject(server_key,request,nonce,wire,sig,false),"no EOF");
+    check(reject(server_key,request,nonce,wire,sig,true,20)&&reject(server_key,request,nonce,wire,sig,true,9)&&
+          reject(server_key,request,nonce,wire,sig,true,std::nullopt),"local clock and deadline");
+    auto forged=wire;forged.back()=10;
+    check(decode_unverified_http_reply(bytes(forged),ApiOperation::status,true).has_value()&&
+          reject(server_key,request,nonce,forged,sig),"syntactic response is not authentic");
+    // Even a valid server signature cannot admit a malformed response.
+    auto malformed=wire+"x";auto bad_transcript=encode_reply_transcript(server_key,request,nonce,bytes(malformed));
+    if(!bad_transcript)std::abort();
+    auto bad_sig=signer(std::span(bad_transcript->bytes).first(bad_transcript->size));
+    check(reject(server_key,request,nonce,malformed,bad_sig),"signed malformed response denied");
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
