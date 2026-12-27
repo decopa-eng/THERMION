@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Inspect exact Rev346 signed socket native and PSA link probe results. Preserve Ed25519 wire contract; no unsigned fallback. Continue SDK auth and transport before field qualification.",
+    "next": "Inspect exact PSA capability probe and select a compatible reviewed Ed25519 SDK provider if unsupported; retain verified native signed socket path and no unsigned fallback. Device/field qualification last.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85413,10 +85413,12 @@
       "first_party_units": 11
     },
     "signed_socket_integration": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346.json",
+      "receipt": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346-NATIVE-VERIFIED.json",
       "commit": "179fae08dbbc511e8c1aa57c32ca3eef4b885a44",
       "run_id": 52058384199,
-      "verified": false
+      "verified": true,
+      "native_checks": 14882,
+      "ctest_per_profile": 22
     },
     "crypto_probe": {
       "receipt": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346.json",
