@@ -100,12 +100,16 @@ int main(){
     check(f.configured.observe(2).phase==P::running_pending,"running not confirmed");
     f.boot.validation=c::BootValidation::confirmed;
     check(f.configured.observe(2).phase==P::confirmed&&f.diagnostics.observe(2).running==f.boot.running,"explicit confirmation");
+    // A refused request at a later tick cannot refresh an earlier status.
+    f.tick(3);
+    check(!f.client.submit(f.req,3)&&f.diagnostics.observe(3).phase==P::unknown,"refused request does not restamp confirmation");
+    check(f.configured.poll(3)==R::refused&&f.diagnostics.observe(3).phase==P::unknown,"inactive poll does not restamp confirmation");
     f.config_available=false;
-    check(f.configured.observe(2).phase==P::unknown,"config lost blocks confirmation");
-    f.config_available=true;check(f.config.reload(2),"explicit reload");
-    f.tick(3);f.boot.running={3,c::BootSlot::a,digest(1)};
-    check(f.configured.observe(3).phase==P::rolled_back,"observed rollback");
-    check(!f.client.submit(f.req,3),"single transaction history retained");
+    check(f.configured.observe(3).phase==P::unknown,"config lost blocks confirmation");
+    f.config_available=true;check(f.config.reload(3),"explicit reload");
+    f.tick(4);f.boot.running={3,c::BootSlot::a,digest(1)};
+    check(f.configured.observe(4).phase==P::rolled_back,"observed rollback");
+    check(!f.client.submit(f.req,4),"single transaction history retained");
     Fixture g;check(g.config.reload(0),"load uncertain fixture");
     g.write_result=M::uncertain;
     check(g.config.migrate(3,true,0)==M::uncertain&&g.record.generation==4,"uncertain applied");
@@ -178,6 +182,8 @@ int main(){
     if(!missing_ticket)return 1;
     check(no_receipt.complete(*missing_ticket,true,0)==R::released,"unproven cleanup");
     check(no_receipt.observe(0).phase==P::unknown,"missing receipt cannot imply clean or drained");
+    ++unproven.req.intent.sequence;
+    check(!no_receipt.request(unproven.req,0)&&unproven.storage.state()==c::LeaseState::idle,"unknown release history blocks automatic replacement");
     std::printf("THERMION_SOFTWARE_CONFIG_STATUS %u/%u\n",n-failed,n);
     return failed?1:0;
 }
