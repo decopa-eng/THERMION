@@ -17,6 +17,10 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/host/components/thm_modes/mock_modes.cpp"
     "${FW}/host/components/thm_sensor/mock_sensor.cpp"
     "${FW}/host/components/thm_safety/mock_safety.cpp"
+    "${FW}/host/components/thm_fan/mock_fan.cpp"
+    "${FW}/host/components/thm_heater/mock_heater.cpp"
+    "${FW}/host/components/thm_regulation/mock_regulation.cpp"
+    "${FW}/host/components/thm_output_gate/mock_output_gate.cpp"
     "${FW}/candidate_sodium/main/sodium_verifier.cpp"
     PRIV_INCLUDE_DIRS
     "${FW}/software_candidate/components/thm_contracts/include"
@@ -31,6 +35,10 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/host/components/thm_modes/include"
     "${FW}/host/components/thm_sensor/include"
     "${FW}/host/components/thm_safety/include"
+    "${FW}/host/components/thm_fan/include"
+    "${FW}/host/components/thm_heater/include"
+    "${FW}/host/components/thm_regulation/include"
+    "${FW}/host/components/thm_output_gate/include"
     "${FW}/candidate_sodium/main"
     PRIV_REQUIRES lwip freertos esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash espressif__libsodium)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)

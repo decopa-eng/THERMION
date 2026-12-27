@@ -2485,7 +2485,7 @@ void peer_provision_tests(){
             nvs_test_store=&disk;
             anchor.saved=checkpoint_anchor(initial);
             {
-                CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},10000000);
+                CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000);
                 check(service.open_existing("thm_trust","peer",root,scope,trusted)&&
                       service.generation()==0&&disk.ro==1&&disk.rw==1&&disk.closes==1&&
                       disk.live==2&&disk.stages==0,"application durable admission");
@@ -2520,10 +2520,21 @@ void peer_provision_tests(){
                 check(result.progress==ChallengeTcpProgress::verified&&result.claim&&
                       service.mode().stop_asserted()&&!service.mode().ready,
                       "durable application verifies signed response from inhibited core");
+                const auto thermal=service.thermal();
+                check(thermal.gate.reason==thm::MockGateReason::stop_asserted&&thermal.gate.inhibited()&&
+                      thermal.regulation.numeric.status==thm::NumericStatus::inhibited&&
+                      thermal.regulation.numeric.bounded_coordinate==0&&thermal.regulation.numeric.integral==0&&
+                      thermal.heater.disposition==thm::IntentDisposition::stopped&&!thermal.heater.applied()&&
+                      thermal.fan.user==thm::IntentDisposition::stopped&&!thermal.fan.applied()&&
+                      thermal.fan.observed_need==thm::CoolingNeed::unknown&&!thermal.fan.observed_rotation()&&
+                      !thermal.fan.observed_airflow(),
+                      "application core preserves STOP through actual thermal denial chain");
                 check(service.begin_for(ApiOperation::status,0,1000000,true)&&service.active(),
                       "durable application pending exchange before shutdown");
                 service.close();
                 check(disk.live==0&&disk.closes==2&&!service.running()&&!service.active()&&
+                      !service.thermal().heater.applied()&&!service.thermal().fan.applied()&&
+                      service.thermal().regulation.numeric.bounded_coordinate==0&&
                       !service.step().claim&&!service.generation()&&
                       !service.open_existing("thm_trust","peer",root,scope,trusted)&&
                       disk.saved==encode_checkpoint(next)&&anchor.saved==checkpoint_anchor(next),

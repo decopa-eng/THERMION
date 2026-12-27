@@ -2,6 +2,10 @@
 #include "durable_local_service.hpp"
 #include "thm/mock_sensor.hpp"
 #include "thm/mock_safety.hpp"
+#include "thm/mock_output_gate.hpp"
+#include "thm/mock_regulation.hpp"
+#include "thm/mock_heater.hpp"
+#include "thm/mock_fan.hpp"
 #include "thm/api_mode_status_owner.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
@@ -9,21 +13,34 @@ namespace thm::qualification {
 // provider admitted here; unknown evidence must keep all modes inhibited.
 // Configuration is explicitly supplied synthetic contract data, not
 // a board profile or calibrated temperature limit. One serialized caller.
+struct CandidateThermalView {
+    thm::MockGateResult gate{};
+    thm::NumericBoundaryResult regulation{};
+    thm::HeaterIntentView heater{};
+    thm::FanIntentView fan{};
+};
 class CandidateApplication final {
     thm::MockSensor sensor_;
     thm::MockSafety safety_;
     thm::MockModes modes_;
     candidate::ApiModeStatusOwner status_;
     DurableLocalService service_;
-    std::uint64_t config_;
+    const std::uint64_t config_;
+    const thm::SensorEpoch epoch_;
+    std::optional<thm::Tick> cycle_tick_{};
     thm::MockSafetyDecision decision_{};
+    thm::MockOutputGate gate_;
+    thm::MockRegulationBoundary regulation_;
+    thm::MockHeater heater_;
+    thm::MockFan fan_;
+    CandidateThermalView thermal_{};
+    [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
     [[nodiscard]] bool refresh() noexcept;
     void stop_raw() noexcept;
 public:
-    CandidateApplication(thm::MockSafetyConfig config,candidate::NetworkTick status_age) noexcept:
-        sensor_(config.sensor),safety_(config),modes_(config.generation),
-        status_(modes_,status_age),config_(config.generation){}
+    CandidateApplication(thm::MockSafetyConfig config,thm::NumericMockConfig numeric,
+        candidate::NetworkTick status_age) noexcept;
     ~CandidateApplication();
     CandidateApplication(CandidateApplication const&)=delete;
     CandidateApplication& operator=(CandidateApplication const&)=delete;
@@ -41,6 +58,8 @@ public:
     [[nodiscard]] bool poll_idle() noexcept;
     [[nodiscard]] thm::ModeView mode() const noexcept{return modes_.view();}
     [[nodiscard]] thm::MockSafetyDecision safety() const noexcept{return decision_;}
+    // Diagnostic results only. No permit or physical actuator state.
+    [[nodiscard]] CandidateThermalView thermal() const noexcept{return thermal_;}
     [[nodiscard]] bool running() const noexcept{return !busy_&&!closed_&&service_.running();}
     [[nodiscard]] bool active() const noexcept{return !busy_&&!closed_&&service_.active();}
     void stop() noexcept;

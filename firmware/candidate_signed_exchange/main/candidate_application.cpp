@@ -8,9 +8,28 @@ namespace {
 struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
 struct WipeSeeds{AuthKey& a;AuthKey& b;~WipeSeeds(){sodium_memzero(a.data(),a.size());sodium_memzero(b.data(),b.size());}};
 }
+CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
+    thm::NumericMockConfig numeric,NetworkTick status_age) noexcept:
+    sensor_(config.sensor),safety_(config),modes_(config.generation),
+    status_(modes_,status_age),config_(config.generation),epoch_(config.sensor.epoch),
+    // Both reads are within one serialized synchronous evaluation. The
+    // private clock port is used only after a valid platform tick exists.
+    gate_({this,[](void const* p) noexcept{
+        return *static_cast<CandidateApplication const*>(p)->cycle_tick_;
+    }},{this,[](void const* p) noexcept -> std::optional<thm::MockGateContext>{
+        auto const& self=*static_cast<CandidateApplication const*>(p);
+        if(!self.cycle_tick_)return {};
+        return thm::MockGateContext{self.identity(),self.cycle_tick_,self.decision_,thm::MockEvidence::unknown};
+    }}),regulation_({numeric,config.sensor,config.generation}),
+    heater_({config.generation,config.sensor.epoch}),fan_({config.generation,config.sensor.epoch}){}
 CandidateApplication::~CandidateApplication(){close();}
+thm::MockGateIdentity CandidateApplication::identity() const noexcept {
+    const auto generation=modes_.view().generation;
+    return {config_,generation,epoch_,generation};
+}
 bool CandidateApplication::refresh() noexcept {
     const auto now=platform_monotonic_tick();
+    cycle_tick_=now;
     // This application deliberately has no physical source or qualified
     // protection evidence. No caller can substitute a ready mode port.
     decision_=safety_.evaluate({now,sensor_.snapshot(now),config_,
@@ -21,11 +40,29 @@ bool CandidateApplication::refresh() noexcept {
     if(!captured||!now||!modes_.view().stop_asserted()||modes_.view().ready){
         stop_raw();return false;
     }
+    // No application input can supply a permit, physical reference or
+    // protective cooling assessment. Evaluate the real existing denial
+    // chain at this captured tick, with the current local mode identity.
+    const auto mode=modes_.view();
+    thermal_.gate=gate_.observe();
+    thermal_.regulation=regulation_.evaluate({now,config_,mode,sensor_.control_snapshot(now),
+        0,false,thermal_.gate});
+    const thm::ThermalMockContext context{now,now,identity(),mode,decision_,thermal_.gate,
+        thm::MockEvidence::unknown,thm::MockEvidence::unknown};
+    thermal_.heater=heater_.evaluate(context);
+    thermal_.fan=fan_.evaluate(context,{},now);
+    if(!thermal_.gate.inhibited()||thermal_.gate.applied()||
+       thermal_.regulation.numeric.bounded_coordinate!=0||thermal_.regulation.numeric.integral!=0||
+       thermal_.heater.applied()||thermal_.fan.applied()){
+        stop_raw();return false;
+    }
     return true;
 }
 void CandidateApplication::stop_raw() noexcept {
     modes_.stop();
     service_.stop();
+    cycle_tick_.reset();
+    thermal_={};
 }
 bool CandidateApplication::open_existing(std::string_view partition,std::string_view name_space,
     AuthKey root,AuthKey scope,CheckpointAnchorPort anchor) noexcept {
