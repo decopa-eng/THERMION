@@ -301,7 +301,7 @@ bool LocalIssuedRuntime::open(NetworkTick expiry,std::optional<NetworkTick> serv
     std::optional<NetworkTick> client_now) noexcept {
     if(busy_||started_||retired_)return false;
     Busy busy(busy_);started_=true;
-    if(!entropy_.configured()||client_.awaiting(client_now)||!client_.ready_||
+    if(!entropy_.observe_lease()||client_.awaiting(client_now)||!client_.ready_||
        client_.retired_||!listener_.open(expiry,server_now)){
         shutdown();return false;
     }
@@ -310,8 +310,12 @@ bool LocalIssuedRuntime::open(NetworkTick expiry,std::optional<NetworkTick> serv
 bool LocalIssuedRuntime::begin(ApiOperation operation,std::uint64_t mode_generation,
     NetworkTick server_deadline,std::optional<NetworkTick> server_now,
     NetworkTick client_deadline,std::optional<NetworkTick> client_now,bool local_approval) noexcept {
-    if(busy_||!running()||active())return false;
+    if(busy_||!running()||active()||!local_approval||!server_now||!client_now||
+       server_deadline<=*server_now||client_deadline<=*client_now)return false;
     Busy busy(busy_);
+    // Observe the bound lease before issuing or reserving a new operation.
+    // The actual RNG fill independently rechecks it around the read.
+    if(!entropy_.observe_lease()){shutdown();return false;}
     if(service_.begin(operation,mode_generation,server_deadline,server_now,client_deadline,client_now,local_approval))return true;
     if(!listener_.port()||!client_.ready_||client_.retired_)shutdown();
     return false;
@@ -328,7 +332,7 @@ bool LocalIssuedRuntime::poll_idle(std::optional<NetworkTick> server_now,
     std::optional<NetworkTick> client_now) noexcept {
     if(busy_||!running()||active())return false;
     Busy busy(busy_);
-    if(!idle_current(server_now,client_now)){shutdown();return false;}
+    if(!entropy_.observe_lease()||!idle_current(server_now,client_now)){shutdown();return false;}
     return true;
 }
 void LocalIssuedRuntime::stop() noexcept {

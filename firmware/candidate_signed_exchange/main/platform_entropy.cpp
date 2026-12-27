@@ -6,6 +6,28 @@
 #include <sys/random.h>
 #endif
 namespace thm::qualification {
+namespace {
+struct Busy {
+    bool& flag;
+    explicit Busy(bool& f) noexcept:flag(f){flag=true;}
+    ~Busy(){flag=false;}
+};
+}
+std::uint64_t PlatformEntropy::bind_lease() noexcept {
+    // SDK configuration alone does not establish physical entropy.
+    // No automatic ADC/RF manipulation or pseudorandom fallback.
+    if(!configured()){retired_=true;return 0;}
+    const auto generation=authority_.generation?
+        authority_.generation(authority_.context):std::uint64_t{1};
+    if(!generation||(bound_&&generation!=bound_)){retired_=true;return 0;}
+    bound_=generation;
+    return generation;
+}
+bool PlatformEntropy::observe_lease() noexcept {
+    if(busy_||retired_)return false;
+    Busy busy(busy_);
+    return bind_lease()!=0;
+}
 ChallengeEntropyPort PlatformEntropy::port() noexcept {
     return {this,[](void* p,ChallengeEntropy& out) noexcept{
         return static_cast<PlatformEntropy*>(p)->fill(out);
@@ -21,18 +43,10 @@ bool PlatformEntropy::fill(ChallengeEntropy& out) noexcept {
         ~OutputGuard(){if(!success)sodium_memzero(output.data(),output.size());}
     } result{out};
     if(busy_||retired_)return false;
-    busy_=true;
-    struct Reset{bool& busy;~Reset(){busy=false;}} reset{busy_};
-    // On ESP the SDK does not report whether continuous physical entropy
-    // is enabled. No automatic ADC/RF manipulation or pseudorandom fallback.
-#ifdef ESP_PLATFORM
-    if(!authority_.context||!authority_.generation){retired_=true;return false;}
-#endif
-    const bool guarded=authority_.context&&authority_.generation;
-    if(!guarded&&(authority_.context||authority_.generation)){retired_=true;return false;}
-    const auto generation=guarded?authority_.generation(authority_.context):std::uint64_t{1};
-    if(!generation||(bound_&&generation!=bound_)){retired_=true;return false;}
-    bound_=generation;
+    Busy busy(busy_);
+    const auto generation=bind_lease();
+    if(!generation)return false;
+    const bool guarded=authority_.generation!=nullptr;
     ChallengeEntropy sample{};
 #ifdef ESP_PLATFORM
     esp_fill_random(sample.data(),sample.size());

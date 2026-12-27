@@ -14,6 +14,8 @@ class PlatformEntropy final {
     std::uint64_t bound_{};
     bool busy_{},retired_{};
     [[nodiscard]] bool fill(ChallengeEntropy&) noexcept;
+    // Called only while busy_; zero denotes terminal authority failure.
+    [[nodiscard]] std::uint64_t bind_lease() noexcept;
 public:
     explicit PlatformEntropy(EntropyAuthorityPort authority={}) noexcept:authority_(authority){}
     PlatformEntropy(PlatformEntropy const&)=delete;
@@ -26,6 +28,10 @@ public:
         return bool(authority_.context)==bool(authority_.generation);
 #endif
     }
+    // Observe and bind authority without sampling or enabling the RNG.
+    // A missing/replaced lease retires this adapter. This is an observation,
+    // not proof of physical entropy quality or future lease continuity.
+    [[nodiscard]] bool observe_lease() noexcept;
     // Output is all-zero on failure, including callback mutation of caller storage.
     [[nodiscard]] ChallengeEntropyPort port() noexcept;
 };

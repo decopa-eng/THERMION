@@ -1558,8 +1558,22 @@ void peer_provision_tests(){
                   clocked_wifi.submit({id,1,*now,LinkPhase::addressed},now),"platform clock owners share epoch");
             thm::ModeEvidence ev{*now,7,true,true};(void)clocked_modes.observe(ev);
             check(clocked_status.capture(ev),"platform clock status captured");
+            struct RuntimeLease {std::uint64_t generation{};unsigned reads{};};
+            RuntimeLease lease{};
+            EntropyAuthorityPort lease_port{&lease,[](void const* p) noexcept -> std::uint64_t{
+                auto& x=*const_cast<RuntimeLease*>(static_cast<RuntimeLease const*>(p));
+                ++x.reads;return x.generation;
+            }};
+            {
+                PlatformIssuedRuntime denied(clocked_issuer,clocked_wifi.port(),clocked_status.port(),clocked_modes,
+                                             10000000,seed,server_seed,lease_port);
+                check(!denied.open_until(*expiry)&&!denied.running()&&lease.reads==1,
+                      "configured but absent entropy lease prevents runtime open");
+                lease.generation=1;
+                check(!denied.open_until(*expiry),"absent lease runtime cannot reopen");
+            }
             PlatformIssuedRuntime idle(clocked_issuer,clocked_wifi.port(),clocked_status.port(),clocked_modes,
-                                       10000000,seed,server_seed);
+                                       10000000,seed,server_seed,lease_port);
             auto tick=platform_monotonic_tick();
             check(tick&&*tick>=*now&&idle.open_until(*expiry)&&idle.poll_idle(),
                   "platform clock runtime opens and observes idle");
@@ -1576,10 +1590,34 @@ void peer_provision_tests(){
             }
             check(result.progress==ChallengeTcpProgress::verified&&result.claim,
                   "platform clock runtime verifies real TCP response");
+            lease.generation=0;
+            check(!idle.poll_idle()&&!idle.running()&&!idle.active()&&clocked_issuer.current(),
+                  "idle entropy lease loss retires runtime without revoking signed provision");
+            lease.generation=2;
+            check(!idle.open_until(*expiry)&&!idle.begin_for(ApiOperation::status,0,1000000,true),
+                  "retired runtime cannot adopt replacement entropy lease");
+            {
+                PlatformIssuedRuntime fresh_runtime(clocked_issuer,clocked_wifi.port(),clocked_status.port(),
+                    clocked_modes,10000000,seed,server_seed,lease_port);
+                check(fresh_runtime.open_until(*expiry)&&fresh_runtime.poll_idle(),
+                      "explicit runtime reconstruction binds new lease");
+                lease.generation=3;
+                check(!fresh_runtime.begin_for(ApiOperation::status,0,1000000,true)&&
+                      !fresh_runtime.running()&&!fresh_runtime.active(),
+                      "lease replacement before issuance retires runtime");
+            }
+            // The original operation used number one. Neither failed open
+            // nor the lease refusal before begin may issue another number.
             tick=platform_monotonic_tick();
-            check(tick&&clocked_issuer.revoke(1,tick,true)&&!idle.poll_idle()&&
-                  !idle.running()&&!idle.active()&&!idle.open_until(*expiry)&&
-                  !idle.begin_for(ApiOperation::status,0,1000000,true)&&
+            auto next=clocked_issuer.issue_local_request(ApiOperation::status,0,*expiry,tick,true);
+            check(next&&next->token.operation==2,"lease refusal does not consume an operation");
+            PlatformIssuedRuntime revoked(clocked_issuer,clocked_wifi.port(),clocked_status.port(),clocked_modes,
+                                          10000000,seed,server_seed,lease_port);
+            check(revoked.open_until(*expiry),"fresh runtime for signed provision revocation");
+            tick=platform_monotonic_tick();
+            check(tick&&clocked_issuer.revoke(1,tick,true)&&!revoked.poll_idle()&&
+                  !revoked.running()&&!revoked.active()&&!revoked.open_until(*expiry)&&
+                  !revoked.begin_for(ApiOperation::status,0,1000000,true)&&
                   !clocked_issuer.issue_bound_request(ApiOperation::status,0,*expiry,tick,true),
                   "idle revocation retires platform-clock runtime");
         }
