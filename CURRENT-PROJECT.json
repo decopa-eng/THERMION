@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Inspect corrected Rev352 exact native and target CI, preserve initial failure evidence. Continue non-actuating integration.",
+    "next": "Inspect exact target link result; native verified. Continue non-actuating SDK integration.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85477,11 +85477,14 @@
       "first_party_units": 20
     },
     "loopback_listener": {
-      "receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV352-CORRECTED.json",
+      "receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV352-NATIVE-VERIFIED.json",
       "commit": "16fabaf1e82488f5c7799f917d59908254625962",
       "run_id": 52063788167,
       "verified": false,
-      "authentication_admitted": false
+      "authentication_admitted": false,
+      "native_verified": true,
+      "native_checks": 212,
+      "target_verified": false
     }
   }
 }

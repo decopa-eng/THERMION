@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "revision": 352,
+  "status": "LOCAL_LISTENER_NATIVE_VERIFIED_TARGET_PENDING",
+  "policy": "THM-POL-002",
+  "candidate_receipt": {
+    "path": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV352-CORRECTED.json",
+    "blob_sha": "9c143d6a756ad3593bd7defa27869144f41626d6"
+  },
+  "tested_commit": "16fabaf1e82488f5c7799f917d59908254625962",
+  "ci": {
+    "run_id": 52063788167,
+    "jobs": [
+      {
+        "id": 160982629625,
+        "profile": "OFF",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "checks": 106
+      },
+      {
+        "id": 160982629888,
+        "profile": "ON",
+        "conclusion": "success",
+        "checkout_verified": true,
+        "checks": 106
+      }
+    ],
+    "total_checks": 212,
+    "total_passed": 212,
+    "new_checks_per_profile": 18,
+    "policy_identical": true,
+    "first_party_warning_and_sanitizer_error_markers": 0,
+    "target_job": {
+      "id": 160982629879,
+      "status": "in_progress",
+      "conclusion": null,
+      "verified": false
+    }
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "limitations": [
+    "Local IPv4 only, no external network, TLS, production listener, actual radio or hardware execution. Network identity is supplied by existing logical owner; observed loss is detected on serialized calls only, not upstream loss supervision or true SDK provider. Caller must preserve one owner lifetime per store and valid monotonic time. No product/physical/independent admission."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
