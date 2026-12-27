@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Verify exact Rev354 response decoder; retain explicit untrusted response boundary, then progress SDK integration before device qualification.",
+    "next": "Continue substantive non-actuating SDK integration; response decoder verified without authenticity claim.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85488,11 +85488,15 @@
       "first_party_units": 21
     },
     "unverified_reply_decoder": {
-      "receipt": "spec/review/CANDIDATE-UNVERIFIED-REPLY-REV354.json",
+      "receipt": "spec/review/CANDIDATE-UNVERIFIED-REPLY-REV354-VERIFIED.json",
       "commit": "93b82fa1756601b16305c6b1adf55e52ccf44b77",
       "run_id": 52065800823,
-      "verified": false,
-      "authentication_admitted": false
+      "verified": true,
+      "authentication_admitted": false,
+      "native_verified": true,
+      "native_checks": 1870,
+      "target_verified": true,
+      "first_party_units": 22
     }
   }
 }
