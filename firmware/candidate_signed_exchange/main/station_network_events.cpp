@@ -49,36 +49,46 @@ NetworkStatusPort StationNetworkEvents::port() & noexcept {
     }};
 }
 bool StationEventQueue::enqueue(StationEvent event,std::optional<NetworkTick> now) noexcept {
-    if(lost_.load(std::memory_order_acquire))return false;
-    if(!now||event==StationEvent::stream_lost){
-        lost_.store(1,std::memory_order_release);return false;
-    }
-    const auto head=head_.load(std::memory_order_relaxed);
-    const auto next=(head+1U)%slots;
-    if(next==tail_.load(std::memory_order_acquire)){
-        lost_.store(1,std::memory_order_release);return false;
-    }
-    queue_[head]={event,*now};
-    head_.store(next,std::memory_order_release);
+    Guard guard(*this);
+    if(lost_)return false;
+    if(!now||event==StationEvent::stream_lost){lost_=true;return false;}
+    const auto next=(head_+1U)%slots;
+    if(next==tail_){lost_=true;return false;}
+    queue_[head_]={event,*now};
+    head_=next;
     return true;
 }
 std::optional<NetworkStatus> StationEventQueue::current(std::optional<NetworkTick> now) noexcept {
-    if(!now){lost_.store(1,std::memory_order_release);return {};}
-    if(lost_.load(std::memory_order_acquire))return {};
-    auto tail=tail_.load(std::memory_order_relaxed);
-    const auto head=head_.load(std::memory_order_acquire);
-    // Bound work to the captured batch. Never publish a status while
-    // a newer event is already queued or a timestamp is in the future.
-    while(tail!=head){
-        const auto entry=queue_[tail];
-        if(entry.tick>*now)return {};
-        (void)events_.consume(entry.event,entry.tick);
-        tail=(tail+1U)%slots;
-        tail_.store(tail,std::memory_order_release);
+    unsigned remaining{};
+    {
+        Guard guard(*this);
+        if(!now){lost_=true;return {};}
+        if(lost_)return {};
+        remaining=(head_+slots-tail_)%slots;
     }
-    if(lost_.load(std::memory_order_acquire)||head_.load(std::memory_order_acquire)!=tail)return {};
+    // At most eight entries from the initial batch. The lock covers one
+    // queue entry at a time, never the owner transition or a provider.
+    while(remaining){
+        Entry entry{};
+        {
+            Guard guard(*this);
+            if(lost_)return {};
+            entry=queue_[tail_];
+            if(entry.tick>*now)return {}; // leave future event queued
+            tail_=(tail_+1U)%slots;
+        }
+        --remaining;
+        (void)events_.consume(entry.event,entry.tick);
+    }
+    {
+        Guard guard(*this);
+        if(lost_||head_!=tail_)return {};
+    }
     auto status=events_.port().current(now);
-    if(lost_.load(std::memory_order_acquire)||head_.load(std::memory_order_acquire)!=tail)return {};
+    {
+        Guard guard(*this);
+        if(lost_||head_!=tail_)return {};
+    }
     return status;
 }
 NetworkStatusPort StationEventQueue::port() & noexcept {

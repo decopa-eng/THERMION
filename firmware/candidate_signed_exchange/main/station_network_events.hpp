@@ -1,10 +1,13 @@
 #pragma once
 #include "thm/network_status_owner.hpp"
 #include <array>
-#include <atomic>
 #ifdef ESP_PLATFORM
 #include "esp_event.h"
 #include "esp_netif.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#else
+#include <mutex>
 #endif
 namespace thm::qualification {
 enum class StationEvent : std::uint8_t { associated, ipv4_ready, disconnected, ipv4_lost, stream_lost };
@@ -31,16 +34,42 @@ public:
 };
 // Bounded single-producer/single-consumer handoff. Only the consumer
 // touches the state machine; the event producer copies timestamped values.
-// No allocation, blocking, or SDK payload retained. Overflow is sticky.
-// Both contexts must be quiescent before destruction. One producer and
-// one serialized consumer are required; not an ISR or MPSC interface.
+// No queue allocation or SDK payload retained. Overflow is sticky.
+// A short task-context critical section protects queue storage on ESP;
+// the native qualification uses a mutex. State transitions and provider
+// calls always execute outside the queue guard. Both contexts must be
+// quiescent before destruction; one serialized reader, not an ISR API.
 class StationEventQueue final {
     struct Entry {StationEvent event{};candidate::NetworkTick tick{};};
     static constexpr unsigned slots=9;
-    static_assert(std::atomic<unsigned>::is_always_lock_free);
     StationNetworkEvents events_;
     std::array<Entry,slots> queue_{};
-    std::atomic<unsigned> head_{},tail_{},lost_{};
+    unsigned head_{},tail_{};
+    bool lost_{};
+#ifdef ESP_PLATFORM
+    portMUX_TYPE mux_=portMUX_INITIALIZER_UNLOCKED;
+#else
+    std::mutex mux_{};
+#endif
+    struct Guard {
+        StationEventQueue& owner;
+        explicit Guard(StationEventQueue& q) noexcept:owner(q){
+#ifdef ESP_PLATFORM
+            taskENTER_CRITICAL(&owner.mux_);
+#else
+            owner.mux_.lock();
+#endif
+        }
+        ~Guard(){
+#ifdef ESP_PLATFORM
+            taskEXIT_CRITICAL(&owner.mux_);
+#else
+            owner.mux_.unlock();
+#endif
+        }
+        Guard(Guard const&)=delete;
+        Guard& operator=(Guard const&)=delete;
+    };
     [[nodiscard]] std::optional<candidate::NetworkStatus> current(std::optional<candidate::NetworkTick>) noexcept;
 public:
     explicit StationEventQueue(candidate::NetworkTick maximum_age) noexcept:events_(maximum_age){}

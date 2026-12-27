@@ -1662,6 +1662,10 @@ void peer_provision_tests(){
             check(filled&&!overflow.enqueue(StationEvent::disconnected,1)&&
                   !overflow.port().current(1)&&!overflow.enqueue(StationEvent::associated,2),
                   "full queue lost disconnect permanently suppresses previous authority");
+            StationEventQueue future(20);
+            check(future.enqueue(StationEvent::associated,1)&&future.enqueue(StationEvent::ipv4_ready,2)&&
+                  !future.port().current(1)&&addressed_identity(future.port().current(2),2)==id,
+                  "future queue entry remains pending until its timestamp");
         }
     }
     {
