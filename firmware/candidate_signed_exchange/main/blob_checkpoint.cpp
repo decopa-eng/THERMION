@@ -44,9 +44,18 @@ CheckpointAnchor checkpoint_anchor(ProvisionCheckpoint const& p) noexcept {
         result.digest[i]=bytes[bytes.size()-result.digest.size()+i];
     return result;
 }
+bool AnchoredCheckpoint::providers_valid() const noexcept {
+    return data_.context&&data_.load&&data_.replace&&anchor_.context&&anchor_.load&&anchor_.advance&&
+           data_.context!=anchor_.context;
+}
+bool AnchoredCheckpoint::matches(ProvisionCheckpoint const& expected,CheckpointAnchor const& digest) noexcept {
+    // The caller has validated the exact value snapshot and derived its
+    // canonical digest. Equality cannot admit different typed data.
+    // Both live providers are still read, in data-then-anchor order.
+    return data_.load(data_.context)==expected&&anchor_.load(anchor_.context)==digest;
+}
 std::optional<ProvisionCheckpoint> AnchoredCheckpoint::load_raw() noexcept {
-    if(!data_.context||!data_.load||!data_.replace||!anchor_.context||!anchor_.load||!anchor_.advance||
-       data_.context==anchor_.context)return {};
+    if(!providers_valid())return {};
     auto saved=data_.load(data_.context);
     if(!saved||!valid_checkpoint(*saved))return {};
     if(anchor_.load(anchor_.context)!=checkpoint_anchor(*saved))return {};
@@ -64,12 +73,14 @@ bool AnchoredCheckpoint::replace(ProvisionCheckpoint old,ProvisionCheckpoint nex
     if(old.root!=next.root||old.scope!=next.scope||
        old.generation==std::numeric_limits<std::uint64_t>::max()||next.generation!=old.generation+1||
        !valid_checkpoint(next))return false;
-    if(load_raw()!=old){retired_=true;return false;}
+    if(!providers_valid()||!valid_checkpoint(old)){retired_=true;return false;}
     const auto before=checkpoint_anchor(old),after=checkpoint_anchor(next);
+    if(!matches(old,before)){retired_=true;return false;}
     // Anchor FIRST. Never acknowledge a blob transition until both providers
     // confirm the exact same new record. No compensating decrement.
+    // Reuse only these two locally derived digests within this call.
     if(!anchor_.advance(anchor_.context,before,after)||anchor_.load(anchor_.context)!=after||
-       !data_.replace(data_.context,old,next)||load_raw()!=next){retired_=true;return false;}
+       !data_.replace(data_.context,old,next)||!matches(next,after)){retired_=true;return false;}
     return true;
 }
 ProvisionCheckpointPort AnchoredCheckpoint::port() & noexcept {

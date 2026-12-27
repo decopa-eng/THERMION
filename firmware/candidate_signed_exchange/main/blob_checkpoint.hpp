@@ -47,6 +47,8 @@ class AnchoredCheckpoint final {
     ProvisionCheckpointPort data_;
     CheckpointAnchorPort anchor_;
     bool busy_{},retired_{};
+    [[nodiscard]] bool providers_valid() const noexcept;
+    [[nodiscard]] bool matches(ProvisionCheckpoint const&,CheckpointAnchor const&) noexcept;
     [[nodiscard]] std::optional<ProvisionCheckpoint> load_raw() noexcept;
     [[nodiscard]] std::optional<ProvisionCheckpoint> load() noexcept;
     [[nodiscard]] bool replace(ProvisionCheckpoint,ProvisionCheckpoint) noexcept;

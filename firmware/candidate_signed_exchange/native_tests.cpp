@@ -1348,16 +1348,21 @@ void peer_provision_tests(){
     }
     {
         const ProvisionCheckpoint initial{root,scope,0,{}};
-        struct Data {std::optional<ProvisionCheckpoint> saved;bool fail{};unsigned writes{};};
-        struct Anchor {std::optional<CheckpointAnchor> saved;bool fail{},lie{};unsigned writes{};};
+        struct Data {std::optional<ProvisionCheckpoint> saved;bool fail{};unsigned writes{},reads{};bool lie{};};
+        struct Anchor {std::optional<CheckpointAnchor> saved;bool fail{},lie{};unsigned writes{},reads{};};
         Data data{initial};Anchor anchor{checkpoint_anchor(initial)};
-        ProvisionCheckpointPort storage{&data,[](void* p) noexcept{return static_cast<Data*>(p)->saved;},
+        ProvisionCheckpointPort storage{&data,[](void* p) noexcept{
+                auto& x=*static_cast<Data*>(p);++x.reads;return x.saved;
+            },
             [](void* p,ProvisionCheckpoint const& old,ProvisionCheckpoint const& next) noexcept{
                 auto& x=*static_cast<Data*>(p);++x.writes;
                 if(x.fail||x.saved!=old)return false;
-                x.saved=next;return true;
+                if(!x.lie)x.saved=next;
+                return true;
             }};
-        CheckpointAnchorPort trusted{&anchor,[](void* p) noexcept{return static_cast<Anchor*>(p)->saved;},
+        CheckpointAnchorPort trusted{&anchor,[](void* p) noexcept{
+                auto& x=*static_cast<Anchor*>(p);++x.reads;return x.saved;
+            },
             [](void* p,CheckpointAnchor const& old,CheckpointAnchor const& next) noexcept{
                 auto& x=*static_cast<Anchor*>(p);++x.writes;
                 if(x.fail||x.saved!=old||next.generation!=old.generation+1)return false;
@@ -1406,6 +1411,37 @@ void peer_provision_tests(){
         check(recovered.install(fresh,fresh_sig,2,0,true),"separate consistent synthetic fixture accepts fresh generation");
         anchor.saved.reset();
         check(!recovered.checked_port().current()&&!recovered.current(),"live loss of anchor retires authority");
+        // Isolate one joint replacement from the enclosing provisioning
+        // owner's additional readbacks. Both providers must still be read.
+        const ProvisionCheckpoint next{root,scope,1,record.credential.epoch};
+        data.saved=initial;anchor.saved=checkpoint_anchor(initial);
+        {
+            AnchoredCheckpoint joint(storage,trusted);auto port=joint.port();
+            auto dr=data.reads,ar=anchor.reads,dw=data.writes,aw=anchor.writes;
+            check(port.replace(port.context,initial,next)&&data.reads-dr==2&&anchor.reads-ar==3&&
+                  data.writes-dw==1&&anchor.writes-aw==1&&data.saved==next&&anchor.saved==checkpoint_anchor(next),
+                  "joint transition keeps exact live preflight and readback counts");
+        }
+        data.saved=initial;anchor.saved=checkpoint_anchor(initial);
+        {
+            auto wrong=initial;wrong.last_epoch[0]=1;
+            AnchoredCheckpoint joint(storage,trusted);auto port=joint.port();
+            auto dw=data.writes,aw=anchor.writes;
+            check(!port.replace(port.context,wrong,next)&&!port.load(port.context)&&
+                  data.writes==dw&&anchor.writes==aw,"invalid expected checkpoint retires without writes");
+        }
+        data.saved=initial;anchor.saved=checkpoint_anchor(initial);data.lie=true;
+        {
+            AnchoredCheckpoint joint(storage,trusted);auto port=joint.port();
+            check(!port.replace(port.context,initial,next)&&data.saved==initial&&
+                  anchor.saved==checkpoint_anchor(next)&&!port.load(port.context),
+                  "false data acknowledgement cannot publish joint transition");
+        }
+        data.lie=false;
+        {
+            AnchoredCheckpoint joint(storage,trusted);auto port=joint.port();
+            check(!port.load(port.context),"false data acknowledgement leaves restart stranded");
+        }
     }
     // Compare against the previous member layout on the same host ABI.
     struct PreviousOwnerLayout {

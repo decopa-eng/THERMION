@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "revision": 388,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "f1175edd59ee5694762479dd20f1d00f39abda44",
+  "task": "INT-344-B",
+  "change": "Reuse the two canonical checkpoint digests only within one joint replacement, require exact typed snapshots and live data/anchor equality, preserve anchor-first CAS and readback.",
+  "expected_cost": {
+    "canonical_digest_constructions_successful_joint_replace_before": 4,
+    "after": 2,
+    "data_reads": 2,
+    "anchor_reads": 3,
+    "anchor_writes": 1,
+    "data_writes": 1,
+    "excludes_backend_hashing": true
+  },
+  "tests": "Exact read/write counts, invalid expected record retirement, lying data acknowledgement and stranded restart, existing failure/replay tests.",
+  "previous_ci": {
+    "rev384": {
+      "workflows_successful": 34,
+      "workflows_total": 34
+    },
+    "rev385": {
+      "native_checks": 5914,
+      "jobs_successful": 3
+    },
+    "rev386": {
+      "native_checks": 5914,
+      "native_jobs_successful": 2,
+      "target": "pending at intake"
+    },
+    "rev387": {
+      "run_id": 52098418534,
+      "status": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev388 CI and compiler resource results pending.",
+    "Digest construction count is a source-level operation count, not measured runtime CPU improvement. No trusted physical anchor, hardware runtime or product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
