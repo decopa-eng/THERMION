@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "revision": 343,
+  "status": "EXCLUSIVE_DENIAL_ONLY_ACTUATOR_IMPLEMENTED_VERIFICATION_PENDING",
+  "policy": "THM-POL-002",
+  "candidate_commit": "7a9e4476f74ab305c466a9e188655c691d407366",
+  "input_commit": "138919914149a3ef05c44613e924b90a499eb562",
+  "previous_closure": {
+    "path": "spec/review/SOFTWARE-CLOSURE-REV342.json",
+    "blob_sha": "2a5d8950a2392ac81a2ee427f3b7a8e5fd5f017d"
+  },
+  "new_source_blobs": {
+    ".github/workflows/software-exclusive-actuator.yml": "3e38774c39efafec99fd6022ac9b838e9171b8ff",
+    "firmware/software_candidate/components/thm_actuator_hal/include/thm/mock_actuator_backend.hpp": "a8a5094302d44846e240715b09d02d98c8d390e3",
+    "firmware/software_candidate/components/thm_actuator_hal/mock_actuator_backend.cpp": "dc5b14867097714d4cc8ddad868ff1b218603363",
+    "firmware/software_candidate/components/thm_output_gate/include/thm/exclusive_mock_output_gate.hpp": "73190af19cb9f57dff1c3e208831e3ad451df108",
+    "firmware/software_candidate/components/thm_output_gate/exclusive_mock_output_gate.cpp": "5a4ad2a05117a15f885926fca29c8e6323ce2367",
+    "firmware/software_candidate/exclusive_actuator/CMakeLists.txt": "8a3c82b28299b712c02509c63622456979460d5c",
+    "firmware/software_candidate/tests/exclusive_actuator_tests.cpp": "23c3d8213898721eb992c4a452baa5d9da4367f6",
+    "firmware/host/components/thm_output_gate/include/thm/mock_output_gate.hpp": "1b5631f7469cda3bf5983b1ee9f833903547bac6",
+    "firmware/host/components/thm_output_gate/mock_output_gate.cpp": "c0cc08fdaae19c5dd3d70ea95201e5bee53c035f",
+    "firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp": "18de7577502922c4049e6b5ef30c6025564e7bbe",
+    "firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp": "6165db58f339e2162b2bd1dd05ba56f448a98276",
+    "firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp": "7f49f9bda32dcbdc0e39583732139f0b0a73445a",
+    "firmware/host/components/thm_contracts/include/thm/contracts.hpp": "972686f49df569b29861546d998072719f739b7c",
+    "firmware/host/components/thm_platform/include/thm/manual_clock.hpp": "af9002215a3b92df28643bf5871c542130fd39da",
+    "firmware/host/tests/gate_tests.cpp": "d1ffecbe69e142b1b63717854850ac5086d6069a"
+  },
+  "source_comparison": "Seven added source/test/build/workflow files only; eight existing linked host dependency/test pins captured. No prior source/workflow pins changed.",
+  "technical_change": "Original non-actuating MockActuatorBackend private constructor/deny/audit, sole friend and owner ExclusiveMockOutputGate; actual existing MockOutputGate linked and called on every serialized operation, reentry rejected, result remains inhibit-only. Instance-local saturating request/observation counters, read-only audit copy, no physical feedback or effect. Compile-time access and noncopyability assertions, runtime denial, STOP, fault, retirement, replay, expiry, invalid clock/context, independent instances, reentry and existing full gate test regression.",
+  "ci": {
+    "run_id": 52056569295,
+    "jobs": [
+      {
+        "id": 160959650557,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 160959650934,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "previous_guard": {
+    "run_id": 52056461742,
+    "job_id": 160959318810,
+    "negative_cases_rejected": 16,
+    "conclusion": "success"
+  },
+  "previous_docs_run": 52056461781,
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24"
+    ],
+    "closed": 24,
+    "remaining": 1
+  },
+  "related_open_packages": [
+    "BIND-14"
+  ],
+  "new_software_closures": 0,
+  "historical_counts": {
+    "original_inventory": 249,
+    "requirements_reclassified": 0,
+    "new_partial_assertion_anchors": 0,
+    "total_partial_assertion_anchored": 73,
+    "remaining_without_direct_assertion": 16,
+    "remaining_with_host_or_host_model_tier": 0,
+    "remaining_with_build_tier": 0,
+    "formal_independent_pending": 249,
+    "product_tasks_closed": 0,
+    "new_binding_anchors": 1,
+    "bindings_with_partial_fixture_assertion": 37,
+    "bindings_without_partial_fixture_assertion": 25
+  },
+  "limitations": [
+    "CI not yet verified. Non-actuating native fixture only; no electrical output, production permit minting, GPIO, board binding, qualified independent thermal protection, hardware reset, physical effect or target admission. Single serialized owner; no multithread or hardware claims."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
