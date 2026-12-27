@@ -170,6 +170,14 @@ int main(){
     receipt=proof.evidence().current();
     check(receipt&&receipt->disposition==c::CompletionDisposition::drained_release,"expiry at completion");
     check(port.complete(*exp,true,1)==R::refused&&!proof.evidence().current(),"old receipt cleared on rejected completion");
+    Fixture unproven;unproven.record.schema=2;
+    check(unproven.config.reload(0),"missing receipt fixture");
+    c::ConfiguredUpdateOwner no_receipt(unproven.update,unproven.config.port(),unproven.platform.port(),{});
+    auto missing_ticket=no_receipt.request(unproven.req,0);
+    check(missing_ticket.has_value(),"missing receipt lease");
+    if(!missing_ticket)return 1;
+    check(no_receipt.complete(*missing_ticket,true,0)==R::released,"unproven cleanup");
+    check(no_receipt.observe(0).phase==P::unknown,"missing receipt cannot imply clean or drained");
     std::printf("THERMION_SOFTWARE_CONFIG_STATUS %u/%u\n",n-failed,n);
     return failed?1:0;
 }
