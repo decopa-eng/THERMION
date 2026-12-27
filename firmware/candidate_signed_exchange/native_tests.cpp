@@ -9,6 +9,7 @@
 #include "challenge_tcp.hpp"
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
+#include "platform_clock.hpp"
 #include "peer_provision.hpp"
 #include "host_checkpoint_file.hpp"
 #include "blob_checkpoint.hpp"
@@ -1538,13 +1539,48 @@ void peer_provision_tests(){
                   !service.begin(ApiOperation::status,0,5,4,110,100,true),
                   "runtime post-send expiry suppresses claim and retires both endpoints");
         }
+        check(issuer.revoke(2,4,true)&&!issuer.issue_bound_request(ApiOperation::status,0,5,4,true),
+              "prior generation revoked");
         {
-            LocalIssuedRuntime idle(issuer,local_wifi.port(),local_status.port(),local_modes,5,seed,server_seed);
-            check(idle.open(9,4,100)&&idle.poll_idle(4,100),"explicit fresh runtime starts idle");
-            check(issuer.revoke(2,4,true)&&!idle.poll_idle(4,100)&&!idle.running()&&!idle.active()&&
-                  !idle.open(9,4,100)&&!idle.begin(ApiOperation::status,0,5,4,110,100,true)&&
-                  !issuer.issue_bound_request(ApiOperation::status,0,5,4,true),
-                  "idle revocation retires runtime without reopening or issuance");
+            // Real native clock and all owners in one explicit local
+            // microsecond domain. No sleeps to manufacture elapsed time.
+            auto now=platform_monotonic_tick();
+            auto expiry=platform_deadline(now,10000000);
+            check(now&&expiry&&!platform_deadline(now,0)&&!platform_deadline({},1)&&
+                  !platform_deadline(std::numeric_limits<NetworkTick>::max(),1),
+                  "platform deadline checked arithmetic");
+            if(!now||!expiry)std::abort();
+            auto clocked=record;clocked.credential.expiry=*expiry;
+            PeerProvisionOwner clocked_issuer(root,scope);
+            NetworkStatusOwner clocked_wifi(10000000);thm::MockModes clocked_modes(7);
+            ApiModeStatusOwner clocked_status(clocked_modes,10000000);
+            check(clocked_issuer.install(clocked,sign_record(scope,clocked),0,now,true)&&
+                  clocked_wifi.submit({id,1,*now,LinkPhase::addressed},now),"platform clock owners share epoch");
+            thm::ModeEvidence ev{*now,7,true,true};(void)clocked_modes.observe(ev);
+            check(clocked_status.capture(ev),"platform clock status captured");
+            LocalIssuedRuntime idle(clocked_issuer,clocked_wifi.port(),clocked_status.port(),clocked_modes,
+                                    10000000,seed,server_seed);
+            auto tick=platform_monotonic_tick();
+            check(tick&&*tick>=*now&&idle.open(*expiry,tick,tick)&&idle.poll_idle(tick,tick),
+                  "platform clock runtime opens and observes idle");
+            auto deadline=platform_deadline(tick,1000000);
+            if(!deadline)std::abort();
+            check(idle.begin(ApiOperation::status,0,*deadline,tick,*deadline,tick,true),
+                  "platform clock issued operation begins");
+            ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
+            for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
+                tick=platform_monotonic_tick();
+                result=idle.step(tick,tick);
+                if(result.progress==ChallengeTcpProgress::pending)usleep(1000);
+            }
+            check(result.progress==ChallengeTcpProgress::verified&&result.claim,
+                  "platform clock runtime verifies real TCP response");
+            tick=platform_monotonic_tick();
+            check(tick&&clocked_issuer.revoke(1,tick,true)&&!idle.poll_idle(tick,tick)&&
+                  !idle.running()&&!idle.active()&&!idle.open(*expiry,tick,tick)&&
+                  !idle.begin(ApiOperation::status,0,*deadline,tick,*deadline,tick,true)&&
+                  !clocked_issuer.issue_bound_request(ApiOperation::status,0,*deadline,tick,true),
+                  "idle revocation retires platform-clock runtime");
         }
     }
     {

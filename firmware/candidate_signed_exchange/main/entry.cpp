@@ -9,6 +9,7 @@
 #include "challenge_tcp.hpp"
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
+#include "platform_clock.hpp"
 #include "peer_provision.hpp"
 #include "blob_checkpoint.hpp"
 #include "thm/network_status_owner.hpp"
@@ -84,6 +85,10 @@ using namespace thm::qualification;
 [[gnu::noinline]] int provision_cases(NetworkStatusOwner& wifi,thm::MockModes& modes) noexcept {
 #ifdef ESP_PLATFORM
     {
+        // Retain the real SDK clock adapter in the target link. This
+        // qualification image is not executed by CI.
+        auto tick=platform_monotonic_tick();
+        if(!platform_deadline(tick,1000000))return 21;
         // Link fixture intentionally never grants a physical entropy lease.
         PlatformEntropy entropy;
         auto entropy_port=entropy.port();ChallengeEntropy sample{};
