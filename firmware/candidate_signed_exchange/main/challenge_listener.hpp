@@ -7,6 +7,7 @@ namespace thm::qualification {
 enum class ChallengeAccept : std::uint8_t { pending, accepted, rejected, retired };
 class ChallengeListener final {
     friend class LocalIssuedExchange;
+    friend class LocalIssuedService;
     candidate::NetworkStatusPort network_;
     candidate::CredentialPort credentials_;
     PeerProvisionOwner* provision_{};
@@ -77,6 +78,29 @@ public:
     [[nodiscard]] bool begin(IssuedLocalRequest const&,candidate::NetworkTick server_deadline,
         std::optional<candidate::NetworkTick> server_now,candidate::NetworkTick client_deadline,
         std::optional<candidate::NetworkTick> client_now) noexcept;
+    [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick> server_now,
+        std::optional<candidate::NetworkTick> client_now) noexcept;
+    void cancel(std::optional<candidate::NetworkTick> client_now) noexcept;
+};
+// Application-facing non-actuating local service. One serialized owner
+// drives the two provision-bound endpoints; both must outlive this service.
+// No automatic approval, remote token issuance, retries or heap allocation.
+// A successful exchange releases its slot; terminal connection failures
+// close the listener and require explicit reconstruction of the endpoints.
+class LocalIssuedService final {
+    ChallengeClient& client_;
+    ChallengeListener& listener_;
+    std::optional<LocalIssuedExchange> exchange_{};
+    bool busy_{};
+public:
+    LocalIssuedService(ChallengeClient& client,ChallengeListener& listener) noexcept:
+        client_(client),listener_(listener){}
+    LocalIssuedService(LocalIssuedService const&)=delete;
+    LocalIssuedService& operator=(LocalIssuedService const&)=delete;
+    [[nodiscard]] bool begin(candidate::ApiOperation,std::uint64_t mode_generation,
+        candidate::NetworkTick server_deadline,std::optional<candidate::NetworkTick> server_now,
+        candidate::NetworkTick client_deadline,std::optional<candidate::NetworkTick> client_now,
+        bool local_approval) noexcept;
     [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick> server_now,
         std::optional<candidate::NetworkTick> client_now) noexcept;
     void cancel(std::optional<candidate::NetworkTick> client_now) noexcept;

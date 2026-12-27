@@ -118,6 +118,14 @@ using namespace thm::qualification;
             ChallengeListener listener(wifi.port(),provisioning,{},modes,5,{});
             if(listener.open(5,0)||listener.port())return 13;
         }
+        {
+            ChallengeClient client(provisioning,{},{});
+            ChallengeListener listener(wifi.port(),provisioning,{},modes,5,{});
+            LocalIssuedService service(client,listener);
+            if(service.begin(ApiOperation::status,0,5,0,5,0,true)||
+               service.step(0,0).claim)return 20;
+            service.cancel(0);
+        }
     }
 #ifdef ESP_PLATFORM
     {

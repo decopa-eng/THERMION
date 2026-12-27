@@ -13,6 +13,7 @@ struct ChallengeEntropyPort {
 // peer's request expiry are separate domains. No key export or raw signing.
 class ChallengeClient final {
     friend class LocalClientExchange;
+    friend class LocalIssuedService;
     friend class ChallengeTcp;
     candidate::CredentialPort credentials_;
     ChallengeEntropyPort entropy_;

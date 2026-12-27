@@ -1500,25 +1500,39 @@ void peer_provision_tests(){
             }
             check(result.progress==ChallengeTcpProgress::verified&&result.claim,
                   "fresh generation bound issuance verified");
-            // The server has already produced a genuine signed STATUS,
-            // but its exclusive operation deadline must still hold until
-            // the paired owner publishes the verified client claim.
-            auto timeout=issuer.issue_bound_request(ApiOperation::status,0,5,0,true);
-            if(!timeout)std::abort();
-            LocalIssuedExchange paired(rotated_client,rotated_listener);
-            check(paired.begin(*timeout,4,0,110,100),"paired deadline fixture");
+            // The application service now owns issuance and both endpoints.
+            LocalIssuedService service(rotated_client,rotated_listener);
+            check(!service.begin(ApiOperation::status,0,5,0,110,100,false)&&
+                  !service.begin(ApiOperation::stop,1,5,0,110,100,true)&&
+                  rotated_listener.accept_once({L::http,id,1,2},5,0)==ChallengeAccept::pending,
+                  "service refuses missing approval and denied operation without connection");
+            check(service.begin(ApiOperation::status,0,5,0,110,100,true)&&
+                  !service.begin(ApiOperation::status,0,5,0,110,100,true),
+                  "service issues exactly one active exchange");
+            result={ChallengeTcpProgress::pending,{}};
+            for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
+                result=service.step(0,100);
+                if(result.progress==ChallengeTcpProgress::pending)usleep(1000);
+            }
+            check(result.progress==ChallengeTcpProgress::verified&&result.claim&&
+                  !service.step(0,100).claim,"service verified reply consumed once");
+            // Reuse the service slot for the existing post-send expiry
+            // regression, with no new manual issuance or reservation.
+            check(service.begin(ApiOperation::status,0,4,0,110,100,true),"paired deadline fixture");
             const auto before=counted.reads;
             auto progress=ChallengeTcpProgress::pending;
             for(unsigned i=0;i<200&&progress==ChallengeTcpProgress::pending&&counted.reads==before;++i){
-                progress=paired.step(0,100).progress;
+                progress=service.step(0,100).progress;
                 if(counted.reads==before)usleep(1000);
             }
             check(progress==ChallengeTcpProgress::pending&&counted.reads>before&&
                   rotated_client.awaiting(100)&&rotated_listener.port(),
                   "paired signed response dispatched before client verification");
-            check(paired.step(4,100).progress==ChallengeTcpProgress::refused&&
+            check(service.step(4,100).progress==ChallengeTcpProgress::refused&&
                   !rotated_listener.port()&&!rotated_client.awaiting(100)&&
-                  !paired.step(4,100).claim,"paired post-send server expiry suppresses claim and closes both endpoints");
+                  !service.step(4,100).claim&&
+                  !service.begin(ApiOperation::status,0,5,4,110,100,true),
+                  "service post-send expiry suppresses claim and closes both endpoints");
         }
         check(issuer.revoke(2,4,true)&&!issuer.issue_bound_request(ApiOperation::status,0,5,4,true),
               "revoked issuer refuses");

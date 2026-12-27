@@ -237,4 +237,38 @@ void LocalIssuedExchange::cancel(std::optional<NetworkTick> client_now) noexcept
     if(phase_==Phase::idle){phase_=Phase::terminal;return;}
     fail(client_now);
 }
+bool LocalIssuedService::begin(ApiOperation operation,std::uint64_t mode_generation,
+    NetworkTick server_deadline,std::optional<NetworkTick> server_now,
+    NetworkTick client_deadline,std::optional<NetworkTick> client_now,bool local_approval) noexcept {
+    if(busy_||exchange_||!local_approval||!server_now||!client_now||
+       server_deadline<=*server_now||client_deadline<=*client_now)return false;
+    Busy busy(busy_);
+    auto* issuer=listener_.provision_;
+    if(!issuer||client_.provision_owner()!=issuer||!listener_.port()||
+       listener_.busy_||listener_.active_||listener_.reserved_||
+       client_.busy_||client_.pending_||!client_.ready_||client_.retired_)return false;
+    // Issuance is itself live checked. The operation is consumed even if
+    // a later endpoint refuses. Use one server-domain expiry/deadline.
+    auto issued=issuer->issue_bound_request(operation,mode_generation,server_deadline,server_now,local_approval);
+    if(!issued)return false;
+    exchange_.emplace(client_,listener_);
+    if(!exchange_->begin(*issued,server_deadline,server_now,client_deadline,client_now)){
+        exchange_.reset();return false;
+    }
+    return true;
+}
+ChallengeTcpResult LocalIssuedService::step(std::optional<NetworkTick> server_now,
+    std::optional<NetworkTick> client_now) noexcept {
+    if(busy_||!exchange_)return {};
+    Busy busy(busy_);
+    auto result=exchange_->step(server_now,client_now);
+    if(result.progress!=ChallengeTcpProgress::pending)exchange_.reset();
+    return result;
+}
+void LocalIssuedService::cancel(std::optional<NetworkTick> client_now) noexcept {
+    if(busy_||!exchange_)return;
+    Busy busy(busy_);
+    exchange_->cancel(client_now);
+    exchange_.reset();
+}
 }
