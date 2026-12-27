@@ -1650,6 +1650,60 @@ void peer_provision_tests(){
               "issuer exhaustion refuses wraparound");
         exhausted.stop();
     }
+    {
+        // A newer accepted operation can supersede a signer during an
+        // external status callback, not only before dispatch begins.
+        PeerProvisionOwner authority(root,scope);
+        NetworkStatusOwner local_wifi(20);thm::MockModes local_modes(7);
+        ApiModeStatusOwner local_status(local_modes,3);PlatformEntropy local_entropy;
+        check(authority.install(record,sig,0,0,true)&&
+              local_wifi.submit({id,1,0,LinkPhase::addressed},0),"callback supersession fixture");
+        thm::ModeEvidence ev{0,7,true,true};(void)local_modes.observe(ev);
+        check(local_status.capture(ev),"callback supersession status");
+        auto first=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        auto second=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        if(!first||!second)std::abort();
+        ChallengeListener newer(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
+        check(newer.open(9,0),"callback supersession listener");
+        if(!newer.port())std::abort();
+        LocalClient peer(newer.port());
+        struct Context {
+            ApiModeStatusOwner& status;
+            ChallengeListener& newer;
+            SessionToken token;
+            bool attempted{},accepted{};
+        } ctx{local_status,newer,second->token};
+        ApiStatusPort callback{&ctx,[](void* p,std::optional<NetworkTick> now) noexcept{
+            auto& x=*static_cast<Context*>(p);
+            if(!x.attempted){
+                x.attempted=true;
+                x.accepted=x.newer.accept_once(x.token,5,now)==ChallengeAccept::accepted;
+            }
+            return x.status.port().current(now);
+        }};
+        SignedReplyServer older(local_wifi.port(),authority,callback,local_modes,5,server_seed);
+        ChallengeClient client(authority,seed,local_entropy.port());
+        auto wire=client.begin(*first,110,100);
+        check(wire.has_value(),"older request signed for callback supersession");
+        if(!wire)std::abort();
+        check(!older.handle_wire(first->token,*wire,true,0)&&ctx.attempted&&ctx.accepted&&older.public_key()==pin,
+              "new acceptance during status callback suppresses older signed reply");
+        check(client.cancel(100),"superseded client reservation canceled");
+        auto next=client.begin(*second,110,100);
+        check(next.has_value(),"new accepted operation signed");
+        if(!next)std::abort();
+        check(peer.write(std::string_view(reinterpret_cast<char const*>(next->data()),next->size())),
+              "new accepted operation frame sent");
+        auto progress=ChallengeTcpProgress::pending;
+        for(unsigned i=0;i<200&&progress==ChallengeTcpProgress::pending;++i){
+            progress=newer.step(0).progress;
+            if(progress==ChallengeTcpProgress::pending)usleep(1000);
+        }
+        check(progress==ChallengeTcpProgress::sent,"new accepted operation still dispatches");
+        auto response=peer.read();
+        check(client.finish(std::span(reinterpret_cast<std::uint8_t const*>(response.data()),response.size()),true,101).has_value(),
+              "new accepted operation reply verified after callback supersession");
+    }
     PeerProvisionOwner owner(root,scope);
     check(!owner.install(record,sig,0,0,false)&&!owner.current(),"local approval required");
     auto other_scope=scope;other_scope[0]^=1;

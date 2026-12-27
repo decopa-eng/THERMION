@@ -42,6 +42,7 @@ class SignedReplyServer final {
     [[nodiscard]] candidate::SessionReadPort input() noexcept;
     [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;
     [[nodiscard]] bool observe_authority(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool dispatch_current() const noexcept;
     void retire() noexcept;
     // Private only: callers below own an immutable proof and nonce snapshot
     // for the entire synchronous call, including provider callbacks.

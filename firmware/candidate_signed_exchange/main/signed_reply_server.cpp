@@ -25,7 +25,7 @@ CredentialPort SignedReplyServer::scoped_credentials() const noexcept {
     return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
         auto const& s=*static_cast<SignedReplyServer const*>(p);
         auto current=s.credentials_.current();
-        return s.busy_&&s.ready_&&!s.retired_&&s.bound_&&current==s.bound_?current:std::nullopt;
+        return s.busy_&&s.ready_&&!s.retired_&&s.bound_&&current==s.bound_&&s.dispatch_current()?current:std::nullopt;
     }};
 }
 SignedReplyServer::SignedReplyServer(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,
@@ -55,6 +55,12 @@ void SignedReplyServer::retire() noexcept {
 SignedReplyServer::~SignedReplyServer(){retire();}
 std::optional<AuthKey> SignedReplyServer::public_key() const noexcept {
     return ready_&&!retired_?std::optional<AuthKey>{public_}:std::nullopt;
+}
+bool SignedReplyServer::dispatch_current() const noexcept {
+    // Called after the live credential callback. That callback or a
+    // preceding network/status callback may have driven another peer
+    // sharing this authority. Never authorize an already superseded grant.
+    return !provision_||(bound_&&provision_->accepted_operation_current(*bound_,operation_));
 }
 bool SignedReplyServer::observe_authority(std::optional<NetworkTick> now) noexcept {
     // Observe network callbacks before the final checked credential read.
@@ -138,6 +144,7 @@ std::optional<DetachedServerReply> SignedReplyServer::handle_snapshot(SignedApiP
             return ingress_.handle(token,now);
         }();
         if(addressed_identity(network_.current(now),now)!=bound_->network||credentials_.current()!=bound_){retire();return {};}
+        if(!dispatch_current())return {};
         out.emplace();
         if(!write_candidate_http_reply(out->response,reply,*now))return {};
     } // ApiReply no longer live when constructing the signing transcript.
