@@ -6,13 +6,13 @@ bool ConfiguredUpdateOwner::clock(std::optional<Tick> now) noexcept {
         if(active_)(void)update_.cancel(std::nullopt);
         return false;
     }
-    last_now_=now;status_.evaluated_at=now;return true;
+    last_now_=now;return true;
 }
 std::optional<FlashTicket> ConfiguredUpdateOwner::request(UpdateRequest const& r,std::optional<Tick> now) noexcept {
     if(!clock(now))return {};
     if(active_){(void)poll(now);return {};}
     // Do not overwrite an unresolved post-release boot history.
-    if(released_)return {};
+    if(released_||unresolved_release_)return {};
     status_={MaintenancePhase::refused,r,{},now,{}};
     if(!config_.compatible(r,now))return {};
     auto t=update_.request(r,now);
@@ -21,6 +21,7 @@ std::optional<FlashTicket> ConfiguredUpdateOwner::request(UpdateRequest const& r
 }
 LeaseResult ConfiguredUpdateOwner::poll(std::optional<Tick> now) noexcept {
     if(!clock(now)||!active_||!status_.request)return LeaseResult::refused;
+    status_.evaluated_at=now;
     bool compatible=config_.compatible(*status_.request,now);
     auto r=update_.poll(now);
     if(!compatible)r=update_.cancel(now);
@@ -40,6 +41,7 @@ LeaseResult ConfiguredUpdateOwner::complete(FlashTicket t,bool cleanup,std::opti
         bool exact=now&&receipt&&receipt->ticket==t&&receipt->observed_at==*now;
         released_=exact&&receipt->disposition==CompletionDisposition::held_release&&status_.request&&
             config_.compatible(*status_.request,now);
+        unresolved_release_=!released_&&(!exact||receipt->disposition!=CompletionDisposition::drained_release);
         status_.phase=released_?MaintenancePhase::lease_released:
             exact&&receipt->disposition==CompletionDisposition::drained_release?
                 MaintenancePhase::drained_released:MaintenancePhase::unknown;
@@ -50,6 +52,7 @@ MaintenanceStatus ConfiguredUpdateOwner::observe(std::optional<Tick> now) noexce
     if(!clock(now))return status_;
     if(active_){(void)poll(now);return status_;}
     if(!released_||!status_.request||!status_.ticket)return status_;
+    status_.evaluated_at=now;
     auto const& r=*status_.request;
     if(!selected_){
         auto s=selection_.context&&selection_.read?selection_.read(selection_.context):std::nullopt;
