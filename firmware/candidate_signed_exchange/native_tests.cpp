@@ -669,6 +669,28 @@ void signed_server_tests(){
 }
 void challenge_wire_tests(){
     using namespace thm::qualification;
+    // The envelope encoder is structural only: exercise all payload
+    // lengths and independently check every wire byte and unused tail.
+    {
+        std::array<std::uint8_t,193> body{};
+        AuthSignature signature{};
+        for(std::size_t i=0;i<body.size();++i)body[i]=static_cast<std::uint8_t>((i*17U+9U)&255U);
+        for(std::size_t i=0;i<signature.size();++i)signature[i]=static_cast<std::uint8_t>((i*13U+5U)&255U);
+        for(std::size_t n=1;n<=192;++n){
+            auto encoded=encode_challenge_reply(std::span(body).first(n),signature);
+            ChallengeReplyBytes expected{};
+            expected.bytes[0]=1;
+            expected.bytes[1]=0;
+            expected.bytes[2]=static_cast<std::uint8_t>(n);
+            std::copy_n(body.begin(),n,expected.bytes.begin()+3);
+            std::copy(signature.begin(),signature.end(),expected.bytes.begin()+3+n);
+            expected.size=3+n+signature.size();
+            check(encoded&&encoded->size==expected.size&&encoded->bytes==expected.bytes,
+                  "challenge reply exact envelope and zero tail");
+        }
+        check(!encode_challenge_reply({},signature),"challenge reply empty payload refused");
+        check(!encode_challenge_reply(body,signature),"challenge reply oversized payload refused");
+    }
     constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
     constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
     constexpr NetworkIdentity id{1,1};

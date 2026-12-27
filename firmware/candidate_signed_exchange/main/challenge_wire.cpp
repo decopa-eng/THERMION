@@ -37,11 +37,12 @@ std::optional<ChallengeRequest> decode_challenge_request(SessionToken t,std::spa
 }
 std::optional<ChallengeReplyBytes> encode_challenge_reply(std::span<std::uint8_t const> response,AuthSignature const& sig) noexcept {
     if(response.empty()||response.size()>192)return {};
-    ChallengeReplyBytes out{};out.bytes[out.size++]=1;
-    out.bytes[out.size++]=static_cast<std::uint8_t>(response.size()>>8);
-    out.bytes[out.size++]=static_cast<std::uint8_t>(response.size());
-    for(auto v:response)out.bytes[out.size++]=v;
-    for(auto v:sig)out.bytes[out.size++]=v;
+    std::optional<ChallengeReplyBytes> out(std::in_place);
+    out->bytes[out->size++]=1;
+    out->bytes[out->size++]=static_cast<std::uint8_t>(response.size()>>8);
+    out->bytes[out->size++]=static_cast<std::uint8_t>(response.size());
+    for(auto v:response)out->bytes[out->size++]=v;
+    for(auto v:sig)out->bytes[out->size++]=v;
     return out;
 }
 std::optional<VerifiedReplyClaim> finish_challenge_reply(SignedReplyVerifier& verifier,std::span<std::uint8_t const> bytes,bool eof,std::optional<NetworkTick> now) noexcept {
