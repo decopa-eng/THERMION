@@ -1,0 +1,38 @@
+#pragma once
+#include "candidate_http_response.hpp"
+#include "signed_reply_verifier.hpp"
+#include "thm/signed_api_ingress.hpp"
+namespace thm::qualification {
+struct DetachedServerReply {
+    CandidateHttpResponse response;
+    candidate::AuthSignature signature{};
+};
+// Isolated serialized server composition. Takes a separately provisioned
+// seed by reference; caller owns and erases that seed. No raw signing port,
+// no key export, no actual transport or persistent storage. A mock STOP
+// result is not a physical acknowledgement. One lifetime per credential.
+class SignedReplyServer final {
+    candidate::NetworkStatusPort network_;
+    candidate::CredentialPort credentials_;
+    std::optional<candidate::ApiCredential> bound_;
+    candidate::AuthKey public_{};
+    std::array<std::uint8_t,64> secret_{};
+    std::optional<candidate::SessionPayload> staged_{};
+    std::optional<candidate::NetworkTick> last_now_{};
+    std::uint64_t operation_{};
+    bool busy_{},ready_{},retired_{};
+    [[nodiscard]] candidate::SessionReadPort input() noexcept;
+    [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;
+    void retire() noexcept;
+    candidate::SignedApiIngress ingress_;
+public:
+    SignedReplyServer(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
+        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey const& seed) noexcept;
+    ~SignedReplyServer();
+    SignedReplyServer(SignedReplyServer const&)=delete;
+    SignedReplyServer& operator=(SignedReplyServer const&)=delete;
+    [[nodiscard]] std::optional<candidate::AuthKey> public_key() const noexcept;
+    [[nodiscard]] std::optional<DetachedServerReply> handle(candidate::SignedApiProof const&,
+        ReplyChallenge const&,std::optional<candidate::NetworkTick>) noexcept;
+};
+}

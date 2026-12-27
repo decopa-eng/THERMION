@@ -3,6 +3,7 @@
 #include "loopback_listener.hpp"
 #include "unverified_http_reply.hpp"
 #include "signed_reply_verifier.hpp"
+#include "signed_reply_server.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -24,6 +25,8 @@ int exchange_fixture() noexcept {
     if(thm::qualification::decode_unverified_http_reply({},ApiOperation::status,true))return 4;
     thm::qualification::SignedReplyVerifier verifier({}, {}, {},5,0);
     if(verifier.finish({}, {},true,0))return 5;
+    thm::qualification::SignedReplyServer server(wifi.port(),store.port(),{},modes,5,{});
+    if(server.public_key()||server.handle({}, {},0))return 6;
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

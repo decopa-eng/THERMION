@@ -1,0 +1,72 @@
+#include "signed_reply_server.hpp"
+#include "thm/api_wire.hpp"
+#include <sodium.h>
+#include <utility>
+namespace thm::qualification {
+using namespace candidate;
+namespace {
+struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
+}
+SessionReadPort SignedReplyServer::input() noexcept {
+    return {this,[](void* p,SessionToken token,std::optional<NetworkTick> now) noexcept -> std::optional<SessionPayload>{
+        auto& s=*static_cast<SignedReplyServer*>(p);
+        if(!s.busy_||!s.staged_||s.staged_->token!=token||s.last_now_!=now)return {};
+        return std::exchange(s.staged_,std::nullopt);
+    }};
+}
+CredentialPort SignedReplyServer::scoped_credentials() const noexcept {
+    return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
+        auto const& s=*static_cast<SignedReplyServer const*>(p);
+        auto current=s.credentials_.current();
+        return s.busy_&&s.ready_&&!s.retired_&&s.bound_&&current==s.bound_?current:std::nullopt;
+    }};
+}
+SignedReplyServer::SignedReplyServer(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,
+    thm::MockModes& m,NetworkTick ttl,AuthKey const& seed) noexcept:
+    network_(n),credentials_(c),bound_(c.current()),ingress_(TransportLane::http,input(),n,scoped_credentials(),s,m,ttl){
+    static_assert(crypto_sign_SECRETKEYBYTES==64&&crypto_sign_SEEDBYTES==32&&crypto_sign_PUBLICKEYBYTES==32);
+    if(!bound_||bound_->lane!=TransportLane::http||!bound_->generation||!nonzero_auth_bytes(seed)||
+       sodium_init()<0||crypto_sign_seed_keypair(public_.data(),secret_.data(),seed.data())!=0||
+       public_==bound_->key||crypto_core_ed25519_is_valid_point(public_.data())!=1){retire();return;}
+    ready_=true;
+}
+void SignedReplyServer::retire() noexcept {
+    ready_=false;retired_=true;staged_.reset();bound_.reset();
+    sodium_memzero(secret_.data(),secret_.size());
+}
+SignedReplyServer::~SignedReplyServer(){retire();}
+std::optional<AuthKey> SignedReplyServer::public_key() const noexcept {
+    return ready_&&!retired_?std::optional<AuthKey>{public_}:std::nullopt;
+}
+std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof const& proof,
+    ReplyChallenge const& nonce,std::optional<NetworkTick> now) noexcept {
+    if(busy_||!ready_||retired_)return {};
+    Busy busy(busy_);
+    if(!now||(last_now_&&*now<*last_now_)||!bound_||credentials_.current()!=bound_||
+       *now>=bound_->expiry||addressed_identity(network_.current(now),now)!=bound_->network){retire();return {};}
+    last_now_=now;
+    auto const token=proof.request.token;
+    if(token.network!=bound_->network||token.lane!=TransportLane::http||token.session!=bound_->session||
+       !token.operation||token.operation<=operation_)return {};
+    operation_=token.operation;
+    if(!nonzero_auth_bytes(nonce))return {};
+    staged_=encode_web_ui_proof(proof);
+    if(!staged_)return {};
+    auto reply=ingress_.handle(token,now);
+    staged_.reset();
+    if(addressed_identity(network_.current(now),now)!=bound_->network||credentials_.current()!=bound_){retire();return {};}
+    auto response=encode_candidate_http_reply(reply,*now);
+    if(!response)return {};
+    auto bytes=std::span(response->bytes).first(response->size);
+    if(!decode_unverified_http_reply(bytes,proof.request.operation,true))return {};
+    auto transcript=encode_reply_transcript(public_,proof,nonce,bytes);
+    if(!transcript)return {};
+    DetachedServerReply out{*response,{}};
+    unsigned long long length{};
+    if(crypto_sign_detached(out.signature.data(),&length,transcript->bytes.data(),
+       static_cast<unsigned long long>(transcript->size),secret_.data())!=0||length!=out.signature.size()){
+        retire();return {};
+    }
+    return out;
+}
+}

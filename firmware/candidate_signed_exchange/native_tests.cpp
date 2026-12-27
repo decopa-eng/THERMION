@@ -3,6 +3,7 @@
 #include "loopback_listener.hpp"
 #include "unverified_http_reply.hpp"
 #include "signed_reply_verifier.hpp"
+#include "signed_reply_server.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -472,6 +473,57 @@ void signed_reply_tests(){
      check(!verifier.finish(bytes(wire),sig,true,11),"missing initial clock");}
     for(std::size_t i=0;i<server_key.size();++i){auto bad=server_key;bad[i]^=1;check(reject(bad,request,nonce,wire,sig),"pinned server key mutation");}
 }
+void signed_server_tests(){
+    using namespace thm::qualification;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey server_pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};
+    constexpr ReplyChallenge nonce{1,2,3,4};
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"server setup");
+    thm::ModeEvidence ev{0,7,true,true};auto ready=modes.observe(ev);
+    check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==thm::ModeResult::admitted_mock&&status.capture(ev),"server mode");
+    {SignedReplyServer invalid(wifi.port(),store.port(),status.port(),modes,5,{});
+     check(!invalid.public_key(),"zero seed refused");}
+    {SignedReplyServer invalid(wifi.port(),store.port(),status.port(),modes,5,seed);
+     check(!invalid.public_key(),"client key reuse refused");}
+    SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+    check(server.public_key()==server_pin,"derived public key matches independent pin");
+    SessionToken t{L::http,id,1,1};
+    auto proof=sign({t,ApiOperation::status,0,5});
+    auto response=server.handle(proof,nonce,0);
+    check(response.has_value(),"actual signed API status signed by server");
+    if(response){
+        auto bytes=std::span(response->response.bytes).first(response->response.size);
+        SignedReplyVerifier verifier(server_pin,proof,nonce,20,10);
+        auto claim=verifier.finish(bytes,response->signature,true,11);
+        check(claim&&claim->claim().claim==ClaimedReply::status&&claim->claim().intent==3,"client verifies actual server output");
+        auto transcript=encode_reply_transcript(server_pin,proof,nonce,bytes);
+        if(!transcript)std::abort();
+        std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519,nullptr,server_pin.data(),server_pin.size()),EVP_PKEY_free);
+        std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+        check(k&&ctx&&EVP_DigestVerifyInit(ctx.get(),nullptr,nullptr,nullptr,k.get())==1&&
+              EVP_DigestVerify(ctx.get(),response->signature.data(),response->signature.size(),transcript->bytes.data(),transcript->size)==1,"independent OpenSSL verifies server signature");
+    }
+    check(!server.handle(proof,nonce,0),"same operation cannot sign twice");
+    ++t.operation;proof=sign({t,ApiOperation::stop,modes.view().generation,5});auto bad=proof;bad.signature[0]^=1;
+    check(!server.handle(bad,nonce,0)&&!modes.view().stop_asserted(),"bad request cannot sign or STOP");
+    check(!server.handle(proof,nonce,0),"failed operation consumed");
+    ++t.operation;proof=sign({t,ApiOperation::stop,modes.view().generation,5});
+    check(!server.handle(proof,{},0)&&!modes.view().stop_asserted(),"empty challenge denies dispatch");
+    ++t.operation;proof=sign({t,ApiOperation::stop,modes.view().generation,5});
+    response=server.handle(proof,nonce,0);
+    check(response&&modes.view().stop_asserted(),"actual mock STOP signed");
+    if(response){SignedReplyVerifier verifier(server_pin,proof,nonce,20,10);
+        auto claim=verifier.finish(std::span(response->response.bytes).first(response->response.size),response->signature,true,11);
+        check(claim&&claim->claim().claim==ClaimedReply::mock_stop,"verified mock STOP claim");}
+    ++t.operation;auto fresh=epoch;fresh[0]=4;
+    check(store.install({2,key,fresh,id,L::http,1,10,true,true},1,true),"rotate server credential");
+    proof=sign({t,ApiOperation::status,0,5},2,fresh);
+    check(!server.handle(proof,nonce,0)&&!server.public_key(),"credential rotation retires signer");
+    {SignedReplyServer other(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+     check(other.public_key()==server_pin&& !other.handle(proof,nonce,std::nullopt)&&!other.public_key(),"missing clock retires key");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

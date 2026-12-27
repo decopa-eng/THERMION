@@ -1,4 +1,5 @@
 #include "signed_http_exchange.hpp"
+#include "candidate_http_response.hpp"
 #include <string_view>
 #ifdef ESP_PLATFORM
 #include "lwip/sockets.h"
@@ -9,11 +10,11 @@ namespace thm::qualification {
 using namespace candidate;
 namespace {
 struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
-struct Response {std::array<std::uint8_t,192> bytes{};std::size_t size{};};
+}
 // Candidate V2 binary response. Explicit values, not native enum ABI.
 // STATUS: version, outcome=1, intent, flags, generation, capture, expiry.
 // STOP: version, outcome=2. Integers are unsigned big-endian. No credentials.
-std::optional<Response> encode(ApiReply const& r,NetworkTick now) noexcept {
+std::optional<CandidateHttpResponse> encode_candidate_http_reply(ApiReply const& r,NetworkTick now) noexcept {
     std::array<std::uint8_t,28> body{};std::size_t n=0;
     auto byte=[&](std::uint8_t v){body[n++]=v;};
     auto u64=[&](std::uint64_t v){for(unsigned shift=64;shift;){shift-=8;byte(static_cast<std::uint8_t>(v>>shift));}};
@@ -38,12 +39,11 @@ std::optional<Response> encode(ApiReply const& r,NetworkTick now) noexcept {
     constexpr std::string_view header="HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\nCache-Control: no-store\r\nConnection: close\r\nContent-Length: ";
     constexpr std::string_view suffix="\r\n\r\n";
     static_assert(header.size()+2+suffix.size()+28<=192);
-    Response out{};
+    CandidateHttpResponse out{};
     auto append=[&](std::string_view s){for(char c:s)out.bytes[out.size++]=static_cast<std::uint8_t>(c);};
     append(header);append(n==2?"2":"28");append(suffix);
     for(std::size_t i=0;i<n;++i)out.bytes[out.size++]=body[i];
     return out;
-}
 }
 CredentialPort SignedHttpExchange::scoped_credentials() const noexcept {
     return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
@@ -92,7 +92,7 @@ ExchangeProgress SignedHttpExchange::step(std::optional<NetworkTick> now) noexce
        r.reply.outcome==ApiOutcome::refused||*now>=bound->expiry||
        addressed_identity(network_.current(now),now)!=token.network||credentials_.current()!=bound)
         return ExchangeProgress::closed_without_reply;
-    auto response=encode(r.reply,*now);if(!response)return ExchangeProgress::closed_without_reply;
+    auto response=encode_candidate_http_reply(r.reply,*now);if(!response)return ExchangeProgress::closed_without_reply;
     // No deferred successful reply survives a credential/identity change.
     // Caller closes even on EAGAIN or partial send; no unbounded retry.
 #ifdef ESP_PLATFORM
