@@ -180,4 +180,39 @@ void ChallengeTcp::cancel(std::optional<NetworkTick> now) noexcept {
     if(!clock(now))return;
     close_stream(now);
 }
+bool LocalClientExchange::begin(std::uint16_t port,ApiRequest request,NetworkTick deadline,
+    std::optional<NetworkTick> now) noexcept {
+    if(busy_||phase_!=Phase::idle)return false;
+    Busy busy(busy_);
+    // Capture the entire request and exclusive deadline once. No external
+    // callbacks are involved in opening the local nonblocking connector.
+    request_=request;deadline_=deadline;
+    if(!connector_.begin(port,deadline,now)){phase_=Phase::terminal;return false;}
+    phase_=Phase::connecting;return true;
+}
+ChallengeTcpResult LocalClientExchange::step(std::optional<NetworkTick> now) noexcept {
+    if(busy_)return {};
+    Busy busy(busy_);
+    if(phase_==Phase::connecting){
+        switch(tcp_.start_connected_client(connector_,request_,deadline_,now)){
+        case ConnectedClientStart::pending:return {ChallengeTcpProgress::pending,{}};
+        case ConnectedClientStart::started:
+            phase_=Phase::exchanging;
+            return {ChallengeTcpProgress::pending,{}};
+        case ConnectedClientStart::refused:
+            connector_.cancel();phase_=Phase::terminal;return {};
+        }
+    }
+    if(phase_!=Phase::exchanging)return {};
+    auto result=tcp_.step(now);
+    if(result.progress!=ChallengeTcpProgress::pending)phase_=Phase::terminal;
+    return result;
+}
+void LocalClientExchange::cancel(std::optional<NetworkTick> now) noexcept {
+    if(busy_||phase_==Phase::terminal)return;
+    Busy busy(busy_);
+    connector_.cancel();
+    if(phase_==Phase::exchanging)tcp_.cancel(now);
+    phase_=Phase::terminal;
+}
 }

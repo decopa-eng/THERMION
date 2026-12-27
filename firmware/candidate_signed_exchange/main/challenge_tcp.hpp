@@ -65,4 +65,24 @@ public:
     [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick>) noexcept;
     void cancel(std::optional<candidate::NetworkTick>) noexcept;
 };
+// One immutable local operation from connect to verified reply. Client
+// outlives the owner and is exclusively driven by it while active. No
+// request reservation before connection confirmation; no automatic retry.
+class LocalClientExchange final {
+    enum class Phase : std::uint8_t { idle, connecting, exchanging, terminal };
+    LoopbackConnector connector_;
+    ChallengeTcp tcp_;
+    candidate::ApiRequest request_{};
+    candidate::NetworkTick deadline_{};
+    Phase phase_{Phase::idle};
+    bool busy_{};
+public:
+    explicit LocalClientExchange(ChallengeClient& client) noexcept:tcp_(client){}
+    LocalClientExchange(LocalClientExchange const&)=delete;
+    LocalClientExchange& operator=(LocalClientExchange const&)=delete;
+    [[nodiscard]] bool begin(std::uint16_t port,candidate::ApiRequest,candidate::NetworkTick deadline,
+        std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick>) noexcept;
+    void cancel(std::optional<candidate::NetworkTick>) noexcept;
+};
 }

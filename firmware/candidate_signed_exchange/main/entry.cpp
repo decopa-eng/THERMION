@@ -62,6 +62,9 @@ using namespace thm::qualification;
         if(client_tcp.start_connected_client(connector,{},5,0)!=ConnectedClientStart::refused||
            client_tcp.begin_client(OwnedStream{}, {},5,0)||client_tcp.step(0).claim)return 9;
         client_tcp.cancel(0);
+        LocalClientExchange local(client);
+        if(local.begin(0,{},5,0)||local.step(0).claim)return 17;
+        local.cancel(0);
     }
     {
         SignedReplyServer server(wifi.port(),store.port(),{},modes,5,{});

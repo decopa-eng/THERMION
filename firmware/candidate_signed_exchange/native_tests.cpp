@@ -1160,6 +1160,40 @@ void challenge_listener_tests(){
               !client.awaiting(100),"consumed connector cannot reserve again");
     }
     ++t.operation;
+    {
+        // The new owner snapshots the request once; later caller mutations
+        // and duplicate begins cannot change its operation or intent.
+        LocalClientExchange exchange(client);
+        auto request=ApiRequest{t,ApiOperation::status,0,5};
+        check(exchange.begin(port,request,110,100)&&!client.awaiting(100),
+              "owned exchange connects without reserving");
+        ++request.token.operation;request.operation=ApiOperation::stop;
+        check(!exchange.begin(port,request,120,100),"owned exchange refuses replacement request");
+        check(listener.accept_once(t,5,0)==A::accepted,"owned exchange accepted original token");
+        ChallengeTcpResult result{T::pending,{}};
+        for(unsigned i=0;i<200&&result.progress==T::pending;++i){
+            result=exchange.step(100);
+            if(result.progress==T::pending){(void)listener.step(0);usleep(1000);}
+        }
+        check(result.progress==T::verified&&result.claim&&result.claim->claim().claim==ClaimedReply::status,
+              "owned exchange verifies immutable original status request");
+        check(exchange.step(100).progress==T::refused&&!client.awaiting(100)&&
+              !exchange.begin(port,request,120,100),"owned exchange terminal no retry");
+    }
+    ++t.operation;
+    {
+        // Separate listener: cancellation must not consume an operation or
+        // leave a queued connection on the primary test listener.
+        ChallengeListener isolated(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+        check(isolated.open(9,0),"owned cancel fixture");
+        LocalClientExchange canceled(client);
+        check(canceled.begin(isolated.port(),{t,ApiOperation::status,0,5},110,100),
+              "owned cancel connects");
+        canceled.cancel(100);
+        check(canceled.step(100).progress==T::refused&&!client.awaiting(100)&&
+              !canceled.begin(isolated.port(),{t,ApiOperation::status,0,5},110,100),
+              "cancel before handoff leaves no reservation and no retry");
+    }
     {LocalClient peer(port);check(listener.accept_once(t,5,0)==A::accepted,"legacy peer accepted");
      check(peer.write("HTTP/1.1 200 OK\r\n\r\n"),"legacy frame");
      check(pump(listener,0).progress==T::refused&&peer.closed_without_data(),"legacy has no fallback");
