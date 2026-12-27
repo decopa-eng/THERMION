@@ -49,7 +49,26 @@ struct PreviousSignedServerLayout {
     bool busy,ready,retired;
     SignedApiIngress ingress;
 };
-static_assert(sizeof(SignedReplyServer)+128<=sizeof(PreviousSignedServerLayout));
+// Reconstructed Rev393 exact-body staging layout.
+struct PreviousCompactStage {
+    SessionToken token;
+    std::array<std::uint8_t,signed_api_request_size> bytes;
+};
+struct PreviousCompactServerLayout {
+    NetworkStatusPort network;
+    CredentialPort credentials;
+    PeerProvisionOwner* provision;
+    std::optional<ApiCredential> bound;
+    AuthKey public_key;
+    std::array<std::uint8_t,64> secret;
+    std::optional<PreviousCompactStage> staged;
+    std::optional<NetworkTick> last_now;
+    std::uint64_t operation;
+    bool busy,ready,retired;
+    SignedApiIngress ingress;
+};
+static_assert(sizeof(SignedReplyServer)+128<=sizeof(PreviousCompactServerLayout));
+static_assert(sizeof(SignedReplyServer)+256<=sizeof(PreviousSignedServerLayout));
 static_assert(sizeof(ChallengeClient)+sizeof(NetworkTick)<=sizeof(PreviousChallengeClientLayout));
 static_assert(sizeof(SignedApiIngress)+session_capacity<=sizeof(PreviousSignedIngressLayout));
 }

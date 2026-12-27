@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "revision": 394,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "ecd90f0b4c8435233dccf38af95be3259ceb4159",
+  "task": "INT-344-B",
+  "change": "Remove persistent server proof staging via private scope-bound one-shot view of existing by-value proof; consume before direct encoding into owned generic session payload, RAII clear; preserve reader, authorization, replay and reentry boundaries.",
+  "tests": "Fresh status after malformed stage, exact verified response, existing snapshot/reentry/STOP regressions, same-ABI reconstructed previous layout assertions and native size marker.",
+  "previous_ci": {
+    "rev393": {
+      "run_id": 52100397176,
+      "native_checks": 5978,
+      "native_jobs_successful": 2,
+      "host_server_bytes": 1120,
+      "previous_layout_bytes": 1256,
+      "target": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev394 CI pending. Source-level scoped view requires serialized synchronous call contract. Owner layout reduction and adapter frame/Flash costs require exact evidence; no runtime stack or CPU measurement.",
+    "No physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

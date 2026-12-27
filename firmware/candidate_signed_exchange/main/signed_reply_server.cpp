@@ -1,6 +1,7 @@
 #include "signed_reply_server.hpp"
 #include "thm/api_wire.hpp"
 #include <sodium.h>
+#include <utility>
 namespace thm::qualification {
 using namespace candidate;
 namespace {
@@ -9,12 +10,14 @@ struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy
 SessionReadPort SignedReplyServer::input() noexcept {
     return {this,[](void* p,SessionToken token,std::optional<NetworkTick> now) noexcept -> std::optional<SessionPayload>{
         auto& s=*static_cast<SignedReplyServer*>(p);
-        if(!s.busy_||!s.staged_||s.staged_->token!=token||s.last_now_!=now)return {};
+        if(!s.busy_||!s.staged_||s.staged_->request.token!=token||s.last_now_!=now)return {};
+        const auto* proof=std::exchange(s.staged_,nullptr);
+        // Consume the view before encoding. All output is independently
+        // owned and no provider callbacks occur inside the encoder.
         std::optional<SessionPayload> payload(std::in_place);
-        payload->token=s.staged_->token;
-        payload->size=s.staged_->bytes.size();
-        for(std::size_t i=0;i<payload->size;++i)payload->bytes[i]=s.staged_->bytes[i];
-        s.staged_.reset(); // Single consumption before the reader returns.
+        payload->token=token;
+        payload->size=api_wire_body_size;
+        if(!write_web_ui_proof(std::span(payload->bytes).first(api_wire_body_size),*proof))return {};
         return payload;
     }};
 }
@@ -46,7 +49,7 @@ SignedReplyServer::SignedReplyServer(NetworkStatusPort n,PeerProvisionOwner& own
     if(!bound_||!owner.matches_pair(*bound_,public_))retire();
 }
 void SignedReplyServer::retire() noexcept {
-    ready_=false;retired_=true;staged_.reset();bound_.reset();
+    ready_=false;retired_=true;staged_=nullptr;bound_.reset();
     sodium_memzero(secret_.data(),secret_.size());
 }
 SignedReplyServer::~SignedReplyServer(){retire();}
@@ -97,15 +100,18 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
        !token.operation||token.operation<=operation_)return {};
     operation_=token.operation;
     if(!nonzero_auth_bytes(nonce))return {};
-    // Store precisely the signed body, not the generic 256-byte capacity.
-    static_assert(api_wire_body_size==signed_api_request_size);
-    staged_.emplace();
-    staged_->token=token;
-    if(!write_web_ui_proof(staged_->bytes,proof)){
-        staged_.reset();return {};
+    // The proof is our by-value snapshot, not the caller's mutable memory.
+    // The ingress calls its private synchronous input adapter once; the
+    // view is cleared on consumption and again on every scope exit.
+    ApiReply reply;
+    {
+        struct ClearStage {
+            SignedApiProof const*& slot;
+            ~ClearStage(){slot=nullptr;}
+        } clear{staged_};
+        staged_=&proof;
+        reply=ingress_.handle(token,now);
     }
-    auto reply=ingress_.handle(token,now);
-    staged_.reset();
     if(addressed_identity(network_.current(now),now)!=bound_->network||credentials_.current()!=bound_){retire();return {};}
     std::optional<DetachedServerReply> out(std::in_place);
     if(!write_candidate_http_reply(out->response,reply,*now))return {};

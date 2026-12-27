@@ -22,13 +22,9 @@ class SignedReplyServer final {
     std::optional<candidate::ApiCredential> bound_;
     candidate::AuthKey public_{};
     std::array<std::uint8_t,64> secret_{};
-    struct StagedProof {
-        candidate::SessionToken token{};
-        std::array<std::uint8_t,candidate::signed_api_request_size> bytes{};
-    };
-    // Store only the exact signed envelope. The generic session reader
-    // still receives its normal full, independently owned payload.
-    std::optional<StagedProof> staged_{};
+    // Non-owning, synchronous one-shot view of handle()'s by-value proof.
+    // Never retained across calls or exposed to external providers.
+    candidate::SignedApiProof const* staged_{};
     std::optional<candidate::NetworkTick> last_now_{};
     std::uint64_t operation_{};
     bool busy_{},ready_{},retired_{};
