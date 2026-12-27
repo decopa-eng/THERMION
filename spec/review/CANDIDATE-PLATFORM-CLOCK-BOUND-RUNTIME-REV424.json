@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "revision": 424,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "9c5fab8125a9142ba887766761d5aa0e187d9ff3",
+  "task": "INT-344-B",
+  "change": "Bind actual SDK/Linux monotonic clock to application-facing local runtime with checked duration and single clock snapshot per call; no extra object storage or raw tick input.",
+  "tests": "Migrate existing real-clock TCP and idle-revocation test; necessary invalid duration and missing approval assertion; isolated target symbol/link check.",
+  "previous_ci": {
+    "rev423": {
+      "run_id": 52130755786,
+      "native_checks": 6868,
+      "native_jobs_successful": 2,
+      "parser_tests": 14,
+      "target": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev424 CI and resource evidence pending. External owners must share boot-local microsecond epoch; one local clock only, no remote time mapping.",
+    "No physical rollback-resistant anchor, actual entropy lease qualification, external networking/TLS, target execution, product or physical/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

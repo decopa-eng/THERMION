@@ -142,4 +142,30 @@ public:
     [[nodiscard]] bool running() const noexcept{return started_&&!retired_;}
     void stop() noexcept;
 };
+// Local SDK entry point with a single boot-local monotonic microsecond
+// domain. External provision, network and mode owners must be initialized
+// in that same epoch. No public raw tick injection, remote clock mapping
+// or implicit lifetime extension. Storage is exactly the contained runtime.
+class PlatformIssuedRuntime final {
+    LocalIssuedRuntime runtime_;
+public:
+    PlatformIssuedRuntime(PeerProvisionOwner& issuer,candidate::NetworkStatusPort network,
+        candidate::ApiStatusPort status,thm::MockModes& modes,candidate::NetworkTick ttl,
+        candidate::AuthKey const& client_seed,candidate::AuthKey const& server_seed,
+        EntropyAuthorityPort authority={}) noexcept:
+        runtime_(issuer,network,status,modes,ttl,client_seed,server_seed,authority){}
+    PlatformIssuedRuntime(PlatformIssuedRuntime const&)=delete;
+    PlatformIssuedRuntime& operator=(PlatformIssuedRuntime const&)=delete;
+    // Absolute expiry is in the local signed credential's time domain.
+    [[nodiscard]] bool open_until(candidate::NetworkTick expiry) noexcept;
+    // Duration in microseconds; checked exclusive deadline in both roles.
+    [[nodiscard]] bool begin_for(candidate::ApiOperation,std::uint64_t mode_generation,
+        candidate::NetworkTick duration,bool local_approval) noexcept;
+    [[nodiscard]] ChallengeTcpResult step() noexcept;
+    [[nodiscard]] bool poll_idle() noexcept;
+    [[nodiscard]] bool active() const noexcept{return runtime_.active();}
+    [[nodiscard]] bool running() const noexcept{return runtime_.running();}
+    void stop() noexcept{runtime_.stop();}
+};
+static_assert(sizeof(PlatformIssuedRuntime)==sizeof(LocalIssuedRuntime));
 }

@@ -1558,28 +1558,29 @@ void peer_provision_tests(){
                   clocked_wifi.submit({id,1,*now,LinkPhase::addressed},now),"platform clock owners share epoch");
             thm::ModeEvidence ev{*now,7,true,true};(void)clocked_modes.observe(ev);
             check(clocked_status.capture(ev),"platform clock status captured");
-            LocalIssuedRuntime idle(clocked_issuer,clocked_wifi.port(),clocked_status.port(),clocked_modes,
-                                    10000000,seed,server_seed);
+            PlatformIssuedRuntime idle(clocked_issuer,clocked_wifi.port(),clocked_status.port(),clocked_modes,
+                                       10000000,seed,server_seed);
             auto tick=platform_monotonic_tick();
-            check(tick&&*tick>=*now&&idle.open(*expiry,tick,tick)&&idle.poll_idle(tick,tick),
+            check(tick&&*tick>=*now&&idle.open_until(*expiry)&&idle.poll_idle(),
                   "platform clock runtime opens and observes idle");
-            auto deadline=platform_deadline(tick,1000000);
-            if(!deadline)std::abort();
-            check(idle.begin(ApiOperation::status,0,*deadline,tick,*deadline,tick,true),
-                  "platform clock issued operation begins");
+            check(!idle.begin_for(ApiOperation::status,0,0,true)&&
+                  !idle.begin_for(ApiOperation::status,0,std::numeric_limits<NetworkTick>::max(),true)&&
+                  !idle.begin_for(ApiOperation::status,0,1000000,false)&&idle.running()&&!idle.active(),
+                  "platform entry refuses invalid duration or missing approval without retiring");
+            check(idle.begin_for(ApiOperation::status,0,1000000,true),
+                  "platform clock issued operation begins without caller ticks");
             ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
             for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
-                tick=platform_monotonic_tick();
-                result=idle.step(tick,tick);
+                result=idle.step();
                 if(result.progress==ChallengeTcpProgress::pending)usleep(1000);
             }
             check(result.progress==ChallengeTcpProgress::verified&&result.claim,
                   "platform clock runtime verifies real TCP response");
             tick=platform_monotonic_tick();
-            check(tick&&clocked_issuer.revoke(1,tick,true)&&!idle.poll_idle(tick,tick)&&
-                  !idle.running()&&!idle.active()&&!idle.open(*expiry,tick,tick)&&
-                  !idle.begin(ApiOperation::status,0,*deadline,tick,*deadline,tick,true)&&
-                  !clocked_issuer.issue_bound_request(ApiOperation::status,0,*deadline,tick,true),
+            check(tick&&clocked_issuer.revoke(1,tick,true)&&!idle.poll_idle()&&
+                  !idle.running()&&!idle.active()&&!idle.open_until(*expiry)&&
+                  !idle.begin_for(ApiOperation::status,0,1000000,true)&&
+                  !clocked_issuer.issue_bound_request(ApiOperation::status,0,*expiry,tick,true),
                   "idle revocation retires platform-clock runtime");
         }
     }

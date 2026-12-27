@@ -124,9 +124,9 @@ using namespace thm::qualification;
             if(listener.open(5,0)||listener.port())return 13;
         }
         {
-            LocalIssuedRuntime runtime(provisioning,wifi.port(),{},modes,5,{},{});
-            if(runtime.open(5,0,0)||runtime.begin(ApiOperation::status,0,5,0,5,0,true)||
-               runtime.step(0,0).claim||runtime.poll_idle(0,0))return 20;
+            PlatformIssuedRuntime runtime(provisioning,wifi.port(),{},modes,5,{},{});
+            if(runtime.open_until(5)||runtime.begin_for(ApiOperation::status,0,5,true)||
+               runtime.step().claim||runtime.poll_idle())return 20;
             runtime.stop();
         }
         {

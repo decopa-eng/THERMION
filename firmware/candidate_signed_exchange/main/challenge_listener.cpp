@@ -1,4 +1,5 @@
 #include "challenge_listener.hpp"
+#include "platform_clock.hpp"
 #include <cerrno>
 #include <fcntl.h>
 #include <sodium.h>
@@ -333,5 +334,28 @@ bool LocalIssuedRuntime::poll_idle(std::optional<NetworkTick> server_now,
 void LocalIssuedRuntime::stop() noexcept {
     if(busy_||retired_)return;
     Busy busy(busy_);shutdown();
+}
+bool PlatformIssuedRuntime::open_until(NetworkTick expiry) noexcept {
+    const auto now=platform_monotonic_tick();
+    return runtime_.open(expiry,now,now);
+}
+bool PlatformIssuedRuntime::begin_for(ApiOperation operation,std::uint64_t mode_generation,
+    NetworkTick duration,bool local_approval) noexcept {
+    if(!runtime_.running()||runtime_.active()||!local_approval)return false;
+    const auto now=platform_monotonic_tick();
+    if(!now){runtime_.stop();return false;}
+    const auto deadline=platform_deadline(now,duration);
+    if(!deadline)return false;
+    return runtime_.begin(operation,mode_generation,*deadline,now,*deadline,now,local_approval);
+}
+ChallengeTcpResult PlatformIssuedRuntime::step() noexcept {
+    const auto now=platform_monotonic_tick();
+    if(!now){runtime_.stop();return {};}
+    return runtime_.step(now,now);
+}
+bool PlatformIssuedRuntime::poll_idle() noexcept {
+    const auto now=platform_monotonic_tick();
+    if(!now){runtime_.stop();return false;}
+    return runtime_.poll_idle(now,now);
 }
 }
