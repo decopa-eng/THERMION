@@ -13,7 +13,7 @@ class ConfiguredUpdateOwner final {
     LeaseCompletionEvidencePort completion_;
     MaintenanceStatus status_{};
     std::optional<Tick> last_now_{};
-    bool terminal_{},active_{},released_{},selected_{},candidate_seen_{};
+    bool terminal_{},active_{},released_{},unresolved_release_{},selected_{},candidate_seen_{};
     [[nodiscard]] bool clock(std::optional<Tick>) noexcept;
 public:
     ConfiguredUpdateOwner(UpdateRequestOwner& u,MaintenanceConfigPort c,BootEvidencePort b,SelectionEvidencePort s,LeaseCompletionEvidencePort completion={}) noexcept:
