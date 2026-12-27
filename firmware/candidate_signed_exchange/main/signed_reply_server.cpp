@@ -38,8 +38,8 @@ SignedReplyServer::~SignedReplyServer(){retire();}
 std::optional<AuthKey> SignedReplyServer::public_key() const noexcept {
     return ready_&&!retired_?std::optional<AuthKey>{public_}:std::nullopt;
 }
-std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof const& proof,
-    ReplyChallenge const& nonce,std::optional<NetworkTick> now) noexcept {
+std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proof,
+    ReplyChallenge nonce,std::optional<NetworkTick> now) noexcept {
     if(busy_||!ready_||retired_)return {};
     Busy busy(busy_);
     if(!now||(last_now_&&*now<*last_now_)||!bound_||credentials_.current()!=bound_||

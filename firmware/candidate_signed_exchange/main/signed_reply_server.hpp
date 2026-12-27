@@ -32,7 +32,7 @@ public:
     SignedReplyServer(SignedReplyServer const&)=delete;
     SignedReplyServer& operator=(SignedReplyServer const&)=delete;
     [[nodiscard]] std::optional<candidate::AuthKey> public_key() const noexcept;
-    [[nodiscard]] std::optional<DetachedServerReply> handle(candidate::SignedApiProof const&,
-        ReplyChallenge const&,std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] std::optional<DetachedServerReply> handle(candidate::SignedApiProof,
+        ReplyChallenge,std::optional<candidate::NetworkTick>) noexcept;
 };
 }

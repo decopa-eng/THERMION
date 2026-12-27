@@ -523,6 +523,27 @@ void signed_server_tests(){
     check(!server.handle(proof,nonce,0)&&!server.public_key(),"credential rotation retires signer");
     {SignedReplyServer other(wifi.port(),store.port(),status.port(),modes,5,server_seed);
      check(other.public_key()==server_pin&& !other.handle(proof,nonce,std::nullopt)&&!other.public_key(),"missing clock retires key");}
+    // A provider callback may mutate its own caller's request storage.
+    // Signing must remain bound to the snapshot actually authenticated.
+    {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);ApiModeStatusOwner s(m,3);
+     check(n.submit({id,1,0,LinkPhase::addressed},0)&&c.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"snapshot setup");
+     (void)m.observe(ev);check(s.capture(ev),"snapshot status");
+     auto original=sign({{L::http,id,1,1},ApiOperation::status,0,5});
+     auto mutable_proof=original;auto mutable_nonce=nonce;
+     struct Context {ApiModeStatusOwner& status;SignedApiProof& proof;ReplyChallenge& nonce;};
+     Context ctx{s,mutable_proof,mutable_nonce};
+     ApiStatusPort port{&ctx,[](void* p,std::optional<NetworkTick> now) noexcept{
+         auto& x=*static_cast<Context*>(p);++x.proof.request.token.operation;x.nonce[0]^=1;
+         return x.status.port().current(now);
+     }};
+     SignedReplyServer isolated(n.port(),c.port(),port,m,5,server_seed);
+     auto reply=isolated.handle(mutable_proof,mutable_nonce,0);
+     check(reply&&mutable_proof.request!=original.request&&mutable_nonce!=nonce,"callback mutation observed");
+     if(reply){
+         auto data=std::span(reply->response.bytes).first(reply->response.size);
+         SignedReplyVerifier good(server_pin,original,nonce,20,10),wrong(server_pin,mutable_proof,mutable_nonce,20,10);
+         check(good.finish(data,reply->signature,true,11).has_value()&&!wrong.finish(data,reply->signature,true,11),"signed snapshot not mutable caller storage");
+     }}
 }
 }
 int exchange_fixture() noexcept;
