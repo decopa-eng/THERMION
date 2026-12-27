@@ -85338,7 +85338,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 348,
+    "revision": 349,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Inspect corrected Rev348 exact CI run 52059860818, including native regression and target link; no pass assumed. Continue non-actuating integration.",
+    "next": "Verify corrected Rev349 signed HTTP response composition, then continue SDK transport and safe network lifecycle; physical tests last.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85441,15 +85441,23 @@
       "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1"
     },
     "signed_sodium_target": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-CORRECTED.json",
+      "receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-VERIFIED.json",
       "commit": "9c58a692bb4b50a1165c5f1e90caf0ae354eaee7",
       "run_id": 52059860818,
-      "verified": false,
+      "verified": true,
       "authentication_admitted": false,
       "native_receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-NATIVE-VERIFIED.json",
       "native_verified": true,
       "native_checks": 7644,
-      "target_verified": false
+      "target_verified": true,
+      "first_party_units": 18
+    },
+    "signed_exchange": {
+      "receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV349.json",
+      "commit": "d1c766cda6d9565cbdc816f9738f3c7575fd0950",
+      "run_id": 52060550535,
+      "verified": false,
+      "authentication_admitted": false
     }
   }
 }
