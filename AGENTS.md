@@ -1,5 +1,7 @@
 # THERMION — Instructions for any incoming agent
 
+**Active execution priority (27 December 2026):** [THM-POL-002 — Software-first execution](spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json) governs work ordering and software-only closure. Implement reusable original modules and automated tests first; device/field and separately staffed acceptance are not prerequisites for software task closure. Final physical qualification remains separate, feasible and scope-limited. No physical operation or full product admission is implied. Retain historical evidence unchanged. Prioritize implementation and integration over additional repetitive desk models.
+
 **Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
 
 Owner directive, 2026-12-25: the owner may use different agents and may transfer work without notice. No agent, chat, model or vendor is the permanent exclusive owner of development. Earlier assignment to Ajan 00 is a historical responsibility assignment, not an exclusivity rule. The repository is the durable source of project continuity. New agents do not require the prior conversation or permission from the previous agent to resume owner-authorized work.
