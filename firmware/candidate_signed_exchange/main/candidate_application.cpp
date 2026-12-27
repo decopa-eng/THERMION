@@ -31,7 +31,7 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain),
     image_verifier_(image_policy,{this,[](void* p) noexcept {
         return static_cast<CandidateApplication*>(p)->image_view_;
-    }}),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration){}
+    }}),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration),wifi_network_(wifi.network){}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
@@ -156,7 +156,7 @@ bool CandidateApplication::start(NetworkStatusPort network,NetworkTick ttl,Netwo
     WipeSeeds wipe{client_seed,server_seed};
     if(busy_||closed_)return false;
     Busy busy(busy_);
-    if(!network_allowed()||service_.running()||!refresh())return false;
+    if(!network_source_allowed(network)||service_.running()||!refresh())return false;
     if(!service_.start(network,status_.port(),modes_,ttl,expiry,client_seed,server_seed,entropy))return false;
     // Record only a successful service start and its already checked denial.
     // Do not flood the bounded ring on every poll.
@@ -186,7 +186,7 @@ bool CandidateApplication::select_printer(NetworkStatusPort network,pa::Advisory
     std::string_view serial,SnapmakerProfile profile) noexcept {
     if(busy_||closed_)return false;
     Busy busy(busy_);
-    if(!network_allowed()||!printer_.select(network,config,serial,profile))return false;
+    if(!network_source_allowed(network)||!printer_.select(network,config,serial,profile))return false;
     network_used_=true;return true;
 }
 bool CandidateApplication::begin_printer(NetworkIdentity id,std::uint64_t session,NetworkTick duration) noexcept {
@@ -213,7 +213,16 @@ bool CandidateApplication::inspect_update(SignedImageView image,bool local_appro
     return verified;
 }
 bool CandidateApplication::network_allowed() const noexcept {
-    return wifi_state_!=WifiSetupResult::testing&&wifi_state_!=WifiSetupResult::unknown;
+    // Restored storage after cancellation is not evidence that a trial
+    // association was restored. Require a fresh committed setup first.
+    return wifi_state_==WifiSetupResult::refused||wifi_state_==WifiSetupResult::committed;
+}
+bool CandidateApplication::network_source_allowed(NetworkStatusPort network) const noexcept {
+    if(!network_allowed())return false;
+    // A committed trial only attests the configured provider; do not let
+    // a caller substitute a different source of network identity.
+    return wifi_state_!=WifiSetupResult::committed||
+        (network.context==wifi_network_.context&&network.read==wifi_network_.read);
 }
 void CandidateApplication::capture_wifi(WifiSetupResult result) noexcept {
     // A refused mismatched/unauthorized operation must not erase an active
@@ -225,8 +234,9 @@ void CandidateApplication::capture_wifi(WifiSetupResult result) noexcept {
 WifiSetupResult CandidateApplication::begin_wifi_setup(std::uint64_t sequence,
     std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,bool approval) noexcept {
     using R=WifiSetupResult;
-    if(busy_||closed_||!approval||network_used_||!network_allowed()||service_.running()||
-       !modes_.view().stop_asserted())return R::refused;
+    if(busy_||closed_||!approval||network_used_||wifi_state_==R::testing||
+       wifi_state_==R::unknown||service_.running()||!modes_.view().stop_asserted()||
+       !wifi_network_.context||!wifi_network_.read)return R::refused;
     Busy busy(busy_);
     const auto now=platform_monotonic_tick(),expiry=platform_deadline(now,duration);
     if(!expiry)return R::refused;

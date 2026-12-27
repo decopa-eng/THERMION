@@ -66,10 +66,12 @@ class CandidateApplication final {
     std::optional<candidate::SignedImageView> image_view_{};
     candidate::SignedImageVerifier image_verifier_;
     candidate::WifiSetupOwner wifi_setup_;
+    const candidate::NetworkStatusPort wifi_network_;
     candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
     std::uint64_t wifi_sequence_{};
     bool network_used_{};
     [[nodiscard]] bool network_allowed() const noexcept;
+    [[nodiscard]] bool network_source_allowed(candidate::NetworkStatusPort) const noexcept;
     void capture_wifi(candidate::WifiSetupResult) noexcept;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
@@ -124,7 +126,8 @@ public:
     [[nodiscard]] bool inspect_update(candidate::SignedImageView image,bool local_approval) noexcept;
     // Setup is a pre-network-use transaction. Once a printer or service
     // has been admitted, require a new application lifetime for profile
-    // changes. A testing or uncertain state blocks both network lanes.
+    // changes. Testing, canceled or uncertain setup blocks both network
+    // lanes until a new explicitly confirmed setup (uncertainty is terminal).
     [[nodiscard]] candidate::WifiSetupResult begin_wifi_setup(std::uint64_t sequence,
         std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult confirm_wifi_setup(std::uint64_t sequence,bool local_approval) noexcept;

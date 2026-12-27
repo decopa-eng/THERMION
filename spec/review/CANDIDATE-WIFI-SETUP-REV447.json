@@ -25,5 +25,37 @@
   ],
   "physical_operation_authorized": false,
   "product_acceptance": false,
-  "independent_acceptance": false
+  "independent_acceptance": false,
+  "review": {
+    "input_commit": "1cc94931e342aa5dc59bbccbc56d9e067e007cd1",
+    "prior_ci": {
+      "run_id": 52171490410,
+      "jobs": [
+        {
+          "id": 161327400593,
+          "name": "native (OFF)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 161327400921,
+          "name": "isolated-link",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 161327401055,
+          "name": "native (ON)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "findings": [
+      "Known cancellation confirms stored profile restoration, not live association restoration; opening the network boundary was premature.",
+      "Committed trial verified one configured network provider but application could accept another provider."
+    ],
+    "correction": "Canceled state excludes all network lanes until fresh successful setup; only known cancellation permits retry. Unknown is terminal. Require configured network port before staging, and exact port context/read function after commit. Add targeted regression cases. No physical provider or acceptance claim.",
+    "status": "CORRECTED_EXACT_CI_PENDING"
+  }
 }

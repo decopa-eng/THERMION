@@ -3198,8 +3198,10 @@ void application_wifi_setup_tests(){
         check(app.confirm_wifi_setup(1,false)==R::refused&&app.confirm_wifi_setup(1,true)==R::refused&&
               f.commits==0&&app.wifi_setup_state()==R::testing,"commit requires both local and borrowed approval");
         f.allow=true;
+        Fixture alternate;
+        const auto alternate_port=alternate.ports().network;
         check(app.confirm_wifi_setup(1,true)==R::committed&&f.record==WifiProfileRecord{2,20}&&
-              f.commits==1&&app.select_printer(ports.network,config)&&
+              f.commits==1&&!app.select_printer(alternate_port,config)&&app.select_printer(ports.network,config)&&
               app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&f.starts==1&&
               !app.thermal().heater.applied()&&!app.thermal().fan.applied(),
               "confirmed setup opens network boundary only; no reconfiguration after admission");
@@ -3211,9 +3213,15 @@ void application_wifi_setup_tests(){
         f.abort_ok=cleanup;
         const auto result=app.cancel_wifi_setup(1);
         check(result==(cleanup?R::canceled:R::unknown)&&f.aborts==1&&
-              app.select_printer(ports.network,config)==cleanup&&
-              app.begin_wifi_setup(2,1,30,5000000,true)==R::refused&&f.starts==1,
-              "only known cancellation permits network admission; uncertainty denies");
+              !app.select_printer(ports.network,config)&&
+              app.begin_wifi_setup(2,1,30,5000000,true)==(cleanup?R::testing:R::refused)&&
+              f.starts==(cleanup?2U:1U),
+              "canceled storage does not prove restored network; only known cleanup permits new trial");
+        if(cleanup){
+            f.trial_ready=true;
+            check(app.confirm_wifi_setup(2,true)==R::committed&&f.record==WifiProfileRecord{2,30}&&
+                  app.select_printer(ports.network,config),"fresh confirmed trial recovers network use");
+        }
     }
     {
         Fixture f;auto ports=f.ports();
@@ -3227,6 +3235,10 @@ void application_wifi_setup_tests(){
     {
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
         check(app.begin_wifi_setup(1,1,20,5000000,true)==R::refused,"absent setup providers refuse");
+        Fixture f;auto ports=f.ports();ports.network={};
+        CandidateApplication missing_network({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(missing_network.begin_wifi_setup(1,1,20,5000000,true)==R::refused&&f.starts==0,
+              "no staging without a configured network observation provider");
     }
 }
 void application_printer_tests(){
