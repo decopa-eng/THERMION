@@ -10,6 +10,7 @@ class MaintenanceSession final {
     UpdateLeaseSession lease_;
     std::optional<MaintenanceIntent> intent_{};
     std::optional<FlashTicket> ticket_{};
+    std::uint64_t consumed_sequence_{};
     [[nodiscard]] bool admissible(MaintenanceIntent,std::optional<Tick>) noexcept;
 public:
     MaintenanceSession(MaintenanceIntentPort m,MaintenanceAdmissionPort s,FlashLeasePort storage) noexcept:
