@@ -52,4 +52,28 @@ public:
     [[nodiscard]] ChallengeTcpResult poll_reserved(std::optional<candidate::NetworkTick>) noexcept;
     void stop() noexcept;
 };
+// One local issued operation across both endpoints. The caller exclusively
+// drives these live owners for this exchange, and both outlive it. Server
+// ticks and client ticks remain distinct; no comparison across domains.
+// A failed/canceled operation retires its owned server reservation/queue.
+class LocalIssuedExchange final {
+    enum class Phase : std::uint8_t { idle, active, awaiting_reply, terminal };
+    ChallengeListener& listener_;
+    LocalClientExchange client_;
+    Phase phase_{Phase::idle};
+    bool busy_{};
+    void fail(std::optional<candidate::NetworkTick> client_now) noexcept;
+public:
+    LocalIssuedExchange(ChallengeClient& client,ChallengeListener& listener) noexcept:
+        listener_(listener),client_(client){}
+    ~LocalIssuedExchange();
+    LocalIssuedExchange(LocalIssuedExchange const&)=delete;
+    LocalIssuedExchange& operator=(LocalIssuedExchange const&)=delete;
+    [[nodiscard]] bool begin(IssuedLocalRequest const&,candidate::NetworkTick server_deadline,
+        std::optional<candidate::NetworkTick> server_now,candidate::NetworkTick client_deadline,
+        std::optional<candidate::NetworkTick> client_now) noexcept;
+    [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick> server_now,
+        std::optional<candidate::NetworkTick> client_now) noexcept;
+    void cancel(std::optional<candidate::NetworkTick> client_now) noexcept;
+};
 }

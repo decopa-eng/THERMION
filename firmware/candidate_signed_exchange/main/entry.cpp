@@ -108,6 +108,9 @@ using namespace thm::qualification;
                 if(exchange.begin_issued(1,*issued,5,0))return 18;
                 ChallengeListener listener(wifi.port(),provisioning,{},modes,5,{});
                 if(listener.reserve_issued(*issued,5,0))return 18;
+                LocalIssuedExchange paired(client,listener);
+                if(paired.begin(*issued,5,0,5,0)||paired.step(0,0).claim)return 19;
+                paired.cancel(0);
                 return 18;
             }
         }

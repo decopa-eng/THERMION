@@ -166,4 +166,56 @@ void ChallengeListener::stop() noexcept {
     if(busy_)return;
     Busy busy(busy_);retire();
 }
+LocalIssuedExchange::~LocalIssuedExchange(){
+    // The client's own transport destructor closes its exact reservation
+    // using the last observed client tick. Never invent a tick here.
+    if(phase_==Phase::active||phase_==Phase::awaiting_reply)listener_.stop();
+}
+void LocalIssuedExchange::fail(std::optional<NetworkTick> client_now) noexcept {
+    phase_=Phase::terminal;
+    client_.cancel(client_now);
+    listener_.stop();
+}
+bool LocalIssuedExchange::begin(IssuedLocalRequest const& issued,NetworkTick server_deadline,
+    std::optional<NetworkTick> server_now,NetworkTick client_deadline,
+    std::optional<NetworkTick> client_now) noexcept {
+    if(busy_||phase_!=Phase::idle)return false;
+    Busy busy(busy_);
+    // Both endpoints must use the same immutable issuance snapshot even
+    // when a provider callback replaces the caller's original object.
+    const auto request=issued;
+    if(!client_now||client_deadline<=*client_now||
+       !listener_.reserve_issued(request,server_deadline,server_now)){
+        phase_=Phase::terminal;return false;
+    }
+    phase_=Phase::active;
+    if(!client_.begin_issued(listener_.port(),request,client_deadline,client_now)){
+        fail(client_now);return false;
+    }
+    return true;
+}
+ChallengeTcpResult LocalIssuedExchange::step(std::optional<NetworkTick> server_now,
+    std::optional<NetworkTick> client_now) noexcept {
+    if(busy_||(phase_!=Phase::active&&phase_!=Phase::awaiting_reply))return {};
+    Busy busy(busy_);
+    auto result=client_.step(client_now);
+    if(result.progress!=ChallengeTcpProgress::pending){
+        if(phase_==Phase::awaiting_reply&&result.progress==ChallengeTcpProgress::verified&&result.claim){
+            phase_=Phase::terminal;return result;
+        }
+        fail(client_now);return {};
+    }
+    if(phase_==Phase::active){
+        const auto server=listener_.poll_reserved(server_now);
+        if(server.progress==ChallengeTcpProgress::sent)phase_=Phase::awaiting_reply;
+        else if(server.progress!=ChallengeTcpProgress::pending){fail(client_now);return {};}
+    }
+    return {ChallengeTcpProgress::pending,{}};
+}
+void LocalIssuedExchange::cancel(std::optional<NetworkTick> client_now) noexcept {
+    if(busy_||phase_==Phase::terminal)return;
+    Busy busy(busy_);
+    if(phase_==Phase::idle){phase_=Phase::terminal;return;}
+    fail(client_now);
+}
 }

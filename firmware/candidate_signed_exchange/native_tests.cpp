@@ -1450,20 +1450,18 @@ void peer_provision_tests(){
                   "foreign issuer record opens no connection and reserves no token");
         }
         for(auto const& req:std::array{*first,*second}){
-            LocalClientExchange exchange(local_client);
-            check(!local_listener.reserve_issued(req,6,0)&&
-                  local_listener.reserve_issued(req,5,0)&&exchange.begin_issued(local_listener.port(),req,110,100),
-                  "issued request reserves matching server and client");
+            LocalIssuedExchange exchange(local_client,local_listener);
+            check(!local_listener.reserve_issued(req,6,0)&&exchange.begin(req,5,0,110,100),
+                  "paired issued request reserves matching server and client");
             ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
             for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
-                result=exchange.step(100);
-                if(result.progress==ChallengeTcpProgress::pending){
-                    (void)local_listener.poll_reserved(0);usleep(1000);
-                }
+                result=exchange.step(0,100);
+                if(result.progress==ChallengeTcpProgress::pending)usleep(1000);
             }
             check(result.progress==ChallengeTcpProgress::verified&&result.claim.has_value(),
-                  "issued request verified over actual TCP");
-            check(!local_listener.reserve_issued(req,5,0),"issued server operation cannot replay");
+                  "paired issued request verified over actual TCP");
+            check(!exchange.step(0,100).claim&&!local_listener.reserve_issued(req,5,0),
+                  "paired result one shot and server operation cannot replay");
         }
         local_listener.stop();
         auto third=issuer.issue_local_request(ApiOperation::stop,1,5,0,true);
@@ -1497,8 +1495,17 @@ void peer_provision_tests(){
             }
             check(result.progress==ChallengeTcpProgress::verified&&result.claim,
                   "fresh generation bound issuance verified");
+            // Same live rotated owners, but a new operation. Its server
+            // deadline expires while the client clock remains valid.
+            auto timeout=issuer.issue_bound_request(ApiOperation::status,0,5,0,true);
+            if(!timeout)std::abort();
+            LocalIssuedExchange paired(rotated_client,rotated_listener);
+            check(paired.begin(*timeout,4,0,110,100),"paired deadline fixture");
+            check(paired.step(4,100).progress==ChallengeTcpProgress::refused&&
+                  !rotated_listener.port()&&!rotated_client.awaiting(100)&&
+                  !paired.step(4,100).claim,"paired server expiry closes both endpoints");
         }
-        check(issuer.revoke(2,0,true)&&!issuer.issue_bound_request(ApiOperation::status,0,5,0,true),
+        check(issuer.revoke(2,4,true)&&!issuer.issue_bound_request(ApiOperation::status,0,5,4,true),
               "revoked issuer refuses");
     }
     {
