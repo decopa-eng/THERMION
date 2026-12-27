@@ -1272,6 +1272,19 @@ void peer_provision_tests(){
         anchor.saved.reset();
         check(!recovered.checked_port().current()&&!recovered.current(),"live loss of anchor retires authority");
     }
+    // Compare against the previous member layout on the same host ABI.
+    struct PreviousOwnerLayout {
+        AuthKey root,scope;
+        ProvisionCheckpoint checkpoint;
+        ProvisionCheckpointPort journal;
+        bool journaled,busy;
+        std::optional<PeerProvision> active;
+        std::optional<NetworkTick> last;
+        bool retired;
+    };
+    static_assert(sizeof(PeerProvisionOwner)+2*sizeof(AuthKey)<=sizeof(PreviousOwnerLayout));
+    std::printf("THERMION_PROVISION_OWNER_BYTES %zu previous_layout %zu\\n",
+        sizeof(PeerProvisionOwner),sizeof(PreviousOwnerLayout));
     struct Journal {
         std::optional<ProvisionCheckpoint> saved;
         bool fail{},lie{};
@@ -1333,6 +1346,13 @@ void peer_provision_tests(){
     {
         PeerProvisionOwner mismatched(root,other_scope,port);
         check(!mismatched.tick(0)&&!mismatched.current(),"journal scope mismatch");
+        PeerProvisionOwner wrong_root(pin,scope,port);
+        check(!wrong_root.tick(0)&&!wrong_root.current(),"journal root mismatch");
+        auto intact=journal.saved;
+        journal.saved->root=pin;
+        PeerProvisionOwner changed_root(root,scope,port);
+        check(!changed_root.tick(0)&&!changed_root.current(),"substituted persisted root cannot become trust identity");
+        journal.saved=intact;
         journal.saved.reset();
         PeerProvisionOwner missing(root,scope,port);
         check(!missing.tick(0)&&!missing.current(),"no implicit journal initialization");

@@ -49,8 +49,8 @@ std::optional<ProvisionCheckpoint> decode_checkpoint(std::span<std::uint8_t cons
     if(!valid_checkpoint(out))return {};
     return out;
 }
-PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope) noexcept:root_(root),scope_(scope),checkpoint_{root,scope,0,{}}{
-    retired_=sodium_init()<0||crypto_core_ed25519_is_valid_point(root_.data())!=1||!nonzero_auth_bytes(scope_);
+PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope) noexcept:checkpoint_{root,scope,0,{}}{
+    retired_=sodium_init()<0||!valid_checkpoint(checkpoint_);
 }
 PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope,ProvisionCheckpointPort journal) noexcept:
     PeerProvisionOwner(root,scope){
@@ -58,13 +58,18 @@ PeerProvisionOwner::PeerProvisionOwner(AuthKey root,AuthKey scope,ProvisionCheck
     if(retired_||!journal_.context||!journal_.load||!journal_.replace){retire();return;}
     Busy busy(busy_);
     auto saved=journal_.load(journal_.context);
-    if(!saved||saved->root!=root_||saved->scope!=scope_||
+    if(!saved||saved->root!=checkpoint_.root||saved->scope!=checkpoint_.scope||
        (!saved->generation&&nonzero_auth_bytes(saved->last_epoch))){retire();return;}
     checkpoint_=*saved;
     // A restart always starts with no active authorization.
 }
 void PeerProvisionOwner::retire() noexcept {retired_=true;active_.reset();}
 bool PeerProvisionOwner::advance(ProvisionCheckpoint const& next) noexcept {
+    // The checkpoint is the only copy of the trust identity. Never let a
+    // transition change that identity, including in the volatile fixture.
+    if(next.root!=checkpoint_.root||next.scope!=checkpoint_.scope||
+       checkpoint_.generation==std::numeric_limits<std::uint64_t>::max()||
+       next.generation!=checkpoint_.generation+1){retire();return false;}
     if(journaled_){
         // No volatile fallback. Hide active record during the callback.
         if(!journal_.replace(journal_.context,checkpoint_,next)){retire();return false;}
@@ -98,13 +103,13 @@ bool PeerProvisionOwner::install(PeerProvision p,AuthSignature signature,std::ui
     auto const& c=p.credential;
     if(c.generation!=checkpoint_.generation+1||!nonzero_auth_bytes(c.epoch)||!c.network.link||!c.network.address||
        !c.session||c.expiry<=*now||c.lane!=TransportLane::http||(!c.status&&!c.stop)||
-       c.key==root_||p.server_pin==root_||c.key==p.server_pin||
+       c.key==checkpoint_.root||p.server_pin==checkpoint_.root||c.key==p.server_pin||
        crypto_core_ed25519_is_valid_point(c.key.data())!=1||
        crypto_core_ed25519_is_valid_point(p.server_pin.data())!=1||
        checkpoint_.last_epoch==c.epoch)return false;
-    auto bytes=encode_peer_provision(scope_,p);
+    auto bytes=encode_peer_provision(checkpoint_.scope,p);
     if(crypto_core_ed25519_is_valid_point(signature.data())!=1||
-       crypto_sign_verify_detached(signature.data(),bytes.data(),static_cast<unsigned long long>(bytes.size()),root_.data())!=0)return false;
+       crypto_sign_verify_detached(signature.data(),bytes.data(),static_cast<unsigned long long>(bytes.size()),checkpoint_.root.data())!=0)return false;
     auto next=checkpoint_;next.generation=c.generation;next.last_epoch=c.epoch;
     if(!advance(next))return false;
     active_=p;return true;

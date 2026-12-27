@@ -36,7 +36,7 @@ struct ProvisionCheckpointPort {
 // The journal-backed overload requires an existing trusted checkpoint,
 // including explicit generation-zero initialization by a separate authority.
 class PeerProvisionOwner final {
-    candidate::AuthKey root_,scope_;
+    // Single copy of immutable root/scope, retained across transitions.
     ProvisionCheckpoint checkpoint_{};
     ProvisionCheckpointPort journal_{};
     bool journaled_{},busy_{};
