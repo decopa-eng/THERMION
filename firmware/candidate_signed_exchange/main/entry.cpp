@@ -45,7 +45,7 @@ using namespace thm::qualification;
     if(service.select_printer({}, {})||
        service.begin_printer({1,1},1,5)||
        service.submit_printer({TransportLane::http,{1,1},1,1},{},5)||
-       service.printer_view().network)return 25;
+       service.printer_view().network||service.inspect_update({},true))return 25;
     service.stop();service.close();
     return service.running()?25:0;
 }

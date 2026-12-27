@@ -2992,6 +2992,39 @@ void peer_provision_tests(){
     }
 }
 #ifdef THERMION_TEST_NVS
+void application_image_inspection_tests(){
+    using namespace thm::qualification;
+    // Same independently produced public fixture as the OpenSSL verifier.
+    constexpr ImagePublicKey key{0xd7,0x5a,0x98,0x01,0x82,0xb1,0x0a,0xb7,0xd5,0x4b,0xfe,0xd3,0xc9,0x64,0x07,0x3a,0x0e,0xe1,0x72,0xf3,0xda,0xa6,0x23,0x25,0xaf,0x02,0x1a,0x68,0xf7,0x07,0x51,0x1a};
+    constexpr ImageDigest digest{0xba,0x78,0x16,0xbf,0x8f,0x01,0xcf,0xea,0x41,0x41,0x40,0xde,0x5d,0xae,0x22,0x23,0xb0,0x03,0x61,0xa3,0x96,0x17,0x7a,0x9c,0xb4,0x10,0xff,0x61,0xf2,0x00,0x15,0xad};
+    constexpr ImageSignature signature{0x96,0xf2,0xfa,0x92,0xcf,0xa9,0x1c,0xcd,0x4a,0xc1,0x48,0x2e,0x5b,0xfc,0x76,0x70,0xca,0x44,0x19,0xe9,0x6d,0x14,0x90,0x9f,0x36,0x71,0x61,0xf2,0x6f,0x9a,0xc1,0x21,0xa7,0x6e,0x0f,0xdc,0xc7,0x20,0xc3,0xdd,0xa0,0x25,0x3b,0xed,0x14,0xa7,0xaa,0xca,0x31,0xab,0x87,0xb9,0x6f,0x33,0x09,0xfb,0x2a,0x86,0x1d,0x74,0xb2,0x04,0xa7,0x04};
+    constexpr SignedImageManifest manifest{7,3,{digest,3,BootSlot::b,4},{1,BootSlot::a,ImageDigest{1}}};
+    constexpr ImageTrustPolicy policy{key,7,4,3,16};
+    std::array<std::uint8_t,3> bytes{'a','b','c'};
+    SignedImageView image{manifest,signature,bytes};
+    CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{},policy);
+    check(!app.inspect_update(image,false)&&app.inspect_update(image,true)&&
+          !app.running()&&app.mode().stop_asserted()&&!app.mode().ready&&
+          !app.thermal().heater.applied()&&!app.thermal().fan.applied(),
+          "independent image vector verifies without execution authority");
+    bytes[0]^=1;
+    check(!app.inspect_update(image,true),"changed candidate bytes refused");
+    bytes[0]^=1;
+    image.signature[0]^=1;
+    check(!app.inspect_update(image,true),"changed image signature refused");
+    image.signature=signature;
+    ++image.manifest.product;
+    check(!app.inspect_update(image,true),"foreign signed product refused");
+    image.manifest=manifest;--image.manifest.security_version;
+    check(!app.inspect_update(image,true),"older security version refused");
+    image.manifest=manifest;
+    check(app.inspect_update(image,true)&&app.local_stop()==thm::LocalStopStatus::delivered_mock,
+          "fresh verification only; STOP independent of image inspection");
+    app.close();
+    check(!app.inspect_update(image,true),"closed root cannot inspect");
+    CandidateApplication missing({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
+    check(!missing.inspect_update(image,true),"no default trusted key or image policy");
+}
 void application_printer_tests(){
     using namespace thm::qualification;
     using P=pa::PrinterProvider;using A=pa::PrinterActivity;
@@ -3097,6 +3130,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();
+application_printer_tests();application_image_inspection_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

@@ -1,5 +1,5 @@
 set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
-idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp" "challenge_listener.cpp" "platform_entropy.cpp" "platform_clock.cpp" "station_network_events.cpp" "peer_provision.cpp" "blob_checkpoint.cpp" "durable_local_service.cpp" "candidate_application.cpp" "candidate_printer.cpp"
+idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp" "challenge_listener.cpp" "platform_entropy.cpp" "platform_clock.cpp" "station_network_events.cpp" "peer_provision.cpp" "blob_checkpoint.cpp" "durable_local_service.cpp" "candidate_application.cpp" "candidate_printer.cpp" "sodium_image_verifier.cpp"
     "${FW}/candidate_signed_target/main/fixture.cpp" "${FW}/candidate_signed_target/main/sodium_signature_grant.cpp"
     "${FW}/software_candidate/components/thm_wifi/network_status_owner.cpp"
     "${FW}/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp"
@@ -43,6 +43,7 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/software_candidate/components/thm_api/include"
     "${FW}/software_candidate/components/thm_auth/include"
     "${FW}/software_candidate/components/thm_storage/include"
+    "${FW}/software_candidate/components/thm_update/include"
     "${FW}/software_candidate/components/thm_modes/include"
     "${FW}/software_candidate/components/thm_diagnostics/include"
     "${FW}/host/components/thm_contracts/include"

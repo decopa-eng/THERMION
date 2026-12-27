@@ -10,7 +10,7 @@ struct WipeSeeds{AuthKey& a;AuthKey& b;~WipeSeeds(){sodium_memzero(a.data(),a.si
 }
 CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     thm::NumericMockConfig numeric,NetworkTick status_age,std::uint64_t diagnostic_session,
-    CandidateLocalStorage storage) noexcept:
+    CandidateLocalStorage storage,ImageTrustPolicy image_policy) noexcept:
     sensor_(config.sensor),safety_(config),modes_(config.generation),
     status_(modes_,status_age),config_(config.generation),epoch_(config.sensor.epoch),
     // Both reads are within one serialized synchronous evaluation. The
@@ -28,7 +28,10 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
         return *static_cast<CandidateApplication const*>(p)->diagnostic_tick_;
     }},diagnostic_session),local_ui_(diagnostic_session,{}, {this,[](void* p) noexcept {
         static_cast<CandidateApplication*>(p)->stop_raw();
-    }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain){}
+    }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain),
+    image_verifier_(image_policy,{this,[](void* p) noexcept {
+        return static_cast<CandidateApplication*>(p)->image_view_;
+    }}){}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
@@ -194,6 +197,17 @@ bool CandidateApplication::submit_printer(SessionToken token,std::span<std::uint
 NativeAdvisory CandidateApplication::printer_view() noexcept {
     if(busy_||closed_)return {};
     Busy busy(busy_);return printer_.view();
+}
+bool CandidateApplication::inspect_update(SignedImageView image,bool local_approval) noexcept {
+    if(busy_||closed_||!local_approval)return false;
+    Busy busy(busy_);
+    if(service_.running()||!modes_.view().stop_asserted())return false;
+    // The caller owns the immutable bytes for this synchronous inspection.
+    // Never retain the borrowed span or a successful verification result.
+    image_view_=image;
+    const bool verified=image_verifier_.current(platform_monotonic_tick()).has_value();
+    image_view_.reset();
+    return verified;
 }
 void CandidateApplication::stop() noexcept {
     if(busy_||closed_)return;

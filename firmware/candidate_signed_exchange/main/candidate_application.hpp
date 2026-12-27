@@ -11,6 +11,7 @@
 #include "thm/mock_config.hpp"
 #include "thm/mock_fault_journal.hpp"
 #include "candidate_printer.hpp"
+#include "thm/signed_image_verifier.hpp"
 #include "thm/api_mode_status_owner.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
@@ -53,6 +54,8 @@ class CandidateApplication final {
     thm::MockConfig preferences_;
     thm::MockFaultJournal faults_;
     CandidatePrinter printer_;
+    std::optional<candidate::SignedImageView> image_view_{};
+    candidate::SignedImageVerifier image_verifier_;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
@@ -61,7 +64,7 @@ class CandidateApplication final {
 public:
     CandidateApplication(thm::MockSafetyConfig config,thm::NumericMockConfig numeric,
         candidate::NetworkTick status_age,std::uint64_t diagnostic_session,
-        CandidateLocalStorage storage={}) noexcept;
+        CandidateLocalStorage storage={},candidate::ImageTrustPolicy image_policy={}) noexcept;
     ~CandidateApplication();
     CandidateApplication(CandidateApplication const&)=delete;
     CandidateApplication& operator=(CandidateApplication const&)=delete;
@@ -99,6 +102,10 @@ public:
     [[nodiscard]] bool begin_printer(candidate::NetworkIdentity,std::uint64_t,candidate::NetworkTick) noexcept;
     [[nodiscard]] bool submit_printer(candidate::SessionToken,std::span<std::uint8_t const>,candidate::NetworkTick) noexcept;
     [[nodiscard]] candidate::NativeAdvisory printer_view() noexcept;
+    // Explicit local inspection of a complete immutable candidate. A pass
+    // confirms only the signed bytes against the construction-time policy;
+    // it is not maintenance authority, a lease, or an update command.
+    [[nodiscard]] bool inspect_update(candidate::SignedImageView image,bool local_approval) noexcept;
     void stop() noexcept;
     void close() noexcept;
 };

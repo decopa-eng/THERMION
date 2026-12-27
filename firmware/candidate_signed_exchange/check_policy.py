@@ -8,6 +8,12 @@ marker="bool ApiSignatureGrant::authorize("
 assert original.count(marker)==alternate.count(marker)==1
 assert original.split(marker,1)[1]==alternate.split(marker,1)[1], "authorization policy diverged"
 print("THERMION_SIGNED_POLICY_IDENTICAL")
+image_original=(fw/"software_candidate/components/thm_update/signed_image_verifier.cpp").read_text()
+image_target=(root/"main/sodium_image_verifier.cpp").read_text()
+image_marker="std::optional<VerifiedTransfer> SignedImageVerifier::current("
+assert image_original.count(image_marker)==image_target.count(image_marker)==1
+assert image_original.split(image_marker,1)[1]==image_target.split(image_marker,1)[1], "image verification policy diverged"
+print("THERMION_IMAGE_POLICY_IDENTICAL")
 if len(sys.argv)>2:
     import yaml
     lock=yaml.safe_load((root/"dependencies.lock").read_text())
