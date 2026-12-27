@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "revision": 409,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "e0f7f32d1aafcb73d362843c66b1b935c127bc87",
+  "task": "INT-344-B",
+  "change": "Reorder issuer counter to preserve target ABI savings gate; reject stale generation/epoch at signed wire preflight before signer watermark; exercise actual host checkpoint reopen without revoke and signed fresh-generation exchange.",
+  "failure_evidence": {
+    "revision": 408,
+    "run_id": 52105947084,
+    "native_checks": 6544,
+    "native_jobs_successful": 2,
+    "parser_tests": 14,
+    "target_job": 161117603564,
+    "diagnostic": "layout_evidence.hpp:81:44: static assertion failed; comparison reduces to (376 <= 368)."
+  },
+  "tests": "Real file restart without revoke, no old issuance, new signed generation same keys/session and numeric token, old wire rejected before watermark, fresh reply verified and replay refused; existing revoke/deletion tests retained.",
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev409 CI pending; target object size not yet verified after reorder. Listener accepts still consume reservations on acceptance; raw typed fixture unchanged.",
+    "Host file not rollback-resistant. Same-generation peer recreation, stale unsigned request binding and durable operation ledger remain open.",
+    "No external networking, TLS, target runtime or physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

@@ -78,6 +78,10 @@ std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken t
     // for malformed frames; reentrant callbacks cannot dispatch another request.
     auto request=decode_challenge_request(token,bytes,eof);
     if(!tick(now)||!request)return {};
+    // A captured frame from another credential generation/epoch must not
+    // consume this signer's current-generation operation watermark, even
+    // when the authority deliberately retains the same keys and session.
+    if(request->proof.generation!=bound_->generation||request->proof.epoch!=bound_->epoch)return {};
     // The private snapshot handler rechecks live authority before dispatch.
     {
         auto auth=challenge_auth(public_,request->proof,request->challenge);

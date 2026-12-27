@@ -44,8 +44,10 @@ class PeerProvisionOwner final {
     friend class ChallengeListener;
     // Single copy of immutable root/scope, retained across transitions.
     ProvisionCheckpoint checkpoint_{};
-    ProvisionCheckpointPort journal_{};
+    // Keep the 64-bit counter next to the aligned checkpoint, before
+    // the pointer-width journal. Avoid extra padding on ESP32-C3.
     std::uint64_t issued_operation_{};
+    ProvisionCheckpointPort journal_{};
     bool journaled_{},busy_{};
     std::optional<PeerProvision> active_{};
     std::optional<candidate::NetworkTick> last_{};

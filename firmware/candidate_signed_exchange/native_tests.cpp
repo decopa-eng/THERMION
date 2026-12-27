@@ -1622,19 +1622,67 @@ void peer_provision_tests(){
         char dir[]="/tmp/thm-checkpoint-XXXXXX";
         if(!mkdtemp(dir))std::abort();
         int fd=open(dir,O_RDONLY|O_DIRECTORY|O_CLOEXEC);if(fd<0)std::abort();
+        std::optional<ChallengeRequestBytes> old_wire;
+        SessionToken old_token{};
         {
             HostCheckpointFile file(fd);
             check(!file.load()&&file.initialize(initial)&&!file.initialize(initial),"explicit file initialization only once");
             PeerProvisionOwner first(root,scope,file.test_port());
             check(first.install(record,sig,0,0,true)&&file.load()->generation==1,"actual file install and durable readback");
-            check(first.revoke(1,1,true)&&file.load()->generation==2,"actual file revoke");
+            NetworkStatusOwner first_wifi(20);thm::MockModes first_modes(7);
+            ApiModeStatusOwner first_status(first_modes,3);PlatformEntropy first_entropy;
+            check(first_wifi.submit({id,1,0,LinkPhase::addressed},0),"restart original network");
+            thm::ModeEvidence first_ev{0,7,true,true};(void)first_modes.observe(first_ev);
+            check(first_status.capture(first_ev),"restart original status");
+            auto issued=first.issue_local_request(ApiOperation::status,0,5,0,true);
+            check(issued.has_value(),"restart original issued request");
+            if(!issued)std::abort();
+            old_token=issued->token;
+            ChallengeClient first_client(first,seed,first_entropy.port());
+            SignedReplyServer first_server(first_wifi.port(),first,first_status.port(),first_modes,5,server_seed);
+            old_wire=first_client.begin(*issued,110,100);
+            check(old_wire.has_value(),"restart original signed request");
+            if(!old_wire)std::abort();
+            auto reply=first_server.handle_wire(old_token,*old_wire,true,0);
+            check(reply&&first_client.finish(std::span(reply->bytes).first(reply->size),true,101),
+                  "restart original exchange verified");
+            // Destroy all live owners WITHOUT revoke, preserving the committed
+            // checkpoint. Reopen must never resurrect the old signed authority.
+        }
+        {
+            HostCheckpointFile file(fd);
+            PeerProvisionOwner restarted(root,scope,file.test_port());
+            check(!restarted.current()&&!restarted.issue_local_request(ApiOperation::status,0,5,0,true)&&
+                  !restarted.install(record,sig,0,0,true),"actual file restart without revoke denies old authority");
+            auto fresh=record;fresh.credential.generation=2;fresh.credential.epoch[0]=9;
+            check(restarted.install(fresh,sign_record(scope,fresh),1,0,true),"actual file new signed generation");
+            NetworkStatusOwner new_wifi(20);thm::MockModes new_modes(7);
+            ApiModeStatusOwner new_status(new_modes,3);PlatformEntropy new_entropy;
+            check(new_wifi.submit({id,1,0,LinkPhase::addressed},0),"restart fresh network");
+            thm::ModeEvidence new_ev{0,7,true,true};(void)new_modes.observe(new_ev);
+            check(new_status.capture(new_ev),"restart fresh status");
+            auto issued=restarted.issue_local_request(ApiOperation::status,0,5,0,true);
+            check(issued&&issued->token==old_token,"new generation may reuse numeric token only");
+            if(!issued)std::abort();
+            ChallengeClient new_client(restarted,seed,new_entropy.port());
+            SignedReplyServer new_server(new_wifi.port(),restarted,new_status.port(),new_modes,5,server_seed);
+            check(!new_server.handle_wire(old_token,*old_wire,true,0)&&new_server.public_key()==pin,
+                  "previous generation signed frame refused before watermark");
+            auto wire=new_client.begin(*issued,110,100);
+            check(wire.has_value(),"fresh signed request created");
+            if(!wire)std::abort();
+            auto reply=new_server.handle_wire(issued->token,*wire,true,0);
+            check(reply&&new_client.finish(std::span(reply->bytes).first(reply->size),true,101),
+                  "stale signed frame cannot burn fresh operation");
+            check(!new_server.handle_wire(issued->token,*wire,true,0),"fresh operation replay still refused");
+            check(restarted.revoke(2,1,true)&&file.load()->generation==3,"actual file revoke");
         }
         {
             HostCheckpointFile file(fd);
             PeerProvisionOwner restarted(root,scope,file.test_port());
             check(!restarted.current()&&!restarted.install(record,sig,0,0,true),"actual file reopen denies old generation");
-            auto fresh=record;fresh.credential.generation=3;fresh.credential.epoch[0]=9;
-            check(restarted.install(fresh,sign_record(scope,fresh),2,0,true),"actual file fresh generation");
+            auto fresh=record;fresh.credential.generation=4;fresh.credential.epoch[0]=10;
+            check(restarted.install(fresh,sign_record(scope,fresh),3,0,true),"actual file fresh generation");
             NetworkStatusOwner file_wifi(20);
             check(file_wifi.submit({id,1,0,LinkPhase::addressed},0),"isolated file fixture network");
             ChallengeClient stored_client(restarted,seed,entropy.port());
