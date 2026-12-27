@@ -1131,6 +1131,35 @@ void challenge_listener_tests(){
      auto result=pump(tcp,100);check(result.claim&&result.claim->claim().claim==ClaimedReply::status,"actual listener verified response");
      check(listener.accept_once(t,5,0)==A::rejected,"completed reservation burned");}
     ++t.operation;
+    {
+        using Start=ConnectedClientStart;
+        auto request=ApiRequest{t,ApiOperation::status,0,5};
+        LoopbackConnector absent;
+        check(tcp.start_connected_client(absent,request,110,100)==Start::refused&&
+              !client.awaiting(100),"absent connection does not reserve request");
+        LoopbackConnector connector;
+        check(connector.begin(port,110,100),"integrated connector starts");
+        auto progress=Start::pending;
+        bool pending_unreserved=true;
+        for(unsigned i=0;i<200&&progress==Start::pending;++i){
+            progress=tcp.start_connected_client(connector,request,110,100);
+            if(progress==Start::pending){
+                pending_unreserved=pending_unreserved&&!client.awaiting(100);
+                usleep(1000);
+            }
+        }
+        check(pending_unreserved&&progress==Start::started&&client.awaiting(100),"connected handoff reserves once");
+        check(tcp.start_connected_client(connector,request,110,100)==Start::refused&&
+              client.awaiting(100),"busy transport preserves live reservation");
+        check(listener.accept_once(t,5,0)==A::accepted,"integrated connected request accepted");
+        check(pump(listener,0).progress==T::sent,"integrated server sends");
+        auto result=pump(tcp,100);
+        check(result.claim&&result.claim->claim().claim==ClaimedReply::status,
+              "integrated connected request verified");
+        check(tcp.start_connected_client(connector,request,110,100)==Start::refused&&
+              !client.awaiting(100),"consumed connector cannot reserve again");
+    }
+    ++t.operation;
     {LocalClient peer(port);check(listener.accept_once(t,5,0)==A::accepted,"legacy peer accepted");
      check(peer.write("HTTP/1.1 200 OK\r\n\r\n"),"legacy frame");
      check(pump(listener,0).progress==T::refused&&peer.closed_without_data(),"legacy has no fallback");

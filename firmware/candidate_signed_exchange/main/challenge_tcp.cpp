@@ -117,6 +117,21 @@ bool ChallengeTcp::begin_client(OwnedStream&& incoming,ApiRequest req,NetworkTic
     if(!send_once(stream_.fd_,*request)||shutdown(stream_.fd_,SHUT_WR)!=0){close_stream(now);return false;}
     deadline_=deadline;return true;
 }
+ConnectedClientStart ChallengeTcp::start_connected_client(LoopbackConnector& connector,ApiRequest request,
+    NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
+    using Start=ConnectedClientStart;
+    if(busy_||!client_||stream_.valid())return Start::refused;
+    if(!clock(now)||deadline<=*now){connector.cancel();return Start::refused;}
+    const auto progress=connector.step(now);
+    if(progress==LoopbackConnectProgress::pending)return Start::pending;
+    if(progress!=LoopbackConnectProgress::connected){connector.cancel();return Start::refused;}
+    auto incoming=connector.take(now);
+    if(!incoming){connector.cancel();return Start::refused;}
+    // No provider callbacks occurred before ownership transfer. The normal
+    // by-value begin path now reserves and signs the request, exactly once.
+    return begin_client(static_cast<OwnedStream&&>(*incoming),request,deadline,now)?
+        Start::started:Start::refused;
+}
 bool ChallengeTcp::begin_server(OwnedStream&& incoming,SessionToken token,NetworkTick deadline,
     std::optional<NetworkTick> now) noexcept {
     if(busy_||!server_||stream_.valid())return false;

@@ -59,7 +59,8 @@ using namespace thm::qualification;
            connector.take(0))return 16;
         connector.cancel();
         ChallengeTcp client_tcp(client);
-        if(client_tcp.begin_client(OwnedStream{}, {},5,0)||client_tcp.step(0).claim)return 9;
+        if(client_tcp.start_connected_client(connector,{},5,0)!=ConnectedClientStart::refused||
+           client_tcp.begin_client(OwnedStream{}, {},5,0)||client_tcp.step(0).claim)return 9;
         client_tcp.cancel(0);
     }
     {

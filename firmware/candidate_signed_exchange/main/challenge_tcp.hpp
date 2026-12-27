@@ -23,6 +23,7 @@ public:
     [[nodiscard]] std::optional<OwnedStream> take(std::optional<candidate::NetworkTick>) noexcept;
     void cancel() noexcept;
 };
+enum class ConnectedClientStart : std::uint8_t { pending, started, refused };
 enum class ChallengeTcpProgress : std::uint8_t { pending, sent, verified, refused, io_failed };
 struct ChallengeTcpResult {
     ChallengeTcpProgress progress{ChallengeTcpProgress::refused};
@@ -54,6 +55,11 @@ public:
     ChallengeTcp& operator=(ChallengeTcp const&)=delete;
     [[nodiscard]] bool begin_client(OwnedStream&&,candidate::ApiRequest,candidate::NetworkTick deadline,
         std::optional<candidate::NetworkTick>) noexcept;
+    // No request is reserved until a local connection is confirmed. Caller
+    // supplies request and deadline on each poll; no request is retained
+    // while pending. Busy/wrong-role refusal leaves connector untouched.
+    [[nodiscard]] ConnectedClientStart start_connected_client(LoopbackConnector&,candidate::ApiRequest,
+        candidate::NetworkTick deadline,std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool begin_server(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick deadline,
         std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] ChallengeTcpResult step(std::optional<candidate::NetworkTick>) noexcept;
