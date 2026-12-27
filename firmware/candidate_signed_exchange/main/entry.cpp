@@ -7,6 +7,7 @@
 #include "challenge_client.hpp"
 #include "challenge_tcp.hpp"
 #include "challenge_listener.hpp"
+#include "platform_entropy.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -43,6 +44,12 @@ int exchange_fixture() noexcept {
        challenge_listener.accept_once({},5,0)!=thm::qualification::ChallengeAccept::retired||
        challenge_listener.step(0).claim)return 10;
     challenge_listener.stop();
+#ifdef ESP_PLATFORM
+    // Link fixture intentionally never grants a physical entropy lease.
+    thm::qualification::PlatformEntropy entropy;
+    auto entropy_port=entropy.port();thm::qualification::ChallengeEntropy sample{};
+    if(entropy_port.fill(entropy_port.context,sample))return 11;
+#endif
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

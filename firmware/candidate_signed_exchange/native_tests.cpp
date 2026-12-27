@@ -7,6 +7,7 @@
 #include "challenge_client.hpp"
 #include "challenge_tcp.hpp"
 #include "challenge_listener.hpp"
+#include "platform_entropy.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -926,4 +927,27 @@ void challenge_listener_tests(){
 }
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+void platform_entropy_tests(){
+    using namespace thm::qualification;
+    PlatformEntropy native;
+    auto p=native.port();ChallengeEntropy sample{},zero{};
+    check(p.fill(p.context,sample)&&sample!=zero,"actual Linux nonblocking CSPRNG");
+    struct Lease {std::uint64_t generation{1};unsigned calls{};bool revoke_after{};};
+    auto reader=[](void const* p) noexcept -> std::uint64_t{
+        auto& x=*const_cast<Lease*>(static_cast<Lease const*>(p));
+        ++x.calls;if(x.revoke_after&&x.calls==2)return 0;
+        return x.generation;
+    };
+    Lease lease;PlatformEntropy guarded({&lease,reader});p=guarded.port();
+    check(p.fill(p.context,sample)&&sample!=zero&&lease.calls==2,"authority checked around actual read");
+    lease.generation=2;sample.fill(9);
+    check(!p.fill(p.context,sample)&&sample==zero&&lease.calls==3,"lease generation replacement denies output");
+    lease.generation=1;check(!p.fill(p.context,sample)&&lease.calls==3,"retired source cannot recover");
+    Lease revoked;revoked.revoke_after=true;PlatformEntropy changing({&revoked,reader});p=changing.port();sample.fill(9);
+    check(!p.fill(p.context,sample)&&sample==zero&&revoked.calls==2,"post-read revocation discards sample");
+    Lease absent;absent.generation=0;PlatformEntropy denied({&absent,reader});p=denied.port();sample.fill(9);
+    check(!p.fill(p.context,sample)&&sample==zero&&absent.calls==1,"no lease refuses before read");
+    PlatformEntropy malformed({&lease,nullptr});p=malformed.port();sample.fill(9);
+    check(!p.fill(p.context,sample)&&sample==zero,"malformed authority fails closed");
+}
+int main(){platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
