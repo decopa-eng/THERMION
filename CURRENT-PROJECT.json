@@ -85338,7 +85338,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 359,
+    "revision": 360,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Qualify challenge-specific listener/session reservation and terminal transport ownership; real external network, provisioning, hardware RNG, TLS and target runtime remain separate. No legacy fallback or physical admission.",
+    "next": "Verify exact Rev360 challenge listener, then remaining provisioning and entropy boundaries. No external or physical admission.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85552,6 +85552,13 @@
       "native_checks": 4550,
       "target_verified": true,
       "first_party_units": 27
+    },
+    "challenge_listener": {
+      "receipt": "spec/review/CANDIDATE-CHALLENGE-LISTENER-REV360.json",
+      "commit": "c16b0ed8e0837ca7aa54d4151c5565279f21bdb9",
+      "run_id": 52076229040,
+      "verified": false,
+      "authentication_admitted": false
     }
   }
 }

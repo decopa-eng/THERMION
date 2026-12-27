@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "revision": 360,
+  "status": "REVIEW_CORRECTED_CHALLENGE_LISTENER_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "6fffc7634cc8b1baf0e43d0df2dbc8b38f004325",
+  "initial_candidate": "838352759f01cc1dc83074861b9278981fe116b9",
+  "candidate_commit": "c16b0ed8e0837ca7aa54d4151c5565279f21bdb9",
+  "previous_verified_receipt": {
+    "path": "spec/review/CANDIDATE-CHALLENGE-TCP-REV359-VERIFIED.json",
+    "blob_sha": "a8558711ed62775bb54d610880afeac3fcfdab15"
+  },
+  "changed_source_blobs": {
+    ".github/workflows/software-signed-exchange.yml": "d7d34aaca3acc1fd6df4f1f92f0f66b038d7ad2f",
+    "firmware/candidate_signed_exchange/README.md": "4ce78285003d0b179d164ba2e8b22f54185ce758",
+    "firmware/candidate_signed_exchange/audit_link.py": "e77e77b99905d4590a4d7215e79259554757f485",
+    "firmware/candidate_signed_exchange/main/CMakeLists.txt": "72b84697c3f09260c753a4a3393bbc8a77bd03d6",
+    "firmware/candidate_signed_exchange/main/challenge_listener.cpp": "f8f5fd7251b65e5f3a15f8300d0e4b0c886d1498",
+    "firmware/candidate_signed_exchange/main/challenge_listener.hpp": "988bd8b736a77b18262922818f5309f888e4e915",
+    "firmware/candidate_signed_exchange/main/entry.cpp": "a81b3c06eea804be84ee187ad78092fbdf7d555a",
+    "firmware/candidate_signed_exchange/main/owned_loopback_exchange.hpp": "545dcc2a4fc605d2d13368a58b129453090787a8",
+    "firmware/candidate_signed_exchange/main/signed_reply_server.hpp": "fa5d88a98ffde5a256ef977ac903207a80c73ea0",
+    "firmware/candidate_signed_exchange/native_tests.cpp": "2a9dc5744fe17ca1825674cd58f33a171cdd1a0e"
+  },
+  "technical_change": "Challenge-only ephemeral IPv4 loopback listener owns signer and transport for one credential lifetime. Nonblocking accept, one active connection, independently supplied token, monotonic accepted-operation watermark including malformed/timeout/failure. Empty poll does not burn token. No typed or legacy fallback. Retirement closes queue and active stream and wipes signer. Tests actual TCP client, negative legacy, deadline/session, rotation active+queued, explicit stop and clock/expiry. Review forwards separate seed and initializes callback-visible listener flags before signer construction.",
+  "ci": {
+    "run_id": 52076229040,
+    "jobs": [
+      {
+        "id": 161022153502,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 161022153769,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161022153844,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Verify exact corrected native and SDK link, then qualify remaining provisioning and entropy boundaries."
+    }
+  ],
+  "limitations": [
+    "Isolated loopback, no external listener or actual device runtime. Caller supplies trusted reservation and monotonic serialized time; no token negotiation, cross-restart ledger, trusted key provisioning, hardware RNG or TLS. Host external library not sanitizer-instrumented. No physical/product/independent acceptance."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
