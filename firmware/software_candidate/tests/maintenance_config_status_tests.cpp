@@ -7,6 +7,7 @@
 #include "thm/flash_lease_owner.hpp"
 #include <cstdio>
 #include <type_traits>
+#include <limits>
 namespace c=thm::candidate;
 namespace {
 unsigned n{},failed{};
@@ -117,7 +118,7 @@ int main(){
     check(!g.config.reload(0),"same generation contradiction");
     check(g.configured.complete(*u,true,0)==R::released,"cleanup after drain");
     g.selection=c::SelectionEvidence{*u,g.req.image,0};
-    check(g.configured.observe(0).phase==P::lease_released,"drained cannot establish selection");
+    check(g.configured.observe(0).phase==P::drained_released,"drained cleanup remains distinct from normal release");
     Fixture h;check(h.config.reload(0),"readback fixture");
     h.write_applied=false;
     check(h.config.migrate(3,true,0)==M::uncertain,"false commit readback");
@@ -132,6 +133,19 @@ int main(){
     Fixture k;k.record.schema=3;check(!k.config.reload(0),"unreadable schema");
     Fixture l;check(l.config.reload(0),"watermark");
     --l.record.generation;check(!l.config.reload(0),"rollback generation");
+    Fixture boundary;
+    c::MaintenanceConfigStorage store{&boundary,[](void* p) noexcept -> std::optional<c::MaintenanceConfigRecord>{
+        return static_cast<Fixture*>(p)->record;
+    },[](void* p,c::MaintenanceConfigRecord old,c::MaintenanceConfigRecord next) noexcept{
+        auto& f=*static_cast<Fixture*>(p);++f.writes;
+        if(f.record!=old)return M::refused;
+        f.record=next;return M::committed;
+    }};
+    c::MaintenanceConfigOwner incompatible(store,{boundary.req.image,boundary.req.rollback,{1,2},{1,1},2});
+    check(incompatible.reload(0)&&incompatible.migrate(3,true,0)==M::refused&&boundary.writes==0,"rollback reader cannot read target schema");
+    boundary.record.generation=std::numeric_limits<std::uint64_t>::max();
+    c::MaintenanceConfigOwner exhausted(store,{boundary.req.image,boundary.req.rollback,{1,2},{1,2},2});
+    check(exhausted.reload(0)&&exhausted.migrate(boundary.record.generation,true,0)==M::refused&&boundary.writes==0,"generation exhaustion");
     std::printf("THERMION_SOFTWARE_CONFIG_STATUS %u/%u\n",n-failed,n);
     return failed?1:0;
 }
