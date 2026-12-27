@@ -1,0 +1,137 @@
+#include "thm/boot_evidence_owner.hpp"
+#include "thm/maintenance_config_owner.hpp"
+#include "thm/configured_update_owner.hpp"
+#include "thm/maintenance_status_reader.hpp"
+#include "thm/update_request_owner.hpp"
+#include "thm/update_request_client.hpp"
+#include "thm/flash_lease_owner.hpp"
+#include <cstdio>
+#include <type_traits>
+namespace c=thm::candidate;
+namespace {
+unsigned n{},failed{};
+void check(bool ok,char const* label){++n;if(!ok){++failed;std::fprintf(stderr,"FAIL %s\n",label);}}
+using R=c::LeaseResult;
+constexpr c::ImageDigest digest(std::uint8_t x){c::ImageDigest d{};d[0]=x;return d;}
+struct Fixture {
+    c::BootEvidence boot{{1,c::BootSlot::a,digest(1)},0,c::BootValidation::confirmed,c::BootSecurity::verified,true};
+    c::UpdateRequest req{{1,2,3,10},{digest(2),128,c::BootSlot::b,4},boot.running};
+    c::VerifiedTransfer transfer{req.image,req.rollback,0,true,true,true};
+    bool boot_available{true},transfer_available{true},mode_available{true},safe{true};
+    unsigned boot_reads{},transfer_reads{},mode_reads{},safety_reads{};
+    c::FlashLeaseOwner storage;
+    c::BootEvidenceOwner platform{{this,[](void* p) noexcept -> std::optional<c::BootEvidence>{
+        auto& f=*static_cast<Fixture*>(p);++f.boot_reads;
+        return f.boot_available?std::optional{f.boot}:std::nullopt;
+    }}};
+    c::MaintenanceSession maintenance{{this,[](void* p,std::optional<c::Tick>) noexcept -> std::optional<c::MaintenanceIntent>{
+        auto& f=*static_cast<Fixture*>(p);++f.mode_reads;
+        return f.mode_available?std::optional{f.req.intent}:std::nullopt;
+    }},{this,[](void* p,c::MaintenanceIntent,std::optional<c::Tick>) noexcept{
+        auto& f=*static_cast<Fixture*>(p);++f.safety_reads;return f.safe;
+    }},storage.port()};
+    c::UpdateRequestOwner update{maintenance,platform.port(),{this,[](void* p,std::optional<c::Tick>) noexcept -> std::optional<c::VerifiedTransfer>{
+        auto& f=*static_cast<Fixture*>(p);++f.transfer_reads;
+        return f.transfer_available?std::optional{f.transfer}:std::nullopt;
+    }}};
+    c::MaintenanceConfigRecord record{3,1,42};
+    bool config_available{true},write_applied{true};
+    c::MigrationCommit write_result{c::MigrationCommit::committed};
+    unsigned writes{},config_reads{};
+    c::MaintenanceConfigOwner config{{this,[](void* p) noexcept -> std::optional<c::MaintenanceConfigRecord>{
+        auto& f=*static_cast<Fixture*>(p);++f.config_reads;
+        return f.config_available?std::optional{f.record}:std::nullopt;
+    },[](void* p,c::MaintenanceConfigRecord old,c::MaintenanceConfigRecord next) noexcept{
+        auto& f=*static_cast<Fixture*>(p);++f.writes;
+        if(f.record!=old)return c::MigrationCommit::refused;
+        if(f.write_applied)f.record=next;
+        return f.write_result;
+    }},{req.image,req.rollback,{1,2},{1,2},2}};
+    std::optional<c::SelectionEvidence> selection{};
+    unsigned selection_reads{};
+    c::ConfiguredUpdateOwner configured{update,config.port(),platform.port(),{this,[](void* p) noexcept{
+        auto& f=*static_cast<Fixture*>(p);++f.selection_reads;return f.selection;
+    }}};
+    c::UpdateRequestClient client{configured.request_port()};
+    c::MaintenanceStatusReader diagnostics{configured.status_port()};
+    void tick(c::Tick t){boot.observed_at=transfer.observed_at=t;}
+};
+template<class T> concept StatusPort=requires(T&& t){static_cast<T&&>(t).status_port();};
+static_assert(StatusPort<c::ConfiguredUpdateOwner&>&&!StatusPort<c::ConfiguredUpdateOwner>);
+static_assert(!std::is_copy_constructible_v<c::MaintenanceConfigOwner>);
+static_assert(!std::is_copy_constructible_v<c::ConfiguredUpdateOwner>);
+}
+int main(){
+    using M=c::MigrationCommit;using P=c::MaintenancePhase;
+    Fixture f;
+    check(!f.client.submit(f.req,0),"unloaded config refuses");
+    check(f.config.reload(0),"load old schema");
+    check(!f.client.submit(f.req,0),"migration needed");
+    check(f.config.migrate(3,false,0)==M::refused&&f.writes==0,"authorization");
+    check(f.config.migrate(2,true,0)==M::refused&&f.writes==0,"wrong generation");
+    check(f.config.migrate(3,true,0)==M::committed&&f.record==c::MaintenanceConfigRecord{4,2,42},"readback and preserved preference");
+    check(!f.client.submit(f.req,0),"old config generation");
+    f.req.intent.config_generation=4;
+    auto wrong=f.req;wrong.image.layout=5;check(!f.client.submit(wrong,0),"wrong plan");
+    auto t=f.client.submit(f.req,0);check(t.has_value(),"actual configured request");
+    if(!t)return 1;
+    auto s=f.diagnostics.observe(0);
+    check(s.phase==P::admitted_verified_transfer&&s.ticket==t&&!s.running,"admission not boot");
+    auto reads=f.boot_reads+f.transfer_reads+f.config_reads+f.mode_reads+f.safety_reads;
+    check(f.diagnostics.observe(0).phase==P::admitted_verified_transfer&&reads==f.boot_reads+f.transfer_reads+f.config_reads+f.mode_reads+f.safety_reads,"passive diagnostics");
+    check(f.diagnostics.observe(1).phase==P::unknown,"no stale status promotion");
+    check(f.config.migrate(4,true,0)==M::refused,"no repeated migration");
+    f.tick(1);
+    check(f.configured.complete(*t,true,1)==R::released,"lease released");
+    check(f.diagnostics.observe(1).phase==P::lease_released&&!f.diagnostics.observe(1).running,"release not selection");
+    check(f.configured.observe(1).phase==P::lease_released,"missing selection");
+    f.selection=c::SelectionEvidence{{t->sequence+1},f.req.image,1};
+    check(f.configured.observe(1).phase==P::lease_released,"wrong ticket selection");
+    f.selection=c::SelectionEvidence{*t,f.req.image,0};
+    check(f.configured.observe(1).phase==P::lease_released,"stale selection");
+    f.selection=c::SelectionEvidence{*t,f.req.image,1};
+    check(f.configured.observe(1).phase==P::selected,"explicit selection only");
+    check(f.configured.observe(1).phase==P::unknown,"old running identity not new boot");
+    f.tick(2);f.boot.running={2,c::BootSlot::b,digest(2)};f.boot.validation=c::BootValidation::pending;
+    check(f.configured.observe(2).phase==P::running_pending,"running not confirmed");
+    f.boot.validation=c::BootValidation::confirmed;
+    check(f.configured.observe(2).phase==P::confirmed&&f.diagnostics.observe(2).running==f.boot.running,"explicit confirmation");
+    f.config_available=false;
+    check(f.configured.observe(2).phase==P::unknown,"config lost blocks confirmation");
+    f.config_available=true;check(f.config.reload(2),"explicit reload");
+    f.tick(3);f.boot.running={3,c::BootSlot::a,digest(1)};
+    check(f.configured.observe(3).phase==P::rolled_back,"observed rollback");
+    check(!f.client.submit(f.req,3),"single transaction history retained");
+    Fixture g;check(g.config.reload(0),"load uncertain fixture");
+    g.write_result=M::uncertain;
+    check(g.config.migrate(3,true,0)==M::uncertain&&g.record.generation==4,"uncertain applied");
+    g.req.intent.config_generation=4;
+    check(!g.client.submit(g.req,0),"uncertain denies admission");
+    check(g.config.migrate(4,true,0)==M::refused&&g.writes==1,"no implicit retry");
+    check(g.config.reload(0)&&g.config.port().compatible(g.req,0),"explicit recovery");
+    auto u=g.client.submit(g.req,0);check(u.has_value(),"recovered lease");
+    if(!u)return 1;
+    g.record.preference=99;
+    check(g.configured.poll(0)==R::draining,"contradictory config drains");
+    check(g.diagnostics.observe(0).phase==P::draining,"draining observed");
+    check(!g.config.reload(0),"same generation contradiction");
+    check(g.configured.complete(*u,true,0)==R::released,"cleanup after drain");
+    g.selection=c::SelectionEvidence{*u,g.req.image,0};
+    check(g.configured.observe(0).phase==P::lease_released,"drained cannot establish selection");
+    Fixture h;check(h.config.reload(0),"readback fixture");
+    h.write_applied=false;
+    check(h.config.migrate(3,true,0)==M::uncertain,"false commit readback");
+    check(h.config.migrate(3,true,0)==M::refused&&h.writes==1,"explicit reload needed");
+    Fixture j;j.record.schema=2;
+    check(j.config.reload(0),"compatible initial record");
+    auto v=j.client.submit(j.req,0);check(v.has_value(),"lease");
+    check(j.configured.poll({})==R::refused&&j.storage.state()==c::LeaseState::terminal,"invalid clock terminal");
+    check(j.diagnostics.observe(0).phase==P::unknown,"terminal no stale status");
+    c::MaintenanceConfigOwner absent({},{});check(!absent.reload(0),"missing storage");
+    c::MaintenanceStatusReader missing(c::MaintenanceStatusPort{});check(missing.observe(0).phase==P::unknown,"missing status");
+    Fixture k;k.record.schema=3;check(!k.config.reload(0),"unreadable schema");
+    Fixture l;check(l.config.reload(0),"watermark");
+    --l.record.generation;check(!l.config.reload(0),"rollback generation");
+    std::printf("THERMION_SOFTWARE_CONFIG_STATUS %u/%u\n",n-failed,n);
+    return failed?1:0;
+}
