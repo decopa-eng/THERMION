@@ -41,6 +41,57 @@
 #include <barrier>
 #include <thread>
 using namespace thm::candidate;
+#ifdef THERMION_TEST_NVS
+// Minimal fault-injection double for the SDK calls, not an NVS emulator.
+// Both profiles execute the actual NvsProvisionJournal implementation.
+namespace {
+struct NvsTestStore {
+    std::optional<thm::qualification::CheckpointBytes> saved{},pending{};
+    unsigned ro{},rw{},closes{},stages{},commits{};
+    nvs_handle_t live{};
+    bool missing{},fail_commit{};
+    void* change_context{};
+    void (*before_writable)(void*) noexcept{};
+};
+NvsTestStore* nvs_test_store{};
+}
+esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
+    auto& x=*nvs_test_store;
+    if(std::string_view(partition)!="thm_trust"||std::string_view(name)!="peer"||x.live||!out)return 1;
+    if(mode==NVS_READONLY){++x.ro;if(x.missing)return 1;x.live=1;}
+    else if(mode==NVS_READWRITE){
+        ++x.rw;if(x.before_writable)x.before_writable(x.change_context);
+        if(x.missing)return 1;
+        x.live=2;
+    }else return 1;
+    *out=x.live;return ESP_OK;
+}
+void nvs_close(nvs_handle_t handle){
+    auto& x=*nvs_test_store;
+    if(!handle||handle!=x.live)std::abort();
+    ++x.closes;x.live=0;x.pending.reset();
+}
+esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::size_t* size){
+    auto& x=*nvs_test_store;
+    if(!handle||handle!=x.live||std::string_view(key_name)!="peer_cp"||!x.saved||
+       !out||!size||*size<x.saved->size())return 1;
+    std::copy(x.saved->begin(),x.saved->end(),static_cast<std::uint8_t*>(out));
+    *size=x.saved->size();return ESP_OK;
+}
+esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* input,std::size_t size){
+    auto& x=*nvs_test_store;
+    if(handle!=2||handle!=x.live||std::string_view(key_name)!="peer_cp"||
+       !input||size!=thm::qualification::CheckpointBytes{}.size())return 1;
+    ++x.stages;x.pending.emplace();
+    std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
+}
+esp_err_t nvs_commit(nvs_handle_t handle){
+    auto& x=*nvs_test_store;
+    if(handle!=2||handle!=x.live||!x.pending)return 1;
+    ++x.commits;if(x.fail_commit)return 1;
+    x.saved=x.pending;x.pending.reset();return ESP_OK;
+}
+#endif
 namespace {
 unsigned n{},failed{};
 void check(bool b,char const* label){++n;if(!b){++failed;std::fprintf(stderr,"FAIL %s\n",label);}}
@@ -2422,6 +2473,78 @@ void peer_provision_tests(){
                 if(!x.lie)x.saved=next;
                 return true;
             }};
+#ifdef THERMION_TEST_NVS
+        {
+            const ProvisionCheckpoint next{root,scope,1,record.credential.epoch};
+            // Success: read-only admission, exact writable admission,
+            // real signed install through the exposed port, terminal close.
+            NvsTestStore disk{encode_checkpoint(initial)};
+            nvs_test_store=&disk;
+            anchor.saved=checkpoint_anchor(initial);
+            {
+                NvsProvisionJournal journal;auto port=journal.port();
+                check(!port.load(port.context)&&journal.open_existing("thm_trust","peer",root,scope,trusted)&&
+                      disk.ro==1&&disk.rw==1&&disk.closes==1&&disk.live==2&&disk.stages==0,
+                      "NVS existing journal read-only then writable admission");
+                PeerProvisionOwner live(root,scope,port);
+                check(live.install(record,sig,0,0,true)&&disk.saved==encode_checkpoint(next)&&
+                      disk.stages==1&&disk.commits==1&&anchor.saved==checkpoint_anchor(next),
+                      "NVS journal signed install advances anchored record");
+                journal.close();
+                check(disk.live==0&&disk.closes==2&&!port.load(port.context)&&
+                      !live.checked_port().current()&&!live.current()&&
+                      !journal.open_existing("thm_trust","peer",root,scope,trusted),
+                      "NVS close revokes borrowed ports and refuses reopen");
+            }
+            // Deny missing namespace and mismatched anchor before opening
+            // a writable handle. Neither can create or change a record.
+            for(unsigned scenario=0;scenario<2;++scenario){
+                disk=NvsTestStore{encode_checkpoint(initial)};
+                disk.missing=scenario==0;
+                anchor.saved=checkpoint_anchor(next);
+                NvsProvisionJournal journal;
+                check(!journal.open_existing("thm_trust","peer",root,scope,trusted)&&
+                      disk.ro==1&&disk.rw==0&&disk.live==0&&disk.stages==0&&
+                      disk.closes==(scenario==0?0U:1U),
+                      "NVS failed read-only admission never opens writable");
+            }
+            // Both records individually match their anchor but differ
+            // across handles: the exact admitted snapshot must still win.
+            disk=NvsTestStore{encode_checkpoint(initial)};
+            anchor.saved=checkpoint_anchor(initial);
+            struct Change {NvsTestStore& disk;Anchor& anchor;ProvisionCheckpoint next;} change{disk,anchor,next};
+            disk.change_context=&change;
+            disk.before_writable=[](void* p) noexcept{
+                auto& x=*static_cast<Change*>(p);
+                x.disk.saved=encode_checkpoint(x.next);
+                x.anchor.saved=checkpoint_anchor(x.next);
+            };
+            {
+                NvsProvisionJournal journal;auto port=journal.port();
+                check(!journal.open_existing("thm_trust","peer",root,scope,trusted)&&
+                      disk.ro==1&&disk.rw==1&&disk.closes==2&&disk.live==0&&
+                      disk.stages==0&&!port.load(port.context),
+                      "NVS changed exact record between handles refuses publication");
+            }
+            disk=NvsTestStore{encode_checkpoint(initial)};
+            disk.fail_commit=true;
+            anchor.saved=checkpoint_anchor(initial);
+            {
+                NvsProvisionJournal journal;
+                check(journal.open_existing("thm_trust","peer",root,scope,trusted),
+                      "NVS commit failure fixture admitted");
+                auto port=journal.port();PeerProvisionOwner live(root,scope,port);
+                check(!live.install(record,sig,0,0,true)&&!live.current()&&
+                      disk.stages==1&&disk.commits==1&&disk.live==0&&disk.closes==2&&
+                      disk.saved==encode_checkpoint(initial)&&anchor.saved==checkpoint_anchor(next)&&
+                      !port.load(port.context),
+                      "NVS uncertain commit closes handle and withholds authority");
+            }
+            nvs_test_store=nullptr;
+            // Restore the existing anchor fixture and its operation counts.
+            anchor=Anchor{checkpoint_anchor(initial)};
+        }
+#endif
         {
             AnchoredCheckpoint joint(storage,trusted);PeerProvisionOwner first(root,scope,joint.port());
             check(first.install(record,sig,0,0,true)&&anchor.writes==1&&data.writes==1&&

@@ -86,7 +86,7 @@ ProvisionCheckpointPort AnchoredCheckpoint::port() & noexcept {
             return static_cast<AnchoredCheckpoint*>(p)->replace(old,next);
         }};
 }
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 NvsCheckpoint::NvsCheckpoint(nvs_handle_t handle) noexcept:
     handle_(handle),blob_({this,
     [](void* p,CheckpointBytes& out,std::size_t& size) noexcept{

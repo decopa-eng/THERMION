@@ -43,7 +43,7 @@ jobs:
           curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.bz2 -o "$d/libsodium.tar.bz2"
           echo "51b93737bf62e8549b0e94dce0fba92169e31c8ecc160883460a9bdaa6d2c298  $d/libsodium.tar.bz2" | sha256sum -c -
           tar -xjf "$d/libsodium.tar.bz2" -C "$d"
-          flags=(-std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)
+          flags=(-std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -DTHERMION_TEST_NVS)
           if [ "${{ matrix.sanitizer }}" = ON ]; then flags+=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie); fi
           (cd "$d/libsodium-1.0.22" && ./configure --disable-shared --enable-static --prefix="$d/install" && make -j2 && make install)
           python3 firmware/candidate_signed_exchange/test_stack_evidence.py

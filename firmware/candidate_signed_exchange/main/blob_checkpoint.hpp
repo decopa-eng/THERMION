@@ -2,6 +2,10 @@
 #include "peer_provision.hpp"
 #ifdef ESP_PLATFORM
 #include "nvs.h"
+#elif defined(THERMION_TEST_NVS)
+#include "../nvs_test_api.hpp"
+#endif
+#if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 #include <string_view>
 #endif
 namespace thm::qualification {
@@ -60,7 +64,7 @@ public:
     [[nodiscard]] ProvisionCheckpointPort port() & noexcept;
     ProvisionCheckpointPort port() &&=delete;
 };
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 // Caller owns an already-open dedicated NVS handle, and its lifetime.
 // No implicit partition initialization, erase, namespace creation, or close.
 // This is a link qualification adapter, not a production trust provider.
