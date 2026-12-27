@@ -18,12 +18,10 @@ class SignedApiIngress final {
     CredentialPort credentials_;
     std::optional<ApiCredential> bound_{};
     std::optional<SignedApiProof> proof_{};
-    std::optional<SessionPayload> pending_{};
     std::optional<NetworkTick> tick_{};
     bool busy_{};
     [[nodiscard]] NetworkStatusPort scoped_network() noexcept;
     [[nodiscard]] ApiProofSource proof_source() noexcept;
-    [[nodiscard]] SessionReadPort staged_input() noexcept;
     ApiSignatureGrant grant_;
     RemoteStopOwner stop_;
     NativeApiIngress ingress_;

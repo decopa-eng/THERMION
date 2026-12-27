@@ -13,10 +13,14 @@ std::optional<ApiRequest> decode_api_request(SessionPayload const& p) noexcept {
 }
 ApiReply NativeApiIngress::handle(SessionToken t,std::optional<NetworkTick> now) const noexcept {
     auto p=session_.read(t,now);if(!p)return {};
-    auto r=decode_api_request(*p);
-    if(!r||!valid_api_request(*r,now,ttl_)||addressed_identity(network_.current(now),now)!=t.network)return {};
-    if(r->operation==ApiOperation::stop)return stop_.stop(*r,now)?ApiReply{ApiOutcome::stop_applied_mock,{}}:ApiReply{};
-    if(!grants_.authorized(*r,*now)||addressed_identity(network_.current(now),now)!=t.network)return {};
+    auto r=decode_api_request(*p);if(!r)return {};
+    return dispatch(*r,now);
+}
+ApiReply NativeApiIngress::dispatch(ApiRequest request,std::optional<NetworkTick> now) const noexcept {
+    const auto t=request.token;
+    if(!valid_api_request(request,now,ttl_)||addressed_identity(network_.current(now),now)!=t.network)return {};
+    if(request.operation==ApiOperation::stop)return stop_.stop(request,now)?ApiReply{ApiOutcome::stop_applied_mock,{}}:ApiReply{};
+    if(!grants_.authorized(request,*now)||addressed_identity(network_.current(now),now)!=t.network)return {};
     auto s=status_.current(now);
     if(!s||s->captured_at>*now||!s->mode.generation||
        addressed_identity(network_.current(now),now)!=t.network)return {};
