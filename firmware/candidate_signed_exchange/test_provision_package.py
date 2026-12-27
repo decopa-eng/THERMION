@@ -52,6 +52,10 @@ with tempfile.TemporaryDirectory(prefix="thm-test-provision-") as directory:
     run(sys.executable, tool, "transcript", d / "record.json", d / "refused", success=False)
     if (d / "refused").exists():
         raise RuntimeError("invalid record published")
+    # Restore a valid signed record, so only the existing destination
+    # causes the exclusive-create refusal.
+    record["expiry"] = 10
+    (d / "record.json").write_text(json.dumps(record))
     run(sys.executable, tool, "assemble", d / "record.json", output,
         "--root", root, "--signature", d / "sig", success=False)
     if output.read_bytes() != package:
