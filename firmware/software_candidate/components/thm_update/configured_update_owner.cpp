@@ -30,13 +30,16 @@ LeaseResult ConfiguredUpdateOwner::poll(std::optional<Tick> now) noexcept {
 }
 LeaseResult ConfiguredUpdateOwner::complete(FlashTicket t,bool cleanup,std::optional<Tick> now) noexcept {
     if(!active_)return LeaseResult::refused;
-    auto prior=poll(now);
+    (void)poll(now);
     if(terminal_)return LeaseResult::refused;
     auto result=update_.complete(t,cleanup,now);
     if(result==LeaseResult::released){
         active_=false;
         // A drained transaction cannot establish a valid selected image.
-        released_=prior==LeaseResult::held;
+        auto receipt=completion_.current();
+        released_=now&&receipt&&receipt->ticket==t&&receipt->observed_at==*now&&
+            receipt->disposition==CompletionDisposition::held_release&&status_.request&&
+            config_.compatible(*status_.request,now);
         status_.phase=released_?MaintenancePhase::lease_released:MaintenancePhase::drained_released;
     }else if(result==LeaseResult::draining)status_.phase=MaintenancePhase::draining;
     return result;
@@ -48,6 +51,7 @@ MaintenanceStatus ConfiguredUpdateOwner::observe(std::optional<Tick> now) noexce
     auto const& r=*status_.request;
     if(!selected_){
         auto s=selection_.context&&selection_.read?selection_.read(selection_.context):std::nullopt;
+        if(!config_.compatible(r,now)){status_.phase=MaintenancePhase::unknown;return status_;}
         if(!s||s->ticket!=*status_.ticket||s->image!=r.image||s->observed_at!=*now)return status_;
         selected_=true;status_.phase=MaintenancePhase::selected;
         return status_;
