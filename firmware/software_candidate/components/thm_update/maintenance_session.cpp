@@ -7,9 +7,9 @@ bool MaintenanceSession::admissible(MaintenanceIntent t,std::optional<Tick> now)
 }
 std::optional<FlashTicket> MaintenanceSession::begin(MaintenanceIntent t,std::optional<Tick> now) noexcept {
     if(ticket_){(void)poll(now);return {};}
-    if(!admissible(t,now))return {};
+    if(!admissible(t,now)||t.sequence<=consumed_sequence_)return {};
     ticket_=lease_.begin(t.expiry,now);
-    if(ticket_)intent_=t;
+    if(ticket_){intent_=t;consumed_sequence_=t.sequence;}
     return ticket_;
 }
 LeaseResult MaintenanceSession::poll(std::optional<Tick> now) noexcept {
