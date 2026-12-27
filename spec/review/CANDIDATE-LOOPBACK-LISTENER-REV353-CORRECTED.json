@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "revision": 353,
+  "status": "CORRECTED_CREDENTIAL_BOUND_LISTENER_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "573d2b85b6c7ab2027203c9137e24c5f7aaa01c6",
+  "candidate_commit": "d58ee92e060b10a0ae5536e811ad6702f15824cf",
+  "previous_verified_receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV352-VERIFIED.json",
+  "previous_continuity_workflows": [
+    {
+      "id": 52064030785,
+      "name": "Independent review preparation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52064030828,
+      "name": "Documentation consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52064030781,
+      "name": "Neutral specification consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52064030801,
+      "name": "Development workflow consistency",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "changed_source_blobs": {
+    "firmware/candidate_signed_exchange/README.md": "94e694f0c52dc982855c24139c189f2525ab7b51",
+    "firmware/candidate_signed_exchange/main/loopback_listener.cpp": "833ce5ceb34a0f25f78e24c9a70bdc9a3d01a036",
+    "firmware/candidate_signed_exchange/main/loopback_listener.hpp": "fddec9d4ec17e2520f54f1ed695e9c6778f835c6",
+    "firmware/candidate_signed_exchange/native_tests.cpp": "d6b416a1b6179a0a91b8b82e8a1750d64842d9d5"
+  },
+  "review_finding": "Rev352 listener was bound to network identity but not credential lifetime; a queued, not yet accepted TCP connection could be admitted under a replacement credential. No unauthorized signature or physical action established; qualification-only lifecycle scope.",
+  "correction": "Bind listener to complete matching live HTTP credential before creating socket. Listener expiry cannot exceed credential expiry. Scoped credential port restricts actual nested exchange to same snapshot. Any observed replacement/revocation/expiry permanently retires listener and active stream; queued peers cannot enter replacement scope. Require session match before accept. Native actual loopback regression for queued and active replacement, idle revoke, missing credentials, lifetime ceiling, wrong session and exact expiry.",
+  "ci": {
+    "run_id": 52064935643,
+    "jobs": [
+      {
+        "id": 160986265987,
+        "name": "native (ON)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160986266277,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 160986266316,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "verified": false
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Verify exact corrected native/SDK results, then move to remaining substantive SDK integration rather than repeating already tested loopback models. No raw Wi-Fi readiness or physical admission."
+    }
+  ],
+  "limitations": [
+    "Local IPv4 only, no external network, TLS, production listener, actual radio or hardware execution. Network identity is supplied by existing logical owner; observed loss is detected on serialized calls only, not upstream loss supervision or true SDK provider. Caller must preserve one owner lifetime per store and valid monotonic time. No product/physical/independent admission.",
+    "Serialized observation contract only; no proof of atomic cross-task changes, upstream Wi-Fi loss, actual target execution or production authentication. No physical incident. Previous verified receipt remains immutable."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "previous_candidate": {
+    "path": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV353.json",
+    "blob_sha": "d6931b1057828ac0d790909afc9ef2ca0155a250",
+    "commit": "799bf6e62df4ec8bf393edc379a88ca70d6fb054"
+  },
+  "review_correction": {
+    "initial_run": 52064662511,
+    "initial_native_jobs": [
+      {
+        "id": 160985389682,
+        "profile": "OFF",
+        "checks": 134,
+        "passed": 133,
+        "conclusion": "failure"
+      },
+      {
+        "id": 160985389622,
+        "profile": "ON",
+        "checks": 134,
+        "passed": 133,
+        "conclusion": "failure"
+      }
+    ],
+    "observed": "Active retirement assertion failed in both profiles; old reader required normal EOF even with unread incoming request, where TCP reset may indicate silent closure. No response or STOP is allowed.",
+    "fix": "Separate negative closure check accepts only EOF or ECONNRESET with zero received bytes, not timeout or other errors. Also verify queued client closure; successful response still requires normal EOF. Implementation source unchanged. Rerun required to establish diagnosis."
+  }
+}

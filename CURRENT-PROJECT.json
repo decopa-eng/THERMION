@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Verify exact Rev353 credential-bound listener; then continue substantive SDK integration before device/field qualification.",
+    "next": "Inspect corrected Rev353 exact native and target CI; retain initial failure, verify silent TCP closure. Then progress substantive SDK integration.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85477,14 +85477,11 @@
       "first_party_units": 20
     },
     "loopback_listener": {
-      "receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV353.json",
-      "commit": "799bf6e62df4ec8bf393edc379a88ca70d6fb054",
-      "run_id": 52064662511,
+      "receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV353-CORRECTED.json",
+      "commit": "d58ee92e060b10a0ae5536e811ad6702f15824cf",
+      "run_id": 52064935643,
       "verified": false,
-      "native_verified": false,
-      "target_verified": false,
-      "authentication_admitted": false,
-      "previous_verified_receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV352-VERIFIED.json"
+      "authentication_admitted": false
     }
   }
 }
