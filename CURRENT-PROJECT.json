@@ -85338,7 +85338,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 356,
+    "revision": 357,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Qualify challenge transport and client nonce lifecycle, preserving server signer and verifier bindings; actual key provisioning, hardware RNG, TLS and target execution remain separate. No physical/product admission.",
+    "next": "Qualify bounded client challenge lifecycle and request signing; then byte transport. Trusted provisioning, hardware RNG, TLS and physical qualification separate.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85519,6 +85519,17 @@
       "native_checks": 2632,
       "target_verified": true,
       "first_party_units": 24
+    },
+    "challenge_wire": {
+      "receipt": "spec/review/CANDIDATE-CHALLENGE-WIRE-REV357-VERIFIED.json",
+      "commit": "4df98f3bb3cdc5dc3c0a633c52fac79f0c62d49e",
+      "run_id": 52070047343,
+      "verified": true,
+      "native_verified": true,
+      "native_checks": 4418,
+      "target_verified": true,
+      "first_party_units": 25,
+      "authentication_admitted": false
     }
   }
 }
