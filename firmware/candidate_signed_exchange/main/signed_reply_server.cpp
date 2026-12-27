@@ -78,7 +78,7 @@ std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken t
     // for malformed frames; reentrant callbacks cannot dispatch another request.
     auto request=decode_challenge_request(token,bytes,eof);
     if(!tick(now)||!request)return {};
-    // Actual handle() rechecks live authority before dispatch.
+    // The private snapshot handler rechecks live authority before dispatch.
     {
         auto auth=challenge_auth(public_,request->proof,request->challenge);
         if(crypto_core_ed25519_is_valid_point(bound_->key.data())!=1||
@@ -86,12 +86,17 @@ std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken t
            crypto_sign_verify_detached(request->binding.data(),auth.data(),
                static_cast<unsigned long long>(auth.size()),bound_->key.data())!=0)return {};
     }
-    auto reply=handle(request->proof,request->challenge,now);
+    auto reply=handle_snapshot(request->proof,request->challenge,now);
     if(!reply)return {};
     return encode_challenge_reply(std::span(reply->response.bytes).first(reply->response.size),reply->signature);
 }
 std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proof,
     ReplyChallenge nonce,std::optional<NetworkTick> now) noexcept {
+    // External callers retain the by-value boundary before any callback.
+    return handle_snapshot(proof,nonce,now);
+}
+std::optional<DetachedServerReply> SignedReplyServer::handle_snapshot(SignedApiProof const& proof,
+    ReplyChallenge const& nonce,std::optional<NetworkTick> now) noexcept {
     if(busy_||!ready_||retired_)return {};
     Busy busy(busy_);
     if(!observe_authority(now))return {};
@@ -100,7 +105,7 @@ std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proo
        !token.operation||token.operation<=operation_)return {};
     operation_=token.operation;
     if(!nonzero_auth_bytes(nonce))return {};
-    // The proof is our by-value snapshot, not the caller's mutable memory.
+    // The proof references our caller-owned local snapshot, never external storage.
     // The ingress calls its private synchronous input adapter once; the
     // view is cleared on consumption and again on every scope exit.
     std::optional<DetachedServerReply> out;

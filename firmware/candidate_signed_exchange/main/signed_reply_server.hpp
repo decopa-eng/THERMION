@@ -22,7 +22,7 @@ class SignedReplyServer final {
     std::optional<candidate::ApiCredential> bound_;
     candidate::AuthKey public_{};
     std::array<std::uint8_t,64> secret_{};
-    // Non-owning, synchronous one-shot view of handle()'s by-value proof.
+    // Non-owning, synchronous one-shot view of a private local proof snapshot.
     // Never retained across calls or exposed to external providers.
     candidate::SignedApiProof const* staged_{};
     std::optional<candidate::NetworkTick> last_now_{};
@@ -32,6 +32,10 @@ class SignedReplyServer final {
     [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;
     [[nodiscard]] bool observe_authority(std::optional<candidate::NetworkTick>) noexcept;
     void retire() noexcept;
+    // Private only: callers below own an immutable proof and nonce snapshot
+    // for the entire synchronous call, including provider callbacks.
+    [[nodiscard]] std::optional<DetachedServerReply> handle_snapshot(candidate::SignedApiProof const&,
+        ReplyChallenge const&,std::optional<candidate::NetworkTick>) noexcept;
     candidate::SignedApiIngress ingress_;
 public:
     // Explicit raw qualification fixture; not trusted provisioning.
