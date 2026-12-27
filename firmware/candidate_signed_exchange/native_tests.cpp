@@ -115,6 +115,47 @@ void exercise(){
      check(wifi.submit({{1,2},2,1,LinkPhase::addressed},1)&&shutdown(p.fd[1],SHUT_WR)==0,"address changed");
      check(owner.step(1)==X::closed_without_reply&&read_reply(p.fd[1]).empty(),"retired identity silence");}
 }
+void credential_binding(){
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    SignedHttpExchange owner(wifi.port(),store.port(),status.port(),modes,5);
+    constexpr NetworkIdentity id{1,1};
+    SessionToken t{L::http,id,1,1};
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0),"binding network");
+    thm::ModeEvidence ev{0,7,true,true};auto ready=modes.observe(ev);
+    check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==thm::ModeResult::admitted_mock&&status.capture(ev),"binding initial mode");
+    {Pair p;check(!owner.begin(p.fd[0],t,5,0),"missing credential refuses begin");}
+    check(store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"binding install");
+    {Pair p;check(!owner.begin(p.fd[0],t,5,0),"missing credential burns operation");}
+    ++t.operation;
+    auto next_epoch=epoch;next_epoch[0]=4;
+    {
+        Pair p;check(owner.begin(p.fd[0],t,5,0),"old generation begin");
+        // Request signed by the replacement credential, not the one bound at begin.
+        auto request=frame(sign({t,ApiOperation::stop,modes.view().generation,5},2,next_epoch));
+        check(p.send_bytes(request)&&owner.step(0)==X::pending,"new signature staged under old generation");
+        check(store.install({2,key,next_epoch,id,L::http,1,10,true,true},1,true),"replace without revoke");
+        check(shutdown(p.fd[1],SHUT_WR)==0&&owner.step(0)==X::closed_without_reply,"rotation retires before dispatch");
+        check(!modes.view().stop_asserted()&&read_reply(p.fd[1]).empty(),"replacement STOP cannot apply");
+        check(!owner.begin(p.fd[0],t,5,0),"rotated operation burned");
+    }
+    ++t.operation;
+    {
+        Pair p;auto request=frame(sign({t,ApiOperation::stop,modes.view().generation,5},2,next_epoch));
+        check(owner.begin(p.fd[0],t,5,0)&&p.send_bytes(request)&&owner.step(0)==X::pending,"fresh replacement operation");
+        check(shutdown(p.fd[1],SHUT_WR)==0&&owner.step(0)==X::replied&&modes.view().stop_asserted(),"replacement on fresh socket succeeds");
+        check(!read_reply(p.fd[1]).empty(),"fresh response");
+    }
+    ++t.operation;
+    {
+        Pair p;check(owner.begin(p.fd[0],t,12,0),"begin before credential expiry");
+        check(owner.step(10)==X::closed_without_reply&&!owner.begin(p.fd[0],t,12,10),"expiry burns operation");
+    }
+    check(owner.step(9)==X::closed_without_reply,"clock regression after retirement");
+    auto last_epoch=next_epoch;last_epoch[0]=5;
+    check(store.install({3,key,last_epoch,id,L::http,1,20,true,true},2,true),"install after clock regression");
+    ++t.operation;
+    {Pair p;check(!owner.begin(p.fd[0],t,15,11),"terminal clock cannot reopen");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

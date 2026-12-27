@@ -9,11 +9,12 @@ enum class ExchangeProgress : std::uint8_t { pending, replied, closed_without_re
 class SignedHttpExchange final {
     candidate::NetworkStatusPort network_;
     candidate::CredentialPort credentials_;
-    candidate::SignedHttpSocketOwner owner_;
     std::optional<candidate::ApiCredential> bound_{};
+    candidate::SignedHttpSocketOwner owner_;
     std::optional<candidate::SessionToken> active_{};
     int fd_{-1};
     bool busy_{};
+    [[nodiscard]] candidate::CredentialPort scoped_credentials() const noexcept;
     void clear() noexcept {bound_.reset();active_.reset();fd_=-1;}
 public:
     SignedHttpExchange(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,

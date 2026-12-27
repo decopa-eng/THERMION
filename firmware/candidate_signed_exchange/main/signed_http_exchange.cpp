@@ -45,19 +45,42 @@ std::optional<Response> encode(ApiReply const& r,NetworkTick now) noexcept {
     return out;
 }
 }
+CredentialPort SignedHttpExchange::scoped_credentials() const noexcept {
+    return {this,[](void const* p) noexcept -> std::optional<ApiCredential>{
+        auto const& self=*static_cast<SignedHttpExchange const*>(p);
+        auto live=self.credentials_.current();
+        // The inner grant must never see a replacement credential on an
+        // operation reserved under an older credential, even inside its
+        // repeated authorization checks.
+        return self.bound_&&live==self.bound_?live:std::nullopt;
+    }};
+}
 SignedHttpExchange::SignedHttpExchange(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,thm::MockModes& m,NetworkTick ttl) noexcept:
-    network_(n),credentials_(c),owner_(n,c,s,m,ttl){}
+    network_(n),credentials_(c),owner_(n,scoped_credentials(),s,m,ttl){}
 bool SignedHttpExchange::begin(int fd,SessionToken t,NetworkTick expiry,std::optional<NetworkTick> now) noexcept {
     if(busy_||active_)return false;
     Busy busy(busy_);
     if(!owner_.begin(fd,t,expiry,now))return false;
-    active_=t;fd_=fd;bound_=credentials_.current();
+    bound_=credentials_.current();
+    if(!now||!bound_||!bound_->generation||!nonzero_auth_bytes(bound_->key)||
+       !nonzero_auth_bytes(bound_->epoch)||bound_->network!=t.network||
+       bound_->lane!=t.lane||bound_->session!=t.session||*now>=bound_->expiry||
+       (!bound_->status&&!bound_->stop)){
+        (void)owner_.cancel();clear();return false;
+    }
+    active_=t;fd_=fd;
     return true;
 }
 ExchangeProgress SignedHttpExchange::step(std::optional<NetworkTick> now) noexcept {
     if(busy_)return ExchangeProgress::closed_without_reply;
     Busy busy(busy_);
-    // Preserve the inner lifetime clock even when there is no active socket.
+    // Retire before parsing or applying an operation on a changed credential.
+    // Preserve the inner lifetime clock even when the socket is canceled.
+    if(active_&&(!now||!bound_||*now>=bound_->expiry||
+       credentials_.current()!=bound_||addressed_identity(network_.current(now),now)!=active_->network)){
+        (void)owner_.cancel();clear();(void)owner_.step(now);
+        return ExchangeProgress::closed_without_reply;
+    }
     auto r=owner_.step(now);
     if(!active_)return ExchangeProgress::closed_without_reply;
     if(r.progress==SignedSocketProgress::pending)return ExchangeProgress::pending;
