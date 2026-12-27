@@ -1,0 +1,3 @@
+# Isolated candidate ESP32-C3 advisory link
+
+Rev344: exact original portable network status, HTTP/MQTT/WebSocket parsers, four selected vendor advisory owners and passive modes reader; same fixture exercised natively and linked using the pinned ESP-IDF/Picolibc GNU C++23 toolchain. No physical access, Wi-Fi SDK binding, sockets, credentials, TLS, production provider selection, commands or output backend. No BIN generation, upload, flash or execution on a target. Exact first-party source inventory and ELF link symbols required. Native fixture does not prove target runtime. Static ELF accounting is not physical Flash/RAM/CPU/Wi-Fi measurement. Prior 25 scoped closures remain unchanged. Verification pending.
