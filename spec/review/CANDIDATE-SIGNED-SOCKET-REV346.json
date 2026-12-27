@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "revision": 346,
+  "status": "SIGNED_NATIVE_SOCKET_AND_SDK_CRYPTO_PROBE_PENDING_FINAL_VERIFICATION",
+  "policy": "THM-POL-002",
+  "input_commit": "4228216b5e5b6fc83e609675b9704c73a6063ed4",
+  "signed_socket_commit": "179fae08dbbc511e8c1aa57c32ca3eef4b885a44",
+  "crypto_probe_commit": "f388d0e65c4be428605ed8f098a441b8edb0e30b",
+  "previous_verified_receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
+  "previous_continuity_workflows": {
+    "successful": 4,
+    "total": 4,
+    "runs": [
+      52058118702,
+      52058118751,
+      52058118800,
+      52058118758
+    ]
+  },
+  "new_source_blobs": {
+    ".github/workflows/software-signed-http-socket.yml": "ca324654f01815a36c8831bb4e051ae194c4ac29",
+    "firmware/software_candidate/components/thm_api/include/thm/signed_http_socket_owner.hpp": "e0e091fa3a3cb4a92e3481dd3345ac4be3edb45e",
+    "firmware/software_candidate/components/thm_api/signed_http_socket_owner.cpp": "5fc2c2ea140bee1852ba33f69321f8e261707664",
+    "firmware/software_candidate/tests/signed_http_socket_tests.cpp": "32be9971a4f7787a143e6d70fe4d17ee894c4cb7",
+    "firmware/software_candidate/signed_http_socket/CMakeLists.txt": "8a8b62b91cab8377e8dc290b8a7cd51781d83486",
+    ".github/workflows/software-psa-ed25519-probe.yml": "08e2c42e14fe3a16ea359c2517ca4c5d2db566b0",
+    "firmware/candidate_crypto_probe/CMakeLists.txt": "dd5db261daf9aaeff14142850cebba0e85e751ab",
+    "firmware/candidate_crypto_probe/sdkconfig.defaults": "ff5526652ec9e051198c1c22ca51f592c9d7619d",
+    "firmware/candidate_crypto_probe/main/CMakeLists.txt": "bc65fe96d48305510c64b291007cf0bc878f636b",
+    "firmware/candidate_crypto_probe/main/entry.cpp": "682f9aa8204cb70261185f604b76297b0767e5e7",
+    "firmware/candidate_crypto_probe/audit_crypto_link.py": "fa59b05e594c266fb1124cdd0a3dfb12b604f9ba",
+    "firmware/candidate_crypto_probe/README.md": "12a39537b801d25550c2b75b8204c1cb78d12f5a"
+  },
+  "technical_change": "Persistent native SignedHttpSocketOwner composes actual bounded EOF receiver with existing signed API and credential owner, serialized lifetime per store, monotonic clock/session/operation, cancellation burns operation, reentry denies, no unverified payload returned to caller. Actual socketpair and Ed25519 signed status/STOP, all 64 corrupted signature bytes, replay across sockets, stale identity, expiry, revocation and nested calls tested. Corrected missing proof serializer link. Separate isolated PSA SDK capability probe uses public RFC8032 verification vectors, effective macro and linked API inspection only. No algorithm change or invented implementation.",
+  "crypto_references": [
+    {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/protocols/mbedtls.html",
+      "scope": "SDK Mbed TLS configuration"
+    },
+    {
+      "url": "https://github.com/Mbed-TLS/TF-PSA-Crypto/blob/development/include/psa/crypto_values.h",
+      "scope": "PSA identifiers and Edwards support caveat; no code reuse"
+    },
+    {
+      "url": "https://ostif.org/wp-content/uploads/2026/10/26-05-2730-REP-MbedTLS-Security-Audit-OSTIF-V1.0.pdf",
+      "scope": "Mbed TLS 4.1.0 EdDSA not implemented; pinned SDK requires own evidence"
+    }
+  ],
+  "ci": {
+    "signed_socket": {
+      "run_id": 52058384199,
+      "jobs": [
+        {
+          "id": 160965439479,
+          "name": "native (ON)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 160965439818,
+          "name": "native (OFF)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "observed_on": {
+        "id": 160965439479,
+        "checks": 7441,
+        "new_checks": 590,
+        "ctest": 22,
+        "checkout_verified": true,
+        "conclusion": "success",
+        "warning_and_sanitizer_error_markers": 0
+      },
+      "final_verified": false
+    },
+    "crypto_probe": {
+      "run_id": 52058502181,
+      "jobs": [
+        {
+          "id": 160965816633,
+          "name": "isolated-link",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "verified": false
+    }
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-B",
+      "status": "IN_PROGRESS",
+      "action": "Verify both signed socket profiles, inspect pinned PSA crypto probe; if Ed25519 unavailable select compatible reviewed crypto dependency, no downgrade. Continue actual SDK auth/transport."
+    },
+    {
+      "id": "INT-344-C",
+      "status": "DONE",
+      "scope": "Bounded query builder validated; actual authorized printer connection remains field work."
+    }
+  ],
+  "limitations": [
+    "Native OpenSSL only. Caller owns fresh sockets and one owner per credential store; no listener, TLS, response writer, SDK signed provider, real token/session, hardware or product admission. PSA link or macros cannot prove cryptographic runtime. Same-agent technical review not independent acceptance."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

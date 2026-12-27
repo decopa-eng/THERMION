@@ -85338,7 +85338,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 345,
+    "revision": 346,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85398,18 +85398,31 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Verify corrected Rev345 exact native and SDK link results; continue SDK authentication and transport integration; physical tests last.",
+    "next": "Inspect exact Rev346 signed socket native and PSA link probe results. Preserve Ed25519 wire contract; no unsigned fallback. Continue SDK auth and transport before field qualification.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
-      "receipt": "spec/review/CANDIDATE-API-TARGET-REV345.json",
+      "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
       "commit": "ef6364c7e4f654a30ffe0734af1678eaf067ff3d",
       "run_id": 52057899086,
-      "verified": false,
+      "verified": true,
       "scope": "API_PREAUTH_SOCKET_AND_SNAPMAKER_QUERY_LINK_ONLY",
       "native_receipt": "spec/review/CANDIDATE-API-TARGET-REV345-NATIVE-VERIFIED.json",
       "native_verified": true,
       "native_checks": 344,
-      "target_verified": false
+      "target_verified": true,
+      "first_party_units": 11
+    },
+    "signed_socket_integration": {
+      "receipt": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346.json",
+      "commit": "179fae08dbbc511e8c1aa57c32ca3eef4b885a44",
+      "run_id": 52058384199,
+      "verified": false
+    },
+    "crypto_probe": {
+      "receipt": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346.json",
+      "commit": "f388d0e65c4be428605ed8f098a441b8edb0e30b",
+      "run_id": 52058502181,
+      "verified": false
     }
   }
 }
