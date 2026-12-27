@@ -1,6 +1,7 @@
 #include "peer_provision.hpp"
 #include <sodium.h>
 #include <limits>
+#include <algorithm>
 namespace thm::qualification {
 using namespace candidate;
 namespace {
@@ -143,11 +144,15 @@ std::optional<ApiRequest> PeerProvisionOwner::issue_local_request(ApiOperation o
     auto const& c=active_->credential;
     if(expiry<=*now||expiry>c.expiry||
        !((operation==ApiOperation::status&&c.status&&!mode_generation)||
-         (operation==ApiOperation::stop&&c.stop&&mode_generation))||
-       issued_operation_==std::numeric_limits<std::uint64_t>::max())return {};
+         (operation==ApiOperation::stop&&c.stop&&mode_generation)))return {};
+    // Bound peers can also consume externally assigned operations. Never
+    // issue a number already burned in either role, even without dispatch.
+    const auto floor=std::max({issued_operation_,client_operation_,server_operation_});
+    if(floor==std::numeric_limits<std::uint64_t>::max())return {};
+    issued_operation_=floor+1;
     // The caller must still reserve the matching server token and satisfy
     // client/server cryptographic, TTL, live authority and mode checks.
-    return ApiRequest{{c.lane,c.network,c.session,++issued_operation_},operation,mode_generation,expiry};
+    return ApiRequest{{c.lane,c.network,c.session,issued_operation_},operation,mode_generation,expiry};
 }
 bool PeerProvisionOwner::operation_available(ApiCredential const& credential,std::uint64_t operation,bool client) const noexcept {
     return !busy_&&!retired_&&active_&&active_->credential==credential&&

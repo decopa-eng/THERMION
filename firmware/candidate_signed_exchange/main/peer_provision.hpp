@@ -84,7 +84,8 @@ public:
     [[nodiscard]] bool tick(std::optional<candidate::NetworkTick>) noexcept;
     // Trusted local caller, not a network API. Assign only from the live
     // signed credential, in its server clock domain. The operation number
-    // is consumed at issuance; never retry or infer authority from a token.
+    // is consumed at issuance, strictly above every role's watermark;
+    // never retry or infer authority from a token.
     // Unique within this owner/generation, not a durable operation ledger.
     [[nodiscard]] std::optional<candidate::ApiRequest> issue_local_request(
         candidate::ApiOperation,std::uint64_t mode_generation,candidate::NetworkTick expiry,

@@ -15,6 +15,7 @@
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
+#include <limits>
 #include <type_traits>
 #include <utility>
 #include <poll.h>
@@ -1513,6 +1514,32 @@ void peer_provision_tests(){
         check(client.finish(std::span(reinterpret_cast<std::uint8_t const*>(response.data()),response.size()),true,101).has_value(),
               "current accepted signed reply verified");
         check(!newer.reserve(third->token,5,0),"successful grant cannot be reused");
+        // Trusted raw callers can assign a higher number independently.
+        // The issuer must advance past both shared role watermarks.
+        auto manual=*third;manual.token.operation=10;
+        check(client.begin(manual,110,101).has_value()&&client.cancel(101),
+              "externally assigned client operation consumed");
+        auto after_client=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        check(after_client&&after_client->token.operation==11,"issuer advances past client watermark");
+        manual.token.operation=20;
+        LocalClient abandoned_peer(newer.port());
+        check(newer.accept_once(manual.token,5,0)==ChallengeAccept::accepted,
+              "externally assigned server operation consumed at accept");
+        newer.stop();
+        check(abandoned_peer.closed_without_data(),"externally assigned accepted socket abandoned");
+        auto after_server=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+        check(after_server&&after_server->token.operation==21,"issuer advances past server watermark");
+        ChallengeListener exhausted(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
+        check(exhausted.open(9,0),"issuer exhaustion listener");
+        if(!exhausted.port())std::abort();
+        LocalClient final_peer(exhausted.port());
+        manual.token.operation=std::numeric_limits<std::uint64_t>::max();
+        check(exhausted.accept_once(manual.token,5,0)==ChallengeAccept::accepted,
+              "maximum externally assigned operation consumed");
+        check(!authority.issue_local_request(ApiOperation::status,0,5,0,true)&&
+              !authority.issue_local_request(ApiOperation::stop,1,5,0,true),
+              "issuer exhaustion refuses wraparound");
+        exhausted.stop();
     }
     PeerProvisionOwner owner(root,scope);
     check(!owner.install(record,sig,0,0,false)&&!owner.current(),"local approval required");
@@ -1940,6 +1967,63 @@ void peer_provision_tests(){
         {
             AnchoredCheckpoint joint(storage,trusted);auto port=joint.port();
             check(!port.load(port.context),"false data acknowledgement leaves restart stranded");
+        }
+        // Compose the real native atomic file provider with the independent
+        // SYNTHETIC monotonic anchor above. Restore a valid old file rather
+        // than merely corrupting a checksum. No physical anchor is implied.
+        {
+            char directory[]="/tmp/thm-anchored-file-XXXXXX";
+            if(!mkdtemp(directory))std::abort();
+            int fd=open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+            if(fd<0)std::abort();
+            anchor.saved=checkpoint_anchor(initial);
+            HostCheckpointFile file(fd);
+            check(file.initialize(initial),"anchored actual file initialized");
+            {
+                AnchoredCheckpoint joint(file.test_port(),trusted);
+                PeerProvisionOwner live(root,scope,joint.port());
+                check(live.install(record,sig,0,0,true)&&file.load()==next&&
+                      anchor.saved==checkpoint_anchor(next),"anchored actual file commits before activation");
+                NetworkStatusOwner rollback_wifi(20);thm::MockModes rollback_modes(7);
+                ApiModeStatusOwner rollback_status(rollback_modes,3);PlatformEntropy rollback_entropy;
+                check(rollback_wifi.submit({id,1,0,LinkPhase::addressed},0),"anchored rollback network");
+                thm::ModeEvidence ev{0,7,true,true};(void)rollback_modes.observe(ev);
+                check(rollback_status.capture(ev),"anchored rollback status");
+                auto issued=live.issue_local_request(ApiOperation::status,0,5,0,true);
+                check(issued.has_value(),"anchored rollback original issuance");
+                if(!issued)std::abort();
+                ChallengeClient client(live,seed,rollback_entropy.port());
+                SignedReplyServer server(rollback_wifi.port(),live,rollback_status.port(),rollback_modes,5,server_seed);
+                ChallengeListener listener(rollback_wifi.port(),live,rollback_status.port(),rollback_modes,5,server_seed);
+                check(listener.open(9,0)&&server.public_key()==pin,"anchored rollback peers live");
+                auto wire=client.begin(*issued,110,100);
+                check(wire.has_value(),"anchored rollback signed operation");
+                if(!wire||!listener.port())std::abort();
+                auto response=server.handle_wire(issued->token,*wire,true,0);
+                check(response&&client.finish(std::span(response->bytes).first(response->size),true,101),
+                      "anchored rollback original response verified");
+                // The test directory is private and disposable. A valid
+                // generation-zero record is restored outside the anchor.
+                check(unlinkat(fd,"checkpoint.bin",0)==0&&file.initialize(initial)&&
+                      file.load()==initial&&anchor.saved==checkpoint_anchor(next),
+                      "valid old file restored without advancing synthetic anchor");
+                check(!server.handle_wire(issued->token,*wire,true,0)&&!server.public_key()&&!live.current(),
+                      "anchored live rollback retires signer and authority");
+                check(!client.awaiting(101)&&
+                      !live.issue_local_request(ApiOperation::status,0,5,0,true)&&
+                      listener.step(0).progress==ChallengeTcpProgress::refused&&!listener.port(),
+                      "anchored live rollback closes all bound peers");
+            }
+            {
+                AnchoredCheckpoint reopened(file.test_port(),trusted);
+                PeerProvisionOwner restarted(root,scope,reopened.port());
+                check(!restarted.current()&&!restarted.tick(0)&&
+                      !restarted.install(record,sig,0,0,true)&&
+                      !restarted.issue_local_request(ApiOperation::status,0,5,0,true),
+                      "actual rolled-back file cannot restore old signed authority with anchor");
+            }
+            check(unlinkat(fd,"checkpoint.bin",0)==0&&close(fd)==0&&rmdir(directory)==0,
+                  "anchored rollback fixture cleanup");
         }
     }
     // Compare against the previous member layout on the same host ABI.
