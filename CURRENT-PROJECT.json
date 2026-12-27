@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Inspect exact PSA capability probe and select a compatible reviewed Ed25519 SDK provider if unsupported; retain verified native signed socket path and no unsigned fallback. Device/field qualification last.",
+    "next": "Select and qualify compatible reviewed Ed25519 SDK dependency; effective PSA EdDSA/Edwards25519 macros absent in pinned profile, runtime not established. Preserve native signed socket evidence, no unsigned fallback. Continue transport before field.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85421,10 +85421,13 @@
       "ctest_per_profile": 22
     },
     "crypto_probe": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346.json",
+      "receipt": "spec/review/PSA-ED25519-PROBE-REV346-VERIFIED.json",
       "commit": "f388d0e65c4be428605ed8f098a441b8edb0e30b",
       "run_id": 52058502181,
-      "verified": false
+      "verified": true,
+      "scope": "API_LINK_AND_EFFECTIVE_MACRO_INSPECTION_ONLY",
+      "ed25519_runtime_verified": false,
+      "authentication_admitted": false
     }
   }
 }

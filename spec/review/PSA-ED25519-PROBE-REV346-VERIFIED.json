@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "revision": 346,
+  "status": "PSA_API_LINK_VERIFIED_ED25519_CAPABILITY_NOT_ESTABLISHED",
+  "policy": "THM-POL-002",
+  "candidate_receipt": {
+    "path": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346.json",
+    "blob_sha": "257aca9864d154d975ea2ac746c86f98f1cfff8d"
+  },
+  "tested_commit": "f388d0e65c4be428605ed8f098a441b8edb0e30b",
+  "ci": {
+    "run_id": 52058502181,
+    "job_id": 160965816633,
+    "checkout_verified": true,
+    "conclusion": "success",
+    "warning_markers": 0
+  },
+  "result": {
+    "authentication_admitted": false,
+    "ed25519_runtime_verified": false,
+    "effective_macros": {
+      "PSA_ALG_PURE_EDDSA": "((psa_algorithm_t) 0x06000800)",
+      "PSA_ECC_FAMILY_TWISTED_EDWARDS": "((psa_ecc_family_t) 0x42)",
+      "PSA_WANT_ALG_PURE_EDDSA": null,
+      "PSA_WANT_ECC_TWISTED_EDWARDS_255": null
+    },
+    "elf_bytes": 4161560,
+    "elf_sha256": "e43a5fe136fe2788390fe0a237171dc1b039c857661051f69a318f699d12394d",
+    "physical_operation_authorized": false,
+    "runtime_executed": false,
+    "scope": "API_LINK_AND_EFFECTIVE_MACRO_INSPECTION_ONLY",
+    "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63"
+  },
+  "disposition": "Effective compile macros for EdDSA algorithm and Edwards25519 curve are absent; API identifiers and symbol link alone do not establish implementation or runtime capability. Do not admit SDK Ed25519 provider. Review pinned licensed compatible dependency and deterministic vectors before integrating; no downgrade or unsigned fallback.",
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
