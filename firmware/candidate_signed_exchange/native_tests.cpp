@@ -299,7 +299,7 @@ void listener_lifecycle(){
      LoopbackListener exp(n.port(),c.port(),{},m,5);
      check(exp.open(2,0)&&exp.accept_once({L::http,id,1,1},2,2)==A::retired&&!exp.port(),"idle exact expiry");}
     {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
-     check(n.submit({id,1,0,LinkPhase::addressed},1),"clock setup");
+     check(n.submit({id,1,1,LinkPhase::addressed},1),"clock setup");
      LoopbackListener reg(n.port(),c.port(),{},m,5);
      check(reg.open(9,1)&&reg.step(0)==X::closed_without_reply&&!reg.port()&&!reg.open(9,2),"clock regression permanent");}
 }
