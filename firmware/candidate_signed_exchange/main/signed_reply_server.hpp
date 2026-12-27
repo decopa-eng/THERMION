@@ -2,6 +2,7 @@
 #include "candidate_http_response.hpp"
 #include "signed_reply_verifier.hpp"
 #include "challenge_wire.hpp"
+#include "peer_provision.hpp"
 #include "thm/signed_api_ingress.hpp"
 namespace thm::qualification {
 struct DetachedServerReply {
@@ -29,7 +30,10 @@ class SignedReplyServer final {
     void retire() noexcept;
     candidate::SignedApiIngress ingress_;
 public:
+    // Explicit raw qualification fixture; not trusted provisioning.
     SignedReplyServer(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
+        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed) noexcept;
+    SignedReplyServer(candidate::NetworkStatusPort,PeerProvisionOwner&,candidate::ApiStatusPort,
         thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed) noexcept;
     ~SignedReplyServer();
     SignedReplyServer(SignedReplyServer const&)=delete;

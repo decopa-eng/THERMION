@@ -28,6 +28,13 @@ ChallengeListener::ChallengeListener(NetworkStatusPort n,CredentialPort c,ApiSta
     // The signer independently erases its copy; erase ours on every path.
     sodium_memzero(seed.data(),seed.size());
 }
+ChallengeListener::ChallengeListener(NetworkStatusPort n,PeerProvisionOwner& owner,ApiStatusPort s,
+    thm::MockModes& m,NetworkTick ttl,AuthKey seed) noexcept:
+    ChallengeListener(n,owner.port(),s,m,ttl,seed){
+    sodium_memzero(seed.data(),seed.size());
+    auto provision=owner.current();
+    if(!provision||!bound_||provision->credential!=*bound_||server_.public_key()!=provision->server_pin)retire();
+}
 ChallengeListener::~ChallengeListener(){retire();}
 void ChallengeListener::retire() noexcept {
     retired_=true;active_=false;port_=0;

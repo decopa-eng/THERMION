@@ -21,7 +21,10 @@ class ChallengeListener final {
     [[nodiscard]] bool live(std::optional<candidate::NetworkTick>) noexcept;
     void retire() noexcept;
 public:
+    // Explicit raw qualification fixture; not trusted provisioning.
     ChallengeListener(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
+        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed) noexcept;
+    ChallengeListener(candidate::NetworkStatusPort,PeerProvisionOwner&,candidate::ApiStatusPort,
         thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed) noexcept;
     ~ChallengeListener();
     ChallengeListener(ChallengeListener const&)=delete;

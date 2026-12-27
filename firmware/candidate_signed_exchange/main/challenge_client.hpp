@@ -1,5 +1,6 @@
 #pragma once
 #include "challenge_wire.hpp"
+#include "peer_provision.hpp"
 namespace thm::qualification {
 // Provider must supply fresh unpredictable entropy on every call.
 // A successful return is a contract, not proof of hardware RNG quality.
@@ -27,8 +28,11 @@ class ChallengeClient final {
     void retire() noexcept;
     [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>) noexcept;
 public:
+    // Explicit raw qualification fixture; not trusted provisioning.
     ChallengeClient(candidate::CredentialPort,candidate::AuthKey const& pin,
         candidate::AuthKey const& seed,ChallengeEntropyPort) noexcept;
+    // The caller cannot substitute a pin independently of the signed pair.
+    ChallengeClient(PeerProvisionOwner&,candidate::AuthKey const& seed,ChallengeEntropyPort) noexcept;
     ~ChallengeClient();
     ChallengeClient(ChallengeClient const&)=delete;
     ChallengeClient& operator=(ChallengeClient const&)=delete;

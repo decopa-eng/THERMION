@@ -34,6 +34,13 @@ SignedReplyServer::SignedReplyServer(NetworkStatusPort n,CredentialPort c,ApiSta
     if(!derived){retire();return;}
     ready_=true;
 }
+SignedReplyServer::SignedReplyServer(NetworkStatusPort n,PeerProvisionOwner& owner,ApiStatusPort s,
+    thm::MockModes& m,NetworkTick ttl,AuthKey seed) noexcept:
+    SignedReplyServer(n,owner.port(),s,m,ttl,seed){
+    sodium_memzero(seed.data(),seed.size());
+    auto provision=owner.current();
+    if(!provision||!bound_||provision->credential!=*bound_||provision->server_pin!=public_)retire();
+}
 void SignedReplyServer::retire() noexcept {
     ready_=false;retired_=true;staged_.reset();bound_.reset();
     sodium_memzero(secret_.data(),secret_.size());

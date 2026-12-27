@@ -53,6 +53,11 @@ int exchange_fixture() noexcept {
 #endif
     thm::qualification::PeerProvisionOwner provisioning({},{});
     if(provisioning.install({}, {},0,0,true)||provisioning.revoke(0,0,true)||provisioning.port().current())return 12;
+    thm::qualification::SignedReplyServer provisioned_server(wifi.port(),provisioning,{},modes,5,{});
+    thm::qualification::ChallengeClient provisioned_client(provisioning,{},{});
+    thm::qualification::ChallengeListener provisioned_listener(wifi.port(),provisioning,{},modes,5,{});
+    if(provisioned_server.public_key()||provisioned_client.begin({},5,0)||
+       provisioned_listener.open(5,0)||provisioned_listener.port())return 13;
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": 369,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "e786647aebd12e59af00b328d4d8b1cbeb8ea3f2",
+  "task": "INT-344-B",
+  "finding": "Earlier peer provisioning example passed raw credential port and separately supplied seed/pin into peers; no mandatory derived server key comparison to signed pair.",
+  "change": "New provision-bound constructors on client, signer and listener take the same lvalue PeerProvisionOwner. Client automatically consumes signed pin; signer/listener retire before use if derived public key differs; no wire change. Raw constructors explicitly retained as isolated fixture APIs.",
+  "tests": "Wrong valid private seed, missing/revoked provision, actual native TCP signed exchange, direct exchange, listener retirement after revoke; target fixture refusal paths.",
+  "previous_ci": {
+    "rev367": {
+      "run_id": 52093474563,
+      "jobs_successful": 3,
+      "native_checks": 4884,
+      "target_units": 30
+    },
+    "rev368": {
+      "run_id": 52093768283,
+      "native_jobs_successful": 2,
+      "target": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev369 CI pending.",
+    "Raw fixture APIs not removed and no production trust admission. Caller must retain owner and drive serialized server-domain tick; signed generation must change on pair replacement.",
+    "No trusted rollback-resistant ESP storage, root distribution, hardware RNG runtime, TLS, physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

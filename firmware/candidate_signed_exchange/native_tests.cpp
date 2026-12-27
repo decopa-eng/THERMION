@@ -1033,10 +1033,42 @@ void peer_provision_tests(){
     check(wifi.submit({id,1,0,LinkPhase::addressed},0),"provision integration network");
     thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);check(status.capture(ev),"provision integration status");
     PlatformEntropy entropy;
-    auto current=owner.current();if(!current)std::abort();
-    SignedReplyServer server(wifi.port(),owner.port(),status.port(),modes,5,server_seed);
-    ChallengeClient client(owner.port(),current->server_pin,seed,entropy.port());
+    SignedReplyServer server(wifi.port(),owner,status.port(),modes,5,server_seed);
+    ChallengeClient client(owner,seed,entropy.port());
     SessionToken token{L::http,id,1,1};
+    {
+        // A valid but unrelated private key must never activate a server
+        // or open a listener under the signed peer pair.
+        SignedReplyServer wrong(wifi.port(),owner,status.port(),modes,5,authority_seed);
+        check(!wrong.public_key()&&!wrong.handle_wire(token,{},false,0),"provisioned server rejects unrelated seed");
+        ChallengeListener wrong_listener(wifi.port(),owner,status.port(),modes,5,authority_seed);
+        check(!wrong_listener.open(9,0)&&!wrong_listener.port(),"provisioned listener rejects unrelated seed");
+        ChallengeClient wrong_client(owner,server_seed,entropy.port());
+        check(!wrong_client.begin({token,ApiOperation::status,0,5},110,100),"provisioned client rejects unrelated seed");
+        PeerProvisionOwner empty(root,scope);
+        SignedReplyServer missing_server(wifi.port(),empty,status.port(),modes,5,server_seed);
+        ChallengeClient missing_client(empty,seed,entropy.port());
+        ChallengeListener missing_listener(wifi.port(),empty,status.port(),modes,5,server_seed);
+        check(!missing_server.public_key()&&!missing_client.begin({token,ApiOperation::status,0,5},110,100)&&
+              !missing_listener.open(9,0),"missing signed provision denies all constructors");
+        ChallengeListener listener(wifi.port(),owner,status.port(),modes,5,server_seed);
+        check(listener.open(9,0)&&listener.port(),"signed pair allows loopback listener");
+        if(!listener.port())std::abort();
+        LocalClient peer(listener.port());auto fd=peer.fd;peer.fd=-1;
+        ChallengeClient loop_client(owner,seed,entropy.port());ChallengeTcp tcp(loop_client);
+        check(listener.accept_once(token,5,0)==ChallengeAccept::accepted&&
+              tcp.begin_client(OwnedStream(fd),{token,ApiOperation::status,0,5},110,100),"provisioned TCP begin");
+        auto pump=[](auto& x,NetworkTick now){
+            ChallengeTcpResult result{ChallengeTcpProgress::pending,{}};
+            for(unsigned i=0;i<200&&result.progress==ChallengeTcpProgress::pending;++i){
+                result=x.step(now);if(result.progress==ChallengeTcpProgress::pending)usleep(1000);
+            }
+            return result;
+        };
+        check(pump(listener,0).progress==ChallengeTcpProgress::sent,"provisioned TCP reply sent");
+        check(pump(tcp,100).claim.has_value(),"provisioned TCP reply verified");
+        listener.stop();
+    }
     auto wire=client.begin({token,ApiOperation::status,0,5},110,100);
     check(wire.has_value()&&server.public_key()==pin,"provisioned peers construct");
     if(wire){
@@ -1044,7 +1076,12 @@ void peer_provision_tests(){
         check(reply.has_value(),"provisioned signed request accepted");
         if(reply)check(client.finish(std::span(reply->bytes).first(reply->size),true,101).has_value(),"provisioned reply verified");
     }
+    ChallengeListener revoked_listener(wifi.port(),owner,status.port(),modes,5,server_seed);
+    check(revoked_listener.open(9,0)&&revoked_listener.port(),"listener before provision revoke");
     check(!owner.revoke(1,1,false)&&owner.revoke(1,1,true)&&!owner.current(),"approved revoke");
+    check(revoked_listener.step(1).progress==ChallengeTcpProgress::refused&&!revoked_listener.port(),"provision revoke closes listener");
+    SignedReplyServer revoked_server(wifi.port(),owner,status.port(),modes,5,server_seed);
+    check(!revoked_server.public_key(),"revoked provision cannot construct server");
     ++token.operation;
     check(!client.begin({token,ApiOperation::status,0,5},110,101)&&!server.handle_wire(token,{},false,1)&&!server.public_key(),"revocation retires both peers");
     changed=record;changed.credential.generation=3;changed.credential.epoch[0]=4;
