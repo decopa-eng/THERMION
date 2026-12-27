@@ -85457,10 +85457,12 @@
       "commit": "814a18d2f7787d3e4a75cdb1535050d6cfc24e78",
       "run_id": 52061486604,
       "verified": false,
-      "native_verified": false,
+      "native_verified": true,
       "target_verified": false,
       "authentication_admitted": false,
-      "previous_verified_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV349-VERIFIED.json"
+      "previous_verified_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV349-VERIFIED.json",
+      "native_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV350-NATIVE-VERIFIED.json",
+      "native_checks": 140
     }
   }
 }
