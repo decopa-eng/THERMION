@@ -6,6 +6,7 @@ namespace thm::qualification {
 class OwnedStream final {
     friend class OwnedLoopbackExchange;
     friend class LoopbackListener;
+    friend class ChallengeTcp;
     int fd_{-1};
     void reset() noexcept;
 public:

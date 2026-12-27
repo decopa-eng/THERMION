@@ -5,6 +5,7 @@
 #include "signed_reply_verifier.hpp"
 #include "signed_reply_server.hpp"
 #include "challenge_client.hpp"
+#include "challenge_tcp.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -32,6 +33,10 @@ int exchange_fixture() noexcept {
        thm::qualification::finish_challenge_reply(verifier,{},true,0))return 7;
     thm::qualification::ChallengeClient client(store.port(),{}, {},{});
     if(client.begin({},5,0)||client.finish({},true,0)||client.cancel(0))return 8;
+    thm::qualification::ChallengeTcp client_tcp(client),server_tcp(server);
+    if(client_tcp.begin_client({}, {},5,0)||server_tcp.begin_server({}, {},5,0)||
+       client_tcp.step(0).claim||server_tcp.step(0).claim)return 9;
+    client_tcp.cancel(0);server_tcp.cancel(0);
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

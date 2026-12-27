@@ -5,6 +5,7 @@
 #include "signed_reply_verifier.hpp"
 #include "signed_reply_server.hpp"
 #include "challenge_client.hpp"
+#include "challenge_tcp.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -687,6 +688,60 @@ void client_lifecycle(){
      check(clock.begin(req(),110,104).has_value()&&!clock.cancel(103),"clock regression");
      ++t.operation;check(!clock.begin(req(),110,105),"clock regression permanent");}
 }
+void challenge_tcp_tests(){
+    using namespace thm::qualification;
+    using T=ChallengeTcpProgress;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};
+    SessionToken t{L::http,id,1,1};
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"TCP challenge setup");
+    thm::ModeEvidence ev{0,7,true,true};auto ready=modes.observe(ev);
+    check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==thm::ModeResult::admitted_mock&&status.capture(ev),"TCP challenge status");
+    unsigned counter{};
+    ChallengeEntropyPort source{&counter,[](void* p,ChallengeEntropy& out) noexcept{out.fill(static_cast<std::uint8_t>(++*static_cast<unsigned*>(p)));return true;}};
+    ChallengeClient client(store.port(),pin,seed,source);
+    SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+    ChallengeTcp c(client),s(server);
+    auto take_client=[](TcpPair& p){auto fd=p.client;p.client=-1;return OwnedStream(fd);};
+    auto req=[&](ApiOperation op=ApiOperation::status){return ApiRequest{t,op,op==ApiOperation::stop?modes.view().generation:0,5};};
+    auto pump=[](ChallengeTcp& x,NetworkTick now){ChallengeTcpResult result{T::pending,{}};
+        for(unsigned i=0;i<200&&result.progress==T::pending;++i){result=x.step(now);if(result.progress==T::pending)usleep(1000);}
+        return result;};
+    {TcpPair p;int cf=p.client,sf=p.server;
+     check(s.begin_server(p.release(),t,5,0)&&s.step(0).progress==T::pending,"server waits for bytes");
+     check(c.begin_client(take_client(p),req(),110,100),"TCP client sends challenge and half closes");
+     check(pump(s,0).progress==T::sent&&closed_fd(sf),"server sends signed reply and closes");
+     auto result=pump(c,100);check(result.progress==T::verified&&result.claim&&result.claim->claim().claim==ClaimedReply::status&&closed_fd(cf),"client verifies actual TCP reply");
+     check(!c.step(100).claim,"claim one shot");}
+    ++t.operation;
+    {TcpPair p;int sf=p.server;check(s.begin_server(p.release(),t,5,0),"short frame begin");
+     check(p.send_request("x")&&shutdown(p.client,SHUT_WR)==0,"short frame EOF");
+     check(pump(s,0).progress==T::refused&&closed_fd(sf)&&p.eof(),"short frame silent close");}
+    {TcpPair p;int sf=p.server;check(s.begin_server(p.release(),t,5,0),"oversize begin");
+     check(p.send_request(std::string(220,'x')),"oversize bytes");
+     check(pump(s,0).progress==T::refused&&closed_fd(sf),"oversize closes before dispatch");}
+    {TcpPair p;int cf=p.client;
+     check(c.begin_client(take_client(p),req(),101,100),"deadline begin");
+     check(c.step(101).progress==T::refused&&closed_fd(cf)&&!client.begin(req(),110,101),"deadline closes and burns client token");}
+    ++t.operation;
+    {TcpPair p;int cf=p.client;check(c.begin_client(take_client(p),req(),110,101),"forged reply begin");
+     // Read until client's write EOF before responding with a legacy HTTP reply.
+     std::array<char,256> buf{};auto n=recv(p.server,buf.data(),buf.size(),MSG_DONTWAIT);
+     check(n>0,"request received");
+     constexpr std::string_view legacy="HTTP/1.1 200 OK\r\n\r\n";
+     check(send(p.server,legacy.data(),legacy.size(),MSG_NOSIGNAL)==static_cast<ssize_t>(legacy.size())&&shutdown(p.server,SHUT_WR)==0,"legacy reply");
+     auto result=pump(c,101);check(result.progress==T::refused&&!result.claim&&closed_fd(cf),"no legacy fallback");}
+    ++t.operation;
+    {TcpPair p;check(s.begin_server(p.release(),t,5,0)&&c.begin_client(take_client(p),req(ApiOperation::stop),110,101),"TCP mock STOP begin");
+     check(pump(s,0).progress==T::sent&&modes.view().stop_asserted(),"mock STOP only");
+     auto result=pump(c,101);check(result.claim&&result.claim->claim().claim==ClaimedReply::mock_stop,"verified TCP mock claim");}
+    ++t.operation;
+    {TcpPair p;int sf=p.server;check(s.begin_server(p.release(),t,5,0),"rotation server wait");
+     auto next=epoch;next[0]=8;check(store.install({2,key,next,id,L::http,1,10,true,true},1,true),"TCP rotate");
+     check(s.step(0).progress==T::refused&&closed_fd(sf)&&!server.public_key(),"rotation retires waiting server");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
