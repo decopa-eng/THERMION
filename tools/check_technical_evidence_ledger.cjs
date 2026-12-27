@@ -894,3 +894,20 @@ function validate334Closure(v,read){
 console.log("THERMION_SOFTWARE_PREFERENCE_API_CLOSURE "+JSON.stringify(negative305(j("spec/review/SOFTWARE-CLOSURE-REV334.json"),validate334Closure,[
  x=>x.source_blobs["firmware/software_candidate/components/thm_config/preference_api_owner.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.local_receipt.blob_sha="0".repeat(40),x=>x.software_tasks.pop(),x=>x.software_tasks[0].closure[0].result="FAIL",x=>x.software_tasks[0].final_field_status="PASS",x=>x.software_inventory.closed_ids.push("BIND-24"),x=>x.software_inventory.remaining--,x=>x.historical_port_gap_rows.pop(),x=>x.new_historical_binding_anchors=1,x=>x.ci.checks_per_profile.total++,x=>x.ci.jobs.pop(),x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
 ])));
+
+function validate336Closure(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const pp="spec/review/SOFTWARE-CLOSURE-REV334.json",lp="spec/review/SOFTWARE-MOONRAKER-REV336-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
+ const pins={...local.local_verification.source_blobs,".github/workflows/software-moonraker.yml":local.ci.workflow_blob};
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===91,"Rev336 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev336 source "+p);
+ req(v.schema_version===1&&v.revision===336&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="f69488c6ee08a3c005fc0472f9f26825ffda98d8"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev336 identity");
+ req(eq(v.software_tasks.map(x=>x.id),["BIND-33"]),"Rev336 task");
+ const t=v.software_tasks[0],q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev336 task scope");
+ const ids=[...prev.software_inventory.closed_ids,t.id];req(new Set(ids).size===ids.length&&eq(v.software_inventory,{total:25,closed_ids:ids,closed:14,remaining:11})&&eq(v.historical_counts,prev.historical_counts)&&eq(v.historical_port_gap_rows,prev.historical_port_gap_rows)&&v.new_historical_binding_anchors===0,"Rev336 counts");
+ req(v.full_product_admission===false&&v.physical_operation_authorized===false&&v.product_acceptance===false&&v.independent_acceptance===false,"Rev336 acceptance");
+ const c=v.ci,counts={moonraker:234,loopback_http:29,api_wire:1739,config_api:47,wifi_setup:70,signed_api:1354,authentication:139,api:771,advisory:679,protocol:586,http:113,transport:165,network:30,total:5956};
+ req(c.run_id===52050881806&&eq(c.jobs,[{id:160941402903,profile:"OFF",conclusion:"success",checkout_verified:true},{id:160941402659,profile:"ON",conclusion:"success",checkout_verified:true}])&&eq(c.checks_per_profile,counts)&&c.ctest_passed_per_profile===13&&c.warning_and_sanitizer_error_markers===0,"Rev336 CI");return v.software_inventory;
+}
+console.log("THERMION_SOFTWARE_KLIPPER_ADVISORY_CLOSURE "+JSON.stringify(negative305(j("spec/review/SOFTWARE-CLOSURE-REV336.json"),validate336Closure,[
+ x=>x.source_blobs["firmware/software_candidate/components/thm_printer_klipper/moonraker_observation.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.local_receipt.blob_sha="0".repeat(40),x=>x.software_tasks.pop(),x=>x.software_tasks[0].closure[0].result="FAIL",x=>x.software_tasks[0].final_field_status="PASS",x=>x.software_inventory.closed_ids.push("BIND-29"),x=>x.software_inventory.remaining--,x=>x.historical_port_gap_rows.pop(),x=>x.new_historical_binding_anchors=1,x=>x.ci.checks_per_profile.total++,x=>x.ci.jobs.pop(),x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
+])));
