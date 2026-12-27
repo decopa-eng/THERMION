@@ -1,10 +1,12 @@
 #include "challenge_tcp.hpp"
 #include <cerrno>
+#include <fcntl.h>
 #ifdef ESP_PLATFORM
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
 #else
 #include <arpa/inet.h>
+#include <poll.h>
 #include <sys/socket.h>
 #endif
 namespace thm::qualification {
@@ -29,6 +31,61 @@ bool send_once(int fd,std::span<std::uint8_t const> data) noexcept {
     auto n=send(fd,data.data(),data.size(),flags);
     return n>=0&&static_cast<std::size_t>(n)==data.size();
 }
+}
+void LoopbackConnector::cancel() noexcept {
+    terminal_=true;connected_=false;stream_.reset();
+}
+bool LoopbackConnector::begin(std::uint16_t port,NetworkTick deadline,
+    std::optional<NetworkTick> now) noexcept {
+    if(started_||terminal_)return false;
+    started_=true;
+    if(!port||!now||deadline<=*now){cancel();return false;}
+    last_=now;deadline_=deadline;port_=port;
+    stream_.fd_=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
+    if(!stream_.valid()){cancel();return false;}
+    auto fd=stream_.fd_;
+#ifdef ESP_PLATFORM
+    if(lwip_fcntl(fd,F_SETFL,O_NONBLOCK)<0){cancel();return false;}
+#else
+    auto flags=fcntl(fd,F_GETFL,0);
+    if(flags<0||fcntl(fd,F_SETFL,flags|O_NONBLOCK)<0){cancel();return false;}
+#endif
+    sockaddr_in address{};
+    address.sin_family=AF_INET;address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+    address.sin_port=htons(port_);
+    auto result=connect(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address));
+    if(result==0)return true; // step still verifies SO_ERROR and endpoints.
+    if(errno==EINPROGRESS||errno==EWOULDBLOCK||errno==EALREADY)return true;
+    cancel();return false;
+}
+LoopbackConnectProgress LoopbackConnector::step(std::optional<NetworkTick> now) noexcept {
+    using Progress=LoopbackConnectProgress;
+    if(!started_||terminal_||!stream_.valid())return Progress::refused;
+    if(!now||!last_||*now<*last_||*now>=deadline_){cancel();return Progress::refused;}
+    last_=now;
+    if(connected_)return Progress::connected;
+    pollfd descriptor{};
+    descriptor.fd=stream_.fd_;descriptor.events=POLLOUT;
+#ifdef ESP_PLATFORM
+    auto result=lwip_poll(&descriptor,1,0);
+#else
+    auto result=poll(&descriptor,1,0);
+#endif
+    if(result==0||(result<0&&errno==EINTR))return Progress::pending;
+    if(result<0||(descriptor.revents&(POLLERR|POLLHUP|POLLNVAL))||
+       !(descriptor.revents&POLLOUT)){cancel();return Progress::refused;}
+    int error{};socklen_t length=sizeof(error);
+    sockaddr_in peer{};socklen_t peer_length=sizeof(peer);
+    if(getsockopt(stream_.fd_,SOL_SOCKET,SO_ERROR,&error,&length)!=0||
+       length!=sizeof(error)||error||!local_stream(stream_.fd_)||
+       getpeername(stream_.fd_,reinterpret_cast<sockaddr*>(&peer),&peer_length)!=0||
+       peer_length!=sizeof(peer)||ntohs(peer.sin_port)!=port_){cancel();return Progress::refused;}
+    connected_=true;return Progress::connected;
+}
+std::optional<OwnedStream> LoopbackConnector::take(std::optional<NetworkTick> now) noexcept {
+    if(step(now)!=LoopbackConnectProgress::connected)return {};
+    terminal_=true;connected_=false;
+    return std::optional<OwnedStream>(std::in_place,static_cast<OwnedStream&&>(stream_));
 }
 ChallengeTcp::~ChallengeTcp(){close_stream(last_);}
 void ChallengeTcp::close_stream(std::optional<NetworkTick> now) noexcept {

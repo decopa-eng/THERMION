@@ -54,6 +54,10 @@ using namespace thm::qualification;
     {
         ChallengeClient client(store.port(),{}, {},{});
         if(client.begin({},5,0)||client.finish({},true,0)||client.cancel(0))return 8;
+        LoopbackConnector connector;
+        if(connector.begin(0,5,0)||connector.step(0)!=LoopbackConnectProgress::refused||
+           connector.take(0))return 16;
+        connector.cancel();
         ChallengeTcp client_tcp(client);
         if(client_tcp.begin_client(OwnedStream{}, {},5,0)||client_tcp.step(0).claim)return 9;
         client_tcp.cancel(0);

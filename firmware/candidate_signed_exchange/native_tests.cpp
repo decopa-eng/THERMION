@@ -1116,9 +1116,17 @@ void challenge_listener_tests(){
     auto pump=[](auto& x,NetworkTick now){ChallengeTcpResult result{T::pending,{}};
         for(unsigned i=0;i<200&&result.progress==T::pending;++i){result=x.step(now);if(result.progress==T::pending)usleep(1000);}
         return result;};
-    {LocalClient peer(port);auto fd=peer.fd;peer.fd=-1;
+    {LoopbackConnector connector;
+     using C=LoopbackConnectProgress;
+     check(connector.begin(port,110,100)&&!connector.begin(port,110,100),"one nonblocking client connect attempt");
+     auto progress=C::pending;
+     for(unsigned i=0;i<200&&progress==C::pending;++i){progress=connector.step(100);if(progress==C::pending)usleep(1000);}
+     check(progress==C::connected,"candidate connector confirms actual local TCP");
+     auto stream=connector.take(100);
+     check(stream&&stream->valid()&&!connector.take(100)&&connector.step(100)==C::refused,"one connected descriptor transfer");
+     if(!stream)std::abort();
      check(listener.accept_once(t,5,0)==A::accepted&&listener.accept_once(t,5,0)==A::rejected,"single active accept");
-     check(tcp.begin_client(OwnedStream(fd),{t,ApiOperation::status,0,5},110,100),"client through listener");
+     check(tcp.begin_client(static_cast<OwnedStream&&>(*stream),{t,ApiOperation::status,0,5},110,100)&&!stream->valid(),"client through candidate connector");
      check(pump(listener,0).progress==T::sent,"listener signs response");
      auto result=pump(tcp,100);check(result.claim&&result.claim->claim().claim==ClaimedReply::status,"actual listener verified response");
      check(listener.accept_once(t,5,0)==A::rejected,"completed reservation burned");}
@@ -1147,6 +1155,25 @@ void challenge_listener_tests(){
      check(stopped.open(9,4),"stop setup");if(!stopped.port())std::abort();
      LocalClient peer(stopped.port());stopped.stop();
      check(!stopped.port()&&peer.closed_without_data()&&!stopped.open(9,4),"explicit stop closes queue");}
+    // Fresh isolated listeners prevent refused connector attempts from
+    // interfering with another session's pending accept queue.
+    using C=LoopbackConnectProgress;
+    {LoopbackConnector invalid;
+     check(!invalid.begin(0,5,0)&&!invalid.begin(port,5,0)&&!invalid.take(0),"zero port terminal refusal");}
+    {LoopbackConnector missing;
+     check(!missing.begin(port,5,std::nullopt)&&missing.step(0)==C::refused,"missing connector clock");}
+    {LoopbackConnector expired;
+     check(!expired.begin(port,5,5)&&!expired.take(5),"exclusive start deadline");}
+    for(unsigned scenario=0;scenario<3;++scenario){
+        ChallengeListener isolated(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+        check(isolated.open(9,4),"connector refusal listener");if(!isolated.port())std::abort();
+        LoopbackConnector connector;
+        check(connector.begin(isolated.port(),110,100),"connector refusal started");
+        if(scenario==0)check(connector.step(110)==C::refused&&!connector.take(110),"connector deadline closes");
+        if(scenario==1)check(connector.step(99)==C::refused&&!connector.take(100),"connector clock rollback closes");
+        if(scenario==2){connector.cancel();check(connector.step(100)==C::refused&&!connector.take(100),"connector cancel closes");}
+        check(!connector.begin(isolated.port(),120,100),"terminal connector cannot retry");
+    }
 }
 }
 int exchange_fixture() noexcept;

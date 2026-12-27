@@ -3,6 +3,26 @@
 #include "signed_reply_server.hpp"
 #include "owned_loopback_exchange.hpp"
 namespace thm::qualification {
+// One local connection attempt, no DNS, external address, retry or identity
+// inference. Caller supplies a trusted local listener port and monotonic
+// local deadline. Only a confirmed connected descriptor can transfer out.
+enum class LoopbackConnectProgress : std::uint8_t { pending, connected, refused };
+class LoopbackConnector final {
+    OwnedStream stream_{};
+    std::optional<candidate::NetworkTick> last_{};
+    candidate::NetworkTick deadline_{};
+    std::uint16_t port_{};
+    bool started_{},connected_{},terminal_{};
+public:
+    LoopbackConnector() noexcept=default;
+    LoopbackConnector(LoopbackConnector const&)=delete;
+    LoopbackConnector& operator=(LoopbackConnector const&)=delete;
+    [[nodiscard]] bool begin(std::uint16_t port,candidate::NetworkTick deadline,
+        std::optional<candidate::NetworkTick> now) noexcept;
+    [[nodiscard]] LoopbackConnectProgress step(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] std::optional<OwnedStream> take(std::optional<candidate::NetworkTick>) noexcept;
+    void cancel() noexcept;
+};
 enum class ChallengeTcpProgress : std::uint8_t { pending, sent, verified, refused, io_failed };
 struct ChallengeTcpResult {
     ChallengeTcpProgress progress{ChallengeTcpProgress::refused};
