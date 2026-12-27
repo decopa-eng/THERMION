@@ -1,5 +1,6 @@
 #include "signed_http_exchange.hpp"
 #include <cerrno>
+#include <string_view>
 #include "thm/api_wire.hpp"
 #include <sys/socket.h>
 #include <unistd.h>
@@ -87,12 +88,29 @@ void exercise(){
     check(deliver(ApiOperation::stop,false,X::replied)==expected&&modes.view().stop_asserted(),"mock STOP receipt");
     check(status.capture(ev),"capture stopped");
     {Pair p;check(owner.begin(p.fd[0],t,5,0)&&owner.cancel()&&!owner.begin(p.fd[0],t,5,0),"cancel consumes operation");++t.operation;}
+    {Pair p;int capacity=2048;
+     check(setsockopt(p.fd[0],SOL_SOCKET,SO_SNDBUF,&capacity,sizeof(capacity))==0,"small send buffer");
+     std::array<char,1024> padding{};bool full=false;
+     for(unsigned i=0;i<128;++i){
+         auto n=send(p.fd[0],padding.data(),padding.size(),MSG_DONTWAIT|MSG_NOSIGNAL);
+         if(n<0){full=errno==EAGAIN||errno==EWOULDBLOCK;break;}
+     }
+     check(full,"output buffer full");
+     // Fill any residual space with single-byte writes until EAGAIN.
+     for(unsigned i=0;i<1024;++i){
+         auto n=send(p.fd[0],padding.data(),1,MSG_DONTWAIT|MSG_NOSIGNAL);
+         if(n<0)break;
+     }
+     auto bytes=frame(sign({t,ApiOperation::status,0,5}));
+     check(owner.begin(p.fd[0],t,5,0)&&p.send_bytes(bytes)&&owner.step(0)==X::pending&&shutdown(p.fd[1],SHUT_WR)==0,"blocked writer request");
+     check(owner.step(0)==X::write_failed&&owner.step(0)==X::closed_without_reply&&!owner.begin(p.fd[0],t,5,0),"failed write terminal");++t.operation;}
     {Pair p;auto bytes=frame(sign({t,ApiOperation::status,0,5}));
      check(owner.begin(p.fd[0],t,5,0)&&p.send_bytes(bytes)&&owner.step(0)==X::pending,"staged valid");
      check(store.revoke(1,true)&&shutdown(p.fd[1],SHUT_WR)==0,"revoke");
      check(owner.step(0)==X::closed_without_reply&&read_reply(p.fd[1]).empty(),"revoked silence");++t.operation;}
-    check(store.install({2,key,epoch,id,L::http,1,10,true,true},0,true),"new generation");
-    {Pair p;auto bytes=frame(sign({t,ApiOperation::status,0,5},2));
+    auto next_epoch=epoch;next_epoch[0]=4;
+    check(store.install({3,key,next_epoch,id,L::http,1,10,true,true},2,true),"new generation");
+    {Pair p;auto bytes=frame(sign({t,ApiOperation::status,0,5},3,next_epoch));
      check(owner.begin(p.fd[0],t,5,0)&&p.send_bytes(bytes)&&owner.step(0)==X::pending,"staged new");
      check(wifi.submit({{1,2},2,1,LinkPhase::addressed},1)&&shutdown(p.fd[1],SHUT_WR)==0,"address changed");
      check(owner.step(1)==X::closed_without_reply&&read_reply(p.fd[1]).empty(),"retired identity silence");}
