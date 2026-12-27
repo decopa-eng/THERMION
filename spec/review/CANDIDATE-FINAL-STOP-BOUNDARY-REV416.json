@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "revision": 416,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "6562ef58fe8dad31c567d5bf52f8885d19dc313e",
+  "task": "INT-344-B",
+  "change": "Move final network/scoped-authority callback before final mode snapshot and generation validation in RemoteStopOwner, preventing stale generation from stopping a replacement mock mode.",
+  "tests": "Positive signed mock STOP identifies final pre-action callback; fresh scenarios replace mode or supersede operation at same callback and verify no stale STOP; newer status still verifies. Existing regressions retained; shared source requires dependent workflows.",
+  "previous_ci": {
+    "rev415": {
+      "run_id": 52125436873,
+      "native_checks": 6756,
+      "native_jobs_successful": 2,
+      "parser_tests": 14,
+      "target": "pending at intake"
+    }
+  },
+  "offline_packages": {
+    "closed": 25,
+    "total": 25
+  },
+  "limitations": [
+    "Exact Rev416 CI and resource evidence pending, including dependent shared-code workflows. Mock mode only; no physical output or physical STOP validation.",
+    "No trusted physical rollback anchor, external networking, TLS, target runtime or physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

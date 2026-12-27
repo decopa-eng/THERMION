@@ -1704,6 +1704,97 @@ void peer_provision_tests(){
         check(client.finish(std::span(reinterpret_cast<std::uint8_t const*>(response.data()),response.size()),true,101).has_value(),
               "new accepted operation reply verified after callback supersession");
     }
+    {
+        // Measure the last pre-STOP provider call on a healthy signed
+        // exchange, then mutate the local mode or supersede the accepted
+        // operation at that precise boundary on independent fresh owners.
+        unsigned final_pre_stop=0;
+        for(unsigned scenario=0;scenario<3;++scenario){
+            PeerProvisionOwner authority(root,scope);
+            NetworkStatusOwner wifi(20);thm::MockModes modes(7);
+            ApiModeStatusOwner status(modes,3);PlatformEntropy entropy;
+            const thm::ModeEvidence ev{0,7,true,true};
+            check(authority.install(record,sig,0,0,true)&&
+                  wifi.submit({id,1,0,LinkPhase::addressed},0),"STOP boundary fixture");
+            auto ready=modes.observe(ev);
+            check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==
+                  thm::ModeResult::admitted_mock&&status.capture(ev),"STOP boundary running mode");
+            auto generation=modes.view().generation;
+            auto first=authority.issue_local_request(ApiOperation::stop,generation,5,0,true);
+            auto second=authority.issue_local_request(ApiOperation::status,0,5,0,true);
+            if(!first||!second)std::abort();
+            ChallengeListener newer(wifi.port(),authority,status.port(),modes,5,server_seed);
+            check(newer.open(9,0),"STOP boundary parallel listener");
+            if(!newer.port())std::abort();
+            LocalClient peer(newer.port());
+            struct Context {
+                NetworkStatusPort source;
+                thm::MockModes& modes;
+                thm::ModeEvidence const& evidence;
+                ChallengeListener& newer;
+                SessionToken token;
+                unsigned scenario,trigger,reads{},pre_stop{};
+                bool changed{},accepted{};
+                std::uint64_t replacement_generation{};
+            } ctx{wifi.port(),modes,ev,newer,second->token,scenario,final_pre_stop};
+            NetworkStatusPort network{&ctx,[](void* p,std::optional<NetworkTick> now) noexcept{
+                auto& x=*static_cast<Context*>(p);
+                ++x.reads;
+                if(!x.modes.view().stop_asserted())x.pre_stop=x.reads;
+                if(x.reads==x.trigger){
+                    if(x.scenario==1){
+                        // A local stop then a new local mode; the old signed
+                        // generation must not be applied to this new mode.
+                        x.modes.stop();
+                        auto v=x.modes.view();
+                        x.changed=x.modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,
+                            v.generation,1,9},x.evidence)==thm::ModeResult::admitted_mock;
+                        x.replacement_generation=x.modes.view().generation;
+                    }else if(x.scenario==2){
+                        x.accepted=x.newer.accept_once(x.token,5,now)==ChallengeAccept::accepted;
+                    }
+                }
+                return x.source.current(now);
+            }};
+            SignedReplyServer server(network,authority,status.port(),modes,5,server_seed);
+            ChallengeClient client(authority,seed,entropy.port());
+            auto wire=client.begin(*first,110,100);
+            check(wire.has_value(),"STOP boundary signed request");
+            if(!wire)std::abort();
+            auto reply=server.handle_wire(first->token,*wire,true,0);
+            if(scenario==0){
+                final_pre_stop=ctx.pre_stop;
+                check(final_pre_stop>0&&reply&&modes.view().stop_asserted(),
+                      "healthy STOP identifies final pre-action callback");
+                if(reply)check(client.finish(std::span(reply->bytes).first(reply->size),true,101).has_value(),
+                               "healthy STOP signed reply verified");
+            }else if(scenario==1){
+                check(ctx.changed&&!reply&&!modes.view().stop_asserted()&&
+                      modes.view().generation==ctx.replacement_generation&&ctx.replacement_generation!=generation,
+                      "final network callback mode replacement refuses stale signed STOP");
+                check(client.cancel(100),"stale STOP client reservation cleared");
+            }else{
+                check(ctx.accepted&&!reply&&!modes.view().stop_asserted()&&
+                      modes.view().generation==generation,
+                      "final network callback supersession refuses old signed STOP");
+                check(client.cancel(100),"superseded STOP client reservation cleared");
+                auto next=client.begin(*second,110,100);
+                check(next.has_value(),"superseding status signed");
+                if(!next)std::abort();
+                check(peer.write(std::string_view(reinterpret_cast<char const*>(next->data()),next->size())),
+                      "superseding status sent");
+                auto progress=ChallengeTcpProgress::pending;
+                for(unsigned i=0;i<200&&progress==ChallengeTcpProgress::pending;++i){
+                    progress=newer.step(0).progress;
+                    if(progress==ChallengeTcpProgress::pending)usleep(1000);
+                }
+                check(progress==ChallengeTcpProgress::sent,"superseding status dispatched");
+                auto response=peer.read();
+                check(client.finish(std::span(reinterpret_cast<std::uint8_t const*>(response.data()),response.size()),true,101).has_value(),
+                      "superseding status verified");
+            }
+        }
+    }
     PeerProvisionOwner owner(root,scope);
     check(!owner.install(record,sig,0,0,false)&&!owner.current(),"local approval required");
     auto other_scope=scope;other_scope[0]^=1;
