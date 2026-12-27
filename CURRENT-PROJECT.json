@@ -85445,7 +85445,11 @@
       "commit": "9c58a692bb4b50a1165c5f1e90caf0ae354eaee7",
       "run_id": 52059860818,
       "verified": false,
-      "authentication_admitted": false
+      "authentication_admitted": false,
+      "native_receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-NATIVE-VERIFIED.json",
+      "native_verified": true,
+      "native_checks": 7644,
+      "target_verified": false
     }
   }
 }
