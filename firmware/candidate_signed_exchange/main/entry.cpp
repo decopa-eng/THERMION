@@ -1,5 +1,6 @@
 #include "signed_http_exchange.hpp"
 #include "owned_loopback_exchange.hpp"
+#include "loopback_listener.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -13,6 +14,11 @@ int exchange_fixture() noexcept {
     thm::qualification::OwnedLoopbackExchange owned(wifi.port(),store.port(),{},modes,5);
     if(owned.begin(thm::qualification::OwnedStream{}, {TransportLane::http,{1,1},1,1},5,0)||
        owned.step(0)!=thm::qualification::ExchangeProgress::closed_without_reply||owned.cancel())return 2;
+    thm::qualification::LoopbackListener listener(wifi.port(),store.port(),{},modes,5);
+    // No addressed identity: refuses before creating any socket.
+    if(listener.open(5,0)||listener.port()||
+       listener.accept_once({TransportLane::http,{1,1},1,1},5,0)!=thm::qualification::LocalAccept::retired)return 3;
+    listener.stop();
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

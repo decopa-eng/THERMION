@@ -5,6 +5,7 @@ namespace thm::qualification {
 // must relinquish all aliases; no descriptor escapes after transfer.
 class OwnedStream final {
     friend class OwnedLoopbackExchange;
+    friend class LoopbackListener;
     int fd_{-1};
     void reset() noexcept;
 public:

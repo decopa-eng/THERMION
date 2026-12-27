@@ -1,5 +1,6 @@
 #include "signed_http_exchange.hpp"
 #include "owned_loopback_exchange.hpp"
+#include "loopback_listener.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <type_traits>
@@ -235,6 +236,73 @@ void owned_lifetime(){
       check(inner.begin(std::move(incoming),{L::http,id,1,1},5,0),"destructor active");}
      check(closed_fd(fd)&&p.eof(),"destructor closes");}
 }
+using thm::qualification::LoopbackListener;
+using A=thm::qualification::LocalAccept;
+struct LocalClient {
+    int fd{-1};
+    explicit LocalClient(std::uint16_t port){
+        fd=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
+        sockaddr_in address{};address.sin_family=AF_INET;address.sin_port=htons(port);address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+        timeval timeout{1,0};
+        if(fd<0||setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout))||
+           connect(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address)))std::abort();
+    }
+    ~LocalClient(){if(fd>=0)close(fd);}
+    LocalClient(LocalClient const&)=delete;LocalClient& operator=(LocalClient const&)=delete;
+    bool write(std::string_view bytes){
+        while(!bytes.empty()){auto k=send(fd,bytes.data(),bytes.size(),MSG_NOSIGNAL);if(k<=0)return false;bytes.remove_prefix(static_cast<std::size_t>(k));}
+        return shutdown(fd,SHUT_WR)==0;
+    }
+    std::string read(){
+        std::string result;std::array<char,256> buf{};
+        for(unsigned i=0;i<4;++i){auto k=recv(fd,buf.data(),buf.size(),0);if(k==0)return result;if(k<0)break;result.append(buf.data(),static_cast<std::size_t>(k));}
+        return "NO_EOF";
+    }
+};
+void listener_lifecycle(){
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    constexpr NetworkIdentity id{1,1};SessionToken t{L::http,id,1,1};
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"listener setup");
+    thm::ModeEvidence ev{0,7,true,true};(void)modes.observe(ev);check(status.capture(ev),"listener status");
+    LoopbackListener listener(wifi.port(),store.port(),status.port(),modes,5);
+    check(listener.open(9,0)&&listener.port()!=0&&!listener.open(9,0),"open once");
+    check(listener.accept_once(t,5,0)==A::pending,"no blocking accept");
+    check(listener.accept_once(t,10,0)==A::rejected,"operation cannot exceed listener lifetime");
+    auto const port=listener.port();
+    {
+        LocalClient client(port);
+        auto accept=listener.accept_once(t,5,0);
+        check(accept==A::accepted,"accepted client");
+        check(listener.accept_once(t,5,0)==A::rejected,"one active client");
+        check(client.write(frame(sign({t,ApiOperation::status,0,5}))),"signed request");
+        auto result=X::pending;
+        for(unsigned i=0;i<100&&result==X::pending;++i){result=listener.step(0);if(result==X::pending)usleep(1000);}
+        check(result==X::replied&&client.read().starts_with("HTTP/1.1 200 OK"),"reply and EOF");
+    }
+    {
+        LocalClient client(port);
+        check(listener.accept_once(t,5,0)==A::rejected&&client.read().empty(),"replayed token closes");
+    }
+    ++t.operation;
+    {
+        LocalClient client(port);
+        check(listener.accept_once(t,5,0)==A::accepted,"next client");
+        check(wifi.submit({{1,2},2,1,LinkPhase::addressed},1)&&listener.step(1)==X::closed_without_reply&&client.read().empty(),"network loss closes active and listener");
+        check(!listener.port()&&!listener.open(9,1)&&listener.accept_once(t,5,1)==A::retired,"cannot rearm");
+    }
+    listener.stop();
+    {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
+     LoopbackListener missing(n.port(),c.port(),{},m,5);
+     check(!missing.open(9,0)&&!missing.port(),"no source readiness");}
+    {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
+     check(n.submit({id,1,0,LinkPhase::addressed},0),"expiry setup");
+     LoopbackListener exp(n.port(),c.port(),{},m,5);
+     check(exp.open(2,0)&&exp.accept_once({L::http,id,1,1},2,2)==A::retired&&!exp.port(),"idle exact expiry");}
+    {NetworkStatusOwner n(20);ApiCredentialOwner c;thm::MockModes m(7);
+     check(n.submit({id,1,0,LinkPhase::addressed},1),"clock setup");
+     LoopbackListener reg(n.port(),c.port(),{},m,5);
+     check(reg.open(9,1)&&reg.step(0)==X::closed_without_reply&&!reg.port()&&!reg.open(9,2),"clock regression permanent");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
