@@ -34,7 +34,7 @@ int exchange_fixture() noexcept {
     thm::qualification::ChallengeClient client(store.port(),{}, {},{});
     if(client.begin({},5,0)||client.finish({},true,0)||client.cancel(0))return 8;
     thm::qualification::ChallengeTcp client_tcp(client),server_tcp(server);
-    if(client_tcp.begin_client({}, {},5,0)||server_tcp.begin_server({}, {},5,0)||
+    if(client_tcp.begin_client(thm::qualification::OwnedStream{}, {},5,0)||server_tcp.begin_server(thm::qualification::OwnedStream{}, {},5,0)||
        client_tcp.step(0).claim||server_tcp.step(0).claim)return 9;
     client_tcp.cancel(0);server_tcp.cancel(0);
     return candidate_signed_fixture();
