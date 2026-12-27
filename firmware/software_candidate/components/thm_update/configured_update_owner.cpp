@@ -1,0 +1,85 @@
+#include "thm/configured_update_owner.hpp"
+namespace thm::candidate {
+bool ConfiguredUpdateOwner::clock(std::optional<Tick> now) noexcept {
+    if(terminal_||!now||(last_now_&&*now<*last_now_)){
+        terminal_=true;status_.phase=MaintenancePhase::unknown;status_.running.reset();
+        if(active_)(void)update_.cancel(std::nullopt);
+        return false;
+    }
+    last_now_=now;status_.evaluated_at=now;return true;
+}
+std::optional<FlashTicket> ConfiguredUpdateOwner::request(UpdateRequest const& r,std::optional<Tick> now) noexcept {
+    if(!clock(now))return {};
+    if(active_){(void)poll(now);return {};}
+    // Do not overwrite an unresolved post-release boot history.
+    if(released_)return {};
+    status_={MaintenancePhase::refused,r,{},now,{}};
+    if(!config_.compatible(r,now))return {};
+    auto t=update_.request(r,now);
+    if(t){status_.ticket=t;active_=true;status_.phase=MaintenancePhase::admitted_verified_transfer;}
+    return t;
+}
+LeaseResult ConfiguredUpdateOwner::poll(std::optional<Tick> now) noexcept {
+    if(!clock(now)||!active_||!status_.request)return LeaseResult::refused;
+    bool compatible=config_.compatible(*status_.request,now);
+    auto r=update_.poll(now);
+    if(!compatible)r=update_.cancel(now);
+    status_.phase=r==LeaseResult::held?MaintenancePhase::admitted_verified_transfer:
+        r==LeaseResult::draining?MaintenancePhase::draining:MaintenancePhase::unknown;
+    return r;
+}
+LeaseResult ConfiguredUpdateOwner::complete(FlashTicket t,bool cleanup,std::optional<Tick> now) noexcept {
+    if(!active_)return LeaseResult::refused;
+    auto prior=poll(now);
+    if(terminal_)return LeaseResult::refused;
+    auto result=update_.complete(t,cleanup,now);
+    if(result==LeaseResult::released){
+        active_=false;
+        // A drained transaction cannot establish a valid selected image.
+        released_=prior==LeaseResult::held;
+        status_.phase=MaintenancePhase::lease_released;
+    }else if(result==LeaseResult::draining)status_.phase=MaintenancePhase::draining;
+    return result;
+}
+MaintenanceStatus ConfiguredUpdateOwner::observe(std::optional<Tick> now) noexcept {
+    if(!clock(now))return status_;
+    if(active_){(void)poll(now);return status_;}
+    if(!released_||!status_.request||!status_.ticket)return status_;
+    auto const& r=*status_.request;
+    if(!selected_){
+        auto s=selection_.context&&selection_.read?selection_.read(selection_.context):std::nullopt;
+        if(!s||s->ticket!=*status_.ticket||s->image!=r.image||s->observed_at!=*now)return status_;
+        selected_=true;status_.phase=MaintenancePhase::selected;
+        return status_;
+    }
+    auto b=boot_.current(now);
+    status_.running.reset();
+    if(!b||b->security!=BootSecurity::verified||b->running.generation<=r.rollback.generation){
+        status_.phase=MaintenancePhase::unknown;return status_;
+    }
+    status_.running=b->running;
+    if(b->running.slot==r.image.target&&b->running.digest==r.image.digest){
+        candidate_seen_=true;
+        switch(b->validation){
+        case BootValidation::pending:status_.phase=MaintenancePhase::running_pending;break;
+        case BootValidation::rejected:status_.phase=MaintenancePhase::running_rejected;break;
+        case BootValidation::confirmed:
+            status_.phase=config_.compatible(r,now)?MaintenancePhase::confirmed:MaintenancePhase::unknown;break;
+        default:status_.phase=MaintenancePhase::unknown;break;
+        }
+    }else if(candidate_seen_&&b->running.slot==r.rollback.slot&&b->running.digest==r.rollback.digest&&
+             b->validation==BootValidation::confirmed)status_.phase=MaintenancePhase::rolled_back;
+    else status_.phase=MaintenancePhase::unknown;
+    return status_;
+}
+UpdateRequestPort ConfiguredUpdateOwner::request_port() & noexcept {
+    return {this,[](void* p,UpdateRequest const& r,std::optional<Tick> now) noexcept{
+        return static_cast<ConfiguredUpdateOwner*>(p)->request(r,now);
+    }};
+}
+MaintenanceStatusPort ConfiguredUpdateOwner::status_port() & noexcept {
+    return {this,[](void* p,std::optional<Tick> now) noexcept{
+        return static_cast<ConfiguredUpdateOwner*>(p)->observe(now);
+    }};
+}
+}
