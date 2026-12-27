@@ -27,6 +27,8 @@ int exchange_fixture() noexcept {
     if(verifier.finish({}, {},true,0))return 5;
     thm::qualification::SignedReplyServer server(wifi.port(),store.port(),{},modes,5,{});
     if(server.public_key()||server.handle({}, {},0))return 6;
+    if(server.handle_wire({}, {},true,0)||thm::qualification::decode_challenge_request({}, {},true)||
+       thm::qualification::finish_challenge_reply(verifier,{},true,0))return 7;
     return candidate_signed_fixture();
 }
 #ifdef ESP_PLATFORM

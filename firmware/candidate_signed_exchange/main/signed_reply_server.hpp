@@ -1,6 +1,7 @@
 #pragma once
 #include "candidate_http_response.hpp"
 #include "signed_reply_verifier.hpp"
+#include "challenge_wire.hpp"
 #include "thm/signed_api_ingress.hpp"
 namespace thm::qualification {
 struct DetachedServerReply {
@@ -32,6 +33,8 @@ public:
     SignedReplyServer(SignedReplyServer const&)=delete;
     SignedReplyServer& operator=(SignedReplyServer const&)=delete;
     [[nodiscard]] std::optional<candidate::AuthKey> public_key() const noexcept;
+    [[nodiscard]] std::optional<ChallengeReplyBytes> handle_wire(candidate::SessionToken,
+        std::span<std::uint8_t const>,bool eof,std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] std::optional<DetachedServerReply> handle(candidate::SignedApiProof,
         ReplyChallenge,std::optional<candidate::NetworkTick>) noexcept;
 };

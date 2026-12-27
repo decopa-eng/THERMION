@@ -38,6 +38,24 @@ SignedReplyServer::~SignedReplyServer(){retire();}
 std::optional<AuthKey> SignedReplyServer::public_key() const noexcept {
     return ready_&&!retired_?std::optional<AuthKey>{public_}:std::nullopt;
 }
+std::optional<ChallengeReplyBytes> SignedReplyServer::handle_wire(SessionToken token,
+    std::span<std::uint8_t const> bytes,bool eof,std::optional<NetworkTick> now) noexcept {
+    if(busy_||!ready_||retired_)return {};
+    // Retire even if the next wire frame is malformed.
+    if(!now||(last_now_&&*now<*last_now_)||!bound_||*now>=bound_->expiry){retire();return {};}
+    auto request=decode_challenge_request(token,bytes,eof);
+    if(!request)return {};
+    // No provider callback between snapshot and verification. Actual handle()
+    // rechecks live authority before dispatching the authenticated proof.
+    auto auth=challenge_auth(public_,request->proof,request->challenge);
+    if(crypto_core_ed25519_is_valid_point(bound_->key.data())!=1||
+       crypto_core_ed25519_is_valid_point(request->binding.data())!=1||
+       crypto_sign_verify_detached(request->binding.data(),auth.data(),
+           static_cast<unsigned long long>(auth.size()),bound_->key.data())!=0)return {};
+    auto reply=handle(request->proof,request->challenge,now);
+    if(!reply)return {};
+    return encode_challenge_reply(std::span(reply->response.bytes).first(reply->response.size),reply->signature);
+}
 std::optional<DetachedServerReply> SignedReplyServer::handle(SignedApiProof proof,
     ReplyChallenge nonce,std::optional<NetworkTick> now) noexcept {
     if(busy_||!ready_||retired_)return {};

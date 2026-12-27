@@ -545,6 +545,68 @@ void signed_server_tests(){
          check(good.finish(data,reply->signature,true,11).has_value()&&!wrong.finish(data,reply->signature,true,11),"signed snapshot not mutable caller storage");
      }}
 }
+void challenge_wire_tests(){
+    using namespace thm::qualification;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};
+    SessionToken t{L::http,id,1,1};
+    ReplyChallenge nonce{8,9,10};
+    NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);ApiModeStatusOwner status(modes,3);
+    check(wifi.submit({id,1,0,LinkPhase::addressed},0)&&store.install({1,key,epoch,id,L::http,1,10,true,true},0,true),"wire setup");
+    thm::ModeEvidence ev{0,7,true,true};auto ready=modes.observe(ev);
+    check(modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,9},ev)==thm::ModeResult::admitted_mock&&status.capture(ev),"wire mode");
+    SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5,server_seed);
+    auto make=[&](SignedApiProof proof,AuthKey const& server_pin){
+        // independent assembly and OpenSSL client signature
+        std::string message="THERMION-CHALLENGE-V1";
+        auto append=[&](auto const& arr){message.append(reinterpret_cast<char const*>(arr.data()),arr.size());};
+        append(server_pin);append(encode_auth(proof));append(proof.signature);append(nonce);
+        auto actual=challenge_auth(server_pin,proof,nonce);
+        check(std::string_view(reinterpret_cast<char const*>(actual.data()),actual.size())==message,"challenge canonical binding");
+        ChallengeRequest r{proof,nonce,{}};
+        std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,seed.data(),seed.size()),EVP_PKEY_free);
+        std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+        std::size_t size=r.binding.size();
+        if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
+           EVP_DigestSign(ctx.get(),r.binding.data(),&size,reinterpret_cast<unsigned char const*>(message.data()),message.size())!=1||size!=r.binding.size())std::abort();
+        auto wire=encode_challenge_request(r);if(!wire)std::abort();return *wire;
+    };
+    auto proof=sign({t,ApiOperation::status,0,5});auto request=make(proof,pin);
+    for(std::size_t i=0;i<request.size();++i){
+        check(!server.handle_wire(t,std::span(request).first(i),true,0),"request truncation");
+        auto bad=request;bad[i]^=1;
+        check(!server.handle_wire(t,bad,true,0),"request byte mutation");
+    }
+    check(!server.handle_wire(t,request,false,0),"request EOF mandatory");
+    auto wrong=t;++wrong.operation;check(!server.handle_wire(wrong,request,true,0),"external token bound");
+    check(!server.handle_wire(t,make(proof,key),true,0),"wrong server pin binding");
+    auto reply=server.handle_wire(t,request,true,0);check(reply.has_value(),"wire status");
+    if(reply){
+        auto bytes=std::span(reply->bytes).first(reply->size);
+        SignedReplyVerifier verifier(pin,proof,nonce,20,10);
+        auto claim=finish_challenge_reply(verifier,bytes,true,11);
+        check(claim&&claim->claim().claim==ClaimedReply::status,"wire verified status");
+        for(std::size_t i=0;i<bytes.size();++i){
+            SignedReplyVerifier v(pin,proof,nonce,20,10);
+            auto bad=reply->bytes;bad[i]^=1;
+            check(!finish_challenge_reply(v,std::span(bad).first(reply->size),true,11)&&!finish_challenge_reply(v,bytes,true,11),"response mutation consumes verifier");
+            SignedReplyVerifier truncated(pin,proof,nonce,20,10);
+            check(!finish_challenge_reply(truncated,bytes.first(i),true,11),"reply truncation");
+        }
+        SignedReplyVerifier no_eof(pin,proof,nonce,20,10);
+        check(!finish_challenge_reply(no_eof,bytes,false,11)&&!finish_challenge_reply(no_eof,bytes,true,11),"reply EOF and consumption");
+    }
+    check(!server.handle_wire(t,request,true,0),"wire replay");
+    ++t.operation;nonce[0]=11;proof=sign({t,ApiOperation::stop,modes.view().generation,5});request=make(proof,pin);
+    auto changed=request;changed[123]^=1;
+    check(!server.handle_wire(t,changed,true,0)&&!modes.view().stop_asserted(),"challenge tamper cannot dispatch STOP");
+    reply=server.handle_wire(t,request,true,0);
+    check(reply&&modes.view().stop_asserted(),"wire mock STOP");
+    if(reply){SignedReplyVerifier v(pin,proof,nonce,20,10);
+        auto claim=finish_challenge_reply(v,std::span(reply->bytes).first(reply->size),true,11);
+        check(claim&&claim->claim().claim==ClaimedReply::mock_stop,"wire verified mock STOP");}
+}
 }
 int exchange_fixture() noexcept;
-int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
