@@ -789,3 +789,21 @@ function validate318(v,read){
 console.log("THERMION_SOFTWARE_UPDATE_EVIDENCE "+JSON.stringify(negative305(j("spec/review/SOFTWARE-CLOSURE-REV318.json"),validate318,[
  x=>x.source_blobs["firmware/software_candidate/components/thm_update/update_request_owner.cpp"]="0".repeat(40),x=>x.source_recheck.matched--,x=>x.tested_commit="0".repeat(40),x=>x.previous_closure.blob_sha="0".repeat(40),x=>x.software_tasks.pop(),x=>x.software_tasks[0].closure[0].result="FAIL",x=>x.software_tasks[0].final_field_status="PASS",x=>x.software_inventory.closed_ids.push("BIND-61"),x=>x.software_inventory.remaining--,x=>x.historical_port_gap_rows.pop(),x=>x.new_historical_binding_anchors=1,x=>x.ci.jobs[0].update_request_checks++,x=>x.ci.jobs.pop(),x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
 ])));
+
+function validate324Closure(v,read){
+ const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const pp="spec/review/SOFTWARE-CLOSURE-REV318.json",lp="spec/review/SOFTWARE-CLOSURE-REV321-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
+ const extra=["firmware/software_candidate/config_status/CMakeLists.txt",".github/workflows/software-config-status.yml","spec/review/SOFTWARE-CLOSURE-REV320-PENDING.json"];
+ const pins={...prev.source_blobs,...local.local_integration.source_blobs,...Object.fromEntries(extra.map(p=>[p,read(p).sha]))};
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===60,"Rev324 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev324 source "+p);
+ req(v.schema_version===1&&v.revision===324&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="08b3378b9b4dcd62910d3fe26c3dafed2fb65f86"&&v.previous_closure===pp&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev324 identity");
+ req(eq(v.software_tasks.map(x=>x.id),["BIND-61","BIND-62"]),"Rev324 tasks");
+ for(const t of v.software_tasks){const b=policy.software_rows.find(x=>x.id===t.id);req(b&&t.port===b.port&&t.provider===b.provider&&eq(t.consumers,b.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),b.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev324 task "+t.id);}
+ const ids=[...prev.software_inventory.closed_ids,...v.software_tasks.map(x=>x.id)];
+ req(new Set(ids).size===ids.length&&eq(v.software_inventory,{total:25,closed_ids:ids,closed:7,remaining:18})&&eq(v.historical_counts,prev.historical_counts)&&eq(v.historical_port_gap_rows,prev.historical_port_gap_rows)&&v.new_historical_binding_anchors===0,"Rev324 counts");
+ req(v.full_product_admission===false&&v.physical_operation_authorized===false&&v.product_acceptance===false&&v.independent_acceptance===false,"Rev324 scope");
+ const c=v.ci;req(c.run_id===52034177598&&eq(c.jobs,[{id:160887522117,profile:"OFF",conclusion:"success",checkout_verified:true},{id:160887521811,profile:"ON",conclusion:"success",checkout_verified:true}])&&eq(c.checks_per_profile,{config_status:67,update_request:48,maintenance:58,flash_lease:35,total:208})&&c.ctest_passed_per_profile===4&&c.warning_and_sanitizer_error_markers===0,"Rev324 CI");return v.software_inventory;
+}
+console.log("THERMION_SOFTWARE_CONFIG_STATUS_CLOSURE "+JSON.stringify(negative305(j("spec/review/SOFTWARE-CLOSURE-REV324.json"),validate324Closure,[
+ x=>x.source_blobs["firmware/software_candidate/tests/maintenance_config_status_tests.cpp"]="0".repeat(40),x=>x.tested_commit="0".repeat(40),x=>x.local_receipt.blob_sha="0".repeat(40),x=>x.software_tasks.pop(),x=>x.software_tasks[0].closure[0].result="FAIL",x=>x.software_tasks[0].final_field_status="PASS",x=>x.software_inventory.closed_ids.push("BIND-20"),x=>x.software_inventory.remaining--,x=>x.historical_port_gap_rows.pop(),x=>x.new_historical_binding_anchors=1,x=>x.ci.checks_per_profile.total++,x=>x.ci.jobs.pop(),x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
+])));
