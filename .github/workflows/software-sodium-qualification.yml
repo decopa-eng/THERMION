@@ -1,0 +1,68 @@
+name: Software isolated libsodium Ed25519 qualification
+on:
+  push:
+    paths:
+      - 'firmware/candidate_sodium/**'
+      - 'firmware/software_candidate/components/thm_contracts/include/**'
+      - 'firmware/host/components/thm_contracts/include/**'
+      - '.github/workflows/software-sodium-qualification.yml'
+  pull_request:
+    paths:
+      - 'firmware/candidate_sodium/**'
+      - 'firmware/software_candidate/components/thm_contracts/include/**'
+      - 'firmware/host/components/thm_contracts/include/**'
+      - '.github/workflows/software-sodium-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        sanitizer: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build checksum-verified upstream release and run original vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/sodium"
+          mkdir -p "$d"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.bz2 -o "$d/libsodium.tar.bz2"
+          echo "51b93737bf62e8549b0e94dce0fba92169e31c8ecc160883460a9bdaa6d2c298  $d/libsodium.tar.bz2" | sha256sum -c -
+          tar -xjf "$d/libsodium.tar.bz2" -C "$d"
+          flags=(-std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)
+          if [ "${{ matrix.sanitizer }}" = ON ]; then flags+=(-fsanitize=address,undefined -fno-omit-frame-pointer -no-pie); fi
+          (cd "$d/libsodium-1.0.22" && ./configure --disable-shared --enable-static --prefix="$d/install" && make -j2 && make install)
+          g++ "${flags[@]}" -I"$d/install/include" -Ifirmware/candidate_sodium/main -Ifirmware/software_candidate/components/thm_contracts/include -Ifirmware/host/components/thm_contracts/include firmware/candidate_sodium/native_main.cpp firmware/candidate_sodium/main/sodium_verifier.cpp firmware/candidate_sodium/main/vectors.cpp "$d/install/lib/libsodium.a" -pthread -o "$d/test"
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/test"
+  isolated-link:
+    if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Resolve exact external registry dependency then link offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sodium-target/firmware"
+          cp -a firmware/candidate_sodium firmware/software_candidate firmware/host "$RUNNER_TEMP/sodium-target/firmware/"
+          image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+          docker pull "$image"
+          docker run --rm -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_sodium "$image" bash -ec '
+            git config --global --add safe.directory "$IDF_PATH"
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            idf.py -B build -DIDF_TARGET=esp32c3 reconfigure
+          '
+          docker run --rm --network none -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_sodium "$image" bash -ec '
+            git config --global --add safe.directory "$IDF_PATH"
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            ninja -C build thm_candidate_sodium.elf
+            python3 audit_link.py /work/firmware/candidate_sodium
+          '
