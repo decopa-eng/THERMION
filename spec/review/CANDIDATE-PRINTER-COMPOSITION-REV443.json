@@ -28,6 +28,18 @@
   "review": {
     "input_commit": "61855a5edd32cdd6c410e91f229ad50b47fd4a8d",
     "change": "On missing clock or a started unconfirmed transaction, destroy only the selected owner without forwarding a synthetic null clock through its borrowed network port. Add targeted nested-fragment failure proving shared network remains addressed.",
-    "tests": "Exact corrected CI pending; original candidate was not declared verified."
+    "tests": "Exact corrected CI pending; original candidate was not declared verified.",
+    "target_staging_correction": {
+      "input_commit": "3436a5fed9d22f2d49defea5f6303d3d9fe6130b",
+      "run_id": 52167487664,
+      "native_checks": 7042,
+      "native_jobs_successful": 2,
+      "parser_tests": 14,
+      "target_job": 161314523718,
+      "target_conclusion": "failure",
+      "failure": "CMake include directory /work/tools/offline absent in staged target workspace",
+      "correction": "Copy and byte-compare exactly the two required checked-out first-party headers into the isolated workspace before configuration; record their actual SHA-256 in the link audit. No source behavior or existing acceptance checks changed.",
+      "status": "CORRECTED_EXACT_CI_PENDING"
+    }
   }
 }
