@@ -1,11 +1,12 @@
 #pragma once
-#include "thm/network_status.hpp"
+#include "thm/network_session.hpp"
 #include "printer_advisory_model.hpp"
 namespace thm::candidate {
 namespace pa=thm::offline;
 struct AdvisoryRevisions {std::uint64_t activity{},progress{},chamber{};};
 struct NativeAdvisory {
     std::optional<NetworkIdentity> network{};
+    std::optional<TransportLane> lane{};
     pa::PrinterAdvisory observation{};
     AdvisoryRevisions revisions{};
 };
@@ -21,7 +22,7 @@ class ModesAdvisoryReader final {
     AdvisoryPort source_;
 public:
     explicit ModesAdvisoryReader(AdvisoryPort p) noexcept:source_(p){}
-    [[nodiscard]] NativeAdvisory recheck(NativeAdvisory const&,NetworkIdentity,pa::PrinterSession,
+    [[nodiscard]] NativeAdvisory recheck(NativeAdvisory const&,NetworkIdentity,TransportLane,pa::PrinterSession,
         std::optional<NetworkTick>,NetworkTick maximum_age) const noexcept;
 };
 }
