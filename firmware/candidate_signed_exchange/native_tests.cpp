@@ -14,6 +14,7 @@
 #include "blob_checkpoint.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
+#include <algorithm>
 #include <type_traits>
 #include <utility>
 #include <poll.h>
