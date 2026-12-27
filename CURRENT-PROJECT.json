@@ -85388,13 +85388,17 @@
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
     "candidate_target_integration": {
-      "receipt": "spec/review/CANDIDATE-TARGET-LINK-REV344.json",
+      "receipt": "spec/review/CANDIDATE-TARGET-LINK-REV344-VERIFIED.json",
       "commit": "1cd9cfccc536479ba5bd59137c09bf465702a27b",
       "run_id": 52057123605,
       "native_verified": true,
-      "target_verified": false
+      "target_verified": true,
+      "first_party_units": 11,
+      "sdk": "ESP-IDF 6.1.1",
+      "libc": "Picolibc",
+      "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Verify exact isolated target link; correct portability defects; continue non-actuating SDK/API/transport integration before device/field qualification.",
+    "next": "Continue non-actuating SDK/API/transport integration; correct inherited Snapmaker query constant before outbound use and reverify modified source without rewriting historical receipts. Device/field qualification last.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission."
   }
 }

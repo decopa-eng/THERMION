@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "revision": 344,
+  "status": "NATIVE_COMPOSITION_AND_ISOLATED_TARGET_LINK_VERIFIED",
+  "policy": "THM-POL-002",
+  "candidate_receipt": {
+    "path": "spec/review/CANDIDATE-TARGET-LINK-REV344.json",
+    "blob_sha": "2a18063206372b6312e12aef2dcfb5bda4ba1d10"
+  },
+  "tested_commit": "1cd9cfccc536479ba5bd59137c09bf465702a27b",
+  "ci": {
+    "run_id": 52057123605,
+    "jobs": [
+      {
+        "id": 160961410287,
+        "profile": "OFF",
+        "checkout_verified": true,
+        "result": 0,
+        "conclusion": "success"
+      },
+      {
+        "id": 160961410457,
+        "profile": "ON",
+        "checkout_verified": true,
+        "result": 0,
+        "conclusion": "success"
+      },
+      {
+        "id": 160961410454,
+        "profile": "ESP32-C3 isolated link",
+        "conclusion": "success",
+        "checkout_verified": true
+      }
+    ],
+    "warning_and_sanitizer_error_markers": 0
+  },
+  "sdk": {
+    "version": "6.1.1",
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "compiler": "GNU 15.2.0",
+    "effective_standard": "gnu++23",
+    "libc": "Picolibc"
+  },
+  "result": {
+    "elf_bytes": 5012968,
+    "elf_sha256": "64074c32a2cc5d677db63c0fd4221f202c041d9f9aef1cea302e5b82ce45bc21",
+    "first_party": {
+      "candidate_target_link/main/advisory_fixture.cpp": "ec4da0608dba4e311e56ab4d1941c043501700b94949a528769b2b4e48402ba2",
+      "candidate_target_link/main/entry.cpp": "5a0350e6e43f4e78540703dbfb203039c040552f239d838c32b5be36fb441d77",
+      "software_candidate/components/thm_http/http_response_reader.cpp": "fae920556c6169764a2f1f6575a24e71035fc8dfa284906ba1221b53cc818b64",
+      "software_candidate/components/thm_modes/modes_advisory_reader.cpp": "c654ca1335029bbb4db8a56983bdee1698af4480fa3a44506d3a0a19c1db28c7",
+      "software_candidate/components/thm_mqtt/mqtt_message_reader.cpp": "a8848a28745ebe6a52ea2a5f59812850e13cb9f03e87e0563104f8ea1b9fa2e0",
+      "software_candidate/components/thm_printer_bambu/bambu_report_observation.cpp": "b08e30fa7890919e1550f2ce68a651eb4c3bd867bc3b7c68b087194e0969bea9",
+      "software_candidate/components/thm_printer_klipper/moonraker_observation.cpp": "b27a14d900f45281d32feb101df8908303214d61fb778f1b9d862e2755738b03",
+      "software_candidate/components/thm_printer_prusa/prusalink_observation.cpp": "a5254125658e9d195e97e6c536082b389e14315737423e56a2cab229230affd6",
+      "software_candidate/components/thm_printer_snapmaker/snapmaker_status_observation.cpp": "ed4a70d348bae6a91a51784f96c6ea3dfc33f7ebc5845e05685158f2d7f52943",
+      "software_candidate/components/thm_websocket/websocket_message_reader.cpp": "dbf5c458526d69c0eceef43d2f294fd9d6e8e36d2980914ddcb97b285d86ef5a",
+      "software_candidate/components/thm_wifi/network_status_owner.cpp": "1e645aea27b3fb1e37a1aae97235ca08dc1960c059c8f779a361ccccd547760b"
+    },
+    "libc": "Picolibc",
+    "map_sha256": "40ed05fbdc2165a1265d6d5dab3ec6d311d277f6cac70dc07aa2a2d860da2e22",
+    "passed": true,
+    "physical_operation_authorized": false,
+    "product_link_accepted": false,
+    "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY",
+    "sdk_source_count": 456,
+    "sdkconfig_sha256": "a58283f5ede4864b1163db996a4165de0bdf5af04a023b3ce46890e8864863c5",
+    "target": "esp32c3"
+  },
+  "software_inventory": {
+    "total": 25,
+    "closed_ids": [
+      "BIND-38",
+      "BIND-36",
+      "BIND-37",
+      "BIND-39",
+      "BIND-60",
+      "BIND-61",
+      "BIND-62",
+      "BIND-20",
+      "BIND-28",
+      "BIND-23",
+      "BIND-25",
+      "BIND-27",
+      "BIND-26",
+      "BIND-33",
+      "BIND-35",
+      "BIND-32",
+      "BIND-34",
+      "BIND-30",
+      "BIND-58",
+      "BIND-31",
+      "BIND-59",
+      "BIND-29",
+      "BIND-57",
+      "BIND-24",
+      "BIND-14"
+    ],
+    "closed": 25,
+    "remaining": 0
+  },
+  "inventory_reconciliation": {
+    "historical_original_inventory": 249,
+    "formal_independent_pending": 249,
+    "historical_partial_evidence_gaps": 41,
+    "stable_product_backlog": 342,
+    "product_tasks_closed": 0,
+    "active_p0_work_items": 4,
+    "manifest_original_p0_rows": 5,
+    "scope": "Separate metrics; historical records preserved, no product or independent closure."
+  },
+  "next_actions": [
+    {
+      "id": "INT-344-A",
+      "status": "DONE",
+      "action": "Exact native and ESP32-C3 link logs verified; no target execution."
+    },
+    {
+      "id": "INT-344-B",
+      "status": "OPEN",
+      "action": "Continue non-actuating SDK/API/transport integration before device qualification."
+    },
+    {
+      "id": "INT-344-C",
+      "status": "OPEN",
+      "action": "Before Snapmaker outbound HTTP, correct unused inherited snapmaker_status_query constant against admitted legacy protocol; preserve historical receipts and reverify changed source."
+    }
+  ],
+  "limitations": [
+    "ELF length includes non-loadable/debug sections; not Flash footprint. Link-only, no target execution, resource high-water measurement, product link, live Wi-Fi, credentials, vendor endpoint, GPIO or physical admission."
+  ],
+  "full_product_admission": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
