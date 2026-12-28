@@ -19,6 +19,7 @@ struct SdkStationApplicationConfig {
     candidate::WifiSetupApproval approval{};
     candidate::NetworkTick maximum_setup_duration{},maximum_trial_age{};
     OtaTargetInspectionPort ota_target{}; // borrowed, outlives root
+    WifiStoredCredentialSource stored_credentials{}; // optional trusted local key authority
 };
 class SdkStationApplication final {
     SdkStationLifecycle& lifecycle_;

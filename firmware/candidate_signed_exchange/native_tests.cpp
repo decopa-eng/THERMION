@@ -4705,8 +4705,17 @@ void application_nvs_wifi_tests(){
              }});
         NvsWifiProfileBackend backend(trial.port());
         check(backend.open_existing(true),"local input real profile backend");
+        struct KeyAuthority {SealedWifiCredentialKey key{1};unsigned calls{};bool deny{};};
+        KeyAuthority key_authority;
+        const WifiStoredCredentialSource stored{17,&key_authority,[](void* p,std::uint64_t domain,
+            WifiProfileRecord selected,NetworkTick deadline,SealedWifiCredentialKey& output) noexcept{
+            auto& a=*static_cast<KeyAuthority*>(p);++a.calls;
+            output=a.key; // even a denying provider can fill its output
+            const auto now=platform_monotonic_tick();
+            return !a.deny&&domain==17&&selected==WifiProfileRecord{1,10}&&now&&*now<deadline;
+        }};
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},
-            {backend.backend(),f.approval(),events.port(),5000000,1000000,&slot});
+            {backend.backend(),f.approval(),events.port(),5000000,1000000,&slot,kind==2?stored:WifiStoredCredentialSource{}});
         constexpr std::array<std::uint8_t,2> ssid{'T','H'};
         constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
         const auto before=platform_monotonic_tick();if(!before)std::abort();
@@ -4721,7 +4730,7 @@ void application_nvs_wifi_tests(){
         if(kind==2){
             // Synthetic key and credential fixture only; no product secret.
             SealedWifiNvsTestStore sealed;
-            SealedWifiCredentialKey test_key{1},wrong_key{2};
+            SealedWifiCredentialKey test_key{1};
             const auto header=sealed_wifi_header(17,{1,10});
             std::copy(header.begin(),header.end(),sealed.record.begin());
             sealed.record[32]=1;
@@ -4734,25 +4743,43 @@ void application_nvs_wifi_tests(){
                 sealed.record.data()+32,test_key.data())!=0||length!=114)std::abort();
             sodium_memzero(plain.data(),plain.size());
             sealed_wifi_nvs_test_store=&sealed;
-            check(app.begin_stored_wifi_restore(1,1,10,5000000,17,test_key,false)==W::refused&&
-                  !sealed.opens&&!f.starts,"stored credential requires explicit local approval");
-            check(app.begin_stored_wifi_restore(1,1,10,5000000,18,test_key,true)==W::refused&&
-                  app.begin_stored_wifi_restore(1,2,10,5000000,17,test_key,true)==W::refused&&
-                  app.begin_stored_wifi_restore(1,1,10,5000000,17,wrong_key,true)==W::refused&&!f.starts,
-                  "sealed credential bound to domain, generation and key");
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,false)==W::refused&&
+                  !key_authority.calls&&!sealed.opens&&!f.starts,"stored credential requires explicit local approval");
+            key_authority.deny=true;
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&
+                  key_authority.calls==1&&!sealed.opens&&!f.starts,"key authority refusal before NVS or radio");
+            key_authority.deny=false;
+            check(app.begin_stored_wifi_restore(1,2,10,5000000,true)==W::refused&&
+                  app.begin_stored_wifi_restore(1,1,11,5000000,true)==W::refused&&!sealed.opens&&!f.starts,
+                  "key authority bound to exact selected generation and profile");
+            key_authority.key={};
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!sealed.opens&&!f.starts,
+                  "zero key refused before storage");
+            key_authority.key={2};
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!f.starts,
+                  "wrong key refused");
+            key_authority.key=test_key;
+            sealed.record[15]^=1;
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!f.starts,
+                  "foreign device-domain ciphertext refused");
+            sealed.record[15]^=1;
             sealed.short_read=true;
-            check(app.begin_stored_wifi_restore(1,1,10,5000000,17,test_key,true)==W::refused&&!f.starts,
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!f.starts,
                   "short encrypted record refused");
             sealed.short_read=false;sealed.record.back()^=1;
-            check(app.begin_stored_wifi_restore(1,1,10,5000000,17,test_key,true)==W::refused&&!f.starts,
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!f.starts,
                   "tampered authentication tag refused");
             sealed.record.back()^=1;
-            started=app.begin_stored_wifi_restore(1,1,10,5000000,17,test_key,true);
+            started=app.begin_stored_wifi_restore(1,1,10,5000000,true);
             check(!sealed.live&&sealed.opens==sealed.closes&&!f.storage.writes,
                   "existing encrypted record read-only, closed before trial completion");
             sealed_wifi_nvs_test_store=nullptr;
-        }else started=restore?app.begin_local_wifi_restore(1,1,selected,5000000,ssid,password,true):
-            app.begin_local_wifi_setup(1,1,selected,5000000,ssid,password,true);
+        }else{
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!key_authority.calls&&!f.starts,
+                  "unconfigured key source cannot restore stored credentials");
+            started=restore?app.begin_local_wifi_restore(1,1,selected,5000000,ssid,password,true):
+                app.begin_local_wifi_setup(1,1,selected,5000000,ssid,password,true);
+        }
         check(started==W::testing&&f.starts==1&&f.storage.writes==0&&!app.select_printer(events.port(),config),
               "explicit local input reaches real driver once without durable write");
         StationCredentials out{};const auto port=slot.port();

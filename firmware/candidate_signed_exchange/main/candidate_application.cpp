@@ -34,9 +34,10 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     image_verifier_(image_policy,{this,[](void* p) noexcept {
         return static_cast<CandidateApplication*>(p)->image_view_;
     }}),ota_target_(ota_target),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration,wifi.maximum_trial_age),wifi_network_(wifi.network),wifi_credentials_(wifi.local_credentials),
+    wifi_stored_credentials_(wifi.stored_credentials),
     wifi_configured_(wifi.backend.context||wifi.backend.read||wifi.backend.stage||wifi.backend.trial||
         wifi.backend.commit||wifi.backend.abort||wifi.approval.context||wifi.approval.check||
-        wifi.network.context||wifi.network.read||wifi.maximum_duration||wifi.maximum_trial_age||wifi.local_credentials){}
+        wifi.network.context||wifi.network.read||wifi.maximum_duration||wifi.maximum_trial_age||wifi.local_credentials||!wifi.stored_credentials.empty()){}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
@@ -347,18 +348,27 @@ WifiSetupResult CandidateApplication::begin_wifi_raw(std::uint64_t sequence,
 }
 WifiSetupResult CandidateApplication::begin_stored_wifi_restore(std::uint64_t sequence,
     std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,
-    std::uint64_t domain,std::array<std::uint8_t,32> const& key,bool approval) noexcept {
+    bool approval) noexcept {
     using R=WifiSetupResult;
     if(!wifi_setup_allowed(approval)||!wifi_credentials_||!sequence||!expected_generation||!profile||
-       !duration||!domain)return R::refused;
+       !duration||!wifi_stored_credentials_.configured())return R::refused;
     Busy busy(busy_);
     const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
     if(!deadline)return R::refused;
     StationCredentials secret{};
     struct Wipe{StationCredentials& value;~Wipe(){sodium_memzero(&value,sizeof(value));}} wipe{secret};
-    if(!read_sealed_wifi_credentials(domain,{expected_generation,profile},key,secret))return R::refused;
+    const WifiProfileRecord selected{expected_generation,profile};
+    const auto domain=wifi_stored_credentials_.domain;
+    SealedWifiCredentialKey key{};
+    struct WipeKey{SealedWifiCredentialKey& value;~WipeKey(){sodium_memzero(value.data(),value.size());}} wipe_key{key};
+    if(!wifi_stored_credentials_.resolve(wifi_stored_credentials_.context,domain,selected,*deadline,key)||
+       std::all_of(key.begin(),key.end(),[](auto b){return b==0;}))return R::refused;
+    const auto resolved=platform_monotonic_tick();
+    if(!platform_within_deadline(resolved,*start,*deadline)||
+       !read_sealed_wifi_credentials(domain,selected,key,secret))return R::refused;
+    sodium_memzero(key.data(),key.size());
     const auto now=platform_monotonic_tick();
-    if(!platform_within_deadline(now,*start,*deadline))return R::refused;
+    if(!platform_within_deadline(now,*resolved,*deadline))return R::refused;
     const auto ttl=std::min<NetworkTick>(*deadline-*now,60000000);
     if(!wifi_credentials_->provision(profile,{secret.ssid.data(),secret.ssid_size},
         {secret.password.data(),secret.password_size},ttl,true))return R::refused;

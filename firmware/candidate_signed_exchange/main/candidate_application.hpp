@@ -45,6 +45,18 @@ struct CandidateMaintenanceView {
     bool ota_target_compatible{}; // diagnostic only; not maintenance admission
 };
 class StationCredentialSlot;
+// Borrowed local key authority, fixed at application construction. It must
+// authenticate the device domain and exact selected durable profile before
+// releasing a scoped key and retain authorization through the bounded call.
+// No key is returned to an application caller or retained by this root.
+struct WifiStoredCredentialSource {
+    std::uint64_t domain{};
+    void* context{};
+    bool (*resolve)(void*,std::uint64_t,candidate::WifiProfileRecord,
+        candidate::NetworkTick,std::array<std::uint8_t,32>&) noexcept{};
+    [[nodiscard]] constexpr bool configured() const noexcept{return domain&&context&&resolve;}
+    [[nodiscard]] constexpr bool empty() const noexcept{return !domain&&!context&&!resolve;}
+};
 // Borrowed profile transaction providers and optional local volatile
 // credential input. All providers outlive the root, share one monotonic
 // epoch and serialized owner. No implicit SDK setup or network ingress.
@@ -57,6 +69,7 @@ struct CandidateWifiSetup {
     candidate::NetworkTick maximum_duration{};
     candidate::NetworkTick maximum_trial_age{}; // zero retains exact-tick policy
     StationCredentialSlot* local_credentials{};
+    WifiStoredCredentialSource stored_credentials{};
 };
 class CandidateApplication final {
     thm::MockSensor sensor_;
@@ -85,6 +98,7 @@ class CandidateApplication final {
     candidate::WifiSetupOwner wifi_setup_;
     const candidate::NetworkStatusPort wifi_network_;
     StationCredentialSlot* const wifi_credentials_;
+    const WifiStoredCredentialSource wifi_stored_credentials_;
     const bool wifi_configured_;
     candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
     std::uint64_t wifi_sequence_{};
@@ -171,11 +185,11 @@ public:
     [[nodiscard]] candidate::WifiSetupResult begin_local_wifi_restore(std::uint64_t sequence,
         std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,
         std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool local_approval) noexcept;
-    // Existing encrypted record, exact local domain/profile/generation and
-    // separately supplied trusted key. No automatic credential retrieval.
+    // Existing encrypted record and construction-bound local key source.
+    // The caller cannot substitute a device domain or raw key.
     [[nodiscard]] candidate::WifiSetupResult begin_stored_wifi_restore(std::uint64_t sequence,
         std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,
-        std::uint64_t domain,std::array<std::uint8_t,32> const& key,bool local_approval) noexcept;
+        bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult confirm_wifi_setup(std::uint64_t sequence,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult poll_wifi_setup() noexcept;
     [[nodiscard]] candidate::WifiSetupResult cancel_wifi_setup(std::uint64_t sequence) noexcept;

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "revision": 497,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "1435f0b424b18414014078c050cc90d53eea6a6a",
+  "change": "Remove caller-supplied raw restore key/domain from candidate application API. Immutable optional local key authority at composition, exact domain and selected profile, bounded deadline, zero-key denial before NVS, explicit local approval, immediate key wipe after decrypt and on all exits. SDK composition rejects partial configuration. Existing write authority and encrypted wire format unchanged.",
+  "tests": "Extend integrated stored restore fixture: missing authority, explicit denial even with filled output, wrong generation/profile, zero key, wrong key and foreign ciphertext; existing exact success and tamper tests. Native and target CI.",
+  "limitations": [
+    "Actual hardware-backed key release and secure root-of-trust provisioning are not implemented; configured provider is a trusted external contract. Writer remains standalone maintenance adapter. No automatic reconnect, device operation or physical acceptance. Rev496 native ON/OFF pass; target pending at inspection. Rev497 exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
