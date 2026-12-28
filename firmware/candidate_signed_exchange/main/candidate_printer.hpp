@@ -9,7 +9,7 @@ namespace thm::qualification {
 // One selected read-only provider per application lifetime. In-place
 // variant storage: no simultaneous provider objects, heap or fallback.
 // Borrowed network owner outlives this instance. Serialized caller;
-// no discovery, socket creation, printer commands or thermal authority.
+// no discovery, external socket connection, printer commands or thermal authority.
 class CandidatePrinter final {
     std::variant<std::monostate,candidate::BambuReportOwner,candidate::MoonrakerOwner,
         candidate::PrusaLinkOwner,candidate::SnapmakerStatusOwner> owner_{};

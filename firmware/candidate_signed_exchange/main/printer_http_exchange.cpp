@@ -54,7 +54,7 @@ bool PrinterHttpExchange::live(std::optional<NetworkTick> now) noexcept {
     return true;
 }
 void PrinterHttpExchange::cancel() noexcept {
-    attempted_=true;connector_.reset();stream_.reset();complete_=false;payload_={};
+    attempted_=true;transport_.emplace<std::monostate>();complete_=false;payload_={};
     sodium_memzero(request_.data(),request_.size());length_=sent_=0;
 }
 bool PrinterHttpExchange::begin(OwnedStream&& incoming,ReadOnlyQuery query,SessionToken token,
@@ -80,13 +80,14 @@ bool PrinterHttpExchange::begin_path(OwnedStream&& incoming,std::string_view pat
     NetworkTick deadline,std::optional<NetworkTick> now,std::uint16_t local_port) noexcept {
     if(attempted_)return false;
     attempted_=true;
-    if(!local_port)stream_.emplace(static_cast<OwnedStream&&>(incoming));
+    if(!local_port)transport_.emplace<OwnedStream>(static_cast<OwnedStream&&>(incoming));
+    const auto* stream=std::get_if<OwnedStream>(&transport_);
     payload_.token=token;deadline_=deadline;
-    if((local_port?incoming.valid():!stream_->valid())||token.lane!=TransportLane::http||!token.network.link||!token.network.address||
+    if((local_port?incoming.valid():(!stream||!stream->valid()))||token.lane!=TransportLane::http||!token.network.link||!token.network.address||
        !token.session||!token.operation||!now||deadline<=*now||deadline-*now>1000000||!live(now)){
         cancel();return false;
     }
-    const auto port=local_port?std::optional<unsigned>{local_port}:peer_port(stream_->fd_);
+    const auto port=local_port?std::optional<unsigned>{local_port}:peer_port(stream->fd_);
     if(!port){cancel();return false;}
     auto append=[&](std::string_view s) noexcept {
         if(s.size()>request_.size()-length_)return false;
@@ -104,37 +105,40 @@ bool PrinterHttpExchange::begin_path(OwnedStream&& incoming,std::string_view pat
     if(local_port){
         const auto fresh=fresh_tick();
         if(!platform_within_deadline(fresh,last_,deadline_)){cancel();return false;}
-        connector_.emplace();
-        if(!connector_->begin(local_port,deadline_,fresh)){cancel();return false;}
+        auto& connector=transport_.emplace<LoopbackConnector>();
+        if(!connector.begin(local_port,deadline_,fresh)){cancel();return false;}
         last_=*fresh;
     }
     return true;
 }
 PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) noexcept {
     using P=PrinterHttpProgress;
-    if(!attempted_||(!connector_&&!stream_&&!complete_))return P::refused;
+    if(!attempted_||(std::holds_alternative<std::monostate>(transport_)&&!complete_))return P::refused;
     if(!live(now)){cancel();return P::refused;}
     if(complete_)return P::delivered;
-    if(connector_){
-        const auto result=connector_->step(last_);
+    if(auto* connector=std::get_if<LoopbackConnector>(&transport_)){
+        const auto result=connector->step(last_);
         if(result==LoopbackConnectProgress::pending)return P::pending;
         if(result!=LoopbackConnectProgress::connected){cancel();return P::refused;}
         const auto fresh=fresh_tick();
         if(!platform_within_deadline(fresh,last_,deadline_)){cancel();return P::refused;}
-        auto connected=connector_->take(fresh);
+        auto connected=connector->take(fresh);
         if(!connected){cancel();return P::refused;}
-        stream_.emplace(static_cast<OwnedStream&&>(*connected));
-        connector_.reset();last_=*fresh;
+        // take relinquishes the descriptor before destroying the connector.
+        transport_.emplace<OwnedStream>(static_cast<OwnedStream&&>(*connected));
+        last_=*fresh;
         // Next step rechecks the live network before any HTTP bytes.
         return P::pending;
     }
+    auto* stream=std::get_if<OwnedStream>(&transport_);
+    if(!stream||!stream->valid()){cancel();return P::refused;}
     if(sent_<length_){
 #ifdef ESP_PLATFORM
         constexpr int flags=MSG_DONTWAIT;
 #else
         constexpr int flags=MSG_DONTWAIT|MSG_NOSIGNAL;
 #endif
-        const auto n=send(stream_->fd_,request_.data()+sent_,length_-sent_,flags);
+        const auto n=send(stream->fd_,request_.data()+sent_,length_-sent_,flags);
         if(n<0&&pending_error())return P::pending;
         if(n<=0||static_cast<std::size_t>(n)>length_-sent_){cancel();return P::refused;}
         sent_+=static_cast<std::size_t>(n);
@@ -145,11 +149,11 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
     std::uint8_t extra{};
     auto* dst=payload_.size==payload_.bytes.size()?&extra:payload_.bytes.data()+payload_.size;
     const auto capacity=payload_.size==payload_.bytes.size()?std::size_t{1}:payload_.bytes.size()-payload_.size;
-    const auto n=recv(stream_->fd_,dst,capacity,MSG_DONTWAIT);
+    const auto n=recv(stream->fd_,dst,capacity,MSG_DONTWAIT);
     if(n<0&&pending_error())return P::pending;
     if(n<0||static_cast<std::size_t>(n)>payload_.bytes.size()-payload_.size){cancel();return P::refused;}
     if(n>0){payload_.size+=static_cast<std::size_t>(n);return P::pending;}
-    stream_.reset();
+    transport_.emplace<std::monostate>();
     if(!parse_http_response(payload_)){cancel();return P::refused;}
     complete_=true;return P::delivered;
 }

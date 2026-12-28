@@ -1,6 +1,7 @@
 #pragma once
 #include "challenge_tcp.hpp"
 #include "thm/loopback_http_get.hpp"
+#include <variant>
 namespace thm::qualification {
 enum class PrinterHttpProgress : std::uint8_t { refused, pending, delivered };
 // One bounded read-only IPv4 loopback exchange. Caller transfers exclusive
@@ -9,8 +10,15 @@ enum class PrinterHttpProgress : std::uint8_t { refused, pending, delivered };
 // and partial I/O share one absolute deadline. No automatic retry.
 class PrinterHttpExchange final {
     candidate::NetworkStatusPort network_;
-    std::optional<OwnedStream> stream_{};
-    std::optional<LoopbackConnector> connector_{};
+    // The connecting and connected phases are mutually exclusive.
+    // Keep exactly one owner in place, with no extra heap or descriptor alias.
+    using Transport=std::variant<std::monostate,OwnedStream,LoopbackConnector>;
+    struct PreviousTransportStorage {
+        std::optional<OwnedStream> stream;
+        std::optional<LoopbackConnector> connector;
+    };
+    static_assert(sizeof(Transport)<sizeof(PreviousTransportStorage));
+    Transport transport_{};
     candidate::SessionPayload payload_{};
     std::array<char,192> request_{};
     std::size_t length_{},sent_{};
@@ -26,6 +34,9 @@ class PrinterHttpExchange final {
         candidate::NetworkTick,std::optional<candidate::NetworkTick>,std::uint16_t local_port=0) noexcept;
 public:
     explicit PrinterHttpExchange(candidate::NetworkStatusPort network) noexcept:network_(network){}
+    // Compile-time same-ABI storage evidence, not runtime RAM measurement.
+    static constexpr std::size_t transport_storage_bytes=sizeof(Transport);
+    static constexpr std::size_t previous_transport_storage_bytes=sizeof(PreviousTransportStorage);
 #ifdef THERMION_TEST_NVS
     // Deterministic native fault clock. Target always uses platform time.
     PrinterHttpExchange(candidate::NetworkStatusPort network,void* context,

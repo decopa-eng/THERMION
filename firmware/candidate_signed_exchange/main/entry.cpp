@@ -349,5 +349,16 @@ static const std::uint32_t thm_layout_evidence[]{
     sizeof(thm::qualification::PeerProvisionOwner),
     sizeof(thm::qualification::layout_evidence::PreviousProvisionOwnerLayout),
 };
+// Same compiler/ABI storage comparison for the Rev513 transport fields.
+// This section is extracted from the object, never retained in the image.
+[[gnu::used,gnu::section(".thm_printer_layout")]]
+static const std::uint32_t thm_printer_layout[]{
+    0x54484d50U,1U,
+    thm::qualification::PrinterHttpExchange::transport_storage_bytes,
+    thm::qualification::PrinterHttpExchange::previous_transport_storage_bytes,
+    sizeof(thm::qualification::PrinterHttpExchange),
+    sizeof(thm::qualification::CandidatePrinter),
+    sizeof(thm::qualification::CandidateApplication)
+};
 extern "C" void app_main(){if(exchange_fixture()!=0)std::abort();}
 #endif

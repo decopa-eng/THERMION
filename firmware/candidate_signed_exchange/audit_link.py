@@ -57,13 +57,24 @@ for line in size.splitlines():
     m=re.match(r"^\s*(\.[\w.]+)\s+(\d+)\s+\d+\s*$",line)
     if m:sections[m[1]]=int(m[2])
 assert sections
-assert ".thm_layout_evidence" not in sections, "layout instrumentation leaked into linked ELF"
+assert ".thm_layout_evidence" not in sections and ".thm_printer_layout" not in sections, "layout instrumentation leaked into linked ELF"
 assert layout_object is not None
 with tempfile.TemporaryDirectory() as tmp:
     raw=pathlib.Path(tmp)/"layout.bin"
     copied=pathlib.Path(tmp)/"entry.copy.o"
     subprocess.run(["riscv32-esp-elf-objcopy","--dump-section",f".thm_layout_evidence={raw}",str(layout_object),str(copied)],check=True)
     layouts=parse_layout_evidence(raw.read_bytes())
+    # Read the actual target object, never a host sizeof estimate.
+    import struct
+    printer_raw=pathlib.Path(tmp)/"printer-layout.bin"
+    printer_copy=pathlib.Path(tmp)/"printer-entry.copy.o"
+    subprocess.run(["riscv32-esp-elf-objcopy","--dump-section",f".thm_printer_layout={printer_raw}",str(layout_object),str(printer_copy)],check=True)
+    magic,version,current,previous,exchange,owner,application=struct.unpack("<7I",printer_raw.read_bytes())
+    assert magic==0x54484d50 and version==1 and 0<current<previous<=exchange<=owner<=application
+    printer_layout={"scope":"SAME_ABI_OBJECT_STORAGE_ONLY","transport_bytes":current,"previous_transport_bytes":previous,
+                    "transport_savings_bytes":previous-current,"exchange_bytes":exchange,"printer_owner_bytes":owner,
+                    "application_bytes":application,"runtime_executed":False}
+    print("THERMION_SIGNED_EXCHANGE_PRINTER_LAYOUT "+json.dumps(printer_layout,sort_keys=True))
 layouts["object_sha256"]=digest(layout_object)
 print("THERMION_SIGNED_EXCHANGE_TARGET_LAYOUT "+json.dumps(layouts,sort_keys=True))
 print("THERMION_SIGNED_EXCHANGE_TARGET_LINK "+json.dumps({"scope":"ISOLATED_SIGNED_EXCHANGE_LINK_ONLY","component_version":dep["version"],"component_hash":dep["component_hash"],"dependency_lock_sha256":digest(root/"dependencies.lock"),"component_tree_sha256":tree_hash,"component_files":len(inventory),"license_hashes":license_files,"first_party":found,"shared_header_sha256":shared_headers,"update_simulator_header_sha256":digest(root.parent/"software_candidate/components/thm_update/include/thm/simulated_update_executor.hpp"),"dependency_units":external,"sdk_units":sdk_count,"elf_sha256":digest(elf),"elf_bytes":elf.stat().st_size,"section_bytes":sections,"runtime_executed":False,"authentication_admitted":False,"physical_operation_authorized":False},sort_keys=True))
