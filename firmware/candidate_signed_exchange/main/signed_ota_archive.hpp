@@ -258,7 +258,7 @@ public:
         BootConfirmationAuthority authority,candidate::Tick duration,bool approval) noexcept {
         return import_wire(expected,proof,authority,duration,approval);
     }
-    [[nodiscard]] ManifestCommit import_wire(std::span<std::uint8_t const> expected,
+    [[nodiscard]] [[gnu::noinline]] ManifestCommit import_wire(std::span<std::uint8_t const> expected,
         std::span<std::uint8_t const> proof,BootConfirmationAuthority authority,
         candidate::Tick duration,bool approval) noexcept {
         if(!trust_configured_||busy_)return ManifestCommit::refused;
@@ -267,9 +267,9 @@ public:
     }
     // Shared configured trust and fresh durable proof; no raw authority
     // injection into the actual SDK retirement backend.
-    [[nodiscard]] BootRetirementResult retire(BootConfirmationAuthority authority,
+    [[nodiscard]] [[gnu::noinline]] BootRetirementResult retire(BootConfirmationAuthority authority,
         candidate::Tick duration,bool approval) noexcept {
-        if(busy_)return BootRetirementResult::refused;
+        if(busy_||!trust_configured_||!approval)return BootRetirementResult::refused;
         Guard guard(busy_);
         return boot_.retire(domain_,key_,authority,duration,approval);
     }

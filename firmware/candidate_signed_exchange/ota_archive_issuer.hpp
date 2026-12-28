@@ -68,6 +68,12 @@ public:
         const auto signature=backend_.sign(backend_.context,message);
         if(!signature||!now()||sodium_init()<0||
            crypto_sign_verify_detached(signature->data(),message.data(),message.size(),key_.data())!=0||
+           backend_.read(backend_.context,message)!=message)return {S::unknown,{}};
+        // Signing may block or revoke admission. Do not publish a proof
+        // unless the same independent history authority still agrees,
+        // and the archive remains intact after that final callback.
+        const auto final=now();
+        if(!final||!backend_.authorize(backend_.context,message,*final)||!now()||
            backend_.read(backend_.context,message)!=message||!now())return {S::unknown,{}};
         OtaArchiveProof proof{};
         std::size_t pos=0;

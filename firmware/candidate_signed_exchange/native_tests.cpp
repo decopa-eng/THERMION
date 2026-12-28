@@ -3931,11 +3931,37 @@ void manifest_writer_tests(){
                           (case_id!=10||cache.archive_proof==proof)&&
                           writer.import_wire(expected,incoming,observation,authority,1000000,true)==ManifestCommit::refused,
                           "authenticated existing cache import compare, reopen, admission and no retry");
+                    if(case_id==0){
+                        // Just-imported NVS proof through the real verifier
+                        // and generic retirement owner; boot/health doubles
+                        // do not authorize actual SDK mutation.
+                        struct CachedRetirement {
+                            BootConfirmationSample sample;
+                            unsigned writes{};
+                        } f{sample};
+                        NvsOtaArchiveSource source;
+                        SignedOtaArchive archive(17,key,source.port(),{&f,
+                            [](void*,BootConfirmationSample const&,Tick) noexcept{return true;}});
+                        const auto backend=BootConfirmationBackend{&f,
+                            [](void* p,Tick) noexcept{
+                                return std::optional{static_cast<CachedRetirement*>(p)->sample};
+                            },nullptr,[](void*) noexcept -> std::optional<Tick>{return 1;},
+                            [](void* p,BootConfirmationSample const&,Tick,Tick) noexcept{
+                                ++static_cast<CachedRetirement*>(p)->writes;return ManifestCommit::committed;
+                            }};
+                        BootConfirmationOwner retirement(backend);
+                        check(retirement.retire(archive.port(),10,true)==BootRetirementResult::retired&&
+                              f.writes==1,"imported NVS proof permits exact qualified retirement");
+                        if(cache.archive_proof)cache.archive_proof->back()^=1;
+                        BootConfirmationOwner denied(backend);
+                        check(denied.retire(archive.port(),10,true)==BootRetirementResult::refused&&
+                              f.writes==1,"modified cache cannot authorize retirement");
+                    }
                     manifest_nvs_test_store=nullptr;
                 }
             }
         }
-        for(unsigned kind=0;kind<13;++kind){
+        for(unsigned kind=0;kind<16;++kind){
             struct IssuerFixture {
                 unsigned kind{},auth{},writes{},reads{},signs{};
                 Tick now{1};
@@ -3944,7 +3970,11 @@ void manifest_writer_tests(){
             OtaArchiveIssuer issuer(17,key,{&x,
                 [](void* p,OtaArchiveMessage const&,Tick) noexcept{
                     auto& f=*static_cast<IssuerFixture*>(p);++f.auth;
-                    return f.kind!=3&&(f.kind!=7||f.auth==1);
+                    if(f.auth==3){
+                        if(f.kind==14)f.stored.reset();
+                        if(f.kind==15)f.now=11;
+                    }
+                    return f.kind!=3&&(f.kind!=7||f.auth==1)&&(f.kind!=13||f.auth<3);
                 },
                 [](void* p,OtaArchiveMessage const& m) noexcept{
                     auto& f=*static_cast<IssuerFixture*>(p);++f.writes;

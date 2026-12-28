@@ -26,5 +26,10 @@
   ],
   "physical_operation_authorized": false,
   "product_acceptance": false,
-  "independent_acceptance": false
+  "independent_acceptance": false,
+  "final_review": {
+    "input_commit": "adc22859247ab93ed56a514478def2f44306bf04",
+    "change": "Retain private SDK retirement boundary, require final external archive history admission after signing and final exact archive readback. Three focused late refusal/expiry/loss scenarios, actual imported NVS cache to existing signed retirement owner and tampered receipt refusal in three cases. Actual receiver methods audited in target link; no physical execution. Exact CI pending.",
+    "rebase_input": "f4892296ee1f3a873248ac7e9276705e2b4a461d"
+  }
 }
