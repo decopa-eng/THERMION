@@ -28,6 +28,12 @@ class NvsWifiProfileBackend final {
     std::optional<candidate::WifiSetupRequest> active_{};
     std::optional<candidate::WifiProfileRecord> previous_{};
     bool attempted_{},busy_{};
+#ifdef THERMION_TEST_NVS
+    void* test_clock_context_{};
+    std::optional<candidate::NetworkTick> (*test_clock_)(void*) noexcept{};
+#endif
+    [[nodiscard]] bool within_commit_deadline(std::optional<candidate::NetworkTick>& floor,
+        candidate::NetworkTick deadline) const noexcept;
     [[nodiscard]] static std::optional<candidate::WifiProfileRecord> read_raw(nvs_handle_t) noexcept;
     [[nodiscard]] std::optional<candidate::WifiProfileRecord> read() noexcept;
     [[nodiscard]] bool stage(candidate::WifiSetupRequest const&) noexcept;
@@ -37,6 +43,12 @@ class NvsWifiProfileBackend final {
     void close_raw() noexcept;
 public:
     explicit NvsWifiProfileBackend(WifiTrialDriver driver={}) noexcept:driver_(driver){}
+#ifdef THERMION_TEST_NVS
+    // Native deterministic clock only. The SDK always samples platform time.
+    NvsWifiProfileBackend(WifiTrialDriver driver,void* context,
+        std::optional<candidate::NetworkTick> (*clock)(void*) noexcept) noexcept:
+        driver_(driver),test_clock_context_(context),test_clock_(clock){}
+#endif
     ~NvsWifiProfileBackend();
     NvsWifiProfileBackend(NvsWifiProfileBackend const&)=delete;
     NvsWifiProfileBackend& operator=(NvsWifiProfileBackend const&)=delete;

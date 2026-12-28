@@ -1,4 +1,5 @@
 #include "nvs_wifi_profile.hpp"
+#include "platform_clock.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 #include <array>
 #include <limits>
@@ -96,6 +97,18 @@ std::optional<WifiTrialEvidence> NvsWifiProfileBackend::trial() noexcept {
     if(!result||result->request!=active_||read_raw(handle_)!=previous_)return {};
     return result;
 }
+bool NvsWifiProfileBackend::within_commit_deadline(std::optional<NetworkTick>& floor,NetworkTick deadline) const noexcept {
+#ifdef THERMION_TEST_NVS
+    // Existing synthetic transactions use explicit logical ticks. Only the
+    // injected clock lane exercises the actual platform deadline contract.
+    if(!test_clock_)return true;
+    const auto now=test_clock_(test_clock_context_);
+#else
+    const auto now=platform_monotonic_tick();
+#endif
+    if(!platform_within_deadline(now,floor.value_or(0),deadline))return false;
+    floor=now;return true;
+}
 bool NvsWifiProfileBackend::commit(WifiSetupRequest const& r,WifiProfileRecord old,WifiProfileRecord next) noexcept {
     if(busy_||!handle_||active_!=r||previous_!=old||
        (r.restore_existing?(old!=next||old.profile!=r.profile):
@@ -103,45 +116,35 @@ bool NvsWifiProfileBackend::commit(WifiSetupRequest const& r,WifiProfileRecord o
          next.generation!=old.generation+1||next.profile!=r.profile||
          old.profile==next.profile)))return false;
     Busy busy(busy_);
+    std::optional<NetworkTick> floor;
+    auto current=[&]() noexcept {return within_commit_deadline(floor,r.expiry);};
+    auto fail=[&]() noexcept {close_raw();return false;};
+    if(!current())return fail();
     if(read_raw(handle_)!=old)return false;
-    if(r.restore_existing){
-        // Fresh trial for an existing record: no flash write, no generation
-        // increment. Reopen the durable reference before releasing the trial.
-        close_raw();
-        nvs_handle_t ro{};
-        if(nvs_open_from_partition(partition,space,NVS_READONLY,&ro)!=ESP_OK||!ro)return false;
-        const auto durable=read_raw(ro);nvs_close(ro);
-        if(durable!=old)return false;
-        nvs_handle_t rw{};
-        if(nvs_open_from_partition(partition,space,NVS_READWRITE,&rw)!=ESP_OK||!rw)return false;
-        handle_=rw;
-        if(read_raw(handle_)!=old||!driver_.finish(driver_.context,r)){close_raw();return false;}
-        active_.reset();previous_.reset();return true;
+    if(!current())return fail();
+    if(!r.restore_existing){
+        const auto bytes=encode(next);
+        // nvs_set_blob may itself mutate flash. Expiry after any mutation
+        // is ambiguous, never permission to retry or compensate.
+        if(nvs_set_blob(handle_,key,bytes.data(),bytes.size())!=ESP_OK||!current()||
+           nvs_commit(handle_)!=ESP_OK||!current()||read_raw(handle_)!=next)return fail();
     }
-    const auto bytes=encode(next);
-    if(nvs_set_blob(handle_,key,bytes.data(),bytes.size())!=ESP_OK||
-       nvs_commit(handle_)!=ESP_OK||read_raw(handle_)!=next){
-        // Preserve active identity for exactly one trial cleanup, but no
-        // further NVS access after an ambiguous write.
-        close_raw();return false;
-    }
-    // Independently reopen after commit before finalizing the live trial.
-    // Restore the original RW ownership only after exact RO and RW checks.
+    // Restore and change share the exact durable readback. Restore never
+    // writes flash or advances generation.
     close_raw();
-    nvs_handle_t ro{};
-    if(nvs_open_from_partition(partition,space,NVS_READONLY,&ro)!=ESP_OK||!ro)return false;
-    const auto durable=read_raw(ro);nvs_close(ro);
-    if(durable!=next)return false;
+    if(!current())return false;
+    const auto durable=read_existing();
+    if(durable!=next||!current())return false;
     nvs_handle_t rw{};
     if(nvs_open_from_partition(partition,space,NVS_READWRITE,&rw)!=ESP_OK||!rw)return false;
     handle_=rw;
-    if(read_raw(handle_)!=next){close_raw();return false;}
-    // Known durable new reference: never compensate or repeat the write.
-    // If finish is uncertain, preserve the exact trial identity for the
-    // owner's one abort/quiescence attempt, but close storage immediately.
-    // The driver's abort is not allowed to rewrite or restore this record.
-    if(!driver_.finish(driver_.context,r)){close_raw();return false;}
+    if(read_raw(handle_)!=next||!current())return fail();
+    // Retain exact active identity for one cleanup if finish fails.
+    if(!driver_.finish(driver_.context,r))return fail();
     active_.reset();previous_.reset();
+    // A successful finish cannot be undone by repeating driver cleanup.
+    // A late result is still unknown to the owner and grants no network.
+    if(!current())return fail();
     return true;
 }
 bool NvsWifiProfileBackend::abort(WifiSetupRequest const& r) noexcept {

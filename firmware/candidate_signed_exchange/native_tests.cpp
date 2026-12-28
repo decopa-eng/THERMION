@@ -4991,6 +4991,38 @@ void application_nvs_wifi_tests(){
               f.storage.writes==0&&!f.storage.live&&!backend.open_existing(true),
               "missing malformed or changed record cannot create or retry");
     }
+    for(unsigned kind=0;kind<7;++kind){
+        Fixture f;
+        struct Clock{Fixture* f;unsigned kind;};
+        Clock clock{&f,kind};
+        NvsWifiProfileBackend backend(f.driver(),&clock,[](void* p) noexcept -> std::optional<NetworkTick>{
+            auto& x=*static_cast<Clock*>(p);auto& f=*x.f;
+            if(x.kind==1)return 20;
+            if(x.kind==2&&f.storage.writes)return 20;
+            if(x.kind==3&&f.storage.commits)return 20;
+            if(x.kind==4&&f.storage.rw>1)return 20;
+            if(x.kind==5&&f.finishes)return {};
+            if(x.kind==6&&f.storage.writes)return 9;
+            return 10;
+        });
+        check(backend.open_existing(true),"profile deadline fixture");
+        WifiSetupOwner owner(backend.backend(),f.approval(),f.wifi.port(),20);
+        const bool restore=kind==4;
+        const WifiSetupRequest request{1,1,restore?10U:20U,20,restore};
+        check(owner.start(request,0)==W::testing&&f.active==request,"exact trial before deadline fault");
+        f.evidence=WifiTrialEvidence{request,{2,1},1};
+        check(f.wifi.submit({{2,1},1,1,LinkPhase::addressed},1)&&
+              owner.confirm(1,1)==(kind==0?W::committed:W::unknown)&&
+              owner.committed_identity().has_value()==(kind==0)&&
+              f.storage.writes==((kind==1||kind==4)?0U:1U)&&
+              f.storage.commits==((kind==0||kind==3||kind==5)?1U:0U)&&
+              f.finishes==((kind==0||kind==5)?1U:0U)&&
+              f.aborts==((kind==0||kind==5)?0U:1U)&&
+              (kind==0||!f.storage.live),
+              "profile commit deadline: no late mutation or live admission, exact cleanup");
+        if(kind!=0)check(owner.start({2,2,30,20},1)==W::unknown,
+              "deadline uncertainty terminal, no retry");
+    }
     for(unsigned kind=0;kind<6;++kind){
         Fixture f;NvsWifiProfileBackend backend(f.driver());
         check(backend.open_existing(true),"NVS transaction failure fixture");
