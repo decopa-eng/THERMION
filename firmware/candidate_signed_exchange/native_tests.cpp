@@ -19,6 +19,7 @@
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
+#include "sdk_boot_observation.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -3260,6 +3261,42 @@ void application_image_inspection_tests(){
     CandidateApplication missing({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
     check(!missing.inspect_update(image,true),"no default trusted key or image policy");
 }
+void boot_observation_binding_tests(){
+    using namespace thm::qualification;
+    BootPartitionObservation measured{BootSlot::a,0x10000,0x100000,{},BootValidation::confirmed,12,true};
+    measured.sdk_digest[0]=1;
+    BootEvidence e{{9,BootSlot::a,{}},12,BootValidation::confirmed,BootSecurity::verified,true};
+    e.running.digest[0]=2; // independent digest domain
+    BootAttestation grant{measured,e};
+    const BootAttestationPort authority{&grant,[](void* p,BootPartitionObservation const&) noexcept{
+        return std::optional{*static_cast<BootAttestation*>(p)};
+    }};
+    check(!bind_boot_observation(measured,{})&&bind_boot_observation(measured,authority)==e,
+          "SDK digest alone unavailable; exact independent manifest mapping admitted");
+    for(unsigned kind=0;kind<8;++kind){
+        grant={measured,e};
+        switch(kind){
+        case 0:grant.measured.sdk_digest[0]^=1;break;
+        case 1:grant.evidence.running.slot=BootSlot::b;break;
+        case 2:grant.evidence.running.generation=0;break;
+        case 3:grant.evidence.observed_at=11;break;
+        case 4:grant.evidence.security=BootSecurity::failed;break;
+        case 5:grant.measured.sdk_rollback_possible=false;break;
+        case 6:grant.evidence.running.digest={};break;
+        default:grant.evidence.validation=BootValidation::pending;break;
+        }
+        check(!bind_boot_observation(measured,authority),"contradictory mapping/rollback grant refused");
+    }
+    measured.sdk_validation=BootValidation::pending;measured.sdk_rollback_possible=false;
+    e.rollback_eligible=false;grant={measured,e};
+    check(!bind_boot_observation(measured,authority),"SDK pending cannot be promoted by attestation");
+    grant.evidence.validation=BootValidation::pending;
+    check(bind_boot_observation(measured,authority)==grant.evidence,"exact pending boot is not confirmed");
+    measured.sdk_validation=BootValidation::confirmed;grant={measured,e};
+    grant.evidence.validation=BootValidation::pending;grant.evidence.security=BootSecurity::unknown;
+    check(bind_boot_observation(measured,authority)==grant.evidence,
+          "SDK valid alone is not application health or trusted security");
+}
 void station_credential_slot_tests(){
     using namespace thm::qualification;
     constexpr std::array<std::uint8_t,2> ssid{'T','H'};
@@ -3876,6 +3913,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();boot_observation_binding_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

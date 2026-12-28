@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "revision": 462,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "0809bb2af40e74ce86bd9adb72d6536f28423452",
+  "task": "INT-344-B",
+  "change": "Read-only ESP-IDF running OTA slot, state, SDK app image digest and rollback possibility observation. Reject factory/unsupported slots, unstable state, missing time, failed/late sampling. Keep SDK digest domain distinct from signed manifest complete-byte digest; exact separate trusted boot attestation required to publish BootEvidence, and SDK valid cannot substitute for independent application health. Existing BootEvidenceOwner consumes exact completed sample tick, never restamped. No flash write, OTA select, confirm or reboot.",
+  "verified_rev460": {
+    "commit": "612d9a52dee744b9d28e286730adf28809347a7a",
+    "run_id": 52224572830,
+    "native_checks": 7338,
+    "simulator_checks": 136,
+    "parser_tests": 14,
+    "first_party_units": 74,
+    "elf_sha256": "d133e6b4a1b4c2569f4dec76c4b0ea3990f5ddf36038ce72c0c56de416b46e2b"
+  },
+  "previous_ci": {
+    "commit": "0809bb2af40e74ce86bd9adb72d6536f28423452",
+    "root_run": 52224916423,
+    "jobs": [
+      {
+        "id": 161499190396,
+        "name": "isolated-link",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161499190754,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161499190865,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "config_status_run": 52224916435,
+    "config_status_jobs": [
+      {
+        "id": 161499190182,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161499190572,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "tests": "Existing native binding tests for absent authority, exact independent digest mapping, wrong slot/gen/tick, digest contradiction, rollback contradiction, pending and SDK valid without health. Target links real SDK APIs and denied sample fixture only.",
+  "references": [
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html",
+    "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/storage/partition.html"
+  ],
+  "limitations": [
+    "Actual trusted boot epoch, manifest digest mapping, application self-test and security attestation source remain external. SDK sample only valid at original observation tick; no claim of atomic snapshot absent exclusive metadata owner. SDK operations may block; elapsed limit rejects late result, cannot preempt SDK. No actual rollback, physical operation or product acceptance.",
+    "Current isolated target is not an admitted OTA partition layout. Automatic boot confirmation policy must be reviewed before enabling actual rollback. Exact Rev462 CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

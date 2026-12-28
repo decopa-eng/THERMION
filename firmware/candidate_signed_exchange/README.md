@@ -220,3 +220,5 @@ Rev458: reuse existing SDK boot preparation and one-shot start probe; nonmoving 
 Rev459: same station lifecycle reuses existing WifiTeardown, SDK stop and ordered drain marker. Explicit shutdown after consumer retirement, exact external producer proof, no positive quiescence inferred from disconnect, no restart/deinit or destruction authority. Target denies physical execution. Rev459 exact CI pending.
 
 Rev460: nonmoving SDK station application composition, same first-start event collector for witness and application network, owned one-use credentials/trial/NVS profile/root. Explicit close retires root/profile before shutdown, no automatic startup or physical operation. Rev460 exact CI pending.
+
+Rev462: explicit read-only SDK OTA running partition observation; SDK app image digest is not the signed transfer byte digest. Separate trusted exact boot attestation required; SDK valid is not application self-test. No flash write, selection, confirmation or reboot. Rev462 exact CI pending.

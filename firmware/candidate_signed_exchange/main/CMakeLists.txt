@@ -1,5 +1,5 @@
 set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
-idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp" "challenge_listener.cpp" "platform_entropy.cpp" "platform_clock.cpp" "station_network_events.cpp" "peer_provision.cpp" "blob_checkpoint.cpp" "durable_local_service.cpp" "candidate_application.cpp" "candidate_printer.cpp" "printer_http_exchange.cpp" "sodium_image_verifier.cpp" "candidate_update_fixture.cpp" "nvs_local_storage.cpp" "nvs_wifi_profile.cpp" "station_trial_driver.cpp" "station_lifecycle.cpp" "sdk_station_application.cpp"
+idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp" "challenge_listener.cpp" "platform_entropy.cpp" "platform_clock.cpp" "station_network_events.cpp" "peer_provision.cpp" "blob_checkpoint.cpp" "durable_local_service.cpp" "candidate_application.cpp" "candidate_printer.cpp" "printer_http_exchange.cpp" "sodium_image_verifier.cpp" "candidate_update_fixture.cpp" "nvs_local_storage.cpp" "nvs_wifi_profile.cpp" "station_trial_driver.cpp" "station_lifecycle.cpp" "sdk_station_application.cpp" "sdk_boot_observation.cpp"
     "${FW}/sdk_wifi_probe/sdk_wifi_boot_preparation.cpp"
     "${FW}/sdk_wifi_probe/sdk_wifi_start_probe.cpp"
     "${FW}/sdk_wifi_probe/sdk_wifi_stop_probe.cpp"
@@ -78,5 +78,5 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/host/components/thm_local_ui/include"
     "${FW}/host/components/thm_config/include"
     "${FW}/candidate_sodium/main"
-    PRIV_REQUIRES lwip freertos esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash espressif__libsodium)
+    PRIV_REQUIRES lwip freertos esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash app_update esp_partition espressif__libsodium)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)

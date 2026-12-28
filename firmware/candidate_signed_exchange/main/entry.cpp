@@ -20,6 +20,7 @@
 #include "station_trial_driver.hpp"
 #include "station_lifecycle.hpp"
 #include "sdk_station_application.hpp"
+#include "sdk_boot_observation.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -33,6 +34,9 @@ using namespace thm::qualification;
 // frames independently observable even in the size-optimized target.
 #ifdef ESP_PLATFORM
 [[gnu::noinline]] int station_application_case() noexcept {
+    SdkBootObserver boot;
+    BootEvidenceOwner boot_owner(boot.source());
+    if(boot.sample(1000000,false)||boot_owner.current(platform_monotonic_tick()))return 26;
     SdkStationLifecycle lifecycle(1000000);
     SdkStationApplication binding(lifecycle);
     if(binding.bind_existing({},false)||binding.application()||binding.network().context||
