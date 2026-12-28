@@ -57,11 +57,12 @@ struct HistoricalOtaSelection {
     if(selection_record(result.receipt,result.completed)!=bytes)return {};
     return result;
 }
-// Historical terminal marker retains the original completed transaction.
+// Terminal markers 3/4 retain completed and 5/6 retain incomplete
+// original transactions, for candidate/predecessor respectively.
 // Not an antirollback anchor or standalone proof of boot history.
 [[nodiscard]] inline std::optional<HistoricalOtaSelection> decode_retired_record(OtaSelectionJournalBytes bytes) noexcept {
-    if(bytes[4]!=3&&bytes[4]!=4)return {};
-    bytes[4]=2;return decode_selection_record(bytes);
+    if(bytes[4]<3||bytes[4]>6)return {};
+    bytes[4]=bytes[4]<=4?2:1;return decode_selection_record(bytes);
 }
 [[nodiscard]] inline bool journal_allows_stage(OtaSelectionJournalBytes const& bytes,
     candidate::UpdateRequest const& next) noexcept {
@@ -69,8 +70,9 @@ struct HistoricalOtaSelection {
     const auto retired=decode_retired_record(bytes);
     if(!retired)return false;
     auto const& old=retired->receipt.request;
-    const auto slot=bytes[4]==3?old.image.target:old.rollback.slot;
-    const auto& digest=bytes[4]==3?old.image.digest:old.rollback.digest;
+    const bool candidate_retired=bytes[4]==3||bytes[4]==5;
+    const auto slot=candidate_retired?old.image.target:old.rollback.slot;
+    const auto& digest=candidate_retired?old.image.digest:old.rollback.digest;
     return next.rollback.generation>old.rollback.generation&&next.rollback.slot==slot&&
         next.rollback.digest==digest&&next.image.layout==old.image.layout&&next.image.target!=slot;
 }
@@ -98,7 +100,7 @@ struct OtaRecoveryView {
     using namespace candidate;
     using P=OtaRecoveryPhase;
     if(bytes==idle_selection_record())return {P::idle,false,{}};
-    if(decode_retired_record(bytes))return {P::retired_history,true,{}};
+    if(const auto retired=decode_retired_record(bytes))return {P::retired_history,retired->completed,{}};
     const auto record=decode_selection_record(bytes);
     if(!record||!maximum_age||!known_digest(policy.trusted_key)||!policy.product||!policy.layout||
        !policy.minimum_security_version||!policy.maximum_image_bytes)return {};

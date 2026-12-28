@@ -110,18 +110,24 @@ bool retirement_matches(BootConfirmationSample const& s,Tick began,Tick now) noe
     if(matches(s,BootValidation::confirmed,began,now))return true;
     const auto record=decode_selection_record(s.record);
     auto const& v=s.view;
-    if(!record||!record->completed||!v.journal_completed||!v.running||!v.observed_at||!v.completed_at||
-       v.phase!=OtaRecoveryPhase::predecessor_running||v.sdk_validation!=BootValidation::confirmed||
-       *v.observed_at<began||*v.completed_at<*v.observed_at||*v.completed_at>now)return false;
-    auto const& old=record->receipt.request.rollback;
-    return v.running->generation>old.generation&&v.running->slot==old.slot&&v.running->digest==old.digest;
+    if(!record||record->completed!=v.journal_completed||!v.running||!v.observed_at||!v.completed_at||
+       v.sdk_validation!=BootValidation::confirmed||*v.observed_at<began||
+       *v.completed_at<*v.observed_at||*v.completed_at>now)return false;
+    auto const& r=record->receipt.request;
+    if(v.running->generation<=r.rollback.generation)return false;
+    if(v.phase==OtaRecoveryPhase::candidate_confirmed)
+        return !record->completed&&v.running->slot==r.image.target&&v.running->digest==r.image.digest;
+    return v.phase==OtaRecoveryPhase::predecessor_running&&
+        v.running->slot==r.rollback.slot&&v.running->digest==r.rollback.digest;
 }
 std::optional<BootIdentity> retirement_history(BootRetirementAuthority authority,
     BootConfirmationSample const& s,Tick now) noexcept {
-    if(!authority.check(authority.context,s,now))return {};
+    const auto record=decode_selection_record(s.record);
+    if(!record||!authority.check(authority.context,s,now))return {};
+    if(!record->completed&&(!authority.pending_reconciliation||
+       !authority.pending_reconciliation(authority.context,s,now)))return {};
     if(s.view.phase==OtaRecoveryPhase::candidate_confirmed)return s.view.running;
     if(!authority.rejected_history||!s.view.running)return {};
-    const auto record=decode_selection_record(s.record);
     const auto history=authority.rejected_history(authority.context,s,now);
     if(!record||!history)return {};
     auto const& r=record->receipt.request;
@@ -305,8 +311,10 @@ ManifestCommit SdkBootConfirmation::retire_confirmed(BootConfirmationSample cons
     if(!installed.open_existing(true))return R::refused;
     const auto source=installed.source();
     const auto manifest=source.read(source.context,s.view.running->slot);
+    const auto candidate_manifest=source.read(source.context,record->receipt.request.image.target);
     installed.close();
-    if(!manifest)return R::refused;
+    if(!manifest||!candidate_manifest||
+       encode_installed_manifest(*candidate_manifest)!=encode_installed_manifest(record->receipt.manifest))return R::refused;
     const bool rolled_back=s.view.phase==OtaRecoveryPhase::predecessor_running;
     if(!rolled_back&&encode_installed_manifest(*manifest)!=encode_installed_manifest(record->receipt.manifest))return R::refused;
     if(rolled_back){
@@ -314,7 +322,7 @@ ManifestCommit SdkBootConfirmation::retire_confirmed(BootConfirmationSample cons
         if(m.image.target!=s.view.running->slot||m.image.digest!=s.view.running->digest||
            m.product!=policy_.product||m.image.layout!=policy_.layout||
            m.security_version<policy_.minimum_security_version||m.image.bytes>policy_.maximum_image_bytes||
-           m.rollback.generation>=s.view.running->generation||sodium_init()<0||
+           m.rollback.generation>=record->receipt.request.rollback.generation||sodium_init()<0||
            crypto_sign_verify_detached(manifest->signature.data(),encode_manifest(m).data(),ManifestBytes{}.size(),
                policy_.trusted_key.data())!=0)return R::refused;
     }

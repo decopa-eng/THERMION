@@ -84,8 +84,9 @@ ManifestCommit NvsOtaSelectionJournal::retire_confirmed(OtaSelectionJournalBytes
     if(busy_||attempted_||terminal_||stage_base_)return R::refused;
     Busy busy(busy_);attempted_=true;terminal_=true;
     const auto record=decode_selection_record(expected);
-    if(!record||!record->completed||read_existing()!=expected)return R::refused;
-    auto retired=expected;retired[4]=rolled_back?4:3;
+    if(!record||read_existing()!=expected)return R::refused;
+    auto retired=expected;
+    retired[4]=record->completed?(rolled_back?4:3):(rolled_back?6:5);
     {
         nvs_handle_t h{};
         if(nvs_open_from_partition(partition,space,NVS_READWRITE,&h)!=ESP_OK||!h)return R::refused;
@@ -109,11 +110,12 @@ OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBoot
     if(!deadline)return {};
     const auto raw=journal.historical(true);
     if(!raw)return {};
-    if(*raw==idle_selection_record()||decode_retired_record(*raw)){
+    const auto retired=decode_retired_record(*raw);
+    if(*raw==idle_selection_record()||retired){
         if(journal.historical(true)!=raw)return {};
         const auto end=platform_monotonic_tick();
         return end&&*end>=*start&&*end<*deadline?OtaRecoveryView{*raw==idle_selection_record()?
-            OtaRecoveryPhase::idle:OtaRecoveryPhase::retired_history,*raw!=idle_selection_record(),{}}:OtaRecoveryView{};
+            OtaRecoveryPhase::idle:OtaRecoveryPhase::retired_history,retired&&retired->completed,{}}:OtaRecoveryView{};
     }
     const auto record=decode_selection_record(*raw);
     if(!record)return {};

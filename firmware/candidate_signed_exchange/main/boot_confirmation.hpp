@@ -48,6 +48,9 @@ struct BootRetirementAuthority {
     // Exact historical candidate identity for this archived transaction,
     // not a guess from the currently running predecessor or SDK flag.
     std::optional<candidate::BootIdentity> (*rejected_history)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
+    // Separate explicit resolution of an incomplete selection record.
+    // Archive original pending bytes; never attest selection completion.
+    bool (*pending_reconciliation)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
 };
 enum class BootRetirementResult : std::uint8_t { refused,retired,unknown };
 class BootConfirmationOwner final {

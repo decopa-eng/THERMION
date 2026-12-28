@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "revision": 479,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "0cc2078280de9e3c0f81217c7772c03346505941",
+  "change": "Preserve concurrent Rev478 terminal history and actual rejected-history guard. Permit pending record reconciliation only with distinct explicit archival/health/pending authority checked twice, verified later confirmed candidate or confirmed predecessor with intervening rejected candidate identity. Retain original incomplete bytes as states 5/6, never convert pending to completed. Recheck both persisted manifests, constrain predecessor provenance, retain existing stage base and current boot checks.",
+  "previous_ci": {
+    "commit": "6cdfda1445e787a43b266fc360a36db4a3e439b8",
+    "run_id": 52243112903,
+    "conclusion": "success",
+    "jobs": 3
+  },
+  "concurrent_baseline_ci": {
+    "commit": "0cc2078280de9e3c0f81217c7772c03346505941",
+    "run_id": 52243713841,
+    "status": "in_progress_at_inspection"
+  },
+  "tests": "Six additional focused historical retirement scenarios and two terminal pending marker cases, existing native and target CI only.",
+  "limitations": [
+    "No inferred rollback or selection completion. Pending predecessor without independent actual rejected history remains blocked. Actual durable archival/health/reconciliation authority and exclusive ownership still required. Local terminal marker is not antirollback anchor. No hardware operation or product admission. Exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

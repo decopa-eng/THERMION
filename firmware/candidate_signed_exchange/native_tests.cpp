@@ -3745,17 +3745,26 @@ void manifest_writer_tests(){
                   owner.retire(grant,10,true)==BootRetirementResult::refused,
                   "confirmed candidate journal retirement, exact fresh identity and terminal uncertainty");
         }
-        for(unsigned kind=0;kind<5;++kind){
+        for(unsigned kind=0;kind<11;++kind){
             struct HistoryFixture {
                 BootConfirmationSample sample;
                 BootIdentity history;
-                unsigned kind{},writes{},reads{};
+                unsigned kind{},writes{},reads{},pending_checks{};
             } x{{*record,confirmed_view},{3,BootSlot::b,r.image.digest},kind};
             x.sample.view.phase=P::predecessor_running;
             x.sample.view.running=BootIdentity{4,BootSlot::a,r.rollback.digest};
             x.sample.view.completed_at=1;
             if(kind==1)x.history.generation=4;
             if(kind==2)x.history.digest[0]^=1;
+            if(kind>=5){
+                x.sample.record=*selection_record(receipt,false);
+                x.sample.view.journal_completed=false;
+                if(kind==5||kind==8){
+                    x.sample.view.phase=P::candidate_confirmed;
+                    x.sample.view.running=BootIdentity{3,BootSlot::b,r.image.digest};
+                }
+                if(kind==9)x.history.generation=4;
+            }
             BootConfirmationOwner owner({&x,[](void* p,Tick) noexcept{
                 return std::optional{static_cast<HistoryFixture*>(p)->sample};
             },nullptr,[](void*) noexcept -> std::optional<Tick>{return 1;},
@@ -3767,10 +3776,15 @@ void manifest_writer_tests(){
                     auto& f=*static_cast<HistoryFixture*>(p);++f.reads;
                     if(f.kind==4&&f.reads==2)return {};
                     return f.history;
+                },[](void* p,BootConfirmationSample const&,Tick) noexcept{
+                    auto& f=*static_cast<HistoryFixture*>(p);++f.pending_checks;
+                    return f.kind!=7&&(f.kind!=10||f.pending_checks==1);
                 }};
             if(kind==3)grant.rejected_history=nullptr;
-            check(owner.retire(grant,10,true)==(kind==0?BootRetirementResult::retired:BootRetirementResult::refused)&&
-                  x.writes==(kind==0?1U:0U),"actual intervening rejected candidate history required for rollback retirement");
+            if(kind==8)grant.pending_reconciliation=nullptr;
+            const bool allowed=kind==0||kind==5||kind==6;
+            check(owner.retire(grant,10,true)==(allowed?BootRetirementResult::retired:BootRetirementResult::refused)&&
+                  x.writes==(allowed?1U:0U),"actual rejected history and explicit pending reconciliation required");
         }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
         for(unsigned kind=0;kind<15;++kind){
@@ -3892,7 +3906,7 @@ void selection_journal_tests(){
     const auto decoded=decode_selection_record(*done);
     check(decoded&&decoded->completed&&selection_record(decoded->receipt,true)==done&&
           !decode_selection_record(idle_selection_record()),"exact historical journal round trip");
-    auto malformed=*done;malformed[4]=5;
+    auto malformed=*done;malformed[4]=7;
     check(!decode_selection_record(malformed),"unknown journal state refuses");
     malformed=*done;malformed[12]=0;
     check(!decode_selection_record(malformed),"zero intent identity refuses");
@@ -3940,19 +3954,25 @@ void retired_journal_stage_tests(){
     using namespace thm::qualification;
     const InstalledManifest m{{7,3,{ImageDigest{3},3,BootSlot::b,4},{2,BootSlot::a,ImageDigest{1}}},{}};
     const OtaStagedReceipt receipt{{{1,2,3,10},m.manifest.image,m.manifest.rollback},{4},m,5};
-    for(unsigned kind=0;kind<3;++kind){
-        auto retired=*selection_record(receipt,true);retired[4]=kind==0?3:4;
+    for(unsigned kind=0;kind<5;++kind){
+        const bool pending=kind>=3;
+        const bool candidate=kind==0||kind==3;
+        auto retired=*selection_record(receipt,!pending);
+        retired[4]=pending?(candidate?5:6):(candidate?3:4);
         ManifestNvsTestStore store;store.journal=true;store.allow_write=true;store.journal_record=retired;
         manifest_nvs_test_store=&store;
         NvsOtaSelectionJournal journal;
         auto next=receipt;
-        next.request.rollback={kind==0?3U:4U,kind==0?BootSlot::b:BootSlot::a,
-            kind==0?m.manifest.image.digest:m.manifest.rollback.digest};
-        next.request.image.target=kind==0?BootSlot::a:BootSlot::b;
+        next.request.rollback={candidate?3U:4U,candidate?BootSlot::b:BootSlot::a,
+            candidate?m.manifest.image.digest:m.manifest.rollback.digest};
+        next.request.image.target=candidate?BootSlot::a:BootSlot::b;
         next.request.image.digest=ImageDigest{8};
         next.manifest.manifest.image=next.request.image;next.manifest.manifest.rollback=next.request.rollback;
         auto wrong=next.request;wrong.rollback.generation=2;
-        check(decode_retired_record(retired)&&!decode_selection_record(retired)&&
+        const auto decoded=decode_retired_record(retired);
+        check(decoded&&decoded->completed==!pending&&
+              selection_record(decoded->receipt,!pending)==selection_record(receipt,!pending)&&
+              !decode_selection_record(retired)&&
               !journal.admit_staging(wrong)&&journal.admit_staging(next.request),
               "retained history admits only newer matching boot identity");
         if(kind==2)store.journal_record=idle_selection_record();
