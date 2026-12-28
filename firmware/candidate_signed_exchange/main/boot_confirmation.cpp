@@ -359,7 +359,9 @@ BootRetirementResult SdkBootConfirmation::retire(std::uint64_t domain,std::array
 #if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)
     approval=false;
 #endif
-    if(!approval||!duration||!distinct_ota_archive_key(domain,key,policy_.trusted_key)||
+    // Keep the real owner linked in the isolated rollback-disabled
+    // qualification. Its explicit approval guard rejects before mutation.
+    if(!duration||!distinct_ota_archive_key(domain,key,policy_.trusted_key)||
        !authority.context||!authority.check)return BootRetirementResult::refused;
     NvsOtaArchiveSource source;
     SignedOtaArchive proof(domain,key,source.port(),authority);

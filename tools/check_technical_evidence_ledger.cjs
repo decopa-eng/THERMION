@@ -3,6 +3,29 @@
 // Bounded technical ledger consistency; neither CI authenticity nor product acceptance.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const root=path.join(__dirname,"..");
+// Historical software closure evidence belongs to the exact tested Git
+// revision, not the evolving working tree. Preserve current receipt/schema
+// validation and all negative mutation checks; missing Git history fails.
+const {execFileSync}=require("node:child_process");
+const historicalTrees=new Map();
+function historicalBlob(commit,p){
+ if(!/^[0-9a-f]{40}$/.test(commit))throw Error("Invalid historical commit");
+ let tree=historicalTrees.get(commit);
+ if(!tree){
+  tree=new Map();
+  const raw=execFileSync("git",["ls-tree","-rz","--full-tree",commit],{cwd:root,encoding:"utf8",maxBuffer:16*1024*1024});
+  for(const entry of raw.split("\0")){
+   if(!entry)continue;
+   const tab=entry.indexOf("\t"),fields=entry.slice(0,tab).split(" ");
+   if(tab<0||fields.length!==3)throw Error("Malformed historical tree "+commit);
+   if(fields[1]==="blob")tree.set(entry.slice(tab+1),fields[2]);
+  }
+  historicalTrees.set(commit,tree);
+ }
+ const sha=tree.get(p);
+ if(!sha)throw Error("Missing historical blob "+commit+":"+p);
+ return sha;
+}
 const read=p=>{const b=fs.readFileSync(path.join(root,p));return {content:b.toString("utf8"),sha:crypto.createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex")};};
 const j=p=>JSON.parse(read(p).content);
 function validate(d,a,b,c,source){
@@ -744,7 +767,7 @@ function validate316Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const lp="spec/review/TECHNICAL-EVIDENCE-REV307.json",pp="spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json",prev=JSON.parse(read(lp).content),policy=JSON.parse(read(pp).content);
  const pins={"firmware/software_candidate/components/thm_contracts/include/thm/flash_lease.hpp":"8742dbac60753caa2fd295a8714b564fa36c9eb3","firmware/software_candidate/components/thm_storage/include/thm/flash_lease_owner.hpp":"0019537f260b932f7df0de6351f6d4a7cd3494b6","firmware/software_candidate/components/thm_storage/flash_lease_owner.cpp":"c343037af63d15eb1b4c8af648519c1f96fd13e3","firmware/software_candidate/components/thm_update/include/thm/update_lease_session.hpp":"2de42e8af5553f364a8530a355bbe18b9a50ae02","firmware/software_candidate/components/thm_update/update_lease_session.cpp":"1d408f7921044b9e4cc09a90eb7d7396fac0c7a2","firmware/software_candidate/tests/flash_lease_tests.cpp":"24aac9109a281ff43a5fa395054fd5106fa46129","firmware/software_candidate/CMakeLists.txt":"d8dd24918d75d9eb068c7169f038ebca53ec60ac",".github/workflows/software-candidate.yml":"37012daadfbb5c7edbdc4fd7cf08e6dacd3b7d53",[pp]:read(pp).sha,"spec/MODULE-PORTS.json":"c2a2dfb84359d285d6e76852226c88c73991fd76",[lp]:read(lp).sha};
- req(eq(v.source_blobs,pins)&&eq(v.source_recheck,{matched:11,total:11}),"Rev316 closure pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev316 closure source "+p);
+ req(eq(v.source_blobs,pins)&&eq(v.source_recheck,{matched:11,total:11}),"Rev316 closure pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("e8714e4c7a822fa98d629c0484b213cc53453952",p)===s,"Rev316 closure source "+p);
  req(v.schema_version===1&&v.revision===316&&v.status==="SOFTWARE_WORK_PACKAGE_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="e8714e4c7a822fa98d629c0484b213cc53453952","Rev316 closure identity");
  const t=v.software_task,b=policy.software_rows.find(x=>x.id==="BIND-38");
  req(t.id===b.id&&t.port===b.port&&t.provider===b.provider&&eq([t.consumer],b.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),b.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev316 closure task");
@@ -760,8 +783,8 @@ function validate317(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV316.json",policyPath="spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json",prev=JSON.parse(read(pp).content),policy=JSON.parse(read(policyPath).content);
  const candidatePaths=["firmware/software_candidate/components/thm_contracts/include/thm/maintenance_authority.hpp","firmware/software_candidate/components/thm_modes/include/thm/maintenance_intent_owner.hpp","firmware/software_candidate/components/thm_modes/maintenance_intent_owner.cpp","firmware/software_candidate/components/thm_safety/include/thm/maintenance_admission_owner.hpp","firmware/software_candidate/components/thm_safety/maintenance_admission_owner.cpp","firmware/software_candidate/components/thm_update/include/thm/maintenance_session.hpp","firmware/software_candidate/components/thm_update/maintenance_session.cpp","firmware/software_candidate/tests/maintenance_session_tests.cpp","firmware/software_candidate/maintenance/CMakeLists.txt",".github/workflows/software-maintenance.yml","firmware/host/components/thm_modes/mock_modes.cpp","firmware/host/components/thm_modes/include/thm/mock_modes.hpp","firmware/host/components/thm_safety/mock_safety.cpp","firmware/host/components/thm_safety/include/thm/mock_safety.hpp","firmware/host/components/thm_sensor/mock_sensor.cpp","firmware/host/components/thm_sensor/include/thm/mock_sensor.hpp","firmware/host/components/thm_contracts/include/thm/contracts.hpp","firmware/host/components/thm_contracts/include/thm/mode_contracts.hpp","firmware/host/components/thm_contracts/include/thm/safety_contracts.hpp","firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp","firmware/host/components/thm_contracts/include/thm/fault_record_contracts.hpp"];
- const pins={...prev.source_blobs,[pp]:read(pp).sha,...Object.fromEntries(candidatePaths.map(p=>[p,read(p).sha]))};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===33&&eq(v.source_recheck,{matched:33,total:33}),"Rev317 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev317 source "+p);
+ const pins={...prev.source_blobs,[pp]:read(pp).sha,...Object.fromEntries(candidatePaths.map(p=>[p,historicalBlob("76634c54bff414a680c0c8a8eb36b2012135eaeb",p)]))};
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===33&&eq(v.source_recheck,{matched:33,total:33}),"Rev317 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("76634c54bff414a680c0c8a8eb36b2012135eaeb",p)===s,"Rev317 source "+p);
  req(v.schema_version===1&&v.revision===317&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="76634c54bff414a680c0c8a8eb36b2012135eaeb"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha}),"Rev317 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-36","BIND-37"]),"Rev317 tasks");
  for(const t of v.software_tasks){const b=policy.software_rows.find(x=>x.id===t.id);req(b&&t.port===b.port&&t.provider===b.provider&&eq(t.consumers,b.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),b.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev317 task "+t.id);}
@@ -778,7 +801,7 @@ function validate318(v,read){
  const pp="spec/review/SOFTWARE-CLOSURE-REV317.json",policyPath="spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json",prev=JSON.parse(read(pp).content),policy=JSON.parse(read(policyPath).content);
  const newPins={"firmware/software_candidate/components/thm_contracts/include/thm/boot_evidence.hpp":"3e94325c6a5fcd502cbc4902da11f6997128639c","firmware/software_candidate/components/thm_platform/include/thm/boot_evidence_owner.hpp":"0c05c854b1165e97e57d3d6615dc0af767ef135b","firmware/software_candidate/components/thm_platform/boot_evidence_owner.cpp":"5c97271a426beeacde4d3cafbd4f0eaafd58a125","firmware/software_candidate/components/thm_contracts/include/thm/update_request.hpp":"9203c48e8cdd879092b5f53ac13f34757474667d","firmware/software_candidate/components/thm_update/include/thm/update_request_owner.hpp":"5f43ebb3dadff2ae8100cacb923c08eb8d5729d1","firmware/software_candidate/components/thm_update/update_request_owner.cpp":"2ed3ec0caadfb0a3832abb18f96e99d5121f22fa","firmware/software_candidate/components/thm_api/include/thm/update_request_client.hpp":"89523aad88befc62e78605b641173b04fb0eb731","firmware/software_candidate/components/thm_api/update_request_client.cpp":"c1e0f3b3e1e0ea523cb2cb5ddeb0d96376805252","firmware/software_candidate/tests/update_request_tests.cpp":"3ae687038df0e84582d4e36e0002c02c2a6b8ea4","firmware/software_candidate/update/CMakeLists.txt":"1e95aa0ddbbacbf05a25df74c6896896943969ee",".github/workflows/software-update.yml":"91f87e60e1ed82e80628a50f44566074c644b4ba"};
  const pins={...prev.source_blobs,[pp]:read(pp).sha,...newPins};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===45&&eq(v.source_recheck,{matched:45,total:45}),"Rev318 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev318 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===45&&eq(v.source_recheck,{matched:45,total:45}),"Rev318 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("64e8590480a1adf98641e8650e21fcb940d34784",p)===s,"Rev318 source "+p);
  req(v.schema_version===1&&v.revision===318&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="64e8590480a1adf98641e8650e21fcb940d34784"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha}),"Rev318 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-39","BIND-60"]),"Rev318 tasks");
  for(const t of v.software_tasks){const b=policy.software_rows.find(x=>x.id===t.id);req(b&&t.port===b.port&&t.provider===b.provider&&eq(t.consumers,b.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),b.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev318 task "+t.id);}
@@ -794,8 +817,8 @@ function validate324Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV318.json",lp="spec/review/SOFTWARE-CLOSURE-REV321-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const extra=["firmware/software_candidate/config_status/CMakeLists.txt",".github/workflows/software-config-status.yml","spec/review/SOFTWARE-CLOSURE-REV320-PENDING.json"];
- const pins={...prev.source_blobs,...local.local_integration.source_blobs,...Object.fromEntries(extra.map(p=>[p,read(p).sha]))};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===60,"Rev324 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev324 source "+p);
+ const pins={...prev.source_blobs,...local.local_integration.source_blobs,...Object.fromEntries(extra.map(p=>[p,historicalBlob("08b3378b9b4dcd62910d3fe26c3dafed2fb65f86",p)]))};
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===60,"Rev324 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("08b3378b9b4dcd62910d3fe26c3dafed2fb65f86",p)===s,"Rev324 source "+p);
  req(v.schema_version===1&&v.revision===324&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="08b3378b9b4dcd62910d3fe26c3dafed2fb65f86"&&v.previous_closure===pp&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev324 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-61","BIND-62"]),"Rev324 tasks");
  for(const t of v.software_tasks){const b=policy.software_rows.find(x=>x.id===t.id);req(b&&t.port===b.port&&t.provider===b.provider&&eq(t.consumers,b.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),b.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev324 task "+t.id);}
@@ -812,7 +835,7 @@ function validate327Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV324.json",lp="spec/review/SOFTWARE-NETWORK-REV324-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...local.local_verification.source_blobs,".github/workflows/software-network.yml":local.ci.workflow_blob};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===10,"Rev327 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev327 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===10,"Rev327 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("bd906e03be7ff37494ba769c18b78d370db1733a",p)===s,"Rev327 source "+p);
  req(v.schema_version===1&&v.revision===327&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="bd906e03be7ff37494ba769c18b78d370db1733a"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev327 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-20"]),"Rev327 task");
  const t=v.software_tasks[0],b=policy.software_rows.find(x=>x.id===t.id);
@@ -829,7 +852,7 @@ function validate330Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV327.json",lp="spec/review/SOFTWARE-AUTH-REV330-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...local.local_verification.source_blobs,".github/workflows/software-authentication.yml":local.ci.workflow_blob};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===54,"Rev330 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev330 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===54,"Rev330 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("efd39b2bc748c8aa9ee90da9756e5893c96398b4",p)===s,"Rev330 source "+p);
  req(v.schema_version===1&&v.revision===330&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="efd39b2bc748c8aa9ee90da9756e5893c96398b4"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev330 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-28"]),"Rev330 task");
  const t=v.software_tasks[0],b=policy.software_rows.find(x=>x.id===t.id);
@@ -847,7 +870,7 @@ function validate331Closure(v,read){
  const pp="spec/review/SOFTWARE-CLOSURE-REV330.json",lp="spec/review/SOFTWARE-AUTH-REV330-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const b="firmware/software_candidate/",extra={"components/thm_api/include/thm/signed_api_ingress.hpp":"33c653a090e04d9163805a4de49a56241978abd4","components/thm_api/signed_api_ingress.cpp":"73bf8ace50c6871e689f6ec453b3248e25706e52","tests/signed_api_tests.cpp":"860931865327ce9247b8323ef26a1d711bc4995e","signed_api/CMakeLists.txt":"68ac7f26db252315a0cbdfdd2b12f843936e0eb0"};
  const pins={...local.local_verification.source_blobs,...Object.fromEntries(Object.entries(extra).map(([p,s])=>[b+p,s])),".github/workflows/software-signed-api.yml":"bd93112cd2e5f8a86aba5d155f30825a537e41b3"};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===58,"Rev331 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev331 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===58,"Rev331 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("406f389e447f37855e14bf4c05874bb8d9e8054c",p)===s,"Rev331 source "+p);
  req(v.schema_version===1&&v.revision===331&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="406f389e447f37855e14bf4c05874bb8d9e8054c"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.previous_local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev331 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-23","BIND-25"]),"Rev331 tasks");
  for(const t of v.software_tasks){const q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev331 scope");}
@@ -865,7 +888,7 @@ function validate333Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV331.json",lp="spec/review/SOFTWARE-PROVISIONING-REV332-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...local.local_verification.source_blobs,".github/workflows/software-provisioning.yml":local.ci.workflow_blob};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===65,"Rev333 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev333 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===65,"Rev333 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("e90202c2691e9b7e0e3855ec3a92a4ea9396a519",p)===s,"Rev333 source "+p);
  req(v.schema_version===1&&v.revision===333&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="e90202c2691e9b7e0e3855ec3a92a4ea9396a519"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev333 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-27"]),"Rev333 tasks");
  const t=v.software_tasks[0],q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev333 task scope");
@@ -882,7 +905,7 @@ function validate334Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV333.json",lp="spec/review/SOFTWARE-CONFIG-API-REV333-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...local.local_verification.source_blobs,".github/workflows/software-config-api.yml":local.ci.workflow_blob};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===75,"Rev334 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev334 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===75,"Rev334 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("1da7877d6e958800ec1bd696bfce5689f646f87a",p)===s,"Rev334 source "+p);
  req(v.schema_version===1&&v.revision===334&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="1da7877d6e958800ec1bd696bfce5689f646f87a"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev334 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-26"]),"Rev334 tasks");
  const t=v.software_tasks[0],q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev334 task scope");
@@ -899,7 +922,7 @@ function validate336Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV334.json",lp="spec/review/SOFTWARE-MOONRAKER-REV336-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...local.local_verification.source_blobs,".github/workflows/software-moonraker.yml":local.ci.workflow_blob};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===91,"Rev336 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev336 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===91,"Rev336 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("f69488c6ee08a3c005fc0472f9f26825ffda98d8",p)===s,"Rev336 source "+p);
  req(v.schema_version===1&&v.revision===336&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="f69488c6ee08a3c005fc0472f9f26825ffda98d8"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev336 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-33"]),"Rev336 task");
  const t=v.software_tasks[0],q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev336 task scope");
@@ -916,7 +939,7 @@ function validate337Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV336.json",lp="spec/review/SOFTWARE-PRUSALINK-REV337-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...local.local_verification.source_blobs,".github/workflows/software-prusalink.yml":local.ci.workflow_blob};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===95,"Rev337 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev337 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===95,"Rev337 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("8fa53024d17d52341661af46178c3aaac2d52918",p)===s,"Rev337 source "+p);
  req(v.schema_version===1&&v.revision===337&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="8fa53024d17d52341661af46178c3aaac2d52918"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev337 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-35"]),"Rev337 task");
  const t=v.software_tasks[0],q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev337 task scope");
@@ -933,7 +956,7 @@ function validate338Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV337.json",lp="spec/review/SOFTWARE-BAMBU-REV338-LOCAL.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...local.local_verification.source_blobs,".github/workflows/software-bambu-report.yml":local.ci.workflow_blob};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===99,"Rev338 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev338 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===99,"Rev338 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("c189dd3c09a08d74358d708efa0354bb37049bbb",p)===s,"Rev338 source "+p);
  req(v.schema_version===1&&v.revision===338&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="c189dd3c09a08d74358d708efa0354bb37049bbb"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev338 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-32"]),"Rev338 task");
  const t=v.software_tasks[0],q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev338 task scope");
@@ -950,7 +973,7 @@ function validate340Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV338.json",lp="spec/review/SOFTWARE-SNAPMAKER-REV340.json",hp="spec/review/SOFTWARE-OUTBOUND-HTTP-REV339-VERIFIED.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),http=JSON.parse(read(hp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...prev.source_blobs,...http.source_blobs,...local.new_source_blobs};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===109,"Rev340 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev340 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===109,"Rev340 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("a761462eed64761edec75b176bb6eac7eef09652",p)===s,"Rev340 source "+p);
  req(v.schema_version===1&&v.revision===340&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="a761462eed64761edec75b176bb6eac7eef09652"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.local_receipt,{path:lp,blob_sha:read(lp).sha})&&eq(v.prior_http_verification,{path:hp,blob_sha:read(hp).sha}),"Rev340 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-34"]),"Rev340 task");
  const t=v.software_tasks[0],q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev340 task scope");
@@ -967,7 +990,7 @@ function validate341Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV340.json",lp="spec/review/SOFTWARE-LOOPBACK-MQTT-REV341.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...prev.source_blobs,...local.new_source_blobs};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===114,"Rev341 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev341 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===114,"Rev341 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("a72956bd396f9365ae65923d8ba48fbfed7fb29a",p)===s,"Rev341 source "+p);
  req(v.schema_version===1&&v.revision===341&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="a72956bd396f9365ae65923d8ba48fbfed7fb29a"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.candidate_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev341 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-30","BIND-58"]),"Rev341 tasks");
  for(const t of v.software_tasks){const q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev341 scope "+t.id);}
@@ -984,7 +1007,7 @@ function validate342Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV341.json",lp="spec/review/SOFTWARE-LOOPBACK-WEBSOCKET-REV342.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...prev.source_blobs,...local.new_source_blobs};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===119,"Rev342 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev342 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===119,"Rev342 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("78a2872397c1b03b0416c485b2104c29bb42b7c8",p)===s,"Rev342 source "+p);
  req(v.schema_version===1&&v.revision===342&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="78a2872397c1b03b0416c485b2104c29bb42b7c8"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.candidate_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev342 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-31","BIND-59","BIND-29","BIND-57","BIND-24"]),"Rev342 tasks");
  for(const t of v.software_tasks){const q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev342 scope "+t.id);}
@@ -1001,7 +1024,7 @@ function validate343Closure(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const pp="spec/review/SOFTWARE-CLOSURE-REV342.json",lp="spec/review/SOFTWARE-EXCLUSIVE-ACTUATOR-REV343.json",prev=JSON.parse(read(pp).content),local=JSON.parse(read(lp).content),policy=JSON.parse(read("spec/review/SOFTWARE-FIRST-EXECUTION-REV316.json").content);
  const pins={...prev.source_blobs,...local.new_source_blobs};
- req(eq(v.source_blobs,pins)&&Object.keys(pins).length===133,"Rev343 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev343 source "+p);
+ req(eq(v.source_blobs,pins)&&Object.keys(pins).length===133,"Rev343 pins");for(const [p,s] of Object.entries(pins))req(historicalBlob("7a9e4476f74ab305c466a9e188655c691d407366",p)===s,"Rev343 source "+p);
  req(v.schema_version===1&&v.revision===343&&v.status==="SOFTWARE_WORK_PACKAGES_CLOSED_NON_ACTUATING"&&v.policy==="THM-POL-002"&&v.tested_commit==="7a9e4476f74ab305c466a9e188655c691d407366"&&eq(v.previous_closure,{path:pp,blob_sha:read(pp).sha})&&eq(v.candidate_receipt,{path:lp,blob_sha:read(lp).sha}),"Rev343 identity");
  req(eq(v.software_tasks.map(x=>x.id),["BIND-14"]),"Rev343 task");
  const t=v.software_tasks[0],q=policy.software_rows.find(x=>x.id===t.id);req(q&&t.port===q.port&&t.provider===q.provider&&eq(t.consumers,q.consumers)&&t.disposition==="SOFTWARE_DONE"&&eq(t.closure.map(x=>x.criterion),q.software_closure)&&t.closure.every(x=>x.result==="PASS")&&t.final_field_status==="DEFERRED"&&t.product_acceptance===false,"Rev343 scope");
