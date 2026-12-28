@@ -59,9 +59,17 @@ bool StationEventQueue::enqueue_association(std::span<std::uint8_t const> ssid,s
 void StationEventQueue::retire_locked() noexcept {
     lost_=true;trial_ssid_.fill(0);trial_ssid_size_=0;snapshot_.reset();
 }
+StationStartEvidence StationEventQueue::start_evidence() noexcept {
+    Guard guard(*this);
+    if(lost_||pretrial_activity_||trial_||head_!=tail_)return StationStartEvidence::unavailable;
+    if(!start_seen_)return StationStartEvidence::fresh;
+    return last_read_&&start_tick_&&*start_tick_<=*last_read_?
+        StationStartEvidence::observed:StationStartEvidence::unavailable;
+}
 std::optional<NetworkTick> StationEventQueue::first_start() noexcept {
     Guard guard(*this);
-    if(lost_||pretrial_activity_||trial_||head_!=tail_||!start_seen_)return {};
+    if(lost_||pretrial_activity_||trial_||head_!=tail_||!start_seen_||
+       !last_read_||!start_tick_||*start_tick_>*last_read_)return {};
     return start_tick_;
 }
 bool StationEventQueue::arm_trial(WifiSetupRequest const& request,std::span<std::uint8_t const> ssid,
@@ -174,6 +182,9 @@ bool SdkStationEvents::attach_default() noexcept {
 std::optional<NetworkStatus> SdkStationEvents::current(std::optional<NetworkTick> now) noexcept {
     if(!attached_||!instance_)return {};
     return events_.port().current(now);
+}
+StationStartEvidence SdkStationEvents::start_evidence() noexcept {
+    return attached_&&instance_?events_.start_evidence():StationStartEvidence::unavailable;
 }
 std::optional<NetworkTick> SdkStationEvents::first_start() noexcept {
     return attached_&&instance_?events_.first_start():std::nullopt;

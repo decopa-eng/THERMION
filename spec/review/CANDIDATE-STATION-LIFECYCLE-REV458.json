@@ -19,18 +19,19 @@
       {
         "id": 161493357295,
         "name": "native (ON)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "id": 161493357380,
         "name": "native (OFF)",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       }
     ],
     "network_run": 52222963997,
-    "network_jobs_successful": 2
+    "network_jobs_successful": 2,
+    "native_checks": 7328
   },
   "tests": "Extend existing event queue suite with first consumed start, prior association, repeated start and backward producer tick. Existing SDK boot/start source reused unchanged except scoped friend access, existing SDK test workflows triggered by header edit. Target link includes actual initialization/start functions. No manual tests or duplicate SDK init implementation.",
   "limitations": [
@@ -39,5 +40,13 @@
   ],
   "physical_operation_authorized": false,
   "product_acceptance": false,
-  "independent_acceptance": false
+  "independent_acceptance": false,
+  "review": {
+    "input_commit": "bb98d55dbf6149d5f2ac287c96a2739088de8ef8",
+    "findings": [
+      "A null first_start receipt could mean a genuinely clean pre-start queue OR lost, pending, or prior contradictory activity. The initial lifecycle request/poll treated both as no start notice."
+    ],
+    "correction": "Explicit fresh/observed/unavailable state under queue lock, consumed start tick floor, deny invalid or pending stream before any start call, preserve start-probe monotonic floor. Existing queue assertions extended, one loss case added.",
+    "status": "CORRECTED_EXACT_CI_PENDING"
+  }
 }

@@ -21,7 +21,7 @@ Phase SdkStationLifecycle::request_start(NetworkTick duration,bool exclusive,boo
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
     if(!deadline||!exclusive||!initial_clean||!loss_accounted){retire();return Phase::failed;}
     (void)events_->port().current(now);
-    if(events_->first_start()){retire();return Phase::failed;}
+    if(events_->start_evidence()!=StationStartEvidence::fresh){retire();return Phase::failed;}
     const auto phase=start_.request(*now,*deadline,exclusive,initial_clean,loss_accounted);
     if(phase==Phase::failed)retire();
     return phase;
@@ -31,12 +31,16 @@ Phase SdkStationLifecycle::poll_start() noexcept {
     const auto now=platform_monotonic_tick();
     if(!now){retire();return Phase::failed;}
     (void)events_->port().current(now);
-    const auto notice=events_->first_start();
+    const auto evidence=events_->start_evidence();
+    if(evidence==StationStartEvidence::unavailable||!start_.clock_not_before(*now)){
+        retire();return Phase::failed;
+    }
+    const bool observed=evidence==StationStartEvidence::observed;
     if(start_.phase()==Phase::start_observed){
-        if(!notice){retire();return Phase::failed;}
+        if(!observed){retire();return Phase::failed;}
         return start_.phase();
     }
-    const auto phase=start_.poll(*now,notice.has_value());
+    const auto phase=start_.poll(*now,observed);
     if(phase==Phase::failed){retire();return phase;}
     admitted_=phase==Phase::start_observed;
     return phase;

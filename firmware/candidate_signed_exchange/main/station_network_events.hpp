@@ -13,6 +13,7 @@
 #endif
 namespace thm::qualification {
 enum class StationEvent : std::uint8_t { associated, ipv4_ready, disconnected, ipv4_lost, stream_lost, started };
+enum class StationStartEvidence : std::uint8_t { unavailable, fresh, observed };
 // Serialized event consumer. Caller owns ordered, loss-detecting delivery
 // and one owner per boot; no polling-based inference of continuous Wi-Fi.
 // Every association and IPv4 acquisition changes the corresponding
@@ -98,6 +99,7 @@ public:
     // No prior association, IP, loss, or repeated start may be hidden by
     // draining/expiry. A fresh-start witness is historical, not a fence.
     [[nodiscard]] std::optional<candidate::NetworkTick> first_start() noexcept;
+    [[nodiscard]] StationStartEvidence start_evidence() noexcept;
     [[nodiscard]] bool arm_trial(candidate::WifiSetupRequest const&,std::span<std::uint8_t const> ssid,
         candidate::NetworkTick start) noexcept;
     // Historical snapshot of the SAME consumed network event; no clock
@@ -135,6 +137,7 @@ public:
     [[nodiscard]] bool detach_default() noexcept;
     [[nodiscard]] bool registered() const noexcept{return instance_!=nullptr;}
     [[nodiscard]] std::optional<candidate::NetworkTick> first_start() noexcept;
+    [[nodiscard]] StationStartEvidence start_evidence() noexcept;
     [[nodiscard]] bool arm_trial(candidate::WifiSetupRequest const&,std::span<std::uint8_t const>,
         candidate::NetworkTick) noexcept;
     [[nodiscard]] std::optional<candidate::WifiTrialEvidence> trial_evidence() noexcept;
