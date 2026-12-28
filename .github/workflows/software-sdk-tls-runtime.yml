@@ -6,6 +6,10 @@ on:
       - 'firmware/candidate_signed_exchange/main/platform_clock.*'
       - 'firmware/candidate_signed_exchange/tls_linux/**'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp'
+      - 'firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp'
+      - 'firmware/software_candidate/components/thm_contracts/include/thm/read_only_query.hpp'
+      - 'firmware/software_candidate/components/thm_http/http_response_reader.cpp'
+      - 'firmware/software_candidate/components/thm_http/include/thm/http_response_reader.hpp'
       - '.github/workflows/software-sdk-tls-runtime.yml'
   pull_request:
     paths:
@@ -13,6 +17,10 @@ on:
       - 'firmware/candidate_signed_exchange/main/platform_clock.*'
       - 'firmware/candidate_signed_exchange/tls_linux/**'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp'
+      - 'firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp'
+      - 'firmware/software_candidate/components/thm_contracts/include/thm/read_only_query.hpp'
+      - 'firmware/software_candidate/components/thm_http/http_response_reader.cpp'
+      - 'firmware/software_candidate/components/thm_http/include/thm/http_response_reader.hpp'
       - '.github/workflows/software-sdk-tls-runtime.yml'
 permissions:
   contents: read
@@ -36,7 +44,12 @@ jobs:
           for src in sdk_local_tls.hpp sdk_local_tls.cpp platform_clock.hpp platform_clock.cpp; do
             cp "firmware/candidate_signed_exchange/main/$src" "$RUNNER_TEMP/tls-runtime/firmware/candidate_signed_exchange/main/"
           done
-          cp firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_contracts/include/thm/"
+          for header in network_status.hpp network_session.hpp read_only_query.hpp; do
+            cp "firmware/software_candidate/components/thm_contracts/include/thm/$header" "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_contracts/include/thm/"
+          done
+          mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_http/include/thm"
+          cp firmware/software_candidate/components/thm_http/http_response_reader.cpp "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_http/"
+          cp firmware/software_candidate/components/thm_http/include/thm/http_response_reader.hpp "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_http/include/thm/"
           cp -a firmware/candidate_signed_exchange/tls_linux "$RUNNER_TEMP/tls-runtime/firmware/candidate_signed_exchange/"
           docker run --rm --network none -v "$RUNNER_TEMP/tls-runtime:/work" -w /work/firmware/candidate_signed_exchange/tls_linux "$image" bash -ec '
             git config --global --add safe.directory "$IDF_PATH"

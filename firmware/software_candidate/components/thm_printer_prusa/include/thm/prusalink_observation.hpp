@@ -1,10 +1,11 @@
 #pragma once
 #include "thm/native_advisory_contract.hpp"
 #include "thm/http_response_reader.hpp"
+#include "thm/read_only_query.hpp"
 #include "thm/network_session_owner.hpp"
 #include <string_view>
 namespace thm::candidate {
-inline constexpr std::string_view prusalink_query="/api/v1/status";
+
 struct PrusaLinkObservation {
     std::optional<pa::PrinterActivity> activity{};
     std::optional<std::uint16_t> progress{};

@@ -14,6 +14,8 @@
 #include "lwip/sockets.h"
 #endif
 #include <algorithm>
+#include <charconv>
+#include "thm/http_response_reader.hpp"
 namespace thm::qualification {
 using namespace candidate;
 namespace {
@@ -30,6 +32,7 @@ void SdkLocalTls::retire() noexcept {
     attempted_=true;verified_=false;
     if(tls_){auto* old=tls_;tls_=nullptr;(void)esp_tls_conn_destroy(old);}
     config_={};name_.fill(0);identity_={};last_=deadline_=0;last_wall_=0;port_=0;
+    response_={};request_.fill(0);request_size_=sent_=0;query_started_=query_complete_=false;
 }
 void SdkLocalTls::close() noexcept {if(!busy_)retire();}
 bool SdkLocalTls::live() noexcept {
@@ -114,6 +117,65 @@ SdkTlsProgress SdkLocalTls::step() noexcept {
        ntohl(peer.sin_addr.s_addr)!=INADDR_LOOPBACK||ntohs(peer.sin_port)!=port_||
        !live()){retire();return P::refused;}
     verified_=true;return P::verified;
+}
+bool SdkLocalTls::begin_query(ReadOnlyQuery query,SessionToken token) noexcept {
+    if(busy_||!tls_||!verified_||query_started_)return false;
+    Busy guard(busy_);
+    const auto path=read_only_query_path(query);
+    if(path.empty()||token.lane!=TransportLane::http||token.network!=identity_||
+       !token.session||!token.operation)return false;
+    if(!live()){retire();return false;}
+    auto append=[&](std::string_view part) noexcept {
+        if(part.size()>request_.size()-request_size_)return false;
+        for(char ch:part)request_[request_size_++]=ch;
+        return true;
+    };
+    std::array<char,5> digits{};
+    const auto number=std::to_chars(digits.data(),digits.data()+digits.size(),port_);
+    if(number.ec!=std::errc{}||!append("GET ")||!append(path)||
+       !append(" HTTP/1.1\r\nHost: ")||!append(name_.data())||!append(":")||
+       !append({digits.data(),static_cast<std::size_t>(number.ptr-digits.data())})||
+       !append("\r\nAccept: application/json\r\nConnection: close\r\n\r\n")){
+        retire();return false;
+    }
+    response_.token=token;query_started_=true;return true;
+}
+SdkTlsQueryProgress SdkLocalTls::step_query() noexcept {
+    using P=SdkTlsQueryProgress;
+    if(busy_||!tls_||!verified_||!query_started_)return P::refused;
+    Busy guard(busy_);
+    if(!live()){retire();return P::refused;}
+    if(query_complete_)return P::delivered;
+    auto* ssl=static_cast<mbedtls_ssl_context*>(esp_tls_get_ssl_context(tls_));
+    if(!ssl){retire();return P::refused;}
+    if(sent_<request_size_){
+        // Same buffer and length retained across WANT_READ/WANT_WRITE.
+        const auto n=mbedtls_ssl_write(ssl,reinterpret_cast<unsigned char const*>(request_.data()+sent_),request_size_-sent_);
+        if(!live()){retire();return P::refused;}
+        if(n==MBEDTLS_ERR_SSL_WANT_READ||n==MBEDTLS_ERR_SSL_WANT_WRITE)return P::pending;
+        if(n<=0||static_cast<std::size_t>(n)>request_size_-sent_){retire();return P::refused;}
+        sent_+=static_cast<std::size_t>(n);return P::pending;
+    }
+    unsigned char extra{};
+    const auto room=response_.bytes.size()-response_.size;
+    auto* dst=room?response_.bytes.data()+response_.size:&extra;
+    // ESP-TLS's wrapper maps close_notify to zero, indistinguishable from
+    // raw EOF. Require authenticated TLS closure, not TCP truncation.
+    const auto n=mbedtls_ssl_read(ssl,dst,room?room:std::size_t{1});
+    if(!live()){retire();return P::refused;}
+    if(n==MBEDTLS_ERR_SSL_WANT_READ||n==MBEDTLS_ERR_SSL_WANT_WRITE)return P::pending;
+    if(n==MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY){
+        if(!parse_http_response(response_)||!live()){retire();return P::refused;}
+        query_complete_=true;return P::delivered;
+    }
+    if(n<=0||static_cast<std::size_t>(n)>room){retire();return P::refused;}
+    response_.size+=static_cast<std::size_t>(n);return P::pending;
+}
+std::optional<SessionPayload> SdkLocalTls::take_query() noexcept {
+    if(busy_||!tls_||!query_complete_)return {};
+    Busy guard(busy_);
+    if(!live()){retire();return {};}
+    auto result=response_;retire();return result;
 }
 }
 #endif

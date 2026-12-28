@@ -31,7 +31,8 @@ def execute(binary, directory, mode):
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.minimum_version = ctx.maximum_version = ssl.TLSVersion.TLSv1_2
     ctx.load_cert_chain(directory/(cert+".pem"), directory/(cert+".key"))
-    state = {"accepted": False, "handshake": False, "data": False}
+    query_mode = mode in ("query", "abrupt", "trailing")
+    state = {"accepted": False, "handshake": False, "data": False, "exact": False, "sent": False}
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen(1)
@@ -44,7 +45,37 @@ def execute(binary, directory, mode):
                     conn.settimeout(3)
                     with ctx.wrap_socket(conn, server_side=True) as secured:
                         state["handshake"] = True
-                        state["data"] = bool(secured.recv(1))
+                        if not query_mode:
+                            state["data"] = bool(secured.recv(1))
+                        else:
+                            data = b""
+                            while len(data) <= 224 and not data.endswith(b"\r\n\r\n"):
+                                part = secured.recv(224-len(data)+1)
+                                if not part:
+                                    break
+                                data += part
+                            path = (b"/printer/objects/query?webhooks=state&print_stats=state&virtual_sdcard=progress"
+                                    if mode=="trailing" else b"/api/v1/status")
+                            expected = (b"GET "+path+b" HTTP/1.1\r\nHost: thermion.test:"+
+                                        str(listener.getsockname()[1]).encode()+
+                                        b"\r\nAccept: application/json\r\nConnection: close\r\n\r\n")
+                            state["exact"] = data == expected
+                            if not state["exact"]:
+                                return
+                            body = b'{"printer":{"state":"PRINTING"},"job":{"progress":50}}'
+                            response = (b"HTTP/1.1 200 OK\r\nContent-Length: "+str(len(body)).encode()+
+                                        b"\r\nContent-Type: application/json\r\n\r\n"+body)
+                            if mode=="trailing":
+                                response += b"x"
+                            secured.sendall(response[:23])
+                            secured.sendall(response[23:])
+                            state["sent"] = True
+                            if mode=="abrupt":
+                                # Close transport without an authenticated TLS alert.
+                                os.close(secured.detach())
+                            else:
+                                with secured.unwrap():
+                                    pass
             except (OSError, ssl.SSLError):
                 pass
         thread = threading.Thread(target=server)
@@ -61,8 +92,10 @@ def execute(binary, directory, mode):
             thread.join(5)
         if thread.is_alive() or not state["accepted"] or state["data"]:
             raise RuntimeError("server evidence failed: "+mode)
-        if mode=="valid" and not state["handshake"]:
+        if (mode=="valid" or query_mode) and not state["handshake"]:
             raise RuntimeError("server did not confirm TLS handshake")
+        if query_mode and not (state["exact"] and state["sent"]):
+            raise RuntimeError("server query/response evidence failed: "+mode)
 
 def main():
     binary=pathlib.Path(sys.argv[1]).resolve(strict=True)
@@ -97,8 +130,8 @@ subjectAltName=DNS:thermion.test
         now=dt.datetime.now(dt.timezone.utc)
         issue(directory,"valid",now-dt.timedelta(hours=1),now+dt.timedelta(days=1))
         issue(directory,"expired",now-dt.timedelta(days=2),now-dt.timedelta(days=1))
-        for mode in ("valid","ca","name","expired"):
+        for mode in ("valid","ca","name","expired","query","abrupt","trailing"):
             execute(binary,directory,mode)
-    print("THERMION_SDK_TLS_RUNTIME 4/4")
+    print("THERMION_SDK_TLS_RUNTIME 7/7")
 if __name__=="__main__":
     main()

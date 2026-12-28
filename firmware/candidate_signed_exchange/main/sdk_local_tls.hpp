@@ -1,6 +1,8 @@
 #pragma once
 #ifdef ESP_PLATFORM
 #include "platform_clock.hpp"
+#include "thm/read_only_query.hpp"
+#include "thm/network_session.hpp"
 #include "esp_tls.h"
 #include <array>
 #include <span>
@@ -16,9 +18,11 @@ struct TlsWallTimePort {
     std::optional<std::time_t> (*read)(void*) noexcept{};
 };
 enum class SdkTlsProgress : std::uint8_t { refused, pending, verified };
+enum class SdkTlsQueryProgress : std::uint8_t { refused, pending, delivered };
 // One isolated SDK TLS client handshake. Actual SDK certificate chain,
 // name and validity checks; never exports a socket, credential or raw
-// TLS handle. Loopback only; no external endpoint or application payload.
+// TLS handle. Loopback only; one optional credential-free fixed status query.
+// No external endpoint, command or arbitrary payload.
 // The trusted CA DER is immutable and must outlive the owner. Its source
 // is explicitly supplied by local qualification, not discovery or TOFU.
 // Serialized, non-reentrant caller. No reconnect or insecure fallback.
@@ -33,7 +37,10 @@ class SdkLocalTls final {
     std::time_t last_wall_{};
     std::uint16_t port_{};
     std::uint32_t certificate_flags_{};
-    bool attempted_{},verified_{},busy_{};
+    candidate::SessionPayload response_{};
+    std::array<char,224> request_{};
+    std::size_t request_size_{},sent_{};
+    bool attempted_{},verified_{},busy_{},query_started_{},query_complete_{};
     [[nodiscard]] bool live() noexcept;
     void retire() noexcept;
 public:
@@ -45,6 +52,10 @@ public:
         std::span<unsigned char const> trusted_ca_der,candidate::NetworkIdentity,
         candidate::NetworkTick duration,bool local_approval) noexcept;
     [[nodiscard]] SdkTlsProgress step() noexcept;
+    // One read-only query on the verified endpoint, same original deadline.
+    [[nodiscard]] bool begin_query(candidate::ReadOnlyQuery,candidate::SessionToken) noexcept;
+    [[nodiscard]] SdkTlsQueryProgress step_query() noexcept;
+    [[nodiscard]] std::optional<candidate::SessionPayload> take_query() noexcept;
     // Numeric SDK certificate failure flags only; no peer or secret data.
     [[nodiscard]] std::uint32_t certificate_failure_flags() const noexcept{return certificate_flags_;}
     void close() noexcept;

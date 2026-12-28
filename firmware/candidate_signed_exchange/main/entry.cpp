@@ -52,7 +52,9 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     SdkLocalTls tls({},{});
     std::array<unsigned char,1> invalid_ca{0};
     if(tls.begin(1,"thermion.test",invalid_ca,{1,1},1000000,true)||
-       tls.step()!=SdkTlsProgress::refused)return 27;
+       tls.step()!=SdkTlsProgress::refused||
+       tls.begin_query(ReadOnlyQuery::prusalink_status,{TransportLane::http,{1,1},1,1})||
+       tls.step_query()!=SdkTlsQueryProgress::refused||tls.take_query())return 27;
     tls.close();return 0;
 }
 [[gnu::noinline]] int station_application_case() noexcept {

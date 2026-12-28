@@ -1,5 +1,6 @@
 #include "sdk_local_tls.hpp"
 #include "mbedtls/x509.h"
+#include "thm/http_response_reader.hpp"
 #include <array>
 #include <cstdio>
 #include <cstdlib>
@@ -40,13 +41,17 @@ extern "C" void app_main(){
         if(!static_cast<Witness*>(context)->time)return {};
         return std::time(nullptr);
     }};
+    const bool query=std::strcmp(mode,"query")==0;
+    const bool abrupt=std::strcmp(mode,"abrupt")==0;
+    const bool trailing=std::strcmp(mode,"trailing")==0;
     const bool good=std::strcmp(mode,"valid")==0;
+    const bool transport=good||query||abrupt||trailing;
     const bool wrong_name=std::strcmp(mode,"name")==0;
     std::uint32_t required=0;
     if(wrong_name)required=MBEDTLS_X509_BADCERT_CN_MISMATCH;
     else if(std::strcmp(mode,"ca")==0)required=MBEDTLS_X509_BADCERT_NOT_TRUSTED;
     else if(std::strcmp(mode,"expired")==0)required=MBEDTLS_X509_BADCERT_EXPIRED;
-    else if(!good)fail("unknown case");
+    else if(!transport)fail("unknown case");
     if(good){
         w.time=false;
         SdkLocalTls unavailable(network,wall);
@@ -57,6 +62,8 @@ extern "C" void app_main(){
     SdkLocalTls tls(network,wall);
     if(!tls.begin(static_cast<std::uint16_t>(port),wrong_name?"wrong.test":"thermion.test",
                   {ca.data(),size},identity,1000000,true))fail("begin");
+    constexpr SessionToken token{TransportLane::http,identity,1,1};
+    if(tls.begin_query(ReadOnlyQuery::prusalink_status,token)||tls.take_query())fail("unverified query");
     auto result=P::pending;
     // Owner deadline is authoritative; the outer bound only prevents a
     // broken test harness spinning forever if the owner fails to retire.
@@ -65,17 +72,39 @@ extern "C" void app_main(){
         if(result==P::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
     }
     const auto flags=tls.certificate_failure_flags();
-    if(good){
+    if(transport){
+        using Q=SdkTlsQueryProgress;
         if(result!=P::verified||flags)fail("valid handshake");
-        w.network=false;
-        if(tls.step()!=P::refused)fail("network loss");
+        auto wrong=token;wrong.network={2,1};
+        const auto selected=trailing?ReadOnlyQuery::moonraker_status:ReadOnlyQuery::prusalink_status;
+        if(tls.begin_query(selected,wrong)||tls.begin_query(static_cast<ReadOnlyQuery>(255),token)||
+           !tls.begin_query(selected,token)||tls.begin_query(selected,token)||tls.take_query())fail("query admission");
+        if(good){
+            w.network=false;
+            if(tls.step_query()!=Q::refused)fail("network loss before data");
+        }else{
+            auto progress=Q::pending;
+            for(unsigned i=0;i<2000&&progress==Q::pending;++i){
+                progress=tls.step_query();
+                if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
+            }
+            const auto response=tls.take_query();
+            if(query){
+                if(progress!=Q::delivered||!response||response->token!=token)fail("encrypted delivery");
+                const auto parsed=parse_http_response(*response);
+                constexpr std::string_view expected=R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
+                if(!parsed||std::string_view(reinterpret_cast<char const*>(parsed->body.data()),parsed->size)!=expected)
+                    fail("exact response");
+            }else if(progress!=Q::refused||response)fail("invalid TLS response delivered");
+        }
     }else if(result!=P::refused||(flags&required)!=required){
         std::fprintf(stderr,"THERMION_TLS_CERT_EVIDENCE case=%s result=%u flags=%lu required=%lu\n",
                      mode,static_cast<unsigned>(result),static_cast<unsigned long>(flags),
                      static_cast<unsigned long>(required));
         fail("wrong certificate failure reason");
     }
-    if(tls.step()!=P::refused||
+    if(tls.step()!=P::refused||tls.step_query()!=SdkTlsQueryProgress::refused||tls.take_query()||
+       tls.begin_query(ReadOnlyQuery::prusalink_status,token)||
        tls.begin(static_cast<std::uint16_t>(port),"thermion.test",{ca.data(),size},identity,1000000,true))
         fail("terminal retirement");
     tls.close();

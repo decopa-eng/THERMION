@@ -1,10 +1,11 @@
 #pragma once
 #include "thm/native_advisory_contract.hpp"
 #include "thm/http_response_reader.hpp"
+#include "thm/read_only_query.hpp"
 #include "thm/network_session_owner.hpp"
 #include <string_view>
 namespace thm::candidate {
-inline constexpr std::string_view moonraker_query="/printer/objects/query?webhooks=state&print_stats=state&virtual_sdcard=progress";
+
 struct MoonrakerObservation {
     double eventtime{};
     std::optional<pa::PrinterActivity> activity{};
