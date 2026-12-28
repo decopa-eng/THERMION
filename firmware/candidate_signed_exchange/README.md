@@ -226,3 +226,5 @@ Rev462: explicit read-only SDK OTA running partition observation; SDK app image 
 Rev463: scoped exact trusted OTA layout policy and read-only SDK geometry verification, main flash capacity agreement and unique slot/metadata observations; boot receipt binds layout ID. No assumed production offsets, full partition authentication or write authority. Rev463 exact CI pending.
 
 Rev464: common maintenance diagnostic invokes optional SDK target inspection only after fresh verified signed bytes; exact attested rollback identity, layout and capacity, bounded original verification tick, no cached authorization or flash lease. SDK station composition forwards the inspector. No physical/product admission; exact CI pending.
+
+Rev465: exact attested transfer length and actual running-partition read-only SHA-256 in bounded 256-byte chunks. Only matching bytes publish boot identity; original SDK digest and final metadata recheck retained. No write/selection or physical admission; exact CI pending.

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "revision": 465,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "72f2cc9a315f0a58c9bc08a8868d319a3ae4c12b",
+  "task": "INT-344-B",
+  "change": "Trusted boot attestation carries exact signed transfer length. Actual running partition readback via esp_partition_read and streaming SHA-256 over exact bytes, fixed 256-byte scratch, bounded elapsed time and monotonic checks, separate SDK image digest, recheck running slot/state/geometry/rollback possibility after authority and readback. Only matching bytes publish boot evidence. Raw observation alone remains diagnostic.",
+  "previous_ci": {
+    "commit": "72f2cc9a315f0a58c9bc08a8868d319a3ae4c12b",
+    "run_id": 52226460501,
+    "native_checks": 7434,
+    "simulator_checks": 136,
+    "parser_tests": 14,
+    "jobs": [
+      {
+        "id": 161504099223,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161504099555,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 161504099557,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "tests": "Existing native suite checks zero/excess attested length, multi-chunk exact readback, changed bytes, wrong length, failed read, clock rollback and deadline. Target links actual read-only partition API; no physical write or device execution.",
+  "limitations": [
+    "Trusted complete transfer length, generation, manifest digest and boot security/application health still require independent platform authority. Reader requires logical partition bytes equal signed transfer bytes; unsupported packaging/encryption transformations fail closed. Exclusive immutable partition/metadata access required. No OTA write or selection, physical or product acceptance. Exact Rev465 CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

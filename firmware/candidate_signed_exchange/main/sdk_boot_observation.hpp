@@ -1,6 +1,8 @@
 #pragma once
 #include "thm/boot_evidence_owner.hpp"
 #include "ota_layout_policy.hpp"
+#include <span>
+#include <sodium.h>
 namespace thm::qualification {
 // ESP-IDF application-image digest domain, NOT the manifest's digest of
 // the complete signed transfer bytes. Never substitute one for the other.
@@ -21,12 +23,13 @@ struct BootPartitionObservation {
 struct BootAttestation {
     BootPartitionObservation measured{};
     candidate::BootEvidence evidence{};
+    std::uint64_t manifest_bytes{}; // trusted exact complete-transfer length
 };
 struct BootAttestationPort {
     void* context{};
     std::optional<BootAttestation> (*read)(void*,BootPartitionObservation const&) noexcept{};
 };
-[[nodiscard]] inline std::optional<candidate::BootEvidence> bind_boot_observation(
+[[nodiscard]] inline std::optional<BootAttestation> bind_boot_observation(
     BootPartitionObservation const& m,BootAttestationPort authority) noexcept {
     using namespace candidate;
     if(!authority.context||!authority.read||!m.layout||!known_slot(m.slot)||!m.address||!m.capacity||
@@ -34,7 +37,7 @@ struct BootAttestationPort {
        (m.sdk_validation!=BootValidation::pending&&m.sdk_validation!=BootValidation::confirmed&&
         m.sdk_validation!=BootValidation::rejected))return {};
     const auto a=authority.read(authority.context,m);
-    if(!a||a->measured!=m)return {};
+    if(!a||a->measured!=m||!a->manifest_bytes||a->manifest_bytes>m.capacity)return {};
     auto const& e=a->evidence;
     if(!e.running.generation||e.running.slot!=m.slot||!known_digest(e.running.digest)||
        e.observed_at!=m.observed_at||
@@ -44,7 +47,43 @@ struct BootAttestationPort {
        (m.sdk_validation==BootValidation::rejected&&e.validation!=BootValidation::rejected)||
        (e.rollback_eligible&&(!m.sdk_rollback_possible||e.security!=BootSecurity::verified||
          e.validation!=BootValidation::confirmed)))return {};
-    return e;
+    return a;
+}
+// Read-only exact byte-domain verification. The reader returns true only
+// after filling the entire requested span. Fixed scratch space, no heap,
+// no padding/whole-slot substitution, no retained bytes. Both callbacks
+// use the same serialized owner and monotonic epoch. No SDK write access.
+struct BootByteReader {
+    void* context{};
+    bool (*read)(void*,std::size_t,std::span<std::uint8_t>) noexcept{};
+    std::optional<candidate::Tick> (*clock)(void*) noexcept{};
+};
+[[nodiscard]] inline bool verify_boot_bytes(BootAttestation const& grant,BootByteReader reader,
+    candidate::Tick deadline) noexcept {
+    using namespace candidate;
+    if(!reader.context||!reader.read||!reader.clock||!grant.manifest_bytes||
+       grant.manifest_bytes>grant.measured.capacity||!known_digest(grant.evidence.running.digest)||
+       deadline<=grant.measured.observed_at||sodium_init()<0)return false;
+    static_assert(crypto_hash_sha256_BYTES==ImageDigest{}.size());
+    crypto_hash_sha256_state hash{};
+    if(crypto_hash_sha256_init(&hash)!=0)return false;
+    std::array<std::uint8_t,256> buffer{};
+    auto last=grant.measured.observed_at;
+    auto timely=[&]() noexcept {
+        const auto now=reader.clock(reader.context);
+        if(!now||*now<last||*now>=deadline)return false;
+        last=*now;return true;
+    };
+    const auto total=static_cast<std::size_t>(grant.manifest_bytes);
+    for(std::size_t offset=0;offset<total;){
+        const auto count=total-offset<buffer.size()?total-offset:buffer.size();
+        if(!timely()||!reader.read(reader.context,offset,std::span(buffer).first(count))||
+           !timely()||crypto_hash_sha256_update(&hash,buffer.data(),count)!=0)return false;
+        offset+=count;
+    }
+    ImageDigest actual{};
+    return crypto_hash_sha256_final(&hash,actual.data())==0&&timely()&&
+        sodium_memcmp(actual.data(),grant.evidence.running.digest.data(),actual.size())==0;
 }
 // Combine independently attested manifest identity with the measured
 // geometry. Both digest domains remain separate. This is a necessary

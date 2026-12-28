@@ -76,11 +76,31 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     // Separate independent authority; the raw SDK record alone can never
     // become a verified manifest identity or a confirmed application boot.
     const auto bound=bind_boot_observation(m,authority_);
+    struct ReadContext {esp_partition_t const* partition;Tick floor;bool clock_failed{};};
+    ReadContext readback{running,*after};
+    const BootByteReader reader{&readback,
+        [](void* p,std::size_t offset,std::span<std::uint8_t> out) noexcept {
+            auto& r=*static_cast<ReadContext*>(p);
+            return esp_partition_read(r.partition,offset,out.data(),out.size())==ESP_OK;
+        },
+        [](void* p) noexcept -> std::optional<Tick> {
+            auto& r=*static_cast<ReadContext*>(p);
+            const auto tick=platform_monotonic_tick();
+            if(!tick||*tick<r.floor){r.clock_failed=true;return {};}
+            r.floor=*tick;return tick;
+        }};
+    const bool bytes_match=bound&&verify_boot_bytes(*bound,reader,*deadline);
+    // Recheck the live metadata after the authority and potentially long
+    // readback. Exclusive metadata/flash ownership remains a prerequisite.
+    if(esp_ota_get_running_partition()!=running||state(running)!=initial||
+       geometry(running,slot)!=initial_geometry||
+       esp_ota_check_rollback_is_possible()!=m.sdk_rollback_possible)return {};
     const auto done=platform_monotonic_tick();
-    if(!done||*done<*after){terminal_=true;return {};}
+    if(readback.clock_failed||!done||*done<readback.floor){terminal_=true;return {};}
     last_tick_=done;
     if(*done>=*deadline)return {};
-    measurement_=m;evidence_=bound;geometry_=initial_geometry;
+    measurement_=m;geometry_=initial_geometry;
+    if(bytes_match)evidence_=bound->evidence;
     return measurement_;
 }
 bool SdkBootObserver::inspect_target(VerifiedTransfer const& transfer) noexcept {

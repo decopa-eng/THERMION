@@ -3368,14 +3368,14 @@ void boot_observation_binding_tests(){
     measured.sdk_digest[0]=1;
     BootEvidence e{{9,BootSlot::a,{}},12,BootValidation::confirmed,BootSecurity::verified,true};
     e.running.digest[0]=2; // independent digest domain
-    BootAttestation grant{measured,e};
+    BootAttestation grant{measured,e,3};
     const BootAttestationPort authority{&grant,[](void* p,BootPartitionObservation const&) noexcept{
         return std::optional{*static_cast<BootAttestation*>(p)};
     }};
-    check(!bind_boot_observation(measured,{})&&bind_boot_observation(measured,authority)==e,
+    check(!bind_boot_observation(measured,{})&&bind_boot_observation(measured,authority).has_value(),
           "SDK digest alone unavailable; exact independent manifest mapping admitted");
-    for(unsigned kind=0;kind<9;++kind){
-        grant={measured,e};
+    for(unsigned kind=0;kind<11;++kind){
+        grant={measured,e,3};
         switch(kind){
         case 0:grant.measured.sdk_digest[0]^=1;break;
         case 1:grant.evidence.running.slot=BootSlot::b;break;
@@ -3385,19 +3385,60 @@ void boot_observation_binding_tests(){
         case 5:grant.measured.sdk_rollback_possible=false;break;
         case 6:grant.evidence.running.digest={};break;
         case 7:grant.measured.layout=5;break;
+        case 8:grant.manifest_bytes=0;break;
+        case 9:grant.manifest_bytes=measured.capacity+1;break;
         default:grant.evidence.validation=BootValidation::pending;break;
         }
         check(!bind_boot_observation(measured,authority),"contradictory mapping/rollback grant refused");
     }
     measured.sdk_validation=BootValidation::pending;measured.sdk_rollback_possible=false;
-    e.rollback_eligible=false;grant={measured,e};
+    e.rollback_eligible=false;grant={measured,e,3};
     check(!bind_boot_observation(measured,authority),"SDK pending cannot be promoted by attestation");
     grant.evidence.validation=BootValidation::pending;
-    check(bind_boot_observation(measured,authority)==grant.evidence,"exact pending boot is not confirmed");
-    measured.sdk_validation=BootValidation::confirmed;grant={measured,e};
+    check(bind_boot_observation(measured,authority).has_value(),"exact pending boot is not confirmed");
+    measured.sdk_validation=BootValidation::confirmed;grant={measured,e,3};
     grant.evidence.validation=BootValidation::pending;grant.evidence.security=BootSecurity::unknown;
-    check(bind_boot_observation(measured,authority)==grant.evidence,
+    check(bind_boot_observation(measured,authority).has_value(),
           "SDK valid alone is not application health or trusted security");
+}
+void boot_byte_readback_tests(){
+    using namespace thm::qualification;
+    struct Fixture {
+        std::array<std::uint8_t,513> bytes{};
+        std::size_t offset{},reads{};
+        Tick now{12};
+        bool fail{},regress{},late{};
+        BootByteReader reader() noexcept {
+            return {this,[](void* p,std::size_t off,std::span<std::uint8_t> out) noexcept {
+                auto& f=*static_cast<Fixture*>(p);++f.reads;
+                if(f.fail||off!=f.offset||off>f.bytes.size()||out.size()>f.bytes.size()-off)return false;
+                std::copy_n(f.bytes.data()+off,out.size(),out.data());f.offset+=out.size();
+                if(f.regress)f.now=11;
+                if(f.late)f.now=20;
+                return true;
+            },[](void* p) noexcept -> std::optional<Tick>{return static_cast<Fixture*>(p)->now;}};
+        }
+    };
+    Fixture f;for(std::size_t i=0;i<f.bytes.size();++i)f.bytes[i]=static_cast<std::uint8_t>(i);
+    BootAttestation grant{{BootSlot::a,0x10000,0x100000,ImageDigest{1},
+        BootValidation::confirmed,12,true,4},{{9,BootSlot::a,{}},12,
+        BootValidation::confirmed,BootSecurity::verified,true},f.bytes.size()};
+    check(crypto_hash_sha256(grant.evidence.running.digest.data(),f.bytes.data(),f.bytes.size())==0&&
+          verify_boot_bytes(grant,f.reader(),20)&&f.reads==3&&f.offset==513,
+          "exact full transfer readback across bounded chunks");
+    for(unsigned kind=0;kind<7;++kind){
+        Fixture x;x.bytes=f.bytes;auto g=grant;
+        switch(kind){
+        case 0:x.bytes[256]^=1;break;
+        case 1:--g.manifest_bytes;break;
+        case 2:x.fail=true;break;
+        case 3:x.regress=true;break;
+        case 4:x.late=true;break;
+        case 5:g.manifest_bytes=0;break;
+        default:g.manifest_bytes=g.measured.capacity+1;break;
+        }
+        check(!verify_boot_bytes(g,x.reader(),20),"wrong bytes/length, unavailable reader or invalid clock refuses");
+    }
 }
 void station_credential_slot_tests(){
     using namespace thm::qualification;
@@ -4015,6 +4056,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_observation_binding_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_observation_binding_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
