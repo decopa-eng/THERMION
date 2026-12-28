@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "revision": 518,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "4cbef3e0152b7f6ee8bc6cf10212d816a5fbbd7d",
+  "rev517_partial_evidence": {
+    "runtime": {
+      "run_id": 52307392699,
+      "job_id": 161769122325,
+      "conclusion": "failure",
+      "linux_sdk_build": "success",
+      "valid_handshake": "PASS flags=0; missing-time/link-retirement checks also passed in same case",
+      "wrong_ca": "SDK handshake returned -0x2700; strict reason assertion failed",
+      "wrong_name": "not reached",
+      "expired": "not reached"
+    },
+    "native_target": {
+      "run_id": 52307392675,
+      "conclusion": "success",
+      "native_jobs": [
+        161769123108,
+        161769122972
+      ],
+      "combined_checks": 8678,
+      "target_job": 161769122333,
+      "first_party_units": 83,
+      "elf_sha256": "28e0f5a31567a20c902401548266f3da52be37984062d6b659e1bfe20cfd5c3a",
+      "elf_bytes": 19226192,
+      "section_bytes": {
+        ".dram0.bss": 20648,
+        ".dram0.data": 14368,
+        ".flash.rodata": 170076,
+        ".flash.text": 958246
+      },
+      "exact_checkout_verified": true
+    },
+    "consistency_runs": [
+      52307392735,
+      52307392711,
+      52307392707,
+      52307392703
+    ]
+  },
+  "root_cause": "Pinned ESP-TLS records certificate flags only when mbedtls_ssl_get_peer_cert returns a certificate; pinned Mbed TLS getter requires completed session and returns null otherwise. Failed certificate negotiation can therefore have actual X.509 failure and no wrapper flags. Mbed TLS public verify-result accessor can read negotiating session and returns UINT32_MAX if unavailable. Do not enable retained peer certificates merely for diagnostics.",
+  "references": [
+    "https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp-tls/esp_tls_mbedtls.c",
+    "https://github.com/espressif/mbedtls/blob/ce3f3485a121c100f58f36d700cb35b060f6e866/library/ssl_tls.c"
+  ],
+  "change": "When SDK reports exact X.509 certificate verification error, read actual Mbed TLS verification result before destroying context. Reject unavailable sentinel; use actual wrapper flags if present and direct result unavailable/zero. Never synthesize flags or weaken rejection. Compile-time backend guard; retain target API references; improve numeric failure-only harness diagnostics. Original strict negative assertions unchanged.",
+  "tests": "Exact Linux 4-case actual handshake qualification, existing automatically triggered target and native regressions; no additional suites.",
+  "limitations": [
+    "Rev517 actual successful loopback case established; full negative suite not passed. Rev518 pending exact CI.",
+    "No external transport, real credential, hardware execution or runtime resource admission. INT-344-B/C open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

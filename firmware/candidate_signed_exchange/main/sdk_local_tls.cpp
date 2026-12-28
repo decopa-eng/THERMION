@@ -1,6 +1,11 @@
 #include "sdk_local_tls.hpp"
 #ifdef ESP_PLATFORM
 #include "sdkconfig.h"
+#include "mbedtls/ssl.h"
+#include "mbedtls/x509.h"
+#if !defined(CONFIG_ESP_TLS_USING_MBEDTLS) || !CONFIG_ESP_TLS_USING_MBEDTLS
+#error Mbed TLS backend required for certificate evidence
+#endif
 #if defined(CONFIG_IDF_TARGET_LINUX)
 #include <arpa/inet.h>
 #include <sys/socket.h>
@@ -77,10 +82,23 @@ SdkTlsProgress SdkLocalTls::step() noexcept {
     const int result=esp_tls_conn_new_async("127.0.0.1",9,static_cast<int>(port_),&config_,tls_);
     if(result<0){
         esp_tls_error_handle_t error{};
-        int flags{};
+        int code{},flags{};
         if(esp_tls_get_error_handle(tls_,&error)==ESP_OK&&error){
-            (void)esp_tls_get_and_clear_last_error(error,nullptr,&flags);
-            if(flags>0)certificate_flags_=static_cast<std::uint32_t>(flags);
+            (void)esp_tls_get_and_clear_last_error(error,&code,&flags);
+            if(code==-MBEDTLS_ERR_X509_CERT_VERIFY_FAILED){
+                // ESP-TLS may omit certificate flags when no completed
+                // peer session exists. Read the public Mbed TLS result
+                // from the still-owned negotiating session, not a guessed
+                // reason. The unavailable sentinel is never evidence.
+                const auto* ssl=static_cast<mbedtls_ssl_context const*>(esp_tls_get_ssl_context(tls_));
+                if(ssl){
+                    const auto observed=mbedtls_ssl_get_verify_result(ssl);
+                    if(observed!=std::numeric_limits<std::uint32_t>::max())
+                        certificate_flags_=observed;
+                }
+                if(!certificate_flags_&&flags>0)
+                    certificate_flags_=static_cast<std::uint32_t>(flags);
+            }
         }
         retire();return P::refused;
     }

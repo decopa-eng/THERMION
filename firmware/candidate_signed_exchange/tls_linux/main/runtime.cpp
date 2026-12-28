@@ -69,7 +69,12 @@ extern "C" void app_main(){
         if(result!=P::verified||flags)fail("valid handshake");
         w.network=false;
         if(tls.step()!=P::refused)fail("network loss");
-    }else if(result!=P::refused||(flags&required)!=required)fail("wrong certificate failure reason");
+    }else if(result!=P::refused||(flags&required)!=required){
+        std::fprintf(stderr,"THERMION_TLS_CERT_EVIDENCE case=%s result=%u flags=%lu required=%lu\n",
+                     mode,static_cast<unsigned>(result),static_cast<unsigned long>(flags),
+                     static_cast<unsigned long>(required));
+        fail("wrong certificate failure reason");
+    }
     if(tls.step()!=P::refused||
        tls.begin(static_cast<std::uint16_t>(port),"thermion.test",{ca.data(),size},identity,1000000,true))
         fail("terminal retirement");
