@@ -1,5 +1,8 @@
 #include "platform_clock.hpp"
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "esp_timer.h"
 #else
 #include <time.h>
@@ -7,7 +10,7 @@
 namespace thm::qualification {
 using candidate::NetworkTick;
 std::optional<NetworkTick> platform_monotonic_tick() noexcept {
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
     const auto now=esp_timer_get_time();
     if(now<0)return {};
     return static_cast<NetworkTick>(now);

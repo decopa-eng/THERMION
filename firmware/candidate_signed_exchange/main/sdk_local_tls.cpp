@@ -1,8 +1,13 @@
 #include "sdk_local_tls.hpp"
 #ifdef ESP_PLATFORM
 #include "sdkconfig.h"
+#if defined(CONFIG_IDF_TARGET_LINUX)
+#include <arpa/inet.h>
+#include <sys/socket.h>
+#else
 #include "lwip/inet.h"
 #include "lwip/sockets.h"
+#endif
 #include <algorithm>
 namespace thm::qualification {
 using namespace candidate;
@@ -70,7 +75,16 @@ SdkTlsProgress SdkLocalTls::step() noexcept {
     if(verified_)return P::verified;
     // Numeric loopback only; never pass a caller name to DNS.
     const int result=esp_tls_conn_new_async("127.0.0.1",9,static_cast<int>(port_),&config_,tls_);
-    if(result<0||!live()){retire();return P::refused;}
+    if(result<0){
+        esp_tls_error_handle_t error{};
+        int flags{};
+        if(esp_tls_get_error_handle(tls_,&error)==ESP_OK&&error){
+            (void)esp_tls_get_and_clear_last_error(error,nullptr,&flags);
+            if(flags>0)certificate_flags_=static_cast<std::uint32_t>(flags);
+        }
+        retire();return P::refused;
+    }
+    if(!live()){retire();return P::refused;}
     if(result==0)return P::pending;
     if(result!=1){retire();return P::refused;}
     // Successful TLS alone must not substitute for the selected endpoint.

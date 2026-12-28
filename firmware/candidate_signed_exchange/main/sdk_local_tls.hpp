@@ -32,6 +32,7 @@ class SdkLocalTls final {
     candidate::NetworkTick last_{},deadline_{};
     std::time_t last_wall_{};
     std::uint16_t port_{};
+    std::uint32_t certificate_flags_{};
     bool attempted_{},verified_{},busy_{};
     [[nodiscard]] bool live() noexcept;
     void retire() noexcept;
@@ -44,6 +45,8 @@ public:
         std::span<unsigned char const> trusted_ca_der,candidate::NetworkIdentity,
         candidate::NetworkTick duration,bool local_approval) noexcept;
     [[nodiscard]] SdkTlsProgress step() noexcept;
+    // Numeric SDK certificate failure flags only; no peer or secret data.
+    [[nodiscard]] std::uint32_t certificate_failure_flags() const noexcept{return certificate_flags_;}
     void close() noexcept;
 };
 }
