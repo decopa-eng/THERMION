@@ -1,4 +1,5 @@
 #include "boot_confirmation.hpp"
+#include "signed_ota_archive.hpp"
 #include "platform_clock.hpp"
 namespace thm::qualification {
 using namespace candidate;
@@ -345,11 +346,16 @@ ManifestCommit SdkBootConfirmation::retire_confirmed(BootConfirmationSample cons
     if(!tick||*tick<*start||*tick>=deadline)return R::refused;
     return journal_.retire_confirmed(s.record,rolled_back,*tick,deadline);
 }
-BootRetirementResult SdkBootConfirmation::retire(BootRetirementAuthority authority,Tick duration,bool approval) noexcept {
+BootRetirementResult SdkBootConfirmation::retire(std::uint64_t domain,std::array<std::uint8_t,32> const& key,
+    BootConfirmationAuthority authority,Tick duration,bool approval) noexcept {
 #if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)
     approval=false;
 #endif
-    return owner_.retire(authority,duration,approval);
+    if(!approval||!duration||!distinct_ota_archive_key(domain,key,policy_.trusted_key)||
+       !authority.context||!authority.check)return BootRetirementResult::refused;
+    NvsOtaArchiveSource source;
+    SignedOtaArchive proof(domain,key,source.port(),authority);
+    return owner_.retire(proof.port(),duration,approval);
 }
 BootRollbackResult SdkBootConfirmation::reject(BootRollbackAuthority authority,Tick duration,bool approval) noexcept {
 #if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)

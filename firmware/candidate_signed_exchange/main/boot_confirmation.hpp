@@ -81,13 +81,16 @@ class SdkBootConfirmation final {
     [[nodiscard]] std::optional<BootRollbackSample> rollback_sample(candidate::Tick deadline) noexcept;
     [[nodiscard]] bool mark_invalid(BootRollbackSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
     [[nodiscard]] ManifestCommit retire_confirmed(BootConfirmationSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
+    // Only the configured archive receiver may request SDK retirement.
+    // Unlike the generic native owner, this path always verifies NVS proof.
+    [[nodiscard]] BootRetirementResult retire(std::uint64_t domain,std::array<std::uint8_t,32> const& key,
+        BootConfirmationAuthority,candidate::Tick duration,bool local_approval) noexcept;
 public:
     SdkBootConfirmation(NvsOtaSelectionJournal&,SdkBootObserver&,candidate::ImageTrustPolicy) noexcept;
     SdkBootConfirmation(SdkBootConfirmation const&)=delete;
     SdkBootConfirmation& operator=(SdkBootConfirmation const&)=delete;
     [[nodiscard]] BootRollbackResult reject(BootRollbackAuthority,candidate::Tick duration,bool local_approval) noexcept;
     [[nodiscard]] BootConfirmationResult confirm(BootConfirmationAuthority,candidate::Tick duration,bool local_approval) noexcept;
-    [[nodiscard]] BootRetirementResult retire(BootRetirementAuthority,candidate::Tick duration,bool local_approval) noexcept;
 };
 #endif
 }

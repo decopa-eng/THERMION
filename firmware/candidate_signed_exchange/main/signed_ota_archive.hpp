@@ -237,8 +237,12 @@ public:
 // Exclusive maintenance ownership and explicit approval still required.
 class SdkOtaArchiveReceiver final {
     SdkBootConfirmation& boot_;
+    const std::uint64_t domain_;
+    const std::array<std::uint8_t,32> key_;
     const bool trust_configured_;
     NvsOtaArchiveCache cache_;
+    bool busy_{};
+    struct Guard {bool& b;explicit Guard(bool& f) noexcept:b(f){b=true;}~Guard(){b=false;}};
     [[nodiscard]] OtaArchiveObservation observation() noexcept {
         return {&boot_,[](void* p,candidate::Tick deadline) noexcept{
             return static_cast<SdkBootConfirmation*>(p)->sample(deadline);
@@ -246,8 +250,10 @@ class SdkOtaArchiveReceiver final {
     }
 public:
     SdkOtaArchiveReceiver(SdkBootConfirmation& boot,std::uint64_t domain,
-        std::array<std::uint8_t,32> key) noexcept:boot_(boot),
+        std::array<std::uint8_t,32> key) noexcept:boot_(boot),domain_(domain),key_(key),
         trust_configured_(distinct_ota_archive_key(domain,key,boot.policy_.trusted_key)),cache_(domain,key){}
+    SdkOtaArchiveReceiver(SdkOtaArchiveReceiver const&)=delete;
+    SdkOtaArchiveReceiver& operator=(SdkOtaArchiveReceiver const&)=delete;
     [[nodiscard]] ManifestCommit import(OtaArchiveProof const& expected,OtaArchiveProof const& proof,
         BootConfirmationAuthority authority,candidate::Tick duration,bool approval) noexcept {
         return import_wire(expected,proof,authority,duration,approval);
@@ -255,8 +261,17 @@ public:
     [[nodiscard]] ManifestCommit import_wire(std::span<std::uint8_t const> expected,
         std::span<std::uint8_t const> proof,BootConfirmationAuthority authority,
         candidate::Tick duration,bool approval) noexcept {
-        if(!trust_configured_)return ManifestCommit::refused;
+        if(!trust_configured_||busy_)return ManifestCommit::refused;
+        Guard guard(busy_);
         return cache_.import_wire(expected,proof,observation(),authority,duration,approval);
+    }
+    // Shared configured trust and fresh durable proof; no raw authority
+    // injection into the actual SDK retirement backend.
+    [[nodiscard]] BootRetirementResult retire(BootConfirmationAuthority authority,
+        candidate::Tick duration,bool approval) noexcept {
+        if(busy_)return BootRetirementResult::refused;
+        Guard guard(busy_);
+        return boot_.retire(domain_,key_,authority,duration,approval);
     }
 };
 #endif

@@ -39,6 +39,10 @@ using namespace thm::qualification;
 // storage concurrently. Explicit non-inlining keeps per-case compiler
 // frames independently observable even in the size-optimized target.
 #ifdef ESP_PLATFORM
+template<class T> concept RawSdkRetirement = requires(T& x,BootRetirementAuthority a) {
+    x.retire(a,1000000,true);
+};
+static_assert(!RawSdkRetirement<SdkBootConfirmation>);
 [[gnu::noinline]] int station_application_case() noexcept {
     NvsInstalledManifest installed;
     const auto source=installed.source();
@@ -60,7 +64,8 @@ using namespace thm::qualification;
     if(archive_port.check(archive_port.context,{},0))return 26;
     if(confirm.confirm({},1000000,false)!=BootConfirmationResult::refused||
        confirm.reject({},1000000,false)!=BootRollbackResult::refused||
-       confirm.retire({},1000000,false)!=BootRetirementResult::refused)return 26;
+       archive_cache.retire({},1000000,false)!=BootRetirementResult::refused||
+       archive_cache.retire({},1000000,true)!=BootRetirementResult::refused)return 26;
     if(inspect_sdk_ota_recovery(history,boot,{},1000000,false).phase!=OtaRecoveryPhase::unavailable)return 26;
     if(boot.sample(1000000,false)||boot_owner.current(platform_monotonic_tick())||
        boot.target_port().compatible({}))return 26;
