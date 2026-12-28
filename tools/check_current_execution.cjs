@@ -6,7 +6,7 @@ function validateCurrentExecution(m, files, load, phaseIds) {
  const errors=[],eq=(a,b,n)=>{if(a!==b)errors.push(n+": "+JSON.stringify(a)+" != "+JSON.stringify(b));};
  const o=m.active_software_first,e=o?.current_execution;
  if(!e||!m.next||!m.historical_next)return ["missing live or historical execution index"];
- const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
+ const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x)&&x!=="0".repeat(40);
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const receipts=[...files].map(p=>({p,match:p.match(/^spec\/review\/CANDIDATE-.*-REV(\d+)(-VERIFIED)?\.json$/)})).filter(x=>x.match).map(x=>({p:x.p,revision:Number(x.match[1]),verified:!!x.match[2]}));
  const latest=verified=>Math.max(0,...receipts.filter(x=>x.verified===verified).map(x=>x.revision));
@@ -24,9 +24,10 @@ function validateCurrentExecution(m, files, load, phaseIds) {
  eq(e.candidate_revision,latest(false),"latest candidate revision");
  eq(e.latest_verified_revision,latest(true),"latest verified revision");
  eq(e.latest_verified_revision<=e.candidate_revision,true,"verified not ahead of candidate");
- eq(sha(e.candidate_commit),true,"candidate commit");
+ eq(sha(e.candidate_input_commit),true,"candidate input commit");
  eq(sha(e.latest_verified_commit),true,"verified commit");
  const c=readReceipt(e.candidate_receipt,e.candidate_revision,false);
+ eq(c.input_commit,e.candidate_input_commit,"candidate input binding");
  const v=readReceipt(e.latest_verified_receipt,e.latest_verified_revision,true);
  eq(v.conclusion,"success","verified conclusion");
  eq(v.tested_commit,e.latest_verified_commit,"verified commit binding");
@@ -34,9 +35,15 @@ function validateCurrentExecution(m, files, load, phaseIds) {
  eq(receipts.some(x=>x.p===verifiedCandidate&&x.revision===e.latest_verified_revision&&!x.verified),true,"verified candidate receipt");
  eq(e.candidate_status,e.latest_verified_revision===e.candidate_revision?"VERIFIED_SCOPED":"PENDING_EXACT_CI","candidate status");
  if(e.candidate_status==="VERIFIED_SCOPED"){
+   eq(sha(e.candidate_commit),true,"verified candidate commit identity");
    eq(e.candidate_commit,e.latest_verified_commit,"verified candidate commit");
    eq(verifiedCandidate,e.candidate_receipt,"verified candidate binding");
- }else if(c.previous_verified)eq(c.previous_verified,e.latest_verified_receipt,"previous verified receipt");
+ }else{
+   // A candidate cannot include the SHA of the commit that introduces
+   // itself. Null is required until that exact identity is known.
+   eq(e.candidate_commit===null||sha(e.candidate_commit),true,"pending candidate commit");
+   eq(c.previous_verified,e.latest_verified_receipt,"previous verified receipt");
+ }
  const native=v.native?.jobs||[];
  eq(native.length,2,"native profiles");
  eq(native.some(x=>x.sanitizers==="ON")&&native.some(x=>x.sanitizers==="OFF"),true,"distinct native profiles");
@@ -67,7 +74,11 @@ function validateCurrentExecution(m, files, load, phaseIds) {
  eq(o.scoped_offline_software?.total,25,"offline denominator");eq(o.scoped_offline_software?.closed,25,"offline closure");eq(o.scoped_offline_software?.remaining,0,"offline remainder");
  eq(o.original_product_tasks,m.counts.tasks,"product denominator");eq(o.product_tasks_closed,m.counts.product_tasks_closed,"product closure");
  const a=e.int_344?.A,b=e.int_344?.B,s=e.int_344?.C;
- eq(a?.software_status,"VERIFIED_SCOPED","A software");eq(a?.receipt,"spec/review/CANDIDATE-TARGET-LINK-REV344-VERIFIED.json","A evidence");eq(files.has(a?.receipt),true,"A receipt path");
+ eq(a?.software_status,"VERIFIED_SCOPED","A software");eq(a?.receipt,"spec/review/CANDIDATE-TARGET-LINK-REV344-VERIFIED.json","A evidence");
+ const aReceipt=readReceipt(a?.receipt,344,true);
+ eq(aReceipt.next_actions?.find(x=>x.id==="INT-344-A")?.status,"DONE","A original closure");
+ eq(aReceipt.result?.scope,"ADVISORY_PARSER_AND_SESSION_LINK_ONLY","A target link scope");
+ eq(aReceipt.ci?.jobs?.length===3&&aReceipt.ci.jobs.every(x=>x.conclusion==="success"&&x.checkout_verified===true),true,"A exact CI");
  eq(b?.software_status,"IN_PROGRESS","B software");eq(b?.latest_verified_receipt,e.latest_verified_receipt,"B latest receipt");
  if(!s){errors.push("missing INT-344-C");return errors;}
  eq(s.software_status,"VERIFIED_SCOPED","C scoped software");

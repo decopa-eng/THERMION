@@ -85463,10 +85463,11 @@
       "candidate_commit": "aa2c0fc0ced3ad68125ccd5d67cde76c882cabec",
       "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
-        "revision": 1,
-        "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV01.json",
+        "revision": 2,
+        "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
         "guard": "tools/check_current_execution.cjs"
-      }
+      },
+      "candidate_input_commit": "e76c07040db54801f0d3a025beb4129720cfbbab"
     },
     "historical_integration_through_rev360": {
       "candidate_target_integration": {

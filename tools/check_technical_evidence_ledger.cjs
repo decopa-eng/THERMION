@@ -739,7 +739,10 @@ function validate315(v,read){
 function validate315Preparation(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const paths=["spec/MODULE-PORTS.json","spec/review/TECHNICAL-EVIDENCE-REV307.json","spec/review/TECHNICAL-EVIDENCE-REV315-OFFLINE.json","DEVELOPMENT-ROLE-POLICY.json","spec/review/P0-ACTIVE-SCOPE-2026-12-27.json","DEVELOPMENT-WORKFLOW.md"];
- const pins=Object.fromEntries(paths.map(p=>[p,read(p).sha]));req(eq(v.sources,pins),"Rev315 preparation pins");
+ // The living workflow navigation can change after this desk snapshot.
+ // Its historical pin is resolved in the exact receipt-introducing tree;
+ // the other five immutable source pins still require the live blobs.
+ const pins=Object.fromEntries(paths.map(p=>[p,p==="DEVELOPMENT-WORKFLOW.md"?historicalBlob("3543d6e2ce863b7528c2e86fa4a6682ccaef21ea",p):read(p).sha]));req(eq(v.sources,pins),"Rev315 preparation pins");
  const ports=JSON.parse(read(paths[0]).content).bindings,prev=JSON.parse(read(paths[1]).content),e=JSON.parse(read(paths[2]).content),policy=JSON.parse(read(paths[3]).content),p0=JSON.parse(read(paths[4]).content);
  req(v.schema_version===1&&v.revision===315&&v.status==="DESK_PREPARATION_ONLY_NOT_PRODUCT_ADMISSION"&&v.full_product_admission===false&&v.physical_operation_authorized===false&&v.product_acceptance===false&&v.independent_acceptance===false&&policy.full_product_admission===false&&p0.constraints.physical_operation_authorized===false,"Rev315 preparation scope");
  req(v.rows.length===25&&eq(v.rows.map(x=>x.id),prev.port_gap_rows.map(x=>x.id)),"Rev315 preparation coverage");
@@ -750,7 +753,7 @@ console.log("THERMION_OFFLINE_VERSIONED_ADVISORY_EVIDENCE "+JSON.stringify(negat
  x=>x.source_blobs["tools/offline/versioned_printer_advisory.hpp"]="0".repeat(40),x=>x.source_recheck.matched--,x=>x.tested_commit="0".repeat(40),x=>x.previous_offline_evidence.blob_sha="0".repeat(40),x=>x.related_open_bindings.pop(),x=>x.port_gap_rows.pop(),x=>x.new_binding_anchors=1,x=>x.counts.bindings_with_partial_fixture_assertion++,x=>x.ci.jobs[0].checks++,x=>x.ci.jobs.pop(),x=>x.full_product_admission=true,x=>x.runtime_binding_verified=true,x=>x.independent_acceptance=true,x=>x.physical_operation_authorized=true
 ])));
 console.log("THERMION_PRODUCT_PREPARATION_EVIDENCE "+JSON.stringify(negative305(j("spec/review/PRODUCT-CANDIDATE-PREPARATION-REV315.json"),validate315Preparation,[
- x=>x.sources["spec/MODULE-PORTS.json"]="0".repeat(40),x=>x.rows.pop(),x=>x.rows[0].provider="thm_api",x=>x.rows[0].admission="ADMITTED",x=>x.rows[0].profile="host_mock",x=>x.rows[0].runtime_binding_verified=true,x=>x.rows[0].remaining_product_evidence="",x=>x.rows[0].rev315_related_offline_evidence=true,x=>x.counts.admitted_ports=1,x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
+ x=>x.sources["spec/MODULE-PORTS.json"]="0".repeat(40),x=>x.sources["DEVELOPMENT-WORKFLOW.md"]="0".repeat(40),x=>x.rows.pop(),x=>x.rows[0].provider="thm_api",x=>x.rows[0].admission="ADMITTED",x=>x.rows[0].profile="host_mock",x=>x.rows[0].runtime_binding_verified=true,x=>x.rows[0].remaining_product_evidence="",x=>x.rows[0].rev315_related_offline_evidence=true,x=>x.counts.admitted_ports=1,x=>x.full_product_admission=true,x=>x.physical_operation_authorized=true,x=>x.independent_acceptance=true
 ])));
 
 function validate316Policy(v,read){
