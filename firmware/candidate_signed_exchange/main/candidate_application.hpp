@@ -78,9 +78,11 @@ class CandidateApplication final {
     const candidate::NetworkStatusPort wifi_network_;
     candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
     std::uint64_t wifi_sequence_{};
-    bool network_used_{};
+    bool network_used_{},wifi_network_retired_{};
     [[nodiscard]] bool network_allowed() const noexcept;
-    [[nodiscard]] bool network_source_allowed(candidate::NetworkStatusPort) const noexcept;
+    [[nodiscard]] bool network_source_allowed(candidate::NetworkStatusPort) noexcept;
+    [[nodiscard]] std::optional<candidate::NetworkStatus> confirmed_network(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] candidate::NetworkStatusPort admitted_network(candidate::NetworkStatusPort) noexcept;
     void capture_wifi(candidate::WifiSetupResult) noexcept;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;

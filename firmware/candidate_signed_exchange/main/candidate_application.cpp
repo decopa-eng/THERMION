@@ -158,7 +158,7 @@ bool CandidateApplication::start(NetworkStatusPort network,NetworkTick ttl,Netwo
     if(busy_||closed_)return false;
     Busy busy(busy_);
     if(!network_source_allowed(network)||service_.running()||!refresh())return false;
-    if(!service_.start(network,status_.port(),modes_,ttl,expiry,client_seed,server_seed,entropy))return false;
+    if(!service_.start(admitted_network(network),status_.port(),modes_,ttl,expiry,client_seed,server_seed,entropy))return false;
     // Record only a successful service start and its already checked denial.
     // Do not flood the bounded ring on every poll.
     network_used_=true;
@@ -187,7 +187,7 @@ bool CandidateApplication::select_printer(NetworkStatusPort network,pa::Advisory
     std::string_view serial,SnapmakerProfile profile) noexcept {
     if(busy_||closed_)return false;
     Busy busy(busy_);
-    if(!network_source_allowed(network)||!printer_.select(network,config,serial,profile))return false;
+    if(!network_source_allowed(network)||!printer_.select(admitted_network(network),config,serial,profile))return false;
     network_used_=true;return true;
 }
 bool CandidateApplication::begin_printer(NetworkIdentity id,std::uint64_t session,NetworkTick duration) noexcept {
@@ -241,18 +241,38 @@ bool CandidateApplication::network_allowed() const noexcept {
     // association was restored. Require a fresh committed setup first.
     return wifi_state_==WifiSetupResult::refused||wifi_state_==WifiSetupResult::committed;
 }
-bool CandidateApplication::network_source_allowed(NetworkStatusPort network) const noexcept {
+std::optional<NetworkStatus> CandidateApplication::confirmed_network(std::optional<NetworkTick> now) noexcept {
+    if(wifi_network_retired_||wifi_state_!=WifiSetupResult::committed||closed_)return {};
+    const auto expected=wifi_setup_.committed_identity();
+    const auto live=wifi_network_.current(now);
+    if(!expected||addressed_identity(live,now)!=expected){
+        // An observed loss/identity change consumes this admission.
+        // Existing session owners receive unavailable and retire their
+        // resources; do not bypass their cleanup by changing wifi_state_.
+        wifi_network_retired_=true;return {};
+    }
+    return live;
+}
+bool CandidateApplication::network_source_allowed(NetworkStatusPort network) noexcept {
     if(!network_allowed())return false;
-    // A committed trial only attests the configured provider; do not let
-    // a caller substitute a different source of network identity.
-    return wifi_state_!=WifiSetupResult::committed||
-        (network.context==wifi_network_.context&&network.read==wifi_network_.read);
+    if(wifi_state_!=WifiSetupResult::committed)return true;
+    if(network.context!=wifi_network_.context||network.read!=wifi_network_.read)return false;
+    return confirmed_network(platform_monotonic_tick()).has_value();
+}
+NetworkStatusPort CandidateApplication::admitted_network(NetworkStatusPort network) noexcept {
+    if(wifi_state_!=WifiSetupResult::committed)return network;
+    // Both service and printer keep the exact identity gate, not the
+    // underlying port. A later reconnect cannot reuse profile approval.
+    return {this,[](void* p,std::optional<NetworkTick> now) noexcept{
+        return static_cast<CandidateApplication*>(p)->confirmed_network(now);
+    }};
 }
 void CandidateApplication::capture_wifi(WifiSetupResult result) noexcept {
     // A refused mismatched/unauthorized operation must not erase an active
     // transaction or a prior uncertain disposition.
     if(result==WifiSetupResult::refused)return;
     wifi_state_=result;
+    if(result==WifiSetupResult::committed)wifi_network_retired_=false;
     if(result!=WifiSetupResult::testing)wifi_sequence_=0;
 }
 WifiSetupResult CandidateApplication::begin_wifi_setup(std::uint64_t sequence,

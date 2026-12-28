@@ -52,9 +52,9 @@ void normal(){
     auto exact=f.evidence;f.evidence->request.profile=21;check(f.client.confirm(1,1)==R::refused,"wrong profile evidence");f.evidence=exact;
     f.evidence->network.address=2;check(f.client.confirm(1,1)==R::refused,"wrong address");f.evidence=exact;
     f.evidence->observed_at=0;check(f.client.confirm(1,1)==R::refused,"stale trial");f.evidence=exact;
-    check(f.client.confirm(1,1)==R::committed&&f.record==WifiProfileRecord{2,20}&&f.commits==1&&!f.staged,"exact confirmed commit");
+    check(f.client.confirm(1,1)==R::committed&&f.record==WifiProfileRecord{2,20}&&f.commits==1&&!f.staged&&f.owner.committed_identity()==NetworkIdentity{2,1},"exact confirmed commit");
     check(f.client.confirm(1,1)==R::refused&&f.client.start(f.request,1)==R::refused,"commit replay");
-    f.request={2,2,30,9};check(f.client.start(f.request,1)==R::testing,"new generation");
+    f.request={2,2,30,9};check(f.client.start(f.request,1)==R::testing&&!f.owner.committed_identity(),"new generation consumes prior receipt");
     check(f.client.cancel(2,1)==R::canceled&&f.record==WifiProfileRecord{2,20},"cancel preserves committed record");
     check(f.client.start(f.request,1)==R::refused,"cancel replay");
 }

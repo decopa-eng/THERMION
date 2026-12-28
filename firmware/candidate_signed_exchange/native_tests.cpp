@@ -3409,7 +3409,7 @@ void application_wifi_setup_tests(){
         std::optional<WifiTrialEvidence> evidence{};
         NetworkIdentity id{1,1};
         unsigned starts{},commits{},aborts{};
-        bool allow{true},abort_ok{true},trial_ready{},change_on_commit{},asynchronous_trial{};
+        bool allow{true},abort_ok{true},trial_ready{},change_on_commit{},asynchronous_trial{},network_missing{};
         CandidateWifiSetup ports() noexcept {
             return {{this,
                 [](void* p) noexcept -> std::optional<WifiProfileRecord>{return static_cast<Fixture*>(p)->record;},
@@ -3439,7 +3439,7 @@ void application_wifi_setup_tests(){
                     return f.allow;
                 }},
                 {this,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
-                    auto& f=*static_cast<Fixture*>(p);if(!now)return {};
+                    auto& f=*static_cast<Fixture*>(p);if(!now||f.network_missing)return {};
                     const auto observed=f.asynchronous_trial&&f.evidence?f.evidence->observed_at:*now;
                     return NetworkStatus{LinkPhase::addressed,f.id,*now,observed};
                 }},10000000};
@@ -3491,6 +3491,34 @@ void application_wifi_setup_tests(){
         check(app.confirm_wifi_setup(1,true)==R::committed&&f.commits==1&&
               f.evidence->observed_at==*observed&&app.select_printer(ports.network,config),
               "application admits bounded original event without retiming");
+    }
+    for(bool lost:{false,true}){
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"committed identity fixture");
+        f.trial_ready=true;
+        check(app.confirm_wifi_setup(1,true)==R::committed,"exact trial committed");
+        if(lost)f.network_missing=true;
+        else f.id={3,1};
+        check(!app.select_printer(ports.network,config),"new link or unavailable evidence cannot reuse approval");
+        f.id={2,1};f.network_missing=false;
+        check(!app.select_printer(ports.network,config)&&app.wifi_setup_state()==R::committed,
+              "observed admission loss sticky; durable profile remains committed");
+    }
+    {
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"active network gate fixture");
+        f.trial_ready=true;
+        check(app.confirm_wifi_setup(1,true)==R::committed&&app.select_printer(ports.network,config)&&
+              app.begin_printer({2,1},1,5000000),"printer gets exact committed connection");
+        f.id={3,1};
+        check(!app.printer_view().network&&!app.begin_printer({3,1},2,5000000),
+              "selected printer cannot bypass gate on new link");
+        f.id={2,1};
+        check(!app.begin_printer({2,1},3,5000000)&&
+              app.local_stop()==thm::LocalStopStatus::delivered_mock,
+              "retired gate cannot revive, local STOP independent");
     }
     for(bool cleanup:{true,false}){
         Fixture f;auto ports=f.ports();

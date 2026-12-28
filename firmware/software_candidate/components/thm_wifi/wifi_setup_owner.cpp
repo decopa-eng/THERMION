@@ -12,7 +12,7 @@ R WifiSetupOwner::abort() noexcept {
 }
 bool WifiSetupOwner::clock(std::optional<NetworkTick> now) noexcept {
     if(terminal_)return false;
-    if(!now||(last_now_&&*now<*last_now_)){(void)abort();terminal_=true;return false;}
+    if(!now||(last_now_&&*now<*last_now_)){(void)abort();committed_identity_.reset();terminal_=true;return false;}
     last_now_=now;return true;
 }
 bool WifiSetupOwner::approved(WifiSetupAction action,WifiSetupRequest const& r,NetworkTick now) noexcept {
@@ -31,11 +31,12 @@ R WifiSetupOwner::start(WifiSetupRequest const& r,std::optional<NetworkTick> now
        !approved(WifiSetupAction::start,r,*now))return R::refused;
     auto old=backend_.read(backend_.context);
     if(!old||!old->generation||old->generation!=r.expected_generation||old->profile==r.profile||old->generation==std::numeric_limits<std::uint64_t>::max())return R::refused;
-    if(watermark_&&(old->generation<watermark_->generation||(old->generation==watermark_->generation&&old!=watermark_))){terminal_=true;return R::unknown;}
+    if(watermark_&&(old->generation<watermark_->generation||(old->generation==watermark_->generation&&old!=watermark_))){committed_identity_.reset();terminal_=true;return R::unknown;}
     auto live=network_.current(now);
     if(live&&(live->evaluated_at!=*now||live->observed_at>*now||!live->identity.link))return R::refused;
     prior_link_=live?live->identity.link:0;
     watermark_=previous_=old;sequence_=r.sequence;active_=r;started_at_=*now;
+    committed_identity_.reset();
     if(!backend_.stage(backend_.context,r)||backend_.read(backend_.context)!=previous_)return abort();
     return R::testing;
 }
@@ -73,6 +74,7 @@ R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now)
     const bool retained=matches(*trial,live,*now);
     active_.reset();previous_.reset();
     if(!retained){terminal_=true;return R::unknown;}
+    committed_identity_=trial->network;
     return R::committed;
 }
 R WifiSetupOwner::cancel(std::uint64_t sequence,std::optional<NetworkTick> now) noexcept {

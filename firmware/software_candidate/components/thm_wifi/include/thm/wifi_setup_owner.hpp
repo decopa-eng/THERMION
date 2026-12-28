@@ -13,6 +13,7 @@ class WifiSetupOwner final {
     std::optional<WifiSetupRequest> active_{};
     std::optional<WifiProfileRecord> previous_{};
     std::optional<WifiProfileRecord> watermark_{};
+    std::optional<NetworkIdentity> committed_identity_{};
     std::uint64_t sequence_{},prior_link_{};
     bool terminal_{};
     [[nodiscard]] WifiSetupResult abort() noexcept;
@@ -31,6 +32,8 @@ public:
     [[nodiscard]] WifiSetupResult confirm(std::uint64_t,std::optional<NetworkTick>) noexcept;
     [[nodiscard]] WifiSetupResult cancel(std::uint64_t,std::optional<NetworkTick>) noexcept;
     [[nodiscard]] WifiSetupResult poll(std::optional<NetworkTick>) noexcept;
+    // Receipt of the exact committed trial, not a live connectivity lease.
+    [[nodiscard]] std::optional<NetworkIdentity> committed_identity() const noexcept{return committed_identity_;}
     [[nodiscard]] WifiSetupPort port() & noexcept;
     WifiSetupPort port() &&=delete;
 };
