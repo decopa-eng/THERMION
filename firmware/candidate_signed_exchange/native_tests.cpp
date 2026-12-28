@@ -3709,7 +3709,7 @@ void manifest_writer_tests(){
                   "exact pending boot, health admission, readback and one-shot confirmation");
         }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
-        for(unsigned kind=0;kind<10;++kind){
+        for(unsigned kind=0;kind<13;++kind){
             struct RollbackFixture {
                 BootRollbackSample before,after;
                 unsigned kind{},samples{},marks{},checks{};
@@ -3727,7 +3727,16 @@ void manifest_writer_tests(){
             BootConfirmationOwner owner({&x,nullptr,nullptr,
                 [](void* p) noexcept -> std::optional<Tick>{return static_cast<RollbackFixture*>(p)->now;}},
                 {&x,[](void* p,Tick) noexcept -> std::optional<BootRollbackSample>{
-                    auto& f=*static_cast<RollbackFixture*>(p);++f.samples;return f.samples==1?f.before:f.after;
+                    auto& f=*static_cast<RollbackFixture*>(p);++f.samples;
+                    if(f.samples==1)return f.before;
+                    if(f.samples==2){
+                        if(f.kind==12)return {};
+                        auto fresh=f.before;
+                        if(f.kind==10)fresh.predecessor.signature[0]^=1;
+                        if(f.kind==11)++fresh.current.view.running->generation;
+                        return fresh;
+                    }
+                    return f.after;
                 },[](void* p,BootRollbackSample const&,Tick floor,Tick deadline) noexcept{
                     auto& f=*static_cast<RollbackFixture*>(p);++f.marks;
                     if(f.now<floor||f.now>=deadline)return false;
@@ -3742,8 +3751,8 @@ void manifest_writer_tests(){
                   "unapproved rollback is inert");
             const auto result=owner.reject(grant,10,true);
             check(result==(kind==0?BootRollbackResult::predecessor_selected:
-                          kind<5?BootRollbackResult::refused:BootRollbackResult::unknown)&&
-                  x.marks==((kind==0||kind>=5)?1U:0U)&&
+                          (kind<5||kind>=10)?BootRollbackResult::refused:BootRollbackResult::unknown)&&
+                  x.marks==((kind==0||(kind>=5&&kind<10))?1U:0U)&&
                   owner.reject(grant,10,true)==BootRollbackResult::refused,
                   "qualified predecessor selection only, never reboot or rollback completion");
         }

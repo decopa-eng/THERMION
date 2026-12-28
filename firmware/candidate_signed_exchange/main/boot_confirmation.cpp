@@ -86,7 +86,15 @@ BootRollbackResult BootConfirmationOwner::reject(BootRollbackAuthority authority
        !authority.check(authority.context,*before,*tick))return R::refused;
     const auto admitted=now();
     if(!admitted)return R::refused;
-    if(!rollback_.mark_invalid(rollback_.context,*before,*admitted,*deadline))return R::unknown;
+    // Health admission may take time. Revalidate the actual signed current
+    // and predecessor bytes after the callback, under the original deadline.
+    const auto fresh=rollback_.sample(rollback_.context,*deadline);
+    tick=now();
+    if(!fresh||!tick||!rollback_matches(*fresh,BootValidation::pending,*admitted,*tick)||
+       fresh->current.record!=before->current.record||fresh->current.view.running!=before->current.view.running||
+       encode_installed_manifest(fresh->predecessor)!=encode_installed_manifest(before->predecessor))
+        return R::refused;
+    if(!rollback_.mark_invalid(rollback_.context,*fresh,*tick,*deadline))return R::unknown;
     const auto after_start=now();
     if(!after_start)return R::unknown;
     const auto after=rollback_.sample(rollback_.context,*deadline);
