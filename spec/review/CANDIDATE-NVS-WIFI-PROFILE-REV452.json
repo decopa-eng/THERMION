@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "revision": 452,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "a648d13519bb060dc525bd5f80e4725e0dc2385b",
+  "task": "INT-344-B",
+  "change": "Existing-only SDK NVS selected Wi-Fi profile backend in separate thm_local/wifi_profile namespace. Canonical 20-byte opaque generation/reference; read-only then exact writable admission; explicit staged driver, compare/write/commit/readback, one cleanup after partial stage or ambiguous write, no rollback of known durable reference. Common root binds real NVS backend; no SSID/password/key, no physical radio ownership, no NVS initialization.",
+  "verified_rev450": {
+    "commit": "3dbbc3119531c218371ac908182b104f19a68b19",
+    "run_id": 52219887948,
+    "workflows_successful": 34,
+    "native_checks": 7164,
+    "simulator_checks": 136,
+    "first_party_units": 66,
+    "elf_sha256": "dfdf7774d3c16b3ef2047a8e3948335f9e975e88e97506532c5e2ba619c0d596"
+  },
+  "rev451_ci": {
+    "network_run": 52220241617,
+    "network_jobs_successful": 2,
+    "root_run": 52220241700,
+    "root_status": "pending at inspection"
+  },
+  "tests": "Existing root CI with SDK NVS double: existing-only RO/RW, application asynchronous trial and exact commit/reopen, missing/malformed/changed record, failed stage cleanup, uncertain commit/false acknowledgment, failed finalization preserves known write and locks. No new manual workflow.",
+  "limitations": [
+    "Actual partition initialization and profile-to-secret resolution remain external. Borrowed exclusive trial driver is not an admitted SDK radio/credential provider; CI driver is synthetic. No product or physical admission. Exclusive existing namespace required; no cryptographic or durable antirollback claim.",
+    "If finalization after known commit fails, driver retains responsibility for quiescence; backend denies further access and does not retry or compensate. Exact Rev452 CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

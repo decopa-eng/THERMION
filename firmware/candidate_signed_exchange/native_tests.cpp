@@ -17,6 +17,7 @@
 #include "durable_local_service.hpp"
 #include "candidate_application.hpp"
 #include "nvs_local_storage.hpp"
+#include "nvs_wifi_profile.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -69,8 +70,23 @@ struct LocalNvsTestStore {
     bool missing_pref{},fail_commit{},change_on_rw{},false_ack{};
 };
 LocalNvsTestStore* local_nvs_test_store{};
+struct WifiNvsTestStore {
+    std::array<std::uint8_t,20> saved{'T','H','W','1',0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,10},pending{};
+    unsigned ro{},rw{},closes{},writes{},commits{};
+    nvs_handle_t live{};
+    bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{};
+};
+WifiNvsTestStore* wifi_nvs_test_store{};
 }
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
+    if(wifi_nvs_test_store){
+        auto& x=*wifi_nvs_test_store;
+        if(std::string_view(partition)!="thm_local"||std::string_view(name)!="wifi_profile"||x.live||!out)return 1;
+        if(mode==NVS_READONLY){++x.ro;x.live=5;}
+        else if(mode==NVS_READWRITE){++x.rw;x.live=6;if(x.changed_on_rw)x.saved[11]=2;}
+        else return 1;
+        *out=x.live;return ESP_OK;
+    }
     if(local_nvs_test_store){
         auto& x=*local_nvs_test_store;
         if(std::string_view(partition)!="thm_local"||std::string_view(name)!="records"||x.live||!out)return 1;
@@ -90,6 +106,11 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     *out=x.live;return ESP_OK;
 }
 void nvs_close(nvs_handle_t handle){
+    if(wifi_nvs_test_store){
+        auto& x=*wifi_nvs_test_store;
+        if(!handle||handle!=x.live)std::abort();
+        ++x.closes;x.live=0;x.staged=false;return;
+    }
     if(local_nvs_test_store){
         auto& x=*local_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
@@ -100,6 +121,13 @@ void nvs_close(nvs_handle_t handle){
     ++x.closes;x.live=0;x.pending.reset();
 }
 esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::size_t* size){
+    if(wifi_nvs_test_store){
+        auto& x=*wifi_nvs_test_store;
+        if(!handle||handle!=x.live||std::string_view(key_name)!="selected"||x.missing||
+           !out||!size||*size<x.saved.size())return 1;
+        std::copy(x.saved.begin(),x.saved.end(),static_cast<std::uint8_t*>(out));
+        *size=x.saved.size();return ESP_OK;
+    }
     if(local_nvs_test_store){
         auto& x=*local_nvs_test_store;
         if(!handle||handle!=x.live||!out||!size)return 1;
@@ -119,6 +147,12 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
     *size=x.saved->size();return ESP_OK;
 }
 esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* input,std::size_t size){
+    if(wifi_nvs_test_store){
+        auto& x=*wifi_nvs_test_store;
+        if(handle!=6||handle!=x.live||std::string_view(key_name)!="selected"||!input||size!=x.pending.size())return 1;
+        ++x.writes;x.staged=true;
+        std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending.begin());return ESP_OK;
+    }
     if(local_nvs_test_store){
         auto& x=*local_nvs_test_store;const auto key=std::string_view(key_name);
         if(handle!=4||handle!=x.live||!input||
@@ -133,6 +167,13 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
 }
 esp_err_t nvs_commit(nvs_handle_t handle){
+    if(wifi_nvs_test_store){
+        auto& x=*wifi_nvs_test_store;
+        if(handle!=6||handle!=x.live||!x.staged)return 1;
+        ++x.commits;if(x.fail_commit)return 1;
+        if(!x.false_ack)x.saved=x.pending;
+        x.staged=false;return ESP_OK;
+    }
     if(local_nvs_test_store){
         auto& x=*local_nvs_test_store;
         if(handle!=4||handle!=x.live||!x.pending_size)return 1;
@@ -3144,6 +3185,90 @@ void application_image_inspection_tests(){
     CandidateApplication missing({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
     check(!missing.inspect_update(image,true),"no default trusted key or image policy");
 }
+void application_nvs_wifi_tests(){
+    using namespace thm::qualification;
+    using W=WifiSetupResult;
+    struct Fixture {
+        WifiNvsTestStore storage;
+        NetworkStatusOwner wifi{10000000};
+        std::optional<WifiSetupRequest> active{};
+        std::optional<WifiTrialEvidence> evidence{};
+        unsigned starts{},finishes{},aborts{};
+        bool stage_ok{true},finish_ok{true},abort_ok{true};
+        Fixture(){wifi_nvs_test_store=&storage;}
+        ~Fixture(){wifi_nvs_test_store=nullptr;}
+        WifiTrialDriver driver() noexcept {
+            return {this,
+                [](void* p,WifiSetupRequest const& r) noexcept {
+                    auto& f=*static_cast<Fixture*>(p);++f.starts;f.active=r;return f.stage_ok;
+                },
+                [](void* p) noexcept{return static_cast<Fixture*>(p)->evidence;},
+                [](void* p,WifiSetupRequest const& r) noexcept {
+                    auto& f=*static_cast<Fixture*>(p);++f.finishes;
+                    if(f.active!=r||!f.finish_ok)return false;
+                    f.active.reset();return true;
+                },
+                [](void* p,WifiSetupRequest const& r) noexcept {
+                    auto& f=*static_cast<Fixture*>(p);++f.aborts;
+                    if(f.active!=r||!f.abort_ok)return false;
+                    f.active.reset();return true;
+                }};
+        }
+        WifiSetupApproval approval() noexcept {
+            return {this,[](void*,WifiSetupAction,WifiSetupRequest const&,NetworkTick) noexcept{return true;}};
+        }
+    };
+    {
+        Fixture f;NvsWifiProfileBackend backend(f.driver());
+        check(!backend.open_existing(false)&&f.storage.ro==0&&backend.open_existing(true)&&
+              f.storage.ro==1&&f.storage.rw==1&&f.storage.writes==0,"NVS Wi-Fi existing-only admission");
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},
+            {backend.backend(),f.approval(),f.wifi.port(),5000000,1000000});
+        const auto before=platform_monotonic_tick();if(!before)std::abort();
+        check(f.wifi.submit({{1,1},1,*before,LinkPhase::addressed},before)&&
+              app.begin_wifi_setup(1,1,20,5000000,true)==W::testing&&f.storage.writes==0&&f.active,
+              "stage does not persist credentials or selected profile");
+        const auto now=platform_monotonic_tick();if(!now||!f.active)std::abort();
+        f.evidence=WifiTrialEvidence{*f.active,{2,1},*now};
+        check(f.wifi.submit({{2,1},1,*now,LinkPhase::addressed},now)&&
+              app.confirm_wifi_setup(1,true)==W::committed&&f.storage.saved[11]==2&&
+              f.storage.saved[19]==20&&f.storage.writes==1&&f.storage.commits==1&&f.finishes==1&&!f.active,
+              "root durable opaque reference after exact live trial");
+        app.close();backend.close();
+        NvsWifiProfileBackend reopened(f.driver());const auto port=reopened.backend();
+        check(reopened.open_existing(true)&&port.read(port.context)==WifiProfileRecord{2,20}&&
+              f.storage.writes==1,"explicit reopen retains exact selected reference");
+    }
+    for(unsigned kind=0;kind<3;++kind){
+        Fixture f;NvsWifiProfileBackend backend(f.driver());
+        if(kind==0)f.storage.missing=true;
+        if(kind==1)f.storage.saved[0]=0;
+        if(kind==2)f.storage.changed_on_rw=true;
+        check(!backend.open_existing(true)&&f.storage.rw==(kind==2?1U:0U)&&
+              f.storage.writes==0&&!f.storage.live&&!backend.open_existing(true),
+              "missing malformed or changed record cannot create or retry");
+    }
+    for(unsigned kind=0;kind<4;++kind){
+        Fixture f;NvsWifiProfileBackend backend(f.driver());
+        check(backend.open_existing(true),"NVS transaction failure fixture");
+        WifiSetupOwner owner(backend.backend(),f.approval(),f.wifi.port(),10);
+        const WifiSetupRequest request{1,1,20,10};
+        f.stage_ok=kind!=0;
+        check(f.wifi.submit({{1,1},1,0,LinkPhase::addressed},0)&&
+              owner.start(request,0)==(kind==0?W::canceled:W::testing),"stage/partial stage cleanup");
+        if(kind==0){
+            check(f.aborts==1&&!f.active&&f.storage.writes==0,"partial stage cleans without storage mutation");
+            continue;
+        }
+        f.evidence=WifiTrialEvidence{request,{2,1},1};
+        f.storage.fail_commit=kind==1;f.storage.false_ack=kind==2;f.finish_ok=kind!=3;
+        check(f.wifi.submit({{2,1},1,1,LinkPhase::addressed},1)&&
+              owner.confirm(1,1)==W::unknown&&f.storage.writes==1&&f.storage.commits==1&&
+              !f.storage.live&&owner.start({2,2,30,9},1)==W::unknown&&f.storage.writes==1&&
+              f.aborts==(kind==3?0U:1U)&&f.storage.saved[19]==(kind==3?20U:10U),
+              "ambiguous write or finalization locks without compensating write");
+    }
+}
 void application_wifi_setup_tests(){
     using namespace thm::qualification;
     using R=WifiSetupResult;
@@ -3448,6 +3573,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

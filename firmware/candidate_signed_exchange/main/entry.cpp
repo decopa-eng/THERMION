@@ -16,6 +16,7 @@
 #include "durable_local_service.hpp"
 #include "candidate_application.hpp"
 #include "nvs_local_storage.hpp"
+#include "nvs_wifi_profile.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -30,10 +31,12 @@ using namespace thm::qualification;
 #ifdef ESP_PLATFORM
 [[gnu::noinline]] int durable_service_case(NetworkStatusOwner& wifi) noexcept {
     NvsLocalStorage local(17);
+    NvsWifiProfileBackend profile;
+    if(profile.open_existing(false))return 25;
     // Approval absent: no namespace access in this non-actuating fixture.
     if(local.open_existing(false))return 25;
     CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},1000000,1,
-        {local.preferences(),local.faults(),17});
+        {local.preferences(),local.faults(),17},{},{profile.backend(),{},wifi.port(),1000000});
     // No actual NVS namespace, anchor, network or physical operation in
     // the link qualification. Retain the application boundary entry points.
     if(service.open_existing({}, {}, {}, {}, {})||service.generation()||
@@ -60,7 +63,7 @@ using namespace thm::qualification;
        service.printer_view().network||service.inspect_update({},true))return 25;
     const auto preflight=service.maintenance_preflight({},true);
     if(preflight.image_verified||preflight.mode_ready||preflight.safety_clear||preflight.physical_backend_admitted)return 25;
-    service.stop();service.close();local.close();
+    service.stop();service.close();local.close();profile.close();
     return service.running()?25:0;
 }
 #endif
