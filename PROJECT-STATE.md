@@ -1,5 +1,7 @@
 # THERMION — Current project state and continuity ledger
 
+**Rev483 cache self-review:** Own immutable acknowledgement, expected cache and boot sample snapshots across external callbacks; targeted caller-storage drift regression. Rev480 corrected 52245402084, Rev481 52245572638 and Rev482 52245854427 exact software CI successful. Latest cache CI pending.
+
 **Rev483 cache integration review:** Existing-only signed archive acknowledgement import added with exact prior snapshot, independent live health, original current-boot sample, bounded clock, signature/domain/identity verification and RO reopen. No auto repair or local signing. Rev480 corrected native 7898/7898; exact current CI pending. [Receipt](spec/review/CANDIDATE-OTA-ARCHIVE-CACHE-REV482.json).
 
 **Active software-first continuity (Rev483 candidate, 2026-12-28; Ajan 00 technical self-review):** [Candidate receipt](spec/review/CANDIDATE-HOST-OTA-ARCHIVE-INTEGRATION-REV483.json) binds real host archive to independent history/signing ports and signed retirement owner, with live private-directory guards. Rev481 native ON/OFF passed; Rev482 native OFF passed, remaining exact CI pending at inspection. Rev483 exact CI pending. INT-344-B active; 25/25 scoped offline packages unchanged. Next verify CI and integrate signed receipt delivery under qualified device authority. No physical/product admission. Older entries are history.

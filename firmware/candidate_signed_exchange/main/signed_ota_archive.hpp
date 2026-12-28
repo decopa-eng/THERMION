@@ -144,8 +144,8 @@ public:
     NvsOtaArchiveCache(std::uint64_t domain,std::array<std::uint8_t,32> key) noexcept:domain_(domain),key_(key){}
     NvsOtaArchiveCache(NvsOtaArchiveCache const&)=delete;
     NvsOtaArchiveCache& operator=(NvsOtaArchiveCache const&)=delete;
-    [[nodiscard]] ManifestCommit import(OtaArchiveProof const& expected,OtaArchiveProof const& proof,
-        BootConfirmationSample const& sample,BootConfirmationAuthority health,
+    [[nodiscard]] ManifestCommit import(OtaArchiveProof expected,OtaArchiveProof proof,
+        BootConfirmationSample sample,BootConfirmationAuthority health,
         candidate::Tick duration,bool approval) noexcept {
         using namespace candidate;
         using R=ManifestCommit;
@@ -166,8 +166,9 @@ public:
         };
         // Verify the exact supplied bytes using the same verifier as the
         // retirement reader, but do not turn archive proof into health.
-        auto immutable=proof;
-        SignedOtaArchive verifier(domain_,key_,{&immutable,[](void* p) noexcept{
+        // Own snapshots across callbacks; the bytes verified are the
+        // very same bytes persisted, even if caller storage changes.
+        SignedOtaArchive verifier(domain_,key_,{&proof,[](void* p) noexcept{
             return std::optional{*static_cast<OtaArchiveProof*>(p)};
         }},health);
         const auto grant=verifier.port();
