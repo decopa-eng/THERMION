@@ -11,7 +11,7 @@ struct BootConfirmationSample {
 struct BootConfirmationBackend {
     void* context{};
     std::optional<BootConfirmationSample> (*sample)(void*,candidate::Tick deadline) noexcept{};
-    bool (*mark_valid)(void*,BootConfirmationSample const&,candidate::Tick deadline) noexcept{};
+    bool (*mark_valid)(void*,BootConfirmationSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept{};
     std::optional<candidate::Tick> (*clock)(void*) noexcept{};
 };
 struct BootConfirmationAuthority {
@@ -37,7 +37,7 @@ class SdkBootConfirmation final {
     const candidate::ImageTrustPolicy policy_;
     BootConfirmationOwner owner_;
     [[nodiscard]] std::optional<BootConfirmationSample> sample(candidate::Tick deadline) noexcept;
-    [[nodiscard]] bool mark_valid(BootConfirmationSample const&,candidate::Tick deadline) noexcept;
+    [[nodiscard]] bool mark_valid(BootConfirmationSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
 public:
     SdkBootConfirmation(NvsOtaSelectionJournal&,SdkBootObserver&,candidate::ImageTrustPolicy) noexcept;
     SdkBootConfirmation(SdkBootConfirmation const&)=delete;

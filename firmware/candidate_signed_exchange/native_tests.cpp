@@ -3667,7 +3667,7 @@ void manifest_writer_tests(){
         const auto pending_view=reconcile_ota_record(*record,policy,next,measured,boot,2,5);
         auto confirmed_view=pending_view;confirmed_view.phase=P::candidate_confirmed;
         confirmed_view.sdk_validation=BootValidation::confirmed;
-        for(unsigned kind=0;kind<10;++kind){
+        for(unsigned kind=0;kind<12;++kind){
             struct ConfirmationFixture {
                 BootConfirmationSample before,after;
                 unsigned kind{},samples{},marks{},checks{};
@@ -3686,22 +3686,25 @@ void manifest_writer_tests(){
                     auto& f=*static_cast<ConfirmationFixture*>(p);++f.samples;
                     return f.samples==1?f.before:f.after;
                 },
-                [](void* p,BootConfirmationSample const&,Tick) noexcept{
-                    auto& f=*static_cast<ConfirmationFixture*>(p);++f.marks;f.now=2;
+                [](void* p,BootConfirmationSample const&,Tick not_before,Tick deadline) noexcept{
+                    auto& f=*static_cast<ConfirmationFixture*>(p);++f.marks;
+                    if(f.now<not_before||f.now>=deadline)return false;
+                    f.now=2;
                     return f.kind!=5;
                 },
                 [](void* p) noexcept -> std::optional<Tick>{return static_cast<ConfirmationFixture*>(p)->now;}});
             const BootConfirmationAuthority grant{&x,[](void* p,BootConfirmationSample const&,Tick) noexcept{
                 auto& f=*static_cast<ConfirmationFixture*>(p);++f.checks;
                 if(f.kind==4)f.now=11;
-                return f.kind!=9||f.checks==1;
+                if(f.kind==11)f.now=0;
+                return f.kind!=10&&(f.kind!=9||f.checks==1);
             }};
             check(owner.confirm(grant,10,false)==BootConfirmationResult::refused&&!x.samples&&!x.marks,
                   "unapproved boot confirmation is inert");
             const auto result=owner.confirm(grant,10,true);
             const auto expected=kind==0?BootConfirmationResult::confirmed:
-                kind<5?BootConfirmationResult::refused:BootConfirmationResult::unknown;
-            check(result==expected&&x.marks==((kind==0||kind>=5)?1U:0U)&&
+                (kind<5||kind>=10)?BootConfirmationResult::refused:BootConfirmationResult::unknown;
+            check(result==expected&&x.marks==((kind==0||(kind>=5&&kind<10))?1U:0U)&&
                   owner.confirm(grant,10,true)==BootConfirmationResult::refused,
                   "exact pending boot, health admission, readback and one-shot confirmation");
         }

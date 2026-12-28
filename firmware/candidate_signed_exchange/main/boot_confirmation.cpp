@@ -33,10 +33,12 @@ BootConfirmationResult BootConfirmationOwner::confirm(BootConfirmationAuthority 
     const auto before=backend_.sample(backend_.context,*deadline);
     auto tick=now();
     if(!before||!tick||!matches(*before,BootValidation::pending,began,*tick)||
-       !authority.check(authority.context,*before,*tick)||!now())return R::refused;
+       !authority.check(authority.context,*before,*tick))return R::refused;
+    const auto admitted=now();
+    if(!admitted)return R::refused;
     // Mutation attempted: missing or contradictory evidence is unknown.
     // Never retry or clear the journal.
-    if(!backend_.mark_valid(backend_.context,*before,*deadline))return R::unknown;
+    if(!backend_.mark_valid(backend_.context,*before,*admitted,*deadline))return R::unknown;
     const auto after_start=now();
     if(!after_start)return R::unknown;
     const auto after=backend_.sample(backend_.context,*deadline);
@@ -53,13 +55,15 @@ namespace thm::qualification {
 SdkBootConfirmation::SdkBootConfirmation(NvsOtaSelectionJournal& journal,SdkBootObserver& observer,
     ImageTrustPolicy policy) noexcept:journal_(journal),observer_(observer),policy_(policy),
     owner_({this,[](void* p,Tick deadline) noexcept{return static_cast<SdkBootConfirmation*>(p)->sample(deadline);},
-        [](void* p,BootConfirmationSample const& s,Tick deadline) noexcept{
-            return static_cast<SdkBootConfirmation*>(p)->mark_valid(s,deadline);
+        [](void* p,BootConfirmationSample const& s,Tick not_before,Tick deadline) noexcept{
+            return static_cast<SdkBootConfirmation*>(p)->mark_valid(s,not_before,deadline);
         },[](void*) noexcept{return platform_monotonic_tick();}}){}
 std::optional<BootConfirmationSample> SdkBootConfirmation::sample(Tick deadline) noexcept {
+    const auto start=platform_monotonic_tick();
+    if(!start||*start>=deadline)return {};
     const auto raw=journal_.historical(true);
     const auto before=platform_monotonic_tick();
-    if(!raw||!before||*before>=deadline)return {};
+    if(!raw||!before||*before<*start||*before>=deadline)return {};
     auto view=inspect_sdk_ota_recovery(journal_,observer_,policy_,deadline-*before,true);
     if(!view.completed_at||*view.completed_at<*before||journal_.historical(true)!=raw)return {};
     const auto done=platform_monotonic_tick();
@@ -67,8 +71,19 @@ std::optional<BootConfirmationSample> SdkBootConfirmation::sample(Tick deadline)
     view.completed_at=done;
     return BootConfirmationSample{*raw,view};
 }
-bool SdkBootConfirmation::mark_valid(BootConfirmationSample const& sample,Tick deadline) noexcept {
-    if(journal_.historical(true)!=sample.record||!sample.view.running||!sample.view.completed_at)return false;
+bool SdkBootConfirmation::mark_valid(BootConfirmationSample const& sample,Tick not_before,Tick deadline) noexcept {
+    const auto start=platform_monotonic_tick();
+    if(!start||*start<not_before||*start>=deadline||journal_.historical(true)!=sample.record||
+       !sample.view.running||!sample.view.completed_at||*sample.view.completed_at>not_before)return false;
+    const auto record=decode_selection_record(sample.record);
+    if(!record||!record->completed)return false;
+    NvsInstalledManifest installed;
+    if(!installed.open_existing(true))return false;
+    const auto source=installed.source();
+    const auto manifest=source.read(source.context,sample.view.running->slot);
+    installed.close();
+    if(!manifest||encode_installed_manifest(*manifest)!=encode_installed_manifest(record->receipt.manifest)||
+       journal_.historical(true)!=sample.record)return false;
     const auto* running=esp_ota_get_running_partition();
     esp_ota_img_states_t state{};
     if(!running||esp_ota_get_boot_partition()!=running||esp_ota_get_app_partition_count()!=2||
@@ -77,7 +92,7 @@ bool SdkBootConfirmation::mark_valid(BootConfirmationSample const& sample,Tick d
             ESP_PARTITION_SUBTYPE_APP_OTA_0:ESP_PARTITION_SUBTYPE_APP_OTA_1)||
        esp_ota_get_state_partition(running,&state)!=ESP_OK||state!=ESP_OTA_IMG_PENDING_VERIFY)return false;
     const auto now=platform_monotonic_tick();
-    if(!now||*now<*sample.view.completed_at||*now>=deadline)return false;
+    if(!now||*now<*start||*now>=deadline)return false;
     // SDK 6.1.1 may advance eFuse security version with antirollback.
 #if defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)
     return false;
