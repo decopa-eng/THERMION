@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "revision": 520,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_PROVIDER_RUNTIME_NATIVE_REGRESSION_AND_ISOLATED_ROOT_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "cf63323fc7dca6cb5ecb64c4e0c4416e06479f51",
+  "candidate_receipt": "spec/review/CANDIDATE-PRINTER-TLS-ADVISORY-REV520.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52312658686,
+    "job_id": 161786888547,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_LOOPBACK_TLS_AND_PROVIDER_OWNER_ONLY",
+    "cases": [
+      {
+        "name": "valid",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "ca",
+        "flags": 8,
+        "conclusion": "success"
+      },
+      {
+        "name": "name",
+        "flags": 4,
+        "conclusion": "success"
+      },
+      {
+        "name": "expired",
+        "flags": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "query",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "abrupt",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "trailing",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "moon",
+        "flags": 0,
+        "conclusion": "success"
+      }
+    ],
+    "checks": "8/8",
+    "provider_advisory": {
+      "prusalink": "PASS",
+      "moonraker": "PASS"
+    },
+    "first_party_warning_markers": 0,
+    "root_application_executed": false,
+    "external_transport_admitted": false
+  },
+  "native": {
+    "run_id": 52312658630,
+    "jobs": [
+      {
+        "id": 161786877462,
+        "sanitizers": "OFF",
+        "checks": 4339,
+        "passed": 4339
+      },
+      {
+        "id": 161786877843,
+        "sanitizers": "ON",
+        "checks": 4339,
+        "passed": 4339
+      }
+    ],
+    "combined_checks": 8678,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "sdk_tls_owner_executed": false
+  },
+  "target": {
+    "job_id": 161786877955,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 83,
+    "elf_bytes": 19334764,
+    "elf_sha256": "4c8772f2a644af045c744d1dd34f3759712dff205858624ee1f587f205094dd2",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_version": "1.0.22~1",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170140,
+      ".flash.text": 961376
+    },
+    "section_delta_vs_rev519": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 1742
+    },
+    "printer_layout": {
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "application_bytes": 7264,
+      "exchange_bytes": 584,
+      "http_storage_bytes": 784,
+      "http_storage_savings_vs_two_owners_bytes": 576,
+      "previous_transport_bytes": 56,
+      "printer_owner_bytes": 1784,
+      "runtime_executed": false,
+      "tls_owner_bytes": 776,
+      "transport_bytes": 48,
+      "transport_savings_bytes": 8
+    },
+    "historical_layout_comparison_vs_rev515": {
+      "printer_owner_bytes": 192,
+      "application_bytes": 192,
+      "scope": "Compared to last explicitly recorded root size, not newly measured Rev519 baseline"
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "printer_step_http_bytes": 752,
+      "printer_prepare_http_session_bytes": 304,
+      "printer_begin_tls_local_bytes": 240,
+      "tls_step_query_bytes": 336,
+      "tls_take_query_bytes": 320,
+      "tls_begin_query_bytes": 304,
+      "call_chain_bound": false
+    }
+  },
+  "continuity_runs": [
+    52312658577,
+    52312658634,
+    52312658582,
+    52312658576
+  ],
+  "review": "Exact Linux runtime, native and target markers inspected. Composite local TLS provider tests passed with actual PrusaLink and Moonraker owners; target root composition retained by link audit. All six workflows successful. Shared transport variant uses 784 B versus 1360 B for separate owner objects (576 B less, not a reduction against previous plain-only root). Root object 7264 B and printer owner 1784 B, +192 B against last recorded Rev515 sizes. Static flash text +1742 B and DRAM/rodata unchanged. Printer step_http frame now 752 B versus 496 B at Rev515; inspect avoidable return-value temporary storage before next feature. No duplicate manual test.",
+  "next": "Reduce measured printer step_http frame using single-result construction and verify actual compiler evidence; maintain existing lifetime/deadline/cancel semantics. Then pursue endpoint/trust admission without widening physical authority.",
+  "limitations": [
+    "Linux executes actual composite TLS and provider owners, not CandidatePrinter/CandidateApplication root; target link only.",
+    "Static sections, object sizes and individual compiler frames only; no runtime heap/CPU, stack high-water or whole call chain bound.",
+    "No external endpoint, real credential/time provisioning, actual printer compatibility or physical/product/independent acceptance.",
+    "INT-344-B/C remain open; prior 25/25 offline scope unchanged."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
