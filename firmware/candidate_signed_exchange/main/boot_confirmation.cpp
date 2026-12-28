@@ -48,6 +48,55 @@ BootConfirmationResult BootConfirmationOwner::confirm(BootConfirmationAuthority 
        !authority.check(authority.context,*after,*tick)||!now())return R::unknown;
     return R::confirmed;
 }
+// The backend is responsible for actual predecessor signature, bytes,
+// SDK selection and geometry verification in both samples.
+namespace {
+bool rollback_matches(BootRollbackSample const& sample,BootValidation expected,Tick began,Tick now) noexcept {
+    const auto record=decode_selection_record(sample.current.record);
+    auto const& v=sample.current.view;
+    if(!record||!record->completed||!v.journal_completed||!v.running||
+       !v.observed_at||!v.completed_at||v.phase!=OtaRecoveryPhase::candidate_rejected||
+       v.sdk_validation!=expected||*v.observed_at<began||*v.completed_at<*v.observed_at||*v.completed_at>now)return false;
+    auto const& r=record->receipt.request;
+    auto const& prior=sample.predecessor.manifest;
+    return v.running->generation>r.rollback.generation&&v.running->slot==r.image.target&&
+        v.running->digest==r.image.digest&&prior.image.target==r.rollback.slot&&
+        prior.image.digest==r.rollback.digest&&prior.image.layout==r.image.layout&&
+        prior.rollback.generation<r.rollback.generation&&
+        decode_installed_manifest(encode_installed_manifest(sample.predecessor),r.rollback.slot).has_value();
+}
+}
+BootRollbackResult BootConfirmationOwner::reject(BootRollbackAuthority authority,Tick duration,bool approval) noexcept {
+    using R=BootRollbackResult;
+    if(attempted_||busy_||!approval||!duration||!backend_.context||!backend_.clock||
+       !rollback_.context||!rollback_.sample||!rollback_.mark_invalid||!authority.context||!authority.check)return R::refused;
+    Busy busy(busy_);attempted_=true;
+    auto floor=backend_.clock(backend_.context);
+    const auto deadline=platform_deadline(floor,duration);
+    if(!deadline)return R::refused;
+    auto now=[&]() noexcept -> std::optional<Tick>{
+        const auto tick=backend_.clock(backend_.context);
+        if(!tick||*tick<*floor||*tick>=*deadline)return {};
+        floor=tick;return tick;
+    };
+    const auto began=*floor;
+    const auto before=rollback_.sample(rollback_.context,*deadline);
+    auto tick=now();
+    if(!before||!tick||!rollback_matches(*before,BootValidation::pending,began,*tick)||
+       !authority.check(authority.context,*before,*tick))return R::refused;
+    const auto admitted=now();
+    if(!admitted)return R::refused;
+    if(!rollback_.mark_invalid(rollback_.context,*before,*admitted,*deadline))return R::unknown;
+    const auto after_start=now();
+    if(!after_start)return R::unknown;
+    const auto after=rollback_.sample(rollback_.context,*deadline);
+    tick=now();
+    if(!after||!tick||!rollback_matches(*after,BootValidation::rejected,*after_start,*tick)||
+       after->current.record!=before->current.record||after->current.view.running!=before->current.view.running||
+       encode_installed_manifest(after->predecessor)!=encode_installed_manifest(before->predecessor)||
+       !authority.check(authority.context,*after,*tick)||!now())return R::unknown;
+    return R::predecessor_selected;
+}
 }
 #ifdef ESP_PLATFORM
 #include "esp_ota_ops.h"
@@ -57,7 +106,11 @@ SdkBootConfirmation::SdkBootConfirmation(NvsOtaSelectionJournal& journal,SdkBoot
     owner_({this,[](void* p,Tick deadline) noexcept{return static_cast<SdkBootConfirmation*>(p)->sample(deadline);},
         [](void* p,BootConfirmationSample const& s,Tick not_before,Tick deadline) noexcept{
             return static_cast<SdkBootConfirmation*>(p)->mark_valid(s,not_before,deadline);
-        },[](void*) noexcept{return platform_monotonic_tick();}}){}
+        },[](void*) noexcept{return platform_monotonic_tick();}},
+        {this,[](void* p,Tick deadline) noexcept{return static_cast<SdkBootConfirmation*>(p)->rollback_sample(deadline);},
+        [](void* p,BootRollbackSample const& s,Tick not_before,Tick deadline) noexcept{
+            return static_cast<SdkBootConfirmation*>(p)->mark_invalid(s,not_before,deadline);
+        }}){}
 std::optional<BootConfirmationSample> SdkBootConfirmation::sample(Tick deadline) noexcept {
     const auto start=platform_monotonic_tick();
     if(!start||*start>=deadline)return {};
@@ -99,6 +152,83 @@ bool SdkBootConfirmation::mark_valid(BootConfirmationSample const& sample,Tick n
 #else
     return esp_ota_mark_app_valid_cancel_rollback()==ESP_OK;
 #endif
+}
+std::optional<BootRollbackSample> SdkBootConfirmation::rollback_sample(Tick deadline) noexcept {
+    auto current=sample(deadline);
+    if(!current||current->view.phase!=OtaRecoveryPhase::candidate_rejected||!current->view.completed_at||
+       !current->view.sdk_validation)return {};
+    const auto record=decode_selection_record(current->record);
+    if(!record||!record->completed)return {};
+    auto const& r=record->receipt.request;
+    const bool rejected=current->view.sdk_validation==BootValidation::rejected;
+    if(!rejected&&current->view.sdk_validation!=BootValidation::pending)return {};
+    const auto* target=observer_.rollback_target(r,rejected);
+    if(!target)return {};
+    NvsInstalledManifest installed;
+    if(!installed.open_existing(true))return {};
+    const auto source=installed.source();
+    const auto prior=source.read(source.context,r.rollback.slot);
+    installed.close();
+    if(!prior)return {};
+    auto const& m=prior->manifest;
+    if(m.product!=policy_.product||m.security_version<policy_.minimum_security_version||
+       m.image.layout!=policy_.layout||m.image.target!=r.rollback.slot||m.image.digest!=r.rollback.digest||
+       m.rollback.generation>=r.rollback.generation||!m.image.bytes||m.image.bytes>policy_.maximum_image_bytes||
+       sodium_init()<0||crypto_sign_verify_detached(prior->signature.data(),encode_manifest(m).data(),
+       ManifestBytes{}.size(),policy_.trusted_key.data())!=0)return {};
+    const auto start=platform_monotonic_tick();
+    if(!start||*start<*current->view.completed_at||*start>=deadline)return {};
+    struct Context {esp_partition_t const* target;Tick floor;};
+    Context context{target,*start};
+    const BootByteReader reader{&context,
+        [](void* p,std::size_t offset,std::span<std::uint8_t> out) noexcept{
+            return esp_partition_read(static_cast<Context*>(p)->target,offset,out.data(),out.size())==ESP_OK;
+        },[](void* p) noexcept -> std::optional<Tick>{
+            auto& ctx=*static_cast<Context*>(p);const auto tick=platform_monotonic_tick();
+            if(!tick||*tick<ctx.floor)return {};
+            ctx.floor=*tick;return tick;
+        }};
+    if(!verify_partition_bytes(m.image.bytes,target->size,m.image.digest,*start,reader,deadline))return {};
+    NvsInstalledManifest check;
+    if(!check.open_existing(true))return {};
+    const auto verify=check.source();
+    const auto previous=verify.read(verify.context,r.rollback.slot);
+    const auto candidate_manifest=verify.read(verify.context,r.image.target);
+    check.close();
+    if(!previous||!candidate_manifest||encode_installed_manifest(*previous)!=encode_installed_manifest(*prior)||
+       encode_installed_manifest(*candidate_manifest)!=encode_installed_manifest(record->receipt.manifest)||
+       observer_.rollback_target(r,rejected)!=target||journal_.historical(true)!=current->record)return {};
+    const auto done=platform_monotonic_tick();
+    if(!done||*done<context.floor||*done>=deadline)return {};
+    current->view.completed_at=done;
+    return BootRollbackSample{*current,*prior};
+}
+bool SdkBootConfirmation::mark_invalid(BootRollbackSample const& s,Tick not_before,Tick deadline) noexcept {
+    const auto start=platform_monotonic_tick();
+    if(!start||*start<not_before||*start>=deadline||journal_.historical(true)!=s.current.record)return false;
+    const auto record=decode_selection_record(s.current.record);
+    if(!record||!record->completed)return false;
+    auto const& r=record->receipt.request;
+    NvsInstalledManifest installed;
+    if(!installed.open_existing(true))return false;
+    const auto source=installed.source();
+    const auto prior=source.read(source.context,r.rollback.slot);
+    const auto current=source.read(source.context,r.image.target);
+    installed.close();
+    if(!prior||!current||encode_installed_manifest(*prior)!=encode_installed_manifest(s.predecessor)||
+       encode_installed_manifest(*current)!=encode_installed_manifest(record->receipt.manifest)||
+       journal_.historical(true)!=s.current.record||!observer_.rollback_target(r,false))return false;
+    const auto now=platform_monotonic_tick();
+    if(!now||*now<*start||*now>=deadline)return false;
+    // Deliberately non-rebooting API. Post-call readback must prove the
+    // exact predecessor selected while the rejected candidate still runs.
+    return esp_ota_mark_app_invalid_rollback()==ESP_OK;
+}
+BootRollbackResult SdkBootConfirmation::reject(BootRollbackAuthority authority,Tick duration,bool approval) noexcept {
+#if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)
+    approval=false;
+#endif
+    return owner_.reject(authority,duration,approval);
 }
 BootConfirmationResult SdkBootConfirmation::confirm(BootConfirmationAuthority authority,Tick duration,bool approval) noexcept {
 #if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)

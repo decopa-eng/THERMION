@@ -141,6 +141,26 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     if(bytes_match)evidence_=bound->evidence;
     return measurement_;
 }
+esp_partition_t const* SdkBootObserver::rollback_target(UpdateRequest const& r,bool rejected) const noexcept {
+    if(busy_||terminal_||!known_slot(r.image.target)||!known_slot(r.rollback.slot)||
+       r.image.target==r.rollback.slot||r.image.layout!=layout_.id)return nullptr;
+    const auto* running=esp_ota_get_running_partition();
+    const auto security=hardware_state();
+    if(!running||!security||!security->secure_boot||
+       (hardware_policy_.require_flash_encryption&&!security->flash_encryption)||
+       state(running)!=(rejected?BootValidation::rejected:BootValidation::pending))return nullptr;
+    const auto g=geometry(running,r.image.target);
+    if(!g||!matches_ota_layout(layout_,*g)||g->metadata.readonly||
+       esp_partition_find_first(ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_FACTORY,nullptr))return nullptr;
+    const auto* prior=unique_partition(ESP_PARTITION_TYPE_APP,r.rollback.slot==BootSlot::a?
+        ESP_PARTITION_SUBTYPE_APP_OTA_0:ESP_PARTITION_SUBTYPE_APP_OTA_1);
+    if(!prior||prior==running||prior->flash_chip!=running->flash_chip||
+       region(*prior)!=(r.rollback.slot==BootSlot::a?g->a:g->b)||
+       state(prior)!=BootValidation::confirmed||
+       esp_ota_get_boot_partition()!=(rejected?prior:running)||
+       (!rejected&&!esp_ota_check_rollback_is_possible()))return nullptr;
+    return prior;
+}
 bool SdkBootObserver::inspect_target(VerifiedTransfer const& transfer) noexcept {
     if(busy_||terminal_||!inspection_duration_||!authority_.context||!authority_.read||
        !transfer.integrity||!transfer.compatibility||!transfer.authorization||

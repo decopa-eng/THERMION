@@ -252,3 +252,5 @@ Rev474: actual SDK selection under separate exclusive authority, provisioned exa
 Rev475: read-only historical OTA journal and signed manifest reconciliation against fresh actual SDK boot observation. Old ticks and tickets never replayed, predecessor running is not proven rollback, no automatic boot verdict, journal clear or reboot. Exact CI pending.
 
 Rev476: explicit one-shot SDK mark-valid under completed journal, fresh verified pending identity, independent health/config/quiescence and no-eFuse-write authority, exact same-boot readback. Journal retained; no rollback/reboot/physical execution. Exact CI pending.
+
+Rev477: one-shot explicit rejected candidate verdict, exact signed predecessor bytes and selected slot readback using non-rebooting SDK invalidation. Separate independent failure/compatibility authority; no actual rollback completion, journal retirement or physical operation. Exact CI pending.

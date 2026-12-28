@@ -21,13 +21,32 @@ struct BootConfirmationAuthority {
     // Signature or SDK state alone is insufficient. Check before and after.
     bool (*check)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
 };
+// Rejection is not reboot or proof that the predecessor has run.
+// Separate authority attests failed health and predecessor compatibility.
+enum class BootRollbackResult : std::uint8_t { refused,predecessor_selected,unknown };
+struct BootRollbackSample {
+    BootConfirmationSample current{};
+    InstalledManifest predecessor{};
+};
+struct BootRollbackBackend {
+    void* context{};
+    std::optional<BootRollbackSample> (*sample)(void*,candidate::Tick deadline) noexcept{};
+    bool (*mark_invalid)(void*,BootRollbackSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept{};
+};
+struct BootRollbackAuthority {
+    void* context{};
+    bool (*check)(void*,BootRollbackSample const&,candidate::Tick) noexcept{};
+};
 class BootConfirmationOwner final {
     const BootConfirmationBackend backend_;
+    const BootRollbackBackend rollback_;
     bool attempted_{},busy_{};
 public:
-    explicit BootConfirmationOwner(BootConfirmationBackend backend) noexcept:backend_(backend){}
+    explicit BootConfirmationOwner(BootConfirmationBackend backend,BootRollbackBackend rollback={}) noexcept:
+        backend_(backend),rollback_(rollback){}
     BootConfirmationOwner(BootConfirmationOwner const&)=delete;
     BootConfirmationOwner& operator=(BootConfirmationOwner const&)=delete;
+    [[nodiscard]] BootRollbackResult reject(BootRollbackAuthority,candidate::Tick duration,bool local_approval) noexcept;
     [[nodiscard]] BootConfirmationResult confirm(BootConfirmationAuthority,candidate::Tick duration,bool local_approval) noexcept;
 };
 #ifdef ESP_PLATFORM
@@ -38,10 +57,13 @@ class SdkBootConfirmation final {
     BootConfirmationOwner owner_;
     [[nodiscard]] std::optional<BootConfirmationSample> sample(candidate::Tick deadline) noexcept;
     [[nodiscard]] bool mark_valid(BootConfirmationSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
+    [[nodiscard]] std::optional<BootRollbackSample> rollback_sample(candidate::Tick deadline) noexcept;
+    [[nodiscard]] bool mark_invalid(BootRollbackSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
 public:
     SdkBootConfirmation(NvsOtaSelectionJournal&,SdkBootObserver&,candidate::ImageTrustPolicy) noexcept;
     SdkBootConfirmation(SdkBootConfirmation const&)=delete;
     SdkBootConfirmation& operator=(SdkBootConfirmation const&)=delete;
+    [[nodiscard]] BootRollbackResult reject(BootRollbackAuthority,candidate::Tick duration,bool local_approval) noexcept;
     [[nodiscard]] BootConfirmationResult confirm(BootConfirmationAuthority,candidate::Tick duration,bool local_approval) noexcept;
 };
 #endif

@@ -167,6 +167,8 @@ public:
     [[nodiscard]] std::optional<BootPartitionObservation> sample(candidate::Tick maximum_duration,
         bool local_approval) noexcept;
     [[nodiscard]] bool inspect_target(candidate::VerifiedTransfer const&) noexcept;
+    // Read-only exact predecessor resolution; caller authenticates bytes.
+    [[nodiscard]] esp_partition_t const* rollback_target(candidate::UpdateRequest const&,bool rejected) const noexcept;
     [[nodiscard]] OtaTargetInspectionPort target_port() & noexcept;
     OtaTargetInspectionPort target_port() &&=delete;
     // Original completion floor, not a refreshed observation timestamp.
