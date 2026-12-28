@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "revision": 539,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "16c81c81ca02e41c64e14bcda4ca72b954874f1c",
+  "candidate_receipt": "spec/review/CANDIDATE-PREUSE-NETWORK-RETIREMENT-REV539.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52364975845,
+    "job_id": 161966217230,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_FLASH_EMULATED_NVS_AND_SAME_CONTAINER_TLS",
+    "checks": "9/9",
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "native": {
+    "run_id": 52364975696,
+    "jobs": [
+      {
+        "id": 161966216227,
+        "sanitizers": "OFF",
+        "checks": 4399,
+        "passed": 4399
+      },
+      {
+        "id": 161966216277,
+        "sanitizers": "ON",
+        "checks": 4399,
+        "passed": 4399
+      }
+    ],
+    "combined_checks": 8798,
+    "delta_per_profile": 6,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161966215769,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19611564,
+    "elf_sha256": "198964fc38a5ad10fc953a52722652ae1157e07c834ce3c4bc05f855f74955dd",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170332,
+      ".flash.text": 977542,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev538": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": -12,
+      ".iram0.text": 0
+    },
+    "entry_fixture_max_frame_bytes": 12016,
+    "root_object_bytes": 7576,
+    "tls_owner_bytes": 864,
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52364975696,
+      52364975750,
+      52364975739,
+      52364975788,
+      52364975876,
+      52364975845
+    ]
+  },
+  "review": "Exact native pre-use lost and changed identity plus healthy reconfiguration tests passed. SDK Linux and isolated target regressions passed. Static text -12 B, measured data, root/TLS layouts and max entry frame unchanged.",
+  "limitations": [
+    "Synthetic Wi-Fi, flash-emulated NVS and same-container SDK TLS; target link only. No real radio, production scheduling, physical/product/independent acceptance. INT-344-B/C remain open; prior 25/25 scoped offline packages unchanged."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

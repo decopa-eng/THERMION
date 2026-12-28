@@ -522,6 +522,34 @@ WifiConnectionState CandidateApplication::wifi_connection_state() noexcept {
     Busy busy(busy_);
     return wifi_connection_raw();
 }
+CandidateNetworkTurn CandidateApplication::poll_network_turn() noexcept {
+    CandidateNetworkTurn result{};
+    if(closed_){result.wifi=WifiConnectionState::closed;return result;}
+    if(busy_)return result;
+    // Each existing root operation owns its Busy guard. The serialized
+    // caller must not interleave turns; there is no callback between them.
+    result.wifi=wifi_connection_state();
+    if(result.wifi!=WifiConnectionState::admitted)return result;
+    auto retired=[]() noexcept {
+        CandidateNetworkTurn value{};value.wifi=WifiConnectionState::retired;return value;
+    };
+    if(service_.active())result.signed_exchange=step();
+    else if(service_.running())(void)poll_idle();
+    if(wifi_network_retired_)return retired();
+#ifdef ESP_PLATFORM
+    if(!manual_printer_allowed()){
+        result.periodic=poll_periodic_printer();
+        result.next_periodic_tick=next_printer_poll_tick();
+    }else
+#endif
+    if(printer_.http_pending())result.printer_http=step_printer_http();
+    // A later nested callback can be the first observer of shared loss.
+    // Do not publish a signed claim or stale schedule from the earlier lane.
+    if(wifi_network_retired_)return retired();
+    result.service_running=service_.running();
+    result.service_active=service_.active();
+    return result;
+}
 WifiConnectionState CandidateApplication::wifi_connection_raw() noexcept {
     using S=WifiConnectionState;
     if(!wifi_configured_)return S::unconfigured;

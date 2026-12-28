@@ -3104,7 +3104,7 @@ void peer_provision_tests(){
             // at the first serialized root observation, even if its own
             // transport was not polled. Exercise idle and pending service,
             // and loss first observed by either active transport itself.
-            for(unsigned path=0;path<4;++path){
+            for(unsigned path=0;path<5;++path){
                 const bool pending=path!=0;
                 disk=NvsTestStore{encode_checkpoint(initial)};
                 anchor.saved=checkpoint_anchor(initial);
@@ -3161,11 +3161,25 @@ void peer_provision_tests(){
                       service.wifi_connection_state()==WifiConnectionState::admitted&&
                       service.running()&&service.active()==pending&&!closed_fd(fd),
                       "healthy root observation preserves both consumers");
+                if(path==4){
+                    // Default missing display preferences must not block
+                    // progress on the cooperative network owner turn.
+                    check(!service.local_dashboard().enabled,"network turn independent of display");
+                    const auto turn=service.poll_network_turn();
+                    check(turn.wifi==WifiConnectionState::admitted&&turn.signed_exchange&&
+                          turn.printer_http==PrinterHttpProgress::pending&&turn.service_running&&
+                          !closed_fd(fd),"one healthy turn drives both already admitted consumers");
+                }
                 link.available=false;
                 // Check cleanup before a second observer could mask a bug.
                 bool refused=false;
                 if(path==2)refused=service.step_printer_http()==PrinterHttpProgress::refused;
                 else if(path==3)refused=!service.step().claim;
+                else if(path==4){
+                    const auto turn=service.poll_network_turn();
+                    refused=turn.wifi==WifiConnectionState::retired&&!turn.signed_exchange&&
+                        !turn.printer_http&&!turn.service_running&&!turn.service_active;
+                }
                 else refused=!gate.current(platform_monotonic_tick())&&
                     service.wifi_connection_state()==WifiConnectionState::retired;
                 check(refused&&!service.running()&&!service.active()&&closed_fd(fd),

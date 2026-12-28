@@ -1269,3 +1269,7 @@ Rev537 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-
 Rev539 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PREUSE-NETWORK-RETIREMENT-REV539.json) fixes pre-use observed committed network loss allowing same-root setup and clearing sticky retirement. Common setup guard and no-reset capture; native direct diagnostic/replaced identity/no durable mutation/healthy control; exact CI pending. INT-344-B/C open.
 
 Rev538 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-NETWORK-TRANSPORT-BOUNDARY-REV538-VERIFIED.json), exact cf26293493f92443e082093234f8fd3f9c4e2135, all six workflows SUCCESS; SDK Linux 9/9, native 8786/8786, target 84 units, text +398 B with measured layouts unchanged. Rev539 separately pending. No physical/product/independent admission.
+
+Rev539 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PREUSE-NETWORK-RETIREMENT-REV539-VERIFIED.json) exact 16c81c81ca02e41c64e14bcda4ca72b954874f1c, six workflows SUCCESS, SDK Linux 9/9, native 8798/8798, target 84 units, text -12 B with measured layouts unchanged.
+
+Rev540 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-COOPERATIVE-NETWORK-TURN-REV540.json) explicit cooperative admitted-network owner turn, separate display and setup, existing consumers only, native and SDK Linux exercise without extra server connection; target link refusal fixture. Exact CI pending; no production scheduler or physical admission.

@@ -356,8 +356,12 @@ extern "C" void app_main(){
                 fail("periodic root admission");
         }else if(begin_root(app,false)||!begin_root(app,true))fail("root admitted TLS begin");
         auto step_root=[&]() noexcept {
-            if(!moon)return app.step_printer_http();
-            const auto result=app.poll_periodic_printer();
+            const auto turn=app.poll_network_turn();
+            if(turn.wifi!=WifiConnectionState::admitted||turn.signed_exchange||turn.service_running)
+                fail("network owner turn admission");
+            if(!moon)return turn.printer_http.value_or(Q::refused);
+            if(turn.printer_http)fail("mixed printer lanes");
+            const auto result=turn.periodic.value_or(R::refused);
             return result==R::delivered?Q::delivered:
                 (result==R::pending||result==R::waiting)?Q::pending:Q::refused;
         };
@@ -389,7 +393,9 @@ extern "C" void app_main(){
         if(moon){
             const auto due=app.next_printer_poll_tick();
             const auto now=platform_monotonic_tick();
-            if(!due||!now||*due<=*now||app.poll_periodic_printer()!=R::waiting||
+            const auto turn=app.poll_network_turn();
+            if(!due||!now||*due<=*now||turn.wifi!=WifiConnectionState::admitted||
+               turn.periodic!=R::waiting||turn.next_periodic_tick!=due||
                app.next_printer_poll_tick()!=due)fail("periodic early poll");
             // Only the qualification harness waits; production root never
             // sleeps or loops. The event loop can use the exposed due tick.
@@ -436,6 +442,7 @@ extern "C" void app_main(){
             std::printf("THERMION_TLS_PERIODIC_STATUS PASS\n");
             std::printf("THERMION_TLS_REPEATED_STATUS PASS\n");
         }
+        std::printf("THERMION_TLS_NETWORK_OWNER_TURN PASS\n");
         const auto old_gate=app.wifi_network_port();
         if(!old_gate.context||app.prepare_network_recovery(true)||
            app.wifi_connection_state()!=WifiConnectionState::admitted)

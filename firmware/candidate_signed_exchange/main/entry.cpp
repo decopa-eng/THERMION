@@ -105,8 +105,10 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     SdkStationApplication binding(lifecycle);
     if(binding.begin_recovery_shutdown(1,1000000,true,true,true)!=thm::WifiTeardownPhase::failed||
        lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
+       binding.poll_network_turn().wifi!=WifiConnectionState::unavailable||
        binding.bind_existing({},false)||binding.application()||binding.network().context||
        binding.bind_existing({},true)||binding.application()||binding.network().context||
+       binding.poll_network_turn().wifi!=WifiConnectionState::closed||
        binding.begin_shutdown(1,1000000,false,false)!=thm::WifiTeardownPhase::failed||
        lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
        binding.bind_existing({},true))return 26;

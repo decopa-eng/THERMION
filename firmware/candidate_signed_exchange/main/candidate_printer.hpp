@@ -12,6 +12,7 @@ namespace thm::qualification {
 // Borrowed network owner outlives this instance. Serialized caller;
 // no discovery, external socket connection, printer commands or thermal authority.
 class CandidatePrinter final {
+    friend class CandidateApplication;
     std::variant<std::monostate,candidate::BambuReportOwner,candidate::MoonrakerOwner,
         candidate::PrusaLinkOwner,candidate::SnapmakerStatusOwner> owner_{};
     candidate::NetworkStatusPort network_{};

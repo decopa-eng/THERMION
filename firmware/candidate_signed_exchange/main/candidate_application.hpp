@@ -83,6 +83,19 @@ struct CandidateWifiSetup {
 enum class WifiConnectionState : std::uint8_t {
     unavailable, unconfigured, idle, testing, canceled, admitted, retired, uncertain, closed
 };
+// Result of one explicitly driven, non-actuating network owner turn.
+// Optional progress is absent if that lane was not driven. A retired
+// result never contains an earlier success from the same turn.
+struct CandidateNetworkTurn {
+    WifiConnectionState wifi{WifiConnectionState::unavailable};
+    bool service_running{},service_active{};
+    std::optional<ChallengeTcpResult> signed_exchange{};
+    std::optional<PrinterHttpProgress> printer_http{};
+#ifdef ESP_PLATFORM
+    std::optional<PeriodicPrinterProgress> periodic{};
+    std::optional<candidate::NetworkTick> next_periodic_tick{};
+#endif
+};
 enum class WifiRestoreRecordState : std::uint8_t {
     refused, selection_unavailable, record_unavailable, empty_slot,
     malformed_or_foreign, older_header_unverified, future_header_unverified,
@@ -295,6 +308,11 @@ public:
     // A healthy observation does not export a port or consume setup
     // eligibility; observed loss is terminal even before first use.
     [[nodiscard]] WifiConnectionState wifi_connection_state() noexcept;
+    // Explicit cooperative owner turn, independent of display preferences.
+    // Sample the admitted network, drive at most one step per existing
+    // consumer, preserve returned claims, never start/retry an operation.
+    // Caller owns scheduling; no wait, task, radio or thermal authority.
+    [[nodiscard]] CandidateNetworkTurn poll_network_turn() noexcept;
     // Explicit local storage inspection only. Never releases a key,
     // decrypts, changes storage or starts radio. Matching header is NOT
     // authentication; inspection cannot authorize a restore or repair.

@@ -36,6 +36,12 @@ candidate::NetworkStatusPort SdkStationApplication::network() noexcept {
     auto* app=application();
     return app?app->wifi_network_port():candidate::NetworkStatusPort{};
 }
+CandidateNetworkTurn SdkStationApplication::poll_network_turn() noexcept {
+    if(auto* app=application())return app->poll_network_turn();
+    CandidateNetworkTurn result{};
+    if(closed_)result.wifi=WifiConnectionState::closed;
+    return result;
+}
 void SdkStationApplication::close() noexcept {
     if(closed_)return;
     closed_=true;attempted_=true;
