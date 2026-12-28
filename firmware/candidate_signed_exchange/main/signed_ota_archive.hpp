@@ -1,0 +1,117 @@
+#pragma once
+#include "boot_confirmation.hpp"
+namespace thm::qualification {
+// Externally signed durable archive acknowledgement. Separate trust key
+// from firmware signing; no local history inference or health promotion.
+using OtaArchiveMessage=std::array<std::uint8_t,346>;
+using OtaArchiveProof=std::array<std::uint8_t,410>;
+struct OtaArchiveSource {
+    void* context{};
+    std::optional<OtaArchiveProof> (*read)(void*) noexcept{};
+};
+[[nodiscard]] inline OtaArchiveMessage encode_ota_archive(std::uint64_t domain,
+    OtaSelectionJournalBytes const& record,candidate::BootIdentity const& current,
+    candidate::BootIdentity const& rejected,bool predecessor) noexcept {
+    OtaArchiveMessage out{'T','H','M','-','O','T','A','-','A','R','C','H','-','V','1',0};
+    std::size_t pos=16;
+    auto u64=[&](std::uint64_t n) noexcept {
+        for(unsigned i=0;i<8;++i)out[pos++]=static_cast<std::uint8_t>(n>>((7-i)*8));
+    };
+    auto identity=[&](candidate::BootIdentity const& b) noexcept {
+        u64(b.generation);out[pos++]=static_cast<std::uint8_t>(b.slot);
+        for(auto v:b.digest)out[pos++]=v;
+    };
+    u64(domain);
+    for(auto b:record)out[pos++]=b;
+    out[pos++]=predecessor?2:1;
+    identity(current);identity(rejected);
+    return out;
+}
+class SignedOtaArchive final {
+    const std::uint64_t domain_;
+    const std::array<std::uint8_t,32> key_;
+    const OtaArchiveSource source_;
+    const BootConfirmationAuthority health_;
+    bool busy_{};
+    struct Guard {bool& b;explicit Guard(bool& f) noexcept:b(f){b=true;}~Guard(){b=false;}};
+    [[nodiscard]] std::optional<candidate::BootIdentity> verify(BootConfirmationSample const& s) noexcept {
+        using namespace candidate;
+        if(busy_||!domain_||!known_digest(key_)||!source_.context||!source_.read||!s.view.running)return {};
+        Guard guard(busy_);
+        const auto record=decode_selection_record(s.record);
+        if(!record||record->completed!=s.view.journal_completed||
+           s.view.sdk_validation!=BootValidation::confirmed)return {};
+        const bool predecessor=s.view.phase==OtaRecoveryPhase::predecessor_running;
+        if(!predecessor&&s.view.phase!=OtaRecoveryPhase::candidate_confirmed)return {};
+        auto const& r=record->receipt.request;
+        auto const& current=*s.view.running;
+        if(current.generation<=r.rollback.generation||
+           current.slot!=(predecessor?r.rollback.slot:r.image.target)||
+           current.digest!=(predecessor?r.rollback.digest:r.image.digest))return {};
+        const auto proof=source_.read(source_.context);
+        if(!proof)return {};
+        BootIdentity rejected{};
+        if(predecessor){
+            constexpr std::size_t start=16+8+OtaSelectionJournalBytes{}.size()+1+41;
+            for(unsigned i=0;i<8;++i)rejected.generation=(rejected.generation<<8)|(*proof)[start+i];
+            rejected.slot=static_cast<BootSlot>((*proof)[start+8]);
+            for(std::size_t i=0;i<rejected.digest.size();++i)rejected.digest[i]=(*proof)[start+9+i];
+            if(rejected.generation<=r.rollback.generation||rejected.generation>=current.generation||
+               rejected.slot!=r.image.target||rejected.digest!=r.image.digest)return {};
+        }
+        const auto expected=encode_ota_archive(domain_,s.record,current,rejected,predecessor);
+        if(sodium_init()<0||sodium_memcmp(expected.data(),proof->data(),expected.size())!=0||
+           crypto_sign_verify_detached(proof->data()+expected.size(),expected.data(),expected.size(),key_.data())!=0)return {};
+        return predecessor?rejected:current;
+    }
+    [[nodiscard]] bool check(BootConfirmationSample const& s,candidate::Tick now) noexcept {
+        if(busy_||!health_.context||!health_.check||!s.view.observed_at||!s.view.completed_at||
+           *s.view.completed_at<*s.view.observed_at||*s.view.completed_at>now)return false;
+        const auto before=verify(s);
+        if(!before)return false;
+        {
+            Guard guard(busy_);
+            if(!health_.check(health_.context,s,now))return false;
+        }
+        return verify(s)==before;
+    }
+public:
+    SignedOtaArchive(std::uint64_t domain,std::array<std::uint8_t,32> key,
+        OtaArchiveSource source,BootConfirmationAuthority health) noexcept:
+        domain_(domain),key_(key),source_(source),health_(health){}
+    SignedOtaArchive(SignedOtaArchive const&)=delete;
+    SignedOtaArchive& operator=(SignedOtaArchive const&)=delete;
+    [[nodiscard]] BootRetirementAuthority port() & noexcept {
+        return {this,[](void* p,BootConfirmationSample const& s,candidate::Tick now) noexcept{
+            return static_cast<SignedOtaArchive*>(p)->check(s,now);
+        },[](void* p,BootConfirmationSample const& s,candidate::Tick) noexcept -> std::optional<candidate::BootIdentity>{
+            if(s.view.phase!=OtaRecoveryPhase::predecessor_running)return {};
+            return static_cast<SignedOtaArchive*>(p)->verify(s);
+        },[](void* p,BootConfirmationSample const& s,candidate::Tick) noexcept{
+            const auto record=decode_selection_record(s.record);
+            return record&&!record->completed&&static_cast<SignedOtaArchive*>(p)->verify(s).has_value();
+        }};
+    }
+    BootRetirementAuthority port() &&=delete;
+};
+#if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
+// Existing-only local receipt cache; external archive retains original
+// transaction before signing. No namespace creation or local signing.
+class NvsOtaArchiveSource final {
+    [[nodiscard]] static std::optional<OtaArchiveProof> read() noexcept {
+        nvs_handle_t h{};
+        if(nvs_open_from_partition("thm_local","ota_archive",NVS_READONLY,&h)!=ESP_OK||!h)return {};
+        OtaArchiveProof proof{};std::size_t size=proof.size();
+        const auto result=nvs_get_blob(h,"ack",proof.data(),&size);
+        nvs_close(h);
+        if(result!=ESP_OK||size!=proof.size())return {};
+        return proof;
+    }
+public:
+    [[nodiscard]] OtaArchiveSource port() & noexcept {
+        return {this,[](void*) noexcept{return read();}};
+    }
+    OtaArchiveSource port() &&=delete;
+};
+#endif
+}

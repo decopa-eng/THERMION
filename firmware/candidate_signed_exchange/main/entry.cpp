@@ -26,6 +26,7 @@
 #include "nvs_boot_runtime.hpp"
 #include "nvs_ota_selection_journal.hpp"
 #include "boot_confirmation.hpp"
+#include "signed_ota_archive.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -50,6 +51,10 @@ using namespace thm::qualification;
     BootEvidenceOwner boot_owner(boot.source());
     NvsOtaSelectionJournal history;
     SdkBootConfirmation confirm(history,boot,{});
+    NvsOtaArchiveSource archive_source;
+    SignedOtaArchive archive(0,{},archive_source.port(),{});
+    const auto archive_port=archive.port();
+    if(archive_port.check(archive_port.context,{},0))return 26;
     if(confirm.confirm({},1000000,false)!=BootConfirmationResult::refused||
        confirm.reject({},1000000,false)!=BootRollbackResult::refused||
        confirm.retire({},1000000,false)!=BootRetirementResult::refused)return 26;

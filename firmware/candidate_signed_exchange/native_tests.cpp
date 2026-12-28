@@ -24,6 +24,7 @@
 #include "nvs_installed_manifest.hpp"
 #include "nvs_ota_selection_journal.hpp"
 #include "boot_confirmation.hpp"
+#include "signed_ota_archive.hpp"
 #include "nvs_boot_runtime.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
@@ -92,7 +93,8 @@ struct ManifestNvsTestStore {
     std::optional<thm::qualification::InstalledManifestBytes> pending{};
     bool pending_b{};
     unsigned commits{};
-    bool journal{},journal_close_drift{};
+    bool journal{},journal_close_drift{},archive{};
+    std::optional<thm::qualification::OtaArchiveProof> archive_proof{};
     std::optional<thm::qualification::OtaSelectionJournalBytes> journal_record{},journal_pending{};
 };
 ManifestNvsTestStore* manifest_nvs_test_store{};
@@ -100,7 +102,7 @@ ManifestNvsTestStore* manifest_nvs_test_store{};
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
-        if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.journal?"ota_select":"boot_manifest")||x.live||!out||x.missing)return 1;
+        if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.archive?"ota_archive":x.journal?"ota_select":"boot_manifest")||x.live||!out||x.missing)return 1;
         if(mode==NVS_READONLY){++x.ro;*out=x.live=7;return ESP_OK;}
         ++x.rw;if(!x.allow_write)return 1;
         if(x.drift&&x.a)(*x.a)[0]^=1;
@@ -159,6 +161,11 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
         auto& x=*manifest_nvs_test_store;++x.reads;
         if(!handle||handle!=x.live||!out||!size)return 1;
         const auto key=std::string_view(key_name);
+        if(x.archive){
+            if(key!="ack"||!x.archive_proof||*size<x.archive_proof->size())return 1;
+            std::copy(x.archive_proof->begin(),x.archive_proof->end(),static_cast<std::uint8_t*>(out));
+            *size=x.archive_proof->size()-(x.short_read?1U:0U);return ESP_OK;
+        }
         if(x.journal){
             if(key!="transaction"||!x.journal_record||*size<x.journal_record->size())return 1;
             std::copy(x.journal_record->begin(),x.journal_record->end(),static_cast<std::uint8_t*>(out));
@@ -3786,6 +3793,51 @@ void manifest_writer_tests(){
             const bool allowed=kind==0||kind==5||kind==6;
             check(owner.retire(grant,10,true)==(allowed?BootRetirementResult::retired:BootRetirementResult::refused)&&
                   x.writes==(allowed?1U:0U),"actual rejected history and explicit pending reconciliation required");
+        }
+        for(unsigned kind=0;kind<11;++kind){
+            const bool predecessor=kind==1||kind==8;
+            BootConfirmationSample sample{*record,confirmed_view};
+            sample.view.completed_at=1;
+            if(kind==2){sample.record=*selection_record(receipt,false);sample.view.journal_completed=false;}
+            BootIdentity rejected{};
+            if(predecessor){
+                sample.view.phase=P::predecessor_running;
+                sample.view.running=BootIdentity{4,r.rollback.slot,r.rollback.digest};
+                rejected={3,r.image.target,r.image.digest};
+                if(kind==8)rejected.generation=4;
+            }
+            auto message=encode_ota_archive(kind==3?18:17,sample.record,*sample.view.running,rejected,predecessor);
+            OtaArchiveProof proof{};
+            std::copy(message.begin(),message.end(),proof.begin());
+            std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(
+                EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,seed.data(),seed.size()),EVP_PKEY_free);
+            std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+            std::size_t size=64;
+            if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
+               EVP_DigestSign(ctx.get(),proof.data()+message.size(),&size,message.data(),message.size())!=1||size!=64)
+                std::abort();
+            if(kind==4)proof.back()^=1;
+            if(kind==5)++sample.view.running->generation;
+            ManifestNvsTestStore store;store.archive=true;store.archive_proof=proof;
+            if(kind==6)store.short_read=true;
+            if(kind==7)store.archive_proof.reset();
+            manifest_nvs_test_store=&store;
+            NvsOtaArchiveSource source;
+            SignedOtaArchive archive(17,key,source.port(),{&kind,
+                [](void* p,BootConfirmationSample const&,Tick) noexcept{
+                    const auto kind=*static_cast<unsigned*>(p);
+                    if(kind==10)manifest_nvs_test_store->archive_proof.reset();
+                    return kind!=9;
+                }});
+            const auto grant=archive.port();
+            const bool valid=kind<3;
+            check(grant.check(grant.context,sample,2)==valid&&
+                  (!predecessor||grant.rejected_history(grant.context,sample,2)==
+                       (kind==1?std::optional{rejected}:std::nullopt))&&
+                  (kind!=2||grant.pending_reconciliation(grant.context,sample,2))&&
+                  !store.rw&&!store.writes&&!store.live,
+                  "signed archive receipt binds exact domain, journal, boot, history and fresh health");
+            manifest_nvs_test_store=nullptr;
         }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
         for(unsigned kind=0;kind<15;++kind){
