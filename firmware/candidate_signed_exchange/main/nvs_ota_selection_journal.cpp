@@ -23,13 +23,15 @@ ManifestCommit NvsOtaSelectionJournal::replace(OtaSelectionJournalBytes const& o
     OtaSelectionJournalBytes const& next) noexcept {
     using R=ManifestCommit;
     if(read_existing()!=old)return R::refused;
-    nvs_handle_t h{};
-    if(nvs_open_from_partition(partition,space,NVS_READWRITE,&h)!=ESP_OK||!h)return R::refused;
-    Close close{h};
-    if(read(h)!=old)return R::refused;
-    if(nvs_set_blob(h,key,next.data(),next.size())!=ESP_OK||nvs_commit(h)!=ESP_OK||read(h)!=next)
-        return R::unknown;
-    return R::committed;
+    {
+        nvs_handle_t h{};
+        if(nvs_open_from_partition(partition,space,NVS_READWRITE,&h)!=ESP_OK||!h)return R::refused;
+        Close close{h};
+        if(read(h)!=old)return R::refused;
+        if(nvs_set_blob(h,key,next.data(),next.size())!=ESP_OK||nvs_commit(h)!=ESP_OK||read(h)!=next)
+            return R::unknown;
+    }
+    return read_existing()==next?R::committed:R::unknown;
 }
 std::optional<OtaSelectionJournalBytes> NvsOtaSelectionJournal::historical(bool approval) noexcept {
     if(busy_||!approval)return {};
@@ -45,7 +47,13 @@ bool NvsOtaSelectionJournal::admit_staging(candidate::UpdateRequest const& r) no
     Busy busy(busy_);
     const auto base=read_existing();
     if(!base||!journal_allows_stage(*base,r))return false;
-    stage_base_=base;return true;
+    stage_base_=base;stage_request_=r;return true;
+}
+bool NvsOtaSelectionJournal::staging_consistent(candidate::UpdateRequest const& r) noexcept {
+    if(busy_||attempted_||terminal_||!stage_base_||!stage_request_)return false;
+    Busy busy(busy_);
+    if(*stage_request_!=r||read_existing()!=stage_base_){terminal_=true;return false;}
+    return true;
 }
 ManifestCommit NvsOtaSelectionJournal::prepare(OtaStagedReceipt const& r) noexcept {
     using R=ManifestCommit;
@@ -53,9 +61,9 @@ ManifestCommit NvsOtaSelectionJournal::prepare(OtaStagedReceipt const& r) noexce
     Busy busy(busy_);attempted_=true;
     const auto next=selection_record(r,false);
     if(!next)return R::refused;
-    const auto base=stage_base_.value_or(idle_selection_record());
-    if(!journal_allows_stage(base,r.request)){terminal_=true;return R::refused;}
-    const auto result=replace(base,*next);
+    if(!stage_base_||!stage_request_||*stage_request_!=r.request||
+       !journal_allows_stage(*stage_base_,r.request)){terminal_=true;return R::refused;}
+    const auto result=replace(*stage_base_,*next);
     if(result==R::committed)record_=next;
     else terminal_=true;
     return result;

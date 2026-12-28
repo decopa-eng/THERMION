@@ -92,7 +92,7 @@ struct ManifestNvsTestStore {
     std::optional<thm::qualification::InstalledManifestBytes> pending{};
     bool pending_b{};
     unsigned commits{};
-    bool journal{};
+    bool journal{},journal_close_drift{};
     std::optional<thm::qualification::OtaSelectionJournalBytes> journal_record{},journal_pending{};
 };
 ManifestNvsTestStore* manifest_nvs_test_store{};
@@ -137,6 +137,7 @@ void nvs_close(nvs_handle_t handle){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
+        if(handle==8&&x.journal_close_drift&&x.journal_record&&x.commits)(*x.journal_record)[0]^=1;
         ++x.closes;x.live=0;x.pending.reset();x.journal_pending.reset();return;
     }
     if(wifi_nvs_test_store){
@@ -3903,6 +3904,13 @@ void selection_journal_tests(){
     const InstalledManifest m{{7,3,{ImageDigest{3},3,BootSlot::b,4},{2,BootSlot::a,ImageDigest{1}}},{}};
     const OtaStagedReceipt receipt{{{1,2,3,10},m.manifest.image,m.manifest.rollback},{4},m,5};
     const auto pending=selection_record(receipt,false),done=selection_record(receipt,true);
+    {
+        ManifestNvsTestStore store;store.journal=true;store.allow_write=true;store.journal_record=idle_selection_record();
+        manifest_nvs_test_store=&store;
+        NvsOtaSelectionJournal journal;
+        check(journal.prepare(receipt)==ManifestCommit::refused&&!store.writes,"no staging admission cannot prepare journal");
+        manifest_nvs_test_store=nullptr;
+    }
     const auto decoded=decode_selection_record(*done);
     check(decoded&&decoded->completed&&selection_record(decoded->receipt,true)==done&&
           !decode_selection_record(idle_selection_record()),"exact historical journal round trip");
@@ -3922,7 +3930,8 @@ void selection_journal_tests(){
         if(kind==5)store.false_ack=true;
         manifest_nvs_test_store=&store;
         NvsOtaSelectionJournal journal;
-        const auto result=journal.prepare(receipt);
+        const auto admitted=journal.admit_staging(receipt.request);
+        const auto result=admitted?journal.prepare(receipt):ManifestCommit::refused;
         if(kind>=6||kind==0){
             check(result==ManifestCommit::committed&&journal.consistent(receipt)&&!journal.idle()&&
                   store.journal_record==pending&&store.writes==1,"exact pending journal before selector");
@@ -3954,8 +3963,8 @@ void retired_journal_stage_tests(){
     using namespace thm::qualification;
     const InstalledManifest m{{7,3,{ImageDigest{3},3,BootSlot::b,4},{2,BootSlot::a,ImageDigest{1}}},{}};
     const OtaStagedReceipt receipt{{{1,2,3,10},m.manifest.image,m.manifest.rollback},{4},m,5};
-    for(unsigned kind=0;kind<5;++kind){
-        const bool pending=kind>=3;
+    for(unsigned kind=0;kind<9;++kind){
+        const bool pending=kind==3||kind==4;
         const bool candidate=kind==0||kind==3;
         auto retired=*selection_record(receipt,!pending);
         retired[4]=pending?(candidate?5:6):(candidate?3:4);
@@ -3976,8 +3985,19 @@ void retired_journal_stage_tests(){
               !journal.admit_staging(wrong)&&journal.admit_staging(next.request),
               "retained history admits only newer matching boot identity");
         if(kind==2)store.journal_record=idle_selection_record();
-        check(journal.prepare(next)==(kind==2?ManifestCommit::refused:ManifestCommit::committed)&&
-              store.writes==(kind==2?0U:1U),"exact stage base prevents journal drift");
+        if(kind==5)++next.request.intent.sequence;
+        if(kind==6){
+            next.request.image.digest[0]^=1;
+            next.manifest.manifest.image=next.request.image;
+        }
+        if(kind==7)store.journal_close_drift=true;
+        if(kind==8)store.journal_record=idle_selection_record();
+        if(kind==8)check(!journal.staging_consistent(next.request),"pre-flash stage snapshot drift is terminal");
+        const auto expected=kind==7?ManifestCommit::unknown:
+            (kind==2||kind==5||kind==6||kind==8)?ManifestCommit::refused:ManifestCommit::committed;
+        check(journal.prepare(next)==expected&&
+              store.writes==((expected==ManifestCommit::refused)?0U:1U),
+              "exact stage request and base plus fresh persistent readback");
         manifest_nvs_test_store=nullptr;
     }
 }

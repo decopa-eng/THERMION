@@ -12,8 +12,8 @@ SdkOtaStager::SdkOtaStager(ConfiguredUpdateOwner& owner,ImageTrustPolicy policy,
         [](void* p) noexcept{return static_cast<SdkOtaStager*>(p)->abort();},
         [](void* p,UpdateRequest const& r,InstalledManifest const& m) noexcept{
             auto& self=*static_cast<SdkOtaStager*>(p);
-            if(self.handle_||!self.request_||*self.request_!=r||!self.current_target())
-                return ManifestCommit::refused;
+            if(self.handle_||!self.request_||*self.request_!=r||!self.current_target()||
+               !self.journal_.staging_consistent(r))return ManifestCommit::refused;
             return self.manifest_writer_.commit(r,m);
         }
     },{this,[](void* p,UpdateRequest const& r,FlashTicket t,Tick now) noexcept{
@@ -23,7 +23,7 @@ SdkOtaStager::SdkOtaStager(ConfiguredUpdateOwner& owner,ImageTrustPolicy policy,
 bool SdkOtaStager::begin(UpdateRequest const& r) noexcept {
     if(target_||handle_||request_||!journal_.admit_staging(r))return false;
     const auto* p=sdk_ota_staging_target(layout_,r);
-    if(!p)return false;
+    if(!p||!journal_.staging_consistent(r))return false;
     target_=p;request_=r;
     esp_ota_handle_t h{};
     // Pinned SDK can allocate a handle before returning an erase error.
@@ -39,7 +39,7 @@ bool SdkOtaStager::write(std::span<std::uint8_t const> b) noexcept {
     return handle_&&current_target()&&!b.empty()&&esp_ota_write(*handle_,b.data(),b.size())==ESP_OK;
 }
 bool SdkOtaStager::finish() noexcept {
-    if(!handle_||!current_target())return false;
+    if(!handle_||!current_target()||!journal_.staging_consistent(*request_))return false;
     const auto h=*handle_;handle_.reset(); // SDK end frees regardless of result
     return esp_ota_end(h)==ESP_OK;
 }

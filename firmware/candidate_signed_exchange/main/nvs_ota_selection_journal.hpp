@@ -145,6 +145,7 @@ struct OtaRecoveryView {
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 class NvsOtaSelectionJournal final {
     std::optional<OtaSelectionJournalBytes> record_{},stage_base_{};
+    std::optional<candidate::UpdateRequest> stage_request_{};
     bool attempted_{},completed_{},terminal_{},busy_{};
     [[nodiscard]] static std::optional<OtaSelectionJournalBytes> read_existing() noexcept;
     [[nodiscard]] static ManifestCommit replace(OtaSelectionJournalBytes const&,OtaSelectionJournalBytes const&) noexcept;
@@ -158,6 +159,7 @@ public:
     NvsOtaSelectionJournal& operator=(NvsOtaSelectionJournal const&)=delete;
     [[nodiscard]] bool idle() noexcept;
     [[nodiscard]] bool admit_staging(candidate::UpdateRequest const&) noexcept;
+    [[nodiscard]] bool staging_consistent(candidate::UpdateRequest const&) noexcept;
     // Read-only historical snapshot, never restores a live ticket.
     [[nodiscard]] std::optional<OtaSelectionJournalBytes> historical(bool local_approval) noexcept;
     [[nodiscard]] ManifestCommit prepare(OtaStagedReceipt const&) noexcept;
