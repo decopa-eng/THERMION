@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "revision": 518,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_RUNTIME_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "e9ad229b957091cd8ed293a68df5c713a8911444",
+  "candidate_receipt": "spec/review/CANDIDATE-SDK-TLS-CERT-EVIDENCE-REV518.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52308202059,
+    "job_id": 161771821933,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_LOOPBACK_TLS_ONLY",
+    "cases": [
+      {
+        "name": "valid",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "ca",
+        "flags": 8,
+        "conclusion": "success"
+      },
+      {
+        "name": "name",
+        "flags": 4,
+        "conclusion": "success"
+      },
+      {
+        "name": "expired",
+        "flags": 1,
+        "conclusion": "success"
+      }
+    ],
+    "checks": "4/4",
+    "negative_handshake_error": "-0x2700",
+    "missing_wall_time_and_link_retirement": "passed within valid case",
+    "first_party_warning_markers": 0,
+    "external_transport_admitted": false
+  },
+  "native": {
+    "run_id": 52308202028,
+    "jobs": [
+      {
+        "id": 161771823045,
+        "sanitizers": "OFF",
+        "checks": 4339,
+        "passed": 4339
+      },
+      {
+        "id": 161771822872,
+        "sanitizers": "ON",
+        "checks": 4339,
+        "passed": 4339
+      }
+    ],
+    "combined_checks": 8678,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "sdk_tls_owner_executed": false
+  },
+  "target": {
+    "job_id": 161771822132,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 83,
+    "elf_bytes": 19231912,
+    "elf_sha256": "883669e9526e9b3fc4fbe474179eba2af9f8244976a23790e4beb5cd71487016",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_version": "1.0.22~1",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170108,
+      ".flash.text": 958354
+    },
+    "section_delta_vs_rev517": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 32,
+      ".flash.text": 108
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "live_bytes": 160,
+      "begin_bytes": 80,
+      "step_bytes": 48,
+      "retire_bytes": 16,
+      "close_bytes": 0,
+      "call_chain_bound": false
+    }
+  },
+  "continuity_runs": [
+    52308202066,
+    52308202055,
+    52308201916,
+    52308201913
+  ],
+  "review": "Exact Linux runtime, native and target markers inspected. Rev517 certificate reason evidence failure corrected: actual verification flags 8/4/1 for wrong CA/name/expired, all rejected by actual SDK handshake. Positive case and retirement passed. Strict assertions unchanged; no insecure fallback or retained peer certificate added. No duplicate test required for scoped closure.",
+  "next": "Review and implement bounded encrypted application-data path and endpoint/peer binding in a local qualification composition. Maintain no external credential or physical authority; production trust/time sourcing and real printer protocol compatibility remain open.",
+  "limitations": [
+    "Linux runtime evidence only for handshake and retirement, not ESP32-C3 runtime; target link does not execute the owner.",
+    "Static ELF section and individual stack frame evidence only; actual TLS heap, CPU and call-chain stack unmeasured.",
+    "No application payload, external endpoint, production credential/time source or product/physical/independent acceptance.",
+    "INT-344-B/C open; prior 25/25 scoped offline packages unchanged."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
