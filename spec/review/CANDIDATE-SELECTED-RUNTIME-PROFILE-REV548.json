@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "revision": 548,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "9e72154c9d896b682059a0529a58ecc42a864c15",
+  "previous_verified": "spec/review/CANDIDATE-OWNER-PRESENTATION-REV547-VERIFIED.json",
+  "change": "Add explicit CMake THERMION_SELECTED_RUNTIME profile selecting separate thm_selected_runtime app_main and excluding three qualification-only translation units. Keep default fixture profile and all prior evidence. Selected root facade composes existing CandidateApplication, FreeRTOS notification wait, logical STOP and typed presentation, with no hardware, persistent storage, radio, credentials, or local command admission. Boot-lifetime static storage; explicit logical STOP and display startup requests; waits after unconfigured/inhibited state instead of polling; refuses unexpected authority/results. Existing target workflow links fixture first, reconfigures offline, reuses available objects and builds selected ELF and application binary; audit verifies exact shared first-party source inventory, fixture exclusion, selected symbols, section/stack and image hashes. No flash, artifact upload or execution.",
+  "tests": "One focused native test of exact selected facade/startup dispatch; existing SDK/native and fixture target regression; one additional selected image build and link audit in existing target job. Current execution index updated atomically.",
+  "limitations": [
+    "Exact CI pending. Selected profile deliberately unconfigured, inhibited, non-actuating and without registered external producers. This is a first integration entry, not a complete usable Panda Breath firmware, physical display or actual radio runtime. SDK FreeRTOS wait in selected image is link-only; actual hardware, resource usage and field acceptance deferred. No binary publication or deployment authorization."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

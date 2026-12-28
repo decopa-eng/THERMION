@@ -1307,3 +1307,7 @@ Rev546 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-RTOS-OWN
 Rev546 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-RTOS-OWNER-NOTIFICATION-REV546-VERIFIED.json), exact 895dd1bc63d8de58b8a94c23f4a14e016b5af403, six workflows SUCCESS, native 8880/8880, SDK Linux 9/9, target 84 units; text +944 B, rodata +16 B, measured RAM/stack layouts unchanged. No target execution.
 
 Rev547 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-OWNER-PRESENTATION-REV547.json) explicit local presentation notification with STOP and due-work precedence, separate fresh dashboard snapshot, retired wake invalidation, pre-wait clock regression defense. Native/SDK/target fixtures extended, exact CI pending. Typed display only, no physical admission.
+
+Rev547 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-OWNER-PRESENTATION-REV547-VERIFIED.json), exact 9e72154c9d896b682059a0529a58ecc42a864c15, six workflows SUCCESS; native 8888/8888, SDK Linux 9/9, target 84 units. Text +506 B, station fixture frame +128 B; max frame/static DRAM/IRAM unchanged. No physical admission.
+
+Rev548 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-RUNTIME-PROFILE-REV548.json) dedicated selected runtime profile, separate app_main, static inhibited root and explicit STOP/display startup; no external providers/producer. Existing target job builds separate selected ELF/bin after fixture audit, no flash/upload/target execution. One focused native startup regression. Exact CI pending. Live index synchronized.

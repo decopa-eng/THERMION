@@ -17,6 +17,7 @@
 #include "durable_local_service.hpp"
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
+#include "selected_runtime.hpp"
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
@@ -5495,6 +5496,19 @@ void application_wifi_setup_tests(){
         }
     };
     const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
+    {
+        SelectedRuntimeRoot selected;
+        NetworkOwnerLoop loop(selected,1000,5000);
+        const auto stopped=loop.dispatch_notifications(owner_stop_bit);
+        const auto first=loop.dispatch_notifications(owner_display_bit);
+        const auto presentation=loop.dispatch_notifications(0);
+        const auto idle=loop.dispatch_notifications(0);
+        check(stopped.stop&&selected_runtime_event_ok(stopped)&&first.network.turn&&
+              selected_runtime_event_ok(first)&&presentation.display&&selected_runtime_event_ok(presentation)&&
+              idle.network.state==NetworkLoopState::waiting&&selected_runtime_event_ok(idle)&&
+              selected.inhibited(),"selected profile boots stopped and unconfigured, presents disabled, then waits");
+        selected.close();
+    }
     {
         check(owner_wait_ticks(10,10,100,65534)==0&&owner_wait_ticks(10,9,100,65534)==0&&
               owner_wait_ticks(0,1,100,65534)==1&&owner_wait_ticks(0,10000,100,65534)==1&&
