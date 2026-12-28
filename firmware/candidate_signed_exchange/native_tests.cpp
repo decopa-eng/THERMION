@@ -4992,6 +4992,38 @@ void application_nvs_wifi_tests(){
               "missing malformed or changed record cannot create or retry");
     }
     for(unsigned kind=0;kind<7;++kind){
+        Fixture f;NvsWifiProfileBackend backend(f.driver());
+        check(backend.open_existing(true),"fresh confirmation fixture");
+        WifiSetupOwner owner(backend.backend(),f.approval(),f.wifi.port(),20,10);
+        const WifiSetupRequest request{1,1,20,20};
+        check(owner.start(request,0)==W::testing&&f.active==request,"async trial before confirmation");
+        f.evidence=WifiTrialEvidence{request,{2,1},1};
+        check(f.wifi.submit({{2,1},1,1,LinkPhase::addressed},1),"original event before confirmation");
+        struct ConfirmClock{Fixture* f;unsigned kind;};
+        ConfirmClock clock{&f,kind};
+        const WifiSetupConfirmClock fresh{&clock,[](void* p) noexcept -> std::optional<NetworkTick>{
+            auto& x=*static_cast<ConfirmClock*>(p);auto& f=*x.f;
+            if(x.kind==1)return 20;
+            if(!f.storage.writes)return 1;
+            switch(x.kind){
+            case 2:return 20;
+            case 3:return 0;
+            case 4:return 12;
+            case 5:return {};
+            case 6:
+                (void)f.wifi.submit({{3,1},1,2,LinkPhase::addressed},2);
+                return 2;
+            default:return 2;
+            }
+        }};
+        check(owner.confirm(1,1,fresh)==(kind==0?W::committed:W::unknown)&&
+              owner.committed_identity().has_value()==(kind==0)&&
+              f.storage.writes==(kind==1?0U:1U)&&f.storage.commits==(kind==1?0U:1U)&&
+              f.finishes==(kind==1?0U:1U)&&f.aborts==(kind==1?1U:0U),
+              "fresh confirmation denies late, regressed, lost or stale admission without undoing committed storage");
+        if(kind!=0)check(owner.start({2,2,30,20},2)==W::unknown,"failed fresh admission terminal");
+    }
+    for(unsigned kind=0;kind<7;++kind){
         Fixture f;
         struct Clock{Fixture* f;unsigned kind;};
         Clock clock{&f,kind};

@@ -386,7 +386,8 @@ WifiSetupResult CandidateApplication::confirm_wifi_setup(std::uint64_t sequence,
     using R=WifiSetupResult;
     if(busy_||closed_||!approval||wifi_state_!=R::testing||sequence!=wifi_sequence_)return R::refused;
     Busy busy(busy_);
-    const auto result=wifi_setup_.confirm(sequence,platform_monotonic_tick());
+    const auto result=wifi_setup_.confirm(sequence,platform_monotonic_tick(),
+        {nullptr,[](void*) noexcept{return platform_monotonic_tick();}});
     capture_wifi(result);return result;
 }
 WifiSetupResult CandidateApplication::poll_wifi_setup() noexcept {

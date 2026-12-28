@@ -1,6 +1,12 @@
 #pragma once
 #include "thm/wifi_setup.hpp"
 namespace thm::candidate {
+// Optional monotonic resampling for asynchronous platform confirmation.
+// The exact-tick synthetic lane retains its original logical clock.
+struct WifiSetupConfirmClock {
+    void* context{};
+    std::optional<NetworkTick> (*read)(void*) noexcept{};
+};
 // Single serialized provisioning transaction. Unknown cleanup/commit locks
 // this instance. Never claims real association, connectivity or secret storage.
 class WifiSetupOwner final {
@@ -29,7 +35,7 @@ public:
     WifiSetupOwner(WifiSetupOwner const&)=delete;
     WifiSetupOwner& operator=(WifiSetupOwner const&)=delete;
     [[nodiscard]] WifiSetupResult start(WifiSetupRequest const&,std::optional<NetworkTick>) noexcept;
-    [[nodiscard]] WifiSetupResult confirm(std::uint64_t,std::optional<NetworkTick>) noexcept;
+    [[nodiscard]] WifiSetupResult confirm(std::uint64_t,std::optional<NetworkTick>,WifiSetupConfirmClock={}) noexcept;
     [[nodiscard]] WifiSetupResult cancel(std::uint64_t,std::optional<NetworkTick>) noexcept;
     [[nodiscard]] WifiSetupResult poll(std::optional<NetworkTick>) noexcept;
     // Receipt of the exact committed trial, not a live connectivity lease.

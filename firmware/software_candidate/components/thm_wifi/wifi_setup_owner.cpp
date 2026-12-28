@@ -46,23 +46,36 @@ R WifiSetupOwner::poll(std::optional<NetworkTick> now) noexcept {
     if(*now>=active_->expiry||backend_.read(backend_.context)!=previous_)return abort();
     return R::testing;
 }
-R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now) noexcept {
+R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now,WifiSetupConfirmClock fresh) noexcept {
     auto state=poll(now);if(state!=R::testing)return state;
     if(active_->sequence!=sequence||!approved(WifiSetupAction::commit,*active_,*now))return R::refused;
+    auto resample=[&]() noexcept {
+        if(!fresh.read||!trial_age_)return true;
+        const auto sampled=fresh.read(fresh.context);
+        if(!sampled||*sampled<*now||*sampled>=active_->expiry)return false;
+        now=sampled;last_now_=sampled;return true;
+    };
+    auto failed_clock=[&]() noexcept {
+        (void)abort();terminal_=true;committed_identity_.reset();return R::unknown;
+    };
+    if(!resample())return failed_clock();
     // Drain the shared event owner at the exact caller tick before asking
     // for the historical trial receipt. The receipt must never advance
     // that owner's clock or invent a new observation time.
     auto live=network_.current(now);
     auto trial=backend_.trial(backend_.context);
+    if(!resample())return failed_clock();
     live=network_.current(now);
     if(!trial||!matches(*trial,live,*now))return R::refused;
     if(backend_.read(backend_.context)!=previous_)return abort();
+    if(!resample())return failed_clock();
     // The storage read and local approval are callbacks: do not commit on
     // an earlier network observation if either changes the live connection.
     if(!approved(WifiSetupAction::commit,*active_,*now))return R::refused;
     // Approval may also invalidate the backend's trial evidence without
     // changing the network identity. Re-read both before the write.
     const auto final_trial=backend_.trial(backend_.context);
+    if(!resample())return failed_clock();
     live=network_.current(now);
     if(!final_trial||final_trial->network!=trial->network||
        final_trial->observed_at!=trial->observed_at||!matches(*final_trial,live,*now))return R::refused;
@@ -74,8 +87,12 @@ R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now)
     // A confirmed durable profile is not proof that its tested association
     // survived the commit and subsequent storage readback. Do not undo a
     // known committed record or retry automatically on lost network proof.
-    live=network_.current(now);
-    const bool retained=matches(*trial,live,*now);
+    // The durable commit/readback can consume the remaining budget or
+    // race with a new link. Check the original receipt at a fresh tick,
+    // never publish a new lease based on the pre-write observation.
+    const bool timely=resample();
+    live=timely?network_.current(now):std::nullopt;
+    const bool retained=timely&&matches(*trial,live,*now);
     active_.reset();previous_.reset();
     if(!retained){terminal_=true;return R::unknown;}
     committed_identity_=trial->network;
