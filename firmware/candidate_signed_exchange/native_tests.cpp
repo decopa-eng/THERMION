@@ -3194,8 +3194,12 @@ void peer_provision_tests(){
                     check(before.turn&&before.turn->wifi==WifiConnectionState::admitted&&
                           before.turn->signed_exchange&&before.turn->printer_http==PrinterHttpProgress::pending&&
                           before.wake&&!closed_fd(fd),"STOP fixture has scheduled active consumers");
-                    const auto stopped=stop_loop.dispatch_notifications(owner_work_bit|owner_stop_bit);
-                    check(stopped.stop==thm::LocalStopStatus::delivered_mock&&!stopped.network.turn&&
+                    const auto display=stop_loop.dispatch_notifications(owner_display_bit);
+                    check(display.display&&!display.display->enabled&&!display.network.turn&&
+                          display.network.state==NetworkLoopState::waiting&&display.network.wake==before.wake&&
+                          service.running()&&!closed_fd(fd),"disabled display event cannot advance active network work");
+                    const auto stopped=stop_loop.dispatch_notifications(owner_work_bit|owner_stop_bit|owner_display_bit);
+                    check(stopped.stop==thm::LocalStopStatus::delivered_mock&&!stopped.display&&!stopped.network.turn&&
                           !stopped.network.wake&&!service.running()&&!service.active()&&closed_fd(fd)&&service.mode().stop_asserted(),
                           "owner STOP cancels both consumers before any timer wake");
                     const auto after=stop_loop.dispatch();
@@ -3203,6 +3207,9 @@ void peer_provision_tests(){
                           after.turn->wifi==WifiConnectionState::admitted&&!after.turn->signed_exchange&&
                           !after.turn->printer_http&&!after.turn->service_running&&!after.turn->service_active,
                           "STOP invalidates prior wake and next turn contains no stale claim");
+                    const auto quiet=stop_loop.dispatch_notifications(0);
+                    check(!quiet.display&&!quiet.stop&&quiet.network.state==NetworkLoopState::waiting,
+                          "coalesced display is discarded by STOP");
                 }
                 link.available=false;
                 // Check cleanup before a second observer could mask a bug.
@@ -5530,6 +5537,10 @@ void application_wifi_setup_tests(){
               first.turn->wifi==WifiConnectionState::idle&&!first.wake&&
               quiet.state==NetworkLoopState::waiting&&!quiet.turn&&!quiet.wake&&f.network_reads==0,
               "idle root sleeps until explicit work without provider reads");
+        const auto presentation=idle_loop.dispatch_notifications(owner_display_bit);
+        check(presentation.display&&!presentation.display->enabled&&!presentation.network.turn&&
+              !presentation.network.wake&&f.network_reads==0,
+              "idle display is explicit, disabled and does not sample network");
         Fixture alternate_initial;
         check(!app.select_printer(ports.network,config)&&
               !app.select_printer(alternate_initial.ports().network,config)&&
@@ -5572,6 +5583,10 @@ void application_wifi_setup_tests(){
         check(lost.turn&&lost.turn->wifi==WifiConnectionState::retired&&!lost.wake&&
               idle_loop.dispatch().state==NetworkLoopState::waiting,
               "explicit loss event bypasses timer and retires polling");
+        check(!idle_loop.observe_wait_clock(0)&&
+              app.wifi_connection_state()==WifiConnectionState::closed&&
+              idle_loop.dispatch_notifications(owner_display_bit).network.state==NetworkLoopState::clock_failed,
+              "backward wait clock closes the root and refuses presentation");
     }
     for(bool expired:{false,true}){
         Fixture f;auto ports=f.ports();

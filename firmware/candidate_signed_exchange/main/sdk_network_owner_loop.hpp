@@ -11,6 +11,10 @@ namespace thm::qualification {
 [[nodiscard]] inline bool signal_owner_stop(TaskHandle_t task) noexcept {
     return task&&xTaskNotify(task,owner_stop_bit,eSetBits)==pdPASS;
 }
+// Explicit local presentation request; no remote command authority.
+[[nodiscard]] inline bool signal_owner_display(TaskHandle_t task) noexcept {
+    return task&&xTaskNotify(task,owner_display_bit,eSetBits)==pdPASS;
+}
 template<class Root> class SdkNetworkOwnerLoop final {
     NetworkOwnerLoop<Root> loop_;
     TaskHandle_t const task_;
@@ -31,11 +35,12 @@ public:
     [[nodiscard]] NetworkOwnerEventResult advance() noexcept {
         if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};
         auto result=loop_.dispatch_notifications(take(0));
-        if(result.stop||result.network.state!=NetworkLoopState::waiting)return result;
+        if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
         TickType_t timeout=portMAX_DELAY;
         if(result.network.wake){
             const auto now=platform_monotonic_tick();
-            if(!now)return {loop_.wait_clock_failed(),{}};
+            if(!loop_.observe_wait_clock(now))return {loop_.wait_clock_failed(),{},{}};
+            if(!now)return {loop_.wait_clock_failed(),{},{}};
             static_assert(sizeof(TickType_t)<=sizeof(std::uint32_t));
             constexpr auto cap=static_cast<std::uint32_t>(portMAX_DELAY)-1U;
             static_assert(cap>0&&configTICK_RATE_HZ>0);

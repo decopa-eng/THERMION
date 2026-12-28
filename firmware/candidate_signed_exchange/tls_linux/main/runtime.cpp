@@ -414,8 +414,27 @@ extern "C" void app_main(){
         for(unsigned i=0;i<2000&&progress==Q::pending;++i){
             progress=step_root();
         }
+        // The same serialized owner handles presentation on a waiting
+        // turn, without returning a network claim alongside a later read.
+        auto read_owner_display=[&]() noexcept -> CandidateLocalDisplay {
+            for(unsigned attempt=0;attempt<16;++attempt){
+                const auto event=owner_loop.dispatch_notifications(attempt==0?owner_display_bit:0U);
+                if(event.stop)fail("unexpected STOP in presentation");
+                if(event.display){
+                    if(event.network.turn||event.network.state!=NetworkLoopState::waiting)
+                        fail("mixed network and presentation result");
+                    return *event.display;
+                }
+                if(event.network.state!=NetworkLoopState::serviced||!event.network.turn||
+                   event.network.turn->signed_exchange||
+                   event.network.turn->printer_http==Q::delivered||
+                   event.network.turn->periodic==R::delivered)
+                    fail("presentation owner turn");
+            }
+            fail("presentation unavailable after bounded owner turns");
+        };
         const auto view=app.printer_view();
-        const auto display=app.local_dashboard();
+        const auto display=read_owner_display();
         if(progress!=Q::delivered||view.network!=admitted||!view.observation.activity||
            view.observation.activity->value!=pa::PrinterActivity::printing||
            !view.observation.progress_permille||view.observation.progress_permille->value!=500||
@@ -447,7 +466,7 @@ extern "C" void app_main(){
                 progress=step_root();
             }
             const auto updated=app.printer_view();
-            const auto next_display=app.local_dashboard();
+            const auto next_display=read_owner_display();
             if(progress!=Q::delivered||updated.network!=admitted||
                !updated.observation.progress_permille||updated.observation.progress_permille->value!=750||
                updated.revisions.activity!=2||updated.revisions.progress!=2||
@@ -495,13 +514,14 @@ extern "C" void app_main(){
                 fail("completed schedule survived borrowed gate loss");
             std::printf("THERMION_TLS_COMPLETED_GATE_LOSS PASS\n");
         }
-        const auto lost=app.local_dashboard();
+        const auto lost=read_owner_display();
         if(lost.wifi!=WifiConnectionState::retired||lost.printer.provider||lost.printer.activity||
            lost.printer.progress_permille||app.printer_view().network||
            app.wifi_setup_state()!=WifiSetupResult::committed)fail("root lost network");
         f.available=true;
-        if(app.local_dashboard().wifi!=WifiConnectionState::retired||app.wifi_network_port().context)
+        if(read_owner_display().wifi!=WifiConnectionState::retired||app.wifi_network_port().context)
             fail("root sticky retirement");
+        std::printf("THERMION_TLS_OWNER_PRESENTATION PASS\n");
         if(moon){
             auto newer=root_token;newer.session+=2;
             if(app.start_periodic_printer(trust,endpoint,"thermion.test",{ca.data(),size},wall,newer,

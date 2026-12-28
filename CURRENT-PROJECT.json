@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Verify Rev546 exact CI. Integrate selected non-actuating owner task and presentation into one build profile with explicit local STOP input and bounded resource evidence; retain separate field acceptance.",
+    "priority": "Verify Rev547 exact CI, then compose the selected non-actuating application runtime and explicit local presentation into a dedicated build entry profile; avoid adding unrelated transport refinements.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85332,7 +85332,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 546,
+    "revision": 547,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85378,25 +85378,25 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify Rev546 exact CI. Integrate selected non-actuating owner task and presentation into one build profile with explicit local STOP input and bounded resource evidence; retain separate field acceptance.",
+    "next": "Verify Rev547 exact CI, then compose the selected non-actuating application runtime and explicit local presentation into a dedicated build entry profile; avoid adding unrelated transport refinements.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-28",
-      "candidate_revision": 546,
-      "candidate_receipt": "spec/review/CANDIDATE-RTOS-OWNER-NOTIFICATION-REV546.json",
-      "latest_verified_revision": 545,
-      "latest_verified_commit": "9e40d2a4ceb5a4068c7a077be9fb0b403458a5e6",
-      "latest_verified_receipt": "spec/review/CANDIDATE-STATION-OWNER-WAKE-STOP-REV545-VERIFIED.json",
+      "candidate_revision": 547,
+      "candidate_receipt": "spec/review/CANDIDATE-OWNER-PRESENTATION-REV547.json",
+      "latest_verified_revision": 546,
+      "latest_verified_commit": "895dd1bc63d8de58b8a94c23f4a14e016b5af403",
+      "latest_verified_receipt": "spec/review/CANDIDATE-RTOS-OWNER-NOTIFICATION-REV546-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Verify Rev546 exact CI. Integrate selected non-actuating owner task and presentation into one build profile with explicit local STOP input and bounded resource evidence; retain separate field acceptance.",
+      "next_executable_action": "Verify Rev547 exact CI, then compose the selected non-actuating application runtime and explicit local presentation into a dedicated build entry profile; avoid adding unrelated transport refinements.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4439,
+        "native_checks_per_profile": 4440,
         "sdk_linux_cases": 9,
         "isolated_target_units": 84
       },
@@ -85409,7 +85409,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-STATION-OWNER-WAKE-STOP-REV545-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-RTOS-OWNER-NOTIFICATION-REV546-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85470,7 +85470,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "9e40d2a4ceb5a4068c7a077be9fb0b403458a5e6"
+      "candidate_input_commit": "895dd1bc63d8de58b8a94c23f4a14e016b5af403"
     },
     "historical_integration_through_rev360": {
       "candidate_target_integration": {

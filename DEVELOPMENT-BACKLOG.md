@@ -1303,3 +1303,7 @@ Rev545 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-
 Rev545 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-OWNER-WAKE-STOP-REV545-VERIFIED.json), exact 9e40d2a4ceb5a4068c7a077be9fb0b403458a5e6, all six workflows SUCCESS; native 8878/8878, SDK Linux 9/9, target 84 units; text +654 B, rodata +32 B, max frame +16 B; no physical admission.
 
 Rev546 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-RTOS-OWNER-NOTIFICATION-REV546.json) notification-bit STOP precedence and actual FreeRTOS wait adapter link composition, finite tick arithmetic, fresh clock checks, native/SDK shared dispatch. Exact CI pending. No actual device execution, production latency guarantee or product admission.
+
+Rev546 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-RTOS-OWNER-NOTIFICATION-REV546-VERIFIED.json), exact 895dd1bc63d8de58b8a94c23f4a14e016b5af403, six workflows SUCCESS, native 8880/8880, SDK Linux 9/9, target 84 units; text +944 B, rodata +16 B, measured RAM/stack layouts unchanged. No target execution.
+
+Rev547 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-OWNER-PRESENTATION-REV547.json) explicit local presentation notification with STOP and due-work precedence, separate fresh dashboard snapshot, retired wake invalidation, pre-wait clock regression defense. Native/SDK/target fixtures extended, exact CI pending. Typed display only, no physical admission.

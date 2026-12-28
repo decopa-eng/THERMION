@@ -131,7 +131,11 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
        !signal_owner_stop(xTaskGetCurrentTaskHandle()))return 26;
     const auto sdk_stop=sdk_loop.advance();
     if(sdk_stop.stop!=thm::LocalStopStatus::unavailable||sdk_stop.network.turn||
-       sdk_loop.advance().network.state!=NetworkLoopState::serviced)return 26;
+       sdk_loop.advance().network.state!=NetworkLoopState::serviced||
+       !signal_owner_display(xTaskGetCurrentTaskHandle()))return 26;
+    const auto sdk_display=sdk_loop.advance();
+    if(!sdk_display.display||sdk_display.display->enabled||sdk_display.stop||
+       sdk_display.network.turn)return 26;
     return 0;
 }
 [[gnu::noinline]] int station_trust_case(bool partial) noexcept {

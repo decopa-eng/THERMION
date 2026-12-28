@@ -46,6 +46,10 @@ thm::LocalStopStatus SdkStationApplication::local_stop() noexcept {
     if(auto* app=application())return app->local_stop();
     return thm::LocalStopStatus::unavailable;
 }
+CandidateLocalDisplay SdkStationApplication::local_dashboard() noexcept {
+    if(auto* app=application())return app->local_dashboard();
+    return {};
+}
 void SdkStationApplication::close() noexcept {
     if(closed_)return;
     closed_=true;attempted_=true;

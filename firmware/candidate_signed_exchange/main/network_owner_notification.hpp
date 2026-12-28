@@ -6,6 +6,8 @@ namespace thm::qualification {
 // commands or authority through the Wi-Fi event queue.
 inline constexpr std::uint32_t owner_work_bit=1U;
 inline constexpr std::uint32_t owner_stop_bit=2U;
+// Explicit local presentation request, not a network work request.
+inline constexpr std::uint32_t owner_display_bit=4U;
 // Finite waits round up to avoid spinning for a sub-tick remainder.
 // Saturate BEFORE arithmetic can overflow and never use the indefinite
 // RTOS sentinel for a finite deadline. A deadline is not a guarantee of

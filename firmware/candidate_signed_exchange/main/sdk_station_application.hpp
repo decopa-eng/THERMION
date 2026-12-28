@@ -44,6 +44,8 @@ public:
     [[nodiscard]] CandidateNetworkTurn poll_network_turn() noexcept;
     // Explicit non-actuating local STOP, independent of display and timer.
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept;
+    // Read-only local presentation, unavailable while unbound/closed.
+    [[nodiscard]] CandidateLocalDisplay local_dashboard() noexcept;
     // Close root before NVS and retire publication; no implicit SDK stop.
     void close() noexcept;
     // Only this composition knows its root is closed. Other external
