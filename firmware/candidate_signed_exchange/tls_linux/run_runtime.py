@@ -38,7 +38,9 @@ def execute(binary, directory, mode):
         listener.bind((address, 0))
         listener.listen(1)
         listener.settimeout(4)
-        def server():
+        expected_connections = 2 if mode=="moon" else 1
+        completed = []
+        def server_one(index):
             try:
                 conn, peer = listener.accept()
                 state["accepted"] = peer[0] == address
@@ -65,6 +67,8 @@ def execute(binary, directory, mode):
                                 return
                             body = (b'{"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}}'
                                     if mode in ("moon","revoked") else b'{"printer":{"state":"PRINTING"},"job":{"progress":50}}')
+                            if mode=="moon" and index==1:
+                                body=body.replace(b'"eventtime":1',b'"eventtime":2').replace(b'"progress":0.5',b'"progress":0.75')
                             response = (b"HTTP/1.1 200 OK\r\nContent-Length: "+str(len(body)).encode()+
                                         b"\r\nContent-Type: application/json\r\n\r\n"+body)
                             if mode=="trailing":
@@ -80,6 +84,18 @@ def execute(binary, directory, mode):
                                     pass
             except (OSError, ssl.SSLError):
                 pass
+        def server():
+            for index in range(expected_connections):
+                for key in state:
+                    state[key]=False
+                server_one(index)
+                if not state["accepted"] or state["data"]:
+                    return
+                if (mode=="valid" or query_mode) and not state["handshake"]:
+                    return
+                if query_mode and not (state["exact"] and state["sent"]):
+                    return
+                completed.append(index)
         thread = threading.Thread(target=server)
         thread.start()
         try:
@@ -90,6 +106,8 @@ def execute(binary, directory, mode):
             print(proc.stderr, end="", file=sys.stderr)
             if proc.returncode or "THERMION_TLS_RUNTIME_CASE "+mode+" flags=" not in proc.stdout:
                 raise RuntimeError("client failed: "+mode)
+            if mode=="moon" and "THERMION_TLS_REPEATED_STATUS PASS" not in proc.stdout:
+                raise RuntimeError("missing second root status observation")
             if mode in ("moon","revoked"):
                 expected_marker = ("THERMION_TLS_NVS_ROOT_ADVISORY PASS" if mode=="moon"
                                    else "THERMION_TLS_NVS_POST_RESPONSE_REVOKE PASS")
@@ -99,7 +117,7 @@ def execute(binary, directory, mode):
                         raise RuntimeError("missing SDK NVS evidence: "+marker)
         finally:
             thread.join(5)
-        if thread.is_alive() or not state["accepted"] or state["data"]:
+        if thread.is_alive() or len(completed)!=expected_connections or not state["accepted"] or state["data"]:
             raise RuntimeError("server evidence failed: "+mode)
         if (mode=="valid" or query_mode) and not state["handshake"]:
             raise RuntimeError("server did not confirm TLS handshake")

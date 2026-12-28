@@ -139,7 +139,8 @@ public:
         return load(next.domain,a)==next&&live()?R::committed:R::unknown;
     }
 };
-// One issued grant per stable owner lifetime. The independently committed
+// One live grant per stable owner lifetime; explicit next-operation renewal
+// only after the previous transport finishes. The independently committed
 // Wi-Fi profile is re-read on issuance. Later checks consult the independent
 // anchor, not the NVS blob on every TLS record. The storage contract requires
 // all authorized profile transitions to advance that anchor first; root
@@ -150,11 +151,12 @@ class NvsPrinterTrustAuthority final {
     const std::uint64_t domain_;
     const CheckpointAnchorPort anchor_;
     CheckpointAnchor expected_{};
-    LanTlsTrustOwner grant_{};
-    bool attempted_{},issued_{},busy_{};
+    std::optional<LanTlsTrustOwner> grant_{std::in_place};
+    candidate::SessionToken previous_{};
+    bool attempted_{},issued_{},busy_{},finished_{},terminal_{};
     [[nodiscard]] bool current() noexcept {
-        if(!issued_||grant_.retired()||!anchor_.context||!anchor_.load)return false;
-        if(anchor_.load(anchor_.context)!=expected_){grant_.revoke();return false;}
+        if(terminal_||!issued_||grant_->retired()||!anchor_.context||!anchor_.load)return false;
+        if(anchor_.load(anchor_.context)!=expected_){terminal_=true;grant_->revoke();return false;}
         return true;
     }
     struct Busy {bool& value;explicit Busy(bool& v) noexcept:value(v){v=true;}~Busy(){value=false;}};
@@ -162,21 +164,45 @@ public:
     NvsPrinterTrustAuthority(std::uint64_t domain,CheckpointAnchorPort anchor) noexcept:domain_(domain),anchor_(anchor){}
     NvsPrinterTrustAuthority(NvsPrinterTrustAuthority const&)=delete;
     NvsPrinterTrustAuthority& operator=(NvsPrinterTrustAuthority const&)=delete;
-    [[nodiscard,gnu::noinline]] bool issue(candidate::SessionToken token,candidate::NetworkTick duration,bool approval) noexcept {
-        if(busy_||attempted_||!approval||!duration||duration>5000000)return false;
-        Busy guard(busy_);attempted_=true;
+private:
+    // Both entry points hold Busy. Re-read the canonical NVS record and
+    // selected Wi-Fi only once per new grant; no storage writes.
+    [[nodiscard,gnu::noinline]] bool issue_raw(candidate::SessionToken token,
+        candidate::NetworkTick duration,bool renewal) noexcept {
         const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
         if(!deadline)return false;
         const auto r=NvsPrinterTrustStore::load(domain_,anchor_);
         if(!r||!r->enabled||NvsWifiProfileBackend::read_existing()!=r->wifi)return false;
         const auto expected=printer_trust_anchor(*r);
-        if(!expected||anchor_.load(anchor_.context)!=expected)return false;
+        if(!expected||(renewal&&*expected!=expected_)||anchor_.load(anchor_.context)!=expected)return false;
         const auto now=platform_monotonic_tick();
-        if(!platform_within_deadline(now,*start,*deadline)||
-           !grant_.provision(r->endpoint,token,r->query,r->name.data(),r->ca_sha256,*now,*deadline,true))return false;
-        expected_=*expected;issued_=true;return true;
+        if(!platform_within_deadline(now,*start,*deadline))return false;
+        grant_.emplace();
+        if(!grant_->provision(r->endpoint,token,r->query,r->name.data(),r->ca_sha256,*now,*deadline,true))return false;
+        expected_=*expected;previous_=token;issued_=true;finished_=false;return true;
     }
-    void revoke() noexcept {if(!busy_){attempted_=true;grant_.revoke();}}
+public:
+    [[nodiscard]] bool issue(candidate::SessionToken token,candidate::NetworkTick duration,bool approval) noexcept {
+        if(busy_||attempted_||terminal_||!approval||!duration||duration>5000000)return false;
+        Busy guard(busy_);attempted_=true;
+        if(issue_raw(token,duration,false))return true;
+        terminal_=true;return false;
+    }
+    // A serialized root caller may request precisely the next operation
+    // after successful delivery, with renewed local approval. This is not
+    // automatic retry or a replacement session. Failed/abandoned root
+    // transports must not call renew; the root remains fail-closed.
+    [[nodiscard]] bool renew(candidate::SessionToken token,candidate::NetworkTick duration,bool approval) noexcept {
+        if(busy_||terminal_||!issued_||!finished_||!grant_->retired()||!approval||
+           !duration||duration>5000000||token.lane!=previous_.lane||
+           token.network!=previous_.network||token.session!=previous_.session||
+           previous_.operation==std::numeric_limits<std::uint64_t>::max()||
+           token.operation!=previous_.operation+1)return false;
+        Busy guard(busy_);finished_=false;
+        if(issue_raw(token,duration,true))return true;
+        terminal_=true;grant_->revoke();return false;
+    }
+    void revoke() noexcept {if(!busy_){attempted_=terminal_=true;finished_=false;grant_->revoke();}}
     [[nodiscard]] LanTlsTrustPort port() & noexcept {
         return {this,
             [](void* p,LanTlsAdmission const& r,candidate::NetworkTick now) noexcept {
@@ -184,20 +210,22 @@ public:
                 if(self.busy_)return false;
                 Busy guard(self.busy_);
                 if(!self.current())return false;
-                auto port=self.grant_.port();return port.check(port.context,r,now);
+                auto port=self.grant_->port();return port.check(port.context,r,now);
             },
             [](void* p,LanTlsAdmission const& r,candidate::NetworkTick now) noexcept {
                 auto& self=*static_cast<NvsPrinterTrustAuthority*>(p);
                 if(self.busy_)return false;
                 Busy guard(self.busy_);
                 if(!self.current())return false;
-                auto port=self.grant_.port();return port.claim(port.context,r,now);
+                auto port=self.grant_->port();return port.claim(port.context,r,now);
             },
             [](void* p,LanTlsAdmission const& r) noexcept {
                 auto& self=*static_cast<NvsPrinterTrustAuthority*>(p);
                 if(self.busy_)return;
                 Busy guard(self.busy_);
-                auto port=self.grant_.port();port.finish(port.context,r);
+                if(!self.current())return;
+                auto port=self.grant_->port();port.finish(port.context,r);
+                self.finished_=self.grant_->retired();
             }};
     }
     LanTlsTrustPort port() &&=delete;

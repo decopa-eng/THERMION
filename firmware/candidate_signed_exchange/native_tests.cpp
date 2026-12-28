@@ -4727,6 +4727,34 @@ void printer_trust_profile_tests(){
         wifi.saved[19]=10;
     }
     {
+        NvsPrinterTrustAuthority repeat(17,anchor.port());
+        auto port=repeat.port();
+        auto second=token;++second.operation;
+        auto skipped=second;++skipped.operation;
+        auto foreign=second;++foreign.session;
+        const auto writes=store.writes;
+        check(repeat.issue(token,5000000,true)&&!repeat.renew(second,5000000,true),
+              "printer trust renewal requires finished grant");
+        const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,1000000);
+        if(!deadline)std::abort();
+        const LanTlsAdmission request{profile.endpoint,token,profile.query,profile.name.data(),profile.ca_sha256,*deadline};
+        check(port.claim(port.context,request,*now)&&!repeat.renew(second,5000000,true),
+              "printer trust renewal refuses active grant");
+        port.finish(port.context,request);
+        check(!repeat.renew(token,5000000,true)&&!repeat.renew(skipped,5000000,true)&&
+              !repeat.renew(foreign,5000000,true)&&!repeat.renew(second,5000000,false)&&
+              repeat.renew(second,5000000,true)&&store.writes==writes,
+              "printer trust exact next renewal without flash writes");
+        const auto now2=platform_monotonic_tick(),deadline2=platform_deadline(now2,1000000);
+        if(!deadline2)std::abort();
+        const LanTlsAdmission next_request{profile.endpoint,second,profile.query,profile.name.data(),profile.ca_sha256,*deadline2};
+        check(!port.claim(port.context,request,*now2)&&port.claim(port.context,next_request,*now2)&&
+              port.check(port.context,next_request,*now2),"printer trust stable port new grant only");
+        port.finish(port.context,next_request);
+        repeat.revoke();
+        check(!repeat.renew(skipped,5000000,true),"printer trust explicit revoke prevents renewal");
+    }
+    {
         NvsPrinterTrustAuthority authority(17,anchor.port());
         auto port=authority.port();
         check(!authority.issue(token,5000000,false)&&authority.issue(token,5000000,true)&&

@@ -310,6 +310,7 @@ extern "C" void app_main(){
            app.select_printer(ports.network,cfg)||
            app.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
            !app.select_printer(ports.network,cfg)||
+           (moon&&!app.begin_printer(admitted,root_token.session,5000000))||
            (moon&&(trust.issue(root_token,5000000,false)||!trust.issue(root_token,5000000,true)||
                    trust.issue(root_token,5000000,true)))||
            begin_root(app,false)||
@@ -340,6 +341,28 @@ extern "C" void app_main(){
            app.thermal().heater.applied()||app.thermal().fan.applied()||!app.mode().stop_asserted()||
            prefs.writes||app.step_printer_http()!=Q::refused)
             fail("root advisory delivery");
+        if(moon){
+            auto second=root_token;++second.operation;
+            // Two independent encrypted queries within one bounded root
+            // session. Explicit approval, no parallel exchange or old grant.
+            if(trust.renew(root_token,5000000,true)||!trust.renew(second,5000000,true)||
+               !app.begin_lan_printer_tls(endpoint,"thermion.test",{ca.data(),size},wall,second,1000000,true))
+                fail("root next operation");
+            progress=Q::pending;
+            for(unsigned i=0;i<2000&&progress==Q::pending;++i){
+                progress=app.step_printer_http();
+                if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
+            }
+            const auto updated=app.printer_view();
+            const auto next_display=app.local_dashboard();
+            if(progress!=Q::delivered||updated.network!=admitted||
+               !updated.observation.progress_permille||updated.observation.progress_permille->value!=750||
+               updated.revisions.activity!=2||updated.revisions.progress!=2||
+               next_display.printer.progress_permille!=750||prefs.writes||
+               app.step_printer_http()!=Q::refused)
+                fail("root second advisory");
+            std::printf("THERMION_TLS_REPEATED_STATUS PASS\n");
+        }
         f.available=false;
         const auto lost=app.local_dashboard();
         if(lost.wifi!=WifiConnectionState::retired||lost.printer.provider||lost.printer.activity||
@@ -352,7 +375,7 @@ extern "C" void app_main(){
         if(app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)fail("root terminal close");
         if(moon){
             // A delivered grant cannot be claimed again even while its
-            // durable profile remains enabled. A fresh owner is required.
+            // durable profile remains enabled. The exact next operation alone may renew.
             const auto n=platform_monotonic_tick(),d=platform_deadline(n,1000000);
             if(!d)fail("delivered grant clock");
             auto grant=trust.port();
