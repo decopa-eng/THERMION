@@ -1285,3 +1285,7 @@ Rev542 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-
 Rev542 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-WAKE-HINT-REV542-VERIFIED.json) exact ebed44d9dd8f2118603abdcbbb025a9384e11719, six workflows SUCCESS; SDK Linux 9/9, native 8840/8840, target 84 units, measured linked sections and layouts unchanged; no production CPU claim.
 
 Rev543 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-CLEANUP-DEADLINE-REV543.json) original cleanup deadlines cap advisory wake; preserve pinned Wi-Fi owner, no extra I/O, extend native/SDK fixtures without extra connection. Exact CI pending; no production scheduler or physical admission.
+
+Rev543 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-CLEANUP-DEADLINE-REV543-VERIFIED.json) exact e76c07040db54801f0d3a025beb4129720cfbbab, six workflows SUCCESS; SDK Linux 9/9, native 8846/8846, target 84 units; text +356 B, root +8 B, maximum fixture frame +16 B. No physical acceptance.
+
+Rev544 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544.json) serialized owner scheduler integrated into existing Linux SDK actual TLS polling/wait and target station link; native early/no-read and explicit work/loss checks. Live software-first execution index updated; prioritize WF-10/11/15 integration then selected UI/build. Exact CI pending. Historical INT-344-C bounded builder done, actual external session deferred. No task inflation or physical admission.

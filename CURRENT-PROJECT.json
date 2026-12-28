@@ -85338,7 +85338,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 360,
+    "revision": 544,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85398,7 +85398,7 @@
       "libc": "Picolibc",
       "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
     },
-    "next": "Qualify remaining trusted provisioning and entropy software boundaries; preserve local-only challenge transport and explicit reservation. Real hardware RNG, external network, TLS and device qualification separate.",
+    "next": "Verify Rev544 scheduled network owner loop; complete selected non-actuating integrated runtime and presentation/build before physical qualification. See current_execution.",
     "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
     "api_target_integration": {
       "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
@@ -85563,6 +85563,55 @@
       "native_checks": 4604,
       "target_verified": true,
       "first_party_units": 28
+    },
+    "historical_overlay_revision": 360,
+    "current_execution": {
+      "as_of": "2026-12-28",
+      "candidate_revision": 544,
+      "candidate_receipt": "spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544.json",
+      "latest_verified_revision": 543,
+      "latest_verified_commit": "e76c07040db54801f0d3a025beb4129720cfbbab",
+      "latest_verified_receipt": "spec/review/CANDIDATE-NETWORK-CLEANUP-DEADLINE-REV543-VERIFIED.json",
+      "active_phases": [
+        "WF-10",
+        "WF-11",
+        "WF-15"
+      ],
+      "next_executable_action": "Inspect exact Rev544 CI, correct concrete failures only; then wire owner events and selected non-actuating runtime/UI composition into a single build profile.",
+      "verified_ci": {
+        "workflows": 6,
+        "native_checks_per_profile": 4423,
+        "sdk_linux_cases": 9,
+        "isolated_target_units": 84
+      },
+      "int_344": {
+        "A": "VERIFIED_ISOLATED_TARGET_LINK",
+        "B": "ACTIVE_NON_ACTUATING_RUNTIME_INTEGRATION",
+        "C": "BOUNDED_QUERY_BUILDER_VERIFIED_REV345; REAL_EXTERNAL_SESSION_DEFERRED; HISTORICAL OPEN RECORDS RETAINED"
+      },
+      "remaining_order": [
+        {
+          "id": "WF-10/WF-11/WF-15",
+          "scope": "Scheduled network runtime, explicit event/STOP wake, integrated selected software build; no unsupported provider claimed"
+        },
+        {
+          "id": "WF-12/WF-15",
+          "scope": "Integrate selected local/web presentation and truthful unavailable-provider behavior"
+        },
+        {
+          "id": "WF-13/WF-19",
+          "scope": "Resource instrumentation and feasible matched software optimization; actual device metrics deferred"
+        },
+        {
+          "id": "WF-20",
+          "scope": "Exact non-actuating build artifact and package preparation within authorization; no flash or publication permission"
+        },
+        {
+          "id": "WF-05/WF-16–18/WF-21–22",
+          "scope": "Separate feasible device and final acceptance; explicit authorization for physical/release"
+        }
+      ],
+      "status_basis": "Historical WF-04 next.stage and prior pinned snapshots remain unchanged; this current execution entry is the live software-first work index, not phase closure. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage."
     }
   }
 }

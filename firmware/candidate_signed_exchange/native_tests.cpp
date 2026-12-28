@@ -16,6 +16,7 @@
 #include "blob_checkpoint.hpp"
 #include "durable_local_service.hpp"
 #include "candidate_application.hpp"
+#include "network_owner_loop.hpp"
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
@@ -5488,6 +5489,16 @@ void application_wifi_setup_tests(){
     {
         Fixture f;auto ports=f.ports();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        NetworkOwnerLoop idle_loop(app,1000000,2000000);
+        NetworkOwnerLoop invalid_loop(app,2,1);
+        check(invalid_loop.dispatch().state==NetworkLoopState::invalid&&f.network_reads==0,
+              "invalid scheduling cadence cannot drive the root");
+        const auto first=idle_loop.dispatch();
+        const auto quiet=idle_loop.dispatch();
+        check(first.state==NetworkLoopState::serviced&&first.turn&&
+              first.turn->wifi==WifiConnectionState::idle&&!first.wake&&
+              quiet.state==NetworkLoopState::waiting&&!quiet.turn&&!quiet.wake&&f.network_reads==0,
+              "idle root sleeps until explicit work without provider reads");
         Fixture alternate_initial;
         check(!app.select_printer(ports.network,config)&&
               !app.select_printer(alternate_initial.ports().network,config)&&
@@ -5496,6 +5507,12 @@ void application_wifi_setup_tests(){
         check(app.begin_wifi_setup(1,1,20,5000000,false)==R::refused&&f.starts==0&&
               app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&f.starts==1&&
               f.record==WifiProfileRecord{1,10},"explicit local setup retains old profile");
+        const auto scheduled=idle_loop.dispatch(true);
+        const auto early=idle_loop.dispatch();
+        check(scheduled.state==NetworkLoopState::serviced&&scheduled.turn&&
+              scheduled.turn->wifi==WifiConnectionState::testing&&scheduled.wake&&
+              early.state==NetworkLoopState::waiting&&!early.turn&&early.wake==scheduled.wake,
+              "explicit work wakes setup loop; early dispatch is suppressed");
         check(!app.select_printer(ports.network,config)&&
               app.confirm_wifi_setup(2,true)==R::refused&&app.cancel_wifi_setup(2)==R::refused&&
               app.poll_wifi_setup()==R::testing&&f.aborts==0,"trial excludes network use; foreign calls do not clear transaction");
@@ -5513,6 +5530,17 @@ void application_wifi_setup_tests(){
               app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&f.starts==1&&
               !app.thermal().heater.applied()&&!app.thermal().fan.applied(),
               "confirmed setup opens network boundary only; no reconfiguration after admission");
+        const auto live=idle_loop.dispatch(true);
+        const auto reads=f.network_reads;
+        const auto skipped=idle_loop.dispatch();
+        check(live.state==NetworkLoopState::serviced&&live.turn&&live.turn->wifi==WifiConnectionState::admitted&&
+              live.wake&&skipped.state==NetworkLoopState::waiting&&!skipped.turn&&f.network_reads==reads,
+              "early admitted dispatch avoids network reads");
+        f.network_missing=true;
+        const auto lost=idle_loop.dispatch(true);
+        check(lost.turn&&lost.turn->wifi==WifiConnectionState::retired&&!lost.wake&&
+              idle_loop.dispatch().state==NetworkLoopState::waiting,
+              "explicit loss event bypasses timer and retires polling");
     }
     for(bool expired:{false,true}){
         Fixture f;auto ports=f.ports();

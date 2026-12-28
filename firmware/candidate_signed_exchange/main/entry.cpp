@@ -24,6 +24,7 @@
 #include "wifi_device_key.hpp"
 #include "station_lifecycle.hpp"
 #include "sdk_station_application.hpp"
+#include "network_owner_loop.hpp"
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
@@ -103,6 +104,11 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
        boot.target_port().compatible({}))return 26;
     SdkStationLifecycle lifecycle(1000000);
     SdkStationApplication binding(lifecycle);
+    NetworkOwnerLoop loop(binding,1000,5000);
+    const auto first=loop.dispatch();
+    if(first.state!=NetworkLoopState::serviced||!first.turn||
+       first.turn->wifi!=WifiConnectionState::unavailable||first.wake||
+       loop.dispatch().state!=NetworkLoopState::waiting)return 26;
     if(binding.begin_recovery_shutdown(1,1000000,true,true,true)!=thm::WifiTeardownPhase::failed||
        lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
        binding.poll_network_turn().wifi!=WifiConnectionState::unavailable||

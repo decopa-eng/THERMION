@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "revision": 544,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "e76c07040db54801f0d3a025beb4129720cfbbab",
+  "previous_verified": "spec/review/CANDIDATE-NETWORK-CLEANUP-DEADLINE-REV543-VERIFIED.json",
+  "change": "Bind cooperative owner turn and absolute wake hint in a nonmoving reusable serialized scheduler adapter. Suppress early timer dispatch without provider I/O, explicit owner event bypasses wait, terminal or idle turn waits for explicit work. Missing/regressed platform clock or unrepresentable live wake closes root, never silently leaves live consumers. SDK Linux existing query/Moonraker loops now consume scheduler wake for actual sleep instead of fixed polling and separate due wait. SDK station composition instantiated in target link. No task creation, radio start, implicit command or physical admission.",
+  "tests": "Extend native existing Wi-Fi fixture for invalid cadence, idle wait, setup event, early dispatch with no network read and event-driven loss. Reuse existing SDK Linux TLS cases and target fixture; no extra external service. Four repository consistency workflows for updated active index.",
+  "limitations": [
+    "Exact CI pending; real device event source/FreeRTOS task notification, clock-failure injection, resource and physical measurement still unverified. Wait implementation is Linux harness only; production event wiring and complete selected firmware build still open. No new phase or task denominator, no product acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

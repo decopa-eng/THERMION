@@ -1,5 +1,6 @@
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
+#include "network_owner_loop.hpp"
 #include "nvs_printer_trust.hpp"
 #include "nvs_flash.h"
 #include "mbedtls/x509.h"
@@ -355,8 +356,29 @@ extern "C" void app_main(){
                app.next_printer_poll_tick()||app.step_printer_http()!=Q::refused)
                 fail("periodic root admission");
         }else if(begin_root(app,false)||!begin_root(app,true))fail("root admitted TLS begin");
+        NetworkOwnerLoop owner_loop(app,1000,5000);
+        bool work_signaled=true;
+        auto wait_for_wake=[&](std::optional<NetworkTick> wake) noexcept {
+            if(!wake)fail("live network loop missing wake");
+            const auto now=platform_monotonic_tick();
+            if(!now)fail("network loop clock");
+            if(*wake>*now){
+                const auto delay=*wake-*now;
+                timespec duration{static_cast<time_t>(delay/1000000),
+                                  static_cast<long>((delay%1000000)*1000)};
+                (void)nanosleep(&duration,nullptr);
+            }
+        };
         auto step_root=[&]() noexcept {
-            const auto turn=app.poll_network_turn();
+            const auto dispatched=owner_loop.dispatch(work_signaled);
+            work_signaled=false;
+            if(dispatched.state==NetworkLoopState::waiting){
+                wait_for_wake(dispatched.wake);
+                return Q::pending;
+            }
+            if(dispatched.state!=NetworkLoopState::serviced||!dispatched.turn)
+                fail("network owner loop dispatch");
+            const auto& turn=*dispatched.turn;
             if(turn.wifi!=WifiConnectionState::admitted||turn.signed_exchange||turn.service_running)
                 fail("network owner turn admission");
             const auto now=platform_monotonic_tick();
@@ -371,11 +393,13 @@ extern "C" void app_main(){
                    turn.next_wake(*turn.cleanup_deadline-1,1000,5000)!=turn.cleanup_deadline)
                     fail("active transport cleanup deadline");
             }
-            if(!moon)return turn.printer_http.value_or(Q::refused);
-            if(turn.printer_http)fail("mixed printer lanes");
-            const auto result=turn.periodic.value_or(R::refused);
-            return result==R::delivered?Q::delivered:
-                (result==R::pending||result==R::waiting)?Q::pending:Q::refused;
+            if(moon&&turn.printer_http)fail("mixed printer lanes");
+            const auto periodic=turn.periodic.value_or(R::refused);
+            const auto progress=!moon?turn.printer_http.value_or(Q::refused):
+                (periodic==R::delivered?Q::delivered:
+                (periodic==R::pending||periodic==R::waiting)?Q::pending:Q::refused);
+            if(progress==Q::pending)wait_for_wake(dispatched.wake);
+            return progress;
         };
         const auto initial=app.local_dashboard();
         if(!initial.enabled||initial.wifi!=WifiConnectionState::admitted||
@@ -387,7 +411,6 @@ extern "C" void app_main(){
         auto progress=Q::pending;
         for(unsigned i=0;i<2000&&progress==Q::pending;++i){
             progress=step_root();
-            if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
         }
         const auto view=app.printer_view();
         const auto display=app.local_dashboard();
@@ -414,18 +437,12 @@ extern "C" void app_main(){
                turn.next_wake(*due+1,1000,5000)!=*due+1||!turn.cleanup_deadline||
                *turn.cleanup_deadline<=*due)fail("periodic early poll or wake hint");
             std::printf("THERMION_TLS_NETWORK_WAKE_HINT PASS\n");
-            // Only the qualification harness waits; production root never
-            // sleeps or loops. The event loop can use the exposed due tick.
-            while(true){
-                const auto sample=platform_monotonic_tick();
-                if(!sample)fail("periodic fixture clock");
-                if(*sample>=*due)break;
-                timespec delay{0,5000000};(void)nanosleep(&delay,nullptr);
-            }
+            // The same owner loop now drives waiting and active phases.
+            // Only this Linux qualification harness sleeps; the adapter
+            // returns an absolute wake for a platform notification wait.
             progress=Q::pending;
             for(unsigned i=0;i<2000&&progress==Q::pending;++i){
                 progress=step_root();
-                if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
             }
             const auto updated=app.printer_view();
             const auto next_display=app.local_dashboard();
@@ -445,10 +462,10 @@ extern "C" void app_main(){
                                            750000,5000000,1,true)||
                app.local_dashboard().printer.progress_permille)
                 fail("approved replacement session");
+            work_signaled=true;
             progress=Q::pending;
             for(unsigned i=0;i<2000&&progress==Q::pending;++i){
                 progress=step_root();
-                if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
             }
             const auto restarted=app.printer_view();
             if(progress!=Q::delivered||!restarted.observation.progress_permille||
@@ -459,6 +476,7 @@ extern "C" void app_main(){
             std::printf("THERMION_TLS_PERIODIC_STATUS PASS\n");
             std::printf("THERMION_TLS_REPEATED_STATUS PASS\n");
         }
+        std::printf("THERMION_TLS_NETWORK_SCHEDULED_LOOP PASS\n");
         std::printf("THERMION_TLS_NETWORK_CLEANUP_DEADLINE PASS\n");
         std::printf("THERMION_TLS_NETWORK_OWNER_TURN PASS\n");
         const auto old_gate=app.wifi_network_port();

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "revision": 543,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "e76c07040db54801f0d3a025beb4129720cfbbab",
+  "candidate_receipt": "spec/review/CANDIDATE-NETWORK-CLEANUP-DEADLINE-REV543.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52368689078,
+    "job_id": 161978950078,
+    "exact_checkout_verified": true,
+    "checks": "9/9",
+    "markers": [
+      "THERMION_TLS_NETWORK_CLEANUP_DEADLINE PASS (query and moon)"
+    ],
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "native": {
+    "run_id": 52368688761,
+    "jobs": [
+      {
+        "id": 161978949573,
+        "sanitizers": "ON",
+        "checks": 4423,
+        "passed": 4423
+      },
+      {
+        "id": 161978950266,
+        "sanitizers": "OFF",
+        "checks": 4423,
+        "passed": 4423
+      }
+    ],
+    "combined_checks": 8846,
+    "delta_per_profile": 3,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161978950116,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19666020,
+    "elf_sha256": "cbd1ce80d5f2ca295dc53a767f018d49762f6af108a75f4a9668560754ae1cdb",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170332,
+      ".flash.text": 978400,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev542": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 356,
+      ".iram0.text": 0
+    },
+    "entry_fixture_max_frame_bytes": 12032,
+    "station_application_case_frame_bytes": 11552,
+    "root_object_bytes": 7584,
+    "tls_owner_bytes": 864,
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52368689078,
+      52368689212,
+      52368688761,
+      52368688795,
+      52368688812,
+      52368688750
+    ]
+  },
+  "review": "Exact native setup and signed cleanup deadline checks and both SDK Linux provider deadline markers passed. Target static text +356 B, root +8 B, max entry fixture frame +16 B, station fixture frame +48 B; static DRAM/IRAM/rodata unchanged. No retained production scheduling or CPU claim.",
+  "limitations": [
+    "Synthetic Wi-Fi, emulated NVS, loopback and SDK Linux TLS; target link only. No physical/product/independent acceptance. INT-344-B active; C bounded builder done historically, external real session deferred."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
