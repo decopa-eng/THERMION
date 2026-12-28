@@ -42,14 +42,19 @@ struct CandidateMaintenanceView {
     bool safety_clear{};
     bool physical_backend_admitted{}; // always false in this root
 };
-// Borrowed synthetic profile transaction providers; no SSID/password,
-// implicit SDK setup or production credential store. Same monotonic epoch.
+class StationCredentialSlot;
+// Borrowed profile transaction providers and optional local volatile
+// credential input. All providers outlive the root, share one monotonic
+// epoch and serialized owner. No implicit SDK setup or network ingress.
+// A nonempty setup configuration requires explicit committed admission;
+// the entirely empty configuration is the legacy loopback fixture lane.
 struct CandidateWifiSetup {
     candidate::WifiSetupBackend backend{};
     candidate::WifiSetupApproval approval{};
     candidate::NetworkStatusPort network{};
     candidate::NetworkTick maximum_duration{};
     candidate::NetworkTick maximum_trial_age{}; // zero retains exact-tick policy
+    StationCredentialSlot* local_credentials{};
 };
 class CandidateApplication final {
     thm::MockSensor sensor_;
@@ -76,6 +81,8 @@ class CandidateApplication final {
     candidate::SignedImageVerifier image_verifier_;
     candidate::WifiSetupOwner wifi_setup_;
     const candidate::NetworkStatusPort wifi_network_;
+    StationCredentialSlot* const wifi_credentials_;
+    const bool wifi_configured_;
     candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
     std::uint64_t wifi_sequence_{};
     bool network_used_{},wifi_network_retired_{};
@@ -84,6 +91,8 @@ class CandidateApplication final {
     [[nodiscard]] std::optional<candidate::NetworkStatus> confirmed_network(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] candidate::NetworkStatusPort admitted_network(candidate::NetworkStatusPort) noexcept;
     void capture_wifi(candidate::WifiSetupResult) noexcept;
+    [[nodiscard]] bool wifi_setup_allowed(bool) const noexcept;
+    [[nodiscard]] candidate::WifiSetupResult begin_wifi_raw(std::uint64_t,std::uint64_t,std::uint64_t,candidate::NetworkTick) noexcept;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
@@ -145,6 +154,12 @@ public:
     // lanes until a new explicitly confirmed setup (uncertainty is terminal).
     [[nodiscard]] candidate::WifiSetupResult begin_wifi_setup(std::uint64_t sequence,
         std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,bool local_approval) noexcept;
+    // Local synchronous input only. Caller owns and must wipe original
+    // buffers. Never retain spans or leave unused credentials in the slot.
+    // With a bound local slot the raw begin path is unavailable.
+    [[nodiscard]] candidate::WifiSetupResult begin_local_wifi_setup(std::uint64_t sequence,
+        std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,
+        std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult confirm_wifi_setup(std::uint64_t sequence,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult poll_wifi_setup() noexcept;
     [[nodiscard]] candidate::WifiSetupResult cancel_wifi_setup(std::uint64_t sequence) noexcept;

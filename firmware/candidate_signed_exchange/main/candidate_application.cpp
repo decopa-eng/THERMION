@@ -1,6 +1,7 @@
 #include "candidate_application.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 #include "platform_clock.hpp"
+#include "station_trial_driver.hpp"
 #include <sodium.h>
 namespace thm::qualification {
 using namespace candidate;
@@ -31,7 +32,10 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain),
     image_verifier_(image_policy,{this,[](void* p) noexcept {
         return static_cast<CandidateApplication*>(p)->image_view_;
-    }}),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration,wifi.maximum_trial_age),wifi_network_(wifi.network){}
+    }}),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration,wifi.maximum_trial_age),wifi_network_(wifi.network),wifi_credentials_(wifi.local_credentials),
+    wifi_configured_(wifi.backend.context||wifi.backend.read||wifi.backend.stage||wifi.backend.trial||
+        wifi.backend.commit||wifi.backend.abort||wifi.approval.context||wifi.approval.check||
+        wifi.network.context||wifi.network.read||wifi.maximum_duration||wifi.maximum_trial_age||wifi.local_credentials){}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
@@ -237,9 +241,11 @@ bool CandidateApplication::inspect_image_raw(SignedImageView image) noexcept {
     return verified;
 }
 bool CandidateApplication::network_allowed() const noexcept {
-    // Restored storage after cancellation is not evidence that a trial
-    // association was restored. Require a fresh committed setup first.
-    return wifi_state_==WifiSetupResult::refused||wifi_state_==WifiSetupResult::committed;
+    // Configured (even partially configured) setup is not an admitted
+    // connection. Only the completely unconfigured fixture path can
+    // use an externally supplied passive network port without a trial.
+    return wifi_state_==WifiSetupResult::committed||
+        (!wifi_configured_&&wifi_state_==WifiSetupResult::refused);
 }
 std::optional<NetworkStatus> CandidateApplication::confirmed_network(std::optional<NetworkTick> now) noexcept {
     if(wifi_network_retired_||wifi_state_!=WifiSetupResult::committed||closed_)return {};
@@ -275,13 +281,37 @@ void CandidateApplication::capture_wifi(WifiSetupResult result) noexcept {
     if(result==WifiSetupResult::committed)wifi_network_retired_=false;
     if(result!=WifiSetupResult::testing)wifi_sequence_=0;
 }
+bool CandidateApplication::wifi_setup_allowed(bool approval) const noexcept {
+    using R=WifiSetupResult;
+    return !busy_&&!closed_&&approval&&wifi_configured_&&!network_used_&&
+        wifi_state_!=R::testing&&wifi_state_!=R::unknown&&!service_.running()&&
+        modes_.view().stop_asserted()&&wifi_network_.context&&wifi_network_.read;
+}
 WifiSetupResult CandidateApplication::begin_wifi_setup(std::uint64_t sequence,
     std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,bool approval) noexcept {
-    using R=WifiSetupResult;
-    if(busy_||closed_||!approval||network_used_||wifi_state_==R::testing||
-       wifi_state_==R::unknown||service_.running()||!modes_.view().stop_asserted()||
-       !wifi_network_.context||!wifi_network_.read)return R::refused;
+    if(!wifi_setup_allowed(approval)||wifi_credentials_)return WifiSetupResult::refused;
     Busy busy(busy_);
+    return begin_wifi_raw(sequence,expected_generation,profile,duration);
+}
+WifiSetupResult CandidateApplication::begin_local_wifi_setup(std::uint64_t sequence,
+    std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,
+    std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool approval) noexcept {
+    using R=WifiSetupResult;
+    if(!wifi_setup_allowed(approval)||!wifi_credentials_||!sequence||!expected_generation||!profile||
+       !duration)return R::refused;
+    Busy busy(busy_);
+    constexpr NetworkTick maximum_credential_duration=60000000;
+    const auto ttl=duration<maximum_credential_duration?duration:maximum_credential_duration;
+    if(!wifi_credentials_->provision(profile,ssid,password,ttl,true))return R::refused;
+    // The backend consumes credentials synchronously in stage. On any
+    // outcome close the slot, including refusal before the stage callback.
+    const auto result=begin_wifi_raw(sequence,expected_generation,profile,duration);
+    wifi_credentials_->close();
+    return result;
+}
+WifiSetupResult CandidateApplication::begin_wifi_raw(std::uint64_t sequence,
+    std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration) noexcept {
+    using R=WifiSetupResult;
     const auto now=platform_monotonic_tick(),expiry=platform_deadline(now,duration);
     if(!expiry)return R::refused;
     const auto result=wifi_setup_.start({sequence,expected_generation,profile,*expiry},now);
@@ -316,6 +346,7 @@ void CandidateApplication::stop() noexcept {
 void CandidateApplication::close() noexcept {
     if(busy_||closed_)return;
     Busy busy(busy_);closed_=true;stop_raw();printer_.close();service_.close();
+    if(wifi_credentials_)wifi_credentials_->close();
     // STOP and service retirement precede any optional profile cleanup.
     // Never leave a staged transaction silently abandoned on close.
     if(wifi_state_==WifiSetupResult::testing){

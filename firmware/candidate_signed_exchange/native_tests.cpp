@@ -3368,6 +3368,61 @@ void application_nvs_wifi_tests(){
         check(reopened.open_existing(true)&&port.read(port.context)==WifiProfileRecord{2,20}&&
               f.storage.writes==1,"explicit reopen retains exact selected reference");
     }
+    {
+        Fixture f;
+        StationCredentialSlot slot;
+        // Native radio/witness doubles only. Exercise the concrete local
+        // input -> slot -> station trial -> NVS -> common network gate.
+        StationTrialDriver trial(slot.port(),
+            {&f,[](void* p,StationCredentials const& secret) noexcept {
+                auto& v=*static_cast<Fixture*>(p);++v.starts;
+                return secret.ssid_size==2&&secret.ssid[0]=='T'&&secret.ssid[1]=='H'&&
+                    secret.password_size==8&&secret.password[7]=='x';
+            },[](void* p) noexcept {++static_cast<Fixture*>(p)->aborts;return true;}},
+            {&f,[](void* p,WifiSetupRequest const& r) noexcept{
+                 static_cast<Fixture*>(p)->active=r;return true;
+             },[](void* p) noexcept{return static_cast<Fixture*>(p)->evidence;},
+             [](void*,WifiSetupRequest const&) noexcept{return true;}});
+        NvsWifiProfileBackend backend(trial.port());
+        check(backend.open_existing(true),"local input real profile backend");
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},
+            {backend.backend(),f.approval(),f.wifi.port(),5000000,1000000,&slot});
+        constexpr std::array<std::uint8_t,2> ssid{'T','H'};
+        constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
+        const auto before=platform_monotonic_tick();if(!before)std::abort();
+        check(f.wifi.submit({{1,1},1,*before,LinkPhase::addressed},before),"local input network fixture");
+        const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
+        check(!app.select_printer(f.wifi.port(),config)&&
+              app.begin_wifi_setup(1,1,20,5000000,true)==W::refused&&
+              app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,false)==W::refused&&f.starts==0,
+              "no preapproval network or raw local credential bypass");
+         check(app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,true)==W::testing&&
+              f.starts==1&&f.storage.writes==0&&!app.select_printer(f.wifi.port(),config),
+              "explicit local input reaches real driver once without durable write");
+        StationCredentials out{};const auto port=slot.port();
+        check(!port.resolve(port.context,20,out)&&!out.password_size,
+              "slot consumed before trial approval");
+        const auto event=platform_monotonic_tick();if(!event||!f.active)std::abort();
+        f.evidence=WifiTrialEvidence{*f.active,{2,1},*event};
+        check(f.wifi.submit({{2,1},1,*event,LinkPhase::addressed},event)&&
+              app.confirm_wifi_setup(1,true)==W::committed&&f.storage.writes==1&&
+              f.storage.saved[19]==20&&app.select_printer(f.wifi.port(),config)&&
+              app.begin_local_wifi_setup(2,2,30,5000000,ssid,password,true)==W::refused&&
+              f.starts==1&&f.aborts==0,
+              "exact local input to durable profile and gated printer; no credential replay");
+    }
+    {
+        Fixture f;StationCredentialSlot slot;NvsWifiProfileBackend backend(f.driver());
+        check(backend.open_existing(true),"refusal before stage fixture");
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},
+            {backend.backend(),f.approval(),f.wifi.port(),5000000,1000000,&slot});
+        constexpr std::array<std::uint8_t,2> ssid{'T','H'};
+        constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
+        const auto port=slot.port();StationCredentials out{};
+        check(app.begin_local_wifi_setup(1,99,20,5000000,ssid,password,true)==W::refused&&
+              f.starts==0&&f.storage.writes==0&&!port.resolve(port.context,20,out)&&!out.password_size,
+              "unused credential wiped on pre-stage rejection");
+    }
     for(unsigned kind=0;kind<3;++kind){
         Fixture f;NvsWifiProfileBackend backend(f.driver());
         if(kind==0)f.storage.missing=true;
@@ -3449,6 +3504,11 @@ void application_wifi_setup_tests(){
     {
         Fixture f;auto ports=f.ports();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        Fixture alternate_initial;
+        check(!app.select_printer(ports.network,config)&&
+              !app.select_printer(alternate_initial.ports().network,config)&&
+              app.wifi_setup_state()==R::refused&&f.starts==0,
+              "configured setup must not admit network before confirmed trial");
         check(app.begin_wifi_setup(1,1,20,5000000,false)==R::refused&&f.starts==0&&
               app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&f.starts==1&&
               f.record==WifiProfileRecord{1,10},"explicit local setup retains old profile");
@@ -3551,8 +3611,9 @@ void application_wifi_setup_tests(){
         check(app.begin_wifi_setup(1,1,20,5000000,true)==R::refused,"absent setup providers refuse");
         Fixture f;auto ports=f.ports();ports.network={};
         CandidateApplication missing_network({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
-        check(missing_network.begin_wifi_setup(1,1,20,5000000,true)==R::refused&&f.starts==0,
-              "no staging without a configured network observation provider");
+        check(missing_network.begin_wifi_setup(1,1,20,5000000,true)==R::refused&&f.starts==0&&
+              !missing_network.select_printer(f.ports().network,config),
+              "partial configuration cannot stage or bypass admission");
     }
 }
 void application_printer_http_tests(){

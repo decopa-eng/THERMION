@@ -32,7 +32,7 @@ using namespace thm::qualification;
 #ifdef ESP_PLATFORM
 [[gnu::noinline]] int durable_service_case(NetworkStatusOwner& wifi) noexcept {
     NvsLocalStorage local(17);
-    // No credential source or qualified attempt witness in this fixture.
+    // No local credential input or qualified attempt witness in this fixture.
     // Construct the real SDK port but never execute a radio operation.
     StationCredentialSlot credential;
     if(credential.provision(0,{},{},0,false))return 25;
@@ -42,7 +42,7 @@ using namespace thm::qualification;
     // Approval absent: no namespace access in this non-actuating fixture.
     if(local.open_existing(false))return 25;
     CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},1000000,1,
-        {local.preferences(),local.faults(),17},{},{profile.backend(),{},wifi.port(),1000000});
+        {local.preferences(),local.faults(),17},{},{profile.backend(),{},wifi.port(),1000000,0,&credential});
     // No actual NVS namespace, anchor, network or physical operation in
     // the link qualification. Retain the application boundary entry points.
     if(service.open_existing({}, {}, {}, {}, {})||service.generation()||
@@ -57,7 +57,8 @@ using namespace thm::qualification;
        service.local_stop()!=thm::LocalStopStatus::delivered_mock)return 25;
     const auto display=service.local_display();
     if(display.heater_applied()||display.fan_rotation())return 25;
-    if(service.begin_wifi_setup(1,1,2,5,true)!=WifiSetupResult::refused||
+    if(service.begin_local_wifi_setup(1,1,2,5,{},{},false)!=WifiSetupResult::refused||
+       service.begin_wifi_setup(1,1,2,5,true)!=WifiSetupResult::refused||
        service.confirm_wifi_setup(1,true)!=WifiSetupResult::refused||
        service.poll_wifi_setup()!=WifiSetupResult::refused||
        service.cancel_wifi_setup(1)!=WifiSetupResult::refused||

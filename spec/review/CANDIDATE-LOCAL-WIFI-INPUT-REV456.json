@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "revision": 456,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "b097bfe2d4268604870b3fb4cf5d1fb3314636ed",
+  "task": "INT-344-B",
+  "finding": "Configured or partially configured application previously accepted an externally supplied network port before the first committed trial, because initial refused state was also legacy fixture admission.",
+  "change": "Distinguish entirely unconfigured qualification lane from configured setup; require committed exact identity before network selection. Bind optional one-use local credential slot to root, explicit local synchronous begin, raw begin denied with bound slot, clear unused slot on any outcome and root close. Existing NVS and station driver compose with no retained credential spans.",
+  "verified_rev454": {
+    "commit": "97a5e7ca6198433962cc01f6ff33df0076901aaf",
+    "run_id": 52221712172,
+    "native_checks": 7262,
+    "simulator_checks": 136,
+    "parser_tests": 14,
+    "first_party_units": 68,
+    "elf_sha256": "259a2ceacd5cfe313fefcb2c729a994b65e9ed105e4c1894339808b94f880626"
+  },
+  "previous_ci": {
+    "commit": "b097bfe2d4268604870b3fb4cf5d1fb3314636ed",
+    "run_id": 52222060766,
+    "jobs": [
+      {
+        "id": 161490072036,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161490072297,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 161490072389,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "tests": "Existing native root suite: preapproval and partial setup exclusion; actual local slot -> station driver with radio/witness doubles -> NVS double -> exact committed identity -> passive printer; no raw bypass, denied input, replay or unused credentials after refused transaction. Existing target link retains local input entry. No manual reruns.",
+  "limitations": [
+    "Local input entry is a software API, not a physical UI or remote ingress. The actual SDK lifecycle/attempt/drain witness remains external; synthetic witness cannot qualify real association. Credential slot must be the same borrowed source used by the driver; trusted composition responsibility. Caller wipes original input buffers.",
+    "Rev456 exact CI pending; no physical operation or product acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
