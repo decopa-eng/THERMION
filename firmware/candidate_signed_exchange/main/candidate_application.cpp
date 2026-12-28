@@ -202,10 +202,11 @@ bool CandidateApplication::submit_printer(SessionToken token,std::span<std::uint
     if(busy_||closed_)return false;
     Busy busy(busy_);return network_allowed()&&printer_.submit(token,frame,duration);
 }
-bool CandidateApplication::begin_printer_http(OwnedStream&& stream,SessionToken token,NetworkTick duration) noexcept {
+bool CandidateApplication::begin_printer_http(OwnedStream&& stream,SessionToken token,NetworkTick duration,
+    std::string_view snapmaker_token) noexcept {
     if(busy_||closed_)return false;
     Busy busy(busy_);
-    return network_allowed()&&printer_.begin_http(static_cast<OwnedStream&&>(stream),token,duration);
+    return network_allowed()&&printer_.begin_http(static_cast<OwnedStream&&>(stream),token,duration,snapmaker_token);
 }
 PrinterHttpProgress CandidateApplication::step_printer_http() noexcept {
     if(busy_||closed_)return PrinterHttpProgress::refused;

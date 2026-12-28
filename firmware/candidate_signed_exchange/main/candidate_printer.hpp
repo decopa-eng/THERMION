@@ -34,7 +34,8 @@ public:
     [[nodiscard]] candidate::NativeAdvisory view() noexcept;
     // Fresh one-operation session; only the fixed query of the selected
     // HTTP provider. Transfer is nonblocking, local IPv4 qualification only.
-    [[nodiscard]] bool begin_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration) noexcept;
+    [[nodiscard]] bool begin_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration,
+        std::string_view snapmaker_token={}) noexcept;
     [[nodiscard]] PrinterHttpProgress step_http() noexcept;
     void cancel_http() noexcept;
     void close() noexcept;

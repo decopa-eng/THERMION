@@ -4876,17 +4876,22 @@ void application_printer_http_tests(){
     using namespace thm::qualification;
     using P=PrinterHttpProgress;
     using Provider=pa::PrinterProvider;
-    for(const auto provider:{Provider::prusa,Provider::klipper}){
+    for(const auto provider:{Provider::prusa,Provider::klipper,Provider::snapmaker}){
         NetworkStatusOwner wifi(10000000);
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
         const pa::AdvisoryConfig config{{provider,11,22},true,true,false,10000000,0,0};
         const auto tick=platform_monotonic_tick();if(!tick)std::abort();
         constexpr NetworkIdentity id{1,1};
-        check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config),"HTTP provider setup");
+        const bool snapmaker=provider==Provider::snapmaker;
+        check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config,{},
+              snapmaker?SnapmakerProfile::legacy_printing_only:SnapmakerProfile::unconfirmed),"HTTP provider setup");
         TcpPair pair;const int fd=pair.client;pair.client=-1;
         OwnedStream incoming(fd);
         constexpr SessionToken token{L::http,id,1,1};
-        check(app.begin_printer_http(std::move(incoming),token,1000000)&&!incoming.valid()&&
+        constexpr std::string_view fake_token="01234567-89ab-cdef-0123-456789abcdef";
+        check(!app.begin_printer_http(std::move(incoming),token,1000000,snapmaker?std::string_view{}:fake_token)&&incoming.valid(),
+              "token required only for selected Snapmaker provider");
+        check(app.begin_printer_http(std::move(incoming),token,1000000,snapmaker?fake_token:std::string_view{})&&!incoming.valid()&&
               app.step_printer_http()==P::pending,"HTTP stream transferred, no synchronous read");
         std::array<char,192> request{};std::size_t used{};
         // A stream write/read may be partial. Collect only the bounded
@@ -4898,11 +4903,13 @@ void application_printer_http_tests(){
             if(app.step_printer_http()!=P::pending)break;
             std::this_thread::yield();
         }
-        const auto path=provider==Provider::prusa?"GET /api/v1/status HTTP/1.1\r\n":"GET /printer/objects/query?webhooks=state&print_stats=state&virtual_sdcard=progress HTTP/1.1\r\n";
+        const auto path=snapmaker?"GET /api/v1/status?token=01234567-89ab-cdef-0123-456789abcdef HTTP/1.1\r\n":
+            provider==Provider::prusa?"GET /api/v1/status HTTP/1.1\r\n":"GET /printer/objects/query?webhooks=state&print_stats=state&virtual_sdcard=progress HTTP/1.1\r\n";
         const std::string_view received(request.data(),used);
         check(received.starts_with(path)&&received.ends_with("\r\n\r\n")&&
               app.step_printer_http()==P::pending,"exact fixed query; no reply remains pending");
-        const std::string_view body=provider==Provider::prusa?R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})":R"({"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}})";
+        const std::string_view body=snapmaker?R"({"status":"RUNNING","printStatus":"Printing","progress":0.5})":
+            provider==Provider::prusa?R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})":R"({"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}})";
         const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
             "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
         if(send(pair.server,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||

@@ -146,7 +146,8 @@ public:
     [[nodiscard]] bool begin_printer(candidate::NetworkIdentity,std::uint64_t,candidate::NetworkTick) noexcept;
     [[nodiscard]] bool submit_printer(candidate::SessionToken,std::span<std::uint8_t const>,candidate::NetworkTick) noexcept;
     [[nodiscard]] candidate::NativeAdvisory printer_view() noexcept;
-    [[nodiscard]] bool begin_printer_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration) noexcept;
+    [[nodiscard]] bool begin_printer_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration,
+        std::string_view snapmaker_token={}) noexcept;
     [[nodiscard]] PrinterHttpProgress step_printer_http() noexcept;
     // Explicit local inspection of a complete immutable candidate. A pass
     // confirms only the signed bytes against the construction-time policy;

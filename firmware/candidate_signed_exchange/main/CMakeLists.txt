@@ -22,6 +22,7 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/software_candidate/components/thm_printer_klipper/moonraker_observation.cpp"
     "${FW}/software_candidate/components/thm_printer_prusa/prusalink_observation.cpp"
     "${FW}/software_candidate/components/thm_printer_snapmaker/snapmaker_status_observation.cpp"
+    "${FW}/software_candidate/components/thm_printer_snapmaker/snapmaker_status_request.cpp"
     "${FW}/software_candidate/components/thm_mqtt/mqtt_api_wire.cpp"
     "${FW}/software_candidate/components/thm_websocket/websocket_api_wire.cpp"
     "${FW}/software_candidate/components/thm_api/api_wire_input.cpp"

@@ -16,11 +16,16 @@ class PrinterHttpExchange final {
     candidate::NetworkTick deadline_{},last_{};
     bool attempted_{},complete_{};
     [[nodiscard]] bool live(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool begin_path(OwnedStream&&,std::string_view,candidate::SessionToken,
+        candidate::NetworkTick,std::optional<candidate::NetworkTick>) noexcept;
 public:
     explicit PrinterHttpExchange(candidate::NetworkStatusPort network) noexcept:network_(network){}
+    ~PrinterHttpExchange(){cancel();}
     PrinterHttpExchange(PrinterHttpExchange const&)=delete;
     PrinterHttpExchange& operator=(PrinterHttpExchange const&)=delete;
     [[nodiscard]] bool begin(OwnedStream&&,candidate::ReadOnlyQuery,candidate::SessionToken,
+        candidate::NetworkTick deadline,std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool begin_snapmaker(OwnedStream&&,std::string_view confirmed_token,candidate::SessionToken,
         candidate::NetworkTick deadline,std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] PrinterHttpProgress step(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] std::optional<candidate::SessionPayload> take(std::optional<candidate::NetworkTick>) noexcept;

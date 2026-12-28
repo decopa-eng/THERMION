@@ -76,17 +76,22 @@ NativeAdvisory CandidatePrinter::view() noexcept {
         else return owner.view(now);
     },owner_);
 }
-bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,NetworkTick duration) noexcept {
+bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,NetworkTick duration,
+    std::string_view snapmaker_token) noexcept {
     if(closed_||http_||token.lane!=TransportLane::http||token.operation!=1||
        !duration||duration>1000000||!stream.valid())return false;
     std::optional<ReadOnlyQuery> query;
     if(std::holds_alternative<PrusaLinkOwner>(owner_))query=ReadOnlyQuery::prusalink_status;
     if(std::holds_alternative<MoonrakerOwner>(owner_))query=ReadOnlyQuery::moonraker_status;
-    if(!query)return false;
+    const bool snapmaker=std::holds_alternative<SnapmakerStatusOwner>(owner_);
+    if(snapmaker?snapmaker_token.empty():(!query||!snapmaker_token.empty()))return false;
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
     if(!deadline||!begin_at(token.network,token.session,*deadline,*now))return false;
     http_.emplace(network_);http_deadline_=*deadline;
-    if(!http_->begin(static_cast<OwnedStream&&>(stream),*query,token,*deadline,now)){
+    const bool begun=snapmaker?
+        http_->begin_snapmaker(static_cast<OwnedStream&&>(stream),snapmaker_token,token,*deadline,now):
+        http_->begin(static_cast<OwnedStream&&>(stream),*query,token,*deadline,now);
+    if(!begun){
         close();return false;
     }
     return true;

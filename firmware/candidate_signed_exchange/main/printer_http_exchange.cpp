@@ -2,6 +2,8 @@
 #include "thm/http_response_reader.hpp"
 #include "thm/prusalink_observation.hpp"
 #include "thm/moonraker_observation.hpp"
+#include "thm/snapmaker_status_request.hpp"
+#include <sodium.h>
 #include <cerrno>
 #include <charconv>
 #ifdef ESP_PLATFORM
@@ -34,8 +36,28 @@ bool PrinterHttpExchange::live(std::optional<NetworkTick> now) noexcept {
 }
 void PrinterHttpExchange::cancel() noexcept {
     attempted_=true;stream_.reset();complete_=false;payload_={};
+    sodium_memzero(request_.data(),request_.size());length_=sent_=0;
 }
 bool PrinterHttpExchange::begin(OwnedStream&& incoming,ReadOnlyQuery query,SessionToken token,
+    NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
+    std::string_view path;
+    switch(query){
+    case ReadOnlyQuery::prusalink_status:path=prusalink_query;break;
+    case ReadOnlyQuery::moonraker_status:path=moonraker_query;break;
+    default:return false;
+    }
+    return begin_path(static_cast<OwnedStream&&>(incoming),path,token,deadline,now);
+}
+bool PrinterHttpExchange::begin_snapmaker(OwnedStream&& incoming,std::string_view confirmed_token,SessionToken token,
+    NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
+    if(attempted_)return false;
+    auto request=make_snapmaker_status_request(SnapmakerProfile::legacy_printing_only,confirmed_token);
+    if(!request)return false;
+    const bool accepted=begin_path(static_cast<OwnedStream&&>(incoming),request->target(),token,deadline,now);
+    sodium_memzero(request->bytes.data(),request->bytes.size());
+    return accepted;
+}
+bool PrinterHttpExchange::begin_path(OwnedStream&& incoming,std::string_view path,SessionToken token,
     NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
     if(attempted_)return false;
     attempted_=true;stream_.emplace(static_cast<OwnedStream&&>(incoming));
@@ -43,12 +65,6 @@ bool PrinterHttpExchange::begin(OwnedStream&& incoming,ReadOnlyQuery query,Sessi
     if(!stream_->valid()||token.lane!=TransportLane::http||!token.network.link||!token.network.address||
        !token.session||!token.operation||!now||deadline<=*now||deadline-*now>1000000||!live(now)){
         cancel();return false;
-    }
-    std::string_view path;
-    switch(query){
-    case ReadOnlyQuery::prusalink_status:path=prusalink_query;break;
-    case ReadOnlyQuery::moonraker_status:path=moonraker_query;break;
-    default:cancel();return false;
     }
     const auto port=peer_port(stream_->fd_);
     if(!port){cancel();return false;}
@@ -81,7 +97,9 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
         const auto n=send(stream_->fd_,request_.data()+sent_,length_-sent_,flags);
         if(n<0&&pending_error())return P::pending;
         if(n<=0||static_cast<std::size_t>(n)>length_-sent_){cancel();return P::refused;}
-        sent_+=static_cast<std::size_t>(n);return P::pending;
+        sent_+=static_cast<std::size_t>(n);
+        if(sent_==length_)sodium_memzero(request_.data(),request_.size());
+        return P::pending;
     }
     // At exact capacity, still probe EOF: a trailing byte must refuse.
     std::uint8_t extra{};
