@@ -1,4 +1,5 @@
 #include "printer_http_exchange.hpp"
+#include "platform_clock.hpp"
 #include "thm/http_response_reader.hpp"
 #include "thm/prusalink_observation.hpp"
 #include "thm/moonraker_observation.hpp"
@@ -29,10 +30,21 @@ std::optional<unsigned> peer_port(int fd) noexcept {
 }
 bool pending_error() noexcept {return errno==EINTR||errno==EAGAIN||errno==EWOULDBLOCK;}
 }
+std::optional<NetworkTick> PrinterHttpExchange::fresh_tick() noexcept {
+#ifdef THERMION_TEST_NVS
+    if(test_clock_)return test_clock_(test_clock_context_);
+#endif
+    return platform_monotonic_tick();
+}
 bool PrinterHttpExchange::live(std::optional<NetworkTick> now) noexcept {
     if(!now||*now<last_||*now>=deadline_)return false;
-    last_=*now;
-    return addressed_identity(network_.current(now),now)==payload_.token.network;
+    if(addressed_identity(network_.current(now),now)!=payload_.token.network)return false;
+    // A borrowed provider can consume the remaining budget. Do not use
+    // its pre-call timestamp to authorize late socket I/O or delivery.
+    const auto fresh=fresh_tick();
+    if(!platform_within_deadline(fresh,*now,deadline_))return false;
+    last_=*fresh;
+    return true;
 }
 void PrinterHttpExchange::cancel() noexcept {
     attempted_=true;stream_.reset();complete_=false;payload_={};

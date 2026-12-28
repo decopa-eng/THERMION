@@ -125,10 +125,11 @@ PrinterHttpProgress CandidatePrinter::step_http() noexcept {
     const auto progress=http_->step(platform_monotonic_tick());
     if(progress==P::pending)return progress;
     if(progress!=P::delivered){close();return P::refused;}
-    const auto now=platform_monotonic_tick();
-    auto payload=http_->take(now);
+    const auto received=platform_monotonic_tick();
+    auto payload=http_->take(received);
     http_.reset();
-    if(!payload||!now||*now>=http_deadline_||
+    const auto now=platform_monotonic_tick();
+    if(!payload||!received||!platform_within_deadline(now,*received,http_deadline_)||
        !submit_at(payload->token,{payload->bytes.data(),payload->size},http_deadline_,*now)){
         close();return P::refused;
     }

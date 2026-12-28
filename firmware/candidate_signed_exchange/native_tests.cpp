@@ -5441,6 +5441,41 @@ void application_printer_http_tests(){
     using namespace thm::qualification;
     using P=PrinterHttpProgress;
     using Provider=pa::PrinterProvider;
+    // Direct exchange fault clock: the borrowed network provider may
+    // return an exact old receipt after the operation budget has expired.
+    struct Timing {
+        std::optional<NetworkTick> fresh{10};
+        unsigned reads{};
+    };
+    for(unsigned kind=0;kind<4;++kind){
+        Timing timing;
+        NetworkStatusPort network{&timing,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
+            ++static_cast<Timing*>(p)->reads;
+            if(!now)return {};
+            return NetworkStatus{LinkPhase::addressed,{1,1},*now,*now};
+        }};
+        PrinterHttpExchange exchange(network,&timing,[](void* p) noexcept{
+            return static_cast<Timing*>(p)->fresh;
+        });
+        TcpPair pair;const int fd=pair.client;pair.client=-1;
+        OwnedStream stream(fd);
+        check(exchange.begin(std::move(stream),ReadOnlyQuery::prusalink_status,
+              {L::http,{1,1},1,1},20,10),"HTTP post-provider clock fixture");
+        timing.fresh=kind==0?std::optional<NetworkTick>{12}:
+            kind==1?std::optional<NetworkTick>{20}:
+            kind==2?std::optional<NetworkTick>{10}:std::nullopt;
+        const auto result=exchange.step(11);
+        std::array<char,192> bytes{};
+        const auto n=recv(pair.server,bytes.data(),bytes.size(),MSG_DONTWAIT);
+        if(kind==0){
+            check(result==P::pending&&!closed_fd(fd)&&n>0&&timing.reads==2,
+                  "fresh clock permits bounded send without additional network read");
+        }else{
+            check(result==P::refused&&closed_fd(fd)&&n<=0&&timing.reads==2&&
+                  exchange.step(12)==P::refused,
+                  "expiry regression or missing post-provider clock refuses before sending bytes");
+        }
+    }
     for(const auto provider:{Provider::prusa,Provider::klipper,Provider::snapmaker}){
         NetworkStatusOwner wifi(10000000);
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
