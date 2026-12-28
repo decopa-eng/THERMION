@@ -53,7 +53,8 @@ using namespace thm::qualification;
     SdkBootConfirmation confirm(history,boot,{});
     NvsOtaArchiveSource archive_source;
     SdkOtaArchiveReceiver archive_cache(confirm,0,{});
-    if(archive_cache.import({},{},{},1000000,false)!=ManifestCommit::refused)return 26;
+    if(archive_cache.import({},{},{},1000000,false)!=ManifestCommit::refused||
+       archive_cache.import_wire({},{},{},1000000,true)!=ManifestCommit::refused)return 26;
     SignedOtaArchive archive(0,{},archive_source.port(),{});
     const auto archive_port=archive.port();
     if(archive_port.check(archive_port.context,{},0))return 26;

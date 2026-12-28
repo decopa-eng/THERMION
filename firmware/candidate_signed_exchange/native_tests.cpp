@@ -3894,15 +3894,33 @@ void manifest_writer_tests(){
                         return h.kind!=8&&(h.kind!=9||h.calls<3);
                     }};
                     NvsOtaArchiveCache writer(17,key);
-                    check(writer.import(expected,incoming,observation,authority,1000000,false)==ManifestCommit::refused&&
+                    if(kind==0&&case_id==0){
+                        auto firmware=key;firmware[0]^=1;
+                        check(distinct_ota_archive_key(17,key,firmware)&&
+                              !distinct_ota_archive_key(17,key,key)&&
+                              !distinct_ota_archive_key(0,key,firmware)&&
+                              !distinct_ota_archive_key(17,key,{})&&
+                              !distinct_ota_archive_key(17,{},firmware),
+                              "distinct provisioned archive and firmware keys required");
+                        std::array<std::uint8_t,411> oversized{};
+                        check(writer.import_wire(std::span(expected).first(409),incoming,observation,authority,1000000,true)==ManifestCommit::refused&&
+                              writer.import_wire(expected,std::span(incoming).first(409),observation,authority,1000000,true)==ManifestCommit::refused&&
+                              writer.import_wire(expected,oversized,observation,authority,1000000,true)==ManifestCommit::refused&&
+                              writer.import_wire(expected,empty_ota_archive_slot(),observation,authority,1000000,true)==ManifestCommit::refused&&
+                              !cache.ro&&!cache.rw&&!health.samples&&!health.calls,
+                              "malformed delivery lengths and empty proof refuse before any observation or NVS");
+                        check(decode_ota_archive_wire(incoming)==incoming&&
+                              decode_ota_archive_wire(expected)==expected,"exact raw transfer bytes");
+                    }
+                    check(writer.import_wire(expected,incoming,observation,authority,1000000,false)==ManifestCommit::refused&&
                           !cache.ro&&!cache.rw,"unapproved cache import is inert");
-                    const auto result=writer.import(expected,incoming,observation,authority,1000000,true);
+                    const auto result=writer.import_wire(expected,incoming,observation,authority,1000000,true);
                     const auto want=(case_id<2||case_id==10)?ManifestCommit::committed:
                         (case_id>=5&&case_id<=7)||case_id==9||case_id==12?ManifestCommit::unknown:ManifestCommit::refused;
                     check(result==want&&!cache.live&&cache.writes==
                           ((case_id==0||(case_id>=5&&case_id<=7)||case_id==9||case_id==10||case_id==12)?1U:0U)&&
                           (case_id!=10||cache.archive_proof==proof)&&
-                          writer.import(expected,incoming,observation,authority,1000000,true)==ManifestCommit::refused,
+                          writer.import_wire(expected,incoming,observation,authority,1000000,true)==ManifestCommit::refused,
                           "authenticated existing cache import compare, reopen, admission and no retry");
                     manifest_nvs_test_store=nullptr;
                 }

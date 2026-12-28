@@ -6,6 +6,22 @@ namespace thm::qualification {
 // from firmware signing; no local history inference or health promotion.
 using OtaArchiveMessage=std::array<std::uint8_t,346>;
 using OtaArchiveProof=std::array<std::uint8_t,410>;
+static_assert(OtaArchiveMessage{}.size()==16+8+OtaSelectionJournalBytes{}.size()+1+2*(8+1+32));
+static_assert(OtaArchiveProof{}.size()==OtaArchiveMessage{}.size()+64);
+// Canonical offline transfer is exactly the existing signed proof bytes.
+// A zero slot marker is a provisioning value, never a signed receipt.
+[[nodiscard]] constexpr OtaArchiveProof empty_ota_archive_slot() noexcept {return {};}
+[[nodiscard]] inline std::optional<OtaArchiveProof> decode_ota_archive_wire(
+    std::span<std::uint8_t const> wire) noexcept {
+    if(wire.size()!=OtaArchiveProof{}.size())return {};
+    OtaArchiveProof bytes{};
+    for(std::size_t i=0;i<bytes.size();++i)bytes[i]=wire[i];
+    return bytes;
+}
+[[nodiscard]] inline bool distinct_ota_archive_key(std::uint64_t domain,
+    std::array<std::uint8_t,32> const& archive,std::array<std::uint8_t,32> const& firmware) noexcept {
+    return domain&&candidate::known_digest(archive)&&candidate::known_digest(firmware)&&archive!=firmware;
+}
 struct OtaArchiveSource {
     void* context{};
     std::optional<OtaArchiveProof> (*read)(void*) noexcept{};
@@ -133,7 +149,7 @@ class NvsOtaArchiveCache final {
     }
     bool older(OtaArchiveProof const& old,OtaArchiveProof const& next,
         candidate::BootIdentity const& running) const noexcept {
-        if(old==OtaArchiveProof{}||old==next)return true;
+        if(old==empty_ota_archive_slot()||old==next)return true;
         // Domain-separated signed prior acknowledgement; never replace a
         // different acknowledgement of the same or a newer boot generation.
         for(std::size_t i=0;i<24;++i)if(old[i]!=next[i])return false;
@@ -205,21 +221,42 @@ public:
            source.read(source.context)!=proof||!now())return R::unknown;
         return R::committed;
     }
+    // The transfer contains no live authority. Local approval, a fresh
+    // observation and exact prior cache snapshot are still mandatory.
+    [[nodiscard]] ManifestCommit import_wire(std::span<std::uint8_t const> expected,
+        std::span<std::uint8_t const> proof,OtaArchiveObservation observation,
+        BootConfirmationAuthority health,candidate::Tick duration,bool approval) noexcept {
+        if(!approval||busy_||attempted_)return ManifestCommit::refused;
+        const auto old=decode_ota_archive_wire(expected),next=decode_ota_archive_wire(proof);
+        if(!old||!next||*next==empty_ota_archive_slot())return ManifestCommit::refused;
+        return import(*old,*next,observation,health,duration,approval);
+    }
 };
 #ifdef ESP_PLATFORM
 // Actual signed SDK/journal observations, not a caller-stamped snapshot.
 // Exclusive maintenance ownership and explicit approval still required.
 class SdkOtaArchiveReceiver final {
     SdkBootConfirmation& boot_;
+    const bool trust_configured_;
     NvsOtaArchiveCache cache_;
+    [[nodiscard]] OtaArchiveObservation observation() noexcept {
+        return {&boot_,[](void* p,candidate::Tick deadline) noexcept{
+            return static_cast<SdkBootConfirmation*>(p)->sample(deadline);
+        }};
+    }
 public:
     SdkOtaArchiveReceiver(SdkBootConfirmation& boot,std::uint64_t domain,
-        std::array<std::uint8_t,32> key) noexcept:boot_(boot),cache_(domain,key){}
+        std::array<std::uint8_t,32> key) noexcept:boot_(boot),
+        trust_configured_(distinct_ota_archive_key(domain,key,boot.policy_.trusted_key)),cache_(domain,key){}
     [[nodiscard]] ManifestCommit import(OtaArchiveProof const& expected,OtaArchiveProof const& proof,
         BootConfirmationAuthority authority,candidate::Tick duration,bool approval) noexcept {
-        return cache_.import(expected,proof,{&boot_,[](void* p,candidate::Tick deadline) noexcept{
-            return static_cast<SdkBootConfirmation*>(p)->sample(deadline);
-        }},authority,duration,approval);
+        return import_wire(expected,proof,authority,duration,approval);
+    }
+    [[nodiscard]] ManifestCommit import_wire(std::span<std::uint8_t const> expected,
+        std::span<std::uint8_t const> proof,BootConfirmationAuthority authority,
+        candidate::Tick duration,bool approval) noexcept {
+        if(!trust_configured_)return ManifestCommit::refused;
+        return cache_.import_wire(expected,proof,observation(),authority,duration,approval);
     }
 };
 #endif
