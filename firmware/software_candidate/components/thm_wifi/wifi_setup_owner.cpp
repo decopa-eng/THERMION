@@ -49,8 +49,12 @@ R WifiSetupOwner::poll(std::optional<NetworkTick> now) noexcept {
 R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now) noexcept {
     auto state=poll(now);if(state!=R::testing)return state;
     if(active_->sequence!=sequence||!approved(WifiSetupAction::commit,*active_,*now))return R::refused;
-    auto trial=backend_.trial(backend_.context);
+    // Drain the shared event owner at the exact caller tick before asking
+    // for the historical trial receipt. The receipt must never advance
+    // that owner's clock or invent a new observation time.
     auto live=network_.current(now);
+    auto trial=backend_.trial(backend_.context);
+    live=network_.current(now);
     if(!trial||!matches(*trial,live,*now))return R::refused;
     if(backend_.read(backend_.context)!=previous_)return abort();
     // The storage read and local approval are callbacks: do not commit on

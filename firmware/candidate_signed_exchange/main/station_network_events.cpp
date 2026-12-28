@@ -1,6 +1,7 @@
 #include "station_network_events.hpp"
 #include "platform_clock.hpp"
 #include <limits>
+#include <algorithm>
 #ifdef ESP_PLATFORM
 #include "esp_wifi.h"
 #endif
@@ -49,14 +50,49 @@ NetworkStatusPort StationNetworkEvents::port() & noexcept {
     }};
 }
 bool StationEventQueue::enqueue(StationEvent event,std::optional<NetworkTick> now) noexcept {
+    return enqueue_checked(event,now,{});
+}
+bool StationEventQueue::enqueue_association(std::span<std::uint8_t const> ssid,std::optional<NetworkTick> now) noexcept {
+    return enqueue_checked(StationEvent::associated,now,ssid);
+}
+bool StationEventQueue::arm_trial(WifiSetupRequest const& request,std::span<std::uint8_t const> ssid,
+    NetworkTick start) noexcept {
+    Guard guard(*this);
+    if(lost_||trial_||head_!=tail_||(snapshot_&&snapshot_->phase!=LinkPhase::disconnected)||
+       !request.sequence||!request.expected_generation||!request.profile||start>=request.expiry||
+       ssid.empty()||ssid.size()>trial_ssid_.size())return false;
+    trial_=request;trial_start_=start;trial_ssid_size_=ssid.size();
+    std::copy(ssid.begin(),ssid.end(),trial_ssid_.begin());return true;
+}
+bool StationEventQueue::enqueue_checked(StationEvent event,std::optional<NetworkTick> now,
+    std::span<std::uint8_t const> ssid) noexcept {
     Guard guard(*this);
     if(lost_)return false;
     if(!now||event==StationEvent::stream_lost){lost_=true;return false;}
+    if(trial_){
+        // No positive observation from a stale, repeated or foreign
+        // association. Loss is terminal for this single attempt lane.
+        if(*now<trial_start_||*now>=trial_->expiry){lost_=true;return false;}
+        if(event==StationEvent::associated&&!trial_associated_&&
+           ssid.size()==trial_ssid_size_&&std::equal(ssid.begin(),ssid.end(),trial_ssid_.begin())){
+            trial_associated_=true;
+            trial_ssid_.fill(0);trial_ssid_size_=0;
+        }else if(event==StationEvent::ipv4_ready&&trial_associated_&&!trial_addressed_){
+            trial_addressed_=true;trial_ip_=*now;
+        }else{lost_=true;return false;}
+    }
     const auto next=(head_+1U)%slots;
     if(next==tail_){lost_=true;return false;}
     queue_[head_]={event,*now};
     head_=next;
     return true;
+}
+std::optional<WifiTrialEvidence> StationEventQueue::trial_evidence() noexcept {
+    Guard guard(*this);
+    if(lost_||!trial_||!trial_addressed_||head_!=tail_||!snapshot_||
+       snapshot_->phase!=LinkPhase::addressed||snapshot_->observed_at!=trial_ip_||
+       !snapshot_->identity.link||!snapshot_->identity.address)return {};
+    return WifiTrialEvidence{*trial_,snapshot_->identity,trial_ip_};
 }
 std::optional<NetworkStatus> StationEventQueue::current(std::optional<NetworkTick> now) noexcept {
     unsigned remaining{};
@@ -88,6 +124,7 @@ std::optional<NetworkStatus> StationEventQueue::current(std::optional<NetworkTic
     {
         Guard guard(*this);
         if(lost_||head_!=tail_)return {};
+        snapshot_=status;
     }
     return status;
 }
@@ -112,6 +149,12 @@ bool SdkStationEvents::attach_default() noexcept {
 std::optional<NetworkStatus> SdkStationEvents::current(std::optional<NetworkTick> now) noexcept {
     if(!attached_||!instance_)return {};
     return events_.port().current(now);
+}
+bool SdkStationEvents::arm_trial(WifiSetupRequest const& r,std::span<std::uint8_t const> ssid,NetworkTick start) noexcept {
+    return attached_&&instance_&&events_.arm_trial(r,ssid,start);
+}
+std::optional<WifiTrialEvidence> SdkStationEvents::trial_evidence() noexcept {
+    return attached_&&instance_?events_.trial_evidence():std::nullopt;
 }
 NetworkStatusPort SdkStationEvents::port() & noexcept {
     return {this,[](void* p,std::optional<NetworkTick> now) noexcept{
@@ -147,7 +190,12 @@ bool SdkStationEvents::consume(esp_event_base_t base,std::int32_t event,void con
     if(!station_)return stream_lost(now);
     if(base==WIFI_EVENT){
         switch(event){
-        case WIFI_EVENT_STA_CONNECTED:return events_.enqueue(StationEvent::associated,now);
+        case WIFI_EVENT_STA_CONNECTED:{
+            if(!payload)return stream_lost(now);
+            const auto& connected=*static_cast<wifi_event_sta_connected_t const*>(payload);
+            if(!connected.ssid_len||connected.ssid_len>sizeof(connected.ssid))return stream_lost(now);
+            return events_.enqueue_association({connected.ssid,connected.ssid_len},now);
+        }
         case WIFI_EVENT_STA_START:
         case WIFI_EVENT_STA_DISCONNECTED:
         case WIFI_EVENT_STA_STOP:return events_.enqueue(StationEvent::disconnected,now);

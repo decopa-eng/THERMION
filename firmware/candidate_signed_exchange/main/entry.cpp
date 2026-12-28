@@ -36,7 +36,9 @@ using namespace thm::qualification;
     // Construct the real SDK port but never execute a radio operation.
     StationCredentialSlot credential;
     if(credential.provision(0,{},{},0,false))return 25;
-    StationTrialDriver trial(credential.port(),sdk_station_radio(),{});
+    SdkStationEvents station(nullptr,1000000);
+    SdkStationTrialWitness witness(station,{});
+    StationTrialDriver trial(credential.port(),sdk_station_radio(),witness.port());
     NvsWifiProfileBackend profile(trial.port());
     if(profile.open_existing(false))return 25;
     // Approval absent: no namespace access in this non-actuating fixture.

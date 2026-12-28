@@ -58,6 +58,10 @@ struct StationTrialWitness {
     bool (*prepare)(void*,candidate::WifiSetupRequest const&) noexcept{};
     std::optional<candidate::WifiTrialEvidence> (*observe)(void*) noexcept{};
     bool (*quiescent)(void*,candidate::WifiSetupRequest const&) noexcept{};
+    // Optional for existing synthetic providers; required by the concrete
+    // SDK witness. Bind the actual resolved SSID before the radio call.
+    bool (*arm)(void*,candidate::WifiSetupRequest const&,std::span<std::uint8_t const>,
+        candidate::NetworkTick) noexcept{};
 };
 // One attempted trial per lifetime. Borrowed ports outlive this object.
 // The application/transaction owner separately checks live network identity
@@ -89,6 +93,25 @@ public:
 // must be established by the separate witness before invocation. Merely
 // constructing this port does not initialize/start/connect the SDK.
 [[nodiscard]] StationRadioPort sdk_station_radio() noexcept;
+class SdkStationEvents;
+// Borrowed, independently established lifecycle evidence; neither an
+// SDK status query nor queue silence proves old producers drained.
+struct StationLifecycleWitness {
+    void* context{};
+    bool (*prepare)(void*,candidate::WifiSetupRequest const&) noexcept{};
+    bool (*quiescent)(void*,candidate::WifiSetupRequest const&) noexcept{};
+};
+class SdkStationTrialWitness final {
+    SdkStationEvents& events_;
+    const StationLifecycleWitness lifecycle_;
+public:
+    SdkStationTrialWitness(SdkStationEvents& events,StationLifecycleWitness lifecycle) noexcept:
+        events_(events),lifecycle_(lifecycle){}
+    SdkStationTrialWitness(SdkStationTrialWitness const&)=delete;
+    SdkStationTrialWitness& operator=(SdkStationTrialWitness const&)=delete;
+    [[nodiscard]] StationTrialWitness port() & noexcept;
+    StationTrialWitness port() &&=delete;
+};
 #endif
 }
 #endif

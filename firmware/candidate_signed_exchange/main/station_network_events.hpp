@@ -1,6 +1,8 @@
 #pragma once
 #include "thm/network_status_owner.hpp"
+#include "thm/wifi_setup.hpp"
 #include <array>
+#include <span>
 #ifdef ESP_PLATFORM
 #include "esp_event.h"
 #include "esp_netif.h"
@@ -46,6 +48,14 @@ class StationEventQueue final {
     std::array<Entry,slots> queue_{};
     unsigned head_{},tail_{};
     bool lost_{};
+    std::optional<candidate::WifiSetupRequest> trial_{};
+    std::array<std::uint8_t,32> trial_ssid_{};
+    std::size_t trial_ssid_size_{};
+    candidate::NetworkTick trial_start_{},trial_ip_{};
+    bool trial_associated_{},trial_addressed_{};
+    std::optional<candidate::NetworkStatus> snapshot_{};
+    [[nodiscard]] bool enqueue_checked(StationEvent,std::optional<candidate::NetworkTick>,
+        std::span<std::uint8_t const>) noexcept;
 #ifdef ESP_PLATFORM
     portMUX_TYPE mux_=portMUX_INITIALIZER_UNLOCKED;
 #else
@@ -77,6 +87,16 @@ public:
     StationEventQueue& operator=(StationEventQueue const&)=delete;
     // True means queued, not that the event established network authority.
     [[nodiscard]] bool enqueue(StationEvent,std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool enqueue_association(std::span<std::uint8_t const> ssid,
+        std::optional<candidate::NetworkTick>) noexcept;
+    // Arm only under independently established exclusive first-connect
+    // ownership and old-producer quiescence. Queue silence alone is NOT
+    // a producer fence. No SDK command or attempt identity is inferred.
+    [[nodiscard]] bool arm_trial(candidate::WifiSetupRequest const&,std::span<std::uint8_t const> ssid,
+        candidate::NetworkTick start) noexcept;
+    // Historical snapshot of the SAME consumed network event; no clock
+    // advancement, no draining, no new identity generated here.
+    [[nodiscard]] std::optional<candidate::WifiTrialEvidence> trial_evidence() noexcept;
     [[nodiscard]] candidate::NetworkStatusPort port() & noexcept;
     candidate::NetworkStatusPort port() &&=delete;
 };
@@ -108,6 +128,9 @@ public:
     [[nodiscard]] bool attach_default() noexcept;
     [[nodiscard]] bool detach_default() noexcept;
     [[nodiscard]] bool registered() const noexcept{return instance_!=nullptr;}
+    [[nodiscard]] bool arm_trial(candidate::WifiSetupRequest const&,std::span<std::uint8_t const>,
+        candidate::NetworkTick) noexcept;
+    [[nodiscard]] std::optional<candidate::WifiTrialEvidence> trial_evidence() noexcept;
     [[nodiscard]] bool stream_lost(std::optional<candidate::NetworkTick> now) noexcept {
         return events_.enqueue(StationEvent::stream_lost,now);
     }

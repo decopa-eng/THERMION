@@ -1807,6 +1807,41 @@ void peer_provision_tests(){
             check(!clocked_wifi.enqueue(StationEvent::stream_lost,tick)&&
                   !clocked_wifi.port().current(tick)&&!clocked_wifi.enqueue(StationEvent::associated,tick),
                   "lost event stream terminally denies network authority");
+            // The attributed lane is armed only after externally proven
+            // first-connect exclusivity; this is a synthetic event fixture.
+            constexpr std::array<std::uint8_t,2> ssid{'T','H'},foreign{'N','O'};
+            const WifiSetupRequest trial_request{1,1,20,10};
+            {
+                StationEventQueue trial_events(20);
+                check(trial_events.arm_trial(trial_request,ssid,1)&&
+                      trial_events.enqueue_association(ssid,2)&&trial_events.enqueue(StationEvent::ipv4_ready,3)&&
+                      !trial_events.trial_evidence(),"raw queued IP cannot publish trial before consumer");
+                const auto live=trial_events.port().current(4);
+                const auto receipt=trial_events.trial_evidence();
+                check(receipt&&receipt->request==trial_request&&receipt->observed_at==3&&
+                      addressed_identity(live,4)==receipt->network&&
+                      !trial_events.arm_trial(trial_request,ssid,4),
+                      "exact historical consumed IP identity, no second arm");
+                check(!trial_events.enqueue(StationEvent::disconnected,5)&&
+                      !trial_events.trial_evidence()&&!trial_events.port().current(5),
+                      "loss immediately retires the single attempt lane");
+            }
+            for(unsigned kind=0;kind<4;++kind){
+                StationEventQueue invalid(20);
+                check(invalid.arm_trial(trial_request,ssid,1),"invalid attempt fixture");
+                const bool accepted=kind==0?invalid.enqueue_association(foreign,2):
+                    kind==1?invalid.enqueue(StationEvent::ipv4_ready,2):
+                    kind==2?invalid.enqueue_association(ssid,0):
+                            invalid.enqueue_association(ssid,10);
+                check(!accepted&&!invalid.trial_evidence()&&!invalid.port().current(10),
+                      "foreign SSID, IP without association, old or expired event refuses");
+            }
+            {
+                StationEventQueue pending(20);
+                check(pending.enqueue(StationEvent::associated,0)&&
+                      !pending.arm_trial(trial_request,ssid,1),
+                      "pending old event cannot arm a trial");
+            }
             StationEventQueue overflow(20);
             check(overflow.enqueue(StationEvent::associated,0)&&overflow.enqueue(StationEvent::ipv4_ready,0)&&
                   addressed_identity(overflow.port().current(0),0)==id,"queue overflow fixture addressed");
@@ -3230,7 +3265,7 @@ void station_trial_driver_tests(){
     using namespace thm::qualification;
     struct Fixture {
         std::optional<WifiTrialEvidence> trial{};
-        unsigned preparations{},resolves{},starts{},disconnects{},drains{};
+        unsigned preparations{},resolves{},starts{},disconnects{},drains{},arms{};
         bool allowed{true},valid{true},started{true},drained{true};
         StationCredentialSource credentials() noexcept {
             return {this,[](void* p,std::uint64_t id,StationCredentials& c) noexcept {
@@ -3254,6 +3289,9 @@ void station_trial_driver_tests(){
             },[](void* p) noexcept{return static_cast<Fixture*>(p)->trial;},
             [](void* p,WifiSetupRequest const&) noexcept {
                 auto& f=*static_cast<Fixture*>(p);++f.drains;return f.drained;
+            },[](void* p,WifiSetupRequest const&,std::span<std::uint8_t const> ssid,NetworkTick) noexcept {
+                auto& f=*static_cast<Fixture*>(p);++f.arms;
+                return ssid.size()==2&&ssid[0]=='T'&&ssid[1]=='H';
             }};
         }
     };
@@ -3268,7 +3306,7 @@ void station_trial_driver_tests(){
         check(slot.provision(20,ssid,password,5000000,true),"explicit local credential input");
         StationTrialDriver driver(slot.port(),f.radio(),f.witness());
         const auto port=driver.port();const auto r=request();
-        check(port.stage(port.context,r)&&f.resolves==0&&f.starts==1&&f.preparations==2&&
+        check(port.stage(port.context,r)&&f.resolves==0&&f.starts==1&&f.preparations==2&&f.arms==1&&
               !port.observe(port.context),"station stage requires explicit witness and no inferred IP");
         const auto now=platform_monotonic_tick();if(!now)std::abort();
         f.trial=WifiTrialEvidence{r,{2,1},*now};

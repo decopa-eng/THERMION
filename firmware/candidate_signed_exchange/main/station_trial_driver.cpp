@@ -5,6 +5,7 @@
 #include <sodium.h>
 #ifdef ESP_PLATFORM
 #include "esp_wifi.h"
+#include "station_network_events.hpp"
 #endif
 namespace thm::qualification {
 using namespace candidate;
@@ -71,7 +72,10 @@ bool StationTrialDriver::stage(WifiSetupRequest const& request) noexcept {
        !witness_.prepare(witness_.context,request))return false;
     const auto start=platform_monotonic_tick();
     if(!start||*start<*before||*start>=request.expiry)return false;
-    started_at_=*start;radio_attempted_=true;
+    started_at_=*start;
+    if(witness_.arm&&!witness_.arm(witness_.context,request,
+        {secret.ssid.data(),secret.ssid_size},*start))return false;
+    radio_attempted_=true;
     if(!radio_.start(radio_.context,secret))return false;
     const auto after=platform_monotonic_tick();
     if(!after||*after<started_at_||*after>=request.expiry)return false;
@@ -138,6 +142,25 @@ bool sdk_disconnect(void*) noexcept {return esp_wifi_disconnect()==ESP_OK;}
 StationRadioPort sdk_station_radio() noexcept {
     static int token{};
     return {&token,sdk_start,sdk_disconnect};
+}
+StationTrialWitness SdkStationTrialWitness::port() & noexcept {
+    return {this,
+        [](void* p,WifiSetupRequest const& r) noexcept{
+            auto& self=*static_cast<SdkStationTrialWitness*>(p);
+            return self.events_.registered()&&self.lifecycle_.context&&self.lifecycle_.prepare&&
+                self.lifecycle_.quiescent&&self.lifecycle_.prepare(self.lifecycle_.context,r);
+        },
+        [](void* p) noexcept{return static_cast<SdkStationTrialWitness*>(p)->events_.trial_evidence();},
+        [](void* p,WifiSetupRequest const& r) noexcept{
+            auto& self=*static_cast<SdkStationTrialWitness*>(p);
+            (void)self.events_.stream_lost({});
+            return self.lifecycle_.context&&self.lifecycle_.quiescent&&
+                self.lifecycle_.quiescent(self.lifecycle_.context,r);
+        },
+        [](void* p,WifiSetupRequest const& r,std::span<std::uint8_t const> ssid,NetworkTick start) noexcept{
+            auto& self=*static_cast<SdkStationTrialWitness*>(p);
+            return self.events_.arm_trial(r,ssid,start);
+        }};
 }
 #endif
 }
