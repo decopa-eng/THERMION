@@ -276,9 +276,17 @@ bool CandidateApplication::begin_lan_printer_tls(LanTlsEndpoint endpoint,std::st
 void CandidateApplication::retire_printer_schedule(bool complete) noexcept {
     using S=PrinterSchedule::State;
     if(printer_schedule_.state==S::idle||printer_schedule_.state==S::retired)return;
-    if(printer_schedule_.authority)printer_schedule_.authority->revoke();
-    printer_schedule_={};
-    printer_schedule_.state=complete?S::complete:S::retired;
+    // Keep the exact previous session, last clock and authority only for
+    // an explicitly approved replacement of a normally finished run.
+    auto& run=printer_schedule_;
+    if(complete&&run.authority&&run.authority->complete_run()){
+        const auto token=run.token;const auto last=run.last;
+        auto* authority=run.authority;
+        run={};run.state=S::complete;run.token=token;run.last=last;run.authority=authority;
+        return;
+    }
+    if(run.authority)run.authority->revoke();
+    run={};run.state=S::retired;complete=false;
     // A normally completed run leaves the last advisory subject to the
     // existing freshness/session limits. STOP and failure clear it.
     if(!complete)printer_.close();
@@ -287,12 +295,15 @@ bool CandidateApplication::start_periodic_printer(NvsPrinterTrustAuthority& auth
     std::string_view name,std::span<unsigned char const> ca,TlsWallTimePort wall,SessionToken token,
     NetworkTick interval,NetworkTick duration,unsigned count,bool approval) noexcept {
     using S=PrinterSchedule::State;
-    if(busy_||closed_||!manual_printer_allowed()||!approval||
-       wifi_state_!=WifiSetupResult::committed||!printer_tls_trust_.configured()||
+    const bool replacement=printer_schedule_.state==S::complete;
+    if(busy_||closed_||(!manual_printer_allowed()&&!replacement)||!approval||
+       wifi_network_retired_||wifi_state_!=WifiSetupResult::committed||!printer_tls_trust_.configured()||
        !valid_lan_endpoint(endpoint)||!valid_tls_name(name)||ca.empty()||ca.size()>4096||
        !wall.context||!wall.read||token.lane!=TransportLane::http||!token.session||token.operation!=1||
        !token.network.link||!token.network.address||interval<250000||interval>60000000||
        duration<=1000000||duration>300000000||!count||count>64)return false;
+    if(replacement&&(printer_schedule_.authority!=&authority||
+       token.network!=printer_schedule_.token.network||token.session<=printer_schedule_.token.session))return false;
     const auto port=authority.port();
     if(port.context!=printer_tls_trust_.context||port.check!=printer_tls_trust_.check||
        port.claim!=printer_tls_trust_.claim||port.finish!=printer_tls_trust_.finish)return false;
@@ -302,11 +313,20 @@ bool CandidateApplication::start_periodic_printer(NvsPrinterTrustAuthority& auth
     std::array<char,64> frozen{};
     for(std::size_t i=0;i<name.size();++i)frozen[i]=name[i];
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
-    if(!deadline||addressed_identity(confirmed_network(now),now)!=token.network)return false;
+    if(!deadline||(replacement&&*now<printer_schedule_.last)||
+       addressed_identity(confirmed_network(now),now)!=token.network){
+        if(replacement)retire_printer_schedule();
+        return false;
+    }
     const auto fresh=platform_monotonic_tick();
-    if(!platform_within_deadline(fresh,*now,*deadline)||*deadline-*fresh<=1000000||
-       !printer_.begin(token.network,token.session,*deadline-*fresh))return false;
-    printer_schedule_={S::waiting,&authority,endpoint,frozen,ca,wall,token,*fresh,*deadline,*fresh,interval,count};
+    if(!platform_within_deadline(fresh,*now,*deadline)||*deadline-*fresh<=1000000){
+        if(replacement)retire_printer_schedule();
+        return false;
+    }
+    const bool begun=replacement?printer_.restart_periodic(token.network,token.session,*deadline):
+        printer_.begin(token.network,token.session,*deadline-*fresh);
+    if(!begun){if(replacement)retire_printer_schedule();return false;}
+    printer_schedule_={S::waiting,&authority,endpoint,frozen,ca,wall,token,*fresh,*deadline,*fresh,interval,count,replacement};
     const auto final=platform_monotonic_tick();
     if(!platform_within_deadline(final,*fresh,*deadline)){retire_printer_schedule();return false;}
     printer_schedule_.last=*final;
@@ -332,14 +352,16 @@ PeriodicPrinterProgress CandidateApplication::poll_periodic_printer() noexcept {
     if(run.state==S::waiting){
         if(*now<run.due)return P::waiting; // no NVS, network or SDK I/O
         if(run.deadline-*now<=1000000){
-            retire_printer_schedule(true);return P::complete;
+            retire_printer_schedule(true);
+            return run.state==S::complete?P::complete:P::refused;
         }
         if(addressed_identity(confirmed_network(now),now)!=run.token.network)return fail();
         const auto before=platform_monotonic_tick();
         if(!platform_within_deadline(before,run.last,run.deadline))return fail();
         run.last=*before;
         const bool issued=run.token.operation==1?
-            run.authority->issue(run.token,2000000,true):
+            (run.replacement?run.authority->restart(run.token,2000000,true):
+                             run.authority->issue(run.token,2000000,true)):
             run.authority->renew(run.token,2000000,true);
         const auto fresh=platform_monotonic_tick();
         if(!issued||!platform_within_deadline(fresh,run.last,run.deadline))return fail();

@@ -145,6 +145,20 @@ bool CandidatePrinter::prepare_http_session(SessionToken token,NetworkTick now,N
     return token.operation==1&&begin_at(token.network,token.session,deadline,now);
 }
 #ifdef ESP_PLATFORM
+bool CandidatePrinter::restart_periodic(NetworkIdentity id,std::uint64_t session,NetworkTick deadline) noexcept {
+    if(closed_||http_pending()||!session_||id!=session_network_||session<=session_)return false;
+    const auto now=platform_monotonic_tick();
+    if(!now||deadline<=*now)return false;
+    const bool accepted=std::visit([&](auto& owner) noexcept {
+        using T=std::remove_cvref_t<decltype(owner)>;
+        if constexpr(std::is_same_v<T,MoonrakerOwner>||std::is_same_v<T,PrusaLinkOwner>)
+            return owner.restart(id,session,deadline,now);
+        else return false;
+    },owner_);
+    if(!accepted){close();return false;}
+    session_=session;session_deadline_=deadline;last_operation_=0;
+    return true;
+}
 bool CandidatePrinter::begin_tls_local(std::uint16_t port,std::string_view name,std::span<unsigned char const> ca,
     TlsWallTimePort wall,SessionToken token,NetworkTick duration) noexcept {
     return begin_tls_raw(port,name,ca,wall,token,duration,{},{});

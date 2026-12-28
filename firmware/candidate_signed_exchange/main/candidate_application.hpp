@@ -145,6 +145,7 @@ class CandidateApplication final {
         candidate::SessionToken token{};
         candidate::NetworkTick last{},deadline{},due{},interval{};
         unsigned remaining{};
+        bool replacement{};
     } printer_schedule_{};
     void retire_printer_schedule(bool complete=false) noexcept;
 #endif
@@ -241,7 +242,8 @@ public:
     [[nodiscard]] bool begin_lan_printer_tls(LanTlsEndpoint,std::string_view,std::span<unsigned char const>,
         TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick duration,bool local_approval) noexcept;
     // Explicit bounded local run, single serialized owner. The authority,
-    // immutable CA and wall-time witness must outlive the root/run. No
+    // immutable CA and wall-time witness must outlive the root. A normal
+    // completion allows a locally approved strictly newer session. No
     // task, timer, implicit reconnect, retry or printer command.
     [[nodiscard]] bool start_periodic_printer(NvsPrinterTrustAuthority&,LanTlsEndpoint,std::string_view,
         std::span<unsigned char const>,TlsWallTimePort,candidate::SessionToken,

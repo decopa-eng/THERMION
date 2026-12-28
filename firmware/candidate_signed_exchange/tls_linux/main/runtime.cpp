@@ -397,6 +397,26 @@ extern "C" void app_main(){
                app.step_printer_http()!=Q::refused||app.next_printer_poll_tick()||
                app.poll_periodic_printer()!=R::complete)
                 fail("root second advisory");
+            auto replacement=root_token;++replacement.session;
+            if(app.start_periodic_printer(trust,endpoint,"thermion.test",{ca.data(),size},wall,root_token,
+                                          750000,5000000,1,true)||
+               app.start_periodic_printer(trust,endpoint,"thermion.test",{ca.data(),size},wall,replacement,
+                                          750000,5000000,1,false)||
+               !app.start_periodic_printer(trust,endpoint,"thermion.test",{ca.data(),size},wall,replacement,
+                                           750000,5000000,1,true)||
+               app.local_dashboard().printer.progress_permille)
+                fail("approved replacement session");
+            progress=Q::pending;
+            for(unsigned i=0;i<2000&&progress==Q::pending;++i){
+                progress=step_root();
+                if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
+            }
+            const auto restarted=app.printer_view();
+            if(progress!=Q::delivered||!restarted.observation.progress_permille||
+               restarted.observation.progress_permille->value!=900||
+               restarted.revisions.progress!=1||app.poll_periodic_printer()!=R::complete)
+                fail("replacement advisory");
+            std::printf("THERMION_TLS_APPROVED_SESSION_RESTART PASS\n");
             std::printf("THERMION_TLS_PERIODIC_STATUS PASS\n");
             std::printf("THERMION_TLS_REPEATED_STATUS PASS\n");
         }
@@ -408,6 +428,11 @@ extern "C" void app_main(){
         f.available=true;
         if(app.local_dashboard().wifi!=WifiConnectionState::retired||app.wifi_network_port().context)
             fail("root sticky retirement");
+        if(moon){
+            auto newer=root_token;newer.session+=2;
+            if(app.start_periodic_printer(trust,endpoint,"thermion.test",{ca.data(),size},wall,newer,
+                                          750000,5000000,1,true))fail("restart after network loss");
+        }
         app.close();
         if(app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)fail("root terminal close");
         if(moon){

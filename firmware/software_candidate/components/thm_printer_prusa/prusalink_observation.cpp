@@ -106,6 +106,14 @@ bool PrusaLinkOwner::begin(NetworkIdentity id,std::uint64_t s,NetworkTick expiry
     if(model_.begin(next,now)!=pa::AdvisoryResult::accepted){(void)session_.end(id,s,now);terminal_=true;return false;}
     id_=id;printer_=next;expiry_=expiry;return true;
 }
+bool PrusaLinkOwner::restart(NetworkIdentity id,std::uint64_t s,NetworkTick expiry,std::optional<NetworkTick> now) noexcept {
+    if(!sync(now)||expiry<=*now)return false;
+    if(printer_){
+        if(id_!=id||s<=printer_->session)return false;
+        retire(*now);
+    }
+    return begin(id,s,expiry,now);
+}
 SessionResult PrusaLinkOwner::start(SessionToken t,std::size_t size,NetworkTick expiry,std::optional<NetworkTick> now) noexcept {
     return sync(now)&&printer_?session_.start(t,size,expiry,now):SessionResult::refused;
 }

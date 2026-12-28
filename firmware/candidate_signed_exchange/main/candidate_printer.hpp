@@ -63,6 +63,7 @@ public:
     // operation. Numeric loopback only, no credential or printer command.
     [[nodiscard]] bool begin_tls_local(std::uint16_t,std::string_view,std::span<unsigned char const>,
         TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick duration) noexcept;
+    [[nodiscard]] bool restart_periodic(candidate::NetworkIdentity,std::uint64_t,candidate::NetworkTick absolute_deadline) noexcept;
     [[nodiscard]] bool begin_tls_lan(LanTlsEndpoint,std::string_view,std::span<unsigned char const>,
         TlsWallTimePort,LanTlsTrustPort,candidate::SessionToken,candidate::NetworkTick,
         candidate::NetworkTick absolute_limit=0) noexcept;

@@ -153,7 +153,7 @@ class NvsPrinterTrustAuthority final {
     CheckpointAnchor expected_{};
     std::optional<LanTlsTrustOwner> grant_{std::in_place};
     candidate::SessionToken previous_{};
-    bool attempted_{},issued_{},busy_{},finished_{},terminal_{};
+    bool attempted_{},issued_{},busy_{},finished_{},terminal_{},run_complete_{};
     [[nodiscard]] bool current() noexcept {
         if(terminal_||!issued_||grant_->retired()||!anchor_.context||!anchor_.load)return false;
         if(anchor_.load(anchor_.context)!=expected_){terminal_=true;grant_->revoke();return false;}
@@ -193,7 +193,7 @@ public:
     // automatic retry or a replacement session. Failed/abandoned root
     // transports must not call renew; the root remains fail-closed.
     [[nodiscard]] bool renew(candidate::SessionToken token,candidate::NetworkTick duration,bool approval) noexcept {
-        if(busy_||terminal_||!issued_||!finished_||!grant_->retired()||!approval||
+        if(busy_||terminal_||run_complete_||!issued_||!finished_||!grant_->retired()||!approval||
            !duration||duration>5000000||token.lane!=previous_.lane||
            token.network!=previous_.network||token.session!=previous_.session||
            previous_.operation==std::numeric_limits<std::uint64_t>::max()||
@@ -202,7 +202,22 @@ public:
         if(issue_raw(token,duration,true))return true;
         terminal_=true;grant_->revoke();return false;
     }
-    void revoke() noexcept {if(!busy_){attempted_=terminal_=true;finished_=false;grant_->revoke();}}
+    // Root calls only after successful parsed delivery and normal run end.
+    // This cannot be used to renew within the completed run.
+    [[nodiscard]] bool complete_run() noexcept {
+        if(busy_||terminal_||run_complete_||!issued_||!finished_||!grant_->retired())return false;
+        run_complete_=true;return true;
+    }
+    [[nodiscard]] bool restart(candidate::SessionToken token,candidate::NetworkTick duration,bool approval) noexcept {
+        if(busy_||terminal_||!run_complete_||!approval||!duration||duration>5000000||
+           token.lane!=previous_.lane||token.network!=previous_.network||
+           token.session<=previous_.session||token.operation!=1)return false;
+        Busy guard(busy_);run_complete_=false;finished_=false;
+        // A new approved run still requires the exact anchored profile.
+        if(issue_raw(token,duration,true))return true;
+        terminal_=true;grant_->revoke();return false;
+    }
+    void revoke() noexcept {if(!busy_){attempted_=terminal_=true;finished_=run_complete_=false;grant_->revoke();}}
     [[nodiscard]] LanTlsTrustPort port() & noexcept {
         return {this,
             [](void* p,LanTlsAdmission const& r,candidate::NetworkTick now) noexcept {

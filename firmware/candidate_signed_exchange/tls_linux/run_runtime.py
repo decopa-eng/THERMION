@@ -38,7 +38,7 @@ def execute(binary, directory, mode):
         listener.bind((address, 0))
         listener.listen(1)
         listener.settimeout(4)
-        expected_connections = 2 if mode=="moon" else 1
+        expected_connections = 3 if mode=="moon" else 1
         completed = []
         def server_one(index):
             try:
@@ -69,6 +69,8 @@ def execute(binary, directory, mode):
                                     if mode in ("moon","revoked") else b'{"printer":{"state":"PRINTING"},"job":{"progress":50}}')
                             if mode=="moon" and index==1:
                                 body=body.replace(b'"eventtime":1',b'"eventtime":2').replace(b'"progress":0.5',b'"progress":0.75')
+                            if mode=="moon" and index==2:
+                                body=body.replace(b'"eventtime":1',b'"eventtime":3').replace(b'"progress":0.5',b'"progress":0.9')
                             response = (b"HTTP/1.1 200 OK\r\nContent-Length: "+str(len(body)).encode()+
                                         b"\r\nContent-Type: application/json\r\n\r\n"+body)
                             if mode=="trailing":
@@ -106,8 +108,9 @@ def execute(binary, directory, mode):
             print(proc.stderr, end="", file=sys.stderr)
             if proc.returncode or "THERMION_TLS_RUNTIME_CASE "+mode+" flags=" not in proc.stdout:
                 raise RuntimeError("client failed: "+mode)
-            if mode=="moon" and "THERMION_TLS_REPEATED_STATUS PASS" not in proc.stdout:
-                raise RuntimeError("missing second root status observation")
+            if mode=="moon" and ("THERMION_TLS_REPEATED_STATUS PASS" not in proc.stdout or
+                                 "THERMION_TLS_APPROVED_SESSION_RESTART PASS" not in proc.stdout):
+                raise RuntimeError("missing repeated or replacement root observation")
             if mode in ("moon","revoked"):
                 expected_marker = ("THERMION_TLS_NVS_ROOT_ADVISORY PASS" if mode=="moon"
                                    else "THERMION_TLS_NVS_POST_RESPONSE_REVOKE PASS")

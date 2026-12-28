@@ -4763,6 +4763,18 @@ void printer_trust_profile_tests(){
         check(!port.claim(port.context,request,*now2)&&port.claim(port.context,next_request,*now2)&&
               port.check(port.context,next_request,*now2),"printer trust stable port new grant only");
         port.finish(port.context,next_request,true);
+        auto replacement=token;++replacement.session;
+        check(!repeat.restart(replacement,5000000,true)&&repeat.complete_run()&&
+              !repeat.renew(skipped,5000000,true)&&!repeat.restart(token,5000000,true)&&
+              !repeat.restart(replacement,5000000,false)&&repeat.restart(replacement,5000000,true),
+              "printer trust replacement only after approved completed run");
+        const auto next_now=platform_monotonic_tick(),next_deadline=platform_deadline(next_now,1000000);
+        if(!next_deadline)std::abort();
+        const LanTlsAdmission replacement_request{profile.endpoint,replacement,profile.query,profile.name.data(),profile.ca_sha256,*next_deadline};
+        check(!port.claim(port.context,next_request,*next_now)&&port.claim(port.context,replacement_request,*next_now),
+              "printer trust replacement rejects old session");
+        port.finish(port.context,replacement_request,false);
+        check(!repeat.complete_run(),"printer trust failed replacement cannot complete");
         repeat.revoke();
         check(!repeat.renew(skipped,5000000,true),"printer trust explicit revoke prevents renewal");
     }

@@ -32,6 +32,8 @@ public:
     MoonrakerOwner(MoonrakerOwner const&)=delete;
     MoonrakerOwner& operator=(MoonrakerOwner const&)=delete;
     [[nodiscard]] bool begin(NetworkIdentity,std::uint64_t,NetworkTick,std::optional<NetworkTick>) noexcept;
+    // Explicit end of the old observation session, preserving owner replay floors.
+    [[nodiscard]] bool restart(NetworkIdentity,std::uint64_t,NetworkTick,std::optional<NetworkTick>) noexcept;
     [[nodiscard]] SessionResult start(SessionToken,std::size_t,NetworkTick,std::optional<NetworkTick>) noexcept;
     [[nodiscard]] SessionResult fragment(SessionToken,std::size_t,std::span<std::uint8_t const>,bool,std::optional<NetworkTick>) noexcept;
     [[nodiscard]] bool ingest(SessionToken,std::optional<NetworkTick>) noexcept;
