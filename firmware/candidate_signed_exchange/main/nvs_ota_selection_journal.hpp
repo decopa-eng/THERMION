@@ -57,9 +57,26 @@ struct HistoricalOtaSelection {
     if(selection_record(result.receipt,result.completed)!=bytes)return {};
     return result;
 }
+// Historical terminal marker retains the original completed transaction.
+// Not an antirollback anchor or standalone proof of boot history.
+[[nodiscard]] inline std::optional<HistoricalOtaSelection> decode_retired_record(OtaSelectionJournalBytes bytes) noexcept {
+    if(bytes[4]!=3&&bytes[4]!=4)return {};
+    bytes[4]=2;return decode_selection_record(bytes);
+}
+[[nodiscard]] inline bool journal_allows_stage(OtaSelectionJournalBytes const& bytes,
+    candidate::UpdateRequest const& next) noexcept {
+    if(bytes==idle_selection_record())return true;
+    const auto retired=decode_retired_record(bytes);
+    if(!retired)return false;
+    auto const& old=retired->receipt.request;
+    const auto slot=bytes[4]==3?old.image.target:old.rollback.slot;
+    const auto& digest=bytes[4]==3?old.image.digest:old.rollback.digest;
+    return next.rollback.generation>old.rollback.generation&&next.rollback.slot==slot&&
+        next.rollback.digest==digest&&next.image.layout==old.image.layout&&next.image.target!=slot;
+}
 enum class OtaRecoveryPhase : std::uint8_t {
     unavailable,idle,awaiting_new_boot,candidate_pending,candidate_confirmed,
-    candidate_rejected,predecessor_running
+    candidate_rejected,predecessor_running,retired_history
 };
 struct OtaRecoveryView {
     OtaRecoveryPhase phase{OtaRecoveryPhase::unavailable};
@@ -81,6 +98,7 @@ struct OtaRecoveryView {
     using namespace candidate;
     using P=OtaRecoveryPhase;
     if(bytes==idle_selection_record())return {P::idle,false,{}};
+    if(decode_retired_record(bytes))return {P::retired_history,true,{}};
     const auto record=decode_selection_record(bytes);
     if(!record||!maximum_age||!known_digest(policy.trusted_key)||!policy.product||!policy.layout||
        !policy.minimum_security_version||!policy.maximum_image_bytes)return {};
@@ -124,19 +142,20 @@ struct OtaRecoveryView {
 }
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 class NvsOtaSelectionJournal final {
-    std::optional<OtaSelectionJournalBytes> record_{};
+    std::optional<OtaSelectionJournalBytes> record_{},stage_base_{};
     bool attempted_{},completed_{},terminal_{},busy_{};
     [[nodiscard]] static std::optional<OtaSelectionJournalBytes> read_existing() noexcept;
     [[nodiscard]] static ManifestCommit replace(OtaSelectionJournalBytes const&,OtaSelectionJournalBytes const&) noexcept;
 #ifdef ESP_PLATFORM
     friend class SdkBootConfirmation;
-    [[nodiscard]] ManifestCommit retire_confirmed(OtaSelectionJournalBytes const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
+    [[nodiscard]] ManifestCommit retire_confirmed(OtaSelectionJournalBytes const&,bool rolled_back,candidate::Tick not_before,candidate::Tick deadline) noexcept;
 #endif
 public:
     NvsOtaSelectionJournal() noexcept=default;
     NvsOtaSelectionJournal(NvsOtaSelectionJournal const&)=delete;
     NvsOtaSelectionJournal& operator=(NvsOtaSelectionJournal const&)=delete;
     [[nodiscard]] bool idle() noexcept;
+    [[nodiscard]] bool admit_staging(candidate::UpdateRequest const&) noexcept;
     // Read-only historical snapshot, never restores a live ticket.
     [[nodiscard]] std::optional<OtaSelectionJournalBytes> historical(bool local_approval) noexcept;
     [[nodiscard]] ManifestCommit prepare(OtaStagedReceipt const&) noexcept;

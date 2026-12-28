@@ -3745,6 +3745,33 @@ void manifest_writer_tests(){
                   owner.retire(grant,10,true)==BootRetirementResult::refused,
                   "confirmed candidate journal retirement, exact fresh identity and terminal uncertainty");
         }
+        for(unsigned kind=0;kind<5;++kind){
+            struct HistoryFixture {
+                BootConfirmationSample sample;
+                BootIdentity history;
+                unsigned kind{},writes{},reads{};
+            } x{{*record,confirmed_view},{3,BootSlot::b,r.image.digest},kind};
+            x.sample.view.phase=P::predecessor_running;
+            x.sample.view.running=BootIdentity{4,BootSlot::a,r.rollback.digest};
+            x.sample.view.completed_at=1;
+            if(kind==1)x.history.generation=4;
+            if(kind==2)x.history.digest[0]^=1;
+            BootConfirmationOwner owner({&x,[](void* p,Tick) noexcept{
+                return std::optional{static_cast<HistoryFixture*>(p)->sample};
+            },nullptr,[](void*) noexcept -> std::optional<Tick>{return 1;},
+            [](void* p,BootConfirmationSample const&,Tick,Tick) noexcept{
+                ++static_cast<HistoryFixture*>(p)->writes;return ManifestCommit::committed;
+            }});
+            BootRetirementAuthority grant{&x,[](void*,BootConfirmationSample const&,Tick) noexcept{return true;},
+                [](void* p,BootConfirmationSample const&,Tick) noexcept -> std::optional<BootIdentity>{
+                    auto& f=*static_cast<HistoryFixture*>(p);++f.reads;
+                    if(f.kind==4&&f.reads==2)return {};
+                    return f.history;
+                }};
+            if(kind==3)grant.rejected_history=nullptr;
+            check(owner.retire(grant,10,true)==(kind==0?BootRetirementResult::retired:BootRetirementResult::refused)&&
+                  x.writes==(kind==0?1U:0U),"actual intervening rejected candidate history required for rollback retirement");
+        }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
         for(unsigned kind=0;kind<15;++kind){
             struct RollbackFixture {
@@ -3865,7 +3892,7 @@ void selection_journal_tests(){
     const auto decoded=decode_selection_record(*done);
     check(decoded&&decoded->completed&&selection_record(decoded->receipt,true)==done&&
           !decode_selection_record(idle_selection_record()),"exact historical journal round trip");
-    auto malformed=*done;malformed[4]=3;
+    auto malformed=*done;malformed[4]=5;
     check(!decode_selection_record(malformed),"unknown journal state refuses");
     malformed=*done;malformed[12]=0;
     check(!decode_selection_record(malformed),"zero intent identity refuses");
@@ -3906,6 +3933,31 @@ void selection_journal_tests(){
                   "missing, unresolved, drift or uncertain journal refuses");
         }
         check(journal.prepare(receipt)==ManifestCommit::refused&&!store.live,"journal one shot and closes handles");
+        manifest_nvs_test_store=nullptr;
+    }
+}
+void retired_journal_stage_tests(){
+    using namespace thm::qualification;
+    const InstalledManifest m{{7,3,{ImageDigest{3},3,BootSlot::b,4},{2,BootSlot::a,ImageDigest{1}}},{}};
+    const OtaStagedReceipt receipt{{{1,2,3,10},m.manifest.image,m.manifest.rollback},{4},m,5};
+    for(unsigned kind=0;kind<3;++kind){
+        auto retired=*selection_record(receipt,true);retired[4]=kind==0?3:4;
+        ManifestNvsTestStore store;store.journal=true;store.allow_write=true;store.journal_record=retired;
+        manifest_nvs_test_store=&store;
+        NvsOtaSelectionJournal journal;
+        auto next=receipt;
+        next.request.rollback={kind==0?3U:4U,kind==0?BootSlot::b:BootSlot::a,
+            kind==0?m.manifest.image.digest:m.manifest.rollback.digest};
+        next.request.image.target=kind==0?BootSlot::a:BootSlot::b;
+        next.request.image.digest=ImageDigest{8};
+        next.manifest.manifest.image=next.request.image;next.manifest.manifest.rollback=next.request.rollback;
+        auto wrong=next.request;wrong.rollback.generation=2;
+        check(decode_retired_record(retired)&&!decode_selection_record(retired)&&
+              !journal.admit_staging(wrong)&&journal.admit_staging(next.request),
+              "retained history admits only newer matching boot identity");
+        if(kind==2)store.journal_record=idle_selection_record();
+        check(journal.prepare(next)==(kind==2?ManifestCommit::refused:ManifestCommit::committed)&&
+              store.writes==(kind==2?0U:1U),"exact stage base prevents journal drift");
         manifest_nvs_test_store=nullptr;
     }
 }
@@ -4564,6 +4616,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

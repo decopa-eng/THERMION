@@ -105,6 +105,31 @@ BootRollbackResult BootConfirmationOwner::reject(BootRollbackAuthority authority
        !authority.check(authority.context,*after,*tick)||!now())return R::unknown;
     return R::predecessor_selected;
 }
+namespace {
+bool retirement_matches(BootConfirmationSample const& s,Tick began,Tick now) noexcept {
+    if(matches(s,BootValidation::confirmed,began,now))return true;
+    const auto record=decode_selection_record(s.record);
+    auto const& v=s.view;
+    if(!record||!record->completed||!v.journal_completed||!v.running||!v.observed_at||!v.completed_at||
+       v.phase!=OtaRecoveryPhase::predecessor_running||v.sdk_validation!=BootValidation::confirmed||
+       *v.observed_at<began||*v.completed_at<*v.observed_at||*v.completed_at>now)return false;
+    auto const& old=record->receipt.request.rollback;
+    return v.running->generation>old.generation&&v.running->slot==old.slot&&v.running->digest==old.digest;
+}
+std::optional<BootIdentity> retirement_history(BootRetirementAuthority authority,
+    BootConfirmationSample const& s,Tick now) noexcept {
+    if(!authority.check(authority.context,s,now))return {};
+    if(s.view.phase==OtaRecoveryPhase::candidate_confirmed)return s.view.running;
+    if(!authority.rejected_history||!s.view.running)return {};
+    const auto record=decode_selection_record(s.record);
+    const auto history=authority.rejected_history(authority.context,s,now);
+    if(!record||!history)return {};
+    auto const& r=record->receipt.request;
+    if(history->slot!=r.image.target||history->digest!=r.image.digest||
+       history->generation<=r.rollback.generation||history->generation>=s.view.running->generation)return {};
+    return history;
+}
+}
 BootRetirementResult BootConfirmationOwner::retire(BootRetirementAuthority authority,Tick duration,bool approval) noexcept {
     using R=BootRetirementResult;
     if(attempted_||busy_||!approval||!duration||!backend_.context||!backend_.sample||
@@ -121,15 +146,19 @@ BootRetirementResult BootConfirmationOwner::retire(BootRetirementAuthority autho
     const auto began=*floor;
     const auto before=backend_.sample(backend_.context,*deadline);
     auto tick=now();
-    if(!before||!tick||!matches(*before,BootValidation::confirmed,began,*tick)||
-       !authority.check(authority.context,*before,*tick))return R::refused;
+    if(!before||!tick||!retirement_matches(*before,began,*tick))return R::refused;
+    const auto history=retirement_history(authority,*before,*tick);
+    if(!history)return R::refused;
     const auto admitted=now();
     if(!admitted)return R::refused;
     const auto fresh=backend_.sample(backend_.context,*deadline);
     tick=now();
-    if(!fresh||!tick||!matches(*fresh,BootValidation::confirmed,*admitted,*tick)||
-       fresh->record!=before->record||fresh->view.running!=before->view.running)return R::refused;
-    const auto result=backend_.retire(backend_.context,*fresh,*tick,*deadline);
+    if(!fresh||!tick||!retirement_matches(*fresh,*admitted,*tick)||
+       fresh->record!=before->record||fresh->view.running!=before->view.running||
+       fresh->view.phase!=before->view.phase||retirement_history(authority,*fresh,*tick)!=history)return R::refused;
+    const auto final_admission=now();
+    if(!final_admission)return R::refused;
+    const auto result=backend_.retire(backend_.context,*fresh,*final_admission,*deadline);
     if(result==ManifestCommit::refused)return R::refused;
     if(result!=ManifestCommit::committed||!now())return R::unknown;
     return R::retired;
@@ -269,7 +298,7 @@ ManifestCommit SdkBootConfirmation::retire_confirmed(BootConfirmationSample cons
     using R=ManifestCommit;
     const auto start=platform_monotonic_tick();
     if(!start||*start<not_before||*start>=deadline||
-       !matches(s,BootValidation::confirmed,0,not_before)||journal_.historical(true)!=s.record)return R::refused;
+       !retirement_matches(s,0,not_before)||journal_.historical(true)!=s.record)return R::refused;
     const auto record=decode_selection_record(s.record);
     if(!record)return R::refused;
     NvsInstalledManifest installed;
@@ -277,8 +306,18 @@ ManifestCommit SdkBootConfirmation::retire_confirmed(BootConfirmationSample cons
     const auto source=installed.source();
     const auto manifest=source.read(source.context,s.view.running->slot);
     installed.close();
-    if(!manifest||encode_installed_manifest(*manifest)!=encode_installed_manifest(record->receipt.manifest))
-        return R::refused;
+    if(!manifest)return R::refused;
+    const bool rolled_back=s.view.phase==OtaRecoveryPhase::predecessor_running;
+    if(!rolled_back&&encode_installed_manifest(*manifest)!=encode_installed_manifest(record->receipt.manifest))return R::refused;
+    if(rolled_back){
+        auto const& m=manifest->manifest;
+        if(m.image.target!=s.view.running->slot||m.image.digest!=s.view.running->digest||
+           m.product!=policy_.product||m.image.layout!=policy_.layout||
+           m.security_version<policy_.minimum_security_version||m.image.bytes>policy_.maximum_image_bytes||
+           m.rollback.generation>=s.view.running->generation||sodium_init()<0||
+           crypto_sign_verify_detached(manifest->signature.data(),encode_manifest(m).data(),ManifestBytes{}.size(),
+               policy_.trusted_key.data())!=0)return R::refused;
+    }
     const auto* running=esp_ota_get_running_partition();
     esp_ota_img_states_t state{};
     if(!running||esp_ota_get_boot_partition()!=running||esp_ota_get_app_partition_count()!=2||
@@ -288,7 +327,7 @@ ManifestCommit SdkBootConfirmation::retire_confirmed(BootConfirmationSample cons
        esp_ota_get_state_partition(running,&state)!=ESP_OK||state!=ESP_OTA_IMG_VALID)return R::refused;
     const auto tick=platform_monotonic_tick();
     if(!tick||*tick<*start||*tick>=deadline)return R::refused;
-    return journal_.retire_confirmed(s.record,*tick,deadline);
+    return journal_.retire_confirmed(s.record,rolled_back,*tick,deadline);
 }
 BootRetirementResult SdkBootConfirmation::retire(BootRetirementAuthority authority,Tick duration,bool approval) noexcept {
 #if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)

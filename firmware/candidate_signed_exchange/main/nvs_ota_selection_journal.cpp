@@ -40,13 +40,22 @@ bool NvsOtaSelectionJournal::idle() noexcept {
     Busy busy(busy_);
     return read_existing()==idle_selection_record();
 }
+bool NvsOtaSelectionJournal::admit_staging(candidate::UpdateRequest const& r) noexcept {
+    if(busy_||attempted_||terminal_||stage_base_)return false;
+    Busy busy(busy_);
+    const auto base=read_existing();
+    if(!base||!journal_allows_stage(*base,r))return false;
+    stage_base_=base;return true;
+}
 ManifestCommit NvsOtaSelectionJournal::prepare(OtaStagedReceipt const& r) noexcept {
     using R=ManifestCommit;
     if(busy_||attempted_||terminal_)return R::refused;
     Busy busy(busy_);attempted_=true;
     const auto next=selection_record(r,false);
     if(!next)return R::refused;
-    const auto result=replace(idle_selection_record(),*next);
+    const auto base=stage_base_.value_or(idle_selection_record());
+    if(!journal_allows_stage(base,r.request)){terminal_=true;return R::refused;}
+    const auto result=replace(base,*next);
     if(result==R::committed)record_=next;
     else terminal_=true;
     return result;
@@ -70,13 +79,13 @@ bool NvsOtaSelectionJournal::consistent(OtaStagedReceipt const& r) noexcept {
 }
 #ifdef ESP_PLATFORM
 ManifestCommit NvsOtaSelectionJournal::retire_confirmed(OtaSelectionJournalBytes const& expected,
-    candidate::Tick not_before,candidate::Tick deadline) noexcept {
+    bool rolled_back,candidate::Tick not_before,candidate::Tick deadline) noexcept {
     using R=ManifestCommit;
-    if(busy_||attempted_||terminal_)return R::refused;
+    if(busy_||attempted_||terminal_||stage_base_)return R::refused;
     Busy busy(busy_);attempted_=true;terminal_=true;
     const auto record=decode_selection_record(expected);
     if(!record||!record->completed||read_existing()!=expected)return R::refused;
-    const auto idle=idle_selection_record();
+    auto retired=expected;retired[4]=rolled_back?4:3;
     {
         nvs_handle_t h{};
         if(nvs_open_from_partition(partition,space,NVS_READWRITE,&h)!=ESP_OK||!h)return R::refused;
@@ -84,11 +93,11 @@ ManifestCommit NvsOtaSelectionJournal::retire_confirmed(OtaSelectionJournalBytes
         if(read(h)!=expected)return R::refused;
         const auto tick=platform_monotonic_tick();
         if(!tick||*tick<not_before||*tick>=deadline)return R::refused;
-        if(nvs_set_blob(h,key,idle.data(),idle.size())!=ESP_OK||nvs_commit(h)!=ESP_OK||
-           read(h)!=idle)return R::unknown;
+        if(nvs_set_blob(h,key,retired.data(),retired.size())!=ESP_OK||nvs_commit(h)!=ESP_OK||
+           read(h)!=retired)return R::unknown;
         not_before=*tick;
     }
-    if(read_existing()!=idle)return R::unknown;
+    if(read_existing()!=retired)return R::unknown;
     const auto done=platform_monotonic_tick();
     return done&&*done>=not_before&&*done<deadline?R::committed:R::unknown;
 }
@@ -100,10 +109,11 @@ OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBoot
     if(!deadline)return {};
     const auto raw=journal.historical(true);
     if(!raw)return {};
-    if(*raw==idle_selection_record()){
+    if(*raw==idle_selection_record()||decode_retired_record(*raw)){
         if(journal.historical(true)!=raw)return {};
         const auto end=platform_monotonic_tick();
-        return end&&*end>=*start&&*end<*deadline?OtaRecoveryView{OtaRecoveryPhase::idle,false,{}}:OtaRecoveryView{};
+        return end&&*end>=*start&&*end<*deadline?OtaRecoveryView{*raw==idle_selection_record()?
+            OtaRecoveryPhase::idle:OtaRecoveryPhase::retired_history,*raw!=idle_selection_record(),{}}:OtaRecoveryView{};
     }
     const auto record=decode_selection_record(*raw);
     if(!record)return {};

@@ -39,10 +39,15 @@ struct BootRollbackAuthority {
     bool (*check)(void*,BootRollbackSample const&,candidate::Tick) noexcept{};
 };
 // Separate authority attests durable archival of the exact record and
-// qualified current health/config/quiescence. No inferred rollback.
+// qualified current health/config/quiescence. Rollback additionally
+// requires an independent durable record of the actual rejected candidate
+// boot followed by the currently observed predecessor; no inferred rollback.
 struct BootRetirementAuthority {
     void* context{};
     bool (*check)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
+    // Exact historical candidate identity for this archived transaction,
+    // not a guess from the currently running predecessor or SDK flag.
+    std::optional<candidate::BootIdentity> (*rejected_history)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
 };
 enum class BootRetirementResult : std::uint8_t { refused,retired,unknown };
 class BootConfirmationOwner final {

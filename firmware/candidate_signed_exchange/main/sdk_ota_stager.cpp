@@ -21,7 +21,7 @@ SdkOtaStager::SdkOtaStager(ConfiguredUpdateOwner& owner,ImageTrustPolicy policy,
         return source.context&&source.check&&source.check(source.context,r,t,now);
     },[](void*) noexcept{return platform_monotonic_tick();}}){}
 bool SdkOtaStager::begin(UpdateRequest const& r) noexcept {
-    if(target_||handle_||request_||!journal_.idle())return false;
+    if(target_||handle_||request_||!journal_.admit_staging(r))return false;
     const auto* p=sdk_ota_staging_target(layout_,r);
     if(!p)return false;
     target_=p;request_=r;
