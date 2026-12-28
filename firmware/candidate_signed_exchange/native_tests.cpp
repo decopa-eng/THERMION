@@ -3738,7 +3738,7 @@ void manifest_writer_tests(){
                   owner.confirm(grant,10,true)==BootConfirmationResult::refused,
                   "exact pending boot, health admission, readback and one-shot confirmation");
         }
-        for(unsigned kind=0;kind<10;++kind){
+        for(unsigned kind=0;kind<14;++kind){
             struct RetirementFixture {
                 BootConfirmationSample before,after;
                 unsigned kind{},samples{},writes{};
@@ -3753,7 +3753,16 @@ void manifest_writer_tests(){
             BootConfirmationOwner owner({&x,
                 [](void* p,Tick) noexcept -> std::optional<BootConfirmationSample>{
                     auto& f=*static_cast<RetirementFixture*>(p);
-                    return ++f.samples==1?f.before:f.after;
+                    ++f.samples;
+                    if(f.samples==3){
+                        if(f.kind==10)return {};
+                        auto last=f.after;
+                        if(f.kind==11)++last.view.running->generation;
+                        if(f.kind==12)last.record[4]=1;
+                        if(f.kind==13)last.view.observed_at=0;
+                        return last;
+                    }
+                    return f.samples==1?f.before:f.after;
                 },nullptr,[](void* p) noexcept -> std::optional<Tick>{
                     return static_cast<RetirementFixture*>(p)->now;
                 },[](void* p,BootConfirmationSample const&,Tick,Tick) noexcept{
@@ -3771,7 +3780,7 @@ void manifest_writer_tests(){
             const auto result=owner.retire(grant,10,true);
             check(result==(kind==0?BootRetirementResult::retired:
                   (kind==7||kind==8)?BootRetirementResult::unknown:BootRetirementResult::refused)&&
-                  x.writes==((kind==0||kind>=7)?1U:0U)&&
+                  x.writes==((kind==0||(kind>=7&&kind<=9))?1U:0U)&&
                   owner.retire(grant,10,true)==BootRetirementResult::refused,
                   "confirmed candidate journal retirement, exact fresh identity and terminal uncertainty");
         }

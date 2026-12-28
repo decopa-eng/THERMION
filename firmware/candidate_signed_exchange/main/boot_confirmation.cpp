@@ -173,7 +173,15 @@ BootRetirementResult BootConfirmationOwner::retire(BootRetirementAuthority autho
        fresh->view.phase!=before->view.phase||retirement_history(authority,*fresh,*tick)!=history)return R::refused;
     const auto final_admission=now();
     if(!final_admission)return R::refused;
-    const auto result=backend_.retire(backend_.context,*fresh,*final_admission,*deadline);
+    // The last external admission may itself consume time or observe a
+    // changed boot/manifest. Re-measure after it, within the same deadline.
+    // Exclusive maintenance ownership still spans this transaction.
+    const auto final_sample=backend_.sample(backend_.context,*deadline);
+    tick=now();
+    if(!final_sample||!tick||!retirement_matches(*final_sample,*final_admission,*tick)||
+       final_sample->record!=fresh->record||final_sample->view.running!=fresh->view.running||
+       final_sample->view.phase!=fresh->view.phase)return R::refused;
+    const auto result=backend_.retire(backend_.context,*final_sample,*tick,*deadline);
     if(result==ManifestCommit::refused)return R::refused;
     if(result!=ManifestCommit::committed||!now())return R::unknown;
     return R::retired;
