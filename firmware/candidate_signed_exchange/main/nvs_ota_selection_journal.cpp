@@ -112,6 +112,15 @@ OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBoot
     const auto result=reconcile_ota_record(*raw,policy,*after,*measured,*evidence,*now,duration);
     const auto final=platform_monotonic_tick();
     if(!final||*final<*now||*final>=*deadline||journal.historical(true)!=raw)return {};
+    // Signature verification is outside the previous manifest snapshot.
+    // Recheck the exact persisted manifest before publishing the diagnosis.
+    NvsInstalledManifest final_manifest;
+    if(!final_manifest.open_existing(true))return {};
+    const auto final_source=final_manifest.source();
+    const auto persisted=final_source.read(final_source.context,slot);
+    final_manifest.close();
+    if(!persisted||encode_installed_manifest(*persisted)!=encode_installed_manifest(*after)||
+       journal.historical(true)!=raw)return {};
     const auto done=platform_monotonic_tick();
     return done&&*done>=*final&&*done<*deadline?result:OtaRecoveryView{};
 }

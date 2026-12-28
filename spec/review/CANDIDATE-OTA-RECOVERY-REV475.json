@@ -46,5 +46,11 @@
     "input_commit": "0f5a41c72a313d7c2ef042d683d05803a58e4407",
     "finding": "The recovery wrapper initially compared the post-read clock only to the original observation, not the actual completion floor of the verified readback; idle snapshot lacked a second read. Pure classification did not explicitly reject malformed SDK validation enums.",
     "correction": "Expose original verified sample completion floor, reject regressed/expired post-sample clock, recheck idle journal, reject malformed SDK states and add one focused native regression. No timestamp restamping or boot mutation. Corrected exact CI pending."
+  },
+  "final_snapshot_review": {
+    "input_commit": "4c170eb1e29fe4935afedcfb578cd90f1d302e9d",
+    "finding": "Final journal check did not cover the installed manifest after signature verification; a changed manifest could leave a stale recovery diagnosis.",
+    "correction": "Reopen existing manifest read-only, compare canonical bytes with the verified snapshot, recheck journal after closing the manifest handle, and enforce the existing completion deadline.",
+    "validation": "Target SDK compile and existing relevant regression CI pending. This is bounded snapshot consistency, not atomic cross-key exclusion or physical proof."
   }
 }
