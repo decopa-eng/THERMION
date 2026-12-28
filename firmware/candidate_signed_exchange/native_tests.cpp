@@ -4607,6 +4607,57 @@ void wifi_device_key_tests(){
               "device key authority, protected hardware root and failure wipe");
     }
 }
+void bound_sealed_wifi_writer_tests(){
+    using namespace thm::qualification;
+    using R=SealedWifiCommit;
+    struct Fixture{unsigned derives{},grants{},kind{};WifiProfileRecord selected{1,10};};
+    for(unsigned kind=0;kind<4;++kind){
+        Fixture f;f.kind=kind;
+        SealedWifiNvsTestStore store;store.allow_write=true;sealed_wifi_nvs_test_store=&store;
+        const WifiHardwareKeyPort hardware{&f,[](void*) noexcept{return true;},
+            [](void* p,WifiKeyContext const& input,WifiDeviceKey& out) noexcept{
+                auto& x=*static_cast<Fixture*>(p);++x.derives;out.fill(42);
+                return input==wifi_key_context(17)&&x.kind!=2;}};
+        const WifiKeyReleaseAuthority release{&f,[](void* p,std::uint64_t domain,
+            WifiProfileRecord selected,NetworkTick) noexcept{
+                auto& x=*static_cast<Fixture*>(p);
+                return domain==17&&selected==x.selected&&x.kind!=3;}};
+        const SealedWifiWriteAuthority flash{&f,[](void* p,std::uint64_t domain,
+            WifiProfileRecord selected,NetworkTick) noexcept{
+                auto& x=*static_cast<Fixture*>(p);++x.grants;
+                return domain==17&&selected==x.selected&&x.kind!=1;}};
+        const EntropyAuthorityPort entropy{&f,[](void const*) noexcept -> std::uint64_t{return 1;}};
+        WifiDeviceKeyOwner key_owner(17,hardware,release);
+        BoundSealedWifiWriter writer(key_owner.source(),entropy,flash);
+        constexpr std::array<std::uint8_t,2> ssid{'T','H'};
+        constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
+        check(writer.commit({},f.selected,{},ssid,password,5000000,false)==R::refused&&
+              !f.grants&&!f.derives&&!store.opens,"bound writer unapproved inert");
+        const auto result=writer.commit({},f.selected,{},ssid,password,5000000,true);
+        check(result==(kind==0?R::committed:R::refused)&&
+              f.derives==((kind==0||kind==2)?1U:0U)&&store.writes==(kind==0?1U:0U)&&
+              !store.live&&writer.commit({},f.selected,{},ssid,password,5000000,true)==R::refused,
+              "bound writer release and flash authority required, one attempt");
+        if(kind==0){
+            const auto first=store.record;
+            const auto prior=f.selected;f.selected={2,20};
+            auto changed=password;changed[0]='y';
+            BoundSealedWifiWriter update(key_owner.source(),entropy,flash);
+            check(update.commit(prior,f.selected,first,ssid,changed,5000000,true)==R::committed&&
+                  store.writes==2&&store.commits==2&&store.record!=first,
+                  "same hardware key authenticates prior and writes next selected generation");
+            WifiDeviceKey key{};
+            const auto source=key_owner.source();const auto now=platform_monotonic_tick();
+            StationCredentials out{};
+            check(now&&source.resolve(source.context,17,f.selected,*now+1000000,key)&&
+                  !read_sealed_wifi_credentials(17,prior,key,out)&&
+                  read_sealed_wifi_credentials(17,f.selected,key,out)&&out.password[0]=='y',
+                  "old generation denied and new generation readable through same authority");
+            sodium_memzero(key.data(),key.size());sodium_memzero(&out,sizeof(out));
+        }
+        sealed_wifi_nvs_test_store=nullptr;
+    }
+}
 void sealed_wifi_writer_tests(){
     using namespace thm::qualification;
     using R=SealedWifiCommit;
@@ -5272,6 +5323,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

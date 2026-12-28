@@ -81,22 +81,20 @@ struct SealedWifiWriteAuthority {
 // Same-generation credential changes require a new profile generation.
 // Caller supplies immutable trusted key and expected ciphertext, and
 // wipes original credential buffers. No automatic repair or retry.
+class BoundSealedWifiWriter;
 class SealedWifiWriter final {
+    friend class BoundSealedWifiWriter;
     bool attempted_{},busy_{};
-public:
-    SealedWifiWriter() noexcept=default;
-    SealedWifiWriter(SealedWifiWriter const&)=delete;
-    SealedWifiWriter& operator=(SealedWifiWriter const&)=delete;
-    [[nodiscard,gnu::noinline]] SealedWifiCommit commit(std::uint64_t domain,
+    [[nodiscard,gnu::noinline]] SealedWifiCommit commit_until(std::uint64_t domain,
         candidate::WifiProfileRecord prior,candidate::WifiProfileRecord selected,
         SealedWifiCredentialBytes expected,SealedWifiCredentialKey key,
         std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,
         EntropyAuthorityPort entropy,SealedWifiWriteAuthority authority,
-        candidate::NetworkTick duration,bool approval) noexcept {
+        candidate::NetworkTick start,candidate::NetworkTick deadline,bool approval) noexcept {
         using R=SealedWifiCommit;
         struct WipeKey{SealedWifiCredentialKey& key;~WipeKey(){sodium_memzero(key.data(),key.size());}} wipe_key{key};
         if(attempted_||busy_||!approval||!domain||!selected.generation||!selected.profile||
-           !authority.context||!authority.check||!duration||ssid.empty()||ssid.size()>32||
+           !authority.context||!authority.check||start>=deadline||ssid.empty()||ssid.size()>32||
            password.size()<8||password.size()>63||
            std::any_of(ssid.begin(),ssid.end(),[](auto b){return b==0;})||
            std::any_of(password.begin(),password.end(),[](auto b){return b<0x20||b>0x7e;})||
@@ -107,16 +105,14 @@ public:
         struct Wipe{void* p;std::size_t size;~Wipe(){sodium_memzero(p,size);}} wipe_plain{plain.data(),plain.size()};
         plain[0]=static_cast<std::uint8_t>(ssid.size());plain[1]=static_cast<std::uint8_t>(password.size());
         std::copy(ssid.begin(),ssid.end(),plain.begin()+2);std::copy(password.begin(),password.end(),plain.begin()+34);
-        const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
-        if(!deadline)return R::refused;
-        auto floor=*start;
+        auto floor=start;
         auto current=[&]() noexcept {
             const auto now=platform_monotonic_tick();
-            if(!platform_within_deadline(now,floor,*deadline))return false;
+            if(!platform_within_deadline(now,floor,deadline))return false;
             floor=*now;return true;
         };
         auto admitted=[&]() noexcept {
-            return current()&&authority.check(authority.context,domain,selected,*deadline)&&current();
+            return current()&&authority.check(authority.context,domain,selected,deadline)&&current();
         };
         const bool empty=std::all_of(expected.begin(),expected.end(),[](auto b){return b==0;});
         StationCredentials previous{};
@@ -156,6 +152,25 @@ public:
         if(read_sealed_wifi_record()!=next||!admitted()||read_sealed_wifi_record()!=next||!current())return R::unknown;
         return R::committed;
     }
+public:
+    SealedWifiWriter() noexcept=default;
+    SealedWifiWriter(SealedWifiWriter const&)=delete;
+    SealedWifiWriter& operator=(SealedWifiWriter const&)=delete;
+#ifdef THERMION_TEST_NVS
+    // Raw-key qualification seam only; production-facing writer binds
+    // the local key source and original deadline before invoking this core.
+    [[nodiscard]] SealedWifiCommit commit(std::uint64_t domain,
+        candidate::WifiProfileRecord prior,candidate::WifiProfileRecord selected,
+        SealedWifiCredentialBytes expected,SealedWifiCredentialKey key,
+        std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,
+        EntropyAuthorityPort entropy,SealedWifiWriteAuthority authority,
+        candidate::NetworkTick duration,bool approval) noexcept {
+        struct Wipe{SealedWifiCredentialKey& key;~Wipe(){sodium_memzero(key.data(),key.size());}} wipe{key};
+        const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
+        if(!deadline)return SealedWifiCommit::refused;
+        return commit_until(domain,prior,selected,expected,key,ssid,password,entropy,authority,*start,*deadline,approval);
+    }
+#endif
 };
 }
 #endif

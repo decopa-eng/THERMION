@@ -1,5 +1,6 @@
 #pragma once
 #include "candidate_application.hpp"
+#include "sealed_wifi_credentials.hpp"
 #include "platform_clock.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 #include <algorithm>
@@ -80,6 +81,52 @@ public:
         }};
     }
     WifiStoredCredentialSource source() &&=delete;
+};
+// Production-facing composition: local key release and flash admission
+// are independent prerequisites. No raw key or caller-selected domain.
+// All callbacks and the write consume the same original deadline.
+class BoundSealedWifiWriter final {
+    const WifiStoredCredentialSource source_;
+    const EntropyAuthorityPort entropy_;
+    const SealedWifiWriteAuthority authority_;
+    SealedWifiWriter writer_{};
+    bool attempted_{};
+public:
+    BoundSealedWifiWriter(WifiStoredCredentialSource source,EntropyAuthorityPort entropy,
+        SealedWifiWriteAuthority authority) noexcept:source_(source),entropy_(entropy),authority_(authority){}
+    BoundSealedWifiWriter(BoundSealedWifiWriter const&)=delete;
+    BoundSealedWifiWriter& operator=(BoundSealedWifiWriter const&)=delete;
+    [[nodiscard,gnu::noinline]] SealedWifiCommit commit(candidate::WifiProfileRecord prior,
+        candidate::WifiProfileRecord selected,SealedWifiCredentialBytes expected,
+        std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,
+        candidate::NetworkTick duration,bool approval) noexcept {
+        using R=SealedWifiCommit;
+        if(attempted_||!approval||!source_.configured()||!authority_.context||!authority_.check||
+           !selected.generation||!selected.profile||ssid.empty()||ssid.size()>32||
+           password.size()<8||password.size()>63||
+           std::any_of(ssid.begin(),ssid.end(),[](auto b){return b==0;})||
+           std::any_of(password.begin(),password.end(),[](auto b){return b<0x20||b>0x7e;}))return R::refused;
+        attempted_=true;
+        const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
+        if(!deadline)return R::refused;
+        // Copy validated input before invoking external authority callbacks.
+        StationCredentials input{};
+        WifiDeviceKey key{};
+        struct Wipe{void* p;std::size_t size;~Wipe(){sodium_memzero(p,size);}};
+        Wipe wipe_input{&input,sizeof(input)},wipe_key{key.data(),key.size()};
+        input.ssid_size=ssid.size();input.password_size=password.size();
+        std::copy(ssid.begin(),ssid.end(),input.ssid.begin());
+        std::copy(password.begin(),password.end(),input.password.begin());
+        if(!authority_.check(authority_.context,source_.domain,selected,*deadline))return R::refused;
+        const auto before=platform_monotonic_tick();
+        if(!platform_within_deadline(before,*start,*deadline)||
+           !source_.resolve(source_.context,source_.domain,selected,*deadline,key))return R::refused;
+        const auto after=platform_monotonic_tick();
+        if(!platform_within_deadline(after,*before,*deadline))return R::refused;
+        return writer_.commit_until(source_.domain,prior,selected,expected,key,
+            {input.ssid.data(),input.ssid_size},{input.password.data(),input.password_size},
+            entropy_,authority_,*after,*deadline,true);
+    }
 };
 #ifdef ESP_PLATFORM
 // Explicit existing key block; no discovery, eFuse writes or security
