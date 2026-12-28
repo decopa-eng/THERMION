@@ -1263,3 +1263,5 @@ Rev537 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SHARED-N
 Rev536 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-PRINTER-OBSERVED-GATE-LOSS-REV536-VERIFIED.json), exact 33b47824c0a485f99787134ba387d8022e50927a, all six workflows SUCCESS; SDK Linux 9/9, both gate loss markers, native 8730/8730, target 84 units, text +16 B with measured layouts unchanged. Rev537 separate pending. No physical/product/independent admission.
 
 Rev538 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-TRANSPORT-BOUNDARY-REV538.json) complete pre/post shared transport boundary retirement; expand native simultaneous-consumer fixture to first-observer printer and signed transport turns. Exact CI pending; no physical admission.
+
+Rev537 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-SHARED-NETWORK-CONSUMER-RETIREMENT-REV537-VERIFIED.json), exact f8f5e2236a8f88a08f0c5e7b1b16896f54dcefa0, all six workflows SUCCESS; SDK Linux 9/9, native 8754/8754, target 84 units, text +112 B with measured layouts unchanged. Rev538 separately pending. No physical/product/independent admission.
