@@ -20,6 +20,7 @@
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
 #include "sealed_wifi_credentials.hpp"
+#include "nvs_printer_trust.hpp"
 #include "wifi_device_key.hpp"
 #include "station_lifecycle.hpp"
 #include "sdk_station_application.hpp"
@@ -61,6 +62,12 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     if(!port.claim(port.context,request,*now)||!port.check(port.context,request,*now))return 27;
     port.finish(port.context,request);
     if(!trust.retired()||port.claim(port.context,request,*now))return 27;
+    const PrinterTrustProfile disabled{17,0};
+    const auto encoded=encode_printer_trust(disabled);
+    if(decode_printer_trust(encoded)!=disabled||!printer_trust_anchor(disabled))return 27;
+    NvsPrinterTrustAuthority durable(17,{});
+    if(durable.issue(token,1000000,true)||NvsPrinterTrustStore::load(17,{})||
+       NvsPrinterTrustStore::replace(disabled,disabled,{},1000000,false)!=PrinterTrustCommit::refused)return 27;
     std::array<unsigned char,1> invalid_ca{0};
     if(tls.begin(1,"thermion.test",invalid_ca,{1,1},1000000,true)||
        tls.step()!=SdkTlsProgress::refused||

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "revision": 527,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "7b1b574abb851156661be0d564463599ffe4b356",
+  "previous_ci": {
+    "runtime_run": 52331498615,
+    "runtime_cases": "9/9",
+    "native_target_run": 52331498601,
+    "native_checks": 8678,
+    "continuity_runs": [
+      52332282655,
+      52332282634,
+      52332283147,
+      52332282699
+    ]
+  },
+  "change": "Canonical 164-byte public printer trust profile binds deployment, generation, exact durable Wi-Fi profile, peer/source/interface/port, read-only query, certificate name and CA digest. Existing-only NVS namespace thm_local/printer_trust and independent dedicated CheckpointAnchorPort protect exact record integrity and rollback. Explicit anchor-first update, exact readback and unknown outcome on interrupted advancement; no initialization, auto repair, fallback or credentials. Disabled record is durable revocation. Stable single-operation NvsPrinterTrustAuthority issues a new volatile grant only from current anchored enabled record and actual selected NVS Wi-Fi profile; checks independent anchor before claim and each use; no NVS read per TLS record; no stored active grant. Port compatible with existing root injection.",
+  "tests": "One targeted native storage fault-injection group: canonical format, deployment and approval, update/readback, Wi-Fi selection mismatch, fresh one-operation issuance, durable revocation of active grant, old blob replay, disabled restart, tamper/truncation, interrupted anchor-first commit and handle cleanup. Target link references concrete store/authority; existing auto-triggered TLS suite preserves transport behavior. No extra manual suites.",
+  "limitations": [
+    "Exact CI pending. Native NVS calls use fault-injection double; target link only. Independent rollback-resistant anchor and initial disabled record must be provisioned externally; no real hardware anchor or production provisioning supplied. Authority remains one operation per stable instance, no persistent session replay watermark; root owns network identity/lifetime. No real separate printer, physical operation, product or independent acceptance. INT-344-B/C open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

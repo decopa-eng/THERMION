@@ -20,6 +20,7 @@
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
 #include "sealed_wifi_credentials.hpp"
+#include "nvs_printer_trust.hpp"
 #include "wifi_device_key.hpp"
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
@@ -96,6 +97,14 @@ struct SealedWifiNvsTestStore {
     std::optional<thm::qualification::SealedWifiCredentialBytes> pending{};
 };
 SealedWifiNvsTestStore* sealed_wifi_nvs_test_store{};
+struct PrinterTrustNvsTestStore {
+    thm::qualification::PrinterTrustBytes saved{};
+    std::optional<thm::qualification::PrinterTrustBytes> pending{};
+    unsigned ro{},rw{},writes{},commits{},closes{};
+    nvs_handle_t live{};
+    bool missing{},short_read{},fail_commit{},false_ack{};
+};
+PrinterTrustNvsTestStore* printer_trust_nvs_test_store{};
 struct ManifestNvsTestStore {
     std::optional<thm::qualification::InstalledManifestBytes> a{},b{};
     unsigned ro{},rw{},reads{},closes{},writes{};
@@ -111,6 +120,14 @@ struct ManifestNvsTestStore {
 ManifestNvsTestStore* manifest_nvs_test_store{};
 }
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
+    if(std::string_view(name)=="printer_trust"){
+        if(!printer_trust_nvs_test_store||std::string_view(partition)!="thm_local"||!out)return 1;
+        auto& x=*printer_trust_nvs_test_store;
+        if(x.live||x.missing)return 1;
+        if(mode==NVS_READONLY){++x.ro;x.live=10;}
+        else if(mode==NVS_READWRITE){++x.rw;x.live=11;}else return 1;
+        *out=x.live;return ESP_OK;
+    }
     if(std::string_view(name)=="wifi_secret"){
         if(!sealed_wifi_nvs_test_store||std::string_view(partition)!="thm_local"||!out)return 1;
         auto& x=*sealed_wifi_nvs_test_store;++x.opens;
@@ -163,6 +180,11 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     *out=x.live;return ESP_OK;
 }
 void nvs_close(nvs_handle_t handle){
+    if(handle==10||handle==11){
+        auto& x=*printer_trust_nvs_test_store;
+        if(x.live!=handle)std::abort();
+        x.live=0;x.pending.reset();++x.closes;return;
+    }
     if(handle==9){auto& x=*sealed_wifi_nvs_test_store;if(!x.live)std::abort();
         if(x.writable&&x.close_drift&&x.commits)x.record.back()^=1;
         x.live=x.writable=false;x.pending.reset();++x.closes;return;}
@@ -192,6 +214,12 @@ void nvs_close(nvs_handle_t handle){
     ++x.closes;x.live=0;x.pending.reset();
 }
 esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::size_t* size){
+    if(handle==10||handle==11){
+        auto& x=*printer_trust_nvs_test_store;
+        if(x.live!=handle||x.missing||std::string_view(key_name)!="profile"||!out||!size||*size<x.saved.size())return 1;
+        std::copy(x.saved.begin(),x.saved.end(),static_cast<std::uint8_t*>(out));
+        *size=x.saved.size()-(x.short_read?1U:0U);return ESP_OK;
+    }
     if(handle==9){
         auto& x=*sealed_wifi_nvs_test_store;++x.reads;
         if(!x.live||std::string_view(key_name)!="sealed"||!out||!size||*size<x.record.size())return 1;
@@ -246,6 +274,11 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
     *size=x.saved->size();return ESP_OK;
 }
 esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* input,std::size_t size){
+    if(handle==11){
+        auto& x=*printer_trust_nvs_test_store;
+        if(x.live!=handle||std::string_view(key_name)!="profile"||!input||size!=x.saved.size())return 1;
+        ++x.writes;x.pending.emplace();std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
+    }
     if(handle==9){auto& x=*sealed_wifi_nvs_test_store;
         if(!x.live||!x.writable||!input||size!=x.record.size()||std::string_view(key_name)!="sealed")return 1;
         ++x.writes;x.pending.emplace();std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;}
@@ -289,6 +322,13 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
 }
 esp_err_t nvs_commit(nvs_handle_t handle){
+    if(handle==11){
+        auto& x=*printer_trust_nvs_test_store;
+        if(x.live!=handle||!x.pending)return 1;
+        ++x.commits;if(x.fail_commit)return 1;
+        if(!x.false_ack)x.saved=*x.pending;
+        x.pending.reset();return ESP_OK;
+    }
     if(handle==9){auto& x=*sealed_wifi_nvs_test_store;
         if(!x.live||!x.writable||!x.pending)return 1;
         ++x.commits;if(x.fail_commit)return 1;
@@ -4639,6 +4679,92 @@ void wifi_device_key_tests(){
               "device key authority, protected hardware root and failure wipe");
     }
 }
+void printer_trust_profile_tests(){
+    using namespace thm::qualification;
+    using C=PrinterTrustCommit;
+    struct Anchor {
+        std::optional<CheckpointAnchor> value{};
+        unsigned advances{};
+        CheckpointAnchorPort port() noexcept {
+            return {this,[](void* p) noexcept{return static_cast<Anchor*>(p)->value;},
+                [](void* p,CheckpointAnchor const& before,CheckpointAnchor const& after) noexcept {
+                    auto& a=*static_cast<Anchor*>(p);
+                    if(a.value!=before||after.generation!=before.generation+1)return false;
+                    a.value=after;++a.advances;return true;
+                }};
+        }
+    };
+    constexpr PrinterTrustProfile empty{17,0};
+    PrinterTrustProfile profile{17,1,{1,10},{0xc0a80102,0xc0a80103,443,{"st0"}},
+        ReadOnlyQuery::moonraker_status,{"thermion.test"},{},true};
+    profile.ca_sha256[0]=1;
+    auto disabled=empty;disabled.generation=2;
+    const auto bytes=encode_printer_trust(profile);
+    check(bytes.size()==164&&bytes[0]=='T'&&bytes[6]=='1'&&bytes[15]==17&&bytes[23]==1&&
+          bytes[39]==10&&bytes[40]==192&&bytes[43]==2&&bytes[48]==1&&bytes[49]==187&&
+          bytes[50]=='s'&&bytes[67]=='t'&&bytes[131]==1&&bytes[163]==1&&
+          decode_printer_trust(bytes)==profile,"printer trust canonical record");
+    auto malformed=bytes;malformed[163]=2;
+    check(!decode_printer_trust(malformed),"printer trust rejects noncanonical enabled flag");
+    malformed=bytes;malformed[100]=1;
+    check(!decode_printer_trust(malformed),"printer trust rejects noncanonical name padding");
+    PrinterTrustNvsTestStore store;store.saved=encode_printer_trust(empty);
+    printer_trust_nvs_test_store=&store;
+    WifiNvsTestStore wifi;wifi_nvs_test_store=&wifi;
+    Anchor anchor{printer_trust_anchor(empty)};
+    check(NvsPrinterTrustStore::load(17,anchor.port())==empty&&!NvsPrinterTrustStore::load(18,anchor.port()),
+          "printer trust anchored deployment");
+    check(NvsPrinterTrustStore::replace(empty,profile,anchor.port(),1000000,false)==C::refused&&!store.writes,
+          "printer trust explicit provisioning approval");
+    check(NvsPrinterTrustStore::replace(empty,profile,anchor.port(),1000000,true)==C::committed&&
+          anchor.advances==1&&store.writes==1&&store.commits==1&&
+          NvsPrinterTrustStore::load(17,anchor.port())==profile,"printer trust durable provisioning");
+    const SessionToken token{TransportLane::http,{1,1},1,1};
+    {
+        NvsPrinterTrustAuthority wrong_wifi(17,anchor.port());
+        wifi.saved[19]=11;
+        check(!wrong_wifi.issue(token,5000000,true),"printer trust refuses different Wi-Fi profile");
+        wifi.saved[19]=10;
+    }
+    {
+        NvsPrinterTrustAuthority authority(17,anchor.port());
+        auto port=authority.port();
+        check(!authority.issue(token,5000000,false)&&authority.issue(token,5000000,true)&&
+              !authority.issue(token,5000000,true),"printer trust fresh one-operation issuance");
+        const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,1000000);
+        if(!deadline)std::abort();
+        const LanTlsAdmission request{profile.endpoint,token,profile.query,profile.name.data(),profile.ca_sha256,*deadline};
+        check(port.claim(port.context,request,*now)&&port.check(port.context,request,*now)&&
+              !port.claim(port.context,request,*now),"printer trust live anchored grant");
+        check(NvsPrinterTrustStore::replace(profile,disabled,anchor.port(),1000000,true)==C::committed&&
+              !port.check(port.context,request,*now),"printer trust durable revocation invalidates active grant");
+        port.finish(port.context,request);
+        store.saved=bytes;
+        check(!NvsPrinterTrustStore::load(17,anchor.port())&&!port.claim(port.context,request,*now),
+              "printer trust rejects restored stale generation");
+        store.saved=encode_printer_trust(disabled);
+    }
+    {
+        NvsPrinterTrustAuthority restarted(17,anchor.port());
+        check(!restarted.issue(token,5000000,true),"printer trust disabled persists across restart");
+    }
+    store.saved[15]^=1;
+    check(!NvsPrinterTrustStore::load(17,anchor.port()),"printer trust rejects modified record");
+    store.saved=encode_printer_trust(disabled);
+    store.short_read=true;
+    check(!NvsPrinterTrustStore::load(17,anchor.port()),"printer trust rejects truncated record");
+    store.short_read=false;
+    auto next=profile;next.generation=3;
+    store.fail_commit=true;
+    check(NvsPrinterTrustStore::replace(disabled,next,anchor.port(),1000000,true)==C::unknown&&
+          anchor.advances==3&&!NvsPrinterTrustStore::load(17,anchor.port()),
+          "printer trust interrupted anchor-first commit fails closed");
+    check(NvsPrinterTrustStore::replace(disabled,next,anchor.port(),1000000,true)==C::refused,
+          "printer trust no retry from stale predecessor");
+    store.fail_commit=false;
+    check(!store.live&&store.ro+store.rw==store.closes,"printer trust NVS handles closed");
+    printer_trust_nvs_test_store=nullptr;wifi_nvs_test_store=nullptr;
+}
 void bound_sealed_wifi_writer_tests(){
     using namespace thm::qualification;
     using R=SealedWifiCommit;
@@ -5756,6 +5882,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
