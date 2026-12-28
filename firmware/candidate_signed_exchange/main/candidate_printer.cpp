@@ -38,7 +38,7 @@ bool CandidatePrinter::select(NetworkStatusPort network,pa::AdvisoryConfig confi
     }
 }
 bool CandidatePrinter::begin(NetworkIdentity id,std::uint64_t session,NetworkTick duration) noexcept {
-    if(closed_||http_)return false;
+    if(closed_||http_pending())return false;
     const auto now=platform_monotonic_tick();
     if(!now){close();return false;}
     const auto expiry=platform_deadline(now,duration);
@@ -55,7 +55,7 @@ bool CandidatePrinter::begin_at(NetworkIdentity id,std::uint64_t session,Network
     return accepted;
 }
 bool CandidatePrinter::submit(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick duration) noexcept {
-    if(closed_||http_)return false;
+    if(closed_||http_pending())return false;
     const auto now=platform_monotonic_tick();
     if(!now){close();return false;}
     const auto expiry=platform_deadline(now,duration);
@@ -93,7 +93,7 @@ NativeAdvisory CandidatePrinter::view() noexcept {
     // A passive display read can be the first observer of session loss.
     // Do not keep an owned pending socket (or sensitive request) alive
     // until a later transport step when that admission is already gone.
-    if(http_&&(result.network!=session_network_||*now>=http_deadline_)){
+    if(http_pending()&&(result.network!=session_network_||*now>=http_deadline_)){
         close();return {};
     }
     return result;
@@ -108,7 +108,7 @@ bool CandidatePrinter::begin_http_local(std::uint16_t port,SessionToken token,Ne
 }
 bool CandidatePrinter::begin_http_raw(OwnedStream&& stream,std::uint16_t port,SessionToken token,
     NetworkTick duration,std::string_view snapmaker_token) noexcept {
-    if(closed_||http_||token.lane!=TransportLane::http||!token.operation||
+    if(closed_||http_pending()||token.lane!=TransportLane::http||!token.operation||
        !duration||duration>1000000||(port?stream.valid():!stream.valid()))return false;
     std::optional<ReadOnlyQuery> query;
     if(std::holds_alternative<PrusaLinkOwner>(owner_))query=ReadOnlyQuery::prusalink_status;
@@ -120,36 +120,73 @@ bool CandidatePrinter::begin_http_raw(OwnedStream&& stream,std::uint16_t port,Se
     if(snapmaker&&!target.request)return false;
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
     if(!deadline)return false;
-    if(session_&&*now<session_deadline_){
-        if(token.network!=session_network_||token.session!=session_||
-           token.operation<=last_operation_||*deadline>session_deadline_)return false;
-        // A recorded session is not a live lease. Ask the selected owner
-        // at the same tick before transferring a new descriptor.
-        const auto live=std::visit([&](auto& owner) noexcept -> NativeAdvisory {
-            if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return {};
-            else return owner.view(now);
-        },owner_);
-        if(live.network!=token.network)return false;
-    }else if(token.operation!=1||!begin_at(token.network,token.session,*deadline,*now))return false;
-    http_.emplace(network_);http_deadline_=*deadline;
+    if(!prepare_http_session(token,*now,*deadline))return false;
+    auto& http=http_.emplace<PrinterHttpExchange>(network_);http_deadline_=*deadline;
     const bool begun=snapmaker?
-        http_->begin_path(static_cast<OwnedStream&&>(stream),target.request->target(),token,*deadline,now,port):
-        port?http_->begin_local(port,*query,token,*deadline,now):
-        http_->begin(static_cast<OwnedStream&&>(stream),*query,token,*deadline,now);
+        http.begin_path(static_cast<OwnedStream&&>(stream),target.request->target(),token,*deadline,now,port):
+        port?http.begin_local(port,*query,token,*deadline,now):
+        http.begin(static_cast<OwnedStream&&>(stream),*query,token,*deadline,now);
     if(!begun){
         close();return false;
     }
     return true;
 }
+bool CandidatePrinter::prepare_http_session(SessionToken token,NetworkTick now,NetworkTick deadline) noexcept {
+    if(session_&&now<session_deadline_){
+        if(token.network!=session_network_||token.session!=session_||
+           token.operation<=last_operation_||deadline>session_deadline_)return false;
+        // A recorded session is not a live lease.
+        const auto live=std::visit([&](auto& owner) noexcept -> NativeAdvisory {
+            if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return {};
+            else return owner.view(now);
+        },owner_);
+        return live.network==token.network;
+    }
+    return token.operation==1&&begin_at(token.network,token.session,deadline,now);
+}
+#ifdef ESP_PLATFORM
+bool CandidatePrinter::begin_tls_local(std::uint16_t port,std::string_view name,std::span<unsigned char const> ca,
+    TlsWallTimePort wall,SessionToken token,NetworkTick duration) noexcept {
+    if(closed_||http_pending()||!port||name.empty()||name.size()>63||ca.empty()||ca.size()>4096||
+       !wall.context||!wall.read||token.lane!=TransportLane::http||!token.operation||!token.session||
+       !token.network.link||!token.network.address||!duration||duration>1000000)return false;
+    std::optional<ReadOnlyQuery> query;
+    if(std::holds_alternative<PrusaLinkOwner>(owner_))query=ReadOnlyQuery::prusalink_status;
+    if(std::holds_alternative<MoonrakerOwner>(owner_))query=ReadOnlyQuery::moonraker_status;
+    if(!query)return false;
+    // Freeze caller name before the provider's borrowed network callbacks.
+    std::array<char,64> frozen{};
+    for(std::size_t i=0;i<name.size();++i)frozen[i]=name[i];
+    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
+    if(!deadline||!prepare_http_session(token,*now,*deadline))return false;
+    auto& tls=http_.emplace<SdkLocalTls>(network_,wall);http_deadline_=*deadline;
+    if(!tls.begin_status_until(port,{frozen.data(),name.size()},ca,*query,token,*now,*deadline,true)){
+        close();return false;
+    }
+    return true;
+}
+#endif
 PrinterHttpProgress CandidatePrinter::step_http() noexcept {
     using P=PrinterHttpProgress;
-    if(closed_||!http_)return P::refused;
-    const auto progress=http_->step(platform_monotonic_tick());
+    if(closed_||!http_pending())return P::refused;
+    auto progress=P::refused;
+    if(auto* plain=std::get_if<PrinterHttpExchange>(&http_))progress=plain->step(platform_monotonic_tick());
+#ifdef ESP_PLATFORM
+    else if(auto* tls=std::get_if<SdkLocalTls>(&http_)){
+        const auto p=tls->step_status();
+        if(p==SdkTlsQueryProgress::pending)progress=P::pending;
+        else if(p==SdkTlsQueryProgress::delivered)progress=P::delivered;
+    }
+#endif
     if(progress==P::pending)return progress;
     if(progress!=P::delivered){close();return P::refused;}
     const auto received=platform_monotonic_tick();
-    auto payload=http_->take(received);
-    http_.reset();
+    std::optional<SessionPayload> payload;
+    if(auto* plain=std::get_if<PrinterHttpExchange>(&http_))payload=plain->take(received);
+#ifdef ESP_PLATFORM
+    else if(auto* tls=std::get_if<SdkLocalTls>(&http_))payload=tls->take_query();
+#endif
+    http_.emplace<std::monostate>();
     const auto now=platform_monotonic_tick();
     if(!payload||!received||!platform_within_deadline(now,*received,http_deadline_)||
        !submit_at(payload->token,{payload->bytes.data(),payload->size},http_deadline_,*now)){
@@ -158,10 +195,10 @@ PrinterHttpProgress CandidatePrinter::step_http() noexcept {
     return P::delivered;
 }
 void CandidatePrinter::cancel_http() noexcept {
-    if(http_)close();
+    if(http_pending())close();
 }
 void CandidatePrinter::close() noexcept {
-    http_.reset();closed_=true;
+    http_.emplace<std::monostate>();closed_=true;
     session_network_={};session_=last_operation_=session_deadline_=0;
     owner_.emplace<std::monostate>();
 }

@@ -32,7 +32,7 @@ void SdkLocalTls::retire() noexcept {
     attempted_=true;verified_=false;
     if(tls_){auto* old=tls_;tls_=nullptr;(void)esp_tls_conn_destroy(old);}
     config_={};name_.fill(0);identity_={};last_=deadline_=0;last_wall_=0;port_=0;
-    response_={};request_.fill(0);request_size_=sent_=0;query_started_=query_complete_=false;
+    response_={};request_.fill(0);request_size_=sent_=0;query_started_=query_complete_=status_started_=false;
 }
 void SdkLocalTls::close() noexcept {if(!busy_)retire();}
 bool SdkLocalTls::live() noexcept {
@@ -52,17 +52,20 @@ bool SdkLocalTls::live() noexcept {
 }
 bool SdkLocalTls::begin(std::uint16_t port,std::string_view name,
     std::span<unsigned char const> ca,NetworkIdentity identity,NetworkTick duration,bool approval) noexcept {
+    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
+    return deadline&&begin_until(port,name,ca,identity,*now,*deadline,approval);
+}
+bool SdkLocalTls::begin_until(std::uint16_t port,std::string_view name,
+    std::span<unsigned char const> ca,NetworkIdentity identity,NetworkTick start,NetworkTick deadline,bool approval) noexcept {
     if(busy_||attempted_)return false;
     Busy guard(busy_);
     if(!approval||!port||!valid_name(name)||ca.empty()||ca.size()>4096||
-       !identity.link||!identity.address||!duration||duration>1000000)return false;
+       !identity.link||!identity.address||deadline<=start||deadline-start>1000000)return false;
     attempted_=true;
     // Snapshot name before any borrowed callback. The CA is caller-owned
     // immutable DER, not a mutable network-supplied certificate.
     std::copy(name.begin(),name.end(),name_.begin());port_=port;identity_=identity;
-    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
-    if(!deadline){retire();return false;}
-    last_=*now;deadline_=*deadline;
+    last_=start;deadline_=deadline;
     if(!live()){retire();return false;}
     config_.cacert_buf=ca.data();config_.cacert_bytes=static_cast<unsigned int>(ca.size());
     config_.common_name=name_.data();config_.skip_common_name=false;
@@ -122,7 +125,8 @@ bool SdkLocalTls::begin_query(ReadOnlyQuery query,SessionToken token) noexcept {
     if(busy_||!tls_||!verified_||query_started_)return false;
     Busy guard(busy_);
     const auto path=read_only_query_path(query);
-    if(path.empty()||token.lane!=TransportLane::http||token.network!=identity_||
+    if((status_started_&&(query!=status_query_||token!=response_.token))||
+       path.empty()||token.lane!=TransportLane::http||token.network!=identity_||
        !token.session||!token.operation)return false;
     if(!live()){retire();return false;}
     auto append=[&](std::string_view part) noexcept {
@@ -170,6 +174,24 @@ SdkTlsQueryProgress SdkLocalTls::step_query() noexcept {
     }
     if(n<=0||static_cast<std::size_t>(n)>room){retire();return P::refused;}
     response_.size+=static_cast<std::size_t>(n);return P::pending;
+}
+bool SdkLocalTls::begin_status_until(std::uint16_t port,std::string_view name,std::span<unsigned char const> ca,
+    ReadOnlyQuery query,SessionToken token,NetworkTick start,NetworkTick deadline,bool approval) noexcept {
+    if(read_only_query_path(query).empty()||token.lane!=TransportLane::http||!token.session||!token.operation)
+        return false;
+    if(!begin_until(port,name,ca,token.network,start,deadline,approval))return false;
+    status_query_=query;response_.token=token;status_started_=true;return true;
+}
+SdkTlsQueryProgress SdkLocalTls::step_status() noexcept {
+    using P=SdkTlsQueryProgress;
+    if(busy_||!status_started_)return P::refused;
+    if(query_started_)return step_query();
+    const auto progress=step();
+    if(progress==SdkTlsProgress::pending)return P::pending;
+    if(progress!=SdkTlsProgress::verified||!begin_query(status_query_,response_.token)){
+        close();return P::refused;
+    }
+    return P::pending;
 }
 std::optional<SessionPayload> SdkLocalTls::take_query() noexcept {
     if(busy_||!tls_||!query_complete_)return {};

@@ -40,7 +40,10 @@ class SdkLocalTls final {
     candidate::SessionPayload response_{};
     std::array<char,224> request_{};
     std::size_t request_size_{},sent_{};
-    bool attempted_{},verified_{},busy_{},query_started_{},query_complete_{};
+    bool attempted_{},verified_{},busy_{},query_started_{},query_complete_{},status_started_{};
+    candidate::ReadOnlyQuery status_query_{};
+    [[nodiscard]] bool begin_until(std::uint16_t,std::string_view,std::span<unsigned char const>,
+        candidate::NetworkIdentity,candidate::NetworkTick start,candidate::NetworkTick deadline,bool) noexcept;
     [[nodiscard]] bool live() noexcept;
     void retire() noexcept;
 public:
@@ -56,6 +59,12 @@ public:
     [[nodiscard]] bool begin_query(candidate::ReadOnlyQuery,candidate::SessionToken) noexcept;
     [[nodiscard]] SdkTlsQueryProgress step_query() noexcept;
     [[nodiscard]] std::optional<candidate::SessionPayload> take_query() noexcept;
+    // Combined handshake and fixed status operation, sharing caller's
+    // original monotonic deadline. No renewed time budget after handshake.
+    [[nodiscard]] bool begin_status_until(std::uint16_t,std::string_view,std::span<unsigned char const>,
+        candidate::ReadOnlyQuery,candidate::SessionToken,candidate::NetworkTick start,
+        candidate::NetworkTick deadline,bool local_approval) noexcept;
+    [[nodiscard]] SdkTlsQueryProgress step_status() noexcept;
     // Numeric SDK certificate failure flags only; no peer or secret data.
     [[nodiscard]] std::uint32_t certificate_failure_flags() const noexcept{return certificate_flags_;}
     void close() noexcept;

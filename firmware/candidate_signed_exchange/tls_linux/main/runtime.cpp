@@ -1,6 +1,8 @@
 #include "sdk_local_tls.hpp"
 #include "mbedtls/x509.h"
 #include "thm/http_response_reader.hpp"
+#include "thm/prusalink_observation.hpp"
+#include "thm/moonraker_observation.hpp"
 #include <array>
 #include <cstdio>
 #include <cstdlib>
@@ -41,7 +43,8 @@ extern "C" void app_main(){
         if(!static_cast<Witness*>(context)->time)return {};
         return std::time(nullptr);
     }};
-    const bool query=std::strcmp(mode,"query")==0;
+    const bool moon=std::strcmp(mode,"moon")==0;
+    const bool query=std::strcmp(mode,"query")==0||moon;
     const bool abrupt=std::strcmp(mode,"abrupt")==0;
     const bool trailing=std::strcmp(mode,"trailing")==0;
     const bool good=std::strcmp(mode,"valid")==0;
@@ -59,42 +62,63 @@ extern "C" void app_main(){
            unavailable.step()!=P::refused)fail("missing wall time");
         w.time=true;
     }
-    SdkLocalTls tls(network,wall);
-    if(!tls.begin(static_cast<std::uint16_t>(port),wrong_name?"wrong.test":"thermion.test",
-                  {ca.data(),size},identity,1000000,true))fail("begin");
     constexpr SessionToken token{TransportLane::http,identity,1,1};
+    const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000);
+    if(!deadline)fail("clock");
+    const auto selected=moon||trailing?ReadOnlyQuery::moonraker_status:ReadOnlyQuery::prusalink_status;
+    SdkLocalTls tls(network,wall);
+    const bool combined=query||abrupt||trailing;
+    if(combined){
+        if(!tls.begin_status_until(static_cast<std::uint16_t>(port),"thermion.test",{ca.data(),size},
+                                   selected,token,*start,*deadline,true))fail("combined begin");
+    }else if(!tls.begin(static_cast<std::uint16_t>(port),wrong_name?"wrong.test":"thermion.test",
+                  {ca.data(),size},identity,1000000,true))fail("begin");
     if(tls.begin_query(ReadOnlyQuery::prusalink_status,token)||tls.take_query())fail("unverified query");
     auto result=P::pending;
     // Owner deadline is authoritative; the outer bound only prevents a
     // broken test harness spinning forever if the owner fails to retire.
-    for(unsigned i=0;i<2000&&result==P::pending;++i){
+    for(unsigned i=0;!combined&&i<2000&&result==P::pending;++i){
         result=tls.step();
         if(result==P::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
     }
     const auto flags=tls.certificate_failure_flags();
     if(transport){
         using Q=SdkTlsQueryProgress;
-        if(result!=P::verified||flags)fail("valid handshake");
-        auto wrong=token;wrong.network={2,1};
-        const auto selected=trailing?ReadOnlyQuery::moonraker_status:ReadOnlyQuery::prusalink_status;
-        if(tls.begin_query(selected,wrong)||tls.begin_query(static_cast<ReadOnlyQuery>(255),token)||
-           !tls.begin_query(selected,token)||tls.begin_query(selected,token)||tls.take_query())fail("query admission");
         if(good){
+            if(result!=P::verified||flags)fail("valid handshake");
+            auto wrong=token;wrong.network={2,1};
+            if(tls.begin_query(selected,wrong)||tls.begin_query(static_cast<ReadOnlyQuery>(255),token)||
+               !tls.begin_query(selected,token)||tls.begin_query(selected,token)||tls.take_query())fail("query admission");
             w.network=false;
             if(tls.step_query()!=Q::refused)fail("network loss before data");
         }else{
             auto progress=Q::pending;
             for(unsigned i=0;i<2000&&progress==Q::pending;++i){
-                progress=tls.step_query();
+                progress=tls.step_status();
                 if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
             }
             const auto response=tls.take_query();
             if(query){
                 if(progress!=Q::delivered||!response||response->token!=token)fail("encrypted delivery");
-                const auto parsed=parse_http_response(*response);
-                constexpr std::string_view expected=R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
-                if(!parsed||std::string_view(reinterpret_cast<char const*>(parsed->body.data()),parsed->size)!=expected)
-                    fail("exact response");
+                const pa::AdvisoryConfig cfg{{moon?pa::PrinterProvider::klipper:pa::PrinterProvider::prusa,11,22},
+                                             true,true,false,1000000,0,0};
+                // Feed the same production provider session/decoder sequence
+                // used by CandidatePrinter. No alternate parser or model.
+                const auto now=platform_monotonic_tick();
+                if(!now||*now>=*deadline)fail("provider deadline");
+                auto deliver=[&](auto& owner){
+                    if(!owner.begin(identity,1,*deadline,*now)||
+                       owner.start(token,response->size,*deadline,*now)!=SessionResult::accepted||
+                       owner.fragment(token,0,{response->bytes.data(),response->size},true,*now)!=SessionResult::complete||
+                       !owner.ingest(token,*now)||owner.notify(token,true,*now)!=SessionResult::notified)fail("provider delivery");
+                    const auto view=owner.view(now);
+                    if(view.network!=identity||!view.observation.activity||view.observation.activity->value!=pa::PrinterActivity::printing||
+                       !view.observation.progress_permille||view.observation.progress_permille->value!=500||
+                       view.observation.chamber_milli_c)fail("provider observation");
+                };
+                if(moon){MoonrakerOwner owner(network,cfg);deliver(owner);}
+                else {PrusaLinkOwner owner(network,cfg);deliver(owner);}
+                std::printf("THERMION_TLS_ADVISORY %s PASS\n",moon?"moonraker":"prusalink");
             }else if(progress!=Q::refused||response)fail("invalid TLS response delivered");
         }
     }else if(result!=P::refused||(flags&required)!=required){

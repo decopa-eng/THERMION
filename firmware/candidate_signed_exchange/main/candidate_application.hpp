@@ -201,6 +201,12 @@ public:
     // persistence or automatic retry. One deadline covers connect and reply.
     [[nodiscard]] bool begin_local_printer_http(std::uint16_t,candidate::SessionToken,
         candidate::NetworkTick duration,bool local_approval,std::string_view snapmaker_token={}) noexcept;
+#ifdef ESP_PLATFORM
+    // Approved local TLS status operation. CA bytes are immutable and
+    // wall-time witness is borrowed for the pending operation lifetime.
+    [[nodiscard]] bool begin_local_printer_tls(std::uint16_t,std::string_view,std::span<unsigned char const>,
+        TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick duration,bool local_approval) noexcept;
+#endif
     [[nodiscard]] PrinterHttpProgress step_printer_http() noexcept;
     // Explicit local inspection of a complete immutable candidate. A pass
     // confirms only the signed bytes against the construction-time policy;

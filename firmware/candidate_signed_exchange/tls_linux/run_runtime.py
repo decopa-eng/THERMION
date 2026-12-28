@@ -31,7 +31,7 @@ def execute(binary, directory, mode):
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.minimum_version = ctx.maximum_version = ssl.TLSVersion.TLSv1_2
     ctx.load_cert_chain(directory/(cert+".pem"), directory/(cert+".key"))
-    query_mode = mode in ("query", "abrupt", "trailing")
+    query_mode = mode in ("query", "abrupt", "trailing", "moon")
     state = {"accepted": False, "handshake": False, "data": False, "exact": False, "sent": False}
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -55,14 +55,15 @@ def execute(binary, directory, mode):
                                     break
                                 data += part
                             path = (b"/printer/objects/query?webhooks=state&print_stats=state&virtual_sdcard=progress"
-                                    if mode=="trailing" else b"/api/v1/status")
+                                    if mode in ("trailing","moon") else b"/api/v1/status")
                             expected = (b"GET "+path+b" HTTP/1.1\r\nHost: thermion.test:"+
                                         str(listener.getsockname()[1]).encode()+
                                         b"\r\nAccept: application/json\r\nConnection: close\r\n\r\n")
                             state["exact"] = data == expected
                             if not state["exact"]:
                                 return
-                            body = b'{"printer":{"state":"PRINTING"},"job":{"progress":50}}'
+                            body = (b'{"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}}'
+                                    if mode=="moon" else b'{"printer":{"state":"PRINTING"},"job":{"progress":50}}')
                             response = (b"HTTP/1.1 200 OK\r\nContent-Length: "+str(len(body)).encode()+
                                         b"\r\nContent-Type: application/json\r\n\r\n"+body)
                             if mode=="trailing":
@@ -130,8 +131,8 @@ subjectAltName=DNS:thermion.test
         now=dt.datetime.now(dt.timezone.utc)
         issue(directory,"valid",now-dt.timedelta(hours=1),now+dt.timedelta(days=1))
         issue(directory,"expired",now-dt.timedelta(days=2),now-dt.timedelta(days=1))
-        for mode in ("valid","ca","name","expired","query","abrupt","trailing"):
+        for mode in ("valid","ca","name","expired","query","abrupt","trailing","moon"):
             execute(binary,directory,mode)
-    print("THERMION_SDK_TLS_RUNTIME 7/7")
+    print("THERMION_SDK_TLS_RUNTIME 8/8")
 if __name__=="__main__":
     main()

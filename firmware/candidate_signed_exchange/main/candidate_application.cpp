@@ -244,6 +244,14 @@ bool CandidateApplication::begin_local_printer_http(std::uint16_t port,SessionTo
     Busy busy(busy_);
     return network_allowed()&&printer_.begin_http_local(port,token,duration,snapmaker_token);
 }
+#ifdef ESP_PLATFORM
+bool CandidateApplication::begin_local_printer_tls(std::uint16_t port,std::string_view name,
+    std::span<unsigned char const> ca,TlsWallTimePort wall,SessionToken token,NetworkTick duration,bool approval) noexcept {
+    if(busy_||closed_||!approval)return false;
+    Busy busy(busy_);
+    return network_allowed()&&printer_.begin_tls_local(port,name,ca,wall,token,duration);
+}
+#endif
 PrinterHttpProgress CandidateApplication::step_printer_http() noexcept {
     if(busy_||closed_)return PrinterHttpProgress::refused;
     Busy busy(busy_);

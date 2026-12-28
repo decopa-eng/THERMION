@@ -158,6 +158,10 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
        service.begin_printer_http(OwnedStream{}, {TransportLane::http,{1,1},1,1},5,"invalid")||
        service.begin_local_printer_http(0,{TransportLane::http,{1,1},1,1},5,true)||
        service.begin_local_printer_http(1,{TransportLane::http,{1,1},1,1},5,true,"invalid")||
+#ifdef ESP_PLATFORM
+       service.begin_local_printer_tls(1,"thermion.test",std::span<unsigned char const>{},{},
+          {TransportLane::http,{1,1},1,1},5,true)||
+#endif
        service.step_printer_http()!=PrinterHttpProgress::refused||
        service.printer_view().network||service.inspect_update({},true))return 25;
     const auto preflight=service.maintenance_preflight({},true);
@@ -368,12 +372,14 @@ static const std::uint32_t thm_layout_evidence[]{
 // This section is extracted from the object, never retained in the image.
 [[gnu::used,gnu::section(".thm_printer_layout")]]
 static const std::uint32_t thm_printer_layout[]{
-    0x54484d50U,1U,
+    0x54484d50U,2U,
     thm::qualification::PrinterHttpExchange::transport_storage_bytes,
     thm::qualification::PrinterHttpExchange::previous_transport_storage_bytes,
     sizeof(thm::qualification::PrinterHttpExchange),
     sizeof(thm::qualification::CandidatePrinter),
-    sizeof(thm::qualification::CandidateApplication)
+    sizeof(thm::qualification::CandidateApplication),
+    sizeof(thm::qualification::SdkLocalTls),
+    thm::qualification::CandidatePrinter::http_storage_bytes
 };
 extern "C" void app_main(){if(exchange_fixture()!=0)std::abort();}
 #endif

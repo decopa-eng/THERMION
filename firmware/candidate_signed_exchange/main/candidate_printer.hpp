@@ -5,6 +5,7 @@
 #include "thm/snapmaker_status_observation.hpp"
 #include <variant>
 #include "printer_http_exchange.hpp"
+#include "sdk_local_tls.hpp"
 namespace thm::qualification {
 // One selected read-only provider per application lifetime. In-place
 // variant storage: no simultaneous provider objects, heap or fallback.
@@ -14,7 +15,15 @@ class CandidatePrinter final {
     std::variant<std::monostate,candidate::BambuReportOwner,candidate::MoonrakerOwner,
         candidate::PrusaLinkOwner,candidate::SnapmakerStatusOwner> owner_{};
     candidate::NetworkStatusPort network_{};
-    std::optional<PrinterHttpExchange> http_{};
+    using HttpTransport=std::variant<std::monostate,PrinterHttpExchange
+#ifdef ESP_PLATFORM
+        ,SdkLocalTls
+#endif
+        >;
+    HttpTransport http_{};
+    [[nodiscard]] bool http_pending() const noexcept{return http_.index()!=0;}
+    [[nodiscard]] bool prepare_http_session(candidate::SessionToken,candidate::NetworkTick now,
+        candidate::NetworkTick deadline) noexcept;
     candidate::NetworkTick http_deadline_{};
     candidate::NetworkIdentity session_network_{};
     std::uint64_t session_{},last_operation_{};
@@ -44,6 +53,13 @@ public:
         std::string_view snapmaker_token={}) noexcept;
     [[nodiscard]] bool begin_http_local(std::uint16_t,candidate::SessionToken,candidate::NetworkTick,
         std::string_view snapmaker_token={}) noexcept;
+#ifdef ESP_PLATFORM
+    // Immutable CA and trusted wall-time witness outlive the pending
+    // operation. Numeric loopback only, no credential or printer command.
+    [[nodiscard]] bool begin_tls_local(std::uint16_t,std::string_view,std::span<unsigned char const>,
+        TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick duration) noexcept;
+    static constexpr std::size_t http_storage_bytes=sizeof(HttpTransport);
+#endif
     [[nodiscard]] PrinterHttpProgress step_http() noexcept;
     void cancel_http() noexcept;
     void close() noexcept;
