@@ -12,4 +12,10 @@ namespace thm::qualification {
     if(!now||!duration||duration>std::numeric_limits<candidate::NetworkTick>::max()-*now)return {};
     return *now+duration;
 }
+// A callback or SDK boundary may consume the remaining transaction budget.
+// Preserve the original deadline and reject a missing/backward fresh clock.
+[[nodiscard]] constexpr bool platform_within_deadline(std::optional<candidate::NetworkTick> now,
+    candidate::NetworkTick floor,candidate::NetworkTick deadline) noexcept {
+    return now&&*now>=floor&&*now<deadline;
+}
 }

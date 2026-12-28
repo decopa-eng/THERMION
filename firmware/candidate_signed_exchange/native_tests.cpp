@@ -95,7 +95,7 @@ struct ManifestNvsTestStore {
     std::optional<thm::qualification::InstalledManifestBytes> pending{};
     bool pending_b{};
     unsigned commits{};
-    bool journal{},journal_close_drift{},archive{};
+    bool journal{},journal_close_drift{},archive{},manifest_close_drift{},manifest_prior_drift{},manifest_reopen_missing{};
     std::optional<thm::qualification::OtaArchiveProof> archive_proof{},archive_pending{};
     std::optional<thm::qualification::OtaSelectionJournalBytes> journal_record{},journal_pending{};
 };
@@ -105,7 +105,7 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.archive?"ota_archive":x.journal?"ota_select":"boot_manifest")||x.live||!out||x.missing)return 1;
-        if(mode==NVS_READONLY){++x.ro;*out=x.live=7;return ESP_OK;}
+        if(mode==NVS_READONLY){++x.ro;if(x.manifest_reopen_missing&&x.ro>1)return 1;*out=x.live=7;return ESP_OK;}
         ++x.rw;if(!x.allow_write)return 1;
         if(x.drift&&x.a)(*x.a)[0]^=1;
         if(x.drift&&x.journal_record)(*x.journal_record)[0]^=1;
@@ -142,6 +142,8 @@ void nvs_close(nvs_handle_t handle){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
+        if(handle==8&&x.manifest_close_drift&&x.b)(*x.b)[0]^=1;
+        if(handle==8&&x.manifest_prior_drift&&x.a)(*x.a)[0]^=1;
         if(handle==8&&x.journal_close_drift&&x.journal_record&&x.commits)(*x.journal_record)[0]^=1;
         if(handle==8&&x.journal_close_drift&&x.archive_proof&&x.commits)(*x.archive_proof)[0]^=1;
         ++x.closes;x.live=0;x.pending.reset();x.journal_pending.reset();x.archive_pending.reset();return;
@@ -4244,7 +4246,9 @@ void manifest_writer_tests(){
         check(unresolved.phase==P::predecessor_running&&!unresolved.journal_completed,
               "pending record remains historical unresolved even with valid predecessor");
     }
-    for(unsigned kind=0;kind<8;++kind){
+    static_assert(platform_within_deadline(4,4,5)&&!platform_within_deadline(3,4,5)&&
+        !platform_within_deadline(5,4,5)&&!platform_within_deadline({},4,5));
+    for(unsigned kind=0;kind<12;++kind){
         ManifestNvsTestStore store;store.allow_write=true;store.a=old;
         auto input=next;
         if(kind==1)input.signature[0]^=1;
@@ -4254,16 +4258,20 @@ void manifest_writer_tests(){
         if(kind==5)store.false_ack=true;
         if(kind==6)store.b=desired;
         if(kind==7)store.short_read=true;
+        if(kind==8)store.manifest_close_drift=true;
+        if(kind==9)store.manifest_prior_drift=true;
+        if(kind==10)store.manifest_reopen_missing=true;
+        if(kind==11){store.b=desired;store.manifest_close_drift=true;}
         manifest_nvs_test_store=&store;
         NvsManifestWriter writer(policy);
         const auto outcome=writer.commit(r,input);
         const auto expected=(kind==0||kind==6)?ManifestCommit::committed:
-            (kind==4||kind==5)?ManifestCommit::unknown:ManifestCommit::refused;
+            (kind==4||kind==5||(kind>=8&&kind<=10))?ManifestCommit::unknown:ManifestCommit::refused;
         check(outcome==expected&&!store.live&&
               writer.commit(r,next)==ManifestCommit::refused&&
-              store.writes==((kind==0||kind==4||kind==5)?1U:0U)&&
-              ((kind==2||kind==3)||store.a==old)&&
-              ((expected!=ManifestCommit::committed)||store.b==desired),
+              store.writes==((kind==0||kind==4||kind==5||(kind>=8&&kind<=10))?1U:0U)&&
+              ((kind==2||kind==3||kind==9)||store.a==old)&&
+              ((expected!=ManifestCommit::committed)||(store.b==desired&&store.ro==2)),
               "existing manifest writer exact inactive record, commit/readback and no retry");
         manifest_nvs_test_store=nullptr;
     }

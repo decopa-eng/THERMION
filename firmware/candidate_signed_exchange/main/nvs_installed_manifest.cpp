@@ -50,13 +50,22 @@ ManifestCommit NvsManifestWriter::commit(UpdateRequest const& r,InstalledManifes
     // exact observed bytes are used for the exclusive compare-before-write.
     nvs_handle_t rw{};
     if(nvs_open_from_partition(partition,space,NVS_READWRITE,&rw)!=ESP_OK||!rw)return R::refused;
-    struct Close {nvs_handle_t h;~Close(){nvs_close(h);}} close{rw};
+    struct Close {nvs_handle_t h;~Close(){if(h)nvs_close(h);}} close{rw};
     if(snapshot(rw,r.rollback.slot)!=running||snapshot(rw,r.image.target)!=target)return R::refused;
-    if(target.bytes==encoded)return R::committed;
-    if(nvs_set_blob(rw,slot_key(r.image.target),encoded.data(),encoded.size())!=ESP_OK||
-       nvs_commit(rw)!=ESP_OK)return R::unknown;
-    return snapshot(rw,r.image.target)==Snapshot{true,encoded}&&
-        snapshot(rw,r.rollback.slot)==running?R::committed:R::unknown;
+    const bool needs_write=target.bytes!=encoded;
+    const auto failure=needs_write?R::unknown:R::refused;
+    if(needs_write&&(nvs_set_blob(rw,slot_key(r.image.target),encoded.data(),encoded.size())!=ESP_OK||
+       nvs_commit(rw)!=ESP_OK))return R::unknown;
+    const Snapshot desired{true,encoded};
+    if(snapshot(rw,r.image.target)!=desired||snapshot(rw,r.rollback.slot)!=running)return failure;
+    // Reopen even on the idempotent path. No staging receipt may be
+    // published on a cached or changed running/inactive manifest pair.
+    nvs_close(rw);close.h=0;
+    ro=0;
+    if(nvs_open_from_partition(partition,space,NVS_READONLY,&ro)!=ESP_OK||!ro)return failure;
+    close.h=ro;
+    return snapshot(ro,r.image.target)==desired&&snapshot(ro,r.rollback.slot)==running?
+        R::committed:failure;
 }
 NvsInstalledManifest::~NvsInstalledManifest(){close();}
 bool NvsInstalledManifest::open_existing(bool approval) noexcept {

@@ -23,7 +23,9 @@ Phase SdkStationLifecycle::request_start(NetworkTick duration,bool exclusive,boo
     if(!deadline||!exclusive||!initial_clean||!loss_accounted){retire();return Phase::failed;}
     (void)events_->port().current(now);
     if(events_->start_evidence()!=StationStartEvidence::fresh){retire();return Phase::failed;}
-    const auto phase=start_.request(*now,*deadline,exclusive,initial_clean,loss_accounted);
+    const auto fresh=platform_monotonic_tick();
+    if(!platform_within_deadline(fresh,*now,*deadline)){retire();return Phase::failed;}
+    const auto phase=start_.request(*fresh,*deadline,exclusive,initial_clean,loss_accounted);
     if(phase==Phase::failed)retire();
     return phase;
 }
@@ -82,7 +84,11 @@ thm::WifiStopPhase SdkStationLifecycle::TeardownOps::poll_stop(std::uint64_t now
 thm::WifiFencePhase SdkStationLifecycle::TeardownOps::begin_marker(std::uint64_t now,std::uint64_t deadline) noexcept {
     // WifiTeardown calls only after exact external producer receipt and
     // successful handler removal. Neither condition is inferred here.
-    return self.drain_.begin(now,deadline,true,true);
+    // The producer callback can block. Never arm the SDK marker using
+    // its pre-callback time or extend the original teardown deadline.
+    const auto fresh=platform_monotonic_tick();
+    if(!platform_within_deadline(fresh,now,deadline))return thm::WifiFencePhase::failed;
+    return self.drain_.begin(*fresh,deadline,true,true);
 }
 thm::WifiFencePhase SdkStationLifecycle::TeardownOps::poll_marker(std::uint64_t now) noexcept {
     return self.drain_.poll(now);
