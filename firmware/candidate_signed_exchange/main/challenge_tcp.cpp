@@ -2,6 +2,9 @@
 #include <cerrno>
 #include <fcntl.h>
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
 #else
@@ -14,7 +17,7 @@ using namespace candidate;
 namespace {
 struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
 bool send_once(int fd,std::span<std::uint8_t const> data) noexcept {
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
     constexpr int flags=MSG_DONTWAIT;
 #else
     constexpr int flags=MSG_DONTWAIT|MSG_NOSIGNAL;

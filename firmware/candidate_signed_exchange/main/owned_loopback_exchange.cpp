@@ -1,5 +1,8 @@
 #include "owned_loopback_exchange.hpp"
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
 #else

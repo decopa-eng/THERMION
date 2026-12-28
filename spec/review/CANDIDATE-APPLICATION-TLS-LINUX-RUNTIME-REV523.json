@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "revision": 523,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "e8f69a18b39dd0b24fc8b3fe2d3b0fb807926d8b",
+  "previous_ci": {
+    "runtime_run": 52320118143,
+    "runtime_cases": "8/8",
+    "native_target_run": 52320118004,
+    "native_checks": 8678,
+    "continuity_runs": [
+      52321066351,
+      52321066349,
+      52321066357,
+      52321066436
+    ]
+  },
+  "change": "Compile actual CandidateApplication portable root and its existing dependency closure on pinned ESP-IDF Linux, using actual SDK TLS and NVS component, no NVS initialization or radio/OTA mutation. Select POSIX sockets and getrandom on Linux; exclude only unavailable physical station adapter. Replace the two positive CandidatePrinter cases with root-driven synthetic Wi-Fi trial/commit, explicit local TLS approval, STOP cancellation, pending exclusivity, parsed display-only advisory, sticky network retirement and terminal close. Reuse same local server, real certificates and six lower-level TLS scenarios. No extra manual test suite.",
+  "tests": "Eight existing actual TLS runtime cases, two positive scenarios expanded to real root; existing normal/sanitizer and isolated target link due to shared portability changes. No physical device or external endpoint.",
+  "limitations": [
+    "Exact Linux SDK build/run and target regression pending. Wi-Fi transaction and preference ports are synthetic software witnesses; no radio or durable NVS runtime qualification. No external endpoint or production trust/credentials. INT-344-B/C open, no physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

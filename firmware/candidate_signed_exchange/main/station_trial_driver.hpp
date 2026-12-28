@@ -109,6 +109,9 @@ public:
     WifiTrialDriver port() &&=delete;
 };
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 // Actual SDK calls; exclusive started station and attempt attribution
 // must be established by the separate witness before invocation. Merely
 // constructing this port does not initialize/start/connect the SDK.

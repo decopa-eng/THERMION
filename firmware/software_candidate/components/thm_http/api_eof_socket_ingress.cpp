@@ -1,6 +1,9 @@
 #include "thm/api_eof_socket_ingress.hpp"
 #include <cerrno>
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "lwip/sockets.h"
 #else
 #include <sys/socket.h>

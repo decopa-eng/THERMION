@@ -4,6 +4,9 @@
 #include <fcntl.h>
 #include <sodium.h>
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
 #else
@@ -67,7 +70,7 @@ bool ChallengeListener::open(NetworkTick expiry,std::optional<NetworkTick> now) 
     listener_.fd_=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
     if(!listener_.valid()){retire();return false;}
     auto fd=listener_.fd_;
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
     if(lwip_fcntl(fd,F_SETFL,O_NONBLOCK)<0){retire();return false;}
 #else
     auto flags=fcntl(fd,F_GETFL,0);

@@ -2,6 +2,9 @@
 #include "candidate_http_response.hpp"
 #include <string_view>
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "lwip/sockets.h"
 #else
 #include <sys/socket.h>
@@ -100,7 +103,7 @@ ExchangeProgress SignedHttpExchange::step(std::optional<NetworkTick> now) noexce
     auto response=encode_candidate_http_reply(r.reply,*now);if(!response)return ExchangeProgress::closed_without_reply;
     // No deferred successful reply survives a credential/identity change.
     // Caller closes even on EAGAIN or partial send; no unbounded retry.
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
     constexpr int flags=MSG_DONTWAIT;
 #else
     constexpr int flags=MSG_DONTWAIT|MSG_NOSIGNAL;

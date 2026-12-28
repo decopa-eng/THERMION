@@ -1,6 +1,9 @@
 #include "platform_entropy.hpp"
 #include <sodium.h>
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "esp_random.h"
 #else
 #include <sys/random.h>
@@ -48,7 +51,7 @@ bool PlatformEntropy::fill(ChallengeEntropy& out) noexcept {
     if(!generation)return false;
     const bool guarded=authority_.generation!=nullptr;
     ChallengeEntropy sample{};
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
     esp_fill_random(sample.data(),sample.size());
     const bool complete=true;
 #else

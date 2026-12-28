@@ -4,6 +4,9 @@
 #include <algorithm>
 #include <sodium.h>
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "esp_wifi.h"
 #include "station_network_events.hpp"
 #endif
@@ -150,7 +153,7 @@ WifiTrialDriver StationTrialDriver::port() & noexcept {
         [](void* p,WifiSetupRequest const& r) noexcept{return static_cast<StationTrialDriver*>(p)->finish(r);},
         [](void* p,WifiSetupRequest const& r) noexcept{return static_cast<StationTrialDriver*>(p)->abort(r);}};
 }
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 namespace {
 struct ConfigWipe {wifi_config_t& value;~ConfigWipe(){sodium_memzero(&value,sizeof(value));}};
 bool sdk_start(void*,StationCredentials const& c,NetworkTick floor,NetworkTick deadline) noexcept {
