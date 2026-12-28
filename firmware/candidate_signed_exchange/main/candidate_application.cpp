@@ -2,6 +2,7 @@
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 #include "platform_clock.hpp"
 #include "station_trial_driver.hpp"
+#include "sealed_wifi_credentials.hpp"
 #include <sodium.h>
 namespace thm::qualification {
 using namespace candidate;
@@ -343,6 +344,33 @@ WifiSetupResult CandidateApplication::begin_wifi_raw(std::uint64_t sequence,
     const auto result=wifi_setup_.start({sequence,expected_generation,profile,*expiry,restore},now);
     if(result==R::testing)wifi_sequence_=sequence;
     capture_wifi(result);return result;
+}
+WifiSetupResult CandidateApplication::begin_stored_wifi_restore(std::uint64_t sequence,
+    std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,
+    std::uint64_t domain,std::array<std::uint8_t,32> const& key,bool approval) noexcept {
+    using R=WifiSetupResult;
+    if(!wifi_setup_allowed(approval)||!wifi_credentials_||!sequence||!expected_generation||!profile||
+       !duration||!domain)return R::refused;
+    Busy busy(busy_);
+    const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
+    if(!deadline)return R::refused;
+    StationCredentials secret{};
+    struct Wipe{StationCredentials& value;~Wipe(){sodium_memzero(&value,sizeof(value));}} wipe{secret};
+    if(!read_sealed_wifi_credentials(domain,{expected_generation,profile},key,secret))return R::refused;
+    const auto now=platform_monotonic_tick();
+    if(!platform_within_deadline(now,*start,*deadline))return R::refused;
+    const auto ttl=std::min<NetworkTick>(*deadline-*now,60000000);
+    if(!wifi_credentials_->provision(profile,{secret.ssid.data(),secret.ssid_size},
+        {secret.password.data(),secret.password_size},ttl,true))return R::refused;
+    sodium_memzero(&secret,sizeof(secret));
+    const auto staged=platform_monotonic_tick();
+    const auto result=platform_within_deadline(staged,*now,*deadline)?
+        wifi_setup_.start({sequence,expected_generation,profile,*deadline,true},staged):R::refused;
+    if(result==R::testing)wifi_sequence_=sequence;
+    capture_wifi(result);
+    if(result==R::refused)wifi_credentials_->discard_before_stage(profile);
+    else wifi_credentials_->close();
+    return result;
 }
 WifiSetupResult CandidateApplication::confirm_wifi_setup(std::uint64_t sequence,bool approval) noexcept {
     using R=WifiSetupResult;

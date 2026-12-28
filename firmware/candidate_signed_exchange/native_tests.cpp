@@ -19,6 +19,7 @@
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
+#include "sealed_wifi_credentials.hpp"
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
@@ -87,6 +88,12 @@ struct WifiNvsTestStore {
     bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{},boot_epoch{},close_drift{},reopen_missing{};
 };
 WifiNvsTestStore* wifi_nvs_test_store{};
+struct SealedWifiNvsTestStore {
+    thm::qualification::SealedWifiCredentialBytes record{};
+    unsigned reads{},opens{},closes{};
+    bool live{},missing{},short_read{};
+};
+SealedWifiNvsTestStore* sealed_wifi_nvs_test_store{};
 struct ManifestNvsTestStore {
     std::optional<thm::qualification::InstalledManifestBytes> a{},b{};
     unsigned ro{},rw{},reads{},closes{},writes{};
@@ -102,6 +109,12 @@ struct ManifestNvsTestStore {
 ManifestNvsTestStore* manifest_nvs_test_store{};
 }
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
+    if(std::string_view(name)=="wifi_secret"){
+        if(!sealed_wifi_nvs_test_store||std::string_view(partition)!="thm_local"||mode!=NVS_READONLY||!out)return 1;
+        auto& x=*sealed_wifi_nvs_test_store;++x.opens;
+        if(x.live||x.missing)return 1;
+        x.live=true;*out=9;return ESP_OK;
+    }
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.archive?"ota_archive":x.journal?"ota_select":"boot_manifest")||x.live||!out||x.missing)return 1;
@@ -139,6 +152,7 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     *out=x.live;return ESP_OK;
 }
 void nvs_close(nvs_handle_t handle){
+    if(handle==9){auto& x=*sealed_wifi_nvs_test_store;if(!x.live)std::abort();x.live=false;++x.closes;return;}
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
@@ -164,6 +178,12 @@ void nvs_close(nvs_handle_t handle){
     ++x.closes;x.live=0;x.pending.reset();
 }
 esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::size_t* size){
+    if(handle==9){
+        auto& x=*sealed_wifi_nvs_test_store;++x.reads;
+        if(!x.live||std::string_view(key_name)!="sealed"||!out||!size||*size<x.record.size())return 1;
+        std::copy(x.record.begin(),x.record.end(),static_cast<std::uint8_t*>(out));
+        *size=x.record.size()-(x.short_read?1U:0U);return ESP_OK;
+    }
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;++x.reads;
         if(!handle||handle!=x.live||!out||!size)return 1;
@@ -4603,7 +4623,8 @@ void application_nvs_wifi_tests(){
         check(reopened.open_existing(true)&&port.read(port.context)==WifiProfileRecord{2,20}&&
               f.storage.writes==1,"explicit reopen retains exact selected reference");
     }
-    for(const bool restore:{false,true}){
+    for(unsigned kind=0;kind<3;++kind){
+        const bool restore=kind!=0;
         Fixture f;
         StationCredentialSlot slot;
         // Native radio/lifecycle doubles only. The real event queue
@@ -4637,7 +4658,41 @@ void application_nvs_wifi_tests(){
               app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,false)==W::refused&&f.starts==0,
               "no preapproval network or raw local credential bypass");
         const auto selected=restore?10U:20U;
-        const auto started=restore?app.begin_local_wifi_restore(1,1,selected,5000000,ssid,password,true):
+        auto started=W::refused;
+        if(kind==2){
+            // Synthetic key and credential fixture only; no product secret.
+            SealedWifiNvsTestStore sealed;
+            SealedWifiCredentialKey test_key{1},wrong_key{2};
+            const auto header=sealed_wifi_header(17,{1,10});
+            std::copy(header.begin(),header.end(),sealed.record.begin());
+            sealed.record[32]=1;
+            std::array<std::uint8_t,98> plain{};plain[0]=2;plain[1]=8;
+            std::copy(ssid.begin(),ssid.end(),plain.begin()+2);
+            std::copy(password.begin(),password.end(),plain.begin()+34);
+            unsigned long long length{};
+            if(crypto_aead_xchacha20poly1305_ietf_encrypt(sealed.record.data()+56,&length,
+                plain.data(),plain.size(),header.data(),header.size(),nullptr,
+                sealed.record.data()+32,test_key.data())!=0||length!=114)std::abort();
+            sodium_memzero(plain.data(),plain.size());
+            sealed_wifi_nvs_test_store=&sealed;
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,17,test_key,false)==W::refused&&
+                  !sealed.opens&&!f.starts,"stored credential requires explicit local approval");
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,18,test_key,true)==W::refused&&
+                  app.begin_stored_wifi_restore(1,2,10,5000000,17,test_key,true)==W::refused&&
+                  app.begin_stored_wifi_restore(1,1,10,5000000,17,wrong_key,true)==W::refused&&!f.starts,
+                  "sealed credential bound to domain, generation and key");
+            sealed.short_read=true;
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,17,test_key,true)==W::refused&&!f.starts,
+                  "short encrypted record refused");
+            sealed.short_read=false;sealed.record.back()^=1;
+            check(app.begin_stored_wifi_restore(1,1,10,5000000,17,test_key,true)==W::refused&&!f.starts,
+                  "tampered authentication tag refused");
+            sealed.record.back()^=1;
+            started=app.begin_stored_wifi_restore(1,1,10,5000000,17,test_key,true);
+            check(!sealed.live&&sealed.opens==sealed.closes&&!f.storage.writes,
+                  "existing encrypted record read-only, closed before trial completion");
+            sealed_wifi_nvs_test_store=nullptr;
+        }else started=restore?app.begin_local_wifi_restore(1,1,selected,5000000,ssid,password,true):
             app.begin_local_wifi_setup(1,1,selected,5000000,ssid,password,true);
         check(started==W::testing&&f.starts==1&&f.storage.writes==0&&!app.select_printer(events.port(),config),
               "explicit local input reaches real driver once without durable write");

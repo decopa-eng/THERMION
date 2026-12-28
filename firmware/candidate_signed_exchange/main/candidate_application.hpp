@@ -171,6 +171,11 @@ public:
     [[nodiscard]] candidate::WifiSetupResult begin_local_wifi_restore(std::uint64_t sequence,
         std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,
         std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool local_approval) noexcept;
+    // Existing encrypted record, exact local domain/profile/generation and
+    // separately supplied trusted key. No automatic credential retrieval.
+    [[nodiscard]] candidate::WifiSetupResult begin_stored_wifi_restore(std::uint64_t sequence,
+        std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,
+        std::uint64_t domain,std::array<std::uint8_t,32> const& key,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult confirm_wifi_setup(std::uint64_t sequence,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult poll_wifi_setup() noexcept;
     [[nodiscard]] candidate::WifiSetupResult cancel_wifi_setup(std::uint64_t sequence) noexcept;
