@@ -58,11 +58,11 @@ void SdkStationLifecycle::retire() noexcept {
     if(events_)(void)events_->stream_lost({});
 }
 bool SdkStationLifecycle::TeardownOps::handlers_attached() noexcept {
-    return self.events_&&self.events_->registered();
+    return self.events_&&self.events_->attached();
 }
 thm::WifiRegistrationPhase SdkStationLifecycle::TeardownOps::close_handlers() noexcept {
     return self.events_&&self.events_->detach_default()?
-        thm::WifiRegistrationPhase::closed:thm::WifiRegistrationPhase::failed;
+        thm::WifiRegistrationPhase::closed:thm::WifiRegistrationPhase::quarantined;
 }
 thm::WifiStopPhase SdkStationLifecycle::TeardownOps::request_stop(std::uint64_t now,std::uint64_t deadline) noexcept {
     return self.stop_?self.stop_->request(now,deadline,true):thm::WifiStopPhase::failed;

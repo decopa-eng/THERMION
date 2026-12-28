@@ -136,6 +136,7 @@ public:
     [[nodiscard]] bool attach_default() noexcept;
     [[nodiscard]] bool detach_default() noexcept;
     [[nodiscard]] bool registered() const noexcept{return instance_!=nullptr;}
+    [[nodiscard]] bool attached() const noexcept{return attached_&&instance_!=nullptr;}
     [[nodiscard]] std::optional<candidate::NetworkTick> first_start() noexcept;
     [[nodiscard]] StationStartEvidence start_evidence() noexcept;
     [[nodiscard]] bool arm_trial(candidate::WifiSetupRequest const&,std::span<std::uint8_t const>,
