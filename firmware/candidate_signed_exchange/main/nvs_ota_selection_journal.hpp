@@ -26,6 +26,98 @@ using OtaSelectionJournalBytes=std::array<std::uint8_t,239>;
     for(auto b:manifest)bytes[pos++]=b;
     return bytes;
 }
+// Historical decoder: reconstruct correlation fields only. Old ticks and
+// tickets are never admitted as live authority after a reboot.
+struct HistoricalOtaSelection {
+    OtaStagedReceipt receipt{};
+    bool completed{};
+};
+[[nodiscard]] inline std::optional<HistoricalOtaSelection> decode_selection_record(
+    OtaSelectionJournalBytes const& bytes) noexcept {
+    using namespace candidate;
+    if(bytes[0]!='T'||bytes[1]!='H'||bytes[2]!='J'||bytes[3]!='1'||
+       (bytes[4]!=1&&bytes[4]!=2))return {};
+    std::size_t pos=5;
+    auto next=[&]() noexcept {
+        std::uint64_t v{};
+        for(unsigned i=0;i<8;++i)v=(v<<8)|bytes[pos++];
+        return v;
+    };
+    MaintenanceIntent intent{next(),next(),next(),next()};
+    FlashTicket ticket{next()};
+    const auto completed_at=next();
+    InstalledManifestBytes wire{};
+    for(auto& b:wire)b=bytes[pos++];
+    // Canonical V1 image target follows domain, product, security
+    // version, digest and byte length.
+    const auto manifest=decode_installed_manifest(wire,static_cast<BootSlot>(wire[72]));
+    if(!manifest)return {};
+    HistoricalOtaSelection result{{{intent,manifest->manifest.image,manifest->manifest.rollback},
+        ticket,*manifest,completed_at},bytes[4]==2};
+    if(selection_record(result.receipt,result.completed)!=bytes)return {};
+    return result;
+}
+enum class OtaRecoveryPhase : std::uint8_t {
+    unavailable,idle,awaiting_new_boot,candidate_pending,candidate_confirmed,
+    candidate_rejected,predecessor_running
+};
+struct OtaRecoveryView {
+    OtaRecoveryPhase phase{OtaRecoveryPhase::unavailable};
+    // Journal completion is historical local data, not proof that the
+    // selector succeeded or that a candidate ever booted.
+    bool journal_completed{};
+    std::optional<candidate::BootIdentity> running{};
+};
+// Boot evidence must come from independently qualified current-boot
+// observation and exact partition readback, not the journal. This pure
+// classification never emits selection evidence, a health approval,
+// rollback confirmation, or permission to retire the journal.
+[[nodiscard]] inline OtaRecoveryView reconcile_ota_record(OtaSelectionJournalBytes const& bytes,
+    candidate::ImageTrustPolicy const& policy,InstalledManifest const& installed,
+    BootPartitionObservation const& measured,candidate::BootEvidence const& boot,
+    candidate::Tick current_tick,candidate::Tick maximum_age) noexcept {
+    using namespace candidate;
+    using P=OtaRecoveryPhase;
+    if(bytes==idle_selection_record())return {P::idle,false,{}};
+    const auto record=decode_selection_record(bytes);
+    if(!record||!maximum_age||!known_digest(policy.trusted_key)||!policy.product||!policy.layout||
+       !policy.minimum_security_version||!policy.maximum_image_bytes)return {};
+    auto const& r=record->receipt.request;
+    auto const& m=record->receipt.manifest;
+    if(encode_installed_manifest(installed)!=encode_installed_manifest(m)||
+       m.manifest.product!=policy.product||m.manifest.security_version<policy.minimum_security_version||
+       r.image.layout!=policy.layout||r.image.bytes>policy.maximum_image_bytes||
+       sodium_init()<0||crypto_sign_verify_detached(m.signature.data(),encode_manifest(m.manifest).data(),
+       ManifestBytes{}.size(),policy.trusted_key.data())!=0)return {};
+    if(measured.layout!=policy.layout||!known_digest(measured.sdk_digest)||!measured.address||
+       !measured.capacity||!measured.sdk_rollback_enabled||
+       boot.observed_at!=measured.observed_at||current_tick<boot.observed_at||
+       current_tick-boot.observed_at>=maximum_age||
+       boot.security!=BootSecurity::verified||!hardware_consistent(measured,boot,{})||
+       boot.running.slot!=measured.slot||!boot.running.generation||
+       !known_digest(boot.running.digest)||boot.running.generation<r.rollback.generation||
+       (boot.validation!=BootValidation::pending&&boot.validation!=BootValidation::confirmed&&
+        boot.validation!=BootValidation::rejected))return {};
+    const auto view=[&](P phase) noexcept {return OtaRecoveryView{phase,record->completed,boot.running};};
+    const bool predecessor=boot.running.slot==r.rollback.slot&&boot.running.digest==r.rollback.digest;
+    const bool candidate=boot.running.slot==r.image.target&&boot.running.digest==r.image.digest;
+    if(predecessor&&boot.validation==BootValidation::confirmed&&measured.sdk_validation==BootValidation::confirmed){
+        // Before reboot the candidate may already be selected. The old
+        // generation cannot establish a post-reboot outcome.
+        if(boot.running.generation==r.rollback.generation)return view(P::awaiting_new_boot);
+        if(measured.sdk_running_selected&&boot.rollback_eligible)return view(P::predecessor_running);
+        return {};
+    }
+    if(!candidate||boot.running.generation<=r.rollback.generation||r.image.bytes>measured.capacity)return {};
+    if(boot.validation==BootValidation::rejected)return view(P::candidate_rejected);
+    if(!measured.sdk_running_selected)return {};
+    if(boot.validation==BootValidation::pending&&
+       (measured.sdk_validation==BootValidation::pending||measured.sdk_validation==BootValidation::confirmed))
+        return view(P::candidate_pending);
+    if(boot.validation==BootValidation::confirmed&&measured.sdk_validation==BootValidation::confirmed&&
+       boot.rollback_eligible)return view(P::candidate_confirmed);
+    return {};
+}
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 class NvsOtaSelectionJournal final {
     std::optional<OtaSelectionJournalBytes> record_{};
@@ -37,9 +129,17 @@ public:
     NvsOtaSelectionJournal(NvsOtaSelectionJournal const&)=delete;
     NvsOtaSelectionJournal& operator=(NvsOtaSelectionJournal const&)=delete;
     [[nodiscard]] bool idle() noexcept;
+    // Read-only historical snapshot, never restores a live ticket.
+    [[nodiscard]] std::optional<OtaSelectionJournalBytes> historical(bool local_approval) noexcept;
     [[nodiscard]] ManifestCommit prepare(OtaStagedReceipt const&) noexcept;
     [[nodiscard]] ManifestCommit complete(OtaStagedReceipt const&) noexcept;
     [[nodiscard]] bool consistent(OtaStagedReceipt const&) noexcept;
 };
+#endif
+#ifdef ESP_PLATFORM
+// Fresh actual SDK sample bracketed by exact journal and installed
+// manifest snapshots. Never marks an image valid, reboots or mutates NVS.
+[[nodiscard]] OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal&,SdkBootObserver&,
+    candidate::ImageTrustPolicy const&,candidate::Tick maximum_duration,bool local_approval) noexcept;
 #endif
 }

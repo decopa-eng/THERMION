@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "revision": 475,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "0946020ba523482d6586642520f1d51ef809f20c",
+  "change": "Canonical historical OTA journal decoder, read-only SDK recovery diagnostic with exact journal/installed signed manifest snapshots around fresh verified boot observation and current-epoch bounded time. Distinguish original predecessor generation, candidate pending/confirmed/rejected and later predecessor running without inferring rollback history. Verify original signed transfer and installed manifest exact match; never replay old tick/ticket or issue confirmation/retirement permission.",
+  "previous_ci": {
+    "commit": "0946020ba523482d6586642520f1d51ef809f20c",
+    "run_id": 52232337912,
+    "native_checks": 7604,
+    "simulator_checks": 136,
+    "parser_tests": 14,
+    "jobs": [
+      {
+        "id": 161522780960,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161522781388,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161522781534,
+        "name": "isolated-link",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "first_party_units": 80,
+    "elf_sha256": "681c7feaad749a3e313ac6990141ae1c9a552dd65b50966bcd8c4eb92d5c81e6"
+  },
+  "tests": "Extend existing journal and independently signed manifest fixtures with historical decode, absent approval, new boot epoch, pending/confirmed/rejected, predecessor vs actual rollback, stale/future evidence and signature substitution. Existing native profiles and actual target link only; denied target fixture.",
+  "limitations": [
+    "Journal completion is local historical data, not proof of selection or actual rollback; NVS not tamper-resistant. Independent actual boot/health trust still mandatory. Explicit boot confirmation/rejection, durable recovery retirement and actual physical acceptance remain open. No NVS mutation, SDK selection, reboot or hardware operation in recovery diagnostic. Exact Rev475 CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

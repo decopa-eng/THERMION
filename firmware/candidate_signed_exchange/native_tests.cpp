@@ -3652,6 +3652,45 @@ void manifest_writer_tests(){
     const auto next=make({7,3,{ImageDigest{3},3,BootSlot::b,4},{2,BootSlot::a,ImageDigest{1}}});
     const UpdateRequest r{{1,1,1,10},next.manifest.image,next.manifest.rollback};
     const auto old=encode_installed_manifest(prior),desired=encode_installed_manifest(next);
+    {
+        using P=OtaRecoveryPhase;
+        const OtaStagedReceipt receipt{r,{4},next,5};
+        const auto record=selection_record(receipt,true);
+        if(!record)std::abort();
+        auto measured=BootPartitionObservation{BootSlot::b,0x190000,0x180000,ImageDigest{9},
+            BootValidation::pending,1,true,4,BootHardwareState{true,false},true,true};
+        auto boot=BootEvidence{{3,BootSlot::b,r.image.digest},1,BootValidation::pending,BootSecurity::verified,false};
+        const auto phase=[&]() noexcept {return reconcile_ota_record(*record,policy,next,measured,boot,2,5).phase;};
+        check(phase()==P::candidate_pending,"new boot uses new epoch, not old selection deadline");
+        boot.validation=BootValidation::confirmed;boot.rollback_eligible=true;
+        check(phase()==P::unavailable,"SDK pending cannot establish confirmed candidate");
+        measured.sdk_validation=BootValidation::confirmed;
+        check(phase()==P::candidate_confirmed,"exact signed confirmed running candidate");
+        boot.validation=BootValidation::rejected;boot.rollback_eligible=false;
+        check(phase()==P::candidate_rejected,"negative runtime result is diagnostic only");
+        boot={{3,BootSlot::a,r.rollback.digest},1,BootValidation::confirmed,BootSecurity::verified,true};
+        measured.slot=BootSlot::a;measured.address=0x10000;
+        check(phase()==P::predecessor_running,"new predecessor boot does not establish actual rollback history");
+        boot.running.generation=2;
+        check(phase()==P::awaiting_new_boot,"same predecessor generation is not post-reboot proof");
+        boot.running.generation=1;
+        check(phase()==P::unavailable,"older boot generation refused");
+        boot.running.generation=3;boot.security=BootSecurity::unknown;
+        check(phase()==P::unavailable,"untrusted runtime refused");
+        boot.security=BootSecurity::verified;
+        check(reconcile_ota_record(*record,policy,next,measured,boot,6,5).phase==P::unavailable&&
+              reconcile_ota_record(*record,policy,next,measured,boot,0,5).phase==P::unavailable,
+              "stale and future evidence refused in current epoch");
+        auto bad=next;bad.signature[0]^=1;
+        const auto forged=selection_record({r,{4},bad,5},true);
+        check(forged&&reconcile_ota_record(*forged,policy,bad,measured,boot,2,5).phase==P::unavailable&&
+              reconcile_ota_record(*record,policy,bad,measured,boot,2,5).phase==P::unavailable,
+              "forged or substituted installed manifest refused");
+        const auto pending=selection_record(receipt,false);
+        const auto unresolved=reconcile_ota_record(*pending,policy,next,measured,boot,2,5);
+        check(unresolved.phase==P::predecessor_running&&!unresolved.journal_completed,
+              "pending record remains historical unresolved even with valid predecessor");
+    }
     for(unsigned kind=0;kind<8;++kind){
         ManifestNvsTestStore store;store.allow_write=true;store.a=old;
         auto input=next;
@@ -3681,6 +3720,13 @@ void selection_journal_tests(){
     const InstalledManifest m{{7,3,{ImageDigest{3},3,BootSlot::b,4},{2,BootSlot::a,ImageDigest{1}}},{}};
     const OtaStagedReceipt receipt{{{1,2,3,10},m.manifest.image,m.manifest.rollback},{4},m,5};
     const auto pending=selection_record(receipt,false),done=selection_record(receipt,true);
+    const auto decoded=decode_selection_record(*done);
+    check(decoded&&decoded->completed&&selection_record(decoded->receipt,true)==done&&
+          !decode_selection_record(idle_selection_record()),"exact historical journal round trip");
+    auto malformed=*done;malformed[4]=3;
+    check(!decode_selection_record(malformed),"unknown journal state refuses");
+    malformed=*done;malformed[12]=0;
+    check(!decode_selection_record(malformed),"zero intent identity refuses");
     check(pending&&done&&(*pending)[4]==1&&(*done)[4]==2&&(*pending)[12]==1&&
           (*pending)[44]==4&&(*pending)[52]==5,"canonical journal exact fields");
     for(unsigned kind=0;kind<9;++kind){
@@ -3707,7 +3753,8 @@ void selection_journal_tests(){
                   store.writes==((kind==0||kind==7)?2U:1U),"exact pending-to-completed or terminal refusal");
             if(kind==0){
                 NvsOtaSelectionJournal restarted;
-                check(store.journal_record==done&&!restarted.idle()&&
+                check(!restarted.historical(false)&&restarted.historical(true)==done&&
+                      store.journal_record==done&&!restarted.idle()&&
                       restarted.prepare(receipt)==ManifestCommit::refused&&store.writes==2,
                       "completed historical journal blocks replay across owner restart");
             }

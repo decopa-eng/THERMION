@@ -1,4 +1,7 @@
 #include "nvs_ota_selection_journal.hpp"
+#ifdef ESP_PLATFORM
+#include "platform_clock.hpp"
+#endif
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 namespace {
@@ -27,6 +30,10 @@ ManifestCommit NvsOtaSelectionJournal::replace(OtaSelectionJournalBytes const& o
     if(nvs_set_blob(h,key,next.data(),next.size())!=ESP_OK||nvs_commit(h)!=ESP_OK||read(h)!=next)
         return R::unknown;
     return R::committed;
+}
+std::optional<OtaSelectionJournalBytes> NvsOtaSelectionJournal::historical(bool approval) noexcept {
+    if(busy_||!approval)return {};
+    Busy busy(busy_);return read_existing();
 }
 bool NvsOtaSelectionJournal::idle() noexcept {
     if(busy_||attempted_||terminal_)return false;
@@ -60,6 +67,51 @@ bool NvsOtaSelectionJournal::consistent(OtaStagedReceipt const& r) noexcept {
     Busy busy(busy_);
     if(selection_record(r,completed_)!=record_||read_existing()!=record_){terminal_=true;return false;}
     return true;
+ }
+#ifdef ESP_PLATFORM
+OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBootObserver& observer,
+    candidate::ImageTrustPolicy const& policy,candidate::Tick duration,bool approval) noexcept {
+    using namespace candidate;
+    if(!approval||!duration)return {};
+    const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
+    if(!deadline)return {};
+    const auto raw=journal.historical(true);
+    if(!raw)return {};
+    if(*raw==idle_selection_record()){
+        const auto end=platform_monotonic_tick();
+        return end&&*end>=*start&&*end<*deadline?OtaRecoveryView{OtaRecoveryPhase::idle,false,{}}:OtaRecoveryView{};
+    }
+    const auto record=decode_selection_record(*raw);
+    if(!record)return {};
+    NvsInstalledManifest installed;
+    if(!installed.open_existing(true))return {};
+    const auto source=installed.source();
+    const auto slot=record->receipt.request.image.target;
+    const auto before=source.read(source.context,slot);
+    if(!before)return {};
+    // Retire the read handle before the boot authority accesses NVS.
+    installed.close();
+    const auto tick=platform_monotonic_tick();
+    if(!tick||*tick<*start||*tick>=*deadline)return {};
+    const auto measured=observer.sample(*deadline-*tick,true);
+    const auto evidence_source=observer.source();
+    const auto evidence=evidence_source.read(evidence_source.context);
+    if(!measured||!evidence||measured->observed_at<*tick)return {};
+    NvsInstalledManifest check;
+    if(!check.open_existing(true))return {};
+    const auto after_source=check.source();
+    const auto after=after_source.read(after_source.context,slot);
+    check.close();
+    if(!after||encode_installed_manifest(*before)!=encode_installed_manifest(*after)||
+       journal.historical(true)!=raw)return {};
+    const auto now=platform_monotonic_tick();
+    if(!now||*now<measured->observed_at||*now>=*deadline)return {};
+    const auto result=reconcile_ota_record(*raw,policy,*after,*measured,*evidence,*now,duration);
+    const auto final=platform_monotonic_tick();
+    if(!final||*final<*now||*final>=*deadline||journal.historical(true)!=raw)return {};
+    const auto done=platform_monotonic_tick();
+    return done&&*done>=*final&&*done<*deadline?result:OtaRecoveryView{};
 }
+#endif
 }
 #endif

@@ -24,6 +24,7 @@
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
 #include "nvs_boot_runtime.hpp"
+#include "nvs_ota_selection_journal.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -46,6 +47,8 @@ using namespace thm::qualification;
     if(bind_boot_observation({},authority.port()))return 26;
     SdkBootObserver boot(authority.port());
     BootEvidenceOwner boot_owner(boot.source());
+    NvsOtaSelectionJournal history;
+    if(inspect_sdk_ota_recovery(history,boot,{},1000000,false).phase!=OtaRecoveryPhase::unavailable)return 26;
     if(boot.sample(1000000,false)||boot_owner.current(platform_monotonic_tick())||
        boot.target_port().compatible({}))return 26;
     SdkStationLifecycle lifecycle(1000000);

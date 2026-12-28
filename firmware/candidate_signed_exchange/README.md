@@ -248,3 +248,5 @@ Rev472: persist exact authenticated inactive-slot manifest after byte readback a
 Rev473: one-shot selection transaction consumes private verified staging receipt. Separate exclusive authority, fresh rollback/configuration evidence, exact revalidation, durable pending record and selected readback/completion required. RAM fixture only; actual SDK selector and durable journal still open. No physical operation or reboot. Exact CI pending.
 
 Rev474: actual SDK selection under separate exclusive authority, provisioned exact idle/pending/completed NVS journal, original signed bytes and persisted manifest revalidated, selected slot readback. No auto-reboot, reset or physical operation. Exact CI pending.
+
+Rev475: read-only historical OTA journal and signed manifest reconciliation against fresh actual SDK boot observation. Old ticks and tickets never replayed, predecessor running is not proven rollback, no automatic boot verdict, journal clear or reboot. Exact CI pending.
