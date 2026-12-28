@@ -42,6 +42,8 @@ public:
     [[nodiscard]] candidate::NetworkStatusPort network() noexcept;
     // One owner-scheduled non-actuating network turn; no implicit start.
     [[nodiscard]] CandidateNetworkTurn poll_network_turn() noexcept;
+    // Explicit non-actuating local STOP, independent of display and timer.
+    [[nodiscard]] thm::LocalStopStatus local_stop() noexcept;
     // Close root before NVS and retire publication; no implicit SDK stop.
     void close() noexcept;
     // Only this composition knows its root is closed. Other external

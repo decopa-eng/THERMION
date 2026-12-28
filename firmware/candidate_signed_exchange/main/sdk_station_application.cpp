@@ -42,6 +42,10 @@ CandidateNetworkTurn SdkStationApplication::poll_network_turn() noexcept {
     if(closed_)result.wifi=WifiConnectionState::closed;
     return result;
 }
+thm::LocalStopStatus SdkStationApplication::local_stop() noexcept {
+    if(auto* app=application())return app->local_stop();
+    return thm::LocalStopStatus::unavailable;
+}
 void SdkStationApplication::close() noexcept {
     if(closed_)return;
     closed_=true;attempted_=true;

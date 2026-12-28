@@ -102,13 +102,15 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     if(inspect_sdk_ota_recovery(history,boot,{},1000000,false).phase!=OtaRecoveryPhase::unavailable)return 26;
     if(boot.sample(1000000,false)||boot_owner.current(platform_monotonic_tick())||
        boot.target_port().compatible({}))return 26;
-    SdkStationLifecycle lifecycle(1000000);
+    SdkStationLifecycle lifecycle(1000000,station_task_wake(xTaskGetCurrentTaskHandle()));
     SdkStationApplication binding(lifecycle);
     NetworkOwnerLoop loop(binding,1000,5000);
     const auto first=loop.dispatch();
     if(first.state!=NetworkLoopState::serviced||!first.turn||
        first.turn->wifi!=WifiConnectionState::unavailable||first.wake||
-       loop.dispatch().state!=NetworkLoopState::waiting)return 26;
+       loop.dispatch().state!=NetworkLoopState::waiting||
+       loop.local_stop()!=thm::LocalStopStatus::unavailable||
+       loop.dispatch().state!=NetworkLoopState::serviced)return 26;
     if(binding.begin_recovery_shutdown(1,1000000,true,true,true)!=thm::WifiTeardownPhase::failed||
        lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
        binding.poll_network_turn().wifi!=WifiConnectionState::unavailable||

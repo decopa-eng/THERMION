@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Integrate explicit owner event/STOP wake and selected non-actuating runtime and presentation into a single build profile; use exact Rev544 evidence and only applicable tests.",
+    "priority": "Verify Rev545 exact native/SDK/isolated target and continuity CI. Then connect reserved task-notification wait and explicit owner event/STOP dispatch to selected non-actuating integrated runtime and presentation; retain bounded deadlines.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85332,7 +85332,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 544,
+    "revision": 545,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85378,13 +85378,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Integrate explicit owner event/STOP wake and selected non-actuating runtime and presentation into a single build profile; use exact Rev544 evidence and only applicable tests.",
+    "next": "Verify Rev545 exact native/SDK/isolated target and continuity CI. Then connect reserved task-notification wait and explicit owner event/STOP dispatch to selected non-actuating integrated runtime and presentation; retain bounded deadlines.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-28",
-      "candidate_revision": 544,
-      "candidate_receipt": "spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544.json",
+      "candidate_revision": 545,
+      "candidate_receipt": "spec/review/CANDIDATE-STATION-OWNER-WAKE-STOP-REV545.json",
       "latest_verified_revision": 544,
       "latest_verified_commit": "aa2c0fc0ced3ad68125ccd5d67cde76c882cabec",
       "latest_verified_receipt": "spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544-VERIFIED.json",
@@ -85393,7 +85393,7 @@
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Integrate explicit owner event/STOP wake and selected non-actuating runtime and presentation into a single build profile; use exact Rev544 evidence and only applicable tests.",
+      "next_executable_action": "Verify Rev545 exact native/SDK/isolated target and continuity CI. Then connect reserved task-notification wait and explicit owner event/STOP dispatch to selected non-actuating integrated runtime and presentation; retain bounded deadlines.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4428,
@@ -85460,8 +85460,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "aa2c0fc0ced3ad68125ccd5d67cde76c882cabec",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85470,7 +85470,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "e76c07040db54801f0d3a025beb4129720cfbbab"
+      "candidate_input_commit": "e05de555a14c4cc708d1837730af35426f99771f"
     },
     "historical_integration_through_rev360": {
       "candidate_target_integration": {

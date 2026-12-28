@@ -24,6 +24,7 @@ class SdkStationLifecycle final {
     thm::SdkWifiDrainProbe drain_{};
     thm::WifiTeardown teardown_{};
     candidate::NetworkTick const max_age_;
+    const StationOwnerWake wake_;
     bool attempted_{},admitted_{},retired_{},application_claimed_{};
     // A claim is consumed for the boot lifetime, even on failed binding.
     [[nodiscard]] SdkStationEvents* claim_application() noexcept;
@@ -45,7 +46,8 @@ class SdkStationLifecycle final {
         [[nodiscard]] bool close_marker() noexcept;
     };
 public:
-    explicit SdkStationLifecycle(candidate::NetworkTick maximum_age) noexcept:max_age_(maximum_age){}
+    explicit SdkStationLifecycle(candidate::NetworkTick maximum_age,StationOwnerWake wake={}) noexcept:
+        max_age_(maximum_age),wake_(wake){}
     SdkStationLifecycle(SdkStationLifecycle const&)=delete;
     SdkStationLifecycle& operator=(SdkStationLifecycle const&)=delete;
     // Separate owner turns: initialize/register, request, poll. No SDK

@@ -2067,14 +2067,20 @@ void peer_provision_tests(){
                       !lost_start.first_start(),
                       "lost stream is never an empty startup queue");
             }
-            StationEventQueue overflow(20);
+            unsigned wakes=0;
+            const StationOwnerWake wake{&wakes,[](void* p) noexcept {++*static_cast<unsigned*>(p);}};
+            StationEventQueue overflow(20,wake);
             check(overflow.enqueue(StationEvent::associated,0)&&overflow.enqueue(StationEvent::ipv4_ready,0)&&
                   addressed_identity(overflow.port().current(0),0)==id,"queue overflow fixture addressed");
             bool filled=true;
             for(unsigned i=0;i<8;++i)filled=overflow.enqueue(StationEvent::associated,1)&&filled;
             check(filled&&!overflow.enqueue(StationEvent::disconnected,1)&&
-                  !overflow.port().current(1)&&!overflow.enqueue(StationEvent::associated,2),
-                  "full queue lost disconnect permanently suppresses previous authority");
+                  !overflow.port().current(1)&&!overflow.enqueue(StationEvent::associated,2)&&wakes==12,
+                  "full queue lost disconnect retires authority and wakes owner even on refusal");
+            StationEventQueue incomplete_wake(20,{&wakes,nullptr});
+            check(!incomplete_wake.wake_valid()&&!incomplete_wake.enqueue(StationEvent::associated,0)&&
+                  !incomplete_wake.port().current(0)&&wakes==12,
+                  "partial wake port cannot publish network authority");
             StationEventQueue future(20);
             check(future.enqueue(StationEvent::associated,1)&&future.enqueue(StationEvent::ipv4_ready,2)&&
                   !future.port().current(1)&&addressed_identity(future.port().current(2),2)==id,
@@ -2082,7 +2088,8 @@ void peer_provision_tests(){
             // Exercise the actual native producer/consumer task handoff.
             // Barriers fix observation boundaries without timing sleeps or
             // relying on a particular scheduler interleaving.
-            StationEventQueue handoff(20);
+            unsigned handoff_wakes=0;
+            StationEventQueue handoff(20,{&handoff_wakes,[](void* p) noexcept {++*static_cast<unsigned*>(p);}});
             std::barrier sync(2);
             bool delivered=false;
             std::thread producer([&]{
@@ -2101,8 +2108,8 @@ void peer_provision_tests(){
             (void)handoff.port().current(1);
             sync.arrive_and_wait();
             producer.join();
-            check(delivered&&initial==id&&!handoff.port().current(1),
-                  "separate producer task delivers disconnect to serialized reader");
+            check(delivered&&initial==id&&!handoff.port().current(1)&&handoff_wakes==3,
+                  "separate producer task signals each queued transition to serialized reader");
         }
     }
     {
@@ -3105,7 +3112,7 @@ void peer_provision_tests(){
             // at the first serialized root observation, even if its own
             // transport was not polled. Exercise idle and pending service,
             // and loss first observed by either active transport itself.
-            for(unsigned path=0;path<5;++path){
+            for(unsigned path=0;path<6;++path){
                 const bool pending=path!=0;
                 disk=NvsTestStore{encode_checkpoint(initial)};
                 anchor.saved=checkpoint_anchor(initial);
@@ -3180,6 +3187,21 @@ void peer_provision_tests(){
                           *turn.cleanup_deadline<*expiry&&
                           turn.next_wake(*turn.cleanup_deadline-1,10,100)==turn.cleanup_deadline,
                           "one healthy turn drives both consumers and caps active cadence at earliest expiry");
+                }
+                if(path==5){
+                    NetworkOwnerLoop stop_loop(service,1000000,2000000);
+                    const auto before=stop_loop.dispatch();
+                    check(before.turn&&before.turn->wifi==WifiConnectionState::admitted&&
+                          before.turn->signed_exchange&&before.turn->printer_http==PrinterHttpProgress::pending&&
+                          before.wake&&!closed_fd(fd),"STOP fixture has scheduled active consumers");
+                    check(stop_loop.local_stop()==thm::LocalStopStatus::delivered_mock&&
+                          !service.running()&&!service.active()&&closed_fd(fd)&&service.mode().stop_asserted(),
+                          "owner STOP cancels both consumers before any timer wake");
+                    const auto after=stop_loop.dispatch();
+                    check(after.state==NetworkLoopState::serviced&&after.turn&&
+                          after.turn->wifi==WifiConnectionState::admitted&&!after.turn->signed_exchange&&
+                          !after.turn->printer_http&&!after.turn->service_running&&!after.turn->service_active,
+                          "STOP invalidates prior wake and next turn contains no stale claim");
                 }
                 link.available=false;
                 // Check cleanup before a second observer could mask a bug.
@@ -5491,8 +5513,9 @@ void application_wifi_setup_tests(){
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
         NetworkOwnerLoop idle_loop(app,1000000,2000000);
         NetworkOwnerLoop invalid_loop(app,2,1);
-        check(invalid_loop.dispatch().state==NetworkLoopState::invalid&&f.network_reads==0,
-              "invalid scheduling cadence cannot drive the root");
+        check(invalid_loop.dispatch().state==NetworkLoopState::invalid&&f.network_reads==0&&
+              invalid_loop.local_stop()==thm::LocalStopStatus::delivered_mock&&f.network_reads==0,
+              "invalid cadence cannot drive root but cannot block local STOP");
         const auto first=idle_loop.dispatch();
         const auto quiet=idle_loop.dispatch();
         check(first.state==NetworkLoopState::serviced&&first.turn&&

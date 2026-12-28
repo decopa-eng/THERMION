@@ -5,8 +5,9 @@
 namespace thm::qualification {
 // Cooperative scheduling adapter for an already constructed, serialized
 // root. No task creation, waits, auto-start, retries or provider ownership.
-// The caller dispatches local commands (including STOP) separately and
-// wakes this loop on new work or external events. An unconsumed result
+// The caller dispatches local commands separately, with local_stop()
+// before a network turn whenever STOP is requested. Wake this loop on
+// new work or external events. An unconsumed result
 // must be handled in the same owner turn; it is never cached here.
 enum class NetworkLoopState : std::uint8_t { invalid, waiting, serviced, clock_failed };
 struct NetworkLoopResult {
@@ -28,6 +29,16 @@ public:
         root_(root),active_(active),monitor_(monitor){}
     NetworkOwnerLoop(NetworkOwnerLoop const&)=delete;
     NetworkOwnerLoop& operator=(NetworkOwnerLoop const&)=delete;
+    // Local STOP has priority over the timer and even invalid cadence or
+    // clock state. Do not poll providers, or return a cached wake/claim
+    // from before STOP. Caller must dispatch again before sleeping.
+    // Only the serialized owner can invoke this; no callback reentry.
+    [[nodiscard]] thm::LocalStopStatus local_stop() noexcept {
+        if(busy_)return thm::LocalStopStatus::unavailable;
+        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
+        initialized_=false;wake_.reset();
+        return root_.local_stop();
+    }
     // signaled bypasses the wake only for an explicit owner event/new work.
     // Early timer dispatch is cheap: no root/provider read. Missing or
     // regressed platform time terminates this adapter and closes the root.

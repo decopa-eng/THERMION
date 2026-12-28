@@ -35,6 +35,30 @@ public:
     [[nodiscard]] candidate::NetworkStatusPort port() & noexcept;
     candidate::NetworkStatusPort port() &&=delete;
 };
+// Optional nonblocking owner notification. The producer signals AFTER
+// releasing the queue guard, including terminal loss/refusal. It carries
+// no status, command or authority. The receiver must retain/coalesce the
+// signal until the serialized owner consumes it; never call the root or
+// queue from the callback. Context outlives all registered producers.
+struct StationOwnerWake {
+    void* context{};
+    void (*signal)(void*) noexcept{};
+    [[nodiscard]] constexpr bool valid() const noexcept {
+        return static_cast<bool>(context)==static_cast<bool>(signal);
+    }
+    void notify() const noexcept {if(context&&signal)signal(context);}
+};
+#ifdef ESP_PLATFORM
+// Dedicated task notification slot 0; the owner must reserve it and keep
+// the task alive until producers are detached and proven quiescent.
+// Task-context producer only, not an ISR or a task creation API.
+[[nodiscard]] inline StationOwnerWake station_task_wake(TaskHandle_t task) noexcept {
+    if(!task)return {};
+    return {task,[](void* p) noexcept {
+        (void)xTaskNotifyGive(static_cast<TaskHandle_t>(p));
+    }};
+}
+#endif
 // Bounded single-producer/single-consumer handoff. Only the consumer
 // touches the state machine; the event producer copies timestamped values.
 // No queue allocation or SDK payload retained. Overflow is sticky.
@@ -49,6 +73,7 @@ class StationEventQueue final {
     std::array<Entry,slots> queue_{};
     unsigned head_{},tail_{};
     bool lost_{},pretrial_activity_{},start_seen_{};
+    const StationOwnerWake wake_;
     std::optional<candidate::NetworkTick> last_enqueued_{},last_read_{};
     std::optional<candidate::NetworkTick> start_tick_{};
     std::optional<candidate::WifiSetupRequest> trial_{};
@@ -86,7 +111,9 @@ class StationEventQueue final {
     };
     [[nodiscard]] std::optional<candidate::NetworkStatus> current(std::optional<candidate::NetworkTick>) noexcept;
 public:
-    explicit StationEventQueue(candidate::NetworkTick maximum_age) noexcept:events_(maximum_age){}
+    explicit StationEventQueue(candidate::NetworkTick maximum_age,StationOwnerWake wake={}) noexcept:
+        events_(maximum_age),lost_(!wake.valid()),wake_(wake){}
+    [[nodiscard]] bool wake_valid() const noexcept{return wake_.valid();}
     StationEventQueue(StationEventQueue const&)=delete;
     StationEventQueue& operator=(StationEventQueue const&)=delete;
     // True means queued, not that the event established network authority.
@@ -127,8 +154,8 @@ class SdkStationEvents final {
         std::optional<candidate::NetworkTick>) noexcept;
     static void dispatch(void*,esp_event_base_t,std::int32_t,void*) noexcept;
 public:
-    SdkStationEvents(esp_netif_t* station,candidate::NetworkTick maximum_age) noexcept:
-        events_(maximum_age),station_(station){}
+    SdkStationEvents(esp_netif_t* station,candidate::NetworkTick maximum_age,StationOwnerWake wake={}) noexcept:
+        events_(maximum_age,wake),station_(station){}
     // One-shot subscription. Detach invalidates status even if SDK removal
     // fails; retain this object and retry removal in that case. No implicit
     // destructor unregister or reboot: caller must not destroy while the

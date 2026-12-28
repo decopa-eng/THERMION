@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "revision": 545,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "e05de555a14c4cc708d1837730af35426f99771f",
+  "previous_verified": "spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544-VERIFIED.json",
+  "change": "Connect station event queue to immutable optional task-context notification port. Signal after releasing queue guard for accepted and refused/lost events; no status or authority crosses callback, no application reentry. Partial port denies publication/boot preparation. SDK lifecycle forwards port to station collector; optional reserved FreeRTOS task notification slot 0 adapter, caller retains task/context through proven producer quiescence. Add serialized owner loop local_stop entry bypassing time/cadence and discarding old wake; forwards existing non-actuating local STOP through SDK application. No network turn until next dispatch. No task creation, radio action, implicit start or reconnect.",
+  "tests": "Extend existing native queue overflow and concurrent producer/consumer handoff fixtures to check notifications including refused/lost events and invalid partial port. Extend existing dual active transport fixture for STOP before timer expiry and post-STOP no stale claim, plus invalid cadence STOP. Instantiate SDK task notification and unbound STOP in existing isolated target link fixture. Existing SDK Linux runtime and scoped regressions only; update live index atomically and run continuity guards.",
+  "limitations": [
+    "Exact CI pending. Target notification path link only; actual FreeRTOS notification wait/owner task event loop and device execution remain open. Notification target must be boot-lifetime, reserved slot; no callback root/queue access. Local STOP is mock non-actuating, not physical safety/acceptance. No new firmware product closure."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

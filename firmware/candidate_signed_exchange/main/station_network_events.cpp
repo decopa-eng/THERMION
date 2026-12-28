@@ -51,10 +51,14 @@ NetworkStatusPort StationNetworkEvents::port() & noexcept {
     }};
 }
 bool StationEventQueue::enqueue(StationEvent event,std::optional<NetworkTick> now) noexcept {
-    return enqueue_checked(event,now,{});
+    const bool accepted=enqueue_checked(event,now,{});
+    wake_.notify(); // lock released, even if publication was retired
+    return accepted;
 }
 bool StationEventQueue::enqueue_association(std::span<std::uint8_t const> ssid,std::optional<NetworkTick> now) noexcept {
-    return enqueue_checked(StationEvent::associated,now,ssid);
+    const bool accepted=enqueue_checked(StationEvent::associated,now,ssid);
+    wake_.notify();
+    return accepted;
 }
 void StationEventQueue::retire_locked() noexcept {
     lost_=true;trial_ssid_.fill(0);trial_ssid_size_=0;snapshot_.reset();
@@ -170,7 +174,7 @@ NetworkStatusPort StationEventQueue::port() & noexcept {
 bool SdkStationEvents::attach_default() noexcept {
     if(attempted_)return false;
     attempted_=true;
-    if(!station_){(void)stream_lost({});return false;}
+    if(!station_||!events_.wake_valid()){(void)stream_lost({});return false;}
     // One subscription avoids partial Wi-Fi/IP registration and its
     // rollback window. The SDK retains the caller-owned context pointer.
     const auto result=esp_event_handler_instance_register(

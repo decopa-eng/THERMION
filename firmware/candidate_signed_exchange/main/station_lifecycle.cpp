@@ -7,12 +7,12 @@ using Phase=thm::WifiStartPhase;
 bool SdkStationLifecycle::prepare(bool exclusive) noexcept {
     if(attempted_||retired_)return false;
     attempted_=true;
-    if(!max_age_||!exclusive||boot_.prepare(exclusive)!=thm::WifiBootResult::prepared){
+    if(!max_age_||!wake_.valid()||!exclusive||boot_.prepare(exclusive)!=thm::WifiBootResult::prepared){
         retire();return false;
     }
     auto* station=boot_.consume();
     if(!station){retire();return false;}
-    events_.emplace(station,max_age_);
+    events_.emplace(station,max_age_,wake_);
     stop_.emplace(station);
     if(!events_->attach_default()){retire();return false;}
     return true;
