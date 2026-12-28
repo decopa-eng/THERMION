@@ -40,7 +40,11 @@ using namespace thm::qualification;
     SdkStationLifecycle lifecycle(1000000);
     if(lifecycle.prepare(false)||lifecycle.events()||
        lifecycle.request_start(1000000,false,false,false)!=thm::WifiStartPhase::failed||
-       lifecycle.poll_start()!=thm::WifiStartPhase::failed)return 25;
+       lifecycle.poll_start()!=thm::WifiStartPhase::failed||
+       lifecycle.begin_teardown(1,1000000,false,false)!=thm::WifiTeardownPhase::failed||
+       lifecycle.poll_teardown()!=thm::WifiTeardownPhase::failed||
+       lifecycle.confirm_producers(nullptr,nullptr)!=thm::WifiTeardownPhase::failed)return 25;
+    lifecycle.cancel_teardown();
     SdkStationEvents station(nullptr,1000000);
     SdkStationTrialWitness witness(station,lifecycle.witness());
     StationTrialDriver trial(credential.port(),sdk_station_radio(),witness.port());

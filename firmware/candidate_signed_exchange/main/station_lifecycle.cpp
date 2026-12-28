@@ -13,6 +13,7 @@ bool SdkStationLifecycle::prepare(bool exclusive) noexcept {
     auto* station=boot_.consume();
     if(!station){retire();return false;}
     events_.emplace(station,max_age_);
+    stop_.emplace(station);
     if(!events_->attach_default()){retire();return false;}
     return true;
 }
@@ -55,6 +56,57 @@ bool SdkStationLifecycle::trial_ready(WifiSetupRequest const& request) noexcept 
 void SdkStationLifecycle::retire() noexcept {
     retired_=true;admitted_=false;start_.invalidate();
     if(events_)(void)events_->stream_lost({});
+}
+bool SdkStationLifecycle::TeardownOps::handlers_attached() noexcept {
+    return self.events_&&self.events_->registered();
+}
+thm::WifiRegistrationPhase SdkStationLifecycle::TeardownOps::close_handlers() noexcept {
+    return self.events_&&self.events_->detach_default()?
+        thm::WifiRegistrationPhase::closed:thm::WifiRegistrationPhase::failed;
+}
+thm::WifiStopPhase SdkStationLifecycle::TeardownOps::request_stop(std::uint64_t now,std::uint64_t deadline) noexcept {
+    return self.stop_?self.stop_->request(now,deadline,true):thm::WifiStopPhase::failed;
+}
+thm::WifiStopPhase SdkStationLifecycle::TeardownOps::poll_stop(std::uint64_t now) noexcept {
+    return self.stop_?self.stop_->poll(now):thm::WifiStopPhase::failed;
+}
+thm::WifiFencePhase SdkStationLifecycle::TeardownOps::begin_marker(std::uint64_t now,std::uint64_t deadline) noexcept {
+    // WifiTeardown calls only after exact external producer receipt and
+    // successful handler removal. Neither condition is inferred here.
+    return self.drain_.begin(now,deadline,true,true);
+}
+thm::WifiFencePhase SdkStationLifecycle::TeardownOps::poll_marker(std::uint64_t now) noexcept {
+    return self.drain_.poll(now);
+}
+bool SdkStationLifecycle::TeardownOps::close_marker() noexcept {return self.drain_.close();}
+thm::WifiTeardownPhase SdkStationLifecycle::begin_teardown(std::uint64_t attempt,NetworkTick duration,
+    bool exclusive,bool consumers_retired) noexcept {
+    if(teardown_.phase()!=thm::WifiTeardownPhase::fresh)return teardown_.phase();
+    // Publication revocation precedes handler removal and any radio stop.
+    retire();
+    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
+    TeardownOps ops{*this};
+    return teardown_.begin(ops,attempt,now.value_or(0),deadline.value_or(0),
+        exclusive&&stop_.has_value()&&deadline.has_value(),consumers_retired);
+}
+thm::WifiTeardownPhase SdkStationLifecycle::poll_teardown() noexcept {
+    TeardownOps ops{*this};
+    const auto now=platform_monotonic_tick();
+    if(!now){teardown_.cancel(ops);return teardown_.phase();}
+    return teardown_.poll(ops,*now);
+}
+thm::WifiTeardownPhase SdkStationLifecycle::confirm_producers(void* context,ProducerSource source) noexcept {
+    if(teardown_.phase()!=thm::WifiTeardownPhase::awaiting_producers)return teardown_.phase();
+    TeardownOps ops{*this};
+    const auto now=platform_monotonic_tick();
+    if(!now||!context||!source){teardown_.cancel(ops);return teardown_.phase();}
+    const auto receipt=source(context,*now);
+    // The shared state machine validates exact attempt, tick and both
+    // producer prerequisites before posting the ordered marker.
+    return teardown_.confirm_producers(ops,receipt,*now);
+}
+void SdkStationLifecycle::cancel_teardown() noexcept {
+    retire();TeardownOps ops{*this};teardown_.cancel(ops);
 }
 StationLifecycleWitness SdkStationLifecycle::witness() & noexcept {
     return {this,

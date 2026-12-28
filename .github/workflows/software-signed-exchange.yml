@@ -6,6 +6,9 @@ on:
       - 'firmware/candidate_signed_exchange/**'
       - 'firmware/sdk_wifi_probe/sdk_wifi_boot_preparation.*'
       - 'firmware/sdk_wifi_probe/sdk_wifi_start_probe.*'
+      - 'firmware/sdk_wifi_probe/sdk_wifi_stop_probe.*'
+      - 'firmware/sdk_wifi_probe/sdk_wifi_drain_probe.*'
+      - 'firmware/network_mock/components/thm_wifi/include/thm/wifi_*.hpp'
       - 'firmware/candidate_sodium/**'
       - 'firmware/software_candidate/**'
       - 'tools/offline/printer_advisory_model.hpp'
@@ -29,6 +32,9 @@ on:
       - 'firmware/candidate_signed_exchange/**'
       - 'firmware/sdk_wifi_probe/sdk_wifi_boot_preparation.*'
       - 'firmware/sdk_wifi_probe/sdk_wifi_start_probe.*'
+      - 'firmware/sdk_wifi_probe/sdk_wifi_stop_probe.*'
+      - 'firmware/sdk_wifi_probe/sdk_wifi_drain_probe.*'
+      - 'firmware/network_mock/components/thm_wifi/include/thm/wifi_*.hpp'
       - 'firmware/candidate_sodium/**'
       - 'firmware/software_candidate/**'
       - 'tools/offline/printer_advisory_model.hpp'
@@ -111,9 +117,15 @@ jobs:
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host "$RUNNER_TEMP/sodium-target/firmware/"
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware/sdk_wifi_probe"
-          for src in sdk_wifi_boot_preparation.hpp sdk_wifi_boot_preparation.cpp sdk_wifi_start_probe.hpp sdk_wifi_start_probe.cpp; do
+          for src in sdk_wifi_boot_preparation.hpp sdk_wifi_boot_preparation.cpp sdk_wifi_start_probe.hpp sdk_wifi_start_probe.cpp sdk_wifi_stop_probe.hpp sdk_wifi_stop_probe.cpp sdk_wifi_drain_probe.hpp sdk_wifi_drain_probe.cpp; do
             cp "firmware/sdk_wifi_probe/$src" "$RUNNER_TEMP/sodium-target/firmware/sdk_wifi_probe/$src"
             cmp "firmware/sdk_wifi_probe/$src" "$RUNNER_TEMP/sodium-target/firmware/sdk_wifi_probe/$src"
+          done
+          mkdir -p "$RUNNER_TEMP/sodium-target/firmware/network_mock/components/thm_wifi/include/thm"
+          for header in wifi_teardown.hpp wifi_registration.hpp wifi_stop_witness.hpp wifi_drain_fence.hpp wifi_marker_ids.hpp; do
+            src="firmware/network_mock/components/thm_wifi/include/thm/$header"
+            cp "$src" "$RUNNER_TEMP/sodium-target/$src"
+            cmp "$src" "$RUNNER_TEMP/sodium-target/$src"
           done
           # Stage only the two first-party offline headers used by the linked
           # printer providers, from the exact checked-out source.

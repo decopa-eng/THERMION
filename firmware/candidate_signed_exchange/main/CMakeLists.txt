@@ -2,6 +2,8 @@ set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
 idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopback_exchange.cpp" "loopback_listener.cpp" "unverified_http_reply.cpp" "signed_reply_verifier.cpp" "signed_reply_server.cpp" "challenge_wire.cpp" "challenge_client.cpp" "challenge_tcp.cpp" "challenge_listener.cpp" "platform_entropy.cpp" "platform_clock.cpp" "station_network_events.cpp" "peer_provision.cpp" "blob_checkpoint.cpp" "durable_local_service.cpp" "candidate_application.cpp" "candidate_printer.cpp" "printer_http_exchange.cpp" "sodium_image_verifier.cpp" "candidate_update_fixture.cpp" "nvs_local_storage.cpp" "nvs_wifi_profile.cpp" "station_trial_driver.cpp" "station_lifecycle.cpp"
     "${FW}/sdk_wifi_probe/sdk_wifi_boot_preparation.cpp"
     "${FW}/sdk_wifi_probe/sdk_wifi_start_probe.cpp"
+    "${FW}/sdk_wifi_probe/sdk_wifi_stop_probe.cpp"
+    "${FW}/sdk_wifi_probe/sdk_wifi_drain_probe.cpp"
     "${FW}/candidate_signed_target/main/fixture.cpp" "${FW}/candidate_signed_target/main/sodium_signature_grant.cpp"
     "${FW}/software_candidate/components/thm_wifi/network_status_owner.cpp"
     "${FW}/software_candidate/components/thm_wifi/wifi_setup_owner.cpp"
@@ -46,6 +48,7 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/candidate_sodium/main/sodium_verifier.cpp"
     PRIV_INCLUDE_DIRS
     "${FW}/sdk_wifi_probe"
+    "${FW}/network_mock/components/thm_wifi/include"
     "${FW}/software_candidate/components/thm_contracts/include"
     "${FW}/software_candidate/components/thm_wifi/include"
     "${FW}/software_candidate/components/thm_http/include"

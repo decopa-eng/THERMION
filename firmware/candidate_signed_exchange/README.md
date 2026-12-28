@@ -216,3 +216,5 @@ Rev456: configured setup requires committed identity before network admission; e
 Rev457: concrete SDK station trial witness uses exact armed request, resolved SSID and original IP event from same consumed network queue. Foreign/stale/repeated/lost events fail closed. Requires independently established exclusive first-connect and old producer drain; SDK raw events alone cannot prove attempt identity. Target fixture no lifecycle grant or radio execution. Rev457 exact CI pending.
 
 Rev458: reuse existing SDK boot preparation and one-shot start probe; nonmoving boot-lifetime lifecycle owner checks historical first STA start, refuses prior/repeated activity and backward queue ticks. Requires exclusive owner and loss accounting; no positive teardown witness or physical execution. Rev458 CI pending.
+
+Rev459: same station lifecycle reuses existing WifiTeardown, SDK stop and ordered drain marker. Explicit shutdown after consumer retirement, exact external producer proof, no positive quiescence inferred from disconnect, no restart/deinit or destruction authority. Target denies physical execution. Rev459 exact CI pending.

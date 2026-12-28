@@ -4,20 +4,36 @@
 #include "station_trial_driver.hpp"
 #include "sdk_wifi_boot_preparation.hpp"
 #include "sdk_wifi_start_probe.hpp"
+#include "sdk_wifi_stop_probe.hpp"
+#include "sdk_wifi_drain_probe.hpp"
+#include "thm/wifi_teardown.hpp"
 namespace thm::qualification {
 // Nonmoving boot-lifetime composition. Reuses the existing one-shot
 // SDK initialization and start probe. External owner must exclude other
 // SDK users and account for upstream event loss for the entire lifetime.
 // No destruction after registration, no automatic reinitialization,
-// reconnect, deinit, or positive teardown witness. Keep this object in
-// boot-lifetime storage even on a partial SDK failure.
+// reconnect or deinit. Keep in boot-lifetime storage even on partial
+// failure or historical teardown completion; never infer safe destruction.
 class SdkStationLifecycle final {
     thm::SdkWifiBootPreparation boot_{};
     thm::SdkWifiStartProbe start_{};
     std::optional<SdkStationEvents> events_{};
+    std::optional<thm::SdkWifiStopProbe> stop_{};
+    thm::SdkWifiDrainProbe drain_{};
+    thm::WifiTeardown teardown_{};
     candidate::NetworkTick const max_age_;
     bool attempted_{},admitted_{},retired_{};
     [[nodiscard]] bool trial_ready(candidate::WifiSetupRequest const&) noexcept;
+    struct TeardownOps {
+        SdkStationLifecycle& self;
+        [[nodiscard]] bool handlers_attached() noexcept;
+        [[nodiscard]] thm::WifiRegistrationPhase close_handlers() noexcept;
+        [[nodiscard]] thm::WifiStopPhase request_stop(std::uint64_t,std::uint64_t) noexcept;
+        [[nodiscard]] thm::WifiStopPhase poll_stop(std::uint64_t) noexcept;
+        [[nodiscard]] thm::WifiFencePhase begin_marker(std::uint64_t,std::uint64_t) noexcept;
+        [[nodiscard]] thm::WifiFencePhase poll_marker(std::uint64_t) noexcept;
+        [[nodiscard]] bool close_marker() noexcept;
+    };
 public:
     explicit SdkStationLifecycle(candidate::NetworkTick maximum_age) noexcept:max_age_(maximum_age){}
     SdkStationLifecycle(SdkStationLifecycle const&)=delete;
@@ -31,8 +47,19 @@ public:
     [[nodiscard]] SdkStationEvents* events() noexcept{return events_?&*events_:nullptr;}
     [[nodiscard]] StationLifecycleWitness witness() & noexcept;
     StationLifecycleWitness witness() &&=delete;
-    // Only invalidate publication. Disconnect is not proof of producer
-    // cessation; actual stop/drain qualification remains a separate step.
+    // Explicit asynchronous shutdown after retiring the application and
+    // all network consumers. The caller retains exclusive SDK ownership.
+    // No positive producer proof from SDK stop, netif-down or queue silence.
+    [[nodiscard]] thm::WifiTeardownPhase begin_teardown(std::uint64_t attempt,
+        candidate::NetworkTick duration,bool exclusive_sta,bool consumers_retired) noexcept;
+    [[nodiscard]] thm::WifiTeardownPhase poll_teardown() noexcept;
+    // The external producer source must sample actual quiescence at the
+    // supplied current tick, not relabel a prior receipt.
+    using ProducerSource=thm::WifiProducerReceipt (*)(void*,candidate::NetworkTick) noexcept;
+    [[nodiscard]] thm::WifiTeardownPhase confirm_producers(void*,ProducerSource) noexcept;
+    void cancel_teardown() noexcept;
+    [[nodiscard]] thm::WifiTeardownPhase teardown_phase() const noexcept{return teardown_.phase();}
+    // Only invalidate publication, not stop/deinit or producer cessation.
     void retire() noexcept;
 };
 }
