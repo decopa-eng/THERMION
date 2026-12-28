@@ -1257,3 +1257,5 @@ Rev535 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-
 Rev535 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-FIXTURE-STACK-REV535-VERIFIED.json) exact ca68f5c3642e5fb17ff17dc0d6e143f7e6e1f23f, five workflows SUCCESS, native 8730/8730, target 84 units. Maximum fixture frame -7104 B, static text +286 B; target link-only, no runtime RAM claim.
 
 Rev536 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PRINTER-OBSERVED-GATE-LOSS-REV536.json) sticky borrowed gate loss suppresses stale scheduled tick/completion and retires on owner poll. Existing SDK Linux case expanded without extra server connection; exact CI pending. INT-344-B/C open.
+
+Rev537 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SHARED-NETWORK-CONSUMER-RETIREMENT-REV537.json) shared network loss retires both root consumers, signed runtime idle/pending native fixture, no durable mutation. Rev536 SDK Linux 9/9 and native 8730/8730 inspected, target pending at inspection. Exact Rev537 CI pending; no physical admission.

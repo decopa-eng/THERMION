@@ -119,9 +119,7 @@ CandidateLocalDisplay CandidateApplication::local_dashboard() noexcept {
         // The second owner observation can itself be the first observer
         // of link loss. Do not return an admitted Wi-Fi snapshot in that case.
         if(wifi_network_retired_){
-#ifdef ESP_PLATFORM
-            if(!manual_printer_allowed())retire_printer_schedule();
-#endif
+            retire_network_consumers();
             wifi=WifiConnectionState::retired;
         }
         else if(advisory.network&&advisory.observation.identity){
@@ -219,19 +217,28 @@ bool CandidateApplication::start(NetworkStatusPort network,NetworkTick ttl,Netwo
 bool CandidateApplication::begin_for(ApiOperation operation,std::uint64_t generation,NetworkTick duration,bool approval) noexcept {
     if(busy_||closed_)return false;
     Busy busy(busy_);
+    if(wifi_network_retired_){retire_network_consumers();return false;}
     if(!service_.running()||service_.active()||!approval||!refresh())return false;
-    return service_.begin_for(operation,generation,duration,approval);
+    const bool begun=service_.begin_for(operation,generation,duration,approval);
+    if(wifi_network_retired_){retire_network_consumers();return false;}
+    return begun;
 }
 ChallengeTcpResult CandidateApplication::step() noexcept {
     if(busy_||closed_)return {};
     Busy busy(busy_);
+    if(wifi_network_retired_){retire_network_consumers();return {};}
     if(!service_.active()||!refresh())return {};
-    return service_.step();
+    const auto result=service_.step();
+    if(wifi_network_retired_){retire_network_consumers();return {};}
+    return result;
 }
 bool CandidateApplication::poll_idle() noexcept {
     if(busy_||closed_)return false;
     Busy busy(busy_);
-    return service_.running()&&!service_.active()&&refresh()&&service_.poll_idle();
+    if(wifi_network_retired_){retire_network_consumers();return false;}
+    const bool live=service_.running()&&!service_.active()&&refresh()&&service_.poll_idle();
+    if(wifi_network_retired_){retire_network_consumers();return false;}
+    return live;
 }
 bool CandidateApplication::select_printer(NetworkStatusPort network,pa::AdvisoryConfig config,
     std::string_view serial,SnapmakerProfile profile) noexcept {
@@ -343,7 +350,11 @@ PeriodicPrinterProgress CandidateApplication::poll_periodic_printer() noexcept {
     Busy busy(busy_);
     auto& run=printer_schedule_;
     if(run.state==S::idle||run.state==S::retired)return P::refused;
-    auto fail=[&]() noexcept {retire_printer_schedule();return P::refused;};
+    auto fail=[&]() noexcept {
+        if(wifi_network_retired_)retire_network_consumers();
+        else retire_printer_schedule();
+        return P::refused;
+    };
     // A borrowed network gate can observe sticky loss between owner turns.
     // Never publish an old completion or pending due tick after that loss.
     if(wifi_network_retired_)return fail();
@@ -404,9 +415,7 @@ NativeAdvisory CandidateApplication::printer_view() noexcept {
     if(busy_||closed_)return {};
     Busy busy(busy_);
     const auto result=network_allowed()?printer_.view():NativeAdvisory{};
-#ifdef ESP_PLATFORM
-    if(wifi_network_retired_&&!manual_printer_allowed())retire_printer_schedule();
-#endif
+    if(wifi_network_retired_){retire_network_consumers();return {};}
     return result;
 }
 bool CandidateApplication::inspect_update(SignedImageView image,bool local_approval) noexcept {
@@ -453,18 +462,19 @@ std::optional<NetworkStatus> CandidateApplication::confirmed_network(std::option
     }
     return live;
 }
-std::optional<NetworkStatus> CandidateApplication::observe_confirmed_network() noexcept {
-    // Root-only observation under the serialized Busy guard. Never cancel
-    // from confirmed_network(): a borrowed network callback may be running
-    // inside the very printer owner whose transport would be destroyed.
-    const auto live=confirmed_network(platform_monotonic_tick());
-    if(!live){
+void CandidateApplication::retire_network_consumers() noexcept {
+    // Never destroy a consumer from the borrowed confirmed_network callback.
+    // At the serialized root boundary both transports have returned.
+    // Durable grants/history remain intact; no restart or storage write.
+    service_.stop();
 #ifdef ESP_PLATFORM
-        if(!manual_printer_allowed())retire_printer_schedule();
-        else
+    if(!manual_printer_allowed())retire_printer_schedule();
 #endif
-        printer_.cancel_http();
-    }
+    printer_.close();
+}
+std::optional<NetworkStatus> CandidateApplication::observe_confirmed_network() noexcept {
+    const auto live=confirmed_network(platform_monotonic_tick());
+    if(wifi_network_retired_)retire_network_consumers();
     return live;
 }
 bool CandidateApplication::network_source_allowed(NetworkStatusPort network) noexcept {

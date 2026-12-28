@@ -3100,6 +3100,73 @@ void peer_provision_tests(){
                       !port.load(port.context),
                       "NVS uncertain commit closes handle and withholds authority");
             }
+            // A shared admitted Wi-Fi gate must retire the signed runtime
+            // at the first serialized root observation, even if its own
+            // transport was not polled. Exercise idle and pending service.
+            for(bool pending:{false,true}){
+                disk=NvsTestStore{encode_checkpoint(initial)};
+                anchor.saved=checkpoint_anchor(initial);
+                struct Link {
+                    WifiProfileRecord saved{1,10};
+                    std::optional<WifiTrialEvidence> evidence{};
+                    bool available{};
+                } link;
+                CandidateWifiSetup wifi{
+                    {&link,[](void* p) noexcept -> std::optional<WifiProfileRecord>{
+                        return static_cast<Link*>(p)->saved;
+                    },[](void*,WifiSetupRequest const&) noexcept{return true;},
+                    [](void* p) noexcept{return static_cast<Link*>(p)->evidence;},
+                    [](void* p,WifiSetupRequest const&,WifiProfileRecord before,WifiProfileRecord after) noexcept{
+                        auto& l=*static_cast<Link*>(p);
+                        if(l.saved!=before)return false;
+                        l.saved=after;return true;
+                    },[](void*,WifiSetupRequest const&) noexcept{return true;}},
+                    {&link,[](void* p,WifiSetupAction action,WifiSetupRequest const& r,NetworkTick now) noexcept{
+                        auto& l=*static_cast<Link*>(p);
+                        if(action==WifiSetupAction::commit){
+                            l.available=true;l.evidence=WifiTrialEvidence{r,{1,1},now};
+                        }
+                        return true;
+                    }},
+                    {&link,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
+                        if(!now||!static_cast<Link*>(p)->available)return {};
+                        return NetworkStatus{LinkPhase::addressed,{1,1},*now,*now};
+                    }},10000000};
+                CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},
+                                             10000000,1,{}, {},wifi);
+                const auto expiry=platform_deadline(platform_monotonic_tick(),10000000);
+                if(!expiry)std::abort();
+                auto clocked=record;clocked.credential.expiry=*expiry;
+                auto transcript=encode_peer_provision(scope,clocked);
+                auto signature=sign_record(scope,clocked);
+                ProvisionPackageBytes package{};
+                std::copy(transcript.begin(),transcript.end(),package.begin());
+                std::copy(signature.begin(),signature.end(),package.begin()+transcript.size());
+                check(service.begin_wifi_setup(1,1,20,5000000,true)==WifiSetupResult::testing&&
+                      service.confirm_wifi_setup(1,true)==WifiSetupResult::committed&&
+                      service.open_existing("thm_trust","peer",root,scope,trusted)&&
+                      service.install_package(package,0,true)&&
+                      service.start(wifi.network,1000000,*expiry,seed,server_seed)&&
+                      (!pending||service.begin_for(ApiOperation::status,0,1000000,true)),
+                      "shared Wi-Fi signed runtime fixture");
+                const auto gate=service.wifi_network_port();
+                check(gate.context&&service.wifi_connection_state()==WifiConnectionState::admitted&&
+                      service.running()&&service.active()==pending,"healthy root observation preserves signed runtime");
+                link.available=false;
+                check(!gate.current(platform_monotonic_tick())&&
+                      service.wifi_connection_state()==WifiConnectionState::retired&&
+                      !service.running()&&!service.active()&&!service.step().claim,
+                      "root observation retires signed runtime immediately after borrowed gate loss");
+                link.available=true;
+                check(!service.start(wifi.network,1000000,*expiry,seed,server_seed)&&
+                      !service.poll_idle()&&!service.begin_for(ApiOperation::status,0,1000000,true)&&
+                      service.wifi_setup_state()==WifiSetupResult::committed&&
+                      service.mode().stop_asserted()&&disk.saved==encode_checkpoint(next)&&
+                      anchor.saved==checkpoint_anchor(next)&&disk.stages==1&&disk.commits==1,
+                      "sticky loss denies restart without durable mutation or thermal grant");
+                service.close();
+                check(disk.live==0,"retired signed runtime closes durable handles explicitly");
+            }
             nvs_test_store=nullptr;
             // Restore the existing anchor fixture and its operation counts.
             anchor=Anchor{checkpoint_anchor(initial)};
