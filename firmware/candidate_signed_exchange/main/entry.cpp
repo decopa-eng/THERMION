@@ -21,6 +21,7 @@
 #include "station_lifecycle.hpp"
 #include "sdk_station_application.hpp"
 #include "sdk_boot_observation.hpp"
+#include "signed_boot_attestation.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -34,7 +35,9 @@ using namespace thm::qualification;
 // frames independently observable even in the size-optimized target.
 #ifdef ESP_PLATFORM
 [[gnu::noinline]] int station_application_case() noexcept {
-    SdkBootObserver boot;
+    SignedBootAttestation authority({}, {}, {});
+    if(bind_boot_observation({},authority.port()))return 26;
+    SdkBootObserver boot(authority.port());
     BootEvidenceOwner boot_owner(boot.source());
     if(boot.sample(1000000,false)||boot_owner.current(platform_monotonic_tick())||
        boot.target_port().compatible({}))return 26;

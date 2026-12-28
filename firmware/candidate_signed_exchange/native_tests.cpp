@@ -20,6 +20,7 @@
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
 #include "sdk_boot_observation.hpp"
+#include "signed_boot_attestation.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -3233,6 +3234,53 @@ void application_image_inspection_tests(){
     constexpr ImageTrustPolicy policy{key,7,4,3,16};
     std::array<std::uint8_t,3> bytes{'a','b','c'};
     SignedImageView image{manifest,signature,bytes};
+    // Reuse the independent public signed image vector for the installed
+    // manifest path. Runtime witness is explicitly synthetic, not a
+    // claim of hardware trust; no manifest bytes supplied to the adapter.
+    struct BootFixture {
+        InstalledManifest installed{};
+        BootEvidence runtime{};
+        unsigned reads{},witnesses{};
+    } boot_fixture{{manifest,signature},{{2,BootSlot::b,digest},12,BootValidation::confirmed,BootSecurity::verified,true}};
+    const InstalledManifestSource installed{&boot_fixture,[](void* p,BootSlot slot) noexcept -> std::optional<InstalledManifest>{
+        auto& f=*static_cast<BootFixture*>(p);++f.reads;
+        return slot==BootSlot::b?std::optional{f.installed}:std::nullopt;
+    }};
+    const BootRuntimeWitness runtime{&boot_fixture,[](void* p,BootPartitionObservation const&,
+        CandidateImage const&) noexcept {
+        auto& f=*static_cast<BootFixture*>(p);++f.witnesses;return std::optional{f.runtime};
+    }};
+    SignedBootAttestation boot_authority(policy,installed,runtime);
+    BootPartitionObservation measured{BootSlot::b,0x190000,0x180000,ImageDigest{9},
+        BootValidation::confirmed,12,true,4};
+    const auto bound=bind_boot_observation(measured,boot_authority.port());
+    check(bound&&bound->manifest_bytes==3&&bound->evidence.running.digest==digest&&
+          bound->evidence.running.digest!=measured.sdk_digest&&boot_fixture.witnesses==1,
+          "trusted signed installed manifest binds exact transfer length and runtime identity");
+    boot_fixture.installed.signature[0]^=1;
+    check(!bind_boot_observation(measured,boot_authority.port())&&boot_fixture.witnesses==1,
+          "bad installed signature never reaches runtime witness");
+    boot_fixture.installed.signature=signature;
+    ++boot_fixture.installed.manifest.image.bytes;
+    check(!bind_boot_observation(measured,boot_authority.port())&&boot_fixture.witnesses==1,
+          "changed signed transfer length refused");
+    boot_fixture.installed.manifest=manifest;
+    boot_fixture.runtime.running.generation=1;
+    check(!bind_boot_observation(measured,boot_authority.port()),"boot generation must exceed signed predecessor");
+    boot_fixture.runtime.running.generation=2;boot_fixture.runtime.running.digest[0]^=1;
+    check(!bind_boot_observation(measured,boot_authority.port()),"runtime digest cannot replace signed identity");
+    boot_fixture.runtime.running.digest=digest;boot_fixture.runtime.observed_at=11;
+    check(!bind_boot_observation(measured,boot_authority.port()),"stale runtime witness refuses");
+    boot_fixture.runtime.observed_at=12;
+    boot_fixture.runtime.security=BootSecurity::unknown;boot_fixture.runtime.rollback_eligible=false;
+    const auto untrusted=bind_boot_observation(measured,boot_authority.port());
+    check(untrusted&&untrusted->evidence.security==BootSecurity::unknown&&
+          !untrusted->evidence.rollback_eligible,"valid signature never promotes platform security");
+    SignedBootAttestation missing_runtime(policy,installed,{});
+    check(!bind_boot_observation(measured,missing_runtime.port()),"no runtime witness no boot authority");
+    auto higher=policy;++higher.minimum_security_version;
+    SignedBootAttestation old(higher,installed,runtime);
+    check(!bind_boot_observation(measured,old.port()),"installed manifest security floor");
     CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{},policy);
     check(!app.inspect_update(image,false)&&app.inspect_update(image,true)&&
           !app.running()&&app.mode().stop_asserted()&&!app.mode().ready&&

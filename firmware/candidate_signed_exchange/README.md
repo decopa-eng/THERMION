@@ -228,3 +228,5 @@ Rev463: scoped exact trusted OTA layout policy and read-only SDK geometry verifi
 Rev464: common maintenance diagnostic invokes optional SDK target inspection only after fresh verified signed bytes; exact attested rollback identity, layout and capacity, bounded original verification tick, no cached authorization or flash lease. SDK station composition forwards the inspector. No physical/product admission; exact CI pending.
 
 Rev465: exact attested transfer length and actual running-partition read-only SHA-256 in bounded 256-byte chunks. Only matching bytes publish boot identity; original SDK digest and final metadata recheck retained. No write/selection or physical admission; exact CI pending.
+
+Rev466: installed canonical signed manifest adapter checks actual product/layout/security policy and exact runtime witness before readback. No signature-only boot trust, automatic selection or physical admission. Rev466 exact CI pending.

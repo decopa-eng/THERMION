@@ -92,13 +92,13 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     const bool bytes_match=bound&&verify_boot_bytes(*bound,reader,*deadline);
     // Recheck the live metadata after the authority and potentially long
     // readback. Exclusive metadata/flash ownership remains a prerequisite.
-    if(esp_ota_get_running_partition()!=running||state(running)!=initial||
-       geometry(running,slot)!=initial_geometry||
-       esp_ota_check_rollback_is_possible()!=m.sdk_rollback_possible)return {};
+    const bool stable=esp_ota_get_running_partition()==running&&state(running)==initial&&
+       geometry(running,slot)==initial_geometry&&
+       esp_ota_check_rollback_is_possible()==m.sdk_rollback_possible;
     const auto done=platform_monotonic_tick();
     if(readback.clock_failed||!done||*done<readback.floor){terminal_=true;return {};}
     last_tick_=done;
-    if(*done>=*deadline)return {};
+    if(*done>=*deadline||!stable)return {};
     measurement_=m;geometry_=initial_geometry;
     if(bytes_match)evidence_=bound->evidence;
     return measurement_;
