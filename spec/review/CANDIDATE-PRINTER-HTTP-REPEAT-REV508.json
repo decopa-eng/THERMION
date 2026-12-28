@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "revision": 508,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "f3e3b15c4d22eae75b6907c8bea63bee02811b1a",
+  "change": "Allow repeated fixed read-only HTTP queries within an explicitly started bounded printer session, requiring exact network/session, increasing operation, original session deadline and selected owner's live view before socket transfer. Keep implicit one-operation path and terminal failure policy. No external transport, arbitrary query, command or physical output.",
+  "tests": "Extend existing PrusaLink/Moonraker/Snapmaker actual loopback socket fixture to two sequential reports per explicit session, wrong identity/session and replay denial with descriptor retention; existing implicit failure/cancellation tests retained. Existing native/target CI only.",
+  "limitations": [
+    "Local loopback only; no real printer authentication, external connection, automatic polling scheduler or device execution. Rev507 native ON/OFF passed at inspection, target pending. Rev508 exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

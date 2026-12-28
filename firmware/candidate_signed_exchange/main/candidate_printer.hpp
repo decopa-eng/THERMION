@@ -16,6 +16,9 @@ class CandidatePrinter final {
     candidate::NetworkStatusPort network_{};
     std::optional<PrinterHttpExchange> http_{};
     candidate::NetworkTick http_deadline_{};
+    candidate::NetworkIdentity session_network_{};
+    std::uint64_t session_{},last_operation_{};
+    candidate::NetworkTick session_deadline_{};
     bool closed_{};
     [[nodiscard]] bool begin_at(candidate::NetworkIdentity,std::uint64_t,candidate::NetworkTick,candidate::NetworkTick) noexcept;
     [[nodiscard]] bool submit_at(candidate::SessionToken,std::span<std::uint8_t const>,candidate::NetworkTick,candidate::NetworkTick) noexcept;
@@ -32,8 +35,9 @@ public:
     [[nodiscard]] bool submit(candidate::SessionToken,std::span<std::uint8_t const>,
         candidate::NetworkTick duration) noexcept;
     [[nodiscard]] candidate::NativeAdvisory view() noexcept;
-    // Fresh one-operation session; only the fixed query of the selected
-    // HTTP provider. Transfer is nonblocking, local IPv4 qualification only.
+    // Fixed read-only query. An explicit bounded session may carry multiple
+    // strictly increasing operations; a fresh implicit session starts at 1.
+    // Transfer is nonblocking, local IPv4 qualification only.
     [[nodiscard]] bool begin_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration,
         std::string_view snapmaker_token={}) noexcept;
     [[nodiscard]] PrinterHttpProgress step_http() noexcept;

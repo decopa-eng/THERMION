@@ -35,10 +35,14 @@ bool CandidatePrinter::begin(NetworkIdentity id,std::uint64_t session,NetworkTic
     return expiry&&begin_at(id,session,*expiry,*now);
 }
 bool CandidatePrinter::begin_at(NetworkIdentity id,std::uint64_t session,NetworkTick expiry,NetworkTick now) noexcept {
-    return std::visit([&](auto& owner) noexcept {
+    const bool accepted=std::visit([&](auto& owner) noexcept {
         if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return false;
         else return owner.begin(id,session,expiry,now);
     },owner_);
+    if(accepted){
+        session_network_=id;session_=session;session_deadline_=expiry;last_operation_=0;
+    }
+    return accepted;
 }
 bool CandidatePrinter::submit(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick duration) noexcept {
     if(closed_||http_)return false;
@@ -65,6 +69,7 @@ bool CandidatePrinter::submit_at(SessionToken token,std::span<std::uint8_t const
     // signal a missing clock through the shared borrowed network owner:
     // that could retire unrelated users of the same network status.
     if(retire)close();
+    if(accepted)last_operation_=token.operation;
     return accepted;
 }
 NativeAdvisory CandidatePrinter::view() noexcept {
@@ -78,7 +83,7 @@ NativeAdvisory CandidatePrinter::view() noexcept {
 }
 bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,NetworkTick duration,
     std::string_view snapmaker_token) noexcept {
-    if(closed_||http_||token.lane!=TransportLane::http||token.operation!=1||
+    if(closed_||http_||token.lane!=TransportLane::http||!token.operation||
        !duration||duration>1000000||!stream.valid())return false;
     std::optional<ReadOnlyQuery> query;
     if(std::holds_alternative<PrusaLinkOwner>(owner_))query=ReadOnlyQuery::prusalink_status;
@@ -86,7 +91,18 @@ bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,Networ
     const bool snapmaker=std::holds_alternative<SnapmakerStatusOwner>(owner_);
     if(snapmaker?snapmaker_token.empty():(!query||!snapmaker_token.empty()))return false;
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
-    if(!deadline||!begin_at(token.network,token.session,*deadline,*now))return false;
+    if(!deadline)return false;
+    if(session_&&*now<session_deadline_){
+        if(token.network!=session_network_||token.session!=session_||
+           token.operation<=last_operation_||*deadline>session_deadline_)return false;
+        // A recorded session is not a live lease. Ask the selected owner
+        // at the same tick before transferring a new descriptor.
+        const auto live=std::visit([&](auto& owner) noexcept -> NativeAdvisory {
+            if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return {};
+            else return owner.view(now);
+        },owner_);
+        if(live.network!=token.network)return false;
+    }else if(token.operation!=1||!begin_at(token.network,token.session,*deadline,*now))return false;
     http_.emplace(network_);http_deadline_=*deadline;
     const bool begun=snapmaker?
         http_->begin_snapmaker(static_cast<OwnedStream&&>(stream),snapmaker_token,token,*deadline,now):
@@ -116,6 +132,7 @@ void CandidatePrinter::cancel_http() noexcept {
 }
 void CandidatePrinter::close() noexcept {
     http_.reset();closed_=true;
+    session_network_={};session_=last_operation_=session_deadline_=0;
     owner_.emplace<std::monostate>();
 }
 }

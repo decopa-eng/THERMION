@@ -5386,14 +5386,26 @@ void application_printer_http_tests(){
         constexpr NetworkIdentity id{1,1};
         const bool snapmaker=provider==Provider::snapmaker;
         check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config,{},
-              snapmaker?SnapmakerProfile::legacy_printing_only:SnapmakerProfile::unconfirmed),"HTTP provider setup");
+              snapmaker?SnapmakerProfile::legacy_printing_only:SnapmakerProfile::unconfirmed)&&
+              app.begin_printer(id,1,5000000),"HTTP provider explicit bounded session");
+        for(std::uint64_t operation=1;operation<=2;++operation){
         TcpPair pair;const int fd=pair.client;pair.client=-1;
         OwnedStream incoming(fd);
-        constexpr SessionToken token{L::http,id,1,1};
+        const SessionToken token{L::http,id,1,operation};
         constexpr std::string_view fake_token="01234567-89ab-cdef-0123-456789abcdef";
         check(!app.begin_printer_http(std::move(incoming),token,1000000,snapmaker?std::string_view{}:fake_token)&&incoming.valid(),
               "token required only for selected Snapmaker provider");
-        check(app.begin_printer_http(std::move(incoming),token,1000000,snapmaker?fake_token:std::string_view{})&&!incoming.valid()&&
+        const auto secret=snapmaker?fake_token:std::string_view{};
+        auto wrong=token;wrong.network={2,1};
+        check(!app.begin_printer_http(std::move(incoming),wrong,1000000,secret)&&incoming.valid(),
+              "wrong network cannot transfer HTTP socket");
+        wrong=token;wrong.session=2;
+        check(!app.begin_printer_http(std::move(incoming),wrong,1000000,secret)&&incoming.valid(),
+              "cannot replace a live bounded session");
+        if(operation==2)check(!app.begin_printer_http(std::move(incoming),{L::http,id,1,1},1000000,secret)&&
+              incoming.valid()&&app.printer_view().revisions.activity==1,
+              "replayed operation refuses without consuming socket or prior report");
+        check(app.begin_printer_http(std::move(incoming),token,1000000,secret)&&!incoming.valid()&&
               app.step_printer_http()==P::pending,"HTTP stream transferred, no synchronous read");
         std::array<char,192> request{};std::size_t used{};
         // A stream write/read may be partial. Collect only the bounded
@@ -5423,9 +5435,10 @@ void application_printer_http_tests(){
         }
         const auto view=app.printer_view();
         check(result==P::delivered&&closed_fd(fd)&&view.observation.progress_permille&&
-              view.observation.progress_permille->value==500&&
+              view.observation.progress_permille->value==500&&view.revisions.activity==operation&&
               app.step_printer_http()==P::refused&&!app.thermal().heater.applied(),
-              "EOF validates and delivers exact one-shot passive report");
+              "EOF delivers next passive report within original session");
+        }
     }
     for(unsigned kind=0;kind<3;++kind){
         NetworkStatusOwner wifi(10000000);
