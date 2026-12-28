@@ -60,7 +60,7 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     const LanTlsAdmission request{endpoint,token,ReadOnlyQuery::prusalink_status,"thermion.test",digest,*deadline};
     const auto port=trust.port();
     if(!port.claim(port.context,request,*now)||!port.check(port.context,request,*now))return 27;
-    port.finish(port.context,request);
+    port.finish(port.context,request,true);
     if(!trust.retired()||port.claim(port.context,request,*now))return 27;
     const PrinterTrustProfile disabled{17,0};
     const auto encoded=encode_printer_trust(disabled);

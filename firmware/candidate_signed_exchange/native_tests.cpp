@@ -4727,6 +4727,18 @@ void printer_trust_profile_tests(){
         wifi.saved[19]=10;
     }
     {
+        NvsPrinterTrustAuthority abandoned(17,anchor.port());
+        const auto port=abandoned.port();
+        if(!abandoned.issue(token,5000000,true))std::abort();
+        const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,1000000);
+        if(!deadline)std::abort();
+        const LanTlsAdmission request{profile.endpoint,token,profile.query,profile.name.data(),profile.ca_sha256,*deadline};
+        if(!port.claim(port.context,request,*now))std::abort();
+        port.finish(port.context,request,false);
+        auto second=token;++second.operation;
+        check(!abandoned.renew(second,5000000,true),"printer trust unsuccessful release terminal");
+    }
+    {
         NvsPrinterTrustAuthority repeat(17,anchor.port());
         auto port=repeat.port();
         auto second=token;++second.operation;
@@ -4740,7 +4752,7 @@ void printer_trust_profile_tests(){
         const LanTlsAdmission request{profile.endpoint,token,profile.query,profile.name.data(),profile.ca_sha256,*deadline};
         check(port.claim(port.context,request,*now)&&!repeat.renew(second,5000000,true),
               "printer trust renewal refuses active grant");
-        port.finish(port.context,request);
+        port.finish(port.context,request,true);
         check(!repeat.renew(token,5000000,true)&&!repeat.renew(skipped,5000000,true)&&
               !repeat.renew(foreign,5000000,true)&&!repeat.renew(second,5000000,false)&&
               repeat.renew(second,5000000,true)&&store.writes==writes,
@@ -4750,7 +4762,7 @@ void printer_trust_profile_tests(){
         const LanTlsAdmission next_request{profile.endpoint,second,profile.query,profile.name.data(),profile.ca_sha256,*deadline2};
         check(!port.claim(port.context,request,*now2)&&port.claim(port.context,next_request,*now2)&&
               port.check(port.context,next_request,*now2),"printer trust stable port new grant only");
-        port.finish(port.context,next_request);
+        port.finish(port.context,next_request,true);
         repeat.revoke();
         check(!repeat.renew(skipped,5000000,true),"printer trust explicit revoke prevents renewal");
     }
@@ -4766,7 +4778,7 @@ void printer_trust_profile_tests(){
               !port.claim(port.context,request,*now),"printer trust live anchored grant");
         check(NvsPrinterTrustStore::replace(profile,disabled,anchor.port(),1000000,true)==C::committed&&
               !port.check(port.context,request,*now),"printer trust durable revocation invalidates active grant");
-        port.finish(port.context,request);
+        port.finish(port.context,request,true);
         store.saved=bytes;
         check(!NvsPrinterTrustStore::load(17,anchor.port())&&!port.claim(port.context,request,*now),
               "printer trust rejects restored stale generation");

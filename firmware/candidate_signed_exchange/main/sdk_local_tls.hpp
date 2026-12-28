@@ -58,7 +58,7 @@ class SdkLocalTls final {
         candidate::NetworkIdentity,candidate::NetworkTick start,candidate::NetworkTick deadline,bool,
         LanTlsEndpoint={},LanTlsTrustPort={},candidate::SessionToken={},candidate::ReadOnlyQuery={}) noexcept;
     [[nodiscard]] bool live() noexcept;
-    void retire() noexcept;
+    void retire(bool delivered=false) noexcept;
 public:
     SdkLocalTls(candidate::NetworkStatusPort n,TlsWallTimePort wall) noexcept:network_(n),wall_(wall){}
     ~SdkLocalTls(){retire();}

@@ -46,7 +46,9 @@ struct LanTlsTrustPort {
     void* context{};
     bool (*check)(void*,LanTlsAdmission const&,candidate::NetworkTick) noexcept{};
     bool (*claim)(void*,LanTlsAdmission const&,candidate::NetworkTick) noexcept{};
-    void (*finish)(void*,LanTlsAdmission const&) noexcept{};
+    // delivered is true only after authenticated payload take; cancellation
+    // and all failure paths release the lease without renewal eligibility.
+    void (*finish)(void*,LanTlsAdmission const&,bool delivered) noexcept{};
     [[nodiscard]] constexpr bool configured() const noexcept{return context&&check&&claim&&finish;}
 };
 
@@ -120,7 +122,7 @@ public:
             [](void* p,LanTlsAdmission const& r,candidate::NetworkTick now) noexcept {
                 return static_cast<LanTlsTrustOwner*>(p)->claim(r,now);
             },
-            [](void* p,LanTlsAdmission const& r) noexcept {
+            [](void* p,LanTlsAdmission const& r,bool) noexcept {
                 static_cast<LanTlsTrustOwner*>(p)->finish(r);
             }};
     }

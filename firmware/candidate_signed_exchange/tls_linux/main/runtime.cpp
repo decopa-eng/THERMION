@@ -274,7 +274,7 @@ extern "C" void app_main(){
                 if(!port.claim(port.context,request,*check_start)||port.claim(port.context,request,*check_start)||
                    !port.check(port.context,request,*check_start)||port.check(port.context,changed,*check_start))
                     fail("lease binding");
-                port.finish(port.context,request);
+                port.finish(port.context,request,true);
                 if(!lease.retired()||port.claim(port.context,request,*check_start))fail("lease replay");
             }
         }

@@ -23,13 +23,13 @@ using namespace candidate;
 namespace {
 struct Busy{bool& b;explicit Busy(bool& flag) noexcept:b(flag){b=true;}~Busy(){b=false;}};
 }
-void SdkLocalTls::retire() noexcept {
+void SdkLocalTls::retire(bool delivered) noexcept {
     attempted_=true;verified_=false;
     if(tls_){auto* old=tls_;tls_=nullptr;(void)esp_tls_conn_destroy(old);}
     if(trust_claimed_){
         trust_claimed_=false;
         const LanTlsAdmission request{endpoint_,response_.token,status_query_,name_.data(),ca_sha256_,deadline_};
-        trust_.finish(trust_.context,request);
+        trust_.finish(trust_.context,request,delivered);
     }
     config_={};name_.fill(0);identity_={};last_=deadline_=0;last_wall_=0;port_=0;
     endpoint_={};interface_={};trust_={};ca_sha256_.fill(0);
@@ -260,7 +260,7 @@ bool SdkLocalTls::take_query_into(SessionPayload& result) noexcept {
     if(busy_||!tls_||!query_complete_)return false;
     Busy guard(busy_);
     if(!live()){retire();return false;}
-    result=response_;retire();return true;
+    result=response_;retire(true);return true;
 }
 }
 #endif

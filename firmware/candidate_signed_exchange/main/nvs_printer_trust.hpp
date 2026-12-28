@@ -140,7 +140,7 @@ public:
     }
 };
 // One live grant per stable owner lifetime; explicit next-operation renewal
-// only after the previous transport finishes. The independently committed
+// only after the previous authenticated payload is taken. The independently committed
 // Wi-Fi profile is re-read on issuance. Later checks consult the independent
 // anchor, not the NVS blob on every TLS record. The storage contract requires
 // all authorized profile transitions to advance that anchor first; root
@@ -189,7 +189,7 @@ public:
         terminal_=true;return false;
     }
     // A serialized root caller may request precisely the next operation
-    // after successful delivery, with renewed local approval. This is not
+    // after successful authenticated take, with renewed local approval. This is not
     // automatic retry or a replacement session. Failed/abandoned root
     // transports must not call renew; the root remains fail-closed.
     [[nodiscard]] bool renew(candidate::SessionToken token,candidate::NetworkTick duration,bool approval) noexcept {
@@ -219,13 +219,18 @@ public:
                 if(!self.current())return false;
                 auto port=self.grant_->port();return port.claim(port.context,r,now);
             },
-            [](void* p,LanTlsAdmission const& r) noexcept {
+            [](void* p,LanTlsAdmission const& r,bool delivered) noexcept {
                 auto& self=*static_cast<NvsPrinterTrustAuthority*>(p);
                 if(self.busy_)return;
                 Busy guard(self.busy_);
-                if(!self.current())return;
-                auto port=self.grant_->port();port.finish(port.context,r);
-                self.finished_=self.grant_->retired();
+                // Release without a new borrowed anchor callback after
+                // final authenticated take. Renewal rechecks the anchor.
+                if(self.terminal_||!self.issued_||self.grant_->retired())return;
+                auto port=self.grant_->port();port.finish(port.context,r,delivered);
+                if(self.grant_->retired()){
+                    self.finished_=delivered;
+                    if(!delivered)self.terminal_=true;
+                }
             }};
     }
     LanTlsTrustPort port() &&=delete;
