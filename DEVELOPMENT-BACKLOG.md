@@ -1273,3 +1273,5 @@ Rev538 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-
 Rev539 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PREUSE-NETWORK-RETIREMENT-REV539-VERIFIED.json) exact 16c81c81ca02e41c64e14bcda4ca72b954874f1c, six workflows SUCCESS, SDK Linux 9/9, native 8798/8798, target 84 units, text -12 B with measured layouts unchanged.
 
 Rev540 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-COOPERATIVE-NETWORK-TURN-REV540.json) explicit cooperative admitted-network owner turn, separate display and setup, existing consumers only, native and SDK Linux exercise without extra server connection; target link refusal fixture. Exact CI pending; no production scheduler or physical admission.
+
+Rev541 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-COOPERATIVE-SETUP-TURN-REV541.json) cooperative turn monitors existing setup expiry/selection drift without confirmation or retry; native targeted healthy and terminal cleanup cases. Exact CI pending; no physical admission.

@@ -5482,6 +5482,33 @@ void application_wifi_setup_tests(){
               !app.thermal().heater.applied()&&!app.thermal().fan.applied(),
               "confirmed setup opens network boundary only; no reconfiguration after admission");
     }
+    for(bool expired:{false,true}){
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,expired?100000:5000000,true)==R::testing,
+              "cooperative setup turn fixture");
+        f.trial_ready=true;
+        const auto reads=f.network_reads;
+        const auto healthy=app.poll_network_turn();
+        check(healthy.wifi==WifiConnectionState::testing&&!healthy.signed_exchange&&
+              !healthy.printer_http&&!healthy.service_running&&f.commits==0&&
+              f.aborts==0&&f.network_reads==reads,
+              "setup turn monitors trial without confirming or driving consumers");
+        if(expired){
+            // Wait only in the host fixture, not the owner turn. Expiry
+            // is a real platform monotonic deadline rather than a fake receipt.
+            usleep(120000);
+        }else f.record={2,30}; // external durable selection drift
+        const auto ended=app.poll_network_turn();
+        const auto expected=expired?WifiConnectionState::canceled:WifiConnectionState::uncertain;
+        check(ended.wifi==expected&&!ended.signed_exchange&&!ended.printer_http&&
+              !ended.service_running&&f.starts==1&&f.aborts==1&&f.commits==0&&!f.staged&&
+              !app.wifi_network_port().context&&app.confirm_wifi_setup(1,true)==R::refused&&
+              f.record==(expired?WifiProfileRecord{1,10}:WifiProfileRecord{2,30}),
+              "setup turn cleans expired or drifted trial without commit or publication");
+        check(app.poll_network_turn().wifi==expected&&f.aborts==1,
+              "terminal setup turn does not repeat cleanup");
+    }
     {
         Fixture f;auto ports=f.ports();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);

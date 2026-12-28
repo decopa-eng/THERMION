@@ -528,6 +528,10 @@ CandidateNetworkTurn CandidateApplication::poll_network_turn() noexcept {
     if(busy_)return result;
     // Each existing root operation owns its Busy guard. The serialized
     // caller must not interleave turns; there is no callback between them.
+    // An already approved trial also needs its deadline and storage
+    // consistency monitored when no display or setup UI is polling.
+    // Poll may abort/clean up, but cannot confirm or initiate a trial.
+    if(wifi_state_==WifiSetupResult::testing)(void)poll_wifi_setup();
     result.wifi=wifi_connection_state();
     if(result.wifi!=WifiConnectionState::admitted)return result;
     auto retired=[]() noexcept {

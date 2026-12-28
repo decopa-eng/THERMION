@@ -309,9 +309,10 @@ public:
     // eligibility; observed loss is terminal even before first use.
     [[nodiscard]] WifiConnectionState wifi_connection_state() noexcept;
     // Explicit cooperative owner turn, independent of display preferences.
-    // Sample the admitted network, drive at most one step per existing
-    // consumer, preserve returned claims, never start/retry an operation.
-    // Caller owns scheduling; no wait, task, radio or thermal authority.
+    // Poll an existing setup trial for expiry/cleanup, never confirm it.
+    // Otherwise sample the admitted network and drive at most one step
+    // per existing consumer. Never start/retry an operation. Caller owns
+    // scheduling; no wait, task, new radio start or thermal authority.
     [[nodiscard]] CandidateNetworkTurn poll_network_turn() noexcept;
     // Explicit local storage inspection only. Never releases a key,
     // decrypts, changes storage or starts radio. Matching header is NOT
