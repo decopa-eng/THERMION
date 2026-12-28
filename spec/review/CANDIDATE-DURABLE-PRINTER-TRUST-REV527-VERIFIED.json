@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "revision": 527,
+  "status": "VERIFIED_SCOPED_NATIVE_DURABLE_TRUST_SDK_LINUX_TRANSPORT_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "716f202dd4a3516018cc60dd0fd3e8e00ebd5bbf",
+  "candidate_receipt": "spec/review/CANDIDATE-DURABLE-PRINTER-TRUST-REV527.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52333884038,
+    "job_id": 161859625625,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_SAME_CONTAINER_PRIVATE_IPV4_AND_LOOPBACK_TLS",
+    "checks": "9/9",
+    "application_root": {
+      "prusalink": "PASS",
+      "moonraker": "PASS"
+    },
+    "interface_markers": [
+      "THERMION_TLS_INTERFACE_BIND_REFUSAL PASS",
+      "THERMION_TLS_INTERFACE_BOUND PASS"
+    ],
+    "other_markers": [
+      "THERMION_TLS_PRIVATE_IPV4 PASS",
+      "THERMION_TLS_POST_HANDSHAKE_REVOKE PASS"
+    ],
+    "durable_printer_trust_executed": false,
+    "synthetic_wifi_preferences": true,
+    "actual_separate_peer": false,
+    "first_party_warning_markers": 0
+  },
+  "native": {
+    "run_id": 52333884186,
+    "jobs": [
+      {
+        "id": 161859626415,
+        "sanitizers": "OFF",
+        "checks": 4356,
+        "passed": 4356
+      },
+      {
+        "id": 161859626623,
+        "sanitizers": "ON",
+        "checks": 4356,
+        "passed": 4356
+      }
+    ],
+    "combined_checks": 8712,
+    "delta_per_profile": 17,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "scope": "ACTUAL_STORE_AND_AUTHORITY_WITH_NATIVE_NVS_FAULT_INJECTION_AND_SYNTHETIC_ANCHOR",
+    "reviewed_assertions": "Canonical format, malformed flags/padding, deployment binding, local approval, durable provisioning, Wi-Fi mismatch, fresh issuance, claim exclusivity, durable revocation, stale blob refusal, restart with disabled record, tamper/truncation, interrupted commit, stale retry refusal and balanced handles"
+  },
+  "target": {
+    "job_id": 161859626059,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19471548,
+    "elf_sha256": "1ac1fbe89adeb846b57de1ca79a7ad56308f262507f4dbec2207618f68660e06",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170332,
+      ".flash.text": 970174
+    },
+    "section_delta_vs_rev526": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 176,
+      ".flash.text": 3902
+    },
+    "printer_layout": {
+      "application_bytes": 7368,
+      "exchange_bytes": 584,
+      "http_storage_bytes": 872,
+      "http_storage_savings_vs_two_owners_bytes": 576,
+      "printer_owner_bytes": 1872,
+      "tls_owner_bytes": 864,
+      "previous_transport_bytes": 56,
+      "transport_bytes": 48,
+      "transport_savings_bytes": 8,
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "runtime_executed": false
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "printer_step_http_bytes": 480,
+      "tls_live_bytes": 288,
+      "printer_begin_tls_raw_bytes": 320,
+      "sdk_tls_qualification_case_bytes": 2544,
+      "call_chain_bound": false
+    }
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "runs": [
+      {
+        "id": 52333884069,
+        "name": "Documentation consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52333884082,
+        "name": "Neutral specification consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52333884377,
+        "name": "Development workflow consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52333884174,
+        "name": "Independent review preparation",
+        "conclusion": "success"
+      },
+      {
+        "id": 52333884038,
+        "name": "Software actual SDK TLS runtime",
+        "conclusion": "success"
+      },
+      {
+        "id": 52333884186,
+        "name": "Software isolated signed HTTP exchange",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "review": "All six workflows successful at exact candidate. Native counts increased by 17 per profile and source assertions reviewed. Actual SDK Linux suite remains transport regression only; durable trust store has not been executed with real SDK NVS. Target static text +3902 B, rodata +176 B, DRAM and existing root/printer layout unchanged; external durable authority and maintenance storage not included in root layout. Source address prebind not directly offered by pinned esp_tls_cfg_t; public socket/state setters alone do not establish a supported complete nonblocking preconnected TLS lifecycle. Preserve interface binding and pre-payload source check, no unsupported SDK state manipulation. No duplicate manual tests.",
+  "next": "Execute durable trust profile provisioning and revocation with actual ESP-IDF Linux NVS, reuse existing private IPv4 root test and replace synthetic volatile authority with durable authority there where supported. Use isolated test-only initialized storage and synthetic independent anchor explicitly; verify persisted record and revocation across reopen, no production anchor claim. Review and address genuine integration or resource defects, not repeated isolated tests.",
+  "limitations": [
+    "Native NVS fault-injection double and synthetic independent anchor; real NVS persistence and production rollback-resistant hardware anchor not established.",
+    "Linux TLS regression uses existing volatile authority, same-container peer and synthetic Wi-Fi; no actual radio or production time/credentials.",
+    "Source-IP prebind remains unsupported in existing direct SDK configuration; exact source checked before payload.",
+    "Target compile/link only; external durable authority RAM, runtime heap/CPU and full call-chain stack not measured.",
+    "INT-344-B/C open; prior 25/25 scoped offline packages unchanged; no physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
