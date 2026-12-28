@@ -1,6 +1,7 @@
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
+#include "selected_runtime.hpp"
 #include "nvs_printer_trust.hpp"
 #include "nvs_flash.h"
 #include "mbedtls/x509.h"
@@ -137,6 +138,26 @@ extern "C" void app_main(){
     auto* ca_path=std::getenv("THM_TLS_CA");
     auto* port_text=std::getenv("THM_TLS_PORT");
     auto* mode=std::getenv("THM_TLS_CASE");
+    // No CA, socket, NVS or radio initialization for this profile test.
+    if(mode&&std::strcmp(mode,"selected_boot")==0){
+        static SelectedRuntimeRoot selected;
+        NetworkOwnerLoop loop(selected,1000,5000);
+        std::uint32_t bits=0;
+        const auto boot=selected_runtime_boot(selected,[&](std::uint32_t value) noexcept {
+            bits|=value;return true;
+        },[&]() noexcept {
+            const auto pending=bits;bits=0;
+            return loop.dispatch_notifications(pending);
+        });
+        const auto idle=loop.dispatch_notifications(0);
+        if(boot!=SelectedBootStatus::ready||!selected.inhibited()||
+           idle.network.state!=NetworkLoopState::waiting||!selected_runtime_event_ok(idle))
+            fail("selected runtime boot");
+        std::puts(selected_runtime_boot_report);
+        selected.close();
+        std::puts("THERMION_SDK_SELECTED_BOOT PASS");
+        std::fflush(stdout);std::exit(0);
+    }
     if(!ca_path||!port_text||!mode)fail("missing fixture");
     char* end{};
     const auto port=std::strtoul(port_text,&end,10);

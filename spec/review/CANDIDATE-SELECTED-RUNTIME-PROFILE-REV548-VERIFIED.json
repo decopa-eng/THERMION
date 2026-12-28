@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "revision": 548,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_NATIVE_REGRESSION_ISOLATED_TARGET_LINK_AND_SELECTED_IMAGE",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "8aff3ea0ecaf9bde809e28c31d094fc0e6122ea0",
+  "candidate_receipt": "spec/review/CANDIDATE-SELECTED-RUNTIME-PROFILE-REV548.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52378477174,
+    "job_id": 162012557140,
+    "exact_checkout_verified": true,
+    "checks": "9/9",
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "native": {
+    "run_id": 52378477293,
+    "jobs": [
+      {
+        "id": 162012557667,
+        "sanitizers": "OFF",
+        "checks": 4445,
+        "passed": 4445
+      },
+      {
+        "id": 162012558296,
+        "sanitizers": "ON",
+        "checks": 4445,
+        "passed": 4445
+      }
+    ],
+    "combined_checks": 8890,
+    "delta_per_profile": 1,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 162012558024,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19718972,
+    "elf_sha256": "c142fb37a786500ddbb536b0e4dd647b590d68a27f1ef28823a4ead11f5b6ee5",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170380,
+      ".flash.text": 981456,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev547": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 4,
+      ".iram0.text": 0
+    },
+    "entry_fixture_max_frame_bytes": 12048,
+    "station_application_case_frame_bytes": 11888,
+    "root_object_bytes": 7584,
+    "tls_owner_bytes": 864,
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "selected_runtime": {
+    "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
+    "first_party_units": 82,
+    "shared_source_units": 81,
+    "elf_bytes": 13852284,
+    "elf_sha256": "effd8efbac04516b2cb452f68ff95187b6611889f6a90d95700bf9d812200e80",
+    "image_bytes": 656208,
+    "image_sha256": "c4f2d6afba8ae57e4e7f9ef59a30c2d72ecf04b6e2e7fb8e2d5d6a076a79c42b",
+    "fixture_elf_sha256": "c142fb37a786500ddbb536b0e4dd647b590d68a27f1ef28823a4ead11f5b6ee5",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "sdkconfig_sha256": "f769b05eb7cdc2f7a1d9a2b70c9f6af477f4724f6a45cc0eaceb577fa32c0fee",
+    "section_bytes": {
+      ".dram0.bss": 15840,
+      ".dram0.data": 7900,
+      ".flash.rodata": 125928,
+      ".flash.text": 486340,
+      ".iram0.text": 35362
+    },
+    "entry_stack": {
+      "app_main_bytes": 1328,
+      "constructor_bytes": 608,
+      "sdk_advance_bytes": 512,
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "call_chain_bound": false
+    },
+    "runtime_executed": false,
+    "physical_operation_authorized": false,
+    "product_acceptance": false,
+    "artifact_uploaded": false
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52378477351,
+      52378477290,
+      52378477201,
+      52378477190,
+      52378477293,
+      52378477174
+    ]
+  },
+  "review": "Exact native startup facade and SDK Linux TLS regressions passed. Target default fixture preserved 84 first-party units; selected profile compiled 82 units, verified 81 shared source hashes and excluded three qualification-only units. Separate selected ELF and application BIN verified, no upload or execution. Fixture text +4 B, measured layouts unchanged; selected image is not feature-equivalent to full fixture or product.",
+  "limitations": [
+    "Selected image is deliberately inhibited/unconfigured, with no admitted external producers, sensors, actuators, storage, credentials or radio. Selected entry was linked only; native startup reconstructed the sequence. GCC frames are not a call-chain bound. No target runtime/resource measurements, product/field or independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

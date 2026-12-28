@@ -28,13 +28,18 @@ public:
         candidate::NetworkTick monitor) noexcept:loop_(root,active,monitor),task_(task){}
     SdkNetworkOwnerLoop(SdkNetworkOwnerLoop const&)=delete;
     SdkNetworkOwnerLoop& operator=(SdkNetworkOwnerLoop const&)=delete;
+    // Boot and qualification must not block waiting for a missing event.
+    [[nodiscard]] NetworkOwnerEventResult try_advance() noexcept {
+        if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};
+        return loop_.dispatch_notifications(take(0));
+    }
     // One bounded owner turn, with at most one notification wait.
     // May sleep indefinitely ONLY if no live lane supplies a wake.
     // A producer arriving between the check and wait sets persistent
     // bits; xTaskNotifyWait clears on exit, not entry.
     [[nodiscard]] NetworkOwnerEventResult advance() noexcept {
         if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};
-        auto result=loop_.dispatch_notifications(take(0));
+        auto result=try_advance();
         if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
         TickType_t timeout=portMAX_DELAY;
         if(result.network.wake){

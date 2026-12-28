@@ -5497,17 +5497,36 @@ void application_wifi_setup_tests(){
     };
     const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
     {
-        SelectedRuntimeRoot selected;
-        NetworkOwnerLoop loop(selected,1000,5000);
-        const auto stopped=loop.dispatch_notifications(owner_stop_bit);
-        const auto first=loop.dispatch_notifications(owner_display_bit);
-        const auto presentation=loop.dispatch_notifications(0);
-        const auto idle=loop.dispatch_notifications(0);
-        check(stopped.stop&&selected_runtime_event_ok(stopped)&&first.network.turn&&
-              selected_runtime_event_ok(first)&&presentation.display&&selected_runtime_event_ok(presentation)&&
-              idle.network.state==NetworkLoopState::waiting&&selected_runtime_event_ok(idle)&&
-              selected.inhibited(),"selected profile boots stopped and unconfigured, presents disabled, then waits");
-        selected.close();
+        // The exact target startup sequencer, not a second reconstruction.
+        using B=SelectedBootStatus;
+        for(unsigned fault=0;fault<6;++fault){
+            SelectedRuntimeRoot selected;
+            NetworkOwnerLoop loop(selected,1000,5000);
+            std::uint32_t bits=0;unsigned posts=0,turns=0;
+            const auto status=selected_runtime_boot(selected,[&](std::uint32_t value) noexcept {
+                ++posts;
+                if((fault==1&&posts==1)||(fault==3&&posts==2))return false;
+                bits|=value;return true;
+            },[&]() noexcept {
+                ++turns;
+                const auto pending=bits;bits=0;
+                if((fault==2&&turns==1)||(fault==4&&turns==2)||(fault==5&&turns==3))
+                    return NetworkOwnerEventResult{};
+                return loop.dispatch_notifications(pending);
+            });
+            constexpr std::array expected{B::ready,B::stop_post_failed,B::stop_not_observed,
+                B::display_post_failed,B::initial_turn_invalid,B::presentation_invalid};
+            constexpr std::array<unsigned,6> counts{3,0,1,1,2,3};
+            check(status==expected[fault]&&turns==counts[fault]&&selected.inhibited(),
+                  "selected startup bounded and fails closed at each boundary");
+            if(!fault){
+                const auto idle=loop.dispatch_notifications(0);
+                check(idle.network.state==NetworkLoopState::waiting&&selected_runtime_event_ok(idle),
+                      "selected startup leaves no polling wake or stale result");
+            }else check(selected.poll_network_turn().wifi==WifiConnectionState::closed,
+                        "failed startup retires root");
+            selected.close();
+        }
     }
     {
         check(owner_wait_ticks(10,10,100,65534)==0&&owner_wait_ticks(10,9,100,65534)==0&&

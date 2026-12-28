@@ -138,6 +138,16 @@ def execute(binary, directory, mode):
 
 def main():
     binary=pathlib.Path(sys.argv[1]).resolve(strict=True)
+    # Exact shared selected startup on SDK Linux, without a server or
+    # certificate generation for this additional non-network check.
+    proc=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="selected_boot"),
+                        timeout=8,capture_output=True,text=True)
+    print(proc.stdout,end="")
+    print(proc.stderr,end="",file=sys.stderr)
+    if proc.returncode or "THERMION_SDK_SELECTED_BOOT PASS" not in proc.stdout:
+        raise RuntimeError("selected runtime boot failed")
+    if "board=unqualified sensor=unavailable heater=unobserved fan=unobserved" not in proc.stdout:
+        raise RuntimeError("selected runtime diagnostic disposition missing")
     with tempfile.TemporaryDirectory() as tmp:
         directory=pathlib.Path(tmp)
         root(directory,"root")
