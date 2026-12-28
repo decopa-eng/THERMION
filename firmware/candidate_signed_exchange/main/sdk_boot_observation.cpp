@@ -146,9 +146,11 @@ esp_partition_t const* SdkBootObserver::rollback_target(UpdateRequest const& r,b
        r.image.target==r.rollback.slot||r.image.layout!=layout_.id)return nullptr;
     const auto* running=esp_ota_get_running_partition();
     const auto security=hardware_state();
+    esp_ota_img_states_t raw{};
     if(!running||!security||!security->secure_boot||
        (hardware_policy_.require_flash_encryption&&!security->flash_encryption)||
-       state(running)!=(rejected?BootValidation::rejected:BootValidation::pending))return nullptr;
+       esp_ota_get_state_partition(running,&raw)!=ESP_OK||
+       raw!=(rejected?ESP_OTA_IMG_INVALID:ESP_OTA_IMG_PENDING_VERIFY))return nullptr;
     const auto g=geometry(running,r.image.target);
     if(!g||!matches_ota_layout(layout_,*g)||g->metadata.readonly||
        esp_partition_find_first(ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_FACTORY,nullptr))return nullptr;

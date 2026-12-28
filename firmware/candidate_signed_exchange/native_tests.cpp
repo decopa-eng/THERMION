@@ -3709,10 +3709,10 @@ void manifest_writer_tests(){
                   "exact pending boot, health admission, readback and one-shot confirmation");
         }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
-        for(unsigned kind=0;kind<13;++kind){
+        for(unsigned kind=0;kind<15;++kind){
             struct RollbackFixture {
                 BootRollbackSample before,after;
-                unsigned kind{},samples{},marks{},checks{};
+                unsigned kind{},samples{},marks{},checks{},confirmation_calls{};
                 Tick now{1};
             } x{{{*record,rejected_view},prior},{{*record,rejected_view},prior},kind};
             x.before.current.view.completed_at=1;
@@ -3724,7 +3724,13 @@ void manifest_writer_tests(){
             if(kind==6)x.after.current.view.sdk_validation=BootValidation::pending;
             if(kind==7)x.after.predecessor.signature[0]^=1;
             if(kind==8)++x.after.current.view.running->generation;
-            BootConfirmationOwner owner({&x,nullptr,nullptr,
+            if(kind==14)x.after.current.record[4]=1;
+            BootConfirmationOwner owner({&x,
+                [](void* p,Tick) noexcept -> std::optional<BootConfirmationSample>{
+                    ++static_cast<RollbackFixture*>(p)->confirmation_calls;return {};
+                },[](void* p,BootConfirmationSample const&,Tick,Tick) noexcept{
+                    ++static_cast<RollbackFixture*>(p)->confirmation_calls;return false;
+                },
                 [](void* p) noexcept -> std::optional<Tick>{return static_cast<RollbackFixture*>(p)->now;}},
                 {&x,[](void* p,Tick) noexcept -> std::optional<BootRollbackSample>{
                     auto& f=*static_cast<RollbackFixture*>(p);++f.samples;
@@ -3745,15 +3751,17 @@ void manifest_writer_tests(){
             const BootRollbackAuthority grant{&x,[](void* p,BootRollbackSample const&,Tick) noexcept{
                 auto& f=*static_cast<RollbackFixture*>(p);++f.checks;
                 if(f.kind==4)f.now=11;
-                return f.kind!=9||f.checks==1;
+                return f.kind!=13&&(f.kind!=9||f.checks==1);
             }};
             check(owner.reject(grant,10,false)==BootRollbackResult::refused&&!x.samples&&!x.marks,
                   "unapproved rollback is inert");
             const auto result=owner.reject(grant,10,true);
             check(result==(kind==0?BootRollbackResult::predecessor_selected:
-                          (kind<5||kind>=10)?BootRollbackResult::refused:BootRollbackResult::unknown)&&
-                  x.marks==((kind==0||(kind>=5&&kind<10))?1U:0U)&&
-                  owner.reject(grant,10,true)==BootRollbackResult::refused,
+                          (kind<5||(kind>=10&&kind<14))?BootRollbackResult::refused:BootRollbackResult::unknown)&&
+                  x.marks==((kind==0||(kind>=5&&kind<10)||kind==14)?1U:0U)&&
+                  owner.reject(grant,10,true)==BootRollbackResult::refused&&
+                  owner.confirm({&x,[](void*,BootConfirmationSample const&,Tick) noexcept{return true;}},10,true)==
+                      BootConfirmationResult::refused&&!x.confirmation_calls,
                   "qualified predecessor selection only, never reboot or rollback completion");
         }
         boot.validation=BootValidation::confirmed;boot.rollback_eligible=true;

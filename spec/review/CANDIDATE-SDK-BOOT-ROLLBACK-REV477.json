@@ -50,5 +50,12 @@
     "finding": "The authority callback occurred after actual signed partition-byte verification, but the SDK pre-mutation guard only rechecked manifests and geometry. Unchanged manifests cannot prove the bytes remained unchanged.",
     "correction": "Re-sample both signed images and journal after independent failure admission under the original deadline; refuse changed boot identity, predecessor manifest or unavailable sample before mutation. Preserve the post-mutation readback. Exclusive serialized owner remains required.",
     "tests": "Three additional targeted fixture cases: predecessor signature drift, boot identity drift, unavailable fresh sample before mutation. Existing exact native and target CI only."
+  },
+  "final_review": {
+    "input_commit": "69adb5fc2e66efc77909b1b16c1d3f3d8da939ac",
+    "findings": [
+      "SDK BootValidation::rejected combines INVALID and ABORTED, but explicit mark-invalid readback must prove INVALID. Shared one-shot verdict exclusion needs a backend-present regression."
+    ],
+    "correction": "Preserve concurrent post-admission byte revalidation. Require raw ESP_OTA_IMG_INVALID after mutation and PENDING_VERIFY before; verify completed rollback sample floor at mutation; extend existing fixture with pre-admission denial, post-journal drift and shared confirmation/rejection exclusion. Corrected exact CI pending."
   }
 }

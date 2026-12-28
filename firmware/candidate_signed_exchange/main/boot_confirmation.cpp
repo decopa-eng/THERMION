@@ -213,7 +213,8 @@ std::optional<BootRollbackSample> SdkBootConfirmation::rollback_sample(Tick dead
 }
 bool SdkBootConfirmation::mark_invalid(BootRollbackSample const& s,Tick not_before,Tick deadline) noexcept {
     const auto start=platform_monotonic_tick();
-    if(!start||*start<not_before||*start>=deadline||journal_.historical(true)!=s.current.record)return false;
+    if(!start||*start<not_before||*start>=deadline||!s.current.view.completed_at||
+       *s.current.view.completed_at>not_before||journal_.historical(true)!=s.current.record)return false;
     const auto record=decode_selection_record(s.current.record);
     if(!record||!record->completed)return false;
     auto const& r=record->receipt.request;
