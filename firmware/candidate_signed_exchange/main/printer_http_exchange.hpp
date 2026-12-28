@@ -9,6 +9,7 @@ enum class PrinterHttpProgress : std::uint8_t { refused, pending, delivered };
 // No DNS, external hosts or commands. Nonblocking connect confirmation
 // and partial I/O share one absolute deadline. No automatic retry.
 class PrinterHttpExchange final {
+    friend class CandidatePrinter;
     candidate::NetworkStatusPort network_;
     // The connecting and connected phases are mutually exclusive.
     // Keep exactly one owner in place, with no extra heap or descriptor alias.

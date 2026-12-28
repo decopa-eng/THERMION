@@ -5476,14 +5476,26 @@ void application_printer_http_tests(){
                   "expiry regression or missing post-provider clock refuses before sending bytes");
         }
     }
-    for(bool lose_link:{false,true}){
+    for(unsigned kind=0;kind<3;++kind){
+        const bool lose_link=kind==1,snapmaker=kind==2;
         NetworkStatusOwner wifi(10000000);
+        struct TokenSource {
+            NetworkStatusPort original;
+            std::string secret{"01234567-89ab-cdef-0123-456789abcdef"};
+            bool mutate{};
+        } source{wifi.port()};
+        NetworkStatusPort network{&source,[](void* p,std::optional<NetworkTick> now) noexcept{
+            auto& s=*static_cast<TokenSource*>(p);
+            if(s.mutate)s.secret[0]='f'; // valid alternative token, never accepted for this operation
+            return s.original.current(now);
+        }};
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
-        const pa::AdvisoryConfig config{{Provider::prusa,11,22},true,true,false,10000000,0,0};
+        const pa::AdvisoryConfig config{{snapmaker?Provider::snapmaker:Provider::prusa,11,22},true,true,false,10000000,0,0};
         const auto tick=platform_monotonic_tick();if(!tick)std::abort();
         constexpr NetworkIdentity id{1,1};
         const SessionToken token{L::http,id,1,1};
-        check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config)&&
+        check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(network,config,{},
+              snapmaker?SnapmakerProfile::legacy_printing_only:SnapmakerProfile::unconfirmed)&&
               app.begin_printer(id,1,5000000),"explicit local connector fixture");
         const int listener=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);OwnedStream listener_owner(listener);
         sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
@@ -5492,13 +5504,18 @@ void application_printer_http_tests(){
            getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len))std::abort();
         const auto port=ntohs(addr.sin_port);
         pollfd readiness{listener,POLLIN,0};
-        check(!app.begin_local_printer_http(port,token,1000000,false)&&
-              !app.begin_local_printer_http(port,{L::http,{2,1},1,1},1000000,true)&&
-              !app.begin_local_printer_http(0,token,1000000,true)&&poll(&readiness,1,0)==0,
-              "local connector refuses unapproved, foreign identity or zero port before connect");
-        check(app.begin_local_printer_http(port,token,1000000,true)&&
-              !app.begin_local_printer_http(port,token,1000000,true)&&poll(&readiness,1,500)>0,
+        const std::string_view secret=snapmaker?std::string_view(source.secret):std::string_view{};
+        check(!app.begin_local_printer_http(port,token,1000000,false,secret)&&
+              !app.begin_local_printer_http(port,{L::http,{2,1},1,1},1000000,true,secret)&&
+              !app.begin_local_printer_http(0,token,1000000,true,secret)&&
+              !app.begin_local_printer_http(port,token,1000000,true,snapmaker?"invalid":"01234567-89ab-cdef-0123-456789abcdef")&&
+              poll(&readiness,1,0)==0,
+              "local connector refuses unapproved, foreign identity, zero port or invalid token before connect");
+        source.mutate=snapmaker;
+        check(app.begin_local_printer_http(port,token,1000000,true,secret)&&
+              !app.begin_local_printer_http(port,token,1000000,true,secret)&&poll(&readiness,1,500)>0,
               "one owned local connection under original operation deadline");
+        if(snapmaker)check(source.secret[0]=='f',"borrowed provider mutated caller token after snapshot");
         const int peer=accept(listener,nullptr,nullptr);OwnedStream peer_owner(peer);
         if(peer<0)std::abort();
         if(lose_link){
@@ -5518,10 +5535,13 @@ void application_printer_http_tests(){
             if(std::string_view(request.data(),used).ends_with("\r\n\r\n"))break;
             std::this_thread::yield();
         }
-        const auto expected=std::string("GET /api/v1/status HTTP/1.1\r\nHost: 127.0.0.1:")+std::to_string(port)+
+        const auto expected=std::string(snapmaker?
+            "GET /api/v1/status?token=01234567-89ab-cdef-0123-456789abcdef HTTP/1.1\r\nHost: 127.0.0.1:":
+            "GET /api/v1/status HTTP/1.1\r\nHost: 127.0.0.1:")+std::to_string(port)+
             "\r\nAccept: application/json\r\nConnection: close\r\n\r\n";
         check(std::string_view(request.data(),used)==expected,"local connector emits exact fixed query to selected port");
-        constexpr std::string_view body=R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
+        const std::string_view body=snapmaker?R"({"status":"RUNNING","printStatus":"Printing","progress":0.5})":
+            R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
         const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
             "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
         if(send(peer,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||shutdown(peer,SHUT_WR)!=0)std::abort();

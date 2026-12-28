@@ -42,7 +42,8 @@ public:
     // Transfer is nonblocking, local IPv4 qualification only.
     [[nodiscard]] bool begin_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration,
         std::string_view snapmaker_token={}) noexcept;
-    [[nodiscard]] bool begin_http_local(std::uint16_t,candidate::SessionToken,candidate::NetworkTick) noexcept;
+    [[nodiscard]] bool begin_http_local(std::uint16_t,candidate::SessionToken,candidate::NetworkTick,
+        std::string_view snapmaker_token={}) noexcept;
     [[nodiscard]] PrinterHttpProgress step_http() noexcept;
     void cancel_http() noexcept;
     void close() noexcept;

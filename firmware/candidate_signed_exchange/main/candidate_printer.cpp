@@ -1,8 +1,18 @@
 #include "candidate_printer.hpp"
 #include "platform_clock.hpp"
+#include "thm/snapmaker_status_request.hpp"
+#include <sodium.h>
 #include <type_traits>
 namespace thm::qualification {
 using namespace candidate;
+namespace {
+// Own the validated target across borrowed network callbacks; never retain
+// caller token storage or leave the owned temporary request on an early return.
+struct SensitiveStatusTarget {
+    std::optional<SnapmakerStatusRequest> request;
+    ~SensitiveStatusTarget(){if(request)sodium_memzero(request->bytes.data(),request->bytes.size());}
+};
+}
 bool CandidatePrinter::select(NetworkStatusPort network,pa::AdvisoryConfig config,
     std::string_view serial,SnapmakerProfile profile) noexcept {
     if(closed_||owner_.index()!=0||!network.context||!network.read||
@@ -92,8 +102,9 @@ bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,Networ
     std::string_view snapmaker_token) noexcept {
     return begin_http_raw(static_cast<OwnedStream&&>(stream),0,token,duration,snapmaker_token);
 }
-bool CandidatePrinter::begin_http_local(std::uint16_t port,SessionToken token,NetworkTick duration) noexcept {
-    return port&&begin_http_raw(OwnedStream{},port,token,duration,{});
+bool CandidatePrinter::begin_http_local(std::uint16_t port,SessionToken token,NetworkTick duration,
+    std::string_view snapmaker_token) noexcept {
+    return port&&begin_http_raw(OwnedStream{},port,token,duration,snapmaker_token);
 }
 bool CandidatePrinter::begin_http_raw(OwnedStream&& stream,std::uint16_t port,SessionToken token,
     NetworkTick duration,std::string_view snapmaker_token) noexcept {
@@ -103,7 +114,10 @@ bool CandidatePrinter::begin_http_raw(OwnedStream&& stream,std::uint16_t port,Se
     if(std::holds_alternative<PrusaLinkOwner>(owner_))query=ReadOnlyQuery::prusalink_status;
     if(std::holds_alternative<MoonrakerOwner>(owner_))query=ReadOnlyQuery::moonraker_status;
     const bool snapmaker=std::holds_alternative<SnapmakerStatusOwner>(owner_);
-    if(snapmaker?(port||snapmaker_token.empty()):(!query||!snapmaker_token.empty()))return false;
+    if(snapmaker?snapmaker_token.empty():(!query||!snapmaker_token.empty()))return false;
+    SensitiveStatusTarget target{snapmaker?
+        make_snapmaker_status_request(SnapmakerProfile::legacy_printing_only,snapmaker_token):std::nullopt};
+    if(snapmaker&&!target.request)return false;
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
     if(!deadline)return false;
     if(session_&&*now<session_deadline_){
@@ -119,7 +133,7 @@ bool CandidatePrinter::begin_http_raw(OwnedStream&& stream,std::uint16_t port,Se
     }else if(token.operation!=1||!begin_at(token.network,token.session,*deadline,*now))return false;
     http_.emplace(network_);http_deadline_=*deadline;
     const bool begun=snapmaker?
-        http_->begin_snapmaker(static_cast<OwnedStream&&>(stream),snapmaker_token,token,*deadline,now):
+        http_->begin_path(static_cast<OwnedStream&&>(stream),target.request->target(),token,*deadline,now,port):
         port?http_->begin_local(port,*query,token,*deadline,now):
         http_->begin(static_cast<OwnedStream&&>(stream),*query,token,*deadline,now);
     if(!begun){

@@ -144,6 +144,8 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
        service.submit_printer({TransportLane::http,{1,1},1,1},{},5)||
        service.begin_printer_http(OwnedStream{}, {TransportLane::http,{1,1},1,1},5)||
        service.begin_printer_http(OwnedStream{}, {TransportLane::http,{1,1},1,1},5,"invalid")||
+       service.begin_local_printer_http(0,{TransportLane::http,{1,1},1,1},5,true)||
+       service.begin_local_printer_http(1,{TransportLane::http,{1,1},1,1},5,true,"invalid")||
        service.step_printer_http()!=PrinterHttpProgress::refused||
        service.printer_view().network||service.inspect_update({},true))return 25;
     const auto preflight=service.maintenance_preflight({},true);
