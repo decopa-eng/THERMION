@@ -25,6 +25,7 @@
 #include "nvs_ota_selection_journal.hpp"
 #include "boot_confirmation.hpp"
 #include "signed_ota_archive.hpp"
+#include "ota_archive_issuer.hpp"
 #include "nvs_boot_runtime.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
@@ -3844,6 +3845,75 @@ void manifest_writer_tests(){
                   !store.rw&&!store.writes&&!store.live,
                   "signed archive receipt binds exact domain, journal, boot, history and fresh health");
             manifest_nvs_test_store=nullptr;
+        }
+        for(unsigned kind=0;kind<13;++kind){
+            struct IssuerFixture {
+                unsigned kind{},auth{},writes{},reads{},signs{};
+                Tick now{1};
+                std::optional<OtaArchiveMessage> stored{};
+            } x{kind};
+            OtaArchiveIssuer issuer(17,key,{&x,
+                [](void* p,OtaArchiveMessage const&,Tick) noexcept{
+                    auto& f=*static_cast<IssuerFixture*>(p);++f.auth;
+                    return f.kind!=3&&(f.kind!=7||f.auth==1);
+                },
+                [](void* p,OtaArchiveMessage const& m) noexcept{
+                    auto& f=*static_cast<IssuerFixture*>(p);++f.writes;
+                    if(f.kind==4)return ManifestCommit::refused;
+                    if(f.kind==5)return ManifestCommit::unknown;
+                    f.stored=m;
+                    if(f.kind==6)(*f.stored)[0]^=1;
+                    return ManifestCommit::committed;
+                },
+                [](void* p,OtaArchiveMessage const&) noexcept -> std::optional<OtaArchiveMessage>{
+                    auto& f=*static_cast<IssuerFixture*>(p);++f.reads;
+                    if(f.kind==10&&f.reads==3)return {};
+                    return f.stored;
+                },
+                [](void* p,OtaArchiveMessage const& m) noexcept -> std::optional<ImageSignature>{
+                    auto& f=*static_cast<IssuerFixture*>(p);++f.signs;
+                    if(f.kind==8)return {};
+                    ImageSignature signature{};
+                    std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(
+                        EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,seed.data(),seed.size()),EVP_PKEY_free);
+                    std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+                    auto size=signature.size();
+                    if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
+                       EVP_DigestSign(ctx.get(),signature.data(),&size,m.data(),m.size())!=1||size!=signature.size())
+                        return {};
+                    if(f.kind==9)signature[0]^=1;
+                    if(f.kind==11)f.now=11;
+                    return signature;
+                },
+                [](void* p) noexcept -> std::optional<Tick>{return static_cast<IssuerFixture*>(p)->now;}});
+            const bool predecessor=kind==1||kind==2;
+            const BootIdentity current=predecessor?BootIdentity{4,r.rollback.slot,r.rollback.digest}:
+                BootIdentity{3,r.image.target,r.image.digest};
+            const BootIdentity rejected=predecessor?BootIdentity{kind==2?4U:3U,r.image.target,r.image.digest}:BootIdentity{};
+            const auto raw=kind==12?*selection_record(receipt,false):*record;
+            check(issuer.issue(raw,current,rejected,predecessor,10,false).status==OtaArchiveIssueStatus::refused&&
+                  !x.writes&&!x.signs,"unapproved archive issuance is inert");
+            const auto result=issuer.issue(raw,current,rejected,predecessor,10,true);
+            const bool success=kind<2||kind==12;
+            const auto expected=success?OtaArchiveIssueStatus::issued:
+                kind<=4?OtaArchiveIssueStatus::refused:OtaArchiveIssueStatus::unknown;
+            bool verified=!result.proof;
+            if(result.proof){
+                BootConfirmationSample sample{raw,confirmed_view};
+                sample.view.completed_at=1;sample.view.running=current;
+                sample.view.journal_completed=kind!=12;
+                if(predecessor)sample.view.phase=P::predecessor_running;
+                auto proof=*result.proof;
+                SignedOtaArchive verifier(17,key,{&proof,[](void* p) noexcept{
+                    return std::optional{*static_cast<OtaArchiveProof*>(p)};
+                }},{&x,[](void*,BootConfirmationSample const&,Tick) noexcept{return true;}});
+                const auto grant=verifier.port();
+                verified=grant.check(grant.context,sample,2);
+            }
+            check(result.status==expected&&result.proof.has_value()==success&&verified&&
+                  x.signs==((kind<2||kind>=8)?1U:0U)&&
+                  issuer.issue(raw,current,rejected,predecessor,10,true).status==OtaArchiveIssueStatus::refused,
+                  "archive signature requires independent history and exact durable readback");
         }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
         for(unsigned kind=0;kind<19;++kind){
