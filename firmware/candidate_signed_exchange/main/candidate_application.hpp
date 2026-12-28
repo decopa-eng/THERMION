@@ -81,6 +81,12 @@ enum class WifiRestoreRecordState : std::uint8_t {
     malformed_or_foreign, older_header_unverified, future_header_unverified,
     conflicting_header_unverified, matching_header_unverified
 };
+// Local display composition, not a device framebuffer or a control port.
+struct CandidateLocalDisplay {
+    bool enabled{};
+    thm::LocalDisplay history{};
+    WifiConnectionState wifi{WifiConnectionState::unavailable};
+};
 class CandidateApplication final {
     thm::MockSensor sensor_;
     thm::MockSafety safety_;
@@ -113,6 +119,9 @@ class CandidateApplication final {
     candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
     std::uint64_t wifi_sequence_{};
     bool network_used_{},wifi_network_retired_{};
+    [[nodiscard]] bool display_enabled_raw() noexcept;
+    [[nodiscard]] thm::LocalDisplay display_history_raw() noexcept;
+    [[nodiscard]] WifiConnectionState wifi_connection_raw() noexcept;
     [[nodiscard]] bool network_allowed() const noexcept;
     [[nodiscard]] bool network_source_allowed(candidate::NetworkStatusPort) noexcept;
     [[nodiscard]] std::optional<candidate::NetworkStatus> confirmed_network(std::optional<candidate::NetworkTick>) noexcept;
@@ -159,6 +168,9 @@ public:
     // Explicit synthetic local STOP; no heat/fan intent port is admitted.
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept;
     [[nodiscard]] thm::LocalDisplay local_display() noexcept;
+    // Same confirmed display preference gates both projections. No
+    // exported network port, credential inspection or physical status.
+    [[nodiscard]] CandidateLocalDisplay local_dashboard() noexcept;
     // Explicit preference transaction and historical fault observation. No
     // automatic persistence, clearing, boot rearm or thermal reconfiguration.
     [[nodiscard]] thm::ConfigOutcome reload_preferences() noexcept;

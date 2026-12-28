@@ -79,19 +79,33 @@ void CandidateApplication::record_diagnostic(thm::DiagnosticSignal signal) noexc
     if(diagnostic_tick_)(void)diagnostics_.record(signal);
     diagnostic_tick_.reset();
 }
-thm::LocalDisplay CandidateApplication::local_display() noexcept {
-    if(busy_||closed_)return {};
-    Busy busy(busy_);
-    // A fresh confirmed preference is needed to present passive history.
-    // Unavailable, invalid or disabled preferences never affect STOP.
+bool CandidateApplication::display_enabled_raw() noexcept {
+    // A fresh confirmed preference gates display only, never STOP.
     const auto pref=preferences_.reload();
-    if(pref.status!=thm::ConfigStatus::loaded||!pref.confirmed||
-       !pref.confirmed->preferences.display_enabled)return {};
+    return pref.status==thm::ConfigStatus::loaded&&pref.confirmed&&
+        pref.confirmed->preferences.display_enabled;
+}
+thm::LocalDisplay CandidateApplication::display_history_raw() noexcept {
     diagnostic_tick_=platform_monotonic_tick();
     if(!diagnostic_tick_)return {};
     const auto result=thm::MockLocalUi::project(diagnostics_.snapshot());
     diagnostic_tick_.reset();
     return result;
+}
+thm::LocalDisplay CandidateApplication::local_display() noexcept {
+    if(busy_||closed_)return {};
+    Busy busy(busy_);
+    if(!display_enabled_raw())return {};
+    return display_history_raw();
+}
+CandidateLocalDisplay CandidateApplication::local_dashboard() noexcept {
+    if(busy_||closed_)return {};
+    Busy busy(busy_);
+    if(!display_enabled_raw())return {};
+    // History remains historical. Wi-Fi state is sampled separately at
+    // the current time; missing history cannot masquerade as live data.
+    const auto history=display_history_raw();
+    return {true,history,wifi_connection_raw()};
 }
 thm::ConfigOutcome CandidateApplication::reload_preferences() noexcept {
     if(busy_||closed_)return {};
@@ -284,8 +298,12 @@ WifiConnectionState CandidateApplication::wifi_connection_state() noexcept {
     using S=WifiConnectionState;
     if(closed_)return S::closed;
     if(busy_)return S::unavailable;
-    if(!wifi_configured_)return S::unconfigured;
     Busy busy(busy_);
+    return wifi_connection_raw();
+}
+WifiConnectionState CandidateApplication::wifi_connection_raw() noexcept {
+    using S=WifiConnectionState;
+    if(!wifi_configured_)return S::unconfigured;
     switch(wifi_state_){
     case WifiSetupResult::testing:return S::testing;
     case WifiSetupResult::canceled:return S::canceled;

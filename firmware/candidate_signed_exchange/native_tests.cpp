@@ -5139,7 +5139,7 @@ void application_wifi_setup_tests(){
         std::optional<WifiSetupRequest> staged{};
         std::optional<WifiTrialEvidence> evidence{};
         NetworkIdentity id{1,1};
-        unsigned starts{},commits{},aborts{};
+        unsigned starts{},commits{},aborts{},network_reads{};
         bool allow{true},abort_ok{true},trial_ready{},change_on_commit{},asynchronous_trial{},network_missing{};
         CandidateWifiSetup ports() noexcept {
             return {{this,
@@ -5170,7 +5170,8 @@ void application_wifi_setup_tests(){
                     return f.allow;
                 }},
                 {this,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
-                    auto& f=*static_cast<Fixture*>(p);if(!now||f.network_missing)return {};
+                    auto& f=*static_cast<Fixture*>(p);++f.network_reads;
+                    if(!now||f.network_missing)return {};
                     const auto observed=f.asynchronous_trial&&f.evidence?f.evidence->observed_at:*now;
                     return NetworkStatus{LinkPhase::addressed,f.id,*now,observed};
                 }},10000000};
@@ -5268,6 +5269,59 @@ void application_wifi_setup_tests(){
         check(app.wifi_connection_state()==WifiConnectionState::closed&&
               !gate.current(platform_monotonic_tick())&&!app.wifi_network_port().context,
               "retained export refuses after root close");
+    }
+    {
+        Fixture f;auto ports=f.ports();
+        struct Preference {
+            thm::MockConfigRecord record{thm::mock_config_schema,1,{true,1}};
+            unsigned reads{},writes{};
+            bool missing{};
+        } prefs;
+        const CandidateLocalStorage local{{&prefs,[](void* p) noexcept -> thm::ConfigRead {
+            auto& x=*static_cast<Preference*>(p);++x.reads;
+            return x.missing?thm::ConfigRead{thm::ConfigReadStatus::absent,{}}:
+                thm::ConfigRead{thm::ConfigReadStatus::record,x.record};
+        },[](void* p,thm::MockConfigRecord const& before,thm::MockConfigRecord const& after) noexcept {
+            auto& x=*static_cast<Preference*>(p);++x.writes;
+            if(x.record!=before)return thm::ConfigCommit::not_committed;
+            x.record=after;return thm::ConfigCommit::committed;
+        }},{},0};
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,local,{},ports);
+        auto display=app.local_dashboard();
+        check(display.enabled&&display.wifi==WifiConnectionState::idle&&prefs.reads==1&&
+              !f.network_reads&&!display.history.heater_applied()&&!display.history.fan_rotation(),
+              "local dashboard one preference read, no invented thermal or network state");
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&
+              app.local_dashboard().wifi==WifiConnectionState::testing,
+              "local dashboard shows active trial, not connectivity");
+        f.trial_ready=true;
+        check(app.confirm_wifi_setup(1,true)==R::committed,"dashboard committed fixture");
+        const auto reads=f.network_reads;
+        display=app.local_dashboard();
+        check(display.enabled&&display.wifi==WifiConnectionState::admitted&&
+              f.network_reads==reads+1&&!prefs.writes,
+              "live dashboard samples exact committed identity without storage mutation");
+        check(app.update_preferences({1,{false,0},true}).status==thm::ConfigStatus::committed,
+              "disable dashboard using existing preference transaction");
+        const auto disabled_reads=f.network_reads;
+        display=app.local_dashboard();
+        check(!display.enabled&&display.wifi==WifiConnectionState::unavailable&&
+              f.network_reads==disabled_reads,"disabled dashboard does not query network");
+        check(app.update_preferences({2,{true,1},true}).status==thm::ConfigStatus::committed,
+              "enable dashboard using existing preference transaction");
+        f.network_missing=true;
+        check(app.local_dashboard().wifi==WifiConnectionState::retired&&app.wifi_setup_state()==R::committed,
+              "live dashboard distinguishes lost link from durable commit");
+        f.network_missing=false;
+        check(app.local_dashboard().wifi==WifiConnectionState::retired,
+              "dashboard never revives retired connection");
+        prefs.missing=true;
+        check(!app.local_dashboard().enabled&&app.local_stop()==thm::LocalStopStatus::delivered_mock,
+              "missing preferences hide dashboard without affecting STOP");
+        app.close();
+        const auto closed_reads=prefs.reads;
+        check(!app.local_dashboard().enabled&&prefs.reads==closed_reads,
+              "closed dashboard inert");
     }
     {
         Fixture f;auto ports=f.ports();

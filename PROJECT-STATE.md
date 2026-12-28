@@ -1,5 +1,7 @@
 # THERMION — Current project state and continuity ledger
 
+**Active software-first continuity (Rev507 candidate, 2026-12-28; Ajan 00 technical self-review):** [Receipt](spec/review/CANDIDATE-WIFI-LOCAL-DISPLAY-REV507.json) composes local history and live Wi-Fi state with one confirmed display preference, no network read while disabled, no storage mutation or control grant. Retired link stays retired; STOP independent. Rev506 native ON/OFF passed at inspection; target pending. Rev507 exact CI pending. No physical display, automatic reconnect or physical/product admission.
+
 **Active software-first continuity (Rev506 candidate, 2026-12-28; Ajan 00 technical self-review):** [Receipt](spec/review/CANDIDATE-WIFI-LOCAL-DIAGNOSTICS-REV506.json) exposes local live-vs-historical Wi-Fi state and explicit unauthenticated sealed-record diagnostics without key release or storage/radio mutation. Rev505 native ON/OFF passed at inspection, target pending. Rev506 exact CI pending. INT-344-B open; no automatic reconnect or physical/product admission.
 
 **Active software-first continuity (Rev505 candidate, 2026-12-28; Ajan 00 technical self-review):** [Receipt](spec/review/CANDIDATE-WIFI-SELECTED-RESTORE-REV505.json) adds explicit selected-profile restore without caller identifiers; fresh durable selection before key release and after decrypt, same deadline, actual NVS-bound key-owner integration in native fixture. Rev504 exact CI pending at inspection; Rev505 exact CI pending. No automatic reconnect or physical/product admission.
