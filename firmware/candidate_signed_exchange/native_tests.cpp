@@ -5476,6 +5476,61 @@ void application_printer_http_tests(){
                   "expiry regression or missing post-provider clock refuses before sending bytes");
         }
     }
+    for(bool lose_link:{false,true}){
+        NetworkStatusOwner wifi(10000000);
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
+        const pa::AdvisoryConfig config{{Provider::prusa,11,22},true,true,false,10000000,0,0};
+        const auto tick=platform_monotonic_tick();if(!tick)std::abort();
+        constexpr NetworkIdentity id{1,1};
+        const SessionToken token{L::http,id,1,1};
+        check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config)&&
+              app.begin_printer(id,1,5000000),"explicit local connector fixture");
+        const int listener=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);OwnedStream listener_owner(listener);
+        sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+        socklen_t len=sizeof(addr);
+        if(listener<0||bind(listener,reinterpret_cast<sockaddr*>(&addr),len)||listen(listener,1)||
+           getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len))std::abort();
+        const auto port=ntohs(addr.sin_port);
+        pollfd readiness{listener,POLLIN,0};
+        check(!app.begin_local_printer_http(port,token,1000000,false)&&
+              !app.begin_local_printer_http(port,{L::http,{2,1},1,1},1000000,true)&&
+              !app.begin_local_printer_http(0,token,1000000,true)&&poll(&readiness,1,0)==0,
+              "local connector refuses unapproved, foreign identity or zero port before connect");
+        check(app.begin_local_printer_http(port,token,1000000,true)&&
+              !app.begin_local_printer_http(port,token,1000000,true)&&poll(&readiness,1,500)>0,
+              "one owned local connection under original operation deadline");
+        const int peer=accept(listener,nullptr,nullptr);OwnedStream peer_owner(peer);
+        if(peer<0)std::abort();
+        if(lose_link){
+            const auto now=platform_monotonic_tick();if(!now)std::abort();
+            check(wifi.submit({{2,1},2,*now,LinkPhase::addressed},now)&&!app.printer_view().network&&
+                  app.step_printer_http()==P::refused,"link loss retires pending connect before HTTP send");
+            pollfd readable{peer,POLLIN,0};char byte{};
+            check(poll(&readable,1,500)>0&&recv(peer,&byte,1,MSG_DONTWAIT)==0,
+                  "pending connector closed without request bytes");
+            continue;
+        }
+        std::array<char,192> request{};std::size_t used{};
+        for(unsigned i=0;i<100&&used<request.size();++i){
+            if(app.step_printer_http()!=P::pending)break;
+            const auto n=recv(peer,request.data()+used,request.size()-used,MSG_DONTWAIT);
+            if(n>0)used+=static_cast<std::size_t>(n);
+            if(std::string_view(request.data(),used).ends_with("\r\n\r\n"))break;
+            std::this_thread::yield();
+        }
+        const auto expected=std::string("GET /api/v1/status HTTP/1.1\r\nHost: 127.0.0.1:")+std::to_string(port)+
+            "\r\nAccept: application/json\r\nConnection: close\r\n\r\n";
+        check(std::string_view(request.data(),used)==expected,"local connector emits exact fixed query to selected port");
+        constexpr std::string_view body=R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
+        const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
+            "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
+        if(send(peer,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||shutdown(peer,SHUT_WR)!=0)std::abort();
+        auto result=P::pending;
+        for(unsigned i=0;i<100&&result==P::pending;++i){result=app.step_printer_http();std::this_thread::yield();}
+        const auto view=app.printer_view();
+        check(result==P::delivered&&view.observation.progress_permille&&view.observation.progress_permille->value==500&&
+              !app.thermal().heater.applied(),"local connect through parsed advisory without thermal authority");
+    }
     for(const auto provider:{Provider::prusa,Provider::klipper,Provider::snapmaker}){
         NetworkStatusOwner wifi(10000000);
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);

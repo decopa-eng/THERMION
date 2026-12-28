@@ -20,6 +20,8 @@ class CandidatePrinter final {
     std::uint64_t session_{},last_operation_{};
     candidate::NetworkTick session_deadline_{};
     bool closed_{};
+    [[nodiscard]] bool begin_http_raw(OwnedStream&&,std::uint16_t,candidate::SessionToken,
+        candidate::NetworkTick,std::string_view) noexcept;
     [[nodiscard]] bool begin_at(candidate::NetworkIdentity,std::uint64_t,candidate::NetworkTick,candidate::NetworkTick) noexcept;
     [[nodiscard]] bool submit_at(candidate::SessionToken,std::span<std::uint8_t const>,candidate::NetworkTick,candidate::NetworkTick) noexcept;
 public:
@@ -40,6 +42,7 @@ public:
     // Transfer is nonblocking, local IPv4 qualification only.
     [[nodiscard]] bool begin_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration,
         std::string_view snapmaker_token={}) noexcept;
+    [[nodiscard]] bool begin_http_local(std::uint16_t,candidate::SessionToken,candidate::NetworkTick) noexcept;
     [[nodiscard]] PrinterHttpProgress step_http() noexcept;
     void cancel_http() noexcept;
     void close() noexcept;

@@ -196,6 +196,10 @@ public:
     [[nodiscard]] candidate::NativeAdvisory printer_view() noexcept;
     [[nodiscard]] bool begin_printer_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration,
         std::string_view snapmaker_token={}) noexcept;
+    // Explicit approved local port: no external address, credential or
+    // automatic retry. The same duration covers connect and HTTP response.
+    [[nodiscard]] bool begin_local_printer_http(std::uint16_t,candidate::SessionToken,
+        candidate::NetworkTick duration,bool local_approval) noexcept;
     [[nodiscard]] PrinterHttpProgress step_printer_http() noexcept;
     // Explicit local inspection of a complete immutable candidate. A pass
     // confirms only the signed bytes against the construction-time policy;

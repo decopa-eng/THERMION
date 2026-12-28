@@ -29,6 +29,13 @@ std::optional<unsigned> peer_port(int fd) noexcept {
     return static_cast<unsigned>(ntohs(b.sin_port));
 }
 bool pending_error() noexcept {return errno==EINTR||errno==EAGAIN||errno==EWOULDBLOCK;}
+std::string_view fixed_query(ReadOnlyQuery query) noexcept {
+    switch(query){
+    case ReadOnlyQuery::prusalink_status:return prusalink_query;
+    case ReadOnlyQuery::moonraker_status:return moonraker_query;
+    default:return {};
+    }
+}
 }
 std::optional<NetworkTick> PrinterHttpExchange::fresh_tick() noexcept {
 #ifdef THERMION_TEST_NVS
@@ -47,18 +54,18 @@ bool PrinterHttpExchange::live(std::optional<NetworkTick> now) noexcept {
     return true;
 }
 void PrinterHttpExchange::cancel() noexcept {
-    attempted_=true;stream_.reset();complete_=false;payload_={};
+    attempted_=true;connector_.reset();stream_.reset();complete_=false;payload_={};
     sodium_memzero(request_.data(),request_.size());length_=sent_=0;
 }
 bool PrinterHttpExchange::begin(OwnedStream&& incoming,ReadOnlyQuery query,SessionToken token,
     NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
-    std::string_view path;
-    switch(query){
-    case ReadOnlyQuery::prusalink_status:path=prusalink_query;break;
-    case ReadOnlyQuery::moonraker_status:path=moonraker_query;break;
-    default:return false;
-    }
-    return begin_path(static_cast<OwnedStream&&>(incoming),path,token,deadline,now);
+    const auto path=fixed_query(query);
+    return !path.empty()&&begin_path(static_cast<OwnedStream&&>(incoming),path,token,deadline,now);
+}
+bool PrinterHttpExchange::begin_local(std::uint16_t port,ReadOnlyQuery query,SessionToken token,
+    NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
+    const auto path=fixed_query(query);
+    return port&&!path.empty()&&begin_path(OwnedStream{},path,token,deadline,now,port);
 }
 bool PrinterHttpExchange::begin_snapmaker(OwnedStream&& incoming,std::string_view confirmed_token,SessionToken token,
     NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
@@ -70,15 +77,16 @@ bool PrinterHttpExchange::begin_snapmaker(OwnedStream&& incoming,std::string_vie
     return accepted;
 }
 bool PrinterHttpExchange::begin_path(OwnedStream&& incoming,std::string_view path,SessionToken token,
-    NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
+    NetworkTick deadline,std::optional<NetworkTick> now,std::uint16_t local_port) noexcept {
     if(attempted_)return false;
-    attempted_=true;stream_.emplace(static_cast<OwnedStream&&>(incoming));
+    attempted_=true;
+    if(!local_port)stream_.emplace(static_cast<OwnedStream&&>(incoming));
     payload_.token=token;deadline_=deadline;
-    if(!stream_->valid()||token.lane!=TransportLane::http||!token.network.link||!token.network.address||
+    if((local_port?incoming.valid():!stream_->valid())||token.lane!=TransportLane::http||!token.network.link||!token.network.address||
        !token.session||!token.operation||!now||deadline<=*now||deadline-*now>1000000||!live(now)){
         cancel();return false;
     }
-    const auto port=peer_port(stream_->fd_);
+    const auto port=local_port?std::optional<unsigned>{local_port}:peer_port(stream_->fd_);
     if(!port){cancel();return false;}
     auto append=[&](std::string_view s) noexcept {
         if(s.size()>request_.size()-length_)return false;
@@ -93,13 +101,33 @@ bool PrinterHttpExchange::begin_path(OwnedStream&& incoming,std::string_view pat
        !append("\r\nAccept: application/json\r\nConnection: close\r\n\r\n")){
         cancel();return false;
     }
+    if(local_port){
+        const auto fresh=fresh_tick();
+        if(!platform_within_deadline(fresh,last_,deadline_)){cancel();return false;}
+        connector_.emplace();
+        if(!connector_->begin(local_port,deadline_,fresh)){cancel();return false;}
+        last_=*fresh;
+    }
     return true;
 }
 PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) noexcept {
     using P=PrinterHttpProgress;
-    if(!attempted_||(!stream_&&!complete_))return P::refused;
+    if(!attempted_||(!connector_&&!stream_&&!complete_))return P::refused;
     if(!live(now)){cancel();return P::refused;}
     if(complete_)return P::delivered;
+    if(connector_){
+        const auto result=connector_->step(last_);
+        if(result==LoopbackConnectProgress::pending)return P::pending;
+        if(result!=LoopbackConnectProgress::connected){cancel();return P::refused;}
+        const auto fresh=fresh_tick();
+        if(!platform_within_deadline(fresh,last_,deadline_)){cancel();return P::refused;}
+        auto connected=connector_->take(fresh);
+        if(!connected){cancel();return P::refused;}
+        stream_.emplace(static_cast<OwnedStream&&>(*connected));
+        connector_.reset();last_=*fresh;
+        // Next step rechecks the live network before any HTTP bytes.
+        return P::pending;
+    }
     if(sent_<length_){
 #ifdef ESP_PLATFORM
         constexpr int flags=MSG_DONTWAIT;

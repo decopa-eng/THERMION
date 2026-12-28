@@ -90,13 +90,20 @@ NativeAdvisory CandidatePrinter::view() noexcept {
 }
 bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,NetworkTick duration,
     std::string_view snapmaker_token) noexcept {
+    return begin_http_raw(static_cast<OwnedStream&&>(stream),0,token,duration,snapmaker_token);
+}
+bool CandidatePrinter::begin_http_local(std::uint16_t port,SessionToken token,NetworkTick duration) noexcept {
+    return port&&begin_http_raw(OwnedStream{},port,token,duration,{});
+}
+bool CandidatePrinter::begin_http_raw(OwnedStream&& stream,std::uint16_t port,SessionToken token,
+    NetworkTick duration,std::string_view snapmaker_token) noexcept {
     if(closed_||http_||token.lane!=TransportLane::http||!token.operation||
-       !duration||duration>1000000||!stream.valid())return false;
+       !duration||duration>1000000||(port?stream.valid():!stream.valid()))return false;
     std::optional<ReadOnlyQuery> query;
     if(std::holds_alternative<PrusaLinkOwner>(owner_))query=ReadOnlyQuery::prusalink_status;
     if(std::holds_alternative<MoonrakerOwner>(owner_))query=ReadOnlyQuery::moonraker_status;
     const bool snapmaker=std::holds_alternative<SnapmakerStatusOwner>(owner_);
-    if(snapmaker?snapmaker_token.empty():(!query||!snapmaker_token.empty()))return false;
+    if(snapmaker?(port||snapmaker_token.empty()):(!query||!snapmaker_token.empty()))return false;
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
     if(!deadline)return false;
     if(session_&&*now<session_deadline_){
@@ -113,6 +120,7 @@ bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,Networ
     http_.emplace(network_);http_deadline_=*deadline;
     const bool begun=snapmaker?
         http_->begin_snapmaker(static_cast<OwnedStream&&>(stream),snapmaker_token,token,*deadline,now):
+        port?http_->begin_local(port,*query,token,*deadline,now):
         http_->begin(static_cast<OwnedStream&&>(stream),*query,token,*deadline,now);
     if(!begun){
         close();return false;

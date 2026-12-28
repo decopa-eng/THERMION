@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "revision": 513,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "b40392e2ba106c7defb8ba4a9d69a1d84c1601cd",
+  "previous_ci": {
+    "run_id": 52299787637,
+    "conclusion": "success",
+    "native_checks": 8646,
+    "first_party_units": 82,
+    "continuity_runs": [
+      52300494056,
+      52300493990,
+      52300493953,
+      52300493924
+    ]
+  },
+  "change": "Reuse existing bounded nonblocking LoopbackConnector inside PrinterHttpExchange, with explicit approved local port and selected credential-free PrusaLink/Moonraker query. One immutable operation deadline covers connect, fixed request and response. Existing caller-owned stream path remains. No external address, Snapmaker credential, DNS, TLS or retry introduced. Existing root retirement and STOP cancel both pending connection and stream.",
+  "tests": "Two native fixture branches: approved exact fixed query to a real local listener and parsed advisory; replacement link before HTTP send closes pending connector without bytes. Preflight denies unapproved, wrong identity and zero port without connection, duplicate begin denied. Existing normal/sanitizer and isolated target link only.",
+  "limitations": [
+    "Local loopback qualification only; no external printer transport/authentication or real device operation.",
+    "New optional connector storage may increase root size; inspect target link and static sections, not runtime RAM.",
+    "INT-344-B/C remain open; no product or independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
