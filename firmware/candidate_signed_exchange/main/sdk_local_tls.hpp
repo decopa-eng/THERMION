@@ -1,6 +1,7 @@
 #pragma once
 #ifdef ESP_PLATFORM
 #include "platform_clock.hpp"
+#include "lan_tls_trust.hpp"
 #include "thm/read_only_query.hpp"
 #include "thm/network_session.hpp"
 #include "esp_tls.h"
@@ -16,36 +17,6 @@ namespace thm::qualification {
 struct TlsWallTimePort {
     void* context{};
     std::optional<std::time_t> (*read)(void*) noexcept{};
-};
-// IPv4 values use host-order numeric notation (192.168.1.2 = 0xc0a80102).
-// Only explicitly admitted RFC1918 unicast addresses, no discovery/DNS.
-struct LanTlsEndpoint {
-    std::uint32_t peer{},source{};
-    std::uint16_t port{};
-    constexpr bool operator==(LanTlsEndpoint const&) const noexcept=default;
-};
-[[nodiscard]] constexpr bool private_lan_ipv4(std::uint32_t ip) noexcept {
-    return ((ip>>24)==10||(ip>>20)==0xac1||(ip>>16)==0xc0a8)&&
-           (ip&255)!=0&&(ip&255)!=255;
-}
-[[nodiscard]] constexpr bool valid_lan_endpoint(LanTlsEndpoint e) noexcept {
-    return e.port&&private_lan_ipv4(e.peer)&&private_lan_ipv4(e.source);
-}
-struct LanTlsAdmission {
-    LanTlsEndpoint endpoint{};
-    candidate::SessionToken token{};
-    candidate::ReadOnlyQuery query{};
-    std::string_view expected_name{};
-    std::array<unsigned char,32> ca_sha256{};
-    candidate::NetworkTick deadline{};
-};
-// Construction-bound local authority must authenticate this exact tuple
-// and revalidate its lease on every call. No caller-supplied allow flag
-// alone, discovery, TOFU or network-derived trust. Borrowed, serialized.
-struct LanTlsTrustPort {
-    void* context{};
-    bool (*check)(void*,LanTlsAdmission const&,candidate::NetworkTick) noexcept{};
-    [[nodiscard]] constexpr bool configured() const noexcept{return context&&check;}
 };
 enum class SdkTlsProgress : std::uint8_t { refused, pending, verified };
 enum class SdkTlsQueryProgress : std::uint8_t { refused, pending, delivered };
@@ -68,6 +39,7 @@ class SdkLocalTls final {
     std::uint16_t port_{};
     LanTlsEndpoint endpoint_{};
     LanTlsTrustPort trust_{};
+    bool trust_claimed_{};
     std::array<unsigned char,32> ca_sha256_{};
     std::uint32_t certificate_flags_{};
     candidate::SessionPayload response_{};

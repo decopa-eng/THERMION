@@ -22,17 +22,15 @@ namespace thm::qualification {
 using namespace candidate;
 namespace {
 struct Busy{bool& b;explicit Busy(bool& flag) noexcept:b(flag){b=true;}~Busy(){b=false;}};
-bool valid_name(std::string_view name) noexcept {
-    if(name.empty()||name.size()>63||name.front()=='.'||name.back()=='.')return false;
-    // No wildcard, URI, IP authority separator or embedded NUL.
-    for(char ch:name)if(!((ch>='a'&&ch<='z')||(ch>='A'&&ch<='Z')||
-                          (ch>='0'&&ch<='9')||ch=='.'||ch=='-'))return false;
-    return true;
-}
 }
 void SdkLocalTls::retire() noexcept {
     attempted_=true;verified_=false;
     if(tls_){auto* old=tls_;tls_=nullptr;(void)esp_tls_conn_destroy(old);}
+    if(trust_claimed_){
+        trust_claimed_=false;
+        const LanTlsAdmission request{endpoint_,response_.token,status_query_,name_.data(),ca_sha256_,deadline_};
+        trust_.finish(trust_.context,request);
+    }
     config_={};name_.fill(0);identity_={};last_=deadline_=0;last_wall_=0;port_=0;
     endpoint_={};trust_={};ca_sha256_.fill(0);
     response_={};request_.fill(0);request_size_=sent_=0;query_started_=query_complete_=status_started_=false;
@@ -53,7 +51,11 @@ bool SdkLocalTls::live() noexcept {
     if(!platform_within_deadline(observed,*sample,deadline_))return false;
     if(endpoint_.peer){
         const LanTlsAdmission request{endpoint_,response_.token,status_query_,name_.data(),ca_sha256_,deadline_};
-        if(!trust_.configured()||!trust_.check(trust_.context,request,*observed))return false;
+        if(!trust_.configured())return false;
+        if(!trust_claimed_){
+            if(!trust_.claim(trust_.context,request,*observed))return false;
+            trust_claimed_=true;
+        }else if(!trust_.check(trust_.context,request,*observed))return false;
         // The borrowed CA is immutable by contract. Check its approved
         // digest after all callbacks until SDK negotiation completes.
         if(!verified_){
@@ -76,7 +78,7 @@ bool SdkLocalTls::begin_until(std::uint16_t port,std::string_view name,
     LanTlsEndpoint endpoint,LanTlsTrustPort trust,SessionToken token,ReadOnlyQuery query) noexcept {
     if(busy_||attempted_)return false;
     Busy guard(busy_);
-    if(!approval||!port||!valid_name(name)||ca.empty()||ca.size()>4096||
+    if(!approval||!port||!valid_tls_name(name)||ca.empty()||ca.size()>4096||
        !identity.link||!identity.address||deadline<=start||deadline-start>1000000)return false;
     if(endpoint.peer&&(!valid_lan_endpoint(endpoint)||endpoint.port!=port||!trust.configured()||
        token.network!=identity||token.lane!=TransportLane::http||!token.session||!token.operation||

@@ -50,6 +50,17 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     // Link qualification only. Missing network/time authority must
     // refuse before SDK allocation or any connection.
     SdkLocalTls tls({},{});
+    LanTlsTrustOwner trust;
+    std::array<unsigned char,32> digest{};digest[0]=1;
+    const LanTlsEndpoint endpoint{0xc0a80102,0xc0a80103,1};
+    const SessionToken token{TransportLane::http,{1,1},1,1};
+    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,1000000);
+    if(!deadline||!trust.provision(endpoint,token,ReadOnlyQuery::prusalink_status,"thermion.test",digest,*now,*deadline,true))return 27;
+    const LanTlsAdmission request{endpoint,token,ReadOnlyQuery::prusalink_status,"thermion.test",digest,*deadline};
+    const auto port=trust.port();
+    if(!port.claim(port.context,request,*now)||!port.check(port.context,request,*now))return 27;
+    port.finish(port.context,request);
+    if(!trust.retired()||port.claim(port.context,request,*now))return 27;
     std::array<unsigned char,1> invalid_ca{0};
     if(tls.begin(1,"thermion.test",invalid_ca,{1,1},1000000,true)||
        tls.step()!=SdkTlsProgress::refused||

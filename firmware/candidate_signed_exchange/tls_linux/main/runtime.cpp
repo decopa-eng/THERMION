@@ -64,22 +64,6 @@ struct RootPreferences {
         }},{},0};
     }
 };
-struct RootTrust {
-    LanTlsEndpoint endpoint{};
-    SessionToken token{};
-    ReadOnlyQuery query{};
-    std::array<unsigned char,32> digest{};
-    bool allow{true};
-    unsigned reads{};
-    LanTlsTrustPort port() noexcept {
-        return {this,[](void* p,LanTlsAdmission const& request,NetworkTick now) noexcept {
-            auto& f=*static_cast<RootTrust*>(p);++f.reads;
-            return f.allow&&request.endpoint==f.endpoint&&request.token==f.token&&
-                request.query==f.query&&request.expected_name=="thermion.test"&&
-                request.ca_sha256==f.digest&&now<request.deadline;
-        }};
-    }
-};
 [[noreturn]] void fail(char const* reason){
     std::fprintf(stderr,"THERMION_TLS_FAIL %s\n",reason);
     std::exit(1);
@@ -111,11 +95,12 @@ extern "C" void app_main(){
         return std::time(nullptr);
     }};
     const bool moon=std::strcmp(mode,"moon")==0;
+    const bool revoked=std::strcmp(mode,"revoked")==0;
     const bool query=std::strcmp(mode,"query")==0||moon;
     const bool abrupt=std::strcmp(mode,"abrupt")==0;
     const bool trailing=std::strcmp(mode,"trailing")==0;
     const bool good=std::strcmp(mode,"valid")==0;
-    const bool transport=good||query||abrupt||trailing;
+    const bool transport=good||query||abrupt||trailing||revoked;
     const bool wrong_name=std::strcmp(mode,"name")==0;
     std::uint32_t required=0;
     if(wrong_name)required=MBEDTLS_X509_BADCERT_CN_MISMATCH;
@@ -132,7 +117,7 @@ extern "C" void app_main(){
     constexpr SessionToken token{TransportLane::http,identity,1,1};
     const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000);
     if(!deadline)fail("clock");
-    const auto selected=moon||trailing?ReadOnlyQuery::moonraker_status:ReadOnlyQuery::prusalink_status;
+    const auto selected=moon||trailing||revoked?ReadOnlyQuery::moonraker_status:ReadOnlyQuery::prusalink_status;
     if(query){
         using Q=PrinterHttpProgress;
         const pa::AdvisoryConfig cfg{{moon?pa::PrinterProvider::klipper:pa::PrinterProvider::prusa,11,22},
@@ -142,51 +127,75 @@ extern "C" void app_main(){
         constexpr SessionToken root_token{TransportLane::http,admitted,1,1};
         // Moonraker uses an explicitly admitted non-loopback private address
         // on the isolated CI container; PrusaLink keeps the prior loopback.
-        RootTrust trust;
+        LanTlsEndpoint endpoint{};
+        std::array<unsigned char,32> digest{};
+        LanTlsTrustOwner trust,cancel_trust;
         if(moon){
             const auto* ip=std::getenv("THM_TLS_LAN_IP");
             in_addr numeric{};
             if(!ip||inet_pton(AF_INET,ip,&numeric)!=1)fail("LAN fixture address");
             const auto addr=ntohl(numeric.s_addr);
-            trust.endpoint={addr,addr,p};trust.token=root_token;trust.query=selected;
-            if(!valid_lan_endpoint(trust.endpoint)||
-               crypto_hash_sha256(trust.digest.data(),ca.data(),size)!=0)fail("LAN fixture trust");
-            // Wrong scope/digest and revoked lease refuse before connection.
+            endpoint={addr,addr,p};
+            if(!valid_lan_endpoint(endpoint)||crypto_hash_sha256(digest.data(),ca.data(),size)!=0)fail("LAN fixture trust");
             const auto check_start=platform_monotonic_tick(),check_end=platform_deadline(check_start,1000000);
-            if(!check_end)fail("LAN fixture time");
-            auto wrong=trust.endpoint;wrong.port=static_cast<std::uint16_t>(p==65535?p-1:p+1);
+            const auto expires=platform_deadline(check_start,5000000);
+            if(!check_end||!expires)fail("LAN fixture time");
+            if(trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,false)||
+               !trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,true)||
+               trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,true)||
+               !cancel_trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,true))
+                fail("LAN explicit provisioning");
+            auto local_token=root_token;local_token.network=identity;
+            auto wrong=endpoint;wrong.port=static_cast<std::uint16_t>(p==65535?p-1:p+1);
             {
+                LanTlsTrustOwner lower;
+                if(!lower.provision(endpoint,local_token,selected,"thermion.test",digest,*check_start,*expires,true))
+                    fail("wrong endpoint fixture");
                 SdkLocalTls denied(network,wall);
-                // Lower-level fixture network identity differs from root.
-                auto local_token=root_token;local_token.network=identity;
-                auto lower=trust;lower.token=local_token;
                 if(denied.begin_lan_status_until(wrong,"thermion.test",{ca.data(),size},lower.port(),selected,
                      local_token,*check_start,*check_end,true))fail("foreign endpoint");
             }
             {
-                auto local_token=root_token;local_token.network=identity;
-                auto lower=trust;lower.token=local_token;lower.digest[0]^=1;
+                LanTlsTrustOwner lower;auto foreign=digest;foreign[0]^=1;
+                if(!lower.provision(endpoint,local_token,selected,"thermion.test",foreign,*check_start,*expires,true))
+                    fail("wrong CA fixture");
                 SdkLocalTls denied(network,wall);
-                if(denied.begin_lan_status_until(trust.endpoint,"thermion.test",{ca.data(),size},lower.port(),selected,
+                if(denied.begin_lan_status_until(endpoint,"thermion.test",{ca.data(),size},lower.port(),selected,
                      local_token,*check_start,*check_end,true))fail("foreign CA");
             }
             {
-                auto local_token=root_token;local_token.network=identity;
-                auto lower=trust;lower.token=local_token;
+                LanTlsTrustOwner lower;
+                if(!lower.provision(endpoint,local_token,selected,"thermion.test",digest,*check_start,*expires,true))
+                    fail("LAN revoke fixture");
                 SdkLocalTls retired(network,wall);
-                if(!retired.begin_lan_status_until(trust.endpoint,"thermion.test",{ca.data(),size},lower.port(),selected,
-                      local_token,*check_start,*check_end,true))fail("LAN revoke fixture");
-                lower.allow=false;
-                if(retired.step_status()!=SdkTlsQueryProgress::refused)fail("LAN revoke before connect");
+                if(!retired.begin_lan_status_until(endpoint,"thermion.test",{ca.data(),size},lower.port(),selected,
+                      local_token,*check_start,*check_end,true))fail("LAN revoke begin");
+                lower.revoke();
+                if(retired.step_status()!=SdkTlsQueryProgress::refused||!lower.retired())fail("LAN revoke before connect");
+            }
+            // Exact claim, no duplicate claimant, no extended deadline, no
+            // reuse after release. No socket needed for authority-only checks.
+            {
+                LanTlsTrustOwner lease;
+                if(!lease.provision(endpoint,local_token,selected,"thermion.test",digest,*check_start,*expires,true))
+                    fail("lease fixture");
+                const auto port=lease.port();
+                const LanTlsAdmission request{endpoint,local_token,selected,"thermion.test",digest,*check_end};
+                auto changed=request;changed.deadline=*expires;
+                if(!port.claim(port.context,request,*check_start)||port.claim(port.context,request,*check_start)||
+                   !port.check(port.context,request,*check_start)||port.check(port.context,changed,*check_start))
+                    fail("lease binding");
+                port.finish(port.context,request);
+                if(!lease.retired()||port.claim(port.context,request,*check_start))fail("lease replay");
             }
         }
         auto begin_root=[&](CandidateApplication& app,bool approval){
-            if(moon)return app.begin_lan_printer_tls(trust.endpoint,"thermion.test",{ca.data(),size},
+            if(moon)return app.begin_lan_printer_tls(endpoint,"thermion.test",{ca.data(),size},
                                                     wall,root_token,1000000,approval);
             return app.begin_local_printer_tls(p,"thermion.test",{ca.data(),size},wall,root_token,1000000,approval);
         };
         {
-            RootNetwork f;auto ports=f.ports();if(moon)ports.printer_tls_trust=trust.port();
+            RootNetwork f;auto ports=f.ports();if(moon)ports.printer_tls_trust=cancel_trust.port();
             CandidateApplication canceled({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},
                                           10000000,1,{}, {},ports);
             if(canceled.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
@@ -198,6 +207,7 @@ extern "C" void app_main(){
                canceled.step_printer_http()!=Q::refused||canceled.printer_view().network||
                begin_root(canceled,true))
                 fail("root STOP retirement");
+            if(moon&&!cancel_trust.retired())fail("STOP grant not retired");
         }
         RootNetwork f;auto ports=f.ports();RootPreferences prefs;
         if(moon)ports.printer_tls_trust=trust.port();
@@ -245,13 +255,41 @@ extern "C" void app_main(){
             fail("root sticky retirement");
         app.close();
         if(app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)fail("root terminal close");
-        if(moon){if(trust.reads<2)fail("LAN trust observations");std::printf("THERMION_TLS_PRIVATE_IPV4 PASS\n");}
+        if(moon){if(!trust.retired())fail("delivered grant not retired");std::printf("THERMION_TLS_PRIVATE_IPV4 PASS\n");}
         std::printf("THERMION_TLS_ADVISORY %s PASS\n",moon?"moonraker":"prusalink");
         std::printf("THERMION_TLS_PRINTER_OWNER %s PASS\n",moon?"moonraker":"prusalink");
         std::printf("THERMION_TLS_APPLICATION_ROOT %s PASS\n",moon?"moonraker":"prusalink");
         std::printf("THERMION_TLS_RUNTIME_CASE %s flags=0 PASS\n",mode);
         std::fflush(stdout);
         std::exit(0);
+    }
+    if(revoked){
+        const auto* ip=std::getenv("THM_TLS_LAN_IP");in_addr numeric{};
+        if(!ip||inet_pton(AF_INET,ip,&numeric)!=1)fail("revocation address");
+        const auto addr=ntohl(numeric.s_addr);
+        const LanTlsEndpoint endpoint{addr,addr,static_cast<std::uint16_t>(port)};
+        std::array<unsigned char,32> digest{};
+        LanTlsTrustOwner trust;
+        if(crypto_hash_sha256(digest.data(),ca.data(),size)!=0||
+           !trust.provision(endpoint,token,selected,"thermion.test",digest,*start,*deadline,true))
+            fail("revocation provisioning");
+        SdkLocalTls tls(network,wall);
+        if(!tls.begin_lan_status_until(endpoint,"thermion.test",{ca.data(),size},trust.port(),selected,
+                                      token,*start,*deadline,true))fail("revocation begin");
+        using Q=SdkTlsQueryProgress;
+        auto progress=Q::pending;
+        for(unsigned i=0;i<2000&&progress==Q::pending;++i){
+            progress=tls.step_status();
+            if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
+        }
+        if(progress!=Q::delivered)fail("revocation response");
+        trust.revoke();
+        SessionPayload output{};output.size=1;output.bytes[0]=0xa5;
+        if(tls.take_query_into(output)||output.size!=1||output.bytes[0]!=0xa5||
+           tls.step_status()!=Q::refused||!trust.retired())fail("revoked response delivered");
+        std::printf("THERMION_TLS_POST_HANDSHAKE_REVOKE PASS\n");
+        std::printf("THERMION_TLS_RUNTIME_CASE revoked flags=0 PASS\n");
+        std::fflush(stdout);std::exit(0);
     }
     SdkLocalTls tls(network,wall);
     const bool combined=abrupt||trailing;
