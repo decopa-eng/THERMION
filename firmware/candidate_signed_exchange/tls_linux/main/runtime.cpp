@@ -135,7 +135,7 @@ extern "C" void app_main(){
             in_addr numeric{};
             if(!ip||inet_pton(AF_INET,ip,&numeric)!=1)fail("LAN fixture address");
             const auto addr=ntohl(numeric.s_addr);
-            endpoint={addr,addr,p};
+            endpoint={addr,addr,p,{"eth0"}};
             if(!valid_lan_endpoint(endpoint)||crypto_hash_sha256(digest.data(),ca.data(),size)!=0)fail("LAN fixture trust");
             const auto check_start=platform_monotonic_tick(),check_end=platform_deadline(check_start,1000000);
             const auto expires=platform_deadline(check_start,5000000);
@@ -172,6 +172,33 @@ extern "C" void app_main(){
                       local_token,*check_start,*check_end,true))fail("LAN revoke begin");
                 lower.revoke();
                 if(retired.step_status()!=SdkTlsQueryProgress::refused||!lower.retired())fail("LAN revoke before connect");
+            }
+            // Missing or foreign interface must be refused before opening
+            // a socket. An explicitly admitted nonexistent interface must
+            // fail inside actual SDK socket setup, never fall back to eth0.
+            {
+                auto invalid=endpoint;invalid.interface={};
+                LanTlsTrustOwner lower;
+                if(lower.provision(invalid,local_token,selected,"thermion.test",digest,*check_start,*expires,true))
+                    fail("missing interface admitted");
+                if(!lower.provision(endpoint,local_token,selected,"thermion.test",digest,*check_start,*expires,true))
+                    fail("interface scope fixture");
+                auto foreign=endpoint;foreign.interface={"zz99"};
+                SdkLocalTls denied(network,wall);
+                if(denied.begin_lan_status_until(foreign,"thermion.test",{ca.data(),size},lower.port(),selected,
+                   local_token,*check_start,*check_end,true))fail("foreign interface admitted");
+            }
+            {
+                auto missing=endpoint;missing.interface={"zz99"};
+                LanTlsTrustOwner lower;
+                const auto begin=platform_monotonic_tick(),until=platform_deadline(begin,1000000);
+                if(!until||!lower.provision(missing,local_token,selected,"thermion.test",digest,*begin,*until,true))
+                    fail("SDK bind failure fixture");
+                SdkLocalTls denied(network,wall);
+                if(!denied.begin_lan_status_until(missing,"thermion.test",{ca.data(),size},lower.port(),selected,
+                     local_token,*begin,*until,true)||denied.step_status()!=SdkTlsQueryProgress::refused||
+                   !lower.retired())fail("SDK interface fallback");
+                std::printf("THERMION_TLS_INTERFACE_BIND_REFUSAL PASS\n");
             }
             // Exact claim, no duplicate claimant, no extended deadline, no
             // reuse after release. No socket needed for authority-only checks.
@@ -255,7 +282,11 @@ extern "C" void app_main(){
             fail("root sticky retirement");
         app.close();
         if(app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)fail("root terminal close");
-        if(moon){if(!trust.retired())fail("delivered grant not retired");std::printf("THERMION_TLS_PRIVATE_IPV4 PASS\n");}
+        if(moon){
+            if(!trust.retired())fail("delivered grant not retired");
+            std::printf("THERMION_TLS_INTERFACE_BOUND PASS\n");
+            std::printf("THERMION_TLS_PRIVATE_IPV4 PASS\n");
+        }
         std::printf("THERMION_TLS_ADVISORY %s PASS\n",moon?"moonraker":"prusalink");
         std::printf("THERMION_TLS_PRINTER_OWNER %s PASS\n",moon?"moonraker":"prusalink");
         std::printf("THERMION_TLS_APPLICATION_ROOT %s PASS\n",moon?"moonraker":"prusalink");
@@ -267,7 +298,7 @@ extern "C" void app_main(){
         const auto* ip=std::getenv("THM_TLS_LAN_IP");in_addr numeric{};
         if(!ip||inet_pton(AF_INET,ip,&numeric)!=1)fail("revocation address");
         const auto addr=ntohl(numeric.s_addr);
-        const LanTlsEndpoint endpoint{addr,addr,static_cast<std::uint16_t>(port)};
+        const LanTlsEndpoint endpoint{addr,addr,static_cast<std::uint16_t>(port),{"eth0"}};
         std::array<unsigned char,32> digest{};
         LanTlsTrustOwner trust;
         if(crypto_hash_sha256(digest.data(),ca.data(),size)!=0||

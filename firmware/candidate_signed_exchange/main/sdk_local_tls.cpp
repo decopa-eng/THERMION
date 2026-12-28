@@ -32,7 +32,7 @@ void SdkLocalTls::retire() noexcept {
         trust_.finish(trust_.context,request);
     }
     config_={};name_.fill(0);identity_={};last_=deadline_=0;last_wall_=0;port_=0;
-    endpoint_={};trust_={};ca_sha256_.fill(0);
+    endpoint_={};interface_={};trust_={};ca_sha256_.fill(0);
     response_={};request_.fill(0);request_size_=sent_=0;query_started_=query_complete_=status_started_=false;
 }
 void SdkLocalTls::close() noexcept {if(!busy_)retire();}
@@ -82,7 +82,8 @@ bool SdkLocalTls::begin_until(std::uint16_t port,std::string_view name,
        !identity.link||!identity.address||deadline<=start||deadline-start>1000000)return false;
     if(endpoint.peer&&(!valid_lan_endpoint(endpoint)||endpoint.port!=port||!trust.configured()||
        token.network!=identity||token.lane!=TransportLane::http||!token.session||!token.operation||
-       read_only_query_path(query).empty()))return false;
+       read_only_query_path(query).empty()||
+       std::char_traits<char>::length(endpoint.interface.data())>=sizeof(interface_.ifr_name)))return false;
     attempted_=true;
     // Snapshot name before any borrowed callback. The CA is caller-owned
     // immutable DER, not a mutable network-supplied certificate.
@@ -91,11 +92,16 @@ bool SdkLocalTls::begin_until(std::uint16_t port,std::string_view name,
     config_.cacert_buf=ca.data();config_.cacert_bytes=static_cast<unsigned int>(ca.size());
     if(endpoint.peer){
         endpoint_=endpoint;trust_=trust;status_query_=query;response_.token=token;status_started_=true;
+        // Pinned ESP-TLS applies SO_BINDTODEVICE before TCP connect and
+        // aborts on failure. No default-interface retry is permitted.
+        const auto n=std::char_traits<char>::length(endpoint_.interface.data());
+        std::copy_n(endpoint_.interface.data(),n,interface_.ifr_name);
+        config_.if_name=&interface_;
         if(crypto_hash_sha256(ca_sha256_.data(),ca.data(),ca.size())!=0){retire();return false;}
     }
     if(!live()){retire();return false;}
     config_.common_name=name_.data();config_.skip_common_name=false;
-    config_.non_block=true;config_.timeout_ms=1;
+    config_.non_block=true;config_.timeout_ms=1;config_.addr_family=ESP_TLS_AF_INET;
     // Fail closed if X.509 date checking is not actually configured.
 #if !defined(CONFIG_MBEDTLS_HAVE_TIME_DATE) || !CONFIG_MBEDTLS_HAVE_TIME_DATE
 #error SDK certificate date verification required
@@ -151,6 +157,14 @@ SdkTlsProgress SdkLocalTls::step() noexcept {
         retire();return P::refused;
     }
     if(endpoint_.peer){
+#if defined(CONFIG_IDF_TARGET_LINUX)
+        // Linux exposes the actual socket binding. lwIP implements the
+        // setter but not this getter; its pre-connect error is authoritative.
+        std::array<char,16> bound{};socklen_t bound_size=sizeof(bound);
+        if(getsockopt(fd,SOL_SOCKET,SO_BINDTODEVICE,bound.data(),&bound_size)!=0||
+           !bound_size||bound_size>bound.size()||bound.back()!=0||
+           bound!=endpoint_.interface){retire();return P::refused;}
+#endif
         sockaddr_in source{};socklen_t size=sizeof(source);
         if(getsockname(fd,reinterpret_cast<sockaddr*>(&source),&size)!=0||
            size!=sizeof(source)||source.sin_family!=AF_INET||

@@ -9,14 +9,27 @@ namespace thm::qualification {
 struct LanTlsEndpoint {
     std::uint32_t peer{},source{};
     std::uint16_t port{};
+    // Canonical NUL-terminated OS interface name, zero padded. Platform
+    // adapter additionally checks the pinned SDK's actual ifreq capacity.
+    std::array<char,16> interface{};
     constexpr bool operator==(LanTlsEndpoint const&) const noexcept=default;
 };
 [[nodiscard]] constexpr bool private_lan_ipv4(std::uint32_t ip) noexcept {
     return ((ip>>24)==10||(ip>>20)==0xac1||(ip>>16)==0xc0a8)&&
            (ip&255)!=0&&(ip&255)!=255;
 }
-[[nodiscard]] constexpr bool valid_lan_endpoint(LanTlsEndpoint e) noexcept {
-    return e.port&&private_lan_ipv4(e.peer)&&private_lan_ipv4(e.source);
+[[nodiscard]] constexpr bool valid_lan_interface(std::array<char,16> const& name) noexcept {
+    if(!name.front()||name.back())return false;
+    bool terminated=false;
+    for(char ch:name){
+        if(!ch){terminated=true;continue;}
+        if(terminated||!((ch>='a'&&ch<='z')||(ch>='A'&&ch<='Z')||
+           (ch>='0'&&ch<='9')||ch=='_'||ch=='-'||ch=='.'))return false;
+    }
+    return true;
+}
+[[nodiscard]] constexpr bool valid_lan_endpoint(LanTlsEndpoint const& e) noexcept {
+    return e.port&&private_lan_ipv4(e.peer)&&private_lan_ipv4(e.source)&&valid_lan_interface(e.interface);
 }
 struct LanTlsAdmission {
     LanTlsEndpoint endpoint{};

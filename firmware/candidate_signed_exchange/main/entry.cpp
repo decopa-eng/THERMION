@@ -52,7 +52,7 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     SdkLocalTls tls({},{});
     LanTlsTrustOwner trust;
     std::array<unsigned char,32> digest{};digest[0]=1;
-    const LanTlsEndpoint endpoint{0xc0a80102,0xc0a80103,1};
+    const LanTlsEndpoint endpoint{0xc0a80102,0xc0a80103,1,{"st0"}};
     const SessionToken token{TransportLane::http,{1,1},1,1};
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,1000000);
     if(!deadline||!trust.provision(endpoint,token,ReadOnlyQuery::prusalink_status,"thermion.test",digest,*now,*deadline,true))return 27;
@@ -172,7 +172,7 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
 #ifdef ESP_PLATFORM
        service.begin_local_printer_tls(1,"thermion.test",std::span<unsigned char const>{},{},
           {TransportLane::http,{1,1},1,1},5,true)||
-       service.begin_lan_printer_tls({0xc0a80102,0xc0a80103,1},"thermion.test",{}, {},
+       service.begin_lan_printer_tls({0xc0a80102,0xc0a80103,1,{"st0"}},"thermion.test",{}, {},
           {TransportLane::http,{1,1},1,1},5,true)||
 #endif
        service.step_printer_http()!=PrinterHttpProgress::refused||

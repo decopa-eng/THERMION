@@ -5,6 +5,11 @@
 #include "thm/read_only_query.hpp"
 #include "thm/network_session.hpp"
 #include "esp_tls.h"
+#if defined(CONFIG_IDF_TARGET_LINUX)
+#include <net/if.h>
+#else
+#include "lwip/sockets.h"
+#endif
 #include <array>
 #include <span>
 #include <string_view>
@@ -38,6 +43,8 @@ class SdkLocalTls final {
     std::time_t last_wall_{};
     std::uint16_t port_{};
     LanTlsEndpoint endpoint_{};
+    // SDK borrows this stable object for the whole asynchronous connection.
+    struct ifreq interface_{};
     LanTlsTrustPort trust_{};
     bool trust_claimed_{};
     std::array<unsigned char,32> ca_sha256_{};
