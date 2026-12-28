@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "revision": 482,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "1469a4ea058906e7af1d34d37e3c8c3f2b24e140",
+  "change": "Host-only content-addressed exact-message archive. Existing private directory, no-follow regular files, exclusive creation, fsync file and directory, exact reopen and idempotent existing receipt; partial/conflicting records retained and refused. No target key or signing path.",
+  "tests": "Six focused real POSIX filesystem checks for durable readback, independent record retention, reopen, partial collision, symlink and private directory. Existing native/target CI only.",
+  "limitations": [
+    "Not a tamper-resistant store; actual trusted host, backup, independent history authority and production signer still required. File persistence tested on host only, no physical device or power-loss claim. Exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

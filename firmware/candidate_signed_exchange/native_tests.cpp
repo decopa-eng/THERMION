@@ -26,6 +26,7 @@
 #include "boot_confirmation.hpp"
 #include "signed_ota_archive.hpp"
 #include "ota_archive_issuer.hpp"
+#include "host_ota_archive.hpp"
 #include "nvs_boot_runtime.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
@@ -3914,6 +3915,50 @@ void manifest_writer_tests(){
                   x.signs==((kind<2||kind>=8)?1U:0U)&&
                   issuer.issue(raw,current,rejected,predecessor,10,true).status==OtaArchiveIssueStatus::refused,
                   "archive signature requires independent history and exact durable readback");
+        }
+        {
+            char directory[]="/tmp/thm-ota-archive-XXXXXX";
+            if(!mkdtemp(directory))std::abort();
+            const int fd=open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+            if(fd<0)std::abort();
+            const BootIdentity current{3,r.image.target,r.image.digest};
+            const auto message=encode_ota_archive(17,*record,current,{},false);
+            const auto other=encode_ota_archive(18,*record,current,{},false);
+            auto filename=[](OtaArchiveMessage const& m){
+                ImageDigest hash{};
+                if(crypto_hash_sha256(hash.data(),m.data(),m.size())!=0)std::abort();
+                std::string name;constexpr char hex[]="0123456789abcdef";
+                for(auto b:hash){name+=hex[b>>4];name+=hex[b&15];}
+                return name+".ota";
+            };
+            {
+                HostOtaArchive archive(fd);
+                check(!archive.read(message)&&archive.persist(message)==ManifestCommit::committed&&
+                      archive.read(message)==message,"actual archive persistence and exact readback");
+                check(archive.persist(message)==ManifestCommit::committed&&
+                      archive.persist(other)==ManifestCommit::committed&&archive.read(message)==message,
+                      "idempotent exact archive and independent record retention");
+            }
+            {
+                HostOtaArchive archive(fd);
+                check(archive.read(message)==message&&archive.read(other)==other,
+                      "actual archive survives owner restart");
+                const auto n=filename(message);
+                const int corrupt=openat(fd,n.c_str(),O_WRONLY|O_TRUNC|O_CLOEXEC);
+                if(corrupt<0||write(corrupt,"x",1)!=1||close(corrupt)!=0)std::abort();
+                check(!archive.read(message)&&archive.persist(message)==ManifestCommit::refused&&
+                      archive.read(other)==other,"partial archive entry never overwritten");
+                if(unlinkat(fd,n.c_str(),0)!=0||symlinkat("/dev/null",fd,n.c_str())!=0)std::abort();
+                check(!archive.read(message)&&archive.persist(message)==ManifestCommit::refused,
+                      "archive symlink refused");
+                if(unlinkat(fd,n.c_str(),0)!=0)std::abort();
+                if(fchmod(fd,0755)!=0)std::abort();
+                HostOtaArchive denied(fd);
+                check(denied.persist(message)==ManifestCommit::refused&&!denied.read(other),
+                      "non-private archive directory refused");
+                if(fchmod(fd,0700)!=0)std::abort();
+            }
+            if(unlinkat(fd,filename(other).c_str(),0)!=0||close(fd)!=0||rmdir(directory)!=0)std::abort();
         }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
         for(unsigned kind=0;kind<19;++kind){
