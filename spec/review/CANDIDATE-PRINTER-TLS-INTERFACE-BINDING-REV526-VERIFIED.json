@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "revision": 526,
+  "status": "VERIFIED_SCOPED_INTERFACE_BOUND_SDK_LINUX_RUNTIME_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "430f1aaf4e23abdd84ab392140ac4a2d7fbf6ea0",
+  "candidate_receipt": "spec/review/CANDIDATE-PRINTER-TLS-INTERFACE-BINDING-REV526.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52331498615,
+    "job_id": 161851506074,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_SAME_CONTAINER_PRIVATE_IPV4_AND_LOOPBACK_TLS",
+    "cases": [
+      {
+        "name": "valid",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "ca",
+        "flags": 8,
+        "conclusion": "success"
+      },
+      {
+        "name": "name",
+        "flags": 4,
+        "conclusion": "success"
+      },
+      {
+        "name": "expired",
+        "flags": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "query",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "abrupt",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "trailing",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "moon",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "revoked",
+        "flags": 0,
+        "conclusion": "success"
+      }
+    ],
+    "checks": "9/9",
+    "application_root": {
+      "prusalink": "PASS",
+      "moonraker": "PASS"
+    },
+    "interface_markers": [
+      "THERMION_TLS_INTERFACE_BIND_REFUSAL PASS",
+      "THERMION_TLS_INTERFACE_BOUND PASS"
+    ],
+    "other_markers": [
+      "THERMION_TLS_PRIVATE_IPV4 PASS",
+      "THERMION_TLS_POST_HANDSHAKE_REVOKE PASS"
+    ],
+    "synthetic_wifi_preferences": true,
+    "actual_separate_peer": false,
+    "production_authority_admitted": false,
+    "first_party_warning_markers": 0
+  },
+  "native": {
+    "run_id": 52331498601,
+    "jobs": [
+      {
+        "id": 161851506094,
+        "sanitizers": "OFF",
+        "checks": 4339,
+        "passed": 4339
+      },
+      {
+        "id": 161851506013,
+        "sanitizers": "ON",
+        "checks": 4339,
+        "passed": 4339
+      }
+    ],
+    "combined_checks": 8678,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "sdk_tls_owner_executed": false
+  },
+  "target": {
+    "job_id": 161851505843,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19406728,
+    "elf_sha256": "9bb6f99176461fba850790e87c3bb565102a93f6e6112f2332fa2fa4e65e2e4d",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170156,
+      ".flash.text": 966272
+    },
+    "section_delta_vs_rev525": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 32,
+      ".flash.text": 550
+    },
+    "printer_layout": {
+      "application_bytes": 7368,
+      "exchange_bytes": 584,
+      "http_storage_bytes": 872,
+      "http_storage_savings_vs_two_owners_bytes": 576,
+      "printer_owner_bytes": 1872,
+      "tls_owner_bytes": 864,
+      "previous_transport_bytes": 56,
+      "transport_bytes": 48,
+      "transport_savings_bytes": 8,
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "runtime_executed": false
+    },
+    "layout_delta_vs_rev525": {
+      "application_bytes": 24,
+      "printer_owner_bytes": 24,
+      "tls_owner_bytes": 24,
+      "http_storage_bytes": 24
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "printer_step_http_bytes": 480,
+      "tls_live_bytes": 288,
+      "printer_begin_tls_raw_bytes": 320,
+      "tls_begin_bytes": 352,
+      "call_chain_bound": false
+    }
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "runs": [
+      {
+        "id": 52331498576,
+        "name": "Independent review preparation",
+        "conclusion": "success"
+      },
+      {
+        "id": 52331498561,
+        "name": "Documentation consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52331498701,
+        "name": "Neutral specification consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52331498692,
+        "name": "Development workflow consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52331498615,
+        "name": "Software actual SDK TLS runtime",
+        "conclusion": "success"
+      },
+      {
+        "id": 52331498601,
+        "name": "Software isolated signed HTTP exchange",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "review": "Exact Linux SDK logs contain interface bound and refusal markers; existing nine scenarios passed, including actual root private IPv4 and post-handshake revocation. Native OFF/ON and isolated target evidence exact. Static text +550 B, rodata +32 B, DRAM unchanged; root and TLS owner +24 B, printer step frame unchanged; TLS live frame +16 B and printer begin frame +32 B. No manual rerun. Pinned SDK pre-connect binding source review plus Linux runtime does not establish ESP32-C3 runtime behavior.",
+  "next": "Implement independently provisioned durable printer trust profile with bounded schema, integrity/rollback policy and fresh volatile one-operation grant issuance. Review source-IP prebind feasibility using pinned public SDK APIs; no unsafe private SDK hooks or silent fallback. Preserve software-first physical gates.",
+  "limitations": [
+    "Linux actual binding uses same-container eth0; no separate peer or actual Wi-Fi radio. Target only compiled/linked.",
+    "Interface binding before TCP is not exact source-address binding before TCP; exact source remains checked before application payload.",
+    "External trust-owner storage, runtime heap/CPU and full call-chain stack not measured. Durable trust and production credential/time authority not admitted.",
+    "INT-344-B/C open; prior 25/25 scoped offline packages unchanged; no physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
