@@ -238,3 +238,5 @@ Rev468: actual read-only SDK secure boot/encryption flags bound to boot observat
 Rev469: existing-only NVS boot epoch one-shot reservation, exact trusted predecessor/domain, durable readback, fresh runtime binding before/after independent evidence. NVS is not an antirollback anchor; no automatic security/health promotion or physical operation. Exact CI pending.
 
 Rev469 review: Rev468 target failed on SDK inline eFuse HAL sign conversions. Use public ESP32-C3 eFuse field read and current encryption API, deny virtual eFuse trust, no warning suppression or eFuse mutation. Corrected CI pending.
+
+Rev470: separate SDK other-slot rollback query from current confirmed running rollback identity. Exact running boot selection, two OTA app slots, application rollback policy and independent trusted eligibility required. No SDK writes, selection or reboot. Exact CI pending.

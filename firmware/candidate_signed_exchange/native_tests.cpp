@@ -3285,7 +3285,7 @@ void application_image_inspection_tests(){
     }};
     SignedBootAttestation boot_authority(policy,installed,runtime);
     BootPartitionObservation measured{BootSlot::b,0x190000,0x180000,ImageDigest{9},
-        BootValidation::confirmed,12,true,4};
+        BootValidation::confirmed,12,true,4,{},true,true};
     // Canonical signed manifest bytes plus signature, exactly as stored.
     InstalledManifestBytes wire{};
     const auto encoded=encode_manifest(manifest);
@@ -3487,7 +3487,7 @@ void ota_target_binding_tests(){
     constexpr OtaGeometry g{0x400000,{0x10000,0x180000,false,false},
         {0x190000,0x180000,false,false},{0xe000,0x2000,false,false}};
     constexpr OtaLayoutPolicy policy{4,0x9000,g};
-    BootPartitionObservation m{BootSlot::a,g.a.address,g.a.capacity,{},BootValidation::confirmed,12,true,4};
+    BootPartitionObservation m{BootSlot::a,g.a.address,g.a.capacity,{},BootValidation::confirmed,12,true,4,{},true,true};
     m.sdk_digest[0]=1;
     BootEvidence boot{{9,BootSlot::a,{}},12,BootValidation::confirmed,BootSecurity::verified,true};
     boot.running.digest[0]=2;
@@ -3495,7 +3495,10 @@ void ota_target_binding_tests(){
     transfer.image.digest[0]=3;
     check(matches_update_target(policy,g,m,boot,transfer,3),"exact independently attested rollback and inactive slot fit");
     check(!matches_update_target(policy,g,m,boot,transfer,2),"exclusive freshness deadline");
-    for(unsigned kind=0;kind<12;++kind){
+    m.sdk_other_slot_rollback_possible=false;
+    check(matches_update_target(policy,g,m,boot,transfer,3),
+          "other slot invalidation is not loss of confirmed running rollback identity");
+    for(unsigned kind=0;kind<15;++kind){
         auto x=m;auto b=boot;auto t=transfer;auto geometry=g;
         switch(kind){
         case 0:++t.rollback.generation;break;
@@ -3509,6 +3512,9 @@ void ota_target_binding_tests(){
         case 8:t.observed_at=13;break;
         case 9:--b.observed_at;break;
         case 10:t.authorization=false;break;
+        case 11:x.sdk_running_selected=false;break;
+        case 12:x.sdk_rollback_enabled=false;break;
+        case 13:t.image.digest=b.running.digest;break;
         default:geometry.b.readonly=true;break;
         }
         check(!matches_update_target(policy,geometry,x,b,t,3),"mismatched boot, transfer, layout or time refuses");
@@ -3538,7 +3544,7 @@ void boot_hardware_consistency_tests(){
 }
 void boot_observation_binding_tests(){
     using namespace thm::qualification;
-    BootPartitionObservation measured{BootSlot::a,0x10000,0x100000,{},BootValidation::confirmed,12,true,4};
+    BootPartitionObservation measured{BootSlot::a,0x10000,0x100000,{},BootValidation::confirmed,12,true,4,{},true,true};
     measured.sdk_digest[0]=1;
     BootEvidence e{{9,BootSlot::a,{}},12,BootValidation::confirmed,BootSecurity::verified,true};
     e.running.digest[0]=2; // independent digest domain
@@ -3548,7 +3554,10 @@ void boot_observation_binding_tests(){
     }};
     check(!bind_boot_observation(measured,{})&&bind_boot_observation(measured,authority).has_value(),
           "SDK digest alone unavailable; exact independent manifest mapping admitted");
-    for(unsigned kind=0;kind<11;++kind){
+    measured.sdk_other_slot_rollback_possible=false;grant={measured,e,3};
+    check(bind_boot_observation(measured,authority).has_value(),
+          "other bootable app is not required to attest current confirmed rollback identity");
+    for(unsigned kind=0;kind<13;++kind){
         grant={measured,e,3};
         switch(kind){
         case 0:grant.measured.sdk_digest[0]^=1;break;
@@ -3556,16 +3565,25 @@ void boot_observation_binding_tests(){
         case 2:grant.evidence.running.generation=0;break;
         case 3:grant.evidence.observed_at=11;break;
         case 4:grant.evidence.security=BootSecurity::failed;break;
-        case 5:grant.measured.sdk_rollback_possible=false;break;
+        case 5:grant.measured.sdk_other_slot_rollback_possible=true;break;
         case 6:grant.evidence.running.digest={};break;
         case 7:grant.measured.layout=5;break;
         case 8:grant.manifest_bytes=0;break;
         case 9:grant.manifest_bytes=measured.capacity+1;break;
+        case 10:grant.measured.sdk_running_selected=false;break;
+        case 11:grant.measured.sdk_rollback_enabled=false;break;
         default:grant.evidence.validation=BootValidation::pending;break;
         }
         check(!bind_boot_observation(measured,authority),"contradictory mapping/rollback grant refused");
     }
-    measured.sdk_validation=BootValidation::pending;measured.sdk_rollback_possible=false;
+    for(unsigned kind=0;kind<2;++kind){
+        auto bad=measured;
+        if(kind==0)bad.sdk_running_selected=false;
+        else bad.sdk_rollback_enabled=false;
+        grant={bad,e,3};
+        check(!bind_boot_observation(bad,authority),"matching receipt cannot override missing running rollback prerequisite");
+    }
+    measured.sdk_validation=BootValidation::pending;measured.sdk_other_slot_rollback_possible=false;
     e.rollback_eligible=false;grant={measured,e,3};
     check(!bind_boot_observation(measured,authority),"SDK pending cannot be promoted by attestation");
     grant.evidence.validation=BootValidation::pending;

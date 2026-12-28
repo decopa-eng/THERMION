@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "revision": 470,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "1ff1c165c92c216918eef00779cc2e2f4cd62dc5",
+  "task": "INT-344-B",
+  "finding": "ESP-IDF v6.1.1 esp_ota_check_rollback_is_possible checks another bootable app, not whether the running app is a valid rollback image for the next update. esp_ota_begin may invalidate the inactive OTA metadata slot. Previous binding mistakenly required the former to prove the latter and would lose authority during legitimate staging.",
+  "change": "Separate diagnostic other-slot availability from the exact confirmed running rollback identity. Require SDK selected boot partition equals running, application rollback build policy enabled, exactly two OTA app slots, independent verified confirmed rollback witness, matching manifest bytes and geometry. Reject candidate digest equal to running. Recheck SDK selected partition before and after readback. No write/selection/reboot or weakening of independent platform trust.",
+  "previous_ci": {
+    "commit": "1ff1c165c92c216918eef00779cc2e2f4cd62dc5",
+    "run_id": 52228784954,
+    "native_checks": 7522,
+    "simulator_checks": 136,
+    "parser_tests": 14,
+    "jobs": [
+      {
+        "id": 161511548951,
+        "name": "isolated-link",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161511549100,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161511549262,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "first_party_units": 77,
+    "elf_sha256": "7149cb3ad723d4975cf7513341a85b9409c29552bc522e594279b8a7632e1138"
+  },
+  "tests": "Existing native boot binding and OTA target tests extend coverage for false other-slot availability with valid running rollback evidence, missing selected/rollback build policy and same digest. Target link audits actual SDK boot partition and app count reads.",
+  "references": [
+    "https://github.com/espressif/esp-idf/blob/v6.1.1/components/app_update/esp_ota_ops.c",
+    "https://github.com/espressif/esp-idf/blob/v6.1.1/components/app_update/include/esp_ota_ops.h"
+  ],
+  "limitations": [
+    "Application rollback build flag is necessary but does not prove deployed bootloader configuration. Independent runtime rollback eligibility remains mandatory. Current isolated fixture is not an admitted deployment. Actual OTA executor, deployed bootloader compatibility, physical and product acceptance remain open. Exact Rev470 CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

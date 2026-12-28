@@ -27,7 +27,7 @@ std::optional<OtaGeometry> geometry(esp_partition_t const* running,BootSlot slot
     const auto* a=unique_partition(ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_0);
     const auto* b=unique_partition(ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_1);
     const auto* meta=unique_partition(ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_OTA);
-    if(!a||!b||!meta||running!=(slot==BootSlot::a?a:b)||
+    if(!a||!b||!meta||esp_ota_get_app_partition_count()!=2||running!=(slot==BootSlot::a?a:b)||
        !esp_flash_default_chip||a->flash_chip!=esp_flash_default_chip||
        b->flash_chip!=a->flash_chip||meta->flash_chip!=a->flash_chip)return {};
     std::uint32_t configured{},physical{};
@@ -79,10 +79,16 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     if(!initial)return {};
     BootPartitionObservation m{slot,running->address,running->size,{},*initial,0,false,layout_.id,hardware};
     if(esp_partition_get_sha256(running,m.sdk_digest.data())!=ESP_OK||!known_digest(m.sdk_digest))return {};
-    m.sdk_rollback_possible=esp_ota_check_rollback_is_possible();
+    m.sdk_other_slot_rollback_possible=esp_ota_check_rollback_is_possible();
+    m.sdk_running_selected=esp_ota_get_boot_partition()==running;
+#if defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) && CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
+    m.sdk_rollback_enabled=true;
+#endif
+    // Application build policy is only a prerequisite. It does not prove
+    // the deployed bootloader matches or the current image can roll back.
     const auto final=state(running);
     if(esp_ota_get_running_partition()!=running||final!=initial||geometry(running,slot)!=initial_geometry||
-       hardware_state()!=hardware)return {};
+       hardware_state()!=hardware||(esp_ota_get_boot_partition()==running)!=m.sdk_running_selected)return {};
     const auto after=platform_monotonic_tick();
     if(!after||*after<*before){terminal_=true;return {};}
     last_tick_=after;
@@ -110,7 +116,8 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     // readback. Exclusive metadata/flash ownership remains a prerequisite.
     const bool stable=esp_ota_get_running_partition()==running&&state(running)==initial&&
        geometry(running,slot)==initial_geometry&&
-       esp_ota_check_rollback_is_possible()==m.sdk_rollback_possible&&hardware_state()==hardware;
+       esp_ota_check_rollback_is_possible()==m.sdk_other_slot_rollback_possible&&hardware_state()==hardware&&
+       (esp_ota_get_boot_partition()==running)==m.sdk_running_selected;
     const auto done=platform_monotonic_tick();
     if(readback.clock_failed||!done||*done<readback.floor){terminal_=true;return {};}
     last_tick_=done;

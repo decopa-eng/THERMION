@@ -21,9 +21,11 @@ struct BootPartitionObservation {
     candidate::ImageDigest sdk_digest{};
     candidate::BootValidation sdk_validation{};
     candidate::Tick observed_at{};
-    bool sdk_rollback_possible{};
+    // SDK rollback query concerns the OTHER bootable app, not this image.
+    bool sdk_other_slot_rollback_possible{};
     std::uint64_t layout{};
     std::optional<BootHardwareState> hardware{};
+    bool sdk_running_selected{},sdk_rollback_enabled{};
     constexpr bool operator==(BootPartitionObservation const&) const noexcept=default;
 };
 // Borrowed trusted platform authority must independently establish the
@@ -55,7 +57,8 @@ struct BootAttestationPort {
        (e.validation!=BootValidation::pending&&e.validation!=BootValidation::confirmed&&e.validation!=BootValidation::rejected)||
        (e.validation==BootValidation::confirmed&&m.sdk_validation!=BootValidation::confirmed)||
        (m.sdk_validation==BootValidation::rejected&&e.validation!=BootValidation::rejected)||
-       (e.rollback_eligible&&(!m.sdk_rollback_possible||e.security!=BootSecurity::verified||
+       (e.rollback_eligible&&(!m.sdk_running_selected||!m.sdk_rollback_enabled||
+         m.sdk_validation!=BootValidation::confirmed||e.security!=BootSecurity::verified||
          e.validation!=BootValidation::confirmed)))return {};
     return a;
 }
@@ -116,10 +119,12 @@ struct BootByteReader {
     if(!maximum_age||!transfer.integrity||!transfer.compatibility||!transfer.authorization||
        !known_slot(measured.slot)||!known_digest(measured.sdk_digest)||
        measured.layout!=policy.id||measured.sdk_validation!=BootValidation::confirmed||
-       !measured.sdk_rollback_possible||boot.validation!=BootValidation::confirmed||
+       !measured.sdk_running_selected||!measured.sdk_rollback_enabled||
+       boot.validation!=BootValidation::confirmed||
        boot.security!=BootSecurity::verified||!boot.rollback_eligible||
        !boot.running.generation||!known_digest(boot.running.digest)||
        boot.running.slot!=measured.slot||boot.running!=transfer.rollback||
+       boot.running.digest==transfer.image.digest||
        boot.observed_at!=measured.observed_at||transfer.observed_at>measured.observed_at||
        measured.observed_at-transfer.observed_at>=maximum_age)return false;
     const auto running=measured.slot==BootSlot::a?geometry.a:geometry.b;
