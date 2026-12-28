@@ -31,7 +31,8 @@ class CandidatePrinter final {
     bool closed_{};
 #ifdef ESP_PLATFORM
     [[nodiscard]] bool begin_tls_raw(std::uint16_t,std::string_view,std::span<unsigned char const>,
-        TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick,LanTlsEndpoint,LanTlsTrustPort) noexcept;
+        TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick,LanTlsEndpoint,LanTlsTrustPort,
+        candidate::NetworkTick absolute_limit=0) noexcept;
 #endif
     [[nodiscard]] bool begin_http_raw(OwnedStream&&,std::uint16_t,candidate::SessionToken,
         candidate::NetworkTick,std::string_view) noexcept;
@@ -63,7 +64,8 @@ public:
     [[nodiscard]] bool begin_tls_local(std::uint16_t,std::string_view,std::span<unsigned char const>,
         TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick duration) noexcept;
     [[nodiscard]] bool begin_tls_lan(LanTlsEndpoint,std::string_view,std::span<unsigned char const>,
-        TlsWallTimePort,LanTlsTrustPort,candidate::SessionToken,candidate::NetworkTick) noexcept;
+        TlsWallTimePort,LanTlsTrustPort,candidate::SessionToken,candidate::NetworkTick,
+        candidate::NetworkTick absolute_limit=0) noexcept;
     static constexpr std::size_t http_storage_bytes=sizeof(HttpTransport);
 #endif
     [[nodiscard]] PrinterHttpProgress step_http() noexcept;

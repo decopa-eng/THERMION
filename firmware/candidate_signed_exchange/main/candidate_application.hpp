@@ -45,6 +45,10 @@ struct CandidateMaintenanceView {
     bool ota_target_compatible{}; // diagnostic only; not maintenance admission
 };
 class StationCredentialSlot;
+#ifdef ESP_PLATFORM
+class NvsPrinterTrustAuthority;
+enum class PeriodicPrinterProgress : std::uint8_t { waiting, pending, delivered, complete, refused };
+#endif
 // Borrowed local key authority, fixed at application construction. It must
 // authenticate the device domain and exact selected durable profile before
 // releasing a scoped key and retain authorization through the bounded call.
@@ -130,10 +134,30 @@ class CandidateApplication final {
     const bool wifi_configured_;
 #ifdef ESP_PLATFORM
     const LanTlsTrustPort printer_tls_trust_;
+    struct PrinterSchedule {
+        enum class State : std::uint8_t { idle, waiting, pending, complete, retired };
+        State state{State::idle};
+        NvsPrinterTrustAuthority* authority{};
+        LanTlsEndpoint endpoint{};
+        std::array<char,64> name{};
+        std::span<unsigned char const> ca{};
+        TlsWallTimePort wall{};
+        candidate::SessionToken token{};
+        candidate::NetworkTick last{},deadline{},due{},interval{};
+        unsigned remaining{};
+    } printer_schedule_{};
+    void retire_printer_schedule(bool complete=false) noexcept;
 #endif
     candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
     std::uint64_t wifi_sequence_{};
     bool network_used_{},wifi_network_retired_{};
+    [[nodiscard]] bool manual_printer_allowed() const noexcept {
+#ifdef ESP_PLATFORM
+        return printer_schedule_.state==PrinterSchedule::State::idle;
+#else
+        return true;
+#endif
+    }
     [[nodiscard]] bool display_enabled_raw() noexcept;
     [[nodiscard]] thm::LocalDisplay display_history_raw() noexcept;
     [[nodiscard]] WifiConnectionState wifi_connection_raw() noexcept;
@@ -216,6 +240,14 @@ public:
     // authority required. No credentials, discovery or printer commands.
     [[nodiscard]] bool begin_lan_printer_tls(LanTlsEndpoint,std::string_view,std::span<unsigned char const>,
         TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick duration,bool local_approval) noexcept;
+    // Explicit bounded local run, single serialized owner. The authority,
+    // immutable CA and wall-time witness must outlive the root/run. No
+    // task, timer, implicit reconnect, retry or printer command.
+    [[nodiscard]] bool start_periodic_printer(NvsPrinterTrustAuthority&,LanTlsEndpoint,std::string_view,
+        std::span<unsigned char const>,TlsWallTimePort,candidate::SessionToken,
+        candidate::NetworkTick interval,candidate::NetworkTick duration,unsigned count,bool local_approval) noexcept;
+    [[nodiscard]] PeriodicPrinterProgress poll_periodic_printer() noexcept;
+    [[nodiscard]] std::optional<candidate::NetworkTick> next_printer_poll_tick() const noexcept;
 #endif
     [[nodiscard]] PrinterHttpProgress step_printer_http() noexcept;
     // Explicit local inspection of a complete immutable candidate. A pass

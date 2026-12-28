@@ -3,6 +3,9 @@
 #include "platform_clock.hpp"
 #include "station_trial_driver.hpp"
 #include "sealed_wifi_credentials.hpp"
+#ifdef ESP_PLATFORM
+#include "nvs_printer_trust.hpp"
+#endif
 #include <sodium.h>
 namespace thm::qualification {
 using namespace candidate;
@@ -115,7 +118,12 @@ CandidateLocalDisplay CandidateApplication::local_dashboard() noexcept {
         const auto advisory=printer_.view();
         // The second owner observation can itself be the first observer
         // of link loss. Do not return an admitted Wi-Fi snapshot in that case.
-        if(wifi_network_retired_)wifi=WifiConnectionState::retired;
+        if(wifi_network_retired_){
+#ifdef ESP_PLATFORM
+            if(!manual_printer_allowed())retire_printer_schedule();
+#endif
+            wifi=WifiConnectionState::retired;
+        }
         else if(advisory.network&&advisory.observation.identity){
             printer.provider=advisory.observation.identity->source.provider;
             if(advisory.observation.activity)printer.activity=advisory.observation.activity->value;
@@ -166,6 +174,10 @@ thm::LocalStopStatus CandidateApplication::local_stop() noexcept {
 void CandidateApplication::stop_raw() noexcept {
     modes_.stop();
     service_.stop();
+#ifdef ESP_PLATFORM
+    if(!manual_printer_allowed())retire_printer_schedule();
+    else
+#endif
     printer_.cancel_http();
     cycle_tick_.reset();
     thermal_={};
@@ -223,53 +235,154 @@ bool CandidateApplication::poll_idle() noexcept {
 }
 bool CandidateApplication::select_printer(NetworkStatusPort network,pa::AdvisoryConfig config,
     std::string_view serial,SnapmakerProfile profile) noexcept {
-    if(busy_||closed_)return false;
+    if(busy_||closed_||!manual_printer_allowed())return false;
     Busy busy(busy_);
     if(!network_source_allowed(network)||!printer_.select(admitted_network(network),config,serial,profile))return false;
     network_used_=true;return true;
 }
 bool CandidateApplication::begin_printer(NetworkIdentity id,std::uint64_t session,NetworkTick duration) noexcept {
-    if(busy_||closed_)return false;
+    if(busy_||closed_||!manual_printer_allowed())return false;
     Busy busy(busy_);return network_allowed()&&printer_.begin(id,session,duration);
 }
 bool CandidateApplication::submit_printer(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick duration) noexcept {
-    if(busy_||closed_)return false;
+    if(busy_||closed_||!manual_printer_allowed())return false;
     Busy busy(busy_);return network_allowed()&&printer_.submit(token,frame,duration);
 }
 bool CandidateApplication::begin_printer_http(OwnedStream&& stream,SessionToken token,NetworkTick duration,
     std::string_view snapmaker_token) noexcept {
-    if(busy_||closed_)return false;
+    if(busy_||closed_||!manual_printer_allowed())return false;
     Busy busy(busy_);
     return network_allowed()&&printer_.begin_http(static_cast<OwnedStream&&>(stream),token,duration,snapmaker_token);
 }
 bool CandidateApplication::begin_local_printer_http(std::uint16_t port,SessionToken token,NetworkTick duration,
     bool approval,std::string_view snapmaker_token) noexcept {
-    if(busy_||closed_||!approval)return false;
+    if(busy_||closed_||!manual_printer_allowed()||!approval)return false;
     Busy busy(busy_);
     return network_allowed()&&printer_.begin_http_local(port,token,duration,snapmaker_token);
 }
 #ifdef ESP_PLATFORM
 bool CandidateApplication::begin_local_printer_tls(std::uint16_t port,std::string_view name,
     std::span<unsigned char const> ca,TlsWallTimePort wall,SessionToken token,NetworkTick duration,bool approval) noexcept {
-    if(busy_||closed_||!approval)return false;
+    if(busy_||closed_||!manual_printer_allowed()||!approval)return false;
     Busy busy(busy_);
     return network_allowed()&&printer_.begin_tls_local(port,name,ca,wall,token,duration);
 }
 bool CandidateApplication::begin_lan_printer_tls(LanTlsEndpoint endpoint,std::string_view name,
     std::span<unsigned char const> ca,TlsWallTimePort wall,SessionToken token,NetworkTick duration,bool approval) noexcept {
-    if(busy_||closed_||!approval||wifi_state_!=WifiSetupResult::committed||!printer_tls_trust_.configured())return false;
+    if(busy_||closed_||!manual_printer_allowed()||!approval||wifi_state_!=WifiSetupResult::committed||!printer_tls_trust_.configured())return false;
     Busy busy(busy_);
     return printer_.begin_tls_lan(endpoint,name,ca,wall,printer_tls_trust_,token,duration);
 }
+void CandidateApplication::retire_printer_schedule(bool complete) noexcept {
+    using S=PrinterSchedule::State;
+    if(printer_schedule_.state==S::idle||printer_schedule_.state==S::retired)return;
+    if(printer_schedule_.authority)printer_schedule_.authority->revoke();
+    printer_schedule_={};
+    printer_schedule_.state=complete?S::complete:S::retired;
+    // A normally completed run leaves the last advisory subject to the
+    // existing freshness/session limits. STOP and failure clear it.
+    if(!complete)printer_.close();
+}
+bool CandidateApplication::start_periodic_printer(NvsPrinterTrustAuthority& authority,LanTlsEndpoint endpoint,
+    std::string_view name,std::span<unsigned char const> ca,TlsWallTimePort wall,SessionToken token,
+    NetworkTick interval,NetworkTick duration,unsigned count,bool approval) noexcept {
+    using S=PrinterSchedule::State;
+    if(busy_||closed_||!manual_printer_allowed()||!approval||
+       wifi_state_!=WifiSetupResult::committed||!printer_tls_trust_.configured()||
+       !valid_lan_endpoint(endpoint)||!valid_tls_name(name)||ca.empty()||ca.size()>4096||
+       !wall.context||!wall.read||token.lane!=TransportLane::http||!token.session||token.operation!=1||
+       !token.network.link||!token.network.address||interval<250000||interval>60000000||
+       duration<=1000000||duration>300000000||!count||count>64)return false;
+    const auto port=authority.port();
+    if(port.context!=printer_tls_trust_.context||port.check!=printer_tls_trust_.check||
+       port.claim!=printer_tls_trust_.claim||port.finish!=printer_tls_trust_.finish)return false;
+    Busy busy(busy_);
+    // Freeze the name before any provider callback. The CA is borrowed
+    // immutable by contract and verified against the durable profile at use.
+    std::array<char,64> frozen{};
+    for(std::size_t i=0;i<name.size();++i)frozen[i]=name[i];
+    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
+    if(!deadline||addressed_identity(confirmed_network(now),now)!=token.network)return false;
+    const auto fresh=platform_monotonic_tick();
+    if(!platform_within_deadline(fresh,*now,*deadline)||*deadline-*fresh<=1000000||
+       !printer_.begin(token.network,token.session,*deadline-*fresh))return false;
+    printer_schedule_={S::waiting,&authority,endpoint,frozen,ca,wall,token,*fresh,*deadline,*fresh,interval,count};
+    const auto final=platform_monotonic_tick();
+    if(!platform_within_deadline(final,*fresh,*deadline)){retire_printer_schedule();return false;}
+    printer_schedule_.last=*final;
+    return true;
+}
+std::optional<NetworkTick> CandidateApplication::next_printer_poll_tick() const noexcept {
+    if(busy_||closed_||printer_schedule_.state!=PrinterSchedule::State::waiting)return {};
+    return printer_schedule_.due;
+}
+PeriodicPrinterProgress CandidateApplication::poll_periodic_printer() noexcept {
+    using S=PrinterSchedule::State;
+    using P=PeriodicPrinterProgress;
+    if(busy_||closed_)return P::refused;
+    Busy busy(busy_);
+    auto& run=printer_schedule_;
+    if(run.state==S::complete)return P::complete;
+    if(run.state==S::idle||run.state==S::retired)return P::refused;
+    auto fail=[&]() noexcept {retire_printer_schedule();return P::refused;};
+    const auto now=platform_monotonic_tick();
+    if(!platform_within_deadline(now,run.last,run.deadline)||wifi_network_retired_||
+       wifi_state_!=WifiSetupResult::committed)return fail();
+    run.last=*now;
+    if(run.state==S::waiting){
+        if(*now<run.due)return P::waiting; // no NVS, network or SDK I/O
+        if(run.deadline-*now<=1000000){
+            retire_printer_schedule(true);return P::complete;
+        }
+        if(addressed_identity(confirmed_network(now),now)!=run.token.network)return fail();
+        const auto before=platform_monotonic_tick();
+        if(!platform_within_deadline(before,run.last,run.deadline))return fail();
+        run.last=*before;
+        const bool issued=run.token.operation==1?
+            run.authority->issue(run.token,2000000,true):
+            run.authority->renew(run.token,2000000,true);
+        const auto fresh=platform_monotonic_tick();
+        if(!issued||!platform_within_deadline(fresh,run.last,run.deadline))return fail();
+        run.last=*fresh;
+        if(!printer_.begin_tls_lan(run.endpoint,run.name.data(),run.ca,run.wall,printer_tls_trust_,
+                                   run.token,1000000,run.deadline))return fail();
+        const auto armed=platform_monotonic_tick();
+        if(!platform_within_deadline(armed,run.last,run.deadline))return fail();
+        run.last=*armed;run.state=S::pending;
+        return P::pending; // no socket step in the same call
+    }
+    const auto result=printer_.step_http();
+    const auto fresh=platform_monotonic_tick();
+    if(!platform_within_deadline(fresh,run.last,run.deadline)||result==PrinterHttpProgress::refused)return fail();
+    run.last=*fresh;
+    if(result==PrinterHttpProgress::pending)return P::pending;
+    // Only a successfully parsed and delivered root observation may
+    // advance the operation watermark. Schedule from completion, not
+    // historical due time; missed intervals never cause catch-up bursts.
+    if(--run.remaining==0||run.token.operation==std::numeric_limits<std::uint64_t>::max()){
+        retire_printer_schedule(true);return P::delivered;
+    }
+    const auto due=platform_deadline(fresh,run.interval);
+    if(!due||*due>=run.deadline||run.deadline-*due<=1000000){
+        retire_printer_schedule(true);return P::delivered;
+    }
+    ++run.token.operation;run.due=*due;run.state=S::waiting;
+    return P::delivered;
+}
 #endif
 PrinterHttpProgress CandidateApplication::step_printer_http() noexcept {
-    if(busy_||closed_)return PrinterHttpProgress::refused;
+    if(busy_||closed_||!manual_printer_allowed())return PrinterHttpProgress::refused;
     Busy busy(busy_);
     return network_allowed()?printer_.step_http():PrinterHttpProgress::refused;
 }
 NativeAdvisory CandidateApplication::printer_view() noexcept {
     if(busy_||closed_)return {};
-    Busy busy(busy_);return network_allowed()?printer_.view():NativeAdvisory{};
+    Busy busy(busy_);
+    const auto result=network_allowed()?printer_.view():NativeAdvisory{};
+#ifdef ESP_PLATFORM
+    if(wifi_network_retired_&&!manual_printer_allowed())retire_printer_schedule();
+#endif
+    return result;
 }
 bool CandidateApplication::inspect_update(SignedImageView image,bool local_approval) noexcept {
     if(busy_||closed_||!local_approval)return false;
@@ -320,7 +433,13 @@ std::optional<NetworkStatus> CandidateApplication::observe_confirmed_network() n
     // from confirmed_network(): a borrowed network callback may be running
     // inside the very printer owner whose transport would be destroyed.
     const auto live=confirmed_network(platform_monotonic_tick());
-    if(!live)printer_.cancel_http();
+    if(!live){
+#ifdef ESP_PLATFORM
+        if(!manual_printer_allowed())retire_printer_schedule();
+        else
+#endif
+        printer_.cancel_http();
+    }
     return live;
 }
 bool CandidateApplication::network_source_allowed(NetworkStatusPort network) noexcept {

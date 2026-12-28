@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "revision": 531,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "af751821030ba39041e54ed2807cedeab72697fe",
+  "previous_verified": "spec/review/CANDIDATE-PRINTER-REPEATED-STATUS-REV530-VERIFIED.json",
+  "change": "Root-owned cooperative periodic private IPv4 TLS polling. Explicit local bounded run (250 ms–60 s interval, >1 s–300 s duration, 1–64 operations); construction-bound durable authority exact port match, fixed token/session, immutable CA. One transport step per event-loop call; idle early return without storage or network I/O; next due exposed; no catch-up bursts, task, timer or retry. Exact TLS absolute deadline cap; renewal only after parsed root delivery; exclusive manual-lane block for scheduled root lifetime; STOP/loss/failure retires authority and clears printer. Normal completion retains freshness-limited advisory. Existing Moonraker case executes scheduled two encrypted queries, early poll, STOP before socket, finite completion and existing loss/revocation checks.",
+  "tests": "Existing nine TLS scenarios with two-query case changed to scheduled root. Existing native and isolated target regression; target entry retains new symbols. No new server case or manual duplicate.",
+  "limitations": [
+    "Exact CI pending; periodic polling requires serialized caller/event loop to drive due and pending steps. No production runtime scheduling task, reconnect or new session after observed loss. Synthetic anchor/radio, same-container private IPv4, flash-emulated NVS, no physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

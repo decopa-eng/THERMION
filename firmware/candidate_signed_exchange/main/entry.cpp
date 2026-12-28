@@ -181,9 +181,13 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
           {TransportLane::http,{1,1},1,1},5,true)||
        service.begin_lan_printer_tls({0xc0a80102,0xc0a80103,1,{"st0"}},"thermion.test",{}, {},
           {TransportLane::http,{1,1},1,1},5,true)||
+       service.poll_periodic_printer()!=PeriodicPrinterProgress::refused||service.next_printer_poll_tick()||
 #endif
        service.step_printer_http()!=PrinterHttpProgress::refused||
        service.printer_view().network||service.inspect_update({},true))return 25;
+    NvsPrinterTrustAuthority periodic_authority(17,{});
+    if(service.start_periodic_printer(periodic_authority,{},"thermion.test",{}, {},
+       {TransportLane::http,{1,1},1,1},750000,5000000,2,true))return 25;
     const auto preflight=service.maintenance_preflight({},true);
     if(preflight.image_verified||preflight.mode_ready||preflight.safety_clear||preflight.physical_backend_admitted||preflight.ota_target_compatible)return 25;
     service.stop();service.close();local.close();profile.close();

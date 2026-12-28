@@ -302,6 +302,24 @@ extern "C" void app_main(){
                 fail("root STOP retirement");
             if(moon&&!cancel_trust.retired())fail("STOP grant not retired");
         }
+        if(moon){
+            RootNetwork canceled_network;auto canceled_ports=canceled_network.ports();
+            NvsPrinterTrustAuthority canceled_authority(17,anchor.port());
+            canceled_ports.printer_tls_trust=canceled_authority.port();
+            CandidateApplication canceled({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},
+                                          10000000,1,{}, {},canceled_ports);
+            if(canceled.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
+               canceled.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
+               !canceled.select_printer(canceled_ports.network,cfg)||
+               !canceled.start_periodic_printer(canceled_authority,endpoint,"thermion.test",{ca.data(),size},
+                                               wall,root_token,750000,5000000,2,true)||
+               !canceled.next_printer_poll_tick()||
+               canceled.local_stop()!=thm::LocalStopStatus::delivered_mock||
+               canceled.next_printer_poll_tick()||
+               canceled.poll_periodic_printer()!=PeriodicPrinterProgress::refused||
+               canceled.printer_view().network)
+                fail("periodic STOP before socket");
+        }
         RootNetwork f;auto ports=f.ports();RootPreferences prefs;
         if(moon)ports.printer_tls_trust=trust.port();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,prefs.ports(),{},ports);
@@ -309,13 +327,24 @@ extern "C" void app_main(){
            app.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
            app.select_printer(ports.network,cfg)||
            app.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
-           !app.select_printer(ports.network,cfg)||
-           (moon&&!app.begin_printer(admitted,root_token.session,5000000))||
-           (moon&&(trust.issue(root_token,5000000,false)||!trust.issue(root_token,5000000,true)||
-                   trust.issue(root_token,5000000,true)))||
-           begin_root(app,false)||
-           !begin_root(app,true))
-            fail("root admitted TLS begin");
+           !app.select_printer(ports.network,cfg))
+            fail("root admitted network");
+        using R=PeriodicPrinterProgress;
+        if(moon){
+            if(app.start_periodic_printer(trust,endpoint,"thermion.test",{ca.data(),size},wall,root_token,
+                                         750000,5000000,2,false)||
+               !app.start_periodic_printer(trust,endpoint,"thermion.test",{ca.data(),size},wall,root_token,
+                                           750000,5000000,2,true)||
+               !app.next_printer_poll_tick()||app.poll_periodic_printer()!=R::pending||
+               app.next_printer_poll_tick()||app.step_printer_http()!=Q::refused)
+                fail("periodic root admission");
+        }else if(begin_root(app,false)||!begin_root(app,true))fail("root admitted TLS begin");
+        auto step_root=[&]() noexcept {
+            if(!moon)return app.step_printer_http();
+            const auto result=app.poll_periodic_printer();
+            return result==R::delivered?Q::delivered:
+                (result==R::pending||result==R::waiting)?Q::pending:Q::refused;
+        };
         const auto initial=app.local_dashboard();
         if(!initial.enabled||initial.wifi!=WifiConnectionState::admitted||
            initial.printer.activity||initial.printer.progress_permille||
@@ -325,7 +354,7 @@ extern "C" void app_main(){
             fail("root pending operation isolation");
         auto progress=Q::pending;
         for(unsigned i=0;i<2000&&progress==Q::pending;++i){
-            progress=app.step_printer_http();
+            progress=step_root();
             if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
         }
         const auto view=app.printer_view();
@@ -342,15 +371,21 @@ extern "C" void app_main(){
            prefs.writes||app.step_printer_http()!=Q::refused)
             fail("root advisory delivery");
         if(moon){
-            auto second=root_token;++second.operation;
-            // Two independent encrypted queries within one bounded root
-            // session. Explicit approval, no parallel exchange or old grant.
-            if(trust.renew(root_token,5000000,true)||!trust.renew(second,5000000,true)||
-               !app.begin_lan_printer_tls(endpoint,"thermion.test",{ca.data(),size},wall,second,1000000,true))
-                fail("root next operation");
+            const auto due=app.next_printer_poll_tick();
+            const auto now=platform_monotonic_tick();
+            if(!due||!now||*due<=*now||app.poll_periodic_printer()!=R::waiting||
+               app.next_printer_poll_tick()!=due)fail("periodic early poll");
+            // Only the qualification harness waits; production root never
+            // sleeps or loops. The event loop can use the exposed due tick.
+            while(true){
+                const auto sample=platform_monotonic_tick();
+                if(!sample)fail("periodic fixture clock");
+                if(*sample>=*due)break;
+                timespec delay{0,5000000};(void)nanosleep(&delay,nullptr);
+            }
             progress=Q::pending;
             for(unsigned i=0;i<2000&&progress==Q::pending;++i){
-                progress=app.step_printer_http();
+                progress=step_root();
                 if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
             }
             const auto updated=app.printer_view();
@@ -359,8 +394,10 @@ extern "C" void app_main(){
                !updated.observation.progress_permille||updated.observation.progress_permille->value!=750||
                updated.revisions.activity!=2||updated.revisions.progress!=2||
                next_display.printer.progress_permille!=750||prefs.writes||
-               app.step_printer_http()!=Q::refused)
+               app.step_printer_http()!=Q::refused||app.next_printer_poll_tick()||
+               app.poll_periodic_printer()!=R::complete)
                 fail("root second advisory");
+            std::printf("THERMION_TLS_PERIODIC_STATUS PASS\n");
             std::printf("THERMION_TLS_REPEATED_STATUS PASS\n");
         }
         f.available=false;

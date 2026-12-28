@@ -150,12 +150,12 @@ bool CandidatePrinter::begin_tls_local(std::uint16_t port,std::string_view name,
     return begin_tls_raw(port,name,ca,wall,token,duration,{},{});
 }
 bool CandidatePrinter::begin_tls_lan(LanTlsEndpoint endpoint,std::string_view name,std::span<unsigned char const> ca,
-    TlsWallTimePort wall,LanTlsTrustPort trust,SessionToken token,NetworkTick duration) noexcept {
+    TlsWallTimePort wall,LanTlsTrustPort trust,SessionToken token,NetworkTick duration,NetworkTick absolute_limit) noexcept {
     return valid_lan_endpoint(endpoint)&&trust.configured()&&
-        begin_tls_raw(endpoint.port,name,ca,wall,token,duration,endpoint,trust);
+        begin_tls_raw(endpoint.port,name,ca,wall,token,duration,endpoint,trust,absolute_limit);
 }
 bool CandidatePrinter::begin_tls_raw(std::uint16_t port,std::string_view name,std::span<unsigned char const> ca,
-    TlsWallTimePort wall,SessionToken token,NetworkTick duration,LanTlsEndpoint endpoint,LanTlsTrustPort trust) noexcept {
+    TlsWallTimePort wall,SessionToken token,NetworkTick duration,LanTlsEndpoint endpoint,LanTlsTrustPort trust,NetworkTick absolute_limit) noexcept {
     if(closed_||http_pending()||!port||name.empty()||name.size()>63||ca.empty()||ca.size()>4096||
        !wall.context||!wall.read||token.lane!=TransportLane::http||!token.operation||!token.session||
        !token.network.link||!token.network.address||!duration||duration>1000000)return false;
@@ -166,8 +166,10 @@ bool CandidatePrinter::begin_tls_raw(std::uint16_t port,std::string_view name,st
     // Freeze caller name before the provider's borrowed network callbacks.
     std::array<char,64> frozen{};
     for(std::size_t i=0;i<name.size();++i)frozen[i]=name[i];
-    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
-    if(!deadline||!prepare_http_session(token,*now,*deadline))return false;
+    const auto now=platform_monotonic_tick();
+    auto deadline=platform_deadline(now,duration);
+    if(deadline&&absolute_limit&&*deadline>absolute_limit)deadline=absolute_limit;
+    if(!deadline||*deadline<=*now||!prepare_http_session(token,*now,*deadline))return false;
     auto& tls=http_.emplace<SdkLocalTls>(network_,wall);http_deadline_=*deadline;
     const std::string_view expected{frozen.data(),name.size()};
     const bool started=endpoint.peer?
