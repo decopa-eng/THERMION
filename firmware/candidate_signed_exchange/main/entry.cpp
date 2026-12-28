@@ -18,6 +18,7 @@
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
+#include "sealed_wifi_credentials.hpp"
 #include "station_lifecycle.hpp"
 #include "sdk_station_application.hpp"
 #include "sdk_boot_observation.hpp"
@@ -83,7 +84,9 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     // No local credential input or qualified attempt witness in this fixture.
     // Construct the real SDK port but never execute a radio operation.
     StationCredentialSlot credential;
-    if(credential.provision(0,{},{},0,false))return 25;
+    SealedWifiWriter sealed;
+    if(credential.provision(0,{},{},0,false)||
+       sealed.commit(17,{},{1,2},{},{},{},{},{},{},1000000,false)!=SealedWifiCommit::refused)return 25;
     SdkStationLifecycle lifecycle(1000000);
     if(lifecycle.prepare(false)||lifecycle.events()||
        lifecycle.request_start(1000000,false,false,false)!=thm::WifiStartPhase::failed||

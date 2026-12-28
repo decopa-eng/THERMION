@@ -90,8 +90,9 @@ struct WifiNvsTestStore {
 WifiNvsTestStore* wifi_nvs_test_store{};
 struct SealedWifiNvsTestStore {
     thm::qualification::SealedWifiCredentialBytes record{};
-    unsigned reads{},opens{},closes{};
-    bool live{},missing{},short_read{};
+    unsigned reads{},opens{},closes{},writes{},commits{};
+    bool live{},missing{},short_read{},allow_write{},writable{},fail_commit{},false_ack{},drift_on_rw{},close_drift{};
+    std::optional<thm::qualification::SealedWifiCredentialBytes> pending{};
 };
 SealedWifiNvsTestStore* sealed_wifi_nvs_test_store{};
 struct ManifestNvsTestStore {
@@ -110,9 +111,11 @@ ManifestNvsTestStore* manifest_nvs_test_store{};
 }
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
     if(std::string_view(name)=="wifi_secret"){
-        if(!sealed_wifi_nvs_test_store||std::string_view(partition)!="thm_local"||mode!=NVS_READONLY||!out)return 1;
+        if(!sealed_wifi_nvs_test_store||std::string_view(partition)!="thm_local"||!out)return 1;
         auto& x=*sealed_wifi_nvs_test_store;++x.opens;
-        if(x.live||x.missing)return 1;
+        if(x.live||x.missing||(mode!=NVS_READONLY&&(mode!=NVS_READWRITE||!x.allow_write)))return 1;
+        x.writable=mode==NVS_READWRITE;
+        if(x.writable&&x.drift_on_rw)x.record.back()^=1;
         x.live=true;*out=9;return ESP_OK;
     }
     if(manifest_nvs_test_store){
@@ -152,7 +155,9 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     *out=x.live;return ESP_OK;
 }
 void nvs_close(nvs_handle_t handle){
-    if(handle==9){auto& x=*sealed_wifi_nvs_test_store;if(!x.live)std::abort();x.live=false;++x.closes;return;}
+    if(handle==9){auto& x=*sealed_wifi_nvs_test_store;if(!x.live)std::abort();
+        if(x.writable&&x.close_drift&&x.commits)x.record.back()^=1;
+        x.live=x.writable=false;x.pending.reset();++x.closes;return;}
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
@@ -231,6 +236,9 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
     *size=x.saved->size();return ESP_OK;
 }
 esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* input,std::size_t size){
+    if(handle==9){auto& x=*sealed_wifi_nvs_test_store;
+        if(!x.live||!x.writable||!input||size!=x.record.size()||std::string_view(key_name)!="sealed")return 1;
+        ++x.writes;x.pending.emplace();std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;}
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;++x.writes;
         const auto key=std::string_view(key_name);
@@ -271,6 +279,11 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
 }
 esp_err_t nvs_commit(nvs_handle_t handle){
+    if(handle==9){auto& x=*sealed_wifi_nvs_test_store;
+        if(!x.live||!x.writable||!x.pending)return 1;
+        ++x.commits;if(x.fail_commit)return 1;
+        if(!x.false_ack)x.record=*x.pending;
+        x.pending.reset();return ESP_OK;}
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(x.archive){
@@ -4560,6 +4573,52 @@ void station_trial_driver_tests(){
               "changed final evidence refuses finish and drains exact attempt");
     }
 }
+void sealed_wifi_writer_tests(){
+    using namespace thm::qualification;
+    using R=SealedWifiCommit;
+    constexpr SealedWifiCredentialKey key{1};
+    constexpr std::array<std::uint8_t,2> ssid{'T','H'};
+    constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
+    struct Authority{unsigned calls{};unsigned deny{};bool entropy_ok{true};};
+    for(unsigned kind=0;kind<9;++kind){
+        SealedWifiNvsTestStore store;store.allow_write=true;sealed_wifi_nvs_test_store=&store;
+        Authority a;
+        const SealedWifiWriteAuthority authority{&a,[](void* p,std::uint64_t domain,WifiProfileRecord profile,NetworkTick) noexcept{
+            auto& f=*static_cast<Authority*>(p);++f.calls;
+            return domain==17&&profile==WifiProfileRecord{1,10}&&f.calls!=f.deny;}};
+        const EntropyAuthorityPort entropy{&a,[](void const* p) noexcept -> std::uint64_t{
+            return static_cast<Authority const*>(p)->entropy_ok?1:0;}};
+        if(kind==1)a.deny=1;
+        if(kind==2)a.entropy_ok=false;
+        if(kind==3)store.drift_on_rw=true;
+        if(kind==4)store.fail_commit=true;
+        if(kind==5)store.false_ack=true;
+        if(kind==6)store.close_drift=true;
+        if(kind==7)a.deny=3;
+        if(kind==8)a.deny=4;
+        SealedWifiWriter writer;
+        check(writer.commit(17,{},{1,10},{},key,ssid,password,entropy,authority,5000000,false)==R::refused&&
+              !store.opens,"unapproved encrypted provisioning inert");
+        const auto result=writer.commit(17,{},{1,10},{},key,ssid,password,entropy,authority,5000000,true);
+        const auto want=kind==0?R::committed:(kind>=4&&kind<=6)||kind==8?R::unknown:R::refused;
+        check(result==want&&!store.live&&store.writes==((kind==0||(kind>=4&&kind<=6)||kind==8)?1U:0U)&&
+              writer.commit(17,{},{1,10},{},key,ssid,password,entropy,authority,5000000,true)==R::refused,
+              "sealed writer exact authority and compare-before-write, uncertainty terminal");
+        if(kind==0){
+            StationCredentials output{};
+            check(read_sealed_wifi_credentials(17,{1,10},key,output)&&output.ssid_size==2&&
+                  output.password_size==8&&std::equal(password.begin(),password.end(),output.password.begin()),
+                  "actual writer output decrypts through restore reader");
+            sodium_memzero(&output,sizeof(output));
+            SealedWifiWriter same,changed;
+            auto new_password=password;new_password[0]='y';
+            check(same.commit(17,{1,10},{1,10},store.record,key,ssid,password,entropy,authority,5000000,true)==R::committed&&
+                  changed.commit(17,{1,10},{1,10},store.record,key,ssid,new_password,entropy,authority,5000000,true)==R::refused&&
+                  store.writes==1&&store.commits==1,"same generation exact credentials idempotent, replacement refused");
+        }
+        sealed_wifi_nvs_test_store=nullptr;
+    }
+}
 void application_nvs_wifi_tests(){
     using namespace thm::qualification;
     using W=WifiSetupResult;
@@ -5152,6 +5211,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
