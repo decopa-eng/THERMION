@@ -65,15 +65,22 @@ bool SdkOtaStager::revalidate(OtaStagedReceipt const& r,bool selected) noexcept 
     };
     const auto before=platform_monotonic_tick();
     if(!before||*before<r.completed_at||*before>=r.request.intent.expiry||!manifest_matches())return false;
-    struct ReadContext {esp_partition_t const* partition;};
-    ReadContext context{target_};
+    struct ReadContext {esp_partition_t const* partition;Tick floor;};
+    ReadContext context{target_,*before};
     const BootByteReader reader{&context,
         [](void* p,std::size_t offset,std::span<std::uint8_t> out) noexcept {
             return esp_partition_read(static_cast<ReadContext*>(p)->partition,offset,out.data(),out.size())==ESP_OK;
-        },[](void*) noexcept{return platform_monotonic_tick();}};
-    return verify_partition_bytes(r.request.image.bytes,target_->size,r.request.image.digest,*before,
-        reader,r.request.intent.expiry)&&manifest_matches()&&
-        sdk_ota_staging_target(layout_,r.request,selected)==target_;
+        },[](void* p) noexcept -> std::optional<Tick>{
+            auto& ctx=*static_cast<ReadContext*>(p);
+            const auto tick=platform_monotonic_tick();
+            if(!tick||*tick<ctx.floor)return {};
+            ctx.floor=*tick;return tick;
+        }};
+    if(!verify_partition_bytes(r.request.image.bytes,target_->size,r.request.image.digest,*before,
+        reader,r.request.intent.expiry)||!manifest_matches()||
+        sdk_ota_staging_target(layout_,r.request,selected)!=target_)return false;
+    const auto after=platform_monotonic_tick();
+    return after&&*after>=context.floor&&*after<r.request.intent.expiry;
 }
 OtaSelectionResult SdkOtaStager::select(OtaSelectionAuthority authority,bool approval) noexcept {
 #if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
@@ -95,7 +102,7 @@ OtaSelectionResult SdkOtaStager::select(OtaSelectionAuthority authority,bool app
         },
         [](void* p,OtaStagedReceipt const& r) noexcept {
             auto& self=*static_cast<SdkOtaStager*>(p);
-            return self.journal_.consistent(r)&&self.revalidate(r,true);
+            return self.journal_.consistent(r)&&self.revalidate(r,true)&&self.journal_.consistent(r);
         },
         [](void* p,OtaStagedReceipt const& r) noexcept {
             return static_cast<SdkOtaStager*>(p)->journal_.complete(r);
