@@ -3,6 +3,9 @@
 #include "ota_layout_policy.hpp"
 #include <span>
 #include <sodium.h>
+#ifdef ESP_PLATFORM
+#include "esp_partition.h"
+#endif
 namespace thm::qualification {
 // ESP-IDF application-image digest domain, NOT the manifest's digest of
 // the complete signed transfer bytes. Never substitute one for the other.
@@ -132,6 +135,9 @@ struct BootByteReader {
         ota_image_fits(policy,geometry,measured.slot,transfer.image);
 }
 #ifdef ESP_PLATFORM
+// Shared read-only exact target resolution; not authorization to write.
+[[nodiscard]] esp_partition_t const* sdk_ota_staging_target(OtaLayoutPolicy const&,
+    candidate::UpdateRequest const&) noexcept;
 // Explicit synchronous read-only sampling; serialized exclusive access to
 // partition/update metadata required. Never called from thermal control
 // or a network callback. No cached observation is restamped. The caller

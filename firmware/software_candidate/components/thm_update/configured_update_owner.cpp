@@ -29,6 +29,13 @@ LeaseResult ConfiguredUpdateOwner::poll(std::optional<Tick> now) noexcept {
         r==LeaseResult::draining?MaintenancePhase::draining:MaintenancePhase::unknown;
     return r;
 }
+LeaseResult ConfiguredUpdateOwner::cancel(FlashTicket t,std::optional<Tick> now) noexcept {
+    if(!clock(now)||!active_||status_.ticket!=t)return LeaseResult::refused;
+    const auto result=update_.cancel(now);
+    status_.evaluated_at=now;
+    status_.phase=result==LeaseResult::draining?MaintenancePhase::draining:MaintenancePhase::unknown;
+    return result;
+}
 LeaseResult ConfiguredUpdateOwner::complete(FlashTicket t,bool cleanup,std::optional<Tick> now) noexcept {
     if(!active_)return LeaseResult::refused;
     (void)poll(now);

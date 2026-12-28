@@ -1,4 +1,8 @@
 #include "thm/simulated_update_executor.hpp"
+#include "leased_ota_stager.hpp"
+#ifdef ESP_PLATFORM
+#include "sdk_ota_stager.hpp"
+#endif
 #include "thm/maintenance_config_owner.hpp"
 #include "thm/maintenance_intent_owner.hpp"
 #include "thm/maintenance_admission_owner.hpp"
@@ -88,7 +92,72 @@ struct Fixture {
        f.executor.running()!=initial||f.executor.written()!=0)return 26;
     return 0;
 }
+[[gnu::noinline]] static int staging_case(unsigned kind) noexcept {
+    using namespace thm::qualification;
+    Fixture f;
+    if(!f.prepare())return 26;
+    // Exact synthetic tick and independent RAM backend only; never grant
+    // physical authority to the SDK fixture below.
+    struct Bytes {
+        std::array<std::uint8_t,3> data{};
+        std::size_t size{};
+        unsigned begins{},writes{},ends{},reads{},aborts{};
+        bool allow{true};
+        unsigned kind{};
+    } bytes{{},0,0,0,0,0,0,kind!=1,kind};
+    c::FlashLeaseOwner lease;
+    c::FlashCompletionWitness completion(lease);
+    c::MaintenanceSession session(f.intents.port(),f.admission.port(),completion.port());
+    c::BootEvidence boot{initial,0,c::BootValidation::confirmed,c::BootSecurity::verified,true};
+    c::BootEvidenceOwner platform({&boot,[](void* p) noexcept{return std::optional{*static_cast<c::BootEvidence*>(p)};}});
+    c::SignedImageView view{manifest,signature,image};
+    c::SignedImageVerifier verifier(policy,{&view,[](void* p) noexcept{return std::optional{*static_cast<c::SignedImageView*>(p)};}});
+    c::UpdateRequestOwner update(session,platform.port(),verifier.port());
+    c::ConfiguredUpdateOwner owner(update,f.config.port(),platform.port(),{},completion.evidence());
+    const OtaStageAuthority authority{&bytes,[](void* p,c::UpdateRequest const&,c::FlashTicket,c::Tick) noexcept{
+        return static_cast<Bytes*>(p)->allow;
+    },[](void*) noexcept -> std::optional<c::Tick>{return 0;}};
+#ifdef ESP_PLATFORM
+    SdkOtaStager denied(owner,policy,{},{});
+    if(denied.stage(f.request,view,false)!=OtaStageResult::refused)return 26;
+#endif
+    LeasedOtaStager stager(owner,policy,{&bytes,
+        [](void* p,c::UpdateRequest const&) noexcept{auto& b=*static_cast<Bytes*>(p);++b.begins;return b.kind!=4;},
+        [](void* p,std::span<std::uint8_t const> in) noexcept{
+            auto& b=*static_cast<Bytes*>(p);++b.writes;
+            if(in.size()>b.data.size()-b.size)return false;
+            std::copy(in.begin(),in.end(),b.data.begin()+static_cast<std::ptrdiff_t>(b.size));b.size+=in.size();
+            if(b.kind==2)b.allow=false;
+            return true;
+        },
+        [](void* p) noexcept{++static_cast<Bytes*>(p)->ends;return true;},
+        [](void* p,std::size_t offset,std::span<std::uint8_t> out) noexcept{
+            auto& b=*static_cast<Bytes*>(p);++b.reads;
+            if(offset>b.size||out.size()>b.size-offset)return false;
+            std::copy_n(b.data.data()+offset,out.size(),out.data());
+            if(b.kind==3)out[0]^=1;
+            return true;
+        },
+        [](void* p) noexcept{auto& b=*static_cast<Bytes*>(p);++b.aborts;return b.kind!=5;}
+    },authority);
+    if(kind==5)bytes.allow=true;
+    if(kind==5)view.signature[0]^=1;
+    const auto result=stager.stage(f.request,view,true);
+    if(kind==0){
+        if(result!=OtaStageResult::staged_verified||bytes.begins!=1||bytes.writes!=1||
+           bytes.ends!=1||bytes.reads!=1||bytes.aborts||owner.observe(0).phase!=c::MaintenancePhase::lease_released)return 26;
+    }else if(kind==5){
+        if(result!=OtaStageResult::refused||bytes.begins||bytes.writes||bytes.aborts)return 26;
+        return 0;
+    }else{
+        if(result!=OtaStageResult::aborted||owner.observe(0).phase!=c::MaintenancePhase::drained_released||
+           bytes.aborts!=(kind==1?0U:1U)||bytes.begins!=(kind==1?0U:1U)||
+           bytes.ends!=(kind==3?1U:0U))return 26;
+    }
+    return stager.stage(f.request,view,true)==OtaStageResult::refused?0:26;
+}
 [[gnu::noinline]] int candidate_update_fixture() noexcept {
+    for(unsigned kind=0;kind<6;++kind)if(auto r=staging_case(kind);r)return r;
     if(auto r=rollback_case();r)return r;
     if(auto r=revoked_case(false);r)return r;
     return revoked_case(true);

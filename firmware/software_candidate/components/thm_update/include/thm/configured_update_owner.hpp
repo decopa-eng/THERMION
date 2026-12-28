@@ -24,6 +24,7 @@ public:
     ConfiguredUpdateOwner& operator=(ConfiguredUpdateOwner const&)=delete;
     [[nodiscard]] std::optional<FlashTicket> request(UpdateRequest const&,std::optional<Tick>) noexcept;
     [[nodiscard]] LeaseResult poll(std::optional<Tick>) noexcept;
+    [[nodiscard]] LeaseResult cancel(FlashTicket,std::optional<Tick>) noexcept;
     [[nodiscard]] LeaseResult complete(FlashTicket,bool,std::optional<Tick>) noexcept;
     [[nodiscard]] MaintenanceStatus observe(std::optional<Tick>) noexcept;
     [[nodiscard]] UpdateRequestPort request_port() & noexcept;
