@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "revision": 522,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_PRINTER_RUNTIME_NATIVE_REGRESSION_AND_ISOLATED_ROOT_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "79994ac6edccc2c7764f024b8245d394cd71a179",
+  "candidate_receipt": "spec/review/CANDIDATE-PRINTER-OWNER-LINUX-RUNTIME-REV522.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52320118143,
+    "job_id": 161812411280,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_LOOPBACK_TLS_AND_CANDIDATE_PRINTER",
+    "cases": [
+      {
+        "name": "valid",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "ca",
+        "flags": 8,
+        "conclusion": "success"
+      },
+      {
+        "name": "name",
+        "flags": 4,
+        "conclusion": "success"
+      },
+      {
+        "name": "expired",
+        "flags": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "query",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "abrupt",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "trailing",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "moon",
+        "flags": 0,
+        "conclusion": "success"
+      }
+    ],
+    "checks": "8/8",
+    "printer_owner": {
+      "prusalink": "PASS",
+      "moonraker": "PASS"
+    },
+    "first_party_warning_markers": 0,
+    "root_application_executed": false,
+    "external_transport_admitted": false
+  },
+  "native": {
+    "run_id": 52320118004,
+    "jobs": [
+      {
+        "id": 161812411253,
+        "sanitizers": "OFF",
+        "checks": 4339,
+        "passed": 4339
+      },
+      {
+        "id": 161812410849,
+        "sanitizers": "ON",
+        "checks": 4339,
+        "passed": 4339
+      }
+    ],
+    "combined_checks": 8678,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "sdk_tls_owner_executed": false
+  },
+  "target": {
+    "job_id": 161812411262,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19345620,
+    "elf_sha256": "e34e3b2cb2efdf2867284a2c72ccf884d51c2ad7cd3dd86d26312e2f8fd1422e",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170140,
+      ".flash.text": 961280
+    },
+    "section_delta_vs_rev521": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": -10
+    },
+    "printer_layout": {
+      "application_bytes": 7264,
+      "exchange_bytes": 584,
+      "http_storage_bytes": 784,
+      "http_storage_savings_vs_two_owners_bytes": 576,
+      "previous_transport_bytes": 56,
+      "printer_owner_bytes": 1784,
+      "runtime_executed": false,
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "tls_owner_bytes": 776,
+      "transport_bytes": 48,
+      "transport_savings_bytes": 8
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "printer_step_http_bytes": 480,
+      "local_stream_max_frame_bytes": 64,
+      "challenge_tcp_max_frame_bytes": 368,
+      "owned_loopback_exchange_max_frame_bytes": 160,
+      "call_chain_bound": false
+    }
+  },
+  "continuity_runs": [
+    52320118006,
+    52320117940,
+    52320117916,
+    52320118095
+  ],
+  "review": "All six exact workflows successful. Actual CandidatePrinter PrusaLink/Moonraker markers confirm scoped Linux runtime execution, replacing prior manual provider composition. Existing cancellation, exclusivity and network-loss assertions passed within positive cases. Native plain transport regression and isolated target link passed; local_stream adds one first-party translation unit. Static text decreases 10 B; DRAM, rodata, object layout and measured printer step frame unchanged versus Rev521. No additional manual reruns required.",
+  "next": "Prioritize root CandidateApplication integration and actual external endpoint/trust admission, retaining read-only printer scope, software-first policy and physical gates. No standalone repetition of already verified isolated TLS cases.",
+  "limitations": [
+    "Actual CandidatePrinter Linux execution only; full CandidateApplication runtime and ESP32-C3 runtime remain unexecuted.",
+    "Static sections, object sizes and individual compiler frames do not establish runtime RAM/CPU, full call-chain stack or physical behavior.",
+    "No external endpoint, production trust/time/credential provisioning, real printer compatibility, physical/product/independent acceptance.",
+    "INT-344-B/C open; prior 25/25 scoped offline packages unchanged."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
