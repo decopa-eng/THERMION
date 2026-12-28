@@ -660,6 +660,14 @@ WifiSetupResult CandidateApplication::cancel_wifi_setup(std::uint64_t sequence) 
     const auto result=wifi_setup_.cancel(sequence,platform_monotonic_tick());
     capture_wifi(result);return result;
 }
+bool CandidateApplication::prepare_network_recovery(bool approval) noexcept {
+    if(busy_||closed_||!approval||!wifi_configured_||
+       wifi_state_!=WifiSetupResult::committed||!wifi_network_retired_)return false;
+    // Serialized owner: no callbacks before close acquires its Busy guard.
+    // Never reset the retired flag or replace the context of old ports.
+    close();
+    return closed_&&!service_.running()&&!service_.active();
+}
 void CandidateApplication::stop() noexcept {
     if(busy_||closed_)return;
     Busy busy(busy_);stop_raw();

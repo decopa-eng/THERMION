@@ -20,6 +20,7 @@ struct SdkStationApplicationConfig {
     candidate::NetworkTick maximum_setup_duration{},maximum_trial_age{};
     OtaTargetInspectionPort ota_target{}; // borrowed, outlives root
     WifiStoredCredentialSource stored_credentials{}; // optional trusted local key authority
+    LanTlsTrustPort printer_tls_trust{}; // optional independently provisioned authority, outlives root
 };
 class SdkStationApplication final {
     SdkStationLifecycle& lifecycle_;
@@ -43,6 +44,12 @@ public:
     void close() noexcept;
     // Only this composition knows its root is closed. Other external
     // consumers must also be retired and exclusive ownership maintained.
+    // Explicit recovery teardown only after observed sticky root loss.
+    // Refused preconditions do not start teardown or close a healthy root.
+    // Sequence completion is historical: only a new independently
+    // admitted boot can restore Wi-Fi, never reuse this binding or port.
+    [[nodiscard]] thm::WifiTeardownPhase begin_recovery_shutdown(std::uint64_t attempt,
+        candidate::NetworkTick duration,bool local_approval,bool exclusive_sta,bool other_consumers_retired) noexcept;
     [[nodiscard]] thm::WifiTeardownPhase begin_shutdown(std::uint64_t attempt,
         candidate::NetworkTick duration,bool exclusive_sta,bool other_consumers_retired) noexcept;
 };

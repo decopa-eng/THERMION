@@ -1,5 +1,6 @@
 #include "sdk_station_application.hpp"
 #ifdef ESP_PLATFORM
+#include "platform_clock.hpp"
 namespace thm::qualification {
 SdkStationApplication::~SdkStationApplication(){close();}
 bool SdkStationApplication::bind_existing(SdkStationApplicationConfig const& config,bool approval) noexcept {
@@ -8,7 +9,11 @@ bool SdkStationApplication::bind_existing(SdkStationApplicationConfig const& con
     if(!config.status_age||!config.diagnostic_session||!config.approval.context||
        !config.approval.check||!config.maximum_setup_duration||!config.maximum_trial_age||
        config.maximum_trial_age>config.maximum_setup_duration||
-       (!config.stored_credentials.empty()&&!config.stored_credentials.configured())){close();return false;}
+       (!config.stored_credentials.empty()&&!config.stored_credentials.configured())||
+       (!config.printer_tls_trust.configured()&&(config.printer_tls_trust.context||
+        config.printer_tls_trust.check||config.printer_tls_trust.claim||config.printer_tls_trust.finish))){
+        close();return false;
+    }
     auto* events=lifecycle_.claim_application();
     if(!events){close();return false;}
     owns_lifecycle_=true;
@@ -20,7 +25,8 @@ bool SdkStationApplication::bind_existing(SdkStationApplicationConfig const& con
     if(!profile_->open_existing(true)||lifecycle_.ready_events()!=events){close();return false;}
     app_.emplace(config.safety,config.numeric,config.status_age,config.diagnostic_session,
         config.storage,config.image_policy,CandidateWifiSetup{profile_->backend(),config.approval,
-            events->port(),config.maximum_setup_duration,config.maximum_trial_age,&credentials_,config.stored_credentials},config.ota_target);
+            events->port(),config.maximum_setup_duration,config.maximum_trial_age,&credentials_,config.stored_credentials,
+            config.printer_tls_trust},config.ota_target);
     return true;
 }
 CandidateApplication* SdkStationApplication::application() noexcept {
@@ -37,6 +43,18 @@ void SdkStationApplication::close() noexcept {
     if(profile_)profile_->close();
     credentials_.close();
     if(owns_lifecycle_)lifecycle_.retire();
+}
+thm::WifiTeardownPhase SdkStationApplication::begin_recovery_shutdown(std::uint64_t attempt,
+    candidate::NetworkTick duration,bool approval,bool exclusive,bool consumers_retired) noexcept {
+    using P=thm::WifiTeardownPhase;
+    if(closed_||!owns_lifecycle_||!app_||!approval||!exclusive||!consumers_retired||
+       !attempt||!platform_deadline(platform_monotonic_tick(),duration)||
+       lifecycle_.teardown_phase()!=P::fresh)return P::failed;
+    if(!app_->prepare_network_recovery(true))return P::failed;
+    // Close root, profile and credential slot before retiring publication.
+    // The existing bounded lifecycle teardown still requires the external
+    // producer receipt and ordered drain; no implicit reinitialization.
+    return begin_shutdown(attempt,duration,exclusive,consumers_retired);
 }
 thm::WifiTeardownPhase SdkStationApplication::begin_shutdown(std::uint64_t attempt,
     candidate::NetworkTick duration,bool exclusive,bool consumers_retired) noexcept {

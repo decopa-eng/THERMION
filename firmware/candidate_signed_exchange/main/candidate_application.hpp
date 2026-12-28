@@ -297,6 +297,11 @@ public:
     // Borrowed revocable port, never the raw collector. Export consumes
     // pre-network-use setup eligibility. Caller must not outlive this root.
     [[nodiscard]] candidate::NetworkStatusPort wifi_network_port() noexcept;
+    // Explicit local recovery boundary after an already observed sticky
+    // loss. Close every root service and retire all borrowed ports while
+    // keeping this object's storage alive. Does not stop/restart radio,
+    // release lifecycle ownership or authorize a fresh boot.
+    [[nodiscard]] bool prepare_network_recovery(bool local_approval) noexcept;
     void stop() noexcept;
     void close() noexcept;
 };

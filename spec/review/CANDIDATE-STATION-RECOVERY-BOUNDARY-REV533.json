@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "revision": 533,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "6ce36fe737b4ad7460e95aa32c9ea338a510f623",
+  "previous_verified": "spec/review/CANDIDATE-PRINTER-APPROVED-SESSION-RESTART-REV532-VERIFIED.json",
+  "change": "Close actual SDK station composition gap: forward optional complete construction-bound printer TLS trust port and refuse partial port configuration. Explicit local root recovery preparation allowed only after already observed sticky committed-network loss, closes all root services, invalidates prior borrowed network gate without resetting retirement. SDK station recovery shutdown requires explicit approval, exclusive station, other consumers retired, valid bounded attempt and fresh teardown phase; delegates to existing teardown only after root retirement. No automatic reboot, new association, reconnect, or producer receipt inference.",
+  "tests": "Extend existing PrusaLink and Moonraker SDK Linux root cases with healthy/denied recovery refusal, approved post-loss terminal root retirement, stale exported gate refusal and explicit marker checks. Target link fixture retains SDK recovery and trust forwarding, no actual radio calls. Existing automatic native/target regressions; no extra server case.",
+  "limitations": [
+    "Exact CI pending. Linux root close uses synthetic Wi-Fi; actual SDK station composition and recovery teardown compile/link only. Current station lifecycle, event queue and credential trial are boot-lifetime one-shot; a fresh boot and separately approved stored-profile restore required, not same-boot reconnect. Historical teardown completion is not reboot or release authority. No physical/product/independent acceptance. INT-344-B/C open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

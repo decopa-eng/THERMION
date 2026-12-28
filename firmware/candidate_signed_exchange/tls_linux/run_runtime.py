@@ -108,6 +108,8 @@ def execute(binary, directory, mode):
             print(proc.stderr, end="", file=sys.stderr)
             if proc.returncode or "THERMION_TLS_RUNTIME_CASE "+mode+" flags=" not in proc.stdout:
                 raise RuntimeError("client failed: "+mode)
+            if mode in ("query","moon") and "THERMION_TLS_RECOVERY_ROOT_RETIRED PASS" not in proc.stdout:
+                raise RuntimeError("missing approved recovery retirement evidence")
             if mode=="moon" and ("THERMION_TLS_REPEATED_STATUS PASS" not in proc.stdout or
                                  "THERMION_TLS_APPROVED_SESSION_RESTART PASS" not in proc.stdout):
                 raise RuntimeError("missing repeated or replacement root observation")

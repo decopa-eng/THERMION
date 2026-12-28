@@ -103,12 +103,23 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
        boot.target_port().compatible({}))return 26;
     SdkStationLifecycle lifecycle(1000000);
     SdkStationApplication binding(lifecycle);
-    if(binding.bind_existing({},false)||binding.application()||binding.network().context||
+    if(binding.begin_recovery_shutdown(1,1000000,true,true,true)!=thm::WifiTeardownPhase::failed||
+       lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
+       binding.bind_existing({},false)||binding.application()||binding.network().context||
        binding.bind_existing({},true)||binding.application()||binding.network().context||
        binding.begin_shutdown(1,1000000,false,false)!=thm::WifiTeardownPhase::failed||
        lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
        binding.bind_existing({},true))return 26;
-    binding.close();return 0;
+    binding.close();
+    // A fully configured trust port is a construction input, not radio
+    // admission. No prepared SDK lifecycle exists in this link fixture.
+    LanTlsTrustOwner trust;
+    SdkStationApplicationConfig with_trust{};
+    with_trust.printer_tls_trust=trust.port();
+    SdkStationApplication unadmitted(lifecycle);
+    if(unadmitted.bind_existing(with_trust,true)||unadmitted.application()||
+       unadmitted.network().context)return 26;
+    unadmitted.close();return 0;
 }
 [[gnu::noinline]] int durable_service_case() noexcept {
     NvsLocalStorage local(17);

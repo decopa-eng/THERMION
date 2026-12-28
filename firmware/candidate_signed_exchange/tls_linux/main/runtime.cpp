@@ -420,6 +420,10 @@ extern "C" void app_main(){
             std::printf("THERMION_TLS_PERIODIC_STATUS PASS\n");
             std::printf("THERMION_TLS_REPEATED_STATUS PASS\n");
         }
+        const auto old_gate=app.wifi_network_port();
+        if(!old_gate.context||app.prepare_network_recovery(true)||
+           app.wifi_connection_state()!=WifiConnectionState::admitted)
+            fail("healthy recovery refused");
         f.available=false;
         const auto lost=app.local_dashboard();
         if(lost.wifi!=WifiConnectionState::retired||lost.printer.provider||lost.printer.activity||
@@ -433,8 +437,13 @@ extern "C" void app_main(){
             if(app.start_periodic_printer(trust,endpoint,"thermion.test",{ca.data(),size},wall,newer,
                                           750000,5000000,1,true))fail("restart after network loss");
         }
-        app.close();
-        if(app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)fail("root terminal close");
+        if(app.prepare_network_recovery(false)||app.wifi_connection_state()!=WifiConnectionState::retired||
+           !app.prepare_network_recovery(true)||app.prepare_network_recovery(true)||
+           app.wifi_connection_state()!=WifiConnectionState::closed||
+           old_gate.current(platform_monotonic_tick())||app.wifi_network_port().context||
+           app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)
+            fail("root approved recovery retirement");
+        std::printf("THERMION_TLS_RECOVERY_ROOT_RETIRED PASS\n");
         if(moon){
             // A delivered grant cannot be claimed again even while its
             // durable profile remains enabled. The exact next operation alone may renew.
