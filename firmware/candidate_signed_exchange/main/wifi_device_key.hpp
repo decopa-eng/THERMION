@@ -157,7 +157,8 @@ class SdkWifiHmacRoot final {
         psa_set_key_algorithm(&attributes,algorithm);
         psa_set_key_lifetime(&attributes,PSA_KEY_LIFETIME_ESP_HMAC_VOLATILE);
         esp_hmac_opaque_key_t descriptor{};
-        descriptor.efuse_key_id=static_cast<hmac_key_id_t>(slot_);
+        // Use the descriptor's actual SDK field type, not the removed legacy HMAC enum.
+        descriptor.efuse_key_id=static_cast<decltype(descriptor.efuse_key_id)>(slot_);
         psa_key_id_t handle{};
         const auto imported=psa_import_key(&attributes,reinterpret_cast<std::uint8_t const*>(&descriptor),
             sizeof(descriptor),&handle);

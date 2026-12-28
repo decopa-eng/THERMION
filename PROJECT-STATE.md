@@ -1,5 +1,7 @@
 # THERMION — Current project state and continuity ledger
 
+**Rev499 SDK compatibility follow-up:** Rev498 native ON/OFF passed; isolated-link [52261271233](https://github.com/decopa-eng/THERMION/actions/runs/52261271233) failed on removed legacy `hmac_key_id_t` type. Use the actual PSA descriptor field type, preserve the existing bounded slot and security checks. Exact corrected CI pending; no physical execution.
+
 **Active software-first continuity (Rev499 candidate, 2026-12-28; Ajan 00 technical self-review):** [Receipt](spec/review/CANDIDATE-WIFI-BOUND-WRITER-REV499.json) binds sealed Wi-Fi writer to device-key release and separate flash/entropy authority with one absolute deadline; native-only raw-key seam. Four integrated cases and exact next-generation migration. Rev498 native ON/OFF successful at inspection, target pending. Rev499 exact CI pending. INT-344-B open; no physical/product admission.
 
 **Active software-first continuity (Rev498 candidate, 2026-12-28; Ajan 00 technical self-review):** [Receipt](spec/review/CANDIDATE-WIFI-HARDWARE-KEY-REV498.json) adds bounded local device-key owner and existing-only protected ESP32-C3 HMAC root adapter using IDF 6.1.1 opaque PSA API. No eFuse changes or hardware execution; derived Wi-Fi key transient, exact domain/profile authorization. Eight focused native cases and denied target fixture. Rev497 native ON/OFF successful; target pending at inspection. Rev498 exact CI pending. INT-344-B remains open for qualified key release, writer composition and recovery. No physical/product admission.
