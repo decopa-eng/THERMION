@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "revision": 519,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_QUERY_RUNTIME_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "12cf8542f659354859cf4a44ceb80cce2b2a5a05",
+  "candidate_receipt": "spec/review/CANDIDATE-SDK-TLS-READ-ONLY-QUERY-REV519.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52309829100,
+    "job_id": 161777342744,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_LOOPBACK_TLS_ONLY",
+    "cases": [
+      {
+        "name": "valid",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "ca",
+        "flags": 8,
+        "conclusion": "success"
+      },
+      {
+        "name": "name",
+        "flags": 4,
+        "conclusion": "success"
+      },
+      {
+        "name": "expired",
+        "flags": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "query",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "abrupt",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "trailing",
+        "flags": 0,
+        "conclusion": "success"
+      }
+    ],
+    "checks": "7/7",
+    "first_party_warning_markers": 0,
+    "external_transport_admitted": false
+  },
+  "native": {
+    "run_id": 52309828898,
+    "jobs": [
+      {
+        "id": 161777342354,
+        "sanitizers": "OFF",
+        "checks": 4339,
+        "passed": 4339
+      },
+      {
+        "id": 161777343120,
+        "sanitizers": "ON",
+        "checks": 4339,
+        "passed": 4339
+      }
+    ],
+    "combined_checks": 8678,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "sdk_tls_owner_executed": false
+  },
+  "target": {
+    "job_id": 161777342854,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 83,
+    "elf_bytes": 19262388,
+    "elf_sha256": "cba6f27f8ed14242ab8e5eca496748b2a57d45230c43ceaff5c97b3d4ae7817a",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_version": "1.0.22~1",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170140,
+      ".flash.text": 959634
+    },
+    "section_delta_vs_rev518": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 32,
+      ".flash.text": 1280
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "step_query_bytes": 336,
+      "take_query_bytes": 320,
+      "begin_query_bytes": 272,
+      "live_bytes": 160,
+      "begin_bytes": 80,
+      "call_chain_bound": false
+    }
+  },
+  "workflows": {
+    "total": 37,
+    "success": 37,
+    "runs": [
+      {
+        "id": 52309828549,
+        "name": "Development workflow consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828693,
+        "name": "Documentation consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828947,
+        "name": "Independent review preparation",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828687,
+        "name": "Software signed image native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828828,
+        "name": "Software simulated update native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828600,
+        "name": "Software outbound HTTP GET native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828645,
+        "name": "Software protocol messages native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828587,
+        "name": "Software provisioning native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829041,
+        "name": "Software config API native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828663,
+        "name": "Software transport native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829142,
+        "name": "Software Bambu report native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828802,
+        "name": "Software maintenance native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828698,
+        "name": "Software signed HTTP socket native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828958,
+        "name": "Software MQTT loopback client native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828657,
+        "name": "Software candidate ESP32-C3 advisory link",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828716,
+        "name": "Software network native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828843,
+        "name": "Software Moonraker native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828891,
+        "name": "Software API wire native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828573,
+        "name": "Software HTTP response native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828876,
+        "name": "Software API ingress native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829100,
+        "name": "Software actual SDK TLS runtime",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828928,
+        "name": "Software exclusive mock actuator native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829132,
+        "name": "Software update native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829019,
+        "name": "Software loopback HTTP native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828733,
+        "name": "Software isolated libsodium Ed25519 qualification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828915,
+        "name": "Software WebSocket loopback client native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829011,
+        "name": "Software PrusaLink native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828718,
+        "name": "Software authentication native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828603,
+        "name": "Software Snapmaker status native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828696,
+        "name": "Software printer advisory native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828932,
+        "name": "Software candidate native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829052,
+        "name": "Software candidate ESP32-C3 API pre-authentication link",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828623,
+        "name": "Software isolated libsodium signed API target",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829025,
+        "name": "Software config status native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828622,
+        "name": "Software signed API native verification",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309829113,
+        "name": "Neutral specification consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52309828898,
+        "name": "Software isolated signed HTTP exchange",
+        "conclusion": "success"
+      }
+    ],
+    "evidence_scope": "All workflow conclusions inspected; detailed logs inspected for Linux SDK and native/isolated target jobs only. Shared contract changes triggered additional workflows automatically."
+  },
+  "review": "Exact seven Linux runtime markers, native counters and isolated target link marker inspected. Encrypted fixed PrusaLink query delivered; complete response followed by abrupt TCP EOF and Moonraker query response with trailing byte refused. Prior certificate failures and pre-send network retirement passed. No extra manual reruns. Moonraker positive decoded observation, application composition and target runtime remain unqualified.",
+  "next": "Integrate verified bounded TLS query with existing printer owner and advisory decoder, preserving session binding, one operation deadline, STOP/loss retirement and no external endpoint or credentials. Consider memory cost of mutually exclusive plain/TLS owners before adding persistent storage.",
+  "limitations": [
+    "Linux runtime only; no ESP32-C3 runtime, TLS heap, CPU, full stack call-chain or complete image-size measurement.",
+    "Static DRAM unchanged does not establish unchanged object storage or runtime RAM.",
+    "No external transport, production trust/time/credentials, real printer compatibility or physical/product/independent acceptance.",
+    "INT-344-B/C remain open, prior 25/25 scoped offline packages unchanged."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
