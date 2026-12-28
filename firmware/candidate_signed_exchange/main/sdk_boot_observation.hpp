@@ -85,23 +85,23 @@ struct BootByteReader {
     bool (*read)(void*,std::size_t,std::span<std::uint8_t>) noexcept{};
     std::optional<candidate::Tick> (*clock)(void*) noexcept{};
 };
-[[nodiscard]] inline bool verify_boot_bytes(BootAttestation const& grant,BootByteReader reader,
+[[nodiscard]] inline bool verify_partition_bytes(std::uint64_t length,std::uint32_t capacity,
+    candidate::ImageDigest const& digest,candidate::Tick observed_at,BootByteReader reader,
     candidate::Tick deadline) noexcept {
     using namespace candidate;
-    if(!reader.context||!reader.read||!reader.clock||!grant.manifest_bytes||
-       grant.manifest_bytes>grant.measured.capacity||!known_digest(grant.evidence.running.digest)||
-       deadline<=grant.measured.observed_at||sodium_init()<0)return false;
+    if(!reader.context||!reader.read||!reader.clock||!length||
+       length>capacity||!known_digest(digest)||deadline<=observed_at||sodium_init()<0)return false;
     static_assert(crypto_hash_sha256_BYTES==ImageDigest{}.size());
     crypto_hash_sha256_state hash{};
     if(crypto_hash_sha256_init(&hash)!=0)return false;
     std::array<std::uint8_t,256> buffer{};
-    auto last=grant.measured.observed_at;
+    auto last=observed_at;
     auto timely=[&]() noexcept {
         const auto now=reader.clock(reader.context);
         if(!now||*now<last||*now>=deadline)return false;
         last=*now;return true;
     };
-    const auto total=static_cast<std::size_t>(grant.manifest_bytes);
+    const auto total=static_cast<std::size_t>(length);
     for(std::size_t offset=0;offset<total;){
         const auto count=total-offset<buffer.size()?total-offset:buffer.size();
         if(!timely()||!reader.read(reader.context,offset,std::span(buffer).first(count))||
@@ -110,7 +110,12 @@ struct BootByteReader {
     }
     ImageDigest actual{};
     return crypto_hash_sha256_final(&hash,actual.data())==0&&timely()&&
-        sodium_memcmp(actual.data(),grant.evidence.running.digest.data(),actual.size())==0;
+        sodium_memcmp(actual.data(),digest.data(),actual.size())==0;
+}
+[[nodiscard]] inline bool verify_boot_bytes(BootAttestation const& grant,BootByteReader reader,
+    candidate::Tick deadline) noexcept {
+    return verify_partition_bytes(grant.manifest_bytes,grant.measured.capacity,grant.evidence.running.digest,
+        grant.measured.observed_at,reader,deadline);
 }
 // Combine independently attested manifest identity with the measured
 // geometry. Both digest domains remain separate. This is a necessary
@@ -137,7 +142,7 @@ struct BootByteReader {
 #ifdef ESP_PLATFORM
 // Shared read-only exact target resolution; not authorization to write.
 [[nodiscard]] esp_partition_t const* sdk_ota_staging_target(OtaLayoutPolicy const&,
-    candidate::UpdateRequest const&) noexcept;
+    candidate::UpdateRequest const&,bool candidate_selected=false) noexcept;
 // Explicit synchronous read-only sampling; serialized exclusive access to
 // partition/update metadata required. Never called from thermal control
 // or a network callback. No cached observation is restamped. The caller

@@ -124,7 +124,8 @@ struct Fixture {
     },[](void* p) noexcept -> std::optional<c::Tick>{return static_cast<Bytes*>(p)->now;}};
 #ifdef ESP_PLATFORM
     SdkOtaStager denied(owner,policy,{},{});
-    if(denied.stage(f.request,view,false)!=OtaStageResult::refused)return 26;
+    if(denied.stage(f.request,view,false)!=OtaStageResult::refused||
+       denied.select({},false)!=OtaSelectionResult::refused)return 26;
 #endif
     LeasedOtaStager stager(owner,policy,{&bytes,
         [](void* p,c::UpdateRequest const&) noexcept{auto& b=*static_cast<Bytes*>(p);++b.begins;return b.kind!=4;},

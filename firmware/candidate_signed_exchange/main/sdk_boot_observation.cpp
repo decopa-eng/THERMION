@@ -58,12 +58,12 @@ std::optional<BootValidation> state(esp_partition_t const* p) noexcept {
     }
 }
 }
-esp_partition_t const* sdk_ota_staging_target(OtaLayoutPolicy const& policy,UpdateRequest const& r) noexcept {
+esp_partition_t const* sdk_ota_staging_target(OtaLayoutPolicy const& policy,UpdateRequest const& r,bool candidate_selected) noexcept {
     if(!known_slot(r.rollback.slot)||!r.rollback.generation||!known_digest(r.rollback.digest)||
        r.rollback.digest==r.image.digest)return nullptr;
     const auto* running=esp_ota_get_running_partition();
     const auto security=hardware_state();
-    if(!running||esp_ota_get_boot_partition()!=running||state(running)!=BootValidation::confirmed||
+    if(!running||state(running)!=BootValidation::confirmed||
        !security||!security->secure_boot)return nullptr;
     const auto g=geometry(running,r.rollback.slot);
     if(!g||!ota_image_fits(policy,*g,r.rollback.slot,r.image))return nullptr;
@@ -71,7 +71,7 @@ esp_partition_t const* sdk_ota_staging_target(OtaLayoutPolicy const& policy,Upda
         ESP_PARTITION_SUBTYPE_APP_OTA_0:ESP_PARTITION_SUBTYPE_APP_OTA_1);
     if(!target||target==running||target->flash_chip!=running->flash_chip||
        region(*target)!=(r.image.target==BootSlot::a?g->a:g->b))return nullptr;
-    return target;
+    return esp_ota_get_boot_partition()==(candidate_selected?target:running)?target:nullptr;
 }
 std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_duration,bool approval) noexcept {
     if(busy_)return {};

@@ -22,6 +22,7 @@
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
+#include "nvs_ota_selection_journal.hpp"
 #include "nvs_boot_runtime.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
@@ -90,16 +91,19 @@ struct ManifestNvsTestStore {
     std::optional<thm::qualification::InstalledManifestBytes> pending{};
     bool pending_b{};
     unsigned commits{};
+    bool journal{};
+    std::optional<thm::qualification::OtaSelectionJournalBytes> journal_record{},journal_pending{};
 };
 ManifestNvsTestStore* manifest_nvs_test_store{};
 }
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
-        if(std::string_view(partition)!="thm_local"||std::string_view(name)!="boot_manifest"||x.live||!out||x.missing)return 1;
+        if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.journal?"ota_select":"boot_manifest")||x.live||!out||x.missing)return 1;
         if(mode==NVS_READONLY){++x.ro;*out=x.live=7;return ESP_OK;}
         ++x.rw;if(!x.allow_write)return 1;
         if(x.drift&&x.a)(*x.a)[0]^=1;
+        if(x.drift&&x.journal_record)(*x.journal_record)[0]^=1;
         *out=x.live=8;return ESP_OK;
     }
     if(wifi_nvs_test_store){
@@ -132,7 +136,7 @@ void nvs_close(nvs_handle_t handle){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
-        ++x.closes;x.live=0;x.pending.reset();return;
+        ++x.closes;x.live=0;x.pending.reset();x.journal_pending.reset();return;
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
@@ -153,6 +157,11 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
         auto& x=*manifest_nvs_test_store;++x.reads;
         if(!handle||handle!=x.live||!out||!size)return 1;
         const auto key=std::string_view(key_name);
+        if(x.journal){
+            if(key!="transaction"||!x.journal_record||*size<x.journal_record->size())return 1;
+            std::copy(x.journal_record->begin(),x.journal_record->end(),static_cast<std::uint8_t*>(out));
+            *size=x.journal_record->size()-(x.short_read?1U:0U);return ESP_OK;
+        }
         if(key!="slot_a"&&key!="slot_b")return 1;
         auto const& record=key=="slot_a"?x.a:x.b;
         if(!record)return ESP_ERR_NVS_NOT_FOUND;
@@ -189,6 +198,12 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;++x.writes;
         const auto key=std::string_view(key_name);
+        if(x.journal){
+            if(handle!=8||handle!=x.live||!input||key!="transaction"||
+               size!=thm::qualification::OtaSelectionJournalBytes{}.size())return 1;
+            x.journal_pending.emplace();
+            std::copy_n(static_cast<std::uint8_t const*>(input),size,x.journal_pending->begin());return ESP_OK;
+        }
         if(handle!=8||handle!=x.live||!input||(key!="slot_a"&&key!="slot_b")||
            size!=thm::qualification::InstalledManifestBytes{}.size())return 1;
         x.pending.emplace();x.pending_b=key=="slot_b";
@@ -216,6 +231,12 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
 esp_err_t nvs_commit(nvs_handle_t handle){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
+        if(x.journal){
+            if(handle!=8||handle!=x.live||!x.journal_pending)return 1;
+            ++x.commits;if(x.fail_commit)return 1;
+            if(!x.false_ack)x.journal_record=x.journal_pending;
+            x.journal_pending.reset();return ESP_OK;
+        }
         if(handle!=8||handle!=x.live||!x.pending)return 1;
         ++x.commits;if(x.fail_commit)return 1;
         if(!x.false_ack)(x.pending_b?x.b:x.a)=x.pending;
@@ -3655,6 +3676,50 @@ void manifest_writer_tests(){
         manifest_nvs_test_store=nullptr;
     }
 }
+void selection_journal_tests(){
+    using namespace thm::qualification;
+    const InstalledManifest m{{7,3,{ImageDigest{3},3,BootSlot::b,4},{2,BootSlot::a,ImageDigest{1}}},{}};
+    const OtaStagedReceipt receipt{{{1,2,3,10},m.manifest.image,m.manifest.rollback},{4},m,5};
+    const auto pending=selection_record(receipt,false),done=selection_record(receipt,true);
+    check(pending&&done&&(*pending)[4]==1&&(*done)[4]==2&&(*pending)[12]==1&&
+          (*pending)[44]==4&&(*pending)[52]==5,"canonical journal exact fields");
+    for(unsigned kind=0;kind<9;++kind){
+        ManifestNvsTestStore store;store.journal=true;store.allow_write=true;
+        store.journal_record=idle_selection_record();
+        if(kind==1)store.journal_record.reset();
+        if(kind==2)store.journal_record=pending;
+        if(kind==3)store.drift=true;
+        if(kind==4)store.fail_commit=true;
+        if(kind==5)store.false_ack=true;
+        manifest_nvs_test_store=&store;
+        NvsOtaSelectionJournal journal;
+        const auto result=journal.prepare(receipt);
+        if(kind>=6||kind==0){
+            check(result==ManifestCommit::committed&&journal.consistent(receipt)&&!journal.idle()&&
+                  store.journal_record==pending&&store.writes==1,"exact pending journal before selector");
+            auto final=receipt;
+            if(kind==6)++final.ticket.sequence;
+            if(kind==7)store.fail_commit=true;
+            if(kind==8)store.journal_record=idle_selection_record();
+            const auto completed=journal.complete(final);
+            check(completed==(kind==0?ManifestCommit::committed:kind==7?ManifestCommit::unknown:ManifestCommit::refused)&&
+                  journal.consistent(receipt)==(kind==0)&&
+                  store.writes==((kind==0||kind==7)?2U:1U),"exact pending-to-completed or terminal refusal");
+            if(kind==0){
+                NvsOtaSelectionJournal restarted;
+                check(store.journal_record==done&&!restarted.idle()&&
+                      restarted.prepare(receipt)==ManifestCommit::refused&&store.writes==2,
+                      "completed historical journal blocks replay across owner restart");
+            }
+        }else{
+            check(result==((kind==4||kind==5)?ManifestCommit::unknown:ManifestCommit::refused)&&
+                  !journal.consistent(receipt)&&store.writes==((kind==4||kind==5)?1U:0U),
+                  "missing, unresolved, drift or uncertain journal refuses");
+        }
+        check(journal.prepare(receipt)==ManifestCommit::refused&&!store.live,"journal one shot and closes handles");
+        manifest_nvs_test_store=nullptr;
+    }
+}
 void boot_byte_readback_tests(){
     using namespace thm::qualification;
     struct Fixture {
@@ -4310,6 +4375,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

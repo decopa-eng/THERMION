@@ -3,6 +3,7 @@
 #include "leased_ota_stager.hpp"
 #include "sdk_boot_observation.hpp"
 #include "nvs_installed_manifest.hpp"
+#include "nvs_ota_selection_journal.hpp"
 #include "esp_ota_ops.h"
 namespace thm::qualification {
 // No raw backend port escapes. Keep object in boot-lifetime storage on
@@ -14,6 +15,8 @@ class SdkOtaStager final {
     std::optional<candidate::UpdateRequest> request_{};
     std::optional<esp_ota_handle_t> handle_{};
     NvsManifestWriter manifest_writer_;
+    NvsOtaSelectionJournal journal_;
+    [[nodiscard]] bool revalidate(OtaStagedReceipt const&,bool selected) noexcept;
     LeasedOtaStager stager_;
     [[nodiscard]] bool begin(candidate::UpdateRequest const&) noexcept;
     [[nodiscard]] bool current_target() const noexcept;
@@ -26,6 +29,9 @@ public:
     SdkOtaStager(SdkOtaStager const&)=delete;
     SdkOtaStager& operator=(SdkOtaStager const&)=delete;
     [[nodiscard]] OtaStageResult stage(candidate::UpdateRequest const&,candidate::SignedImageView,bool) noexcept;
+    [[nodiscard]] OtaSelectionResult select(OtaSelectionAuthority,bool local_approval) noexcept;
+    [[nodiscard]] candidate::SelectionEvidencePort selection_port() & noexcept;
+    candidate::SelectionEvidencePort selection_port() &&=delete;
 };
 }
 #endif
