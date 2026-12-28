@@ -1201,3 +1201,5 @@ Rev520 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-
 Rev521 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PRINTER-RESULT-STORAGE-REV521.json) removes result assignment temporaries; exact regression and target frame comparison pending. No external/physical admission. INT-344-B/C open.
 
 Rev521 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-PRINTER-RESULT-STORAGE-REV521-VERIFIED.json), exact e5dfe73c5def42b5820c7add4dfef6425f763c03 Linux SDK runtime 8/8, native 8678/8678, target 83 units, six workflows SUCCESS. Printer step_http frame 752 -> 480 B (-272 B), static text -86 B, static DRAM and object sizes unchanged. Scoped optimization accepted. No duplicate tests; full root runtime, endpoint/trust and external/physical/product/independent acceptance open. INT-344-B/C open.
+
+Rev522 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PRINTER-OWNER-LINUX-RUNTIME-REV522.json) isolates local socket module and exercises actual CandidatePrinter with existing TLS cases; exact CI pending. No external/physical admission. INT-344-B/C open.

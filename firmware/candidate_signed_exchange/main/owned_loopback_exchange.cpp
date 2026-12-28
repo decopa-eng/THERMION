@@ -21,16 +21,6 @@ bool local_tcp(int fd) noexcept {
         ntohl(a.sin_addr.s_addr)==INADDR_LOOPBACK&&ntohl(b.sin_addr.s_addr)==INADDR_LOOPBACK;
 }
 }
-void OwnedStream::reset() noexcept {
-    int const fd=fd_;fd_=-1;
-    if(fd<0)return;
-    // Never retry close: the numeric descriptor may already be reused.
-#ifdef ESP_PLATFORM
-    (void)lwip_close(fd);
-#else
-    (void)close(fd);
-#endif
-}
 OwnedLoopbackExchange::OwnedLoopbackExchange(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,
     thm::MockModes& m,NetworkTick ttl) noexcept:exchange_(n,c,s,m,ttl){}
 OwnedLoopbackExchange::~OwnedLoopbackExchange(){(void)exchange_.cancel();stream_.reset();}

@@ -8,6 +8,9 @@
 #include <cerrno>
 #include <charconv>
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "lwip/sockets.h"
 #include "lwip/inet.h"
 #else
@@ -133,7 +136,7 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
     auto* stream=std::get_if<OwnedStream>(&transport_);
     if(!stream||!stream->valid()){cancel();return P::refused;}
     if(sent_<length_){
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
         constexpr int flags=MSG_DONTWAIT;
 #else
         constexpr int flags=MSG_DONTWAIT|MSG_NOSIGNAL;

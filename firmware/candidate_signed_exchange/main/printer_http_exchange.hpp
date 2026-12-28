@@ -1,5 +1,5 @@
 #pragma once
-#include "challenge_tcp.hpp"
+#include "local_stream.hpp"
 #include "thm/loopback_http_get.hpp"
 #include <variant>
 namespace thm::qualification {

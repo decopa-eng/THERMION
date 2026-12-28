@@ -4,6 +4,9 @@ on:
     paths:
       - 'firmware/candidate_signed_exchange/main/sdk_local_tls.*'
       - 'firmware/candidate_signed_exchange/main/platform_clock.*'
+      - 'firmware/candidate_signed_exchange/main/candidate_printer.*'
+      - 'firmware/candidate_signed_exchange/main/printer_http_exchange.*'
+      - 'firmware/candidate_signed_exchange/main/local_stream.*'
       - 'firmware/candidate_signed_exchange/tls_linux/**'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp'
@@ -12,6 +15,11 @@ on:
       - 'firmware/software_candidate/components/thm_contracts/include/thm/native_advisory_contract.hpp'
       - 'firmware/software_candidate/components/thm_printer_prusa/**'
       - 'firmware/software_candidate/components/thm_printer_klipper/**'
+      - 'firmware/software_candidate/components/thm_printer_bambu/**'
+      - 'firmware/software_candidate/components/thm_printer_snapmaker/**'
+      - 'firmware/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp'
+      - 'firmware/software_candidate/components/thm_contracts/include/thm/protocol_messages.hpp'
+      - 'firmware/software_candidate/components/thm_http/include/thm/loopback_http_get.hpp'
       - 'tools/offline/printer_advisory_model.hpp'
       - 'tools/offline/bounded_json_syntax.hpp'
       - 'firmware/software_candidate/components/thm_http/http_response_reader.cpp'
@@ -21,6 +29,9 @@ on:
     paths:
       - 'firmware/candidate_signed_exchange/main/sdk_local_tls.*'
       - 'firmware/candidate_signed_exchange/main/platform_clock.*'
+      - 'firmware/candidate_signed_exchange/main/candidate_printer.*'
+      - 'firmware/candidate_signed_exchange/main/printer_http_exchange.*'
+      - 'firmware/candidate_signed_exchange/main/local_stream.*'
       - 'firmware/candidate_signed_exchange/tls_linux/**'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp'
@@ -29,6 +40,11 @@ on:
       - 'firmware/software_candidate/components/thm_contracts/include/thm/native_advisory_contract.hpp'
       - 'firmware/software_candidate/components/thm_printer_prusa/**'
       - 'firmware/software_candidate/components/thm_printer_klipper/**'
+      - 'firmware/software_candidate/components/thm_printer_bambu/**'
+      - 'firmware/software_candidate/components/thm_printer_snapmaker/**'
+      - 'firmware/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp'
+      - 'firmware/software_candidate/components/thm_contracts/include/thm/protocol_messages.hpp'
+      - 'firmware/software_candidate/components/thm_http/include/thm/loopback_http_get.hpp'
       - 'tools/offline/printer_advisory_model.hpp'
       - 'tools/offline/bounded_json_syntax.hpp'
       - 'firmware/software_candidate/components/thm_http/http_response_reader.cpp'
@@ -53,24 +69,31 @@ jobs:
           docker pull "$image"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/candidate_signed_exchange/main"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_contracts/include/thm"
-          for src in sdk_local_tls.hpp sdk_local_tls.cpp platform_clock.hpp platform_clock.cpp; do
+          for src in sdk_local_tls.hpp sdk_local_tls.cpp platform_clock.hpp platform_clock.cpp candidate_printer.hpp candidate_printer.cpp printer_http_exchange.hpp printer_http_exchange.cpp local_stream.hpp local_stream.cpp; do
             cp "firmware/candidate_signed_exchange/main/$src" "$RUNNER_TEMP/tls-runtime/firmware/candidate_signed_exchange/main/"
           done
-          for header in network_status.hpp network_session.hpp read_only_query.hpp network_session_owner.hpp native_advisory_contract.hpp; do
+          for header in network_status.hpp network_session.hpp read_only_query.hpp network_session_owner.hpp native_advisory_contract.hpp protocol_messages.hpp; do
             cp "firmware/software_candidate/components/thm_contracts/include/thm/$header" "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_contracts/include/thm/"
           done
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_http/include/thm"
           cp firmware/software_candidate/components/thm_http/http_response_reader.cpp "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_http/"
           cp firmware/software_candidate/components/thm_http/include/thm/http_response_reader.hpp "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_http/include/thm/"
-          for provider in thm_printer_prusa thm_printer_klipper; do
+          cp firmware/software_candidate/components/thm_http/include/thm/loopback_http_get.hpp "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_http/include/thm/"
+          mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_mqtt"
+          cp firmware/software_candidate/components/thm_mqtt/mqtt_message_reader.cpp "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/thm_mqtt/"
+          for provider in thm_printer_prusa thm_printer_klipper thm_printer_bambu thm_printer_snapmaker; do
             cp -a "firmware/software_candidate/components/$provider" "$RUNNER_TEMP/tls-runtime/firmware/software_candidate/components/"
           done
           mkdir -p "$RUNNER_TEMP/tls-runtime/tools/offline"
           cp tools/offline/{printer_advisory_model,bounded_json_syntax}.hpp "$RUNNER_TEMP/tls-runtime/tools/offline/"
           cp -a firmware/candidate_signed_exchange/tls_linux "$RUNNER_TEMP/tls-runtime/firmware/candidate_signed_exchange/"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.bz2 -o "$RUNNER_TEMP/tls-runtime/libsodium.tar.bz2"
+          echo "51b93737bf62e8549b0e94dce0fba92169e31c8ecc160883460a9bdaa6d2c298  $RUNNER_TEMP/tls-runtime/libsodium.tar.bz2" | sha256sum -c -
+          tar -xjf "$RUNNER_TEMP/tls-runtime/libsodium.tar.bz2" -C "$RUNNER_TEMP/tls-runtime"
           docker run --rm --network none -v "$RUNNER_TEMP/tls-runtime:/work" -w /work/firmware/candidate_signed_exchange/tls_linux "$image" bash -ec '
             git config --global --add safe.directory "$IDF_PATH"
             test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
+            (cd /work/libsodium-1.0.22 && ./configure --disable-shared --enable-static --prefix=/work/sodium-install && make -j2 && make install)
             idf.py -B build -DIDF_TARGET=linux build
             grep -qx "CONFIG_MBEDTLS_HAVE_TIME_DATE=y" sdkconfig
             grep -qx "CONFIG_ESP_TLS_USING_MBEDTLS=y" sdkconfig

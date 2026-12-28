@@ -1,4 +1,5 @@
 #include "sdk_local_tls.hpp"
+#include "candidate_printer.hpp"
 #include "mbedtls/x509.h"
 #include "thm/http_response_reader.hpp"
 #include "thm/prusalink_observation.hpp"
@@ -66,8 +67,56 @@ extern "C" void app_main(){
     const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000);
     if(!deadline)fail("clock");
     const auto selected=moon||trailing?ReadOnlyQuery::moonraker_status:ReadOnlyQuery::prusalink_status;
+    if(query){
+        using Q=PrinterHttpProgress;
+        const pa::AdvisoryConfig cfg{{moon?pa::PrinterProvider::klipper:pa::PrinterProvider::prusa,11,22},
+                                     true,true,false,1000000,0,0};
+        const auto p=static_cast<std::uint16_t>(port);
+        {
+            CandidatePrinter canceled;
+            if(!canceled.select(network,cfg)||
+               !canceled.begin_tls_local(p,"thermion.test",{ca.data(),size},wall,token,1000000))
+                fail("printer cancel fixture");
+            canceled.cancel_http();
+            if(canceled.step_http()!=Q::refused||canceled.view().network||
+               canceled.begin_tls_local(p,"thermion.test",{ca.data(),size},wall,token,1000000))
+                fail("printer terminal cancellation");
+        }
+        CandidatePrinter printer;
+        if(!printer.select(network,cfg)||
+           !printer.begin_tls_local(p,"thermion.test",{ca.data(),size},wall,token,1000000))
+            fail("printer TLS begin");
+        const auto initial=printer.view();
+        if(initial.network!=identity||
+           (initial.observation.activity&&initial.observation.activity->value)||
+           (initial.observation.progress_permille&&initial.observation.progress_permille->value)||
+           printer.begin_http_local(p,token,1000000)||
+           printer.begin_tls_local(p,"thermion.test",{ca.data(),size},wall,token,1000000)||
+           printer.submit(token,std::span<const std::uint8_t>{},1000000))
+            fail("printer pending operation isolation");
+        auto progress=Q::pending;
+        for(unsigned i=0;i<2000&&progress==Q::pending;++i){
+            progress=printer.step_http();
+            if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
+        }
+        const auto view=printer.view();
+        if(progress!=Q::delivered||view.network!=identity||!view.observation.activity||
+           view.observation.activity->value!=pa::PrinterActivity::printing||
+           !view.observation.progress_permille||view.observation.progress_permille->value!=500||
+           view.observation.chamber_milli_c||view.revisions.activity!=1||view.revisions.progress!=1||
+           printer.step_http()!=Q::refused)
+            fail("printer advisory delivery");
+        w.network=false;
+        if(printer.view().network||printer.view().observation.activity)fail("printer lost network");
+        printer.close();
+        std::printf("THERMION_TLS_ADVISORY %s PASS\n",moon?"moonraker":"prusalink");
+        std::printf("THERMION_TLS_PRINTER_OWNER %s PASS\n",moon?"moonraker":"prusalink");
+        std::printf("THERMION_TLS_RUNTIME_CASE %s flags=0 PASS\n",mode);
+        std::fflush(stdout);
+        std::exit(0);
+    }
     SdkLocalTls tls(network,wall);
-    const bool combined=query||abrupt||trailing;
+    const bool combined=abrupt||trailing;
     if(combined){
         if(!tls.begin_status_until(static_cast<std::uint16_t>(port),"thermion.test",{ca.data(),size},
                                    selected,token,*start,*deadline,true))fail("combined begin");
@@ -100,28 +149,7 @@ extern "C" void app_main(){
             SessionPayload response{};
             response.size=1;response.bytes[0]=0xa5;
             const bool taken=tls.take_query_into(response);
-            if(query){
-                if(progress!=Q::delivered||!taken||response.token!=token)fail("encrypted delivery");
-                const pa::AdvisoryConfig cfg{{moon?pa::PrinterProvider::klipper:pa::PrinterProvider::prusa,11,22},
-                                             true,true,false,1000000,0,0};
-                // Feed the same production provider session/decoder sequence
-                // used by CandidatePrinter. No alternate parser or model.
-                const auto now=platform_monotonic_tick();
-                if(!now||*now>=*deadline)fail("provider deadline");
-                auto deliver=[&](auto& owner){
-                    if(!owner.begin(identity,1,*deadline,*now)||
-                       owner.start(token,response.size,*deadline,*now)!=SessionResult::accepted||
-                       owner.fragment(token,0,{response.bytes.data(),response.size},true,*now)!=SessionResult::complete||
-                       !owner.ingest(token,*now)||owner.notify(token,true,*now)!=SessionResult::notified)fail("provider delivery");
-                    const auto view=owner.view(now);
-                    if(view.network!=identity||!view.observation.activity||view.observation.activity->value!=pa::PrinterActivity::printing||
-                       !view.observation.progress_permille||view.observation.progress_permille->value!=500||
-                       view.observation.chamber_milli_c)fail("provider observation");
-                };
-                if(moon){MoonrakerOwner owner(network,cfg);deliver(owner);}
-                else {PrusaLinkOwner owner(network,cfg);deliver(owner);}
-                std::printf("THERMION_TLS_ADVISORY %s PASS\n",moon?"moonraker":"prusalink");
-            }else if(progress!=Q::refused||taken||response.size!=1||response.bytes[0]!=0xa5)
+            if(progress!=Q::refused||taken||response.size!=1||response.bytes[0]!=0xa5)
                 fail("invalid TLS response delivered or output modified");
             if(tls.take_query_into(response))fail("repeated direct take");
         }
