@@ -76,10 +76,17 @@ NativeAdvisory CandidatePrinter::view() noexcept {
     if(closed_)return {};
     const auto now=platform_monotonic_tick();
     if(!now){close();return {};}
-    return std::visit([&](auto& owner) noexcept -> NativeAdvisory {
+    const auto result=std::visit([&](auto& owner) noexcept -> NativeAdvisory {
         if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return {};
         else return owner.view(now);
     },owner_);
+    // A passive display read can be the first observer of session loss.
+    // Do not keep an owned pending socket (or sensitive request) alive
+    // until a later transport step when that admission is already gone.
+    if(http_&&(result.network!=session_network_||*now>=http_deadline_)){
+        close();return {};
+    }
+    return result;
 }
 bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,NetworkTick duration,
     std::string_view snapmaker_token) noexcept {

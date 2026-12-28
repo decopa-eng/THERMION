@@ -5388,7 +5388,9 @@ void application_printer_http_tests(){
         check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config,{},
               snapmaker?SnapmakerProfile::legacy_printing_only:SnapmakerProfile::unconfirmed)&&
               app.begin_printer(id,1,5000000),"HTTP provider explicit bounded session");
-        for(std::uint64_t operation=1;operation<=2;++operation){
+        // Moonraker's remote event time must strictly advance within the
+        // session. A third response intentionally replays the second.
+        for(std::uint64_t operation=1;operation<=(provider==Provider::klipper?3U:2U);++operation){
         TcpPair pair;const int fd=pair.client;pair.client=-1;
         OwnedStream incoming(fd);
         const SessionToken token{L::http,id,1,operation};
@@ -5423,7 +5425,9 @@ void application_printer_http_tests(){
         check(received.starts_with(path)&&received.ends_with("\r\n\r\n")&&
               app.step_printer_http()==P::pending,"exact fixed query; no reply remains pending");
         const std::string_view body=snapmaker?R"({"status":"RUNNING","printStatus":"Printing","progress":0.5})":
-            provider==Provider::prusa?R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})":R"({"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}})";
+            provider==Provider::prusa?R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})":
+            operation==1?R"({"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}})":
+            R"({"result":{"eventtime":2,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}})";
         const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
             "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
         if(send(pair.server,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||
@@ -5434,10 +5438,16 @@ void application_printer_http_tests(){
             if(result==P::pending)std::this_thread::yield();
         }
         const auto view=app.printer_view();
-        check(result==P::delivered&&closed_fd(fd)&&view.observation.progress_permille&&
-              view.observation.progress_permille->value==500&&view.revisions.activity==operation&&
-              app.step_printer_http()==P::refused&&!app.thermal().heater.applied(),
-              "EOF delivers next passive report within original session");
+        if(provider==Provider::klipper&&operation==3){
+            check(result==P::refused&&closed_fd(fd)&&!view.network&&
+                  app.step_printer_http()==P::refused&&!app.thermal().heater.applied(),
+                  "duplicate Moonraker remote event time retires the exact session");
+        }else{
+            check(result==P::delivered&&closed_fd(fd)&&view.observation.progress_permille&&
+                  view.observation.progress_permille->value==500&&view.revisions.activity==operation&&
+                  app.step_printer_http()==P::refused&&!app.thermal().heater.applied(),
+                  "EOF delivers next passive report within original session");
+        }
         }
     }
     for(unsigned kind=0;kind<3;++kind){
@@ -5455,6 +5465,8 @@ void application_printer_http_tests(){
         }else if(kind==1){
             const auto now=platform_monotonic_tick();if(!now)std::abort();
             check(wifi.submit({{2,1},1,*now,LinkPhase::addressed},now),"network changes during pending HTTP");
+            check(!app.printer_view().network&&closed_fd(fd),
+                  "first passive view of changed network closes pending socket without a transport step");
         }else{
             std::array<char,session_capacity+1> over{};over.fill('x');
             if(send(pair.server,over.data(),over.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(over.size())||
