@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "revision": 469,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "ec5f8fec78edecc3e9df2325f71f873f419bb9a8",
+  "task": "INT-344-B",
+  "change": "Existing-only NVS boot epoch record, canonical 20 bytes device domain and counter. Explicit trusted expected predecessor, one authorized increment, read-only then writable exact comparison, commit/readback and terminal failure. Runtime witness checks exact reserved generation and fresh NVS state before/after independent evidence; never promotes security or health. Root denied fixture performs no NVS operation.",
+  "previous_ci": {
+    "commit": "ec5f8fec78edecc3e9df2325f71f873f419bb9a8",
+    "run_id": 52228133415,
+    "native_checks": 7504,
+    "simulator_checks": 136,
+    "parser_tests": 14,
+    "jobs": [
+      {
+        "id": 161509472956,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161509473276,
+        "name": "isolated-link",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 161509473281,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "tests": "Existing native signed manifest fixture composes NVS boot generation and independent runtime witness. Targeted cases exact reservation, mismatch, persistent rollback, foreign domain, prewrite drift, uncertain commit and stale predecessor. Existing automatic CI only.",
+  "limitations": [
+    "NVS is not a tamper-resistant antirollback anchor. Exclusive boot-lifetime owner and independent trusted predecessor/domain required; no automatic initialization or reboot admission. Real independent runtime health/security witness, trusted external predecessor, actual device provisioning and OTA executor remain open. No physical operation/product acceptance. Exact Rev469 CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

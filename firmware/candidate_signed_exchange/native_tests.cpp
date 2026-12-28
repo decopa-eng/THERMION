@@ -22,6 +22,7 @@
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
+#include "nvs_boot_runtime.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -78,7 +79,7 @@ struct WifiNvsTestStore {
     std::array<std::uint8_t,20> saved{'T','H','W','1',0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,10},pending{};
     unsigned ro{},rw{},closes{},writes{},commits{};
     nvs_handle_t live{};
-    bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{};
+    bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{},boot_epoch{};
 };
 WifiNvsTestStore* wifi_nvs_test_store{};
 struct ManifestNvsTestStore {
@@ -99,7 +100,7 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
-        if(std::string_view(partition)!="thm_local"||std::string_view(name)!="wifi_profile"||x.live||!out)return 1;
+        if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.boot_epoch?"boot_epoch":"wifi_profile")||x.live||!out)return 1;
         if(mode==NVS_READONLY){++x.ro;x.live=5;}
         else if(mode==NVS_READWRITE){++x.rw;x.live=6;if(x.changed_on_rw)x.saved[11]=2;}
         else return 1;
@@ -156,7 +157,7 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
-        if(!handle||handle!=x.live||std::string_view(key_name)!="selected"||x.missing||
+        if(!handle||handle!=x.live||std::string_view(key_name)!=(x.boot_epoch?"generation":"selected")||x.missing||
            !out||!size||*size<x.saved.size())return 1;
         std::copy(x.saved.begin(),x.saved.end(),static_cast<std::uint8_t*>(out));
         *size=x.saved.size();return ESP_OK;
@@ -183,7 +184,7 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     if(manifest_nvs_test_store){++manifest_nvs_test_store->writes;return 1;}
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
-        if(handle!=6||handle!=x.live||std::string_view(key_name)!="selected"||!input||size!=x.pending.size())return 1;
+        if(handle!=6||handle!=x.live||std::string_view(key_name)!=(x.boot_epoch?"generation":"selected")||!input||size!=x.pending.size())return 1;
         ++x.writes;x.staged=true;
         std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending.begin());return ESP_OK;
     }
@@ -3316,6 +3317,44 @@ void application_image_inspection_tests(){
                   store.closes==1&&!store.writes&&!store.rw,"close terminal and no writes");
         }
         manifest_nvs_test_store=nullptr;
+    }
+    {
+        WifiNvsTestStore store;store.boot_epoch=true;
+        store.saved={'T','H','E','1',0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,1};
+        wifi_nvs_test_store=&store;
+        {
+            NvsBootRuntime epoch(17,runtime);
+            check(!epoch.reserve(1,false)&&!store.ro&&epoch.reserve(1,true)&&
+                  epoch.generation()==2&&store.writes==1&&store.commits==1&&!epoch.reserve(2,true),
+                  "existing boot epoch reserves exactly one durable generation");
+            SignedBootAttestation persisted(policy,installed,epoch.witness());
+            const auto receipt=bind_boot_observation(measured,persisted.port());
+            check(receipt&&receipt->evidence.running.generation==2,"signed manifest uses reserved runtime generation");
+            boot_fixture.runtime.running.generation=3;
+            check(!bind_boot_observation(measured,persisted.port()),"independent witness cannot substitute epoch");
+            boot_fixture.runtime.running.generation=2;
+            store.saved[19]=1;
+            check(!bind_boot_observation(measured,persisted.port())&&!epoch.generation()&&
+                  !store.live&&!epoch.reserve(1,true)&&store.writes==1,
+                  "persistent epoch contradiction retires witness without retry");
+        }
+        wifi_nvs_test_store=nullptr;
+    }
+    for(unsigned kind=0;kind<5;++kind){
+        WifiNvsTestStore store;store.boot_epoch=true;
+        store.saved={'T','H','E','1',0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,1};
+        if(kind==0)store.saved[11]=18;
+        if(kind==1)store.changed_on_rw=true;
+        if(kind==2)store.fail_commit=true;
+        if(kind==3)store.false_ack=true;
+        wifi_nvs_test_store=&store;
+        {
+            NvsBootRuntime epoch(17,runtime);
+            check(!epoch.reserve(kind==4?2:1,true)&&!epoch.generation()&&!store.live&&
+                  !epoch.reserve(1,true)&&store.writes==(kind==2||kind==3?1U:0U),
+                  "foreign domain, drift, failed commit, false ack or stale predecessor fail closed");
+        }
+        wifi_nvs_test_store=nullptr;
     }
     boot_fixture.witnesses=0;
     const auto bound=bind_boot_observation(measured,boot_authority.port());

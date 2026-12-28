@@ -234,3 +234,5 @@ Rev466: installed canonical signed manifest adapter checks actual product/layout
 Rev467: existing read-only NVS installed manifest source, slot-specific 186-byte canonical V1 manifest/signature, strict decode, existing signature/runtime/readback validation mandatory. No namespace creation or write. Rev467 exact CI pending.
 
 Rev468: actual read-only SDK secure boot/encryption flags bound to boot observation, positive runtime trust requires actual secure boot and optional explicit encryption requirement; flags never substitute for independent trust, generation or health. No eFuse mutation or physical acceptance. Exact CI pending.
+
+Rev469: existing-only NVS boot epoch one-shot reservation, exact trusted predecessor/domain, durable readback, fresh runtime binding before/after independent evidence. NVS is not an antirollback anchor; no automatic security/health promotion or physical operation. Exact CI pending.

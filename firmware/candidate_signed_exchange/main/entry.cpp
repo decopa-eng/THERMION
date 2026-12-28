@@ -23,6 +23,7 @@
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
+#include "nvs_boot_runtime.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -39,7 +40,9 @@ using namespace thm::qualification;
     NvsInstalledManifest installed;
     const auto source=installed.source();
     if(installed.open_existing(false)||source.read(source.context,BootSlot::a))return 26;
-    SignedBootAttestation authority({},source,{});
+    NvsBootRuntime runtime(17);
+    if(runtime.reserve(1,false)||runtime.generation())return 26;
+    SignedBootAttestation authority({},source,runtime.witness());
     if(bind_boot_observation({},authority.port()))return 26;
     SdkBootObserver boot(authority.port());
     BootEvidenceOwner boot_owner(boot.source());
