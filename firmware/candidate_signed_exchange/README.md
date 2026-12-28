@@ -232,3 +232,5 @@ Rev465: exact attested transfer length and actual running-partition read-only SH
 Rev466: installed canonical signed manifest adapter checks actual product/layout/security policy and exact runtime witness before readback. No signature-only boot trust, automatic selection or physical admission. Rev466 exact CI pending.
 
 Rev467: existing read-only NVS installed manifest source, slot-specific 186-byte canonical V1 manifest/signature, strict decode, existing signature/runtime/readback validation mandatory. No namespace creation or write. Rev467 exact CI pending.
+
+Rev468: actual read-only SDK secure boot/encryption flags bound to boot observation, positive runtime trust requires actual secure boot and optional explicit encryption requirement; flags never substitute for independent trust, generation or health. No eFuse mutation or physical acceptance. Exact CI pending.

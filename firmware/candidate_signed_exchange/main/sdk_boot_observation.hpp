@@ -6,6 +6,15 @@
 namespace thm::qualification {
 // ESP-IDF application-image digest domain, NOT the manifest's digest of
 // the complete signed transfer bytes. Never substitute one for the other.
+// Actual read-only hardware state, not a configured build flag. Secure
+// boot enabled is necessary, never sufficient, for verified platform trust.
+struct BootHardwareState {
+    bool secure_boot{},flash_encryption{};
+    constexpr bool operator==(BootHardwareState const&) const noexcept=default;
+};
+struct BootHardwarePolicy {
+    bool require_flash_encryption{};
+};
 struct BootPartitionObservation {
     candidate::BootSlot slot{};
     std::uint32_t address{},capacity{};
@@ -14,6 +23,7 @@ struct BootPartitionObservation {
     candidate::Tick observed_at{};
     bool sdk_rollback_possible{};
     std::uint64_t layout{};
+    std::optional<BootHardwareState> hardware{};
     constexpr bool operator==(BootPartitionObservation const&) const noexcept=default;
 };
 // Borrowed trusted platform authority must independently establish the
@@ -48,6 +58,17 @@ struct BootAttestationPort {
        (e.rollback_eligible&&(!m.sdk_rollback_possible||e.security!=BootSecurity::verified||
          e.validation!=BootValidation::confirmed)))return {};
     return a;
+}
+// Independently supplied boot trust must agree with real device state.
+// Negative/unknown evidence stays negative/unknown; hardware flags alone
+// never promote a claim. Missing/contradictory positive evidence is denied.
+[[nodiscard]] constexpr bool hardware_consistent(BootPartitionObservation const& m,
+    candidate::BootEvidence const& evidence,BootHardwarePolicy policy) noexcept {
+    using namespace candidate;
+    if(evidence.security!=BootSecurity::verified)
+        return !evidence.rollback_eligible;
+    return m.hardware&&m.hardware->secure_boot&&
+        (!policy.require_flash_encryption||m.hardware->flash_encryption);
 }
 // Read-only exact byte-domain verification. The reader returns true only
 // after filling the entire requested span. Fixed scratch space, no heap,
@@ -114,6 +135,7 @@ class SdkBootObserver final {
     const BootAttestationPort authority_;
     const OtaLayoutPolicy layout_;
     const candidate::Tick inspection_duration_;
+    const BootHardwarePolicy hardware_policy_;
     std::optional<OtaGeometry> geometry_{};
     std::optional<BootPartitionObservation> measurement_{};
     std::optional<candidate::BootEvidence> evidence_{};
@@ -121,8 +143,9 @@ class SdkBootObserver final {
     bool busy_{},terminal_{};
 public:
     explicit SdkBootObserver(BootAttestationPort authority={},OtaLayoutPolicy layout={},
-        candidate::Tick maximum_inspection_duration=0) noexcept:
-        authority_(authority),layout_(layout),inspection_duration_(maximum_inspection_duration){}
+        candidate::Tick maximum_inspection_duration=0,BootHardwarePolicy hardware_policy={}) noexcept:
+        authority_(authority),layout_(layout),inspection_duration_(maximum_inspection_duration),
+        hardware_policy_(hardware_policy){}
     SdkBootObserver(SdkBootObserver const&)=delete;
     SdkBootObserver& operator=(SdkBootObserver const&)=delete;
     [[nodiscard]] std::optional<BootPartitionObservation> sample(candidate::Tick maximum_duration,

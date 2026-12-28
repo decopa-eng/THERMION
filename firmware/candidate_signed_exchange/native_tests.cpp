@@ -3475,6 +3475,28 @@ void ota_target_binding_tests(){
         check(!matches_update_target(policy,geometry,x,b,t,3),"mismatched boot, transfer, layout or time refuses");
     }
 }
+void boot_hardware_consistency_tests(){
+    using namespace thm::qualification;
+    BootPartitionObservation measured{};
+    BootEvidence evidence{};
+    evidence.security=BootSecurity::verified;
+    evidence.rollback_eligible=true;
+    check(!hardware_consistent(measured,evidence,{}),"missing actual hardware flags deny positive trust");
+    measured.hardware=BootHardwareState{false,true};
+    check(!hardware_consistent(measured,evidence,{}),"flash encryption cannot replace secure boot");
+    measured.hardware=BootHardwareState{true,false};
+    check(hardware_consistent(measured,evidence,{})&&
+          !hardware_consistent(measured,evidence,{true}),"explicit encryption policy; secure boot necessary");
+    measured.hardware=BootHardwareState{true,true};
+    check(hardware_consistent(measured,evidence,{true}),"both hardware prerequisites match explicit policy");
+    for(auto security:{BootSecurity::unknown,BootSecurity::failed}){
+        evidence.security=security;evidence.rollback_eligible=true;
+        check(!hardware_consistent(measured,evidence,{true}),"negative runtime cannot claim rollback eligibility");
+        evidence.rollback_eligible=false;
+        check(hardware_consistent(measured,evidence,{true})&&evidence.security==security,
+              "positive hardware flags never promote independent runtime evidence");
+    }
+}
 void boot_observation_binding_tests(){
     using namespace thm::qualification;
     BootPartitionObservation measured{BootSlot::a,0x10000,0x100000,{},BootValidation::confirmed,12,true,4};
@@ -4169,6 +4191,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_observation_binding_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

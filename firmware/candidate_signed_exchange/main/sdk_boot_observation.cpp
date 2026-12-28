@@ -4,6 +4,8 @@
 #include "esp_ota_ops.h"
 #include "esp_partition.h"
 #include "esp_flash.h"
+#include "esp_secure_boot.h"
+#include "esp_flash_encrypt.h"
 namespace thm::qualification {
 using namespace candidate;
 namespace {
@@ -34,6 +36,10 @@ std::optional<OtaGeometry> geometry(esp_partition_t const* running,BootSlot slot
        configured!=physical)return {};
     return OtaGeometry{configured,region(*a),region(*b),region(*meta)};
 }
+BootHardwareState hardware_state() noexcept {
+    // Read only: never enable either feature or write any eFuse.
+    return {esp_secure_boot_enabled(),esp_flash_encryption_enabled()};
+}
 std::optional<BootValidation> state(esp_partition_t const* p) noexcept {
     esp_ota_img_states_t raw{};
     if(esp_ota_get_state_partition(p,&raw)!=ESP_OK)return {};
@@ -61,13 +67,15 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     else return {}; // factory and extra slots not covered by this contract
     const auto initial_geometry=geometry(running,slot);
     if(!initial_geometry||!matches_ota_layout(layout_,*initial_geometry))return {};
+    const auto hardware=hardware_state();
     const auto initial=state(running);
     if(!initial)return {};
-    BootPartitionObservation m{slot,running->address,running->size,{},*initial,0,false,layout_.id};
+    BootPartitionObservation m{slot,running->address,running->size,{},*initial,0,false,layout_.id,hardware};
     if(esp_partition_get_sha256(running,m.sdk_digest.data())!=ESP_OK||!known_digest(m.sdk_digest))return {};
     m.sdk_rollback_possible=esp_ota_check_rollback_is_possible();
     const auto final=state(running);
-    if(esp_ota_get_running_partition()!=running||final!=initial||geometry(running,slot)!=initial_geometry)return {};
+    if(esp_ota_get_running_partition()!=running||final!=initial||geometry(running,slot)!=initial_geometry||
+       hardware_state()!=hardware)return {};
     const auto after=platform_monotonic_tick();
     if(!after||*after<*before){terminal_=true;return {};}
     last_tick_=after;
@@ -89,12 +97,13 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
             if(!tick||*tick<r.floor){r.clock_failed=true;return {};}
             r.floor=*tick;return tick;
         }};
-    const bool bytes_match=bound&&verify_boot_bytes(*bound,reader,*deadline);
+    const bool bytes_match=bound&&hardware_consistent(m,bound->evidence,hardware_policy_)&&
+        verify_boot_bytes(*bound,reader,*deadline);
     // Recheck the live metadata after the authority and potentially long
     // readback. Exclusive metadata/flash ownership remains a prerequisite.
     const bool stable=esp_ota_get_running_partition()==running&&state(running)==initial&&
        geometry(running,slot)==initial_geometry&&
-       esp_ota_check_rollback_is_possible()==m.sdk_rollback_possible;
+       esp_ota_check_rollback_is_possible()==m.sdk_rollback_possible&&hardware_state()==hardware;
     const auto done=platform_monotonic_tick();
     if(readback.clock_failed||!done||*done<readback.floor){terminal_=true;return {};}
     last_tick_=done;
@@ -114,7 +123,11 @@ bool SdkBootObserver::inspect_target(VerifiedTransfer const& transfer) noexcept 
     // time from the verifier's original tick, not a restamped transfer.
     const auto measured=sample(*deadline-*now,true);
     const auto done=platform_monotonic_tick();
-    return measured&&geometry_&&evidence_&&done&&*done>=measured->observed_at&&*done<*deadline&&
+    if(!done||(last_tick_&&*done<*last_tick_)){
+        terminal_=true;measurement_.reset();geometry_.reset();evidence_.reset();return false;
+    }
+    last_tick_=done;
+    return measured&&geometry_&&evidence_&&*done>=measured->observed_at&&*done<*deadline&&
         matches_update_target(layout_,*geometry_,*measured,*evidence_,transfer,inspection_duration_);
 }
 OtaTargetInspectionPort SdkBootObserver::target_port() & noexcept {
