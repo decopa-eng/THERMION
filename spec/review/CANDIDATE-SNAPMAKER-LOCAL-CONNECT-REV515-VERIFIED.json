@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "revision": 515,
+  "status": "VERIFIED_SCOPED_NATIVE_AND_ISOLATED_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-C",
+  "tested_commit": "f1e272bd1269ec722e14d2d0ab7fcc12b3c8937e",
+  "candidate_receipt": "spec/review/CANDIDATE-SNAPMAKER-LOCAL-CONNECT-REV515.json",
+  "run_id": 52304336063,
+  "conclusion": "success",
+  "native": {
+    "jobs": [
+      {
+        "id": 161758769824,
+        "sanitizers": "OFF",
+        "checks": 4339,
+        "passed": 4339
+      },
+      {
+        "id": 161758770248,
+        "sanitizers": "ON",
+        "checks": 4339,
+        "passed": 4339
+      }
+    ],
+    "combined_checks": 8678,
+    "additional_checks_vs_rev514": 12,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161758770252,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 82,
+    "elf_bytes": 18223216,
+    "elf_sha256": "790befb0943a2a3a9bde5587db87735f1f3bb870e5d06e6187dc1a3074ff2140",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_version": "1.0.22~1",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 19304,
+      ".dram0.data": 14360,
+      ".flash.rodata": 155772,
+      ".flash.text": 880678
+    },
+    "section_delta_vs_rev514": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 292
+    },
+    "printer_layout": {
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "transport_bytes": 48,
+      "previous_transport_bytes": 56,
+      "transport_savings_bytes": 8,
+      "exchange_bytes": 584,
+      "printer_owner_bytes": 1592,
+      "application_bytes": 7072,
+      "runtime_executed": false
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "begin_http_raw_bytes": 480,
+      "step_http_bytes": 496,
+      "begin_path_bytes": 320,
+      "exchange_step_bytes": 368,
+      "call_chain_bound": false
+    }
+  },
+  "continuity_runs": [
+    52304336222,
+    52304336192,
+    52304336183,
+    52304336152
+  ],
+  "review": "Exact native counters, target link, layout and static frame markers inspected. Synthetic token callback mutation and malformed/foreign rejection checks passed in scoped native qualification. Rev514 object layout maintained; no repeat required.",
+  "next_dependency_review": {
+    "sources": [
+      "spec/neutral/BEHAVIORAL-SPECIFICATION.md#AC16",
+      "firmware/network_mock/components/thm_tls/mock_tls_policy.cpp",
+      "WF10-TLS-REV10-RECEIPT.json",
+      "firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp"
+    ],
+    "finding": "Existing TLS policy is synthetic; network identity is a generation, not an IP or peer identity. External credential-bearing transport must not reuse loopback admission as authentication. Prioritize actual cryptographic transport implementation and explicit endpoint/peer binding rather than repeating synthetic TLS policy checks. Legacy plaintext Snapmaker token must remain local synthetic only absent admitted secure transport."
+  },
+  "limitations": [
+    "Local loopback only; no secure external credential sourcing, authentication, actual printer connection or device operation.",
+    "Static ELF sections, object sizes and individual compiler function frames only; not runtime RAM, CPU, whole call-chain stack or a proof of removal of all compiler-generated temporary copies.",
+    "INT-344-B/C remain open; 25/25 prior scoped offline packages unchanged.",
+    "Same-agent technical review; not independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
