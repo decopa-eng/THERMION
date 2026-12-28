@@ -4654,10 +4654,37 @@ void bound_sealed_wifi_writer_tests(){
             check(stale.commit(prior,f.selected,first,ssid,changed,5000000,true)==R::refused&&
                   store.writes==1&&store.record==first,"cannot advance secret before durable profile selection");
             f.profile.saved[11]=2;f.profile.saved[19]=20;
+            // A reboot between profile selection and secret update leaves
+            // the old ciphertext. No previous caller snapshot is required.
+            const auto opens=store.opens;
             BoundSealedWifiWriter update(key_owner.source(),entropy,selected_profile.flash());
-            check(update.commit(prior,f.selected,first,ssid,changed,5000000,true)==R::committed&&
+            check(update.recover(f.selected,ssid,changed,5000000,false)==R::refused&&store.opens==opens,
+                  "recovery requires explicit local approval");
+            store.record.back()^=1;
+            BoundSealedWifiWriter corrupt(key_owner.source(),entropy,selected_profile.flash());
+            check(corrupt.recover(f.selected,ssid,changed,5000000,true)==R::refused&&store.writes==1,
+                  "authenticated predecessor required, corrupted record not overwritten");
+            store.record=first;store.missing=true;
+            BoundSealedWifiWriter missing(key_owner.source(),entropy,selected_profile.flash());
+            check(missing.recover(f.selected,ssid,changed,5000000,true)==R::refused&&store.writes==1,
+                  "missing record cannot become an implicit zero marker");
+            store.missing=false;
+            check(update.recover(f.selected,ssid,changed,5000000,true)==R::committed&&
                   store.writes==2&&store.commits==2&&store.record!=first,
-                  "same hardware key authenticates prior and writes next selected generation");
+                  "explicit recovery authenticates durable predecessor and seals fresh credentials");
+            const auto second=store.record;
+            BoundSealedWifiWriter again(key_owner.source(),entropy,selected_profile.flash());
+            BoundSealedWifiWriter conflict(key_owner.source(),entropy,selected_profile.flash());
+            check(again.recover(f.selected,ssid,changed,5000000,true)==R::committed&&
+                  conflict.recover(f.selected,ssid,password,5000000,true)==R::refused&&
+                  store.writes==2&&store.record==second,
+                  "postcommit recovery idempotent, same-generation credential change refused");
+            f.selected=prior;f.profile.saved[11]=1;f.profile.saved[19]=10;
+            BoundSealedWifiWriter future(key_owner.source(),entropy,selected_profile.flash());
+            check(future.recover(f.selected,ssid,password,5000000,true)==R::refused&&
+                  store.writes==2&&store.record==second,
+                  "future sealed generation cannot overwrite under an older selected profile");
+            f.selected={2,20};f.profile.saved[11]=2;f.profile.saved[19]=20;
             WifiDeviceKey key{};
             const auto source=key_owner.source();const auto now=platform_monotonic_tick();
             StationCredentials out{};

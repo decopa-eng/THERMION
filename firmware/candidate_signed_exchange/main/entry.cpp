@@ -94,7 +94,8 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     if(key_source.resolve(key_source.context,17,{1,2},1000000,denied_key))return 25;
     BoundSealedWifiWriter sealed(key_source,{},selected_profile.flash());
     if(credential.provision(0,{},{},0,false)||
-       sealed.commit({},{1,2},{},{},{},1000000,false)!=SealedWifiCommit::refused)return 25;
+       sealed.commit({},{1,2},{},{},{},1000000,false)!=SealedWifiCommit::refused||
+       sealed.recover({1,2},{},{},1000000,false)!=SealedWifiCommit::refused)return 25;
     SdkStationLifecycle lifecycle(1000000);
     if(lifecycle.prepare(false)||lifecycle.events()||
        lifecycle.request_start(1000000,false,false,false)!=thm::WifiStartPhase::failed||

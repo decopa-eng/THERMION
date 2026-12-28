@@ -25,6 +25,23 @@ static_assert(crypto_aead_xchacha20poly1305_ietf_KEYBYTES==32&&
         for(unsigned i=0;i<8;++i)b[pos++]=static_cast<std::uint8_t>(value>>((7-i)*8));
     return b;
 }
+// Unauthenticated identity hint only; never use as a credential or grant.
+// The writer must still authenticate the complete record before mutation.
+[[nodiscard]] constexpr std::optional<candidate::WifiProfileRecord> sealed_wifi_identity_hint(
+    SealedWifiCredentialBytes const& record,std::uint64_t domain) noexcept {
+    if(!domain)return {};
+    if(std::all_of(record.begin(),record.end(),[](auto b){return b==0;}))
+        return candidate::WifiProfileRecord{};
+    auto get=[&](std::size_t offset) constexpr noexcept {
+        std::uint64_t value{};
+        for(std::size_t i=0;i<8;++i)value=(value<<8)|record[offset+i];
+        return value;
+    };
+    const candidate::WifiProfileRecord profile{get(16),get(24)};
+    const auto header=sealed_wifi_header(domain,profile);
+    if(!profile.generation||!profile.profile||!std::equal(header.begin(),header.end(),record.begin()))return {};
+    return profile;
+}
 [[nodiscard]] inline bool decode_sealed_wifi_credentials(SealedWifiCredentialBytes const& record,
     std::uint64_t domain,candidate::WifiProfileRecord profile,SealedWifiCredentialKey const& key,StationCredentials& output) noexcept {
     sodium_memzero(&output,sizeof(output));

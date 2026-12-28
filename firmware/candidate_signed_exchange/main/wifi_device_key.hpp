@@ -138,13 +138,8 @@ class BoundSealedWifiWriter final {
     const SealedWifiWriteAuthority authority_;
     SealedWifiWriter writer_{};
     bool attempted_{};
-public:
-    BoundSealedWifiWriter(WifiStoredCredentialSource source,EntropyAuthorityPort entropy,
-        SealedWifiWriteAuthority authority) noexcept:source_(source),entropy_(entropy),authority_(authority){}
-    BoundSealedWifiWriter(BoundSealedWifiWriter const&)=delete;
-    BoundSealedWifiWriter& operator=(BoundSealedWifiWriter const&)=delete;
-    [[nodiscard,gnu::noinline]] SealedWifiCommit commit(candidate::WifiProfileRecord prior,
-        candidate::WifiProfileRecord selected,SealedWifiCredentialBytes expected,
+    [[nodiscard,gnu::noinline]] SealedWifiCommit commit_impl(candidate::WifiProfileRecord prior,
+        candidate::WifiProfileRecord selected,std::optional<SealedWifiCredentialBytes> expected,
         std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,
         candidate::NetworkTick duration,bool approval) noexcept {
         using R=SealedWifiCommit;
@@ -168,11 +163,44 @@ public:
         const auto before=platform_monotonic_tick();
         if(!platform_within_deadline(before,*start,*deadline)||
            !source_.resolve(source_.context,source_.domain,selected,*deadline,key))return R::refused;
-        const auto after=platform_monotonic_tick();
+        auto after=platform_monotonic_tick();
         if(!platform_within_deadline(after,*before,*deadline))return R::refused;
-        return writer_.commit_until(source_.domain,prior,selected,expected,key,
+        if(!expected){
+            // Explicit recovery after interruption: take a fresh ciphertext
+            // snapshot, not an old caller receipt. The hint is untrusted
+            // until commit_until authenticates it with the scoped key.
+            expected=read_sealed_wifi_record();
+            if(!expected)return R::refused;
+            const auto hint=sealed_wifi_identity_hint(*expected,source_.domain);
+            if(!hint)return R::refused;
+            prior=*hint;
+            const auto fresh=platform_monotonic_tick();
+            if(!platform_within_deadline(fresh,*after,*deadline))return R::refused;
+            after=fresh;
+        }
+        return writer_.commit_until(source_.domain,prior,selected,*expected,key,
             {input.ssid.data(),input.ssid_size},{input.password.data(),input.password_size},
             entropy_,authority_,*after,*deadline,true);
+    }
+public:
+    BoundSealedWifiWriter(WifiStoredCredentialSource source,EntropyAuthorityPort entropy,
+        SealedWifiWriteAuthority authority) noexcept:source_(source),entropy_(entropy),authority_(authority){}
+    BoundSealedWifiWriter(BoundSealedWifiWriter const&)=delete;
+    BoundSealedWifiWriter& operator=(BoundSealedWifiWriter const&)=delete;
+    [[nodiscard]] SealedWifiCommit commit(candidate::WifiProfileRecord prior,
+        candidate::WifiProfileRecord selected,SealedWifiCredentialBytes expected,
+        std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,
+        candidate::NetworkTick duration,bool approval) noexcept {
+        return commit_impl(prior,selected,expected,ssid,password,duration,approval);
+    }
+    // Explicit maintenance recovery with freshly supplied local credentials.
+    // Never return or reuse a predecessor secret for a radio connection.
+    // Missing/corrupt/future/conflicting records are not repaired or erased.
+    // Identical current record is a no-write success.
+    [[nodiscard]] SealedWifiCommit recover(candidate::WifiProfileRecord selected,
+        std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,
+        candidate::NetworkTick duration,bool approval) noexcept {
+        return commit_impl({},selected,std::nullopt,ssid,password,duration,approval);
     }
 };
 #ifdef ESP_PLATFORM
