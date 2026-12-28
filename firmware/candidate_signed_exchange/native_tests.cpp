@@ -18,6 +18,7 @@
 #include "candidate_application.hpp"
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
+#include "station_trial_driver.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -3185,6 +3186,82 @@ void application_image_inspection_tests(){
     CandidateApplication missing({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
     check(!missing.inspect_update(image,true),"no default trusted key or image policy");
 }
+void station_trial_driver_tests(){
+    using namespace thm::qualification;
+    struct Fixture {
+        std::optional<WifiTrialEvidence> trial{};
+        unsigned preparations{},resolves{},starts{},disconnects{},drains{};
+        bool allowed{true},valid{true},started{true},drained{true};
+        StationCredentialSource credentials() noexcept {
+            return {this,[](void* p,std::uint64_t id,StationCredentials& c) noexcept {
+                auto& f=*static_cast<Fixture*>(p);++f.resolves;
+                if(id!=20)return false;
+                c.ssid[0]='T';c.ssid[1]='H';c.ssid_size=2;
+                c.password_size=f.valid?8U:7U;
+                for(std::size_t i=0;i<c.password_size;++i)c.password[i]='x';
+                return true;
+            }};
+        }
+        StationRadioPort radio() noexcept {
+            return {this,[](void* p,StationCredentials const& c) noexcept {
+                auto& f=*static_cast<Fixture*>(p);++f.starts;
+                return f.started&&c.ssid_size==2&&c.ssid[0]=='T'&&c.password_size==8&&c.password[7]=='x';
+            },[](void* p) noexcept {++static_cast<Fixture*>(p)->disconnects;return true;}};
+        }
+        StationTrialWitness witness() noexcept {
+            return {this,[](void* p,WifiSetupRequest const&) noexcept {
+                auto& f=*static_cast<Fixture*>(p);++f.preparations;return f.allowed;
+            },[](void* p) noexcept{return static_cast<Fixture*>(p)->trial;},
+            [](void* p,WifiSetupRequest const&) noexcept {
+                auto& f=*static_cast<Fixture*>(p);++f.drains;return f.drained;
+            }};
+        }
+    };
+    auto request=[]{
+        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        return WifiSetupRequest{1,1,20,*now+5000000};
+    };
+    {
+        Fixture f;StationTrialDriver driver(f.credentials(),f.radio(),f.witness());
+        const auto port=driver.port();const auto r=request();
+        check(port.stage(port.context,r)&&f.resolves==1&&f.starts==1&&f.preparations==2&&
+              !port.observe(port.context),"station stage requires explicit witness and no inferred IP");
+        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        f.trial=WifiTrialEvidence{r,{2,1},*now};
+        f.trial->request.profile=21;
+        check(!port.observe(port.context)&&!port.finish(port.context,r),"foreign trial refuses");
+        f.trial->request=r;
+        const auto observed=port.observe(port.context);
+        check(observed&&observed->observed_at==*now&&observed->network==NetworkIdentity{2,1},
+              "original attributed trial retained without retiming");
+        check(port.finish(port.context,r)&&!port.observe(port.context)&&
+              !port.stage(port.context,r)&&f.disconnects==0&&f.starts==1,
+              "known finish releases bookkeeping without reconnect");
+    }
+    for(unsigned kind=0;kind<4;++kind){
+        Fixture f;StationTrialDriver driver(f.credentials(),f.radio(),f.witness());
+        const auto port=driver.port();const auto r=request();
+        f.allowed=kind!=0;f.valid=kind!=1;f.started=kind!=2;f.drained=kind!=3;
+        const auto accepted=port.stage(port.context,r);
+        check(accepted==(kind==3)&&f.starts==(kind>=2?1U:0U)&&
+              f.resolves==(kind==0?0U:1U),"denial, invalid secret, partial start and active trial");
+        const auto clean=port.abort(port.context,r);
+        check(clean==(kind!=3)&&f.disconnects==(kind>=2?1U:0U)&&f.drains==(kind>=2?1U:0U)&&
+              !port.abort(port.context,r)&&!port.stage(port.context,r),
+              "one cleanup, no positive quiescence without witness, no retry");
+    }
+    {
+        Fixture f;StationTrialDriver driver(f.credentials(),f.radio(),f.witness());
+        const auto port=driver.port();const auto r=request();
+        check(port.stage(port.context,r),"finish contradiction fixture");
+        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        f.trial=WifiTrialEvidence{r,{2,1},*now};
+        check(port.observe(port.context).has_value(),"exact trial before finish");
+        f.trial->network.address=2;
+        check(!port.finish(port.context,r)&&port.abort(port.context,r)&&f.disconnects==1,
+              "changed final evidence refuses finish and drains exact attempt");
+    }
+}
 void application_nvs_wifi_tests(){
     using namespace thm::qualification;
     using W=WifiSetupResult;
@@ -3583,6 +3660,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_trial_driver_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

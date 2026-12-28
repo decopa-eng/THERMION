@@ -17,6 +17,7 @@
 #include "candidate_application.hpp"
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
+#include "station_trial_driver.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -31,7 +32,10 @@ using namespace thm::qualification;
 #ifdef ESP_PLATFORM
 [[gnu::noinline]] int durable_service_case(NetworkStatusOwner& wifi) noexcept {
     NvsLocalStorage local(17);
-    NvsWifiProfileBackend profile;
+    // No credential source or qualified attempt witness in this fixture.
+    // Construct the real SDK port but never execute a radio operation.
+    StationTrialDriver trial({},sdk_station_radio(),{});
+    NvsWifiProfileBackend profile(trial.port());
     if(profile.open_existing(false))return 25;
     // Approval absent: no namespace access in this non-actuating fixture.
     if(local.open_existing(false))return 25;

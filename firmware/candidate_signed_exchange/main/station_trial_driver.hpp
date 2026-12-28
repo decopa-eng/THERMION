@@ -1,0 +1,70 @@
+#pragma once
+#include "nvs_wifi_profile.hpp"
+#include <array>
+#if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
+namespace thm::qualification {
+// Only a locally resolved personal-network passphrase and SSID. No
+// persistence, text formatting, logging, or copies in transaction state.
+// The source fills this caller-owned temporary and must not retain aliases.
+struct StationCredentials {
+    std::array<std::uint8_t,32> ssid{};
+    std::array<std::uint8_t,64> password{};
+    std::size_t ssid_size{},password_size{};
+};
+struct StationCredentialSource {
+    void* context{};
+    bool (*resolve)(void*,std::uint64_t profile,StationCredentials&) noexcept{};
+};
+// A start can have side effects even when false. Disconnect requests a
+// stop, not proof of quiescence. No automatic reconnect or retries.
+struct StationRadioPort {
+    void* context{};
+    bool (*start)(void*,StationCredentials const&) noexcept{};
+    bool (*disconnect)(void*) noexcept{};
+};
+// Independently supplied exclusive lifecycle/attempt evidence. All
+// callbacks are read-only, serialized, and may not advance the shared
+// NetworkStatusOwner clock. prepare must prove exclusive started STA,
+// RAM storage policy, no association, no pending old producers/events,
+// and no auto-reconnect. observe must attribute the original IP event to
+// the exact request and configured credentials; never infer from raw
+// GOT_IP alone. quiescent requires an actual producer drain fence.
+struct StationTrialWitness {
+    void* context{};
+    bool (*prepare)(void*,candidate::WifiSetupRequest const&) noexcept{};
+    std::optional<candidate::WifiTrialEvidence> (*observe)(void*) noexcept{};
+    bool (*quiescent)(void*,candidate::WifiSetupRequest const&) noexcept{};
+};
+// One attempted trial per lifetime. Borrowed ports outlive this object.
+// The application/transaction owner separately checks live network identity
+// at its captured tick. No credential or network authority is returned here.
+class StationTrialDriver final {
+    const StationCredentialSource credentials_;
+    const StationRadioPort radio_;
+    const StationTrialWitness witness_;
+    std::optional<candidate::WifiSetupRequest> active_{};
+    std::optional<candidate::WifiTrialEvidence> observed_{};
+    candidate::NetworkTick started_at_{};
+    bool attempted_{},radio_attempted_{},started_{},busy_{};
+    [[nodiscard]] bool stage(candidate::WifiSetupRequest const&) noexcept;
+    [[nodiscard]] std::optional<candidate::WifiTrialEvidence> evidence() noexcept;
+    [[nodiscard]] std::optional<candidate::WifiTrialEvidence> observe() noexcept;
+    [[nodiscard]] bool finish(candidate::WifiSetupRequest const&) noexcept;
+    [[nodiscard]] bool abort(candidate::WifiSetupRequest const&) noexcept;
+public:
+    StationTrialDriver(StationCredentialSource credentials,StationRadioPort radio,StationTrialWitness witness) noexcept:
+        credentials_(credentials),radio_(radio),witness_(witness){}
+    ~StationTrialDriver();
+    StationTrialDriver(StationTrialDriver const&)=delete;
+    StationTrialDriver& operator=(StationTrialDriver const&)=delete;
+    [[nodiscard]] WifiTrialDriver port() & noexcept;
+    WifiTrialDriver port() &&=delete;
+};
+#ifdef ESP_PLATFORM
+// Actual SDK calls; exclusive started station and attempt attribution
+// must be established by the separate witness before invocation. Merely
+// constructing this port does not initialize/start/connect the SDK.
+[[nodiscard]] StationRadioPort sdk_station_radio() noexcept;
+#endif
+}
+#endif
