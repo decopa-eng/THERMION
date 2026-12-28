@@ -1265,3 +1265,5 @@ Rev536 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-
 Rev538 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-TRANSPORT-BOUNDARY-REV538.json) complete pre/post shared transport boundary retirement; expand native simultaneous-consumer fixture to first-observer printer and signed transport turns. Exact CI pending; no physical admission.
 
 Rev537 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-SHARED-NETWORK-CONSUMER-RETIREMENT-REV537-VERIFIED.json), exact f8f5e2236a8f88a08f0c5e7b1b16896f54dcefa0, all six workflows SUCCESS; SDK Linux 9/9, native 8754/8754, target 84 units, text +112 B with measured layouts unchanged. Rev538 separately pending. No physical/product/independent admission.
+
+Rev539 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PREUSE-NETWORK-RETIREMENT-REV539.json) fixes pre-use observed committed network loss allowing same-root setup and clearing sticky retirement. Common setup guard and no-reset capture; native direct diagnostic/replaced identity/no durable mutation/healthy control; exact CI pending. INT-344-B/C open.

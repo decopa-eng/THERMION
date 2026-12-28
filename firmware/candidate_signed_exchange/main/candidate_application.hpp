@@ -261,9 +261,10 @@ public:
     [[nodiscard]] bool inspect_update(candidate::SignedImageView image,bool local_approval) noexcept;
     [[nodiscard]] CandidateMaintenanceView maintenance_preflight(candidate::SignedImageView image,bool local_approval) noexcept;
     // Setup is a pre-network-use transaction. Once a printer or service
-    // has been admitted, require a new application lifetime for profile
-    // changes. Testing, canceled or uncertain setup blocks both network
-    // lanes until a new explicitly confirmed setup (uncertainty is terminal).
+    // has been admitted, or a committed network has been observed lost,
+    // require a new application lifetime for profile changes. Testing,
+    // canceled or uncertain setup blocks both network lanes until a new
+    // explicitly confirmed setup (uncertainty and observed loss are terminal).
     [[nodiscard]] candidate::WifiSetupResult begin_wifi_setup(std::uint64_t sequence,
         std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,bool local_approval) noexcept;
     // Local synchronous input only. Caller owns and must wipe original
@@ -291,7 +292,8 @@ public:
     [[nodiscard]] candidate::WifiSetupResult cancel_wifi_setup(std::uint64_t sequence) noexcept;
     [[nodiscard]] candidate::WifiSetupResult wifi_setup_state() const noexcept{return wifi_state_;}
     // Local display can distinguish historical commit from live admission.
-    // Does not export a port or consume the network-use eligibility.
+    // A healthy observation does not export a port or consume setup
+    // eligibility; observed loss is terminal even before first use.
     [[nodiscard]] WifiConnectionState wifi_connection_state() noexcept;
     // Explicit local storage inspection only. Never releases a key,
     // decrypts, changes storage or starts radio. Matching header is NOT

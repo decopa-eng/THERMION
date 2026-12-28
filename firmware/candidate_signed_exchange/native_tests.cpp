@@ -5496,12 +5496,40 @@ void application_wifi_setup_tests(){
         check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"committed identity fixture");
         f.trial_ready=true;
         check(app.confirm_wifi_setup(1,true)==R::committed,"exact trial committed");
-        if(lost)f.network_missing=true;
-        else f.id={3,1};
-        check(!app.select_printer(ports.network,config),"new link or unavailable evidence cannot reuse approval");
+        check(app.wifi_connection_state()==WifiConnectionState::admitted,
+              "healthy diagnostic observation before first network use");
+        if(lost){
+            f.network_missing=true;
+            check(app.wifi_connection_state()==WifiConnectionState::retired,
+                  "pre-use diagnostic observes missing network");
+        }else{
+            f.id={3,1};
+            check(!app.select_printer(ports.network,config),
+                  "pre-use printer selection observes replaced link");
+        }
         f.id={2,1};f.network_missing=false;
-        check(!app.select_printer(ports.network,config)&&app.wifi_setup_state()==R::committed,
-              "observed admission loss sticky; durable profile remains committed");
+        check(app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&
+              app.wifi_setup_state()==R::committed&&f.starts==1&&f.commits==1&&
+              f.aborts==0&&f.record==WifiProfileRecord{2,20},
+              "observed loss before first use cannot reopen setup or mutate durable profile");
+        check(!app.select_printer(ports.network,config)&&!app.wifi_network_port().context&&
+              app.wifi_connection_state()==WifiConnectionState::retired&&
+              !app.prepare_network_recovery(false)&&app.prepare_network_recovery(true)&&
+              app.wifi_connection_state()==WifiConnectionState::closed,
+              "pre-use loss remains sticky and permits explicit retirement only");
+    }
+    {
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,
+              "healthy pre-use setup fixture");
+        f.trial_ready=true;
+        check(app.confirm_wifi_setup(1,true)==R::committed&&
+              app.wifi_connection_state()==WifiConnectionState::admitted&&
+              app.begin_wifi_setup(2,2,30,5000000,true)==R::testing&&
+              f.starts==2&&app.cancel_wifi_setup(2)==R::canceled&&
+              f.record==WifiProfileRecord{2,20},
+              "healthy pre-use observation preserves explicit setup eligibility");
     }
     {
         Fixture f;auto ports=f.ports();

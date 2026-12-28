@@ -567,12 +567,13 @@ void CandidateApplication::capture_wifi(WifiSetupResult result) noexcept {
     // transaction or a prior uncertain disposition.
     if(result==WifiSetupResult::refused)return;
     wifi_state_=result;
-    if(result==WifiSetupResult::committed)wifi_network_retired_=false;
+    // Observed committed-network loss is boot-lifetime sticky; no
+    // transaction result may reset that admission barrier.
     if(result!=WifiSetupResult::testing)wifi_sequence_=0;
 }
 bool CandidateApplication::wifi_setup_allowed(bool approval) const noexcept {
     using R=WifiSetupResult;
-    return !busy_&&!closed_&&approval&&wifi_configured_&&!network_used_&&
+    return !busy_&&!closed_&&approval&&wifi_configured_&&!network_used_&&!wifi_network_retired_&&
         wifi_state_!=R::testing&&wifi_state_!=R::unknown&&!service_.running()&&
         modes_.view().stop_asserted()&&wifi_network_.context&&wifi_network_.read;
 }
