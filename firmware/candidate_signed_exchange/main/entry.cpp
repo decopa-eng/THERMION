@@ -110,15 +110,31 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
        binding.begin_shutdown(1,1000000,false,false)!=thm::WifiTeardownPhase::failed||
        lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
        binding.bind_existing({},true))return 26;
-    binding.close();
-    // A fully configured trust port is a construction input, not radio
-    // admission. No prepared SDK lifecycle exists in this link fixture.
+    binding.close();return 0;
+}
+[[gnu::noinline]] int station_trust_case(bool partial) noexcept {
+    // Independent non-inlined frame: never reserve two application roots
+    // concurrently in the isolated target link fixture.
+    SdkStationLifecycle lifecycle(1000000);
     LanTlsTrustOwner trust;
     SdkStationApplicationConfig with_trust{};
+    with_trust.status_age=1000000;
+    with_trust.diagnostic_session=1;
+    with_trust.approval={&trust,[](void*,WifiSetupAction,WifiSetupRequest const&,NetworkTick) noexcept {
+        return false;
+    }};
+    with_trust.maximum_setup_duration=1000000;
+    with_trust.maximum_trial_age=1000000;
     with_trust.printer_tls_trust=trust.port();
+    if(partial)with_trust.printer_tls_trust.finish=nullptr;
+    // Other mandatory configuration fields are valid, so a partial port
+    // is refused by its own guard. A complete port cannot admit an
+    // unprepared lifecycle. Neither path calls a physical radio operation.
     SdkStationApplication unadmitted(lifecycle);
     if(unadmitted.bind_existing(with_trust,true)||unadmitted.application()||
-       unadmitted.network().context)return 26;
+       unadmitted.network().context||
+       lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
+       unadmitted.bind_existing(with_trust,true))return 26;
     unadmitted.close();return 0;
 }
 [[gnu::noinline]] int durable_service_case() noexcept {
@@ -379,6 +395,8 @@ int exchange_fixture() noexcept {
 #ifdef ESP_PLATFORM
     if(auto result=sdk_tls_case();result!=0)return result;
     if(auto result=station_application_case();result!=0)return result;
+    if(auto result=station_trust_case(false);result!=0)return result;
+    if(auto result=station_trust_case(true);result!=0)return result;
     if(auto result=durable_service_case();result!=0)return result;
 #endif
     if(auto result=raw_exchange_cases(wifi,store,modes);result!=0)return result;

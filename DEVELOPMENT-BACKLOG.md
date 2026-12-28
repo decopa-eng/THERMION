@@ -1249,3 +1249,7 @@ Rev533 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-
 Rev533 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-RECOVERY-BOUNDARY-REV533-VERIFIED.json) exact native 8730/8730, SDK Linux 9/9 including two root recovery markers, target 84 units, six workflows SUCCESS. Static text +716 B; measured other sections/layout unchanged. Actual radio recovery open.
 
 Rev534 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-SHUTDOWN-DEADLINE-REV534.json) preserve original absolute shutdown deadline across retirement; exact CI pending; no actual radio runtime or physical admission.
+
+Rev534 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-STATION-SHUTDOWN-DEADLINE-REV534-VERIFIED.json), exact 35bf0129a3e9a1a2de923cfa3027059ca8e922f4, SDK Linux 9/9, native 8730/8730, target 84 units, six workflows SUCCESS. Source-reviewed absolute shutdown deadline, compile/link only for actual station. Measured 19120 B fixture frame follow-up; no physical/product/independent admission.
+
+Rev535 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-FIXTURE-STACK-REV535.json) separate non-inlined station trust fixture, no concurrent root allocation, valid earlier guard fields and partial trust refusal. Exact target link/frame evidence pending; no production change or physical execution.
