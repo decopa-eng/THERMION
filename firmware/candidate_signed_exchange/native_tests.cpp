@@ -5309,9 +5309,16 @@ void application_wifi_setup_tests(){
               f.network_reads==disabled_reads,"disabled dashboard does not query network");
         check(app.update_preferences({2,{true,1},true}).status==thm::ConfigStatus::committed,
               "enable dashboard using existing preference transaction");
+        TcpPair pair;const int fd=pair.client;pair.client=-1;
+        OwnedStream pending(fd);
+        check(app.select_printer(ports.network,config)&&app.begin_printer({2,1},1,5000000)&&
+              app.begin_printer_http(std::move(pending),{L::http,{2,1},1,1},1000000)&&
+              app.step_printer_http()==PrinterHttpProgress::pending,
+              "dashboard pending printer stream fixture");
         f.network_missing=true;
-        check(app.local_dashboard().wifi==WifiConnectionState::retired&&app.wifi_setup_state()==R::committed,
-              "live dashboard distinguishes lost link from durable commit");
+        check(app.local_dashboard().wifi==WifiConnectionState::retired&&app.wifi_setup_state()==R::committed&&
+              closed_fd(fd),
+              "first dashboard loss observation closes pending stream, retains durable commit");
         f.network_missing=false;
         check(app.local_dashboard().wifi==WifiConnectionState::retired,
               "dashboard never revives retired connection");
@@ -5337,6 +5344,30 @@ void application_wifi_setup_tests(){
         check(!app.begin_printer({2,1},3,5000000)&&
               app.local_stop()==thm::LocalStopStatus::delivered_mock,
               "retired gate cannot revive, local STOP independent");
+    }
+    for(bool export_observer:{false,true}){
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"root network observer fixture");
+        f.trial_ready=true;
+        check(app.confirm_wifi_setup(1,true)==R::committed&&app.select_printer(ports.network,config)&&
+              app.begin_printer({2,1},1,5000000),"root observer exact printer admission");
+        TcpPair pair;const int fd=pair.client;pair.client=-1;
+        OwnedStream pending(fd);
+        check(app.begin_printer_http(std::move(pending),{L::http,{2,1},1,1},1000000)&&
+              app.step_printer_http()==PrinterHttpProgress::pending,"root observer pending socket");
+        // A healthy direct observation must not consume the pending stream.
+        const bool healthy=export_observer?app.wifi_network_port().context!=nullptr:
+            app.wifi_connection_state()==WifiConnectionState::admitted;
+        check(healthy&&!closed_fd(fd),"healthy root observation preserves owned socket");
+        f.id={3,1};
+        const bool retired=export_observer?!app.wifi_network_port().context:
+            app.wifi_connection_state()==WifiConnectionState::retired;
+        check(retired&&closed_fd(fd),"first root observation closes pending socket on identity replacement");
+        f.id={2,1};
+        check(app.step_printer_http()==PrinterHttpProgress::refused&&!app.printer_view().network&&
+              app.wifi_setup_state()==R::committed&&!app.thermal().heater.applied(),
+              "root retirement sticky, no replay or thermal grant");
     }
     for(bool cleanup:{true,false}){
         Fixture f;auto ports=f.ports();

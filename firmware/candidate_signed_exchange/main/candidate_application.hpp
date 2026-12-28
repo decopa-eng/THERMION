@@ -125,6 +125,7 @@ class CandidateApplication final {
     [[nodiscard]] bool network_allowed() const noexcept;
     [[nodiscard]] bool network_source_allowed(candidate::NetworkStatusPort) noexcept;
     [[nodiscard]] std::optional<candidate::NetworkStatus> confirmed_network(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] std::optional<candidate::NetworkStatus> observe_confirmed_network() noexcept;
     [[nodiscard]] candidate::NetworkStatusPort admitted_network(candidate::NetworkStatusPort) noexcept;
     void capture_wifi(candidate::WifiSetupResult) noexcept;
     [[nodiscard]] bool wifi_setup_allowed(bool) const noexcept;

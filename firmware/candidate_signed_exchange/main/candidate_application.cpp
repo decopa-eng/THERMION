@@ -277,6 +277,14 @@ std::optional<NetworkStatus> CandidateApplication::confirmed_network(std::option
     }
     return live;
 }
+std::optional<NetworkStatus> CandidateApplication::observe_confirmed_network() noexcept {
+    // Root-only observation under the serialized Busy guard. Never cancel
+    // from confirmed_network(): a borrowed network callback may be running
+    // inside the very printer owner whose transport would be destroyed.
+    const auto live=confirmed_network(platform_monotonic_tick());
+    if(!live)printer_.cancel_http();
+    return live;
+}
 bool CandidateApplication::network_source_allowed(NetworkStatusPort network) noexcept {
     if(!network_allowed())return false;
     if(wifi_state_!=WifiSetupResult::committed)return true;
@@ -309,7 +317,7 @@ WifiConnectionState CandidateApplication::wifi_connection_raw() noexcept {
     case WifiSetupResult::canceled:return S::canceled;
     case WifiSetupResult::unknown:return S::uncertain;
     case WifiSetupResult::committed:
-        return confirmed_network(platform_monotonic_tick())?S::admitted:S::retired;
+        return observe_confirmed_network()?S::admitted:S::retired;
     default:return S::idle;
     }
 }
@@ -335,7 +343,7 @@ WifiRestoreRecordState CandidateApplication::inspect_wifi_restore(bool approval)
 NetworkStatusPort CandidateApplication::wifi_network_port() noexcept {
     if(busy_||closed_||!wifi_configured_||wifi_state_!=WifiSetupResult::committed)return {};
     Busy busy(busy_);
-    if(!confirmed_network(platform_monotonic_tick()))return {};
+    if(!observe_confirmed_network())return {};
     // An exported borrower may retain the port until this root closes.
     // No profile transaction may silently rebind that old borrower.
     network_used_=true;

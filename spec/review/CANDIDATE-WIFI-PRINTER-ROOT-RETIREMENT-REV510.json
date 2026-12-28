@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "revision": 510,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "7ccbde6be414cbf4efad8c1312acd3cfdbee47b8",
+  "previous_ci": {
+    "run_id": 52267233736,
+    "conclusion": "success",
+    "native_checks": 8576,
+    "first_party_units": 82,
+    "continuity_runs": [
+      52297157236,
+      52297157093,
+      52297157052,
+      52297157040
+    ]
+  },
+  "finding": "Rev509 closes a pending printer stream when the printer owner observes loss, but root Wi-Fi status/dashboard or exported-port retrieval could observe and latch loss first without draining that stream.",
+  "change": "Use a root-only observation helper under the existing serialized Busy guard to cancel a pending printer HTTP exchange after confirmed-network loss. Do not destroy the owner inside the borrowed network callback; healthy observations preserve the socket. No new network query, timer, physical action or control authority.",
+  "tests": "Extend existing configured Wi-Fi dashboard fixture and two direct root observation cases (status and exported-port retrieval). Check immediate descriptor closure before transport step, healthy socket preservation, durable profile unchanged and sticky refusal on return of old identity. Exact existing native ON/OFF and isolated target workflow; no manual duplicate.",
+  "limitations": [
+    "Borrowed port callbacks remain non-destructive and consumers retire on their next observation. This change concerns direct root Wi-Fi diagnostic/export observations, not asynchronous cancellation, external transport or service-wide scheduling.",
+    "No actual hardware execution, external printer authentication or product acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
