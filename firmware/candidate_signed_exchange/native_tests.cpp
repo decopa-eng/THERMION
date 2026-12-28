@@ -3186,6 +3186,46 @@ void application_image_inspection_tests(){
     CandidateApplication missing({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
     check(!missing.inspect_update(image,true),"no default trusted key or image policy");
 }
+void station_credential_slot_tests(){
+    using namespace thm::qualification;
+    constexpr std::array<std::uint8_t,2> ssid{'T','H'};
+    constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
+    auto empty=[](StationCredentials const& value){
+        return !value.ssid_size&&!value.password_size&&
+            std::all_of(value.ssid.begin(),value.ssid.end(),[](auto b){return b==0;})&&
+            std::all_of(value.password.begin(),value.password.end(),[](auto b){return b==0;});
+    };
+    {
+        StationCredentialSlot slot;const auto port=slot.port();StationCredentials out{};
+        check(!port.resolve(port.context,20,out)&&empty(out)&&
+              !slot.provision(20,ssid,password,1000000,false)&&
+              slot.provision(20,ssid,password,1000000,true)&&
+              !slot.provision(21,ssid,password,1000000,true),
+              "one locally approved volatile credential; no implicit default or replacement");
+        out.password.fill('z');
+        check(!port.resolve(port.context,21,out)&&empty(out),
+              "foreign profile cannot read or retain output bytes");
+        check(port.resolve(port.context,20,out)&&out.ssid_size==ssid.size()&&
+              out.password_size==password.size()&&std::equal(ssid.begin(),ssid.end(),out.ssid.begin())&&
+              std::equal(password.begin(),password.end(),out.password.begin()),
+              "exact one-time credential transfer");
+        check(!port.resolve(port.context,20,out)&&empty(out)&&
+              !slot.provision(20,ssid,password,1000000,true),
+              "consumed credential cannot be replayed or renewed");
+    }
+    for(unsigned kind=0;kind<4;++kind){
+        StationCredentialSlot slot;const auto port=slot.port();StationCredentials out{};
+        auto invalid=password;invalid[2]=0;
+        const bool accepted=kind==0?slot.provision(0,ssid,password,1000000,true):
+            kind==1?slot.provision(20,ssid,password,60000001,true):
+            kind==2?slot.provision(20,ssid,invalid,1000000,true):
+                    slot.provision(20,ssid,password,1000000,true);
+        if(kind==3)slot.close();
+        check(accepted==(kind==3)&&!port.resolve(port.context,20,out)&&empty(out)&&
+              !slot.provision(20,ssid,password,1000000,true),
+              "invalid identity/duration/secret or close leaves terminal unavailable source");
+    }
+}
 void station_trial_driver_tests(){
     using namespace thm::qualification;
     struct Fixture {
@@ -3222,9 +3262,13 @@ void station_trial_driver_tests(){
         return WifiSetupRequest{1,1,20,*now+5000000};
     };
     {
-        Fixture f;StationTrialDriver driver(f.credentials(),f.radio(),f.witness());
+        Fixture f;StationCredentialSlot slot;
+        constexpr std::array<std::uint8_t,2> ssid{'T','H'};
+        constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
+        check(slot.provision(20,ssid,password,5000000,true),"explicit local credential input");
+        StationTrialDriver driver(slot.port(),f.radio(),f.witness());
         const auto port=driver.port();const auto r=request();
-        check(port.stage(port.context,r)&&f.resolves==1&&f.starts==1&&f.preparations==2&&
+        check(port.stage(port.context,r)&&f.resolves==0&&f.starts==1&&f.preparations==2&&
               !port.observe(port.context),"station stage requires explicit witness and no inferred IP");
         const auto now=platform_monotonic_tick();if(!now)std::abort();
         f.trial=WifiTrialEvidence{r,{2,1},*now};
@@ -3660,6 +3704,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_trial_driver_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

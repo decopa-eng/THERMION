@@ -34,7 +34,9 @@ using namespace thm::qualification;
     NvsLocalStorage local(17);
     // No credential source or qualified attempt witness in this fixture.
     // Construct the real SDK port but never execute a radio operation.
-    StationTrialDriver trial({},sdk_station_radio(),{});
+    StationCredentialSlot credential;
+    if(credential.provision(0,{},{},0,false))return 25;
+    StationTrialDriver trial(credential.port(),sdk_station_radio(),{});
     NvsWifiProfileBackend profile(trial.port());
     if(profile.open_existing(false))return 25;
     // Approval absent: no namespace access in this non-actuating fixture.

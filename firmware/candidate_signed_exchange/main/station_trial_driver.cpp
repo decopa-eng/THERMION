@@ -24,6 +24,39 @@ bool valid_credentials(StationCredentials const& c) noexcept {
     return true;
 }
 }
+StationCredentialSlot::~StationCredentialSlot(){close();}
+void StationCredentialSlot::close() noexcept {
+    attempted_=true;ready_=false;profile_=0;expiry_=created_=0;
+    sodium_memzero(&secret_,sizeof(secret_));
+}
+bool StationCredentialSlot::provision(std::uint64_t profile,std::span<std::uint8_t const> ssid,
+    std::span<std::uint8_t const> password,NetworkTick duration,bool local_approval) noexcept {
+    if(attempted_||!local_approval)return false;
+    attempted_=true;
+    if(!profile||ssid.empty()||ssid.size()>secret_.ssid.size()||
+       password.size()<8||password.size()>63||!duration||duration>60000000)return false;
+    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
+    if(!deadline)return false;
+    std::copy(ssid.begin(),ssid.end(),secret_.ssid.begin());
+    std::copy(password.begin(),password.end(),secret_.password.begin());
+    secret_.ssid_size=ssid.size();secret_.password_size=password.size();
+    if(!valid_credentials(secret_)){close();return false;}
+    profile_=profile;created_=*now;expiry_=*deadline;ready_=true;return true;
+}
+bool StationCredentialSlot::resolve(std::uint64_t profile,StationCredentials& output) noexcept {
+    sodium_memzero(&output,sizeof(output));
+    if(!ready_)return false;
+    const auto now=platform_monotonic_tick();
+    if(!now||*now<created_||*now>=expiry_){close();return false;}
+    if(profile!=profile_)return false;
+    output=secret_;
+    close();return true;
+}
+StationCredentialSource StationCredentialSlot::port() & noexcept {
+    return {this,[](void* p,std::uint64_t profile,StationCredentials& output) noexcept{
+        return static_cast<StationCredentialSlot*>(p)->resolve(profile,output);
+    }};
+}
 StationTrialDriver::~StationTrialDriver(){if(active_)(void)abort(*active_);}
 bool StationTrialDriver::stage(WifiSetupRequest const& request) noexcept {
     if(busy_||attempted_||!request.sequence||!request.expected_generation||!request.profile)return false;

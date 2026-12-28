@@ -1,6 +1,7 @@
 #pragma once
 #include "nvs_wifi_profile.hpp"
 #include <array>
+#include <span>
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 // Only a locally resolved personal-network passphrase and SSID. No
@@ -14,6 +15,29 @@ struct StationCredentials {
 struct StationCredentialSource {
     void* context{};
     bool (*resolve)(void*,std::uint64_t profile,StationCredentials&) noexcept{};
+};
+// Explicit local, one-use, volatile credential input. No persistence,
+// default secret, automatic retrieval, or network ingress. The caller
+// must wipe its own input buffers. One serialized owner; the borrowed
+// port cannot outlive this object. Expiry is checked on access, not by
+// a background timer; close/destruction also wipes the retained bytes.
+class StationCredentialSlot final {
+    StationCredentials secret_{};
+    std::uint64_t profile_{};
+    candidate::NetworkTick expiry_{},created_{};
+    bool attempted_{},ready_{};
+    [[nodiscard]] bool resolve(std::uint64_t,StationCredentials&) noexcept;
+public:
+    StationCredentialSlot() noexcept=default;
+    ~StationCredentialSlot();
+    StationCredentialSlot(StationCredentialSlot const&)=delete;
+    StationCredentialSlot& operator=(StationCredentialSlot const&)=delete;
+    // Maximum 60 seconds in platform microseconds; no automatic renewal.
+    [[nodiscard]] bool provision(std::uint64_t profile,std::span<std::uint8_t const> ssid,
+        std::span<std::uint8_t const> password,candidate::NetworkTick duration,bool local_approval) noexcept;
+    [[nodiscard]] StationCredentialSource port() & noexcept;
+    StationCredentialSource port() &&=delete;
+    void close() noexcept;
 };
 // A start can have side effects even when false. Disconnect requests a
 // stop, not proof of quiescence. No automatic reconnect or retries.
