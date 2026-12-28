@@ -5,10 +5,12 @@ SdkStationApplication::~SdkStationApplication(){close();}
 bool SdkStationApplication::bind_existing(SdkStationApplicationConfig const& config,bool approval) noexcept {
     if(attempted_||closed_||!approval)return false;
     attempted_=true;
-    auto* events=lifecycle_.ready_events();
-    if(!events||!config.status_age||!config.diagnostic_session||!config.approval.context||
+    if(!config.status_age||!config.diagnostic_session||!config.approval.context||
        !config.approval.check||!config.maximum_setup_duration||!config.maximum_trial_age||
        config.maximum_trial_age>config.maximum_setup_duration){close();return false;}
+    auto* events=lifecycle_.claim_application();
+    if(!events){close();return false;}
+    owns_lifecycle_=true;
     // Both ports originate from the exact same collector; no caller can
     // substitute an independently timestamped or synthetic network source.
     witness_.emplace(*events,lifecycle_.witness());
@@ -25,7 +27,9 @@ CandidateApplication* SdkStationApplication::application() noexcept {
 }
 candidate::NetworkStatusPort SdkStationApplication::network() noexcept {
     auto* events=lifecycle_.events();
-    return application()&&events?events->port():candidate::NetworkStatusPort{};
+    auto* app=application();
+    return app&&events&&app->wifi_setup_state()==candidate::WifiSetupResult::committed?
+        events->port():candidate::NetworkStatusPort{};
 }
 void SdkStationApplication::close() noexcept {
     if(closed_)return;
@@ -33,11 +37,12 @@ void SdkStationApplication::close() noexcept {
     if(app_)app_->close();
     if(profile_)profile_->close();
     credentials_.close();
-    lifecycle_.retire();
+    if(owns_lifecycle_)lifecycle_.retire();
 }
 thm::WifiTeardownPhase SdkStationApplication::begin_shutdown(std::uint64_t attempt,
     candidate::NetworkTick duration,bool exclusive,bool consumers_retired) noexcept {
     close();
+    if(!owns_lifecycle_)return thm::WifiTeardownPhase::failed;
     return lifecycle_.begin_teardown(attempt,duration,exclusive,consumers_retired);
 }
 }

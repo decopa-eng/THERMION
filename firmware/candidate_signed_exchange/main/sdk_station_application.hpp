@@ -26,7 +26,7 @@ class SdkStationApplication final {
     std::optional<StationTrialDriver> trial_{};
     std::optional<NvsWifiProfileBackend> profile_{};
     std::optional<CandidateApplication> app_{};
-    bool attempted_{},closed_{};
+    bool attempted_{},closed_{},owns_lifecycle_{};
 public:
     explicit SdkStationApplication(SdkStationLifecycle& lifecycle) noexcept:lifecycle_(lifecycle){}
     SdkStationApplication(SdkStationApplication const&)=delete;
@@ -34,6 +34,8 @@ public:
     ~SdkStationApplication();
     [[nodiscard]] bool bind_existing(SdkStationApplicationConfig const&,bool local_approval) noexcept;
     [[nodiscard]] CandidateApplication* application() noexcept;
+    // The exact source to pass to the root's start/select APIs, available
+    // only after a committed setup. This is not a separate admission lease.
     [[nodiscard]] candidate::NetworkStatusPort network() noexcept;
     // Close root before NVS and retire publication; no implicit SDK stop.
     void close() noexcept;

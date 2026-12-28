@@ -46,6 +46,12 @@ Phase SdkStationLifecycle::poll_start() noexcept {
     admitted_=phase==Phase::start_observed;
     return phase;
 }
+SdkStationEvents* SdkStationLifecycle::claim_application() noexcept {
+    if(application_claimed_)return nullptr;
+    auto* events=ready_events();
+    if(!events)return nullptr;
+    application_claimed_=true;return events;
+}
 SdkStationEvents* SdkStationLifecycle::ready_events() noexcept {
     return !retired_&&admitted_&&events_&&events_->attached()&&
         events_->start_evidence()==StationStartEvidence::observed?&*events_:nullptr;

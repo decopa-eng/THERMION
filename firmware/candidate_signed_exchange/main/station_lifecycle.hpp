@@ -14,7 +14,9 @@ namespace thm::qualification {
 // No destruction after registration, no automatic reinitialization,
 // reconnect or deinit. Keep in boot-lifetime storage even on partial
 // failure or historical teardown completion; never infer safe destruction.
+class SdkStationApplication;
 class SdkStationLifecycle final {
+    friend class SdkStationApplication;
     thm::SdkWifiBootPreparation boot_{};
     thm::SdkWifiStartProbe start_{};
     std::optional<SdkStationEvents> events_{};
@@ -22,7 +24,9 @@ class SdkStationLifecycle final {
     thm::SdkWifiDrainProbe drain_{};
     thm::WifiTeardown teardown_{};
     candidate::NetworkTick const max_age_;
-    bool attempted_{},admitted_{},retired_{};
+    bool attempted_{},admitted_{},retired_{},application_claimed_{};
+    // A claim is consumed for the boot lifetime, even on failed binding.
+    [[nodiscard]] SdkStationEvents* claim_application() noexcept;
     [[nodiscard]] bool trial_ready(candidate::WifiSetupRequest const&) noexcept;
     struct TeardownOps {
         SdkStationLifecycle& self;

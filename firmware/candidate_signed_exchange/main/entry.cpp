@@ -38,6 +38,7 @@ using namespace thm::qualification;
     if(binding.bind_existing({},false)||binding.application()||binding.network().context||
        binding.bind_existing({},true)||binding.application()||binding.network().context||
        binding.begin_shutdown(1,1000000,false,false)!=thm::WifiTeardownPhase::failed||
+       lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
        binding.bind_existing({},true))return 26;
     binding.close();return 0;
 }
