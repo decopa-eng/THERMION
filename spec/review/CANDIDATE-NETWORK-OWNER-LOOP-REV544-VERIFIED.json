@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "revision": 544,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "aa2c0fc0ced3ad68125ccd5d67cde76c882cabec",
+  "candidate_receipt": "spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52370209542,
+    "job_id": 161984135861,
+    "exact_checkout_verified": true,
+    "checks": "9/9",
+    "markers": [
+      "THERMION_TLS_NETWORK_SCHEDULED_LOOP PASS (query and moon)"
+    ],
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "native": {
+    "run_id": 52370209517,
+    "jobs": [
+      {
+        "id": 161984135446,
+        "sanitizers": "ON",
+        "checks": 4428,
+        "passed": 4428
+      },
+      {
+        "id": 161984135928,
+        "sanitizers": "OFF",
+        "checks": 4428,
+        "passed": 4428
+      }
+    ],
+    "combined_checks": 8856,
+    "delta_per_profile": 5,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161984135924,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19685816,
+    "elf_sha256": "bf8a8bdeba65095cc8fc576bc963e8ff71b9ee7fef1c087ac27faa239a125e94",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170332,
+      ".flash.text": 979348,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev543": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 948,
+      ".iram0.text": 0
+    },
+    "entry_fixture_max_frame_bytes": 12032,
+    "station_application_case_frame_bytes": 11744,
+    "root_object_bytes": 7584,
+    "tls_owner_bytes": 864,
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52370209556,
+      52370209591,
+      52370209569,
+      52370209711,
+      52370209542,
+      52370209517
+    ]
+  },
+  "review": "Native early dispatch, explicit wake and idle/retired wait; SDK Linux query and Moonraker scheduled-loop markers. Target link verified, Flash text +948 B and station fixture frame +192 B; root and maximum fixture frame unchanged.",
+  "limitations": [
+    "Linux harness supplies wait; no actual device event source, FreeRTOS task notification, production event wiring, clock-failure injection or complete selected firmware build. No device CPU/Wi-Fi or physical acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

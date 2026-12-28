@@ -95,20 +95,14 @@
     ]
   },
   "next": {
-    "stage": "WF-04",
+    "stage": "WF-15",
     "parallel": [
-      "WF-05 qualified evidence only in separately authorized context",
-      "WF-23 concrete selected path only",
-      "WF-06 isolated host sensor slice under staged original development; no target sensor binding",
-      "WF-07 isolated inhibit-only host observer; no permit or backend",
-      "WF-08 isolated synthetic local intent owner; no physical mode binding",
-      "WF-09 bounded host configuration under WF-04 staged original development",
-      "WF-13 bounded host diagnostics under staged original development",
-      "WF-14 bounded offline chain verified; real providers/physical gates open",
-      "WF-11 isolated provider-neutral advisory observation fixture; no actual provider or output authority"
+      "WF-10",
+      "WF-11"
     ],
-    "priority": "See active_software_first: complete isolated target link and original non-actuating integration before feasible device/field qualification.",
-    "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker."
+    "priority": "Integrate explicit owner event/STOP wake and selected non-actuating runtime and presentation into a single build profile; use exact Rev544 evidence and only applicable tests.",
+    "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
+    "source": "active_software_first.current_execution"
   },
   "authority": {
     "independent_review": false,
@@ -162,7 +156,7 @@
   "historical_receipts": [
     "DEVELOPMENT-WORKFLOW-RECEIPT.json"
   ],
-  "note": "Live HEAD and actual receipts take precedence. active_software_first is the current THM-POL-002 execution overlay; prior WF snapshots are historical. This is an index, not an authorization or new product evidence.",
+  "note": "Live execution: next and active_software_first.current_execution. Original as_of_input, historical_next, WF snapshots and historical integration receipts are historical evidence only. This index does not authorize product, physical or release acceptance.",
   "documentation_verification": {
     "receipt": "DOCUMENTATION-RECEIPT.json",
     "status": "SUCCESS",
@@ -85379,215 +85373,68 @@
       "closed": 25,
       "remaining": 0
     },
-    "assertions_per_profile": 6851,
-    "ctest_per_profile": 21,
-    "source_pins": 133,
     "historical_formal_independent_pending": 249,
     "historical_partial_evidence_gaps": 41,
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "candidate_target_integration": {
-      "receipt": "spec/review/CANDIDATE-TARGET-LINK-REV344-VERIFIED.json",
-      "commit": "1cd9cfccc536479ba5bd59137c09bf465702a27b",
-      "run_id": 52057123605,
-      "native_verified": true,
-      "target_verified": true,
-      "first_party_units": 11,
-      "sdk": "ESP-IDF 6.1.1",
-      "libc": "Picolibc",
-      "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
-    },
-    "next": "Verify Rev544 scheduled network owner loop; complete selected non-actuating integrated runtime and presentation/build before physical qualification. See current_execution.",
-    "scope": "Current execution overlay; legacy WF snapshots retained as historical. No deployment, physical operation or full product admission.",
-    "api_target_integration": {
-      "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
-      "commit": "ef6364c7e4f654a30ffe0734af1678eaf067ff3d",
-      "run_id": 52057899086,
-      "verified": true,
-      "scope": "API_PREAUTH_SOCKET_AND_SNAPMAKER_QUERY_LINK_ONLY",
-      "native_receipt": "spec/review/CANDIDATE-API-TARGET-REV345-NATIVE-VERIFIED.json",
-      "native_verified": true,
-      "native_checks": 344,
-      "target_verified": true,
-      "first_party_units": 11
-    },
-    "signed_socket_integration": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346-NATIVE-VERIFIED.json",
-      "commit": "179fae08dbbc511e8c1aa57c32ca3eef4b885a44",
-      "run_id": 52058384199,
-      "verified": true,
-      "native_checks": 14882,
-      "ctest_per_profile": 22
-    },
-    "crypto_probe": {
-      "receipt": "spec/review/PSA-ED25519-PROBE-REV346-VERIFIED.json",
-      "commit": "f388d0e65c4be428605ed8f098a441b8edb0e30b",
-      "run_id": 52058502181,
-      "verified": true,
-      "scope": "API_LINK_AND_EFFECTIVE_MACRO_INSPECTION_ONLY",
-      "ed25519_runtime_verified": false,
-      "authentication_admitted": false
-    },
-    "sodium_qualification": {
-      "receipt": "spec/review/CANDIDATE-SODIUM-REV347-VERIFIED.json",
-      "commit": "2ef9bd159ea52336f77a1d4330b798497f8cb606",
-      "run_id": 52059173335,
-      "version": "1.0.22~1",
-      "verified": true,
-      "authentication_admitted": false,
-      "native_checks": 428,
-      "target_verified": true,
-      "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1"
-    },
-    "signed_sodium_target": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-VERIFIED.json",
-      "commit": "9c58a692bb4b50a1165c5f1e90caf0ae354eaee7",
-      "run_id": 52059860818,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-NATIVE-VERIFIED.json",
-      "native_verified": true,
-      "native_checks": 7644,
-      "target_verified": true,
-      "first_party_units": 18
-    },
-    "signed_exchange": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV350-VERIFIED.json",
-      "commit": "814a18d2f7787d3e4a75cdb1535050d6cfc24e78",
-      "run_id": 52061486604,
-      "verified": true,
-      "native_verified": true,
-      "target_verified": true,
-      "authentication_admitted": false,
-      "previous_verified_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV349-VERIFIED.json",
-      "native_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV350-NATIVE-VERIFIED.json",
-      "native_checks": 140,
-      "first_party_units": 19
-    },
-    "owned_loopback_exchange": {
-      "receipt": "spec/review/CANDIDATE-OWNED-LOOPBACK-REV351-VERIFIED.json",
-      "commit": "f6230b2115ec1e8b133059107b96aaf88a7d85c3",
-      "run_id": 52062428753,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_verified": true,
-      "native_checks": 176,
-      "target_verified": true,
-      "first_party_units": 20
-    },
-    "loopback_listener": {
-      "receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV353-VERIFIED.json",
-      "commit": "d58ee92e060b10a0ae5536e811ad6702f15824cf",
-      "run_id": 52064935643,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_verified": true,
-      "native_checks": 268,
-      "target_verified": true,
-      "first_party_units": 21
-    },
-    "unverified_reply_decoder": {
-      "receipt": "spec/review/CANDIDATE-UNVERIFIED-REPLY-REV354-VERIFIED.json",
-      "commit": "93b82fa1756601b16305c6b1adf55e52ccf44b77",
-      "run_id": 52065800823,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_verified": true,
-      "native_checks": 1870,
-      "target_verified": true,
-      "first_party_units": 22
-    },
-    "signed_reply_verifier": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-REPLY-REV355-VERIFIED.json",
-      "commit": "c35f27d3d44a58224c69a11a87ab219bd959a847",
-      "run_id": 52067159478,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_verified": true,
-      "native_checks": 2590,
-      "target_verified": true,
-      "first_party_units": 23
-    },
-    "signed_reply_server": {
-      "receipt": "spec/review/CANDIDATE-SIGNED-REPLY-SERVER-REV356-VERIFIED.json",
-      "commit": "f64d8def3bf55c7a25da558a92e03884f65a75c3",
-      "run_id": 52068618482,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_verified": true,
-      "native_checks": 2632,
-      "target_verified": true,
-      "first_party_units": 24
-    },
-    "challenge_wire": {
-      "receipt": "spec/review/CANDIDATE-CHALLENGE-WIRE-REV357-VERIFIED.json",
-      "commit": "4df98f3bb3cdc5dc3c0a633c52fac79f0c62d49e",
-      "run_id": 52070047343,
-      "verified": true,
-      "native_verified": true,
-      "native_checks": 4418,
-      "target_verified": true,
-      "first_party_units": 25,
-      "authentication_admitted": false
-    },
-    "challenge_client": {
-      "receipt": "spec/review/CANDIDATE-CHALLENGE-CLIENT-REV358-VERIFIED.json",
-      "commit": "31f88cacd6fb6a5ce013dc0550e2b8d4cea8409c",
-      "run_id": 52071983948,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_verified": true,
-      "native_checks": 4476,
-      "target_verified": true,
-      "first_party_units": 26
-    },
-    "challenge_tcp": {
-      "receipt": "spec/review/CANDIDATE-CHALLENGE-TCP-REV359-VERIFIED.json",
-      "commit": "faa6705514828bcc0f3657c5b2244c8507146f46",
-      "run_id": 52074902079,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_verified": true,
-      "native_checks": 4550,
-      "target_verified": true,
-      "first_party_units": 27
-    },
-    "challenge_listener": {
-      "receipt": "spec/review/CANDIDATE-CHALLENGE-LISTENER-REV360-VERIFIED.json",
-      "commit": "c16b0ed8e0837ca7aa54d4151c5565279f21bdb9",
-      "run_id": 52076229040,
-      "verified": true,
-      "authentication_admitted": false,
-      "native_verified": true,
-      "native_checks": 4604,
-      "target_verified": true,
-      "first_party_units": 28
-    },
+    "next": "Integrate explicit owner event/STOP wake and selected non-actuating runtime and presentation into a single build profile; use exact Rev544 evidence and only applicable tests.",
+    "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-28",
       "candidate_revision": 544,
       "candidate_receipt": "spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544.json",
-      "latest_verified_revision": 543,
-      "latest_verified_commit": "e76c07040db54801f0d3a025beb4129720cfbbab",
-      "latest_verified_receipt": "spec/review/CANDIDATE-NETWORK-CLEANUP-DEADLINE-REV543-VERIFIED.json",
+      "latest_verified_revision": 544,
+      "latest_verified_commit": "aa2c0fc0ced3ad68125ccd5d67cde76c882cabec",
+      "latest_verified_receipt": "spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Inspect exact Rev544 CI, correct concrete failures only; then wire owner events and selected non-actuating runtime/UI composition into a single build profile.",
+      "next_executable_action": "Integrate explicit owner event/STOP wake and selected non-actuating runtime and presentation into a single build profile; use exact Rev544 evidence and only applicable tests.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4423,
+        "native_checks_per_profile": 4428,
         "sdk_linux_cases": 9,
         "isolated_target_units": 84
       },
       "int_344": {
-        "A": "VERIFIED_ISOLATED_TARGET_LINK",
-        "B": "ACTIVE_NON_ACTUATING_RUNTIME_INTEGRATION",
-        "C": "BOUNDED_QUERY_BUILDER_VERIFIED_REV345; REAL_EXTERNAL_SESSION_DEFERRED; HISTORICAL OPEN RECORDS RETAINED"
+        "A": {
+          "software_status": "VERIFIED_SCOPED",
+          "scope": "Isolated target link",
+          "receipt": "spec/review/CANDIDATE-TARGET-LINK-REV344-VERIFIED.json"
+        },
+        "B": {
+          "software_status": "IN_PROGRESS",
+          "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
+          "latest_verified_receipt": "spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544-VERIFIED.json"
+        },
+        "C": {
+          "software_status": "VERIFIED_SCOPED",
+          "query_builder": {
+            "status": "VERIFIED_SCOPED",
+            "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
+            "scope": "Bounded documented legacy query builder; native and isolated target link."
+          },
+          "local_transport": {
+            "status": "VERIFIED_SCOPED",
+            "receipt": "spec/review/CANDIDATE-SNAPMAKER-LOCAL-CONNECT-REV515-VERIFIED.json",
+            "scope": "Synthetic-token IPv4 loopback HTTP, provider isolation and target link; no real printer authentication."
+          },
+          "external_transport": {
+            "software_status": "OPEN_NOT_ADMITTED",
+            "scope": "Secure credential sourcing, admitted external transport and endpoint/peer binding. Legacy plaintext token remains local synthetic only."
+          },
+          "field_acceptance": {
+            "status": "DEFERRED_NOT_VERIFIED",
+            "scope": "Real printer compatibility, actual credential and session, device/field evidence only after authorized software and security prerequisites."
+          },
+          "product_acceptance": false,
+          "physical_operation_authorized": false,
+          "independent_acceptance": false
+        }
       },
       "remaining_order": [
         {
@@ -85611,7 +85458,214 @@
           "scope": "Separate feasible device and final acceptance; explicit authorization for physical/release"
         }
       ],
-      "status_basis": "Historical WF-04 next.stage and prior pinned snapshots remain unchanged; this current execution entry is the live software-first work index, not phase closure. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage."
+      "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
+      "primary_phase": "WF-15",
+      "candidate_commit": "aa2c0fc0ced3ad68125ccd5d67cde76c882cabec",
+      "candidate_status": "VERIFIED_SCOPED",
+      "continuity_audit": {
+        "revision": 1,
+        "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV01.json",
+        "guard": "tools/check_current_execution.cjs"
+      }
+    },
+    "historical_integration_through_rev360": {
+      "candidate_target_integration": {
+        "receipt": "spec/review/CANDIDATE-TARGET-LINK-REV344-VERIFIED.json",
+        "commit": "1cd9cfccc536479ba5bd59137c09bf465702a27b",
+        "run_id": 52057123605,
+        "native_verified": true,
+        "target_verified": true,
+        "first_party_units": 11,
+        "sdk": "ESP-IDF 6.1.1",
+        "libc": "Picolibc",
+        "scope": "ADVISORY_PARSER_AND_SESSION_LINK_ONLY"
+      },
+      "api_target_integration": {
+        "receipt": "spec/review/CANDIDATE-API-TARGET-REV345-VERIFIED.json",
+        "commit": "ef6364c7e4f654a30ffe0734af1678eaf067ff3d",
+        "run_id": 52057899086,
+        "verified": true,
+        "scope": "API_PREAUTH_SOCKET_AND_SNAPMAKER_QUERY_LINK_ONLY",
+        "native_receipt": "spec/review/CANDIDATE-API-TARGET-REV345-NATIVE-VERIFIED.json",
+        "native_verified": true,
+        "native_checks": 344,
+        "target_verified": true,
+        "first_party_units": 11
+      },
+      "signed_socket_integration": {
+        "receipt": "spec/review/CANDIDATE-SIGNED-SOCKET-REV346-NATIVE-VERIFIED.json",
+        "commit": "179fae08dbbc511e8c1aa57c32ca3eef4b885a44",
+        "run_id": 52058384199,
+        "verified": true,
+        "native_checks": 14882,
+        "ctest_per_profile": 22
+      },
+      "crypto_probe": {
+        "receipt": "spec/review/PSA-ED25519-PROBE-REV346-VERIFIED.json",
+        "commit": "f388d0e65c4be428605ed8f098a441b8edb0e30b",
+        "run_id": 52058502181,
+        "verified": true,
+        "scope": "API_LINK_AND_EFFECTIVE_MACRO_INSPECTION_ONLY",
+        "ed25519_runtime_verified": false,
+        "authentication_admitted": false
+      },
+      "sodium_qualification": {
+        "receipt": "spec/review/CANDIDATE-SODIUM-REV347-VERIFIED.json",
+        "commit": "2ef9bd159ea52336f77a1d4330b798497f8cb606",
+        "run_id": 52059173335,
+        "version": "1.0.22~1",
+        "verified": true,
+        "authentication_admitted": false,
+        "native_checks": 428,
+        "target_verified": true,
+        "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1"
+      },
+      "signed_sodium_target": {
+        "receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-VERIFIED.json",
+        "commit": "9c58a692bb4b50a1165c5f1e90caf0ae354eaee7",
+        "run_id": 52059860818,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_receipt": "spec/review/CANDIDATE-SIGNED-SODIUM-REV348-NATIVE-VERIFIED.json",
+        "native_verified": true,
+        "native_checks": 7644,
+        "target_verified": true,
+        "first_party_units": 18
+      },
+      "signed_exchange": {
+        "receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV350-VERIFIED.json",
+        "commit": "814a18d2f7787d3e4a75cdb1535050d6cfc24e78",
+        "run_id": 52061486604,
+        "verified": true,
+        "native_verified": true,
+        "target_verified": true,
+        "authentication_admitted": false,
+        "previous_verified_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV349-VERIFIED.json",
+        "native_receipt": "spec/review/CANDIDATE-SIGNED-EXCHANGE-REV350-NATIVE-VERIFIED.json",
+        "native_checks": 140,
+        "first_party_units": 19
+      },
+      "owned_loopback_exchange": {
+        "receipt": "spec/review/CANDIDATE-OWNED-LOOPBACK-REV351-VERIFIED.json",
+        "commit": "f6230b2115ec1e8b133059107b96aaf88a7d85c3",
+        "run_id": 52062428753,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_verified": true,
+        "native_checks": 176,
+        "target_verified": true,
+        "first_party_units": 20
+      },
+      "loopback_listener": {
+        "receipt": "spec/review/CANDIDATE-LOOPBACK-LISTENER-REV353-VERIFIED.json",
+        "commit": "d58ee92e060b10a0ae5536e811ad6702f15824cf",
+        "run_id": 52064935643,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_verified": true,
+        "native_checks": 268,
+        "target_verified": true,
+        "first_party_units": 21
+      },
+      "unverified_reply_decoder": {
+        "receipt": "spec/review/CANDIDATE-UNVERIFIED-REPLY-REV354-VERIFIED.json",
+        "commit": "93b82fa1756601b16305c6b1adf55e52ccf44b77",
+        "run_id": 52065800823,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_verified": true,
+        "native_checks": 1870,
+        "target_verified": true,
+        "first_party_units": 22
+      },
+      "signed_reply_verifier": {
+        "receipt": "spec/review/CANDIDATE-SIGNED-REPLY-REV355-VERIFIED.json",
+        "commit": "c35f27d3d44a58224c69a11a87ab219bd959a847",
+        "run_id": 52067159478,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_verified": true,
+        "native_checks": 2590,
+        "target_verified": true,
+        "first_party_units": 23
+      },
+      "signed_reply_server": {
+        "receipt": "spec/review/CANDIDATE-SIGNED-REPLY-SERVER-REV356-VERIFIED.json",
+        "commit": "f64d8def3bf55c7a25da558a92e03884f65a75c3",
+        "run_id": 52068618482,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_verified": true,
+        "native_checks": 2632,
+        "target_verified": true,
+        "first_party_units": 24
+      },
+      "challenge_wire": {
+        "receipt": "spec/review/CANDIDATE-CHALLENGE-WIRE-REV357-VERIFIED.json",
+        "commit": "4df98f3bb3cdc5dc3c0a633c52fac79f0c62d49e",
+        "run_id": 52070047343,
+        "verified": true,
+        "native_verified": true,
+        "native_checks": 4418,
+        "target_verified": true,
+        "first_party_units": 25,
+        "authentication_admitted": false
+      },
+      "challenge_client": {
+        "receipt": "spec/review/CANDIDATE-CHALLENGE-CLIENT-REV358-VERIFIED.json",
+        "commit": "31f88cacd6fb6a5ce013dc0550e2b8d4cea8409c",
+        "run_id": 52071983948,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_verified": true,
+        "native_checks": 4476,
+        "target_verified": true,
+        "first_party_units": 26
+      },
+      "challenge_tcp": {
+        "receipt": "spec/review/CANDIDATE-CHALLENGE-TCP-REV359-VERIFIED.json",
+        "commit": "faa6705514828bcc0f3657c5b2244c8507146f46",
+        "run_id": 52074902079,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_verified": true,
+        "native_checks": 4550,
+        "target_verified": true,
+        "first_party_units": 27
+      },
+      "challenge_listener": {
+        "receipt": "spec/review/CANDIDATE-CHALLENGE-LISTENER-REV360-VERIFIED.json",
+        "commit": "c16b0ed8e0837ca7aa54d4151c5565279f21bdb9",
+        "run_id": 52076229040,
+        "verified": true,
+        "authentication_admitted": false,
+        "native_verified": true,
+        "native_checks": 4604,
+        "target_verified": true,
+        "first_party_units": 28
+      }
+    },
+    "scoped_offline_evidence": {
+      "assertions_per_profile": 6851,
+      "ctest_per_profile": 21,
+      "source_pins": 133,
+      "scope": "Pinned Rev343 offline closure only, not latest integration totals."
     }
+  },
+  "historical_next": {
+    "stage": "WF-04",
+    "parallel": [
+      "WF-05 qualified evidence only in separately authorized context",
+      "WF-23 concrete selected path only",
+      "WF-06 isolated host sensor slice under staged original development; no target sensor binding",
+      "WF-07 isolated inhibit-only host observer; no permit or backend",
+      "WF-08 isolated synthetic local intent owner; no physical mode binding",
+      "WF-09 bounded host configuration under WF-04 staged original development",
+      "WF-13 bounded host diagnostics under staged original development",
+      "WF-14 bounded offline chain verified; real providers/physical gates open",
+      "WF-11 isolated provider-neutral advisory observation fixture; no actual provider or output authority"
+    ],
+    "priority": "See active_software_first: complete isolated target link and original non-actuating integration before feasible device/field qualification.",
+    "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker."
   }
 }

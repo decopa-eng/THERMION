@@ -1,6 +1,8 @@
 # THERMION — Master development backlog
 
-**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. Current stage WF-04 starts with a host-only non-actuating foundation; no product or physical acceptance.
+**Live status:** [CURRENT-PROJECT.json](CURRENT-PROJECT.json) (`active_software_first.current_execution`) is authoritative; earlier milestone entries below are historical evidence. [Continuity audit](spec/review/PROJECT-CONTINUITY-AUDIT-REV01.json) resolves INT-344-C: scoped query and local loopback software verified, external secure transport software still open/not admitted, actual device compatibility deferred and unverified. No change to 342 product tasks or 25/25 scoped offline closure.
+
+**Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. WF-04 was the historical starting stage. THM-POL-002 governs active software-first execution; use [the live execution index](CURRENT-PROJECT.json) (`active_software_first.current_execution`) and `next` for current readiness. No product or physical acceptance.
 
 Revision 01 | 2026-12-25 | Owner-directed project continuity. Initial reviewed baseline: `9d5e5a336c7b81ae13fee81f74fd60864b741969`.
 
@@ -1289,3 +1291,5 @@ Rev543 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-
 Rev543 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-CLEANUP-DEADLINE-REV543-VERIFIED.json) exact e76c07040db54801f0d3a025beb4129720cfbbab, six workflows SUCCESS; SDK Linux 9/9, native 8846/8846, target 84 units; text +356 B, root +8 B, maximum fixture frame +16 B. No physical acceptance.
 
 Rev544 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544.json) serialized owner scheduler integrated into existing Linux SDK actual TLS polling/wait and target station link; native early/no-read and explicit work/loss checks. Live software-first execution index updated; prioritize WF-10/11/15 integration then selected UI/build. Exact CI pending. Historical INT-344-C bounded builder done, actual external session deferred. No task inflation or physical admission.
+
+Rev544 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-OWNER-LOOP-REV544-VERIFIED.json) exact aa2c0fc0ced3ad68125ccd5d67cde76c882cabec, six workflows SUCCESS; native 8856/8856, SDK Linux 9/9, isolated target 84 units. Continuity audit Rev01: [Audit](spec/review/PROJECT-CONTINUITY-AUDIT-REV01.json); live and historical records separated, guard added. Documentation CI pending at commit; no firmware code changes or new product/physical acceptance.
