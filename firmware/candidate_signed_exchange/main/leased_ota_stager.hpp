@@ -1,6 +1,7 @@
 #pragma once
 #include "thm/configured_update_owner.hpp"
 #include "thm/signed_image_verifier.hpp"
+#include "signed_boot_attestation.hpp"
 namespace thm::qualification {
 enum class OtaStageResult : std::uint8_t { refused, staged_verified, aborted, unknown };
 // Serialized synchronous platform adapter; abort only certifies no live
@@ -12,6 +13,8 @@ struct OtaStageBackend {
     bool (*finish)(void*) noexcept{};
     bool (*read)(void*,std::size_t,std::span<std::uint8_t>) noexcept{};
     bool (*abort)(void*) noexcept{};
+    // Called only after exact readback under the still-held lease.
+    bool (*persist_manifest)(void*,candidate::UpdateRequest const&,InstalledManifest const&) noexcept{};
 };
 struct OtaStageAuthority {
     void* context{};
@@ -24,7 +27,7 @@ struct OtaStageAuthority {
 // One attempt, immutable borrowed image for this synchronous call only.
 // Owner must be exclusively dedicated to this transaction. All sources
 // share the same actual monotonic epoch, no restamping of old evidence.
-// No boot selection, manifest installation, reboot or product admission.
+// Manifest persistence is part of staging; no boot selection, reboot or product admission.
 class LeasedOtaStager final {
     candidate::ConfiguredUpdateOwner& owner_;
     const candidate::ImageTrustPolicy policy_;

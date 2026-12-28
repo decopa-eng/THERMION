@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "revision": 472,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "cb8b4fc4596e7a5f115913806e29b9933e585414",
+  "change": "Require canonical signed manifest persistence after verified inactive image readback and before held lease release. Separate existing-only NVS writer authenticates candidate and running manifest, reads exact target snapshot (precise absent allowed), checks both again after RW open, commits target only and reads both back. Uncertain result drains without claiming restored bytes. Admission callbacks cannot overrun expiry and still start the next operation. SDK selection/reboot remains absent.",
+  "previous_ci": {
+    "commit": "cb8b4fc4596e7a5f115913806e29b9933e585414",
+    "run_id": 52230080401,
+    "jobs": [
+      {
+        "id": 161515662844,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 161515663317,
+        "name": "native (ON)",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 161515663320,
+        "name": "native (OFF)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "tests": "Extend existing leased staging fixture with manifest failure and ordering; existing native NVS double tests exact inactive write, invalid signature, absent running record, drift, commit failure, false acknowledgement, exact idempotent record and short read. Automatic CI only.",
+  "limitations": [
+    "Writer requires existing provisioned namespace and signed running manifest, exclusive actual owner; no antirollback or power loss hardware qualification. Actual production authority and safe selection transaction remain open. No physical operation or product acceptance. Exact Rev472 CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

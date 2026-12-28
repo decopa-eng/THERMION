@@ -242,3 +242,5 @@ Rev469 review: Rev468 target failed on SDK inline eFuse HAL sign conversions. Us
 Rev470: separate SDK other-slot rollback query from current confirmed running rollback identity. Exact running boot selection, two OTA app slots, application rollback policy and independent trusted eligibility required. No SDK writes, selection or reboot. Exact CI pending.
 
 Rev471: actual SDK inactive-slot staging adapter under existing configured lease plus independent platform authority, exact signed image and bounded readback, explicit cancellation before cleanup. No boot selection, manifest installation, reboot or physical operation. Rev471 CI pending.
+
+Rev472: persist exact authenticated inactive-slot manifest after byte readback and before held lease release. Existing-only NVS compares running and inactive records before mutation and after commit, no retry or boot selection. Exact CI pending.

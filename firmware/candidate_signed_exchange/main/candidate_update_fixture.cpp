@@ -101,11 +101,11 @@ struct Fixture {
     struct Bytes {
         std::array<std::uint8_t,3> data{};
         std::size_t size{};
-        unsigned begins{},writes{},ends{},reads{},aborts{};
+        unsigned begins{},writes{},ends{},reads{},aborts{},manifests{};
         bool allow{true};
         unsigned kind{};
         c::Tick now{};
-    } bytes{{},0,0,0,0,0,0,kind!=1,kind,0};
+    } bytes{{},0,0,0,0,0,0,0,kind!=1,kind,0};
     c::FlashLeaseOwner lease;
     c::FlashCompletionWitness completion(lease);
     c::MaintenanceSession session(f.intents.port(),f.admission.port(),completion.port());
@@ -140,13 +140,18 @@ struct Fixture {
             if(b.kind==3)out[0]^=1;
             return true;
         },
-        [](void* p) noexcept{auto& b=*static_cast<Bytes*>(p);++b.aborts;return b.kind!=6;}
+        [](void* p) noexcept{auto& b=*static_cast<Bytes*>(p);++b.aborts;return b.kind!=6;},
+        [](void* p,c::UpdateRequest const& r,InstalledManifest const& m) noexcept{
+            auto& b=*static_cast<Bytes*>(p);++b.manifests;
+            return b.kind!=8&&b.ends==1&&b.reads==1&&r.image==m.manifest.image&&
+                r.rollback==m.manifest.rollback&&m.signature==signature;
+        }
     },authority);
     if(kind==5)view.signature[0]^=1;
     const auto result=stager.stage(f.request,view,true);
     if(kind==0){
         if(result!=OtaStageResult::staged_verified||bytes.begins!=1||bytes.writes!=1||
-           bytes.ends!=1||bytes.reads!=1||bytes.aborts||owner.observe(0).phase!=c::MaintenancePhase::lease_released)return 26;
+           bytes.ends!=1||bytes.reads!=1||bytes.manifests!=1||bytes.aborts||owner.observe(0).phase!=c::MaintenancePhase::lease_released)return 26;
     }else if(kind==5){
         if(result!=OtaStageResult::refused||bytes.begins||bytes.writes||bytes.aborts)return 26;
         return 0;
@@ -159,12 +164,12 @@ struct Fixture {
     }else{
         if(result!=OtaStageResult::aborted||owner.observe(0).phase!=c::MaintenancePhase::drained_released||
            bytes.aborts!=(kind==1?0U:1U)||bytes.begins!=(kind==1?0U:1U)||
-           bytes.ends!=(kind==3?1U:0U))return 26;
+           bytes.ends!=((kind==3||kind==8)?1U:0U)||bytes.manifests!=(kind==8?1U:0U))return 26;
     }
     return stager.stage(f.request,view,true)==OtaStageResult::refused?0:26;
 }
 [[gnu::noinline]] int candidate_update_fixture() noexcept {
-    for(unsigned kind=0;kind<8;++kind)if(auto r=staging_case(kind);r)return r;
+    for(unsigned kind=0;kind<9;++kind)if(auto r=staging_case(kind);r)return r;
     if(auto r=rollback_case();r)return r;
     if(auto r=revoked_case(false);r)return r;
     return revoked_case(true);

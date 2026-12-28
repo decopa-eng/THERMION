@@ -86,17 +86,21 @@ struct ManifestNvsTestStore {
     std::optional<thm::qualification::InstalledManifestBytes> a{},b{};
     unsigned ro{},rw{},reads{},closes{},writes{};
     nvs_handle_t live{};
-    bool missing{},short_read{};
+    bool missing{},short_read{},allow_write{},drift{},fail_commit{},false_ack{};
+    std::optional<thm::qualification::InstalledManifestBytes> pending{};
+    bool pending_b{};
+    unsigned commits{};
 };
 ManifestNvsTestStore* manifest_nvs_test_store{};
 }
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
-        if(mode!=NVS_READONLY){++x.rw;return 1;}
-        ++x.ro;
         if(std::string_view(partition)!="thm_local"||std::string_view(name)!="boot_manifest"||x.live||!out||x.missing)return 1;
-        *out=x.live=7;return ESP_OK;
+        if(mode==NVS_READONLY){++x.ro;*out=x.live=7;return ESP_OK;}
+        ++x.rw;if(!x.allow_write)return 1;
+        if(x.drift&&x.a)(*x.a)[0]^=1;
+        *out=x.live=8;return ESP_OK;
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
@@ -128,7 +132,7 @@ void nvs_close(nvs_handle_t handle){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
-        ++x.closes;x.live=0;return;
+        ++x.closes;x.live=0;x.pending.reset();return;
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
@@ -151,7 +155,8 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
         const auto key=std::string_view(key_name);
         if(key!="slot_a"&&key!="slot_b")return 1;
         auto const& record=key=="slot_a"?x.a:x.b;
-        if(!record||*size<record->size())return 1;
+        if(!record)return ESP_ERR_NVS_NOT_FOUND;
+        if(*size<record->size())return 1;
         std::copy(record->begin(),record->end(),static_cast<std::uint8_t*>(out));
         *size=record->size()-(x.short_read?1U:0U);return ESP_OK;
     }
@@ -181,7 +186,14 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
     *size=x.saved->size();return ESP_OK;
 }
 esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* input,std::size_t size){
-    if(manifest_nvs_test_store){++manifest_nvs_test_store->writes;return 1;}
+    if(manifest_nvs_test_store){
+        auto& x=*manifest_nvs_test_store;++x.writes;
+        const auto key=std::string_view(key_name);
+        if(handle!=8||handle!=x.live||!input||(key!="slot_a"&&key!="slot_b")||
+           size!=thm::qualification::InstalledManifestBytes{}.size())return 1;
+        x.pending.emplace();x.pending_b=key=="slot_b";
+        std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
+    }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(handle!=6||handle!=x.live||std::string_view(key_name)!=(x.boot_epoch?"generation":"selected")||!input||size!=x.pending.size())return 1;
@@ -202,7 +214,13 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
 }
 esp_err_t nvs_commit(nvs_handle_t handle){
-    if(manifest_nvs_test_store){++manifest_nvs_test_store->writes;return 1;}
+    if(manifest_nvs_test_store){
+        auto& x=*manifest_nvs_test_store;
+        if(handle!=8||handle!=x.live||!x.pending)return 1;
+        ++x.commits;if(x.fail_commit)return 1;
+        if(!x.false_ack)(x.pending_b?x.b:x.a)=x.pending;
+        x.pending.reset();return ESP_OK;
+    }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(handle!=6||handle!=x.live||!x.staged)return 1;
@@ -3593,6 +3611,50 @@ void boot_observation_binding_tests(){
     check(bind_boot_observation(measured,authority).has_value(),
           "SDK valid alone is not application health or trusted security");
 }
+void manifest_writer_tests(){
+    using namespace thm::qualification;
+    // Independent OpenSSL signatures using the public test seed only.
+    auto make=[](SignedImageManifest m){
+        InstalledManifest result{m,{}};
+        auto data=encode_manifest(m);
+        std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(
+            EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,seed.data(),seed.size()),EVP_PKEY_free);
+        std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+        auto size=result.signature.size();
+        if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
+           EVP_DigestSign(ctx.get(),result.signature.data(),&size,data.data(),data.size())!=1||
+           size!=result.signature.size())std::abort();
+        return result;
+    };
+    const ImageTrustPolicy policy{key,7,4,3,16};
+    const auto prior=make({7,3,{ImageDigest{1},3,BootSlot::a,4},{1,BootSlot::b,ImageDigest{2}}});
+    const auto next=make({7,3,{ImageDigest{3},3,BootSlot::b,4},{2,BootSlot::a,ImageDigest{1}}});
+    const UpdateRequest r{{1,1,1,10},next.manifest.image,next.manifest.rollback};
+    const auto old=encode_installed_manifest(prior),desired=encode_installed_manifest(next);
+    for(unsigned kind=0;kind<8;++kind){
+        ManifestNvsTestStore store;store.allow_write=true;store.a=old;
+        auto input=next;
+        if(kind==1)input.signature[0]^=1;
+        if(kind==2)store.a.reset();
+        if(kind==3)store.drift=true;
+        if(kind==4)store.fail_commit=true;
+        if(kind==5)store.false_ack=true;
+        if(kind==6)store.b=desired;
+        if(kind==7)store.short_read=true;
+        manifest_nvs_test_store=&store;
+        NvsManifestWriter writer(policy);
+        const auto outcome=writer.commit(r,input);
+        const auto expected=(kind==0||kind==6)?ManifestCommit::committed:
+            (kind==4||kind==5)?ManifestCommit::unknown:ManifestCommit::refused;
+        check(outcome==expected&&!store.live&&
+              writer.commit(r,next)==ManifestCommit::refused&&
+              store.writes==((kind==0||kind==4||kind==5)?1U:0U)&&
+              ((kind==2||kind==3)||store.a==old)&&
+              ((expected!=ManifestCommit::committed)||store.b==desired),
+              "existing manifest writer exact inactive record, commit/readback and no retry");
+        manifest_nvs_test_store=nullptr;
+    }
+}
 void boot_byte_readback_tests(){
     using namespace thm::qualification;
     struct Fixture {
@@ -4248,6 +4310,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

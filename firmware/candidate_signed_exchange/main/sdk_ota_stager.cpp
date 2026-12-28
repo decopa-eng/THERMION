@@ -4,12 +4,17 @@
 namespace thm::qualification {
 using namespace candidate;
 SdkOtaStager::SdkOtaStager(ConfiguredUpdateOwner& owner,ImageTrustPolicy policy,OtaLayoutPolicy layout,
-    OtaStageAuthority authority) noexcept:layout_(layout),authority_(authority),stager_(owner,policy,{this,
+    OtaStageAuthority authority) noexcept:layout_(layout),authority_(authority),manifest_writer_(policy),stager_(owner,policy,{this,
         [](void* p,UpdateRequest const& r) noexcept{return static_cast<SdkOtaStager*>(p)->begin(r);},
         [](void* p,std::span<std::uint8_t const> b) noexcept{return static_cast<SdkOtaStager*>(p)->write(b);},
         [](void* p) noexcept{return static_cast<SdkOtaStager*>(p)->finish();},
         [](void* p,std::size_t o,std::span<std::uint8_t> b) noexcept{return static_cast<SdkOtaStager*>(p)->read(o,b);},
-        [](void* p) noexcept{return static_cast<SdkOtaStager*>(p)->abort();}
+        [](void* p) noexcept{return static_cast<SdkOtaStager*>(p)->abort();},
+        [](void* p,UpdateRequest const& r,InstalledManifest const& m) noexcept{
+            auto& self=*static_cast<SdkOtaStager*>(p);
+            return !self.handle_&&self.request_&&*self.request_==r&&self.current_target()&&
+                self.manifest_writer_.commit(r,m)==ManifestCommit::committed;
+        }
     },{this,[](void* p,UpdateRequest const& r,FlashTicket t,Tick now) noexcept{
         const auto& source=static_cast<SdkOtaStager*>(p)->authority_;
         return source.context&&source.check&&source.check(source.context,r,t,now);

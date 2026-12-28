@@ -5,7 +5,8 @@ using namespace candidate;
 OtaStageResult LeasedOtaStager::stage(UpdateRequest const& request,SignedImageView image,bool approval) noexcept {
     using R=OtaStageResult;
     if(attempted_||busy_||!approval||!backend_.context||!backend_.begin||!backend_.write||
-       !backend_.finish||!backend_.read||!backend_.abort||!authority_.context||!authority_.check||
+       !backend_.finish||!backend_.read||!backend_.abort||!backend_.persist_manifest||
+       !authority_.context||!authority_.check||
        !authority_.clock||image.manifest.image!=request.image||image.manifest.rollback!=request.rollback)
         return R::refused;
     struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}} guard(busy_);
@@ -28,8 +29,12 @@ OtaStageResult LeasedOtaStager::stage(UpdateRequest const& request,SignedImageVi
     bool backend_attempted=false;
     auto allowed=[&]() noexcept {
         tick=now();
-        return tick&&*tick<request.intent.expiry&&owner_.poll(tick)==LeaseResult::held&&
-            authority_.check(authority_.context,request,*ticket,*tick);
+        if(!tick||*tick>=request.intent.expiry||owner_.poll(tick)!=LeaseResult::held||
+           !authority_.check(authority_.context,request,*ticket,*tick))return false;
+        // The admission callback may itself take time. Never start the
+        // next SDK call after the absolute intent expiry.
+        const auto after=now();
+        return after&&*after<request.intent.expiry;
     };
     auto drain=[&]() noexcept {
         // Cancel before backend cleanup; even an invalid clock must not
@@ -63,6 +68,7 @@ OtaStageResult LeasedOtaStager::stage(UpdateRequest const& request,SignedImageVi
     ImageDigest actual{};
     if(crypto_hash_sha256_final(&hash,actual.data())!=0||
        sodium_memcmp(actual.data(),request.image.digest.data(),actual.size())!=0||!allowed())return drain();
+    if(!backend_.persist_manifest(backend_.context,request,{image.manifest,image.signature})||!allowed())return drain();
     if(owner_.complete(*ticket,true,tick)!=LeaseResult::released)return drain();
     const auto phase=owner_.status_port().current(tick).phase;
     const auto finished=now();

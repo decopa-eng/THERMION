@@ -8,6 +8,14 @@
 namespace thm::qualification {
 // Exact existing signed wire representation, with no native padding.
 using InstalledManifestBytes=std::array<std::uint8_t,186>;
+[[nodiscard]] constexpr InstalledManifestBytes encode_installed_manifest(InstalledManifest const& value) noexcept {
+    InstalledManifestBytes bytes{};
+    const auto manifest=candidate::encode_manifest(value.manifest);
+    std::size_t pos{};
+    for(auto b:manifest)bytes[pos++]=b;
+    for(auto b:value.signature)bytes[pos++]=b;
+    return bytes;
+}
 [[nodiscard]] constexpr std::optional<InstalledManifest> decode_installed_manifest(
     InstalledManifestBytes const& bytes,candidate::BootSlot slot) noexcept {
     using namespace candidate;
@@ -36,6 +44,21 @@ using InstalledManifestBytes=std::array<std::uint8_t,186>;
     return result;
 }
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
+// Serialized one-shot manifest writer for a leased staging transaction.
+// Caller must hold the exact independently admitted flash lease and have
+// verified the candidate's complete readback. This is not a selection port.
+// Existing namespace and matching signed running manifest required.
+// No restoration or retry after an uncertain write.
+enum class ManifestCommit : std::uint8_t { refused, committed, unknown };
+class NvsManifestWriter final {
+    const candidate::ImageTrustPolicy policy_;
+    bool attempted_{},busy_{};
+public:
+    explicit NvsManifestWriter(candidate::ImageTrustPolicy policy) noexcept:policy_(policy){}
+    NvsManifestWriter(NvsManifestWriter const&)=delete;
+    NvsManifestWriter& operator=(NvsManifestWriter const&)=delete;
+    [[nodiscard]] ManifestCommit commit(candidate::UpdateRequest const&,InstalledManifest const&) noexcept;
+};
 // Read-only existing namespace; never initializes, creates, repairs or
 // writes NVS. Stored manifest remains untrusted until signature and
 // running-partition readback are validated. Serialized exclusive owner.
