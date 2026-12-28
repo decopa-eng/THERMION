@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "revision": 516,
+  "status": "VERIFIED_SCOPED_NATIVE_REGRESSION_AND_ISOLATED_SDK_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "2d870aa0eb90b8182e32f0d07c6971edafd48ae0",
+  "candidate_receipt": "spec/review/CANDIDATE-SDK-LOCAL-TLS-REV516.json",
+  "run_id": 52305730027,
+  "conclusion": "success",
+  "native": {
+    "jobs": [
+      {
+        "id": 161763474633,
+        "sanitizers": "OFF",
+        "checks": 4339,
+        "passed": 4339
+      },
+      {
+        "id": 161763474211,
+        "sanitizers": "ON",
+        "checks": 4339,
+        "passed": 4339
+      }
+    ],
+    "combined_checks": 8678,
+    "additional_checks_vs_rev515": 0,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "sdk_tls_owner_executed": false
+  },
+  "target": {
+    "job_id": 161763474531,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 83,
+    "elf_bytes": 19225400,
+    "elf_sha256": "fa1ae6bb2daa739c3e3efefd768a46eee89165b45cf1a1107971d10c86f84f58",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_version": "1.0.22~1",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170076,
+      ".flash.text": 958132
+    },
+    "section_delta_vs_rev515": {
+      ".dram0.bss": 1344,
+      ".dram0.data": 8,
+      ".flash.rodata": 14304,
+      ".flash.text": 77454
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "live_bytes": 160,
+      "begin_bytes": 80,
+      "step_bytes": 48,
+      "retire_bytes": 16,
+      "call_chain_bound": false
+    }
+  },
+  "continuity_runs": [
+    52305730137,
+    52305730107,
+    52305730044,
+    52305730043
+  ],
+  "review": "Exact native and target log markers inspected. Link audit required ESP-TLS functions and certificate validity config. Existing native suite passes but does not execute the new ESP_PLATFORM-only owner. Reviewed pinned public SDK API implementation and docs: explicit CA selects required verification, common_name with skip_common_name=false selects hostname matching. The async call invokes low-level state machine and uses timeout_ms for select wait, unlike the sync outer elapsed timeout. Application still owns absolute monotonic deadline. No SDK source copied.",
+  "sdk_review": {
+    "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "sources": [
+      "https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp-tls/esp_tls.c",
+      "https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp-tls/esp_tls_mbedtls.c",
+      "https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/esp-tls/CMakeLists.txt",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html",
+      "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/kconfig-reference.html"
+    ],
+    "next": "Investigate and implement narrow same-SDK Linux target runtime qualification using local independent TLS server and generated test CA, correct/wrong CA/name/validity and retirement. SDK CMake and POSIX socket path support Linux; build/run feasibility for this owner not yet demonstrated. Preserve no-external-network/payload rule; do not substitute OpenSSL client or synthetic TLS proof for SDK execution. Assess actual TLS heap and code footprint before enabling external printer transport."
+  },
+  "limitations": [
+    "Static target link only, native regression excludes new SDK TLS owner; no actual handshake execution or proof of peer authentication.",
+    "Flash sections and static DRAM only; SDK heap/CPU and whole call-chain stack not measured. Added TLS closure includes SDK dependencies, not just first-party code.",
+    "Trusted CA/time provisioning and external endpoint remain unadmitted; no physical/product/independent acceptance.",
+    "INT-344-B/C open, prior 25/25 offline scope unchanged."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
