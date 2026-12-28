@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "revision": 530,
+  "status": "VERIFIED_SCOPED_EXPLICIT_REPEATED_STATUS_SDK_LINUX_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "e97513c588424e41a3f46aed65aae38e7db4b24a",
+  "candidate_receipt": "spec/review/CANDIDATE-PRINTER-REPEATED-STATUS-REV530.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52349017902,
+    "job_id": 161911510713,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_FLASH_EMULATED_NVS_AND_SAME_CONTAINER_TLS",
+    "checks": "9/9",
+    "repeated_status_marker": "THERMION_TLS_REPEATED_STATUS PASS",
+    "repeated_connections": 2,
+    "nvs_markers": [
+      "THERMION_TLS_NVS_PROFILE_REOPEN PASS",
+      "THERMION_TLS_NVS_DISABLED_REOPEN PASS",
+      "THERMION_TLS_NVS_ROOT_ADVISORY PASS",
+      "THERMION_TLS_NVS_POST_RESPONSE_REVOKE PASS"
+    ],
+    "synthetic_anchor_wifi_preferences": true,
+    "actual_separate_peer": false,
+    "first_party_warning_markers": 0
+  },
+  "native": {
+    "run_id": 52349017993,
+    "jobs": [
+      {
+        "id": 161911512585,
+        "sanitizers": "OFF",
+        "checks": 4362,
+        "passed": 4362
+      },
+      {
+        "id": 161911511997,
+        "sanitizers": "ON",
+        "checks": 4362,
+        "passed": 4362
+      }
+    ],
+    "combined_checks": 8724,
+    "delta_per_profile": 6,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161911512572,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19481968,
+    "elf_sha256": "b485c0cc773b4eb07c85fae4f8b7ce4edcaac5fe35da7e75183226c7f3be249a",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170332,
+      ".flash.text": 970298
+    },
+    "section_delta_vs_rev528": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 124
+    },
+    "printer_layout": {
+      "application_bytes": 7368,
+      "exchange_bytes": 584,
+      "http_storage_bytes": 872,
+      "http_storage_savings_vs_two_owners_bytes": 576,
+      "printer_owner_bytes": 1872,
+      "tls_owner_bytes": 864,
+      "previous_transport_bytes": 56,
+      "transport_bytes": 48,
+      "transport_savings_bytes": 8,
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "runtime_executed": false
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "printer_step_http_bytes": 480,
+      "tls_live_bytes": 288,
+      "printer_begin_tls_raw_bytes": 320,
+      "sdk_tls_qualification_case_bytes": 2592,
+      "call_chain_bound": false
+    }
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "runs": [
+      {
+        "id": 52349017996,
+        "name": "Documentation consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52349017942,
+        "name": "Neutral specification consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52349017875,
+        "name": "Independent review preparation",
+        "conclusion": "success"
+      },
+      {
+        "id": 52349018008,
+        "name": "Development workflow consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52349017993,
+        "name": "Software isolated signed HTTP exchange",
+        "conclusion": "success"
+      },
+      {
+        "id": 52349017902,
+        "name": "Software actual SDK TLS runtime",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "review": "Exact nine SDK cases passed including two sequential actual TLS root queries and durable grant renewal. Native 6 additional checks per profile cover explicit next-operation renewal, active/failed release and replay boundaries. Static text +124 B versus Rev528, DRAM/rodata and existing application layout unchanged. External authority object layout is not included; qualification entry frame +48 B versus Rev527. No duplicate manual tests. Rev529 superseded, no separate acceptance.",
+  "next": "Implement bounded cooperative periodic status scheduling integrated with root and durable authority, explicit local approval for bounded run, no retry after failure, no automatic reconnection after observed network loss, no physical authority. Reuse actual two-query scenario to check due-time gating, no early/burst queries, exact operation progression and terminal STOP. Avoid introducing a task or timer resource without a measured need.",
+  "limitations": [
+    "Explicit next-operation renewal only, periodic scheduling and replacement session/reconnect remain open. Transport take is not provider parsing acceptance; serialized caller must renew only after successful root delivery.",
+    "Synthetic independent anchor/Wi-Fi and same-container TLS, flash-emulated SDK NVS. Production provisioning, real separate peer and hardware anchor open.",
+    "ESP32-C3 compile/link only; external authority storage, runtime heap/CPU and full call-chain stack not measured. INT-344-B/C open, prior 25/25 scoped offline packages unchanged. No physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
