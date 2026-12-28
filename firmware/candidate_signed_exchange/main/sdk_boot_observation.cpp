@@ -3,10 +3,37 @@
 #include "platform_clock.hpp"
 #include "esp_ota_ops.h"
 #include "esp_partition.h"
+#include "esp_flash.h"
 namespace thm::qualification {
 using namespace candidate;
 namespace {
 struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
+// Require exactly one match for each supported subtype. Iterator next
+// releases the old iterator on exhaustion; release a non-null duplicate.
+esp_partition_t const* unique_partition(esp_partition_type_t type,esp_partition_subtype_t subtype) noexcept {
+    auto it=esp_partition_find(type,subtype,nullptr);
+    if(!it)return nullptr;
+    const auto* p=esp_partition_get(it);
+    it=esp_partition_next(it);
+    if(it){esp_partition_iterator_release(it);return nullptr;}
+    return p;
+}
+OtaRegion region(esp_partition_t const& p) noexcept {
+    return {p.address,p.size,p.encrypted,p.readonly};
+}
+std::optional<OtaGeometry> geometry(esp_partition_t const* running,BootSlot slot) noexcept {
+    const auto* a=unique_partition(ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_0);
+    const auto* b=unique_partition(ESP_PARTITION_TYPE_APP,ESP_PARTITION_SUBTYPE_APP_OTA_1);
+    const auto* meta=unique_partition(ESP_PARTITION_TYPE_DATA,ESP_PARTITION_SUBTYPE_DATA_OTA);
+    if(!a||!b||!meta||running!=(slot==BootSlot::a?a:b)||
+       !esp_flash_default_chip||a->flash_chip!=esp_flash_default_chip||
+       b->flash_chip!=a->flash_chip||meta->flash_chip!=a->flash_chip)return {};
+    std::uint32_t configured{},physical{};
+    if(esp_flash_get_size(a->flash_chip,&configured)!=ESP_OK||
+       esp_flash_get_physical_size(a->flash_chip,&physical)!=ESP_OK||
+       configured!=physical)return {};
+    return OtaGeometry{configured,region(*a),region(*b),region(*meta)};
+}
 std::optional<BootValidation> state(esp_partition_t const* p) noexcept {
     esp_ota_img_states_t raw{};
     if(esp_ota_get_state_partition(p,&raw)!=ESP_OK)return {};
@@ -22,7 +49,7 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     if(busy_)return {};
     Busy busy(busy_);
     measurement_.reset();evidence_.reset();
-    if(terminal_||!approval||!maximum_duration)return {};
+    if(terminal_||!approval||!maximum_duration||!matches_ota_layout(layout_,layout_.expected))return {};
     const auto before=platform_monotonic_tick(),deadline=platform_deadline(before,maximum_duration);
     if(!deadline||(last_tick_&&*before<*last_tick_)){terminal_=true;return {};}
     const auto* running=esp_ota_get_running_partition();
@@ -31,13 +58,15 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     if(running->subtype==ESP_PARTITION_SUBTYPE_APP_OTA_0)slot=BootSlot::a;
     else if(running->subtype==ESP_PARTITION_SUBTYPE_APP_OTA_1)slot=BootSlot::b;
     else return {}; // factory and extra slots not covered by this contract
+    const auto initial_geometry=geometry(running,slot);
+    if(!initial_geometry||!matches_ota_layout(layout_,*initial_geometry))return {};
     const auto initial=state(running);
     if(!initial)return {};
-    BootPartitionObservation m{slot,running->address,running->size,{},*initial,0,false};
+    BootPartitionObservation m{slot,running->address,running->size,{},*initial,0,false,layout_.id};
     if(esp_partition_get_sha256(running,m.sdk_digest.data())!=ESP_OK||!known_digest(m.sdk_digest))return {};
     m.sdk_rollback_possible=esp_ota_check_rollback_is_possible();
     const auto final=state(running);
-    if(esp_ota_get_running_partition()!=running||final!=initial)return {};
+    if(esp_ota_get_running_partition()!=running||final!=initial||geometry(running,slot)!=initial_geometry)return {};
     const auto after=platform_monotonic_tick();
     if(!after||*after<*before){terminal_=true;return {};}
     last_tick_=after;

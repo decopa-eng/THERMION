@@ -3261,9 +3261,53 @@ void application_image_inspection_tests(){
     CandidateApplication missing({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
     check(!missing.inspect_update(image,true),"no default trusted key or image policy");
 }
+void ota_layout_policy_tests(){
+    using namespace thm::qualification;
+    // Deliberately synthetic geometry, not an adopted Panda Breath layout.
+    constexpr OtaGeometry g{0x400000,{0x10000,0x180000,false,false},
+        {0x190000,0x180000,false,false},{0xe000,0x2000,false,false}};
+    constexpr OtaLayoutPolicy policy{4,0x9000,g};
+    static_assert(matches_ota_layout(policy,g));
+    CandidateImage image{{},g.b.capacity,BootSlot::b,4};image.digest[0]=1;
+    check(ota_image_fits(policy,g,BootSlot::a,image),"exact inactive slot capacity boundary");
+    ++image.bytes;check(!ota_image_fits(policy,g,BootSlot::a,image),"one byte beyond slot refuses");
+    --image.bytes;image.target=BootSlot::a;
+    check(!ota_image_fits(policy,g,BootSlot::a,image),"running partition never candidate");
+    image.target=BootSlot::b;image.layout=5;
+    check(!ota_image_fits(policy,g,BootSlot::a,image),"signed layout ID mismatch");
+    image.layout=4;
+    for(unsigned kind=0;kind<6;++kind){
+        auto drift=g;
+        switch(kind){
+        case 0:drift.flash_bytes-=0x1000;break;
+        case 1:drift.a.address+=0x10000;break;
+        case 2:drift.b.capacity-=0x1000;break;
+        case 3:drift.metadata.address-=0x1000;break;
+        case 4:drift.b.encrypted=true;break;
+        default:drift.b.readonly=true;break;
+        }
+        check(!matches_ota_layout(policy,drift),"actual OTA geometry differs from trusted policy");
+    }
+    for(unsigned kind=0;kind<6;++kind){
+        auto bad=policy;
+        switch(kind){
+        case 0:bad.id=0;break;
+        case 1:bad.expected.b.address=bad.expected.a.address;break;
+        case 2:bad.expected.metadata.capacity=0x1000;break;
+        case 3:bad.expected.b.address=0xffff0000;break;
+        case 4:bad.expected.a.address=0x11000;break;
+        default:bad.reserved_end=0x10000;break;
+        }
+        check(!matches_ota_layout(bad,bad.expected),"self-consistent but invalid geometry refuses");
+    }
+    auto read_only=policy;read_only.expected.b.readonly=true;
+    check(matches_ota_layout(read_only,read_only.expected)&&
+          !ota_image_fits(read_only,read_only.expected,BootSlot::a,image),
+          "read-only target may be observed but never admitted for write");
+}
 void boot_observation_binding_tests(){
     using namespace thm::qualification;
-    BootPartitionObservation measured{BootSlot::a,0x10000,0x100000,{},BootValidation::confirmed,12,true};
+    BootPartitionObservation measured{BootSlot::a,0x10000,0x100000,{},BootValidation::confirmed,12,true,4};
     measured.sdk_digest[0]=1;
     BootEvidence e{{9,BootSlot::a,{}},12,BootValidation::confirmed,BootSecurity::verified,true};
     e.running.digest[0]=2; // independent digest domain
@@ -3273,7 +3317,7 @@ void boot_observation_binding_tests(){
     }};
     check(!bind_boot_observation(measured,{})&&bind_boot_observation(measured,authority)==e,
           "SDK digest alone unavailable; exact independent manifest mapping admitted");
-    for(unsigned kind=0;kind<8;++kind){
+    for(unsigned kind=0;kind<9;++kind){
         grant={measured,e};
         switch(kind){
         case 0:grant.measured.sdk_digest[0]^=1;break;
@@ -3283,6 +3327,7 @@ void boot_observation_binding_tests(){
         case 4:grant.evidence.security=BootSecurity::failed;break;
         case 5:grant.measured.sdk_rollback_possible=false;break;
         case 6:grant.evidence.running.digest={};break;
+        case 7:grant.measured.layout=5;break;
         default:grant.evidence.validation=BootValidation::pending;break;
         }
         check(!bind_boot_observation(measured,authority),"contradictory mapping/rollback grant refused");
@@ -3913,6 +3958,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();boot_observation_binding_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();boot_observation_binding_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

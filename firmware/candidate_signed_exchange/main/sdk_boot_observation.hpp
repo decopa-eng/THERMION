@@ -1,5 +1,6 @@
 #pragma once
 #include "thm/boot_evidence_owner.hpp"
+#include "ota_layout_policy.hpp"
 namespace thm::qualification {
 // ESP-IDF application-image digest domain, NOT the manifest's digest of
 // the complete signed transfer bytes. Never substitute one for the other.
@@ -10,6 +11,7 @@ struct BootPartitionObservation {
     candidate::BootValidation sdk_validation{};
     candidate::Tick observed_at{};
     bool sdk_rollback_possible{};
+    std::uint64_t layout{};
     constexpr bool operator==(BootPartitionObservation const&) const noexcept=default;
 };
 // Borrowed trusted platform authority must independently establish the
@@ -27,7 +29,7 @@ struct BootAttestationPort {
 [[nodiscard]] inline std::optional<candidate::BootEvidence> bind_boot_observation(
     BootPartitionObservation const& m,BootAttestationPort authority) noexcept {
     using namespace candidate;
-    if(!authority.context||!authority.read||!known_slot(m.slot)||!m.address||!m.capacity||
+    if(!authority.context||!authority.read||!m.layout||!known_slot(m.slot)||!m.address||!m.capacity||
        !known_digest(m.sdk_digest)||
        (m.sdk_validation!=BootValidation::pending&&m.sdk_validation!=BootValidation::confirmed&&
         m.sdk_validation!=BootValidation::rejected))return {};
@@ -51,12 +53,14 @@ struct BootAttestationPort {
 // passes the exact completed sample tick to the existing BootEvidenceOwner.
 class SdkBootObserver final {
     const BootAttestationPort authority_;
+    const OtaLayoutPolicy layout_;
     std::optional<BootPartitionObservation> measurement_{};
     std::optional<candidate::BootEvidence> evidence_{};
     std::optional<candidate::Tick> last_tick_{};
     bool busy_{},terminal_{};
 public:
-    explicit SdkBootObserver(BootAttestationPort authority={}) noexcept:authority_(authority){}
+    explicit SdkBootObserver(BootAttestationPort authority={},OtaLayoutPolicy layout={}) noexcept:
+        authority_(authority),layout_(layout){}
     SdkBootObserver(SdkBootObserver const&)=delete;
     SdkBootObserver& operator=(SdkBootObserver const&)=delete;
     [[nodiscard]] std::optional<BootPartitionObservation> sample(candidate::Tick maximum_duration,

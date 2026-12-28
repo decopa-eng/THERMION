@@ -222,3 +222,5 @@ Rev459: same station lifecycle reuses existing WifiTeardown, SDK stop and ordere
 Rev460: nonmoving SDK station application composition, same first-start event collector for witness and application network, owned one-use credentials/trial/NVS profile/root. Explicit close retires root/profile before shutdown, no automatic startup or physical operation. Rev460 exact CI pending.
 
 Rev462: explicit read-only SDK OTA running partition observation; SDK app image digest is not the signed transfer byte digest. Separate trusted exact boot attestation required; SDK valid is not application self-test. No flash write, selection, confirmation or reboot. Rev462 exact CI pending.
+
+Rev463: scoped exact trusted OTA layout policy and read-only SDK geometry verification, main flash capacity agreement and unique slot/metadata observations; boot receipt binds layout ID. No assumed production offsets, full partition authentication or write authority. Rev463 exact CI pending.

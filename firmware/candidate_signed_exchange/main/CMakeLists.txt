@@ -78,5 +78,5 @@ idf_component_register(SRCS "entry.cpp" "signed_http_exchange.cpp" "owned_loopba
     "${FW}/host/components/thm_local_ui/include"
     "${FW}/host/components/thm_config/include"
     "${FW}/candidate_sodium/main"
-    PRIV_REQUIRES lwip freertos esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash app_update esp_partition espressif__libsodium)
+    PRIV_REQUIRES lwip freertos esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash app_update esp_partition spi_flash espressif__libsodium)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)
