@@ -3220,15 +3220,23 @@ void application_nvs_wifi_tests(){
     };
     {
         Fixture f;NvsWifiProfileBackend backend(f.driver());
-        check(!backend.open_existing(false)&&f.storage.ro==0&&backend.open_existing(true)&&
-              f.storage.ro==1&&f.storage.rw==1&&f.storage.writes==0,"NVS Wi-Fi existing-only admission");
+        const auto admitted=!backend.open_existing(false)&&f.storage.ro==0&&backend.open_existing(true)&&
+              f.storage.ro==1&&f.storage.rw==1&&f.storage.writes==0;
+        check(admitted,"NVS Wi-Fi existing-only admission");
+        // Diagnose admission separately rather than aborting the complete
+        // native suite on an absent staged request after this check fails.
+        if(!admitted)return;
+        const auto initial=backend.backend();
+        check(initial.read(initial.context)==WifiProfileRecord{1,10},
+              "mutable NVS buffer decodes complete 64-bit fields");
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},
             {backend.backend(),f.approval(),f.wifi.port(),5000000,1000000});
         const auto before=platform_monotonic_tick();if(!before)std::abort();
         check(f.wifi.submit({{1,1},1,*before,LinkPhase::addressed},before)&&
               app.begin_wifi_setup(1,1,20,5000000,true)==W::testing&&f.storage.writes==0&&f.active,
               "stage does not persist credentials or selected profile");
-        const auto now=platform_monotonic_tick();if(!now||!f.active)std::abort();
+        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        if(!f.active)return;
         f.evidence=WifiTrialEvidence{*f.active,{2,1},*now};
         check(f.wifi.submit({{2,1},1,*now,LinkPhase::addressed},now)&&
               app.confirm_wifi_setup(1,true)==W::committed&&f.storage.saved[11]==2&&
@@ -3265,8 +3273,10 @@ void application_nvs_wifi_tests(){
         check(f.wifi.submit({{2,1},1,1,LinkPhase::addressed},1)&&
               owner.confirm(1,1)==W::unknown&&f.storage.writes==1&&f.storage.commits==1&&
               !f.storage.live&&owner.start({2,2,30,9},1)==W::unknown&&f.storage.writes==1&&
-              f.aborts==(kind==3?0U:1U)&&f.storage.saved[19]==(kind==3?20U:10U),
-              "ambiguous write or finalization locks without compensating write");
+              f.aborts==1&&!f.active&&f.storage.saved[19]==(kind==3?20U:10U),
+              "ambiguous write or finalization quiesces exact trial once without compensating write");
+        backend.close();
+        check(f.aborts==1&&f.storage.writes==1,"terminal close never repeats trial cleanup or write");
     }
 }
 void application_wifi_setup_tests(){

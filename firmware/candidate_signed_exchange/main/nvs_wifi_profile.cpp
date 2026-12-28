@@ -9,31 +9,37 @@ namespace {
 struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
 constexpr char partition[]="thm_local",space[]="wifi_profile",key[]="selected";
 using Bytes=std::array<std::uint8_t,20>;
-template<std::size_t Pos> constexpr void put(Bytes& b,std::uint64_t value) noexcept {
+template<std::size_t Pos> constexpr void write_be64(Bytes& b,std::uint64_t value) noexcept {
     static_assert(Pos+8<=Bytes{}.size());
     [&]<std::size_t... I>(std::index_sequence<I...>) noexcept {
         ((std::get<Pos+I>(b)=static_cast<std::uint8_t>(value>>((7-I)*8))),...);
     }(std::make_index_sequence<8>{});
 }
-template<std::size_t Pos> constexpr std::uint64_t get(Bytes const& b) noexcept {
+template<std::size_t Pos> constexpr std::uint64_t read_be64(Bytes const& b) noexcept {
     static_assert(Pos+8<=Bytes{}.size());
     return [&]<std::size_t... I>(std::index_sequence<I...>) noexcept {
         return (std::uint64_t{} | ... | (static_cast<std::uint64_t>(std::get<Pos+I>(b))<<((7-I)*8)));
     }(std::make_index_sequence<8>{});
 }
 constexpr Bytes encode(WifiProfileRecord r) noexcept {
-    Bytes b{'T','H','W','1'};put<4>(b,r.generation);put<12>(b,r.profile);return b;
+    Bytes b{'T','H','W','1'};write_be64<4>(b,r.generation);write_be64<12>(b,r.profile);return b;
 }
 constexpr auto vector=encode({0x8123456789abcdefULL,0xfedcba9876543210ULL});
 static_assert(vector==Bytes{'T','H','W','1',0x81,0x23,0x45,0x67,0x89,0xab,0xcd,0xef,
     0xfe,0xdc,0xba,0x98,0x76,0x54,0x32,0x10});
-static_assert(get<4>(vector)==0x8123456789abcdefULL&&get<12>(vector)==0xfedcba9876543210ULL);
+static_assert(read_be64<4>(vector)==0x8123456789abcdefULL&&read_be64<12>(vector)==0xfedcba9876543210ULL);
+// Exercise the actual mutable-buffer call form too. An unqualified get<N>
+// competed with std::get through ADL and returned a single mutable byte.
+static_assert([]{
+    Bytes b=vector;
+    return read_be64<4>(b)==0x8123456789abcdefULL&&read_be64<12>(b)==0xfedcba9876543210ULL;
+}());
 }
 std::optional<WifiProfileRecord> NvsWifiProfileBackend::read_raw(nvs_handle_t h) const noexcept {
     Bytes b{};std::size_t size=b.size();
     if(!h||nvs_get_blob(h,key,b.data(),&size)!=ESP_OK||size!=b.size()||
        b[0]!='T'||b[1]!='H'||b[2]!='W'||b[3]!='1')return {};
-    WifiProfileRecord r{get<4>(b),get<12>(b)};
+    WifiProfileRecord r{read_be64<4>(b),read_be64<12>(b)};
     if(!r.generation||!r.profile)return {};
     return r;
 }
@@ -102,9 +108,11 @@ bool NvsWifiProfileBackend::commit(WifiSetupRequest const& r,WifiProfileRecord o
         close_raw();return false;
     }
     // Known durable new reference: never compensate or repeat the write.
-    // If finish is uncertain the owner will see unknown, not old profile.
-    active_.reset();previous_.reset();
+    // If finish is uncertain, preserve the exact trial identity for the
+    // owner's one abort/quiescence attempt, but close storage immediately.
+    // The driver's abort is not allowed to rewrite or restore this record.
     if(!driver_.finish(driver_.context,r)){close_raw();return false;}
+    active_.reset();previous_.reset();
     return true;
 }
 bool NvsWifiProfileBackend::abort(WifiSetupRequest const& r) noexcept {
