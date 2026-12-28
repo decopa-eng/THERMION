@@ -1,0 +1,49 @@
+#pragma once
+#include "network_owner_loop.hpp"
+#ifdef ESP_PLATFORM
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+namespace thm::qualification {
+// Caller reserves notification slot 0 for these bits. Both the station
+// producer and local STOP producer must keep this task alive; STOP is
+// explicitly submitted by the local input path, never by a network peer.
+// Task-context API, no physical STOP latency or actuator authority.
+[[nodiscard]] inline bool signal_owner_stop(TaskHandle_t task) noexcept {
+    return task&&xTaskNotify(task,owner_stop_bit,eSetBits)==pdPASS;
+}
+template<class Root> class SdkNetworkOwnerLoop final {
+    NetworkOwnerLoop<Root> loop_;
+    TaskHandle_t const task_;
+    [[nodiscard]] static std::uint32_t take(TickType_t ticks) noexcept {
+        std::uint32_t bits{};
+        if(xTaskNotifyWait(0,UINT32_MAX,&bits,ticks)!=pdTRUE)return 0;
+        return bits;
+    }
+public:
+    SdkNetworkOwnerLoop(Root& root,TaskHandle_t task,candidate::NetworkTick active,
+        candidate::NetworkTick monitor) noexcept:loop_(root,active,monitor),task_(task){}
+    SdkNetworkOwnerLoop(SdkNetworkOwnerLoop const&)=delete;
+    SdkNetworkOwnerLoop& operator=(SdkNetworkOwnerLoop const&)=delete;
+    // One bounded owner turn, with at most one notification wait.
+    // May sleep indefinitely ONLY if no live lane supplies a wake.
+    // A producer arriving between the check and wait sets persistent
+    // bits; xTaskNotifyWait clears on exit, not entry.
+    [[nodiscard]] NetworkOwnerEventResult advance() noexcept {
+        if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};
+        auto result=loop_.dispatch_notifications(take(0));
+        if(result.stop||result.network.state!=NetworkLoopState::waiting)return result;
+        TickType_t timeout=portMAX_DELAY;
+        if(result.network.wake){
+            const auto now=platform_monotonic_tick();
+            if(!now)return {loop_.wait_clock_failed(),{}};
+            static_assert(sizeof(TickType_t)<=sizeof(std::uint32_t));
+            constexpr auto cap=static_cast<std::uint32_t>(portMAX_DELAY)-1U;
+            static_assert(cap>0&&configTICK_RATE_HZ>0);
+            timeout=static_cast<TickType_t>(owner_wait_ticks(*now,*result.network.wake,
+                static_cast<std::uint32_t>(configTICK_RATE_HZ),cap));
+        }
+        return loop_.dispatch_notifications(take(timeout));
+    }
+};
+}
+#endif

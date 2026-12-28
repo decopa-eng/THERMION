@@ -3194,8 +3194,9 @@ void peer_provision_tests(){
                     check(before.turn&&before.turn->wifi==WifiConnectionState::admitted&&
                           before.turn->signed_exchange&&before.turn->printer_http==PrinterHttpProgress::pending&&
                           before.wake&&!closed_fd(fd),"STOP fixture has scheduled active consumers");
-                    check(stop_loop.local_stop()==thm::LocalStopStatus::delivered_mock&&
-                          !service.running()&&!service.active()&&closed_fd(fd)&&service.mode().stop_asserted(),
+                    const auto stopped=stop_loop.dispatch_notifications(owner_work_bit|owner_stop_bit);
+                    check(stopped.stop==thm::LocalStopStatus::delivered_mock&&!stopped.network.turn&&
+                          !stopped.network.wake&&!service.running()&&!service.active()&&closed_fd(fd)&&service.mode().stop_asserted(),
                           "owner STOP cancels both consumers before any timer wake");
                     const auto after=stop_loop.dispatch();
                     check(after.state==NetworkLoopState::serviced&&after.turn&&
@@ -5488,6 +5489,13 @@ void application_wifi_setup_tests(){
     };
     const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
     {
+        check(owner_wait_ticks(10,10,100,65534)==0&&owner_wait_ticks(10,9,100,65534)==0&&
+              owner_wait_ticks(0,1,100,65534)==1&&owner_wait_ticks(0,10000,100,65534)==1&&
+              owner_wait_ticks(0,10001,100,65534)==2&&
+              owner_wait_ticks(0,std::numeric_limits<NetworkTick>::max(),100,65534)==65534&&
+              owner_wait_ticks(0,1000000,1000,3)==3&&
+              owner_wait_ticks(0,1000000,0,65534)==0&&owner_wait_ticks(0,1000000,100,0)==0,
+              "finite notification wait rounds up, saturates and never overflows");
         CandidateNetworkTurn hint{};
         check(!hint.next_wake(100,10,100),"unavailable network has no wake hint");
         hint.wifi=WifiConnectionState::admitted;
@@ -5514,7 +5522,7 @@ void application_wifi_setup_tests(){
         NetworkOwnerLoop idle_loop(app,1000000,2000000);
         NetworkOwnerLoop invalid_loop(app,2,1);
         check(invalid_loop.dispatch().state==NetworkLoopState::invalid&&f.network_reads==0&&
-              invalid_loop.local_stop()==thm::LocalStopStatus::delivered_mock&&f.network_reads==0,
+              invalid_loop.dispatch_notifications(owner_stop_bit).stop==thm::LocalStopStatus::delivered_mock&&f.network_reads==0,
               "invalid cadence cannot drive root but cannot block local STOP");
         const auto first=idle_loop.dispatch();
         const auto quiet=idle_loop.dispatch();

@@ -1,0 +1,23 @@
+#pragma once
+#include "platform_clock.hpp"
+#include <cstdint>
+namespace thm::qualification {
+// Reserved owner-task notification bits; producers set bits, never send
+// commands or authority through the Wi-Fi event queue.
+inline constexpr std::uint32_t owner_work_bit=1U;
+inline constexpr std::uint32_t owner_stop_bit=2U;
+// Finite waits round up to avoid spinning for a sub-tick remainder.
+// Saturate BEFORE arithmetic can overflow and never use the indefinite
+// RTOS sentinel for a finite deadline. A deadline is not a guarantee of
+// task scheduling latency: every subsequent owner turn rechecks time.
+[[nodiscard]] constexpr std::uint32_t owner_wait_ticks(candidate::NetworkTick now,
+    candidate::NetworkTick deadline,std::uint32_t hz,std::uint32_t finite_max) noexcept {
+    if(!hz||!finite_max||deadline<=now)return 0;
+    constexpr candidate::NetworkTick second=1000000;
+    const auto delta=deadline-now,whole=delta/second;
+    if(whole>finite_max/hz)return finite_max;
+    const auto integer=whole*hz;
+    const auto fractional=((delta%second)*hz+second-1)/second;
+    return integer+fractional>=finite_max?finite_max:static_cast<std::uint32_t>(integer+fractional);
+}
+}

@@ -1,6 +1,7 @@
 #pragma once
 #include "thm/network_status_owner.hpp"
 #include "thm/wifi_setup.hpp"
+#include "network_owner_notification.hpp"
 #include <array>
 #include <span>
 #ifdef ESP_PLATFORM
@@ -55,7 +56,7 @@ struct StationOwnerWake {
 [[nodiscard]] inline StationOwnerWake station_task_wake(TaskHandle_t task) noexcept {
     if(!task)return {};
     return {task,[](void* p) noexcept {
-        (void)xTaskNotifyGive(static_cast<TaskHandle_t>(p));
+        (void)xTaskNotify(static_cast<TaskHandle_t>(p),owner_work_bit,eSetBits);
     }};
 }
 #endif

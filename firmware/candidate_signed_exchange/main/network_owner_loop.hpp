@@ -1,6 +1,7 @@
 #pragma once
 #include "candidate_application.hpp"
 #include "platform_clock.hpp"
+#include "network_owner_notification.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 // Cooperative scheduling adapter for an already constructed, serialized
@@ -14,6 +15,10 @@ struct NetworkLoopResult {
     NetworkLoopState state{NetworkLoopState::invalid};
     std::optional<CandidateNetworkTurn> turn{};
     std::optional<candidate::NetworkTick> wake{};
+};
+struct NetworkOwnerEventResult {
+    NetworkLoopResult network{};
+    std::optional<thm::LocalStopStatus> stop{};
 };
 template<class Root> class NetworkOwnerLoop final {
     Root& root_;
@@ -38,6 +43,21 @@ public:
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
         initialized_=false;wake_.reset();
         return root_.local_stop();
+    }
+    // Wait adapter discovered missing time after a waiting result.
+    // Terminate rather than sleep on an untrustworthy time source.
+    [[nodiscard]] NetworkLoopResult wait_clock_failed() noexcept {
+        if(busy_)return {};
+        if(failed_)return {NetworkLoopState::clock_failed,{},{}};
+        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
+        return clock_failed();
+    }
+    // Priority STOP consumes the notification turn by itself. The
+    // following call dispatches afresh (local_stop invalidates the wake).
+    // Notification bits do not grant permission to start an operation.
+    [[nodiscard]] NetworkOwnerEventResult dispatch_notifications(std::uint32_t bits) noexcept {
+        if(bits&owner_stop_bit)return {{},local_stop()};
+        return {dispatch((bits&owner_work_bit)!=0),{}};
     }
     // signaled bypasses the wake only for an explicit owner event/new work.
     // Early timer dispatch is cheap: no root/provider read. Missing or

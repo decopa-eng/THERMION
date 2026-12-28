@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "revision": 545,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "9e40d2a4ceb5a4068c7a077be9fb0b403458a5e6",
+  "candidate_receipt": "spec/review/CANDIDATE-STATION-OWNER-WAKE-STOP-REV545.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52374440635,
+    "job_id": 161998721775,
+    "exact_checkout_verified": true,
+    "checks": "9/9",
+    "markers": [
+      "THERMION_TLS_NETWORK_SCHEDULED_LOOP PASS (query and moon)"
+    ],
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "native": {
+    "run_id": 52374440568,
+    "jobs": [
+      {
+        "id": 161998721000,
+        "sanitizers": "OFF",
+        "checks": 4439,
+        "passed": 4439
+      },
+      {
+        "id": 161998721510,
+        "sanitizers": "ON",
+        "checks": 4439,
+        "passed": 4439
+      }
+    ],
+    "combined_checks": 8878,
+    "delta_per_profile": 11,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161998721638,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19693348,
+    "elf_sha256": "fa0e477fff4dae9604cad9e00d6d5a794d5d68e9af239182f0ba7fdc7c44bf89",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170364,
+      ".flash.text": 980002,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev544": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 32,
+      ".flash.text": 654,
+      ".iram0.text": 0
+    },
+    "entry_fixture_max_frame_bytes": 12048,
+    "station_application_case_frame_bytes": 11760,
+    "root_object_bytes": 7584,
+    "tls_owner_bytes": 864,
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52374440719,
+      52374440644,
+      52374440661,
+      52374440595,
+      52374440635,
+      52374440568
+    ]
+  },
+  "review": "Native event notification on accepted and refused events, concurrent handoff, partial-port rejection and dual-consumer STOP passed. Exact SDK Linux regression and isolated target link passed. Linked text +654 B, rodata +32 B; entry max and station application frames +16 B, static DRAM/IRAM/root/TLS object sizes unchanged.",
+  "limitations": [
+    "Target task notification was linked, not executed. No actual FreeRTOS wait, radio operation, physical STOP or production scheduling acceptance. No product or independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

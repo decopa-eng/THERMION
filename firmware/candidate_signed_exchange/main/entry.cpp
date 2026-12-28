@@ -25,6 +25,7 @@
 #include "station_lifecycle.hpp"
 #include "sdk_station_application.hpp"
 #include "network_owner_loop.hpp"
+#include "sdk_network_owner_loop.hpp"
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
@@ -120,7 +121,18 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
        binding.begin_shutdown(1,1000000,false,false)!=thm::WifiTeardownPhase::failed||
        lifecycle.teardown_phase()!=thm::WifiTeardownPhase::fresh||
        binding.bind_existing({},true))return 26;
-    binding.close();return 0;
+    binding.close();
+    // Link-only exercise of the actual task wait/STOP composition, with
+    // an unbound/closed application; never wait indefinitely in fixture.
+    SdkNetworkOwnerLoop sdk_loop(binding,xTaskGetCurrentTaskHandle(),1000,5000);
+    const auto sdk_first=sdk_loop.advance();
+    if(sdk_first.stop||!sdk_first.network.turn||
+       sdk_first.network.turn->wifi!=WifiConnectionState::closed||
+       !signal_owner_stop(xTaskGetCurrentTaskHandle()))return 26;
+    const auto sdk_stop=sdk_loop.advance();
+    if(sdk_stop.stop!=thm::LocalStopStatus::unavailable||sdk_stop.network.turn||
+       sdk_loop.advance().network.state!=NetworkLoopState::serviced)return 26;
+    return 0;
 }
 [[gnu::noinline]] int station_trust_case(bool partial) noexcept {
     // Independent non-inlined frame: never reserve two application roots

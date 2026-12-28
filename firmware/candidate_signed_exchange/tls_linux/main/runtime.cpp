@@ -370,7 +370,9 @@ extern "C" void app_main(){
             }
         };
         auto step_root=[&]() noexcept {
-            const auto dispatched=owner_loop.dispatch(work_signaled);
+            const auto event=owner_loop.dispatch_notifications(work_signaled?owner_work_bit:0U);
+            if(event.stop)fail("unexpected local STOP notification");
+            const auto& dispatched=event.network;
             work_signaled=false;
             if(dispatched.state==NetworkLoopState::waiting){
                 wait_for_wake(dispatched.wake);

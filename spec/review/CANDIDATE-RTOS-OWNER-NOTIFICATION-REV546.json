@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "revision": 546,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "9e40d2a4ceb5a4068c7a077be9fb0b403458a5e6",
+  "previous_verified": "spec/review/CANDIDATE-STATION-OWNER-WAKE-STOP-REV545-VERIFIED.json",
+  "change": "Reserve task notification bits for work and explicit local STOP instead of a shared counting notification. Add shared notification dispatch: STOP consumes its turn before any network I/O, clears prior wake; next turn dispatches afresh. Add FreeRTOS owner adapter with owner task identity check, persistent bits consumed at exit, at most one wait per advance, saturating finite tick conversion and separate indefinite sentinel only when no wake. Fresh monotonic time is rechecked by existing owner dispatch after wait; missing time before wait closes root. No task creation, auto-start, new thermal or radio authority.",
+  "tests": "Targeted native finite timeout conversion including overdue, sub-tick, overflow, invalid inputs; existing dual-consumer and invalid cadence STOP exercise simultaneous notification bits. Existing SDK Linux actual TLS fixture routes work through shared notification dispatch. Existing isolated ESP32-C3 link fixture instantiates SDK wait and local STOP composition. Continuity index atomically synchronized.",
+  "limitations": [
+    "Exact CI pending. ESP32-C3 task notification wait link only; Linux still uses POSIX qualification wait, not FreeRTOS. Finite waits round upward to RTOS tick granularity; deadlines are rechecked after wake but actual cleanup latency depends on scheduling. No real-time STOP guarantee, actual device event source or complete integrated firmware build. No physical/product/independent admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
