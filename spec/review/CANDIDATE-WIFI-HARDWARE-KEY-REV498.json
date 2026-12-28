@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "revision": 498,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "d28f336a7d2a844631cd8af01d6402baebb18db7",
+  "change": "Stable device-domain Wi-Fi wrapping-key derivation with exact selected-profile release authority and pre/post hardware/clock checks; wipe output on every failure, no cached key. ESP32-C3 adapter uses ESP-IDF 6.1.1 opaque PSA HMAC API for explicitly selected existing HMAC_UP eFuse slot, requires secure boot, flash encryption, read/write/purpose protection, rejects virtual eFuse; no provisioning/burn/config mutation. Existing sealed V1 wire remains unchanged.",
+  "references": [
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/peripherals/hmac.html",
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/system/efuse.html"
+  ],
+  "tests": "Eight focused native key authority, hardware denial, derivation failure, zero result, late revocation and foreign domain cases. Link fixture denied before hardware access. Existing native/target CI.",
+  "limitations": [
+    "No actual key block selected or provisioned, no hardware HMAC execution, no independent physical root qualification. Derived key is transient software RAM data, not opaque end-to-end AEAD. Writer must be supplied same domain-derived key under separate maintenance authority; actual key-release source, recovery and physical acceptance remain open. Rev497 native ON/OFF pass, target pending at inspection. Rev498 exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

@@ -20,6 +20,7 @@
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
 #include "sealed_wifi_credentials.hpp"
+#include "wifi_device_key.hpp"
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
@@ -4573,6 +4574,39 @@ void station_trial_driver_tests(){
               "changed final evidence refuses finish and drains exact attempt");
     }
 }
+void wifi_device_key_tests(){
+    using namespace thm::qualification;
+    struct Fixture {
+        unsigned checks{},roots{},derivations{},kind{};
+        WifiDeviceKey* output{};
+    };
+    for(unsigned kind=0;kind<8;++kind){
+        Fixture f;f.kind=kind;
+        const WifiHardwareKeyPort root{&f,[](void* p) noexcept{
+            auto& v=*static_cast<Fixture*>(p);++v.roots;
+            return v.kind!=2&&(v.kind!=5||v.roots==1);
+        },[](void* p,WifiKeyContext const& context,WifiDeviceKey& out) noexcept{
+            auto& v=*static_cast<Fixture*>(p);++v.derivations;
+            out.fill(v.kind==4?0:42);
+            return v.kind!=3&&context==wifi_key_context(17);
+        }};
+        const WifiKeyReleaseAuthority authority{&f,[](void* p,std::uint64_t domain,
+            WifiProfileRecord profile,NetworkTick) noexcept{
+            auto& v=*static_cast<Fixture*>(p);++v.checks;
+            if(v.output)v.output->fill(99);
+            return domain==17&&profile==WifiProfileRecord{1,10}&&v.kind!=1&&
+                (v.kind!=6||v.checks==1);
+        }};
+        WifiDeviceKeyOwner owner(17,root,authority);
+        const auto source=owner.source();
+        WifiDeviceKey output{};f.output=&output;output.fill(77);
+        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        const bool ok=source.resolve(source.context,kind==7?18U:17U,{1,10},*now+1000000,output);
+        check(ok==(kind==0)&&std::all_of(output.begin(),output.end(),[&](auto b){return b==(ok?42:0);})&&
+              f.derivations==((kind==0||(kind>=3&&kind<=6))?1U:0U),
+              "device key authority, protected hardware root and failure wipe");
+    }
+}
 void sealed_wifi_writer_tests(){
     using namespace thm::qualification;
     using R=SealedWifiCommit;
@@ -5238,6 +5272,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

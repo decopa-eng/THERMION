@@ -19,6 +19,7 @@
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
 #include "sealed_wifi_credentials.hpp"
+#include "wifi_device_key.hpp"
 #include "station_lifecycle.hpp"
 #include "sdk_station_application.hpp"
 #include "sdk_boot_observation.hpp"
@@ -84,6 +85,12 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     // No local credential input or qualified attempt witness in this fixture.
     // Construct the real SDK port but never execute a radio operation.
     StationCredentialSlot credential;
+    // Link-only fixture; absent release authority denies before HMAC or eFuse access.
+    SdkWifiHmacRoot hmac(6);
+    WifiDeviceKeyOwner device_key(17,hmac.port(),{});
+    const auto key_source=device_key.source();
+    WifiDeviceKey denied_key{};
+    if(key_source.resolve(key_source.context,17,{1,2},1000000,denied_key))return 25;
     SealedWifiWriter sealed;
     if(credential.provision(0,{},{},0,false)||
        sealed.commit(17,{},{1,2},{},{},{},{},{},{},1000000,false)!=SealedWifiCommit::refused)return 25;
