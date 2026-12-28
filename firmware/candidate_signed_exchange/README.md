@@ -244,3 +244,5 @@ Rev470: separate SDK other-slot rollback query from current confirmed running ro
 Rev471: actual SDK inactive-slot staging adapter under existing configured lease plus independent platform authority, exact signed image and bounded readback, explicit cancellation before cleanup. No boot selection, manifest installation, reboot or physical operation. Rev471 CI pending.
 
 Rev472: persist exact authenticated inactive-slot manifest after byte readback and before held lease release. Existing-only NVS compares running and inactive records before mutation and after commit, no retry or boot selection. Exact CI pending.
+
+Rev473: one-shot selection transaction consumes private verified staging receipt. Separate exclusive authority, fresh rollback/configuration evidence, exact revalidation, durable pending record and selected readback/completion required. RAM fixture only; actual SDK selector and durable journal still open. No physical operation or reboot. Exact CI pending.

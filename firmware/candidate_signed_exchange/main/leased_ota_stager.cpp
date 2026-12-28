@@ -78,7 +78,52 @@ OtaStageResult LeasedOtaStager::stage(UpdateRequest const& request,SignedImageVi
     if(owner_.complete(*ticket,true,tick)!=LeaseResult::released)return drain();
     const auto phase=owner_.status_port().current(tick).phase;
     const auto finished=now();
-    return finished&&*finished<request.intent.expiry&&phase==MaintenancePhase::lease_released?
-        R::staged_verified:R::unknown;
+    if(!finished||*finished>=request.intent.expiry||phase!=MaintenancePhase::lease_released)return R::unknown;
+    staged_=OtaStagedReceipt{request,*ticket,{image.manifest,image.signature},*finished};
+    return R::staged_verified;
+}
+OtaSelectionResult LeasedOtaStager::select(OtaSelectionBackend backend,OtaSelectionAuthority authority,bool approval) noexcept {
+    using R=OtaSelectionResult;
+    if(busy_||selection_attempted_||!staged_||!approval||!backend.context||!backend.revalidate||
+       !backend.prepare||!backend.choose||!backend.read_selected||!backend.complete||
+       !authority.context||!authority.check)return R::refused;
+    struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}} guard(busy_);
+    selection_attempted_=true;
+    const auto receipt=*staged_;staged_.reset(); // consume even on refusal
+    auto floor=receipt.completed_at;
+    auto now=[&]() noexcept -> std::optional<Tick>{
+        const auto t=authority_.clock(authority_.context);
+        if(!t||*t<floor||*t>=receipt.request.intent.expiry)return {};
+        floor=*t;return t;
+    };
+    auto allowed=[&](bool before_choice) noexcept {
+        const auto tick=now();
+        if(!tick||(before_choice&&!owner_.selection_ready(receipt.request,receipt.ticket,tick))||
+           !authority.check(authority.context,receipt,*tick))return false;
+        return now().has_value();
+    };
+    if(!allowed(true)||!backend.revalidate(backend.context,receipt)||!allowed(true))return R::refused;
+    const auto prepared=backend.prepare(backend.context,receipt);
+    if(prepared!=ManifestCommit::committed)
+        return prepared==ManifestCommit::refused?R::refused:R::unknown;
+    // Once a pending record exists, every failure is unresolved. Never
+    // retry or compensate the selector; recovery needs the durable record.
+    if(!allowed(true)||!backend.revalidate(backend.context,receipt)||!allowed(true))return R::unknown;
+    if(!backend.choose(backend.context,receipt)||!allowed(false)||
+       !backend.read_selected(backend.context,receipt)||!allowed(false))return R::unknown;
+    if(backend.complete(backend.context,receipt)!=ManifestCommit::committed||!allowed(false))return R::unknown;
+    // Re-read after durable completion; publication records the original
+    // completed observation, not a timestamp refreshed by a later reader.
+    if(!backend.read_selected(backend.context,receipt))return R::unknown;
+    const auto observed=now();
+    if(!observed)return R::unknown;
+    selected_=SelectionEvidence{receipt.ticket,receipt.request.image,*observed};
+    return R::selected;
+}
+SelectionEvidencePort LeasedOtaStager::selection_port() & noexcept {
+    return {this,[](void* p) noexcept{
+        auto& self=*static_cast<LeasedOtaStager*>(p);
+        return self.busy_?std::nullopt:self.selected_;
+    }};
 }
 }

@@ -114,7 +114,11 @@ struct Fixture {
     c::SignedImageView view{manifest,signature,image};
     c::SignedImageVerifier verifier(policy,{&view,[](void* p) noexcept{return std::optional{*static_cast<c::SignedImageView*>(p)};}});
     c::UpdateRequestOwner update(session,platform.port(),verifier.port());
-    c::ConfiguredUpdateOwner owner(update,f.config.port(),platform.port(),{},completion.evidence());
+    c::SelectionEvidencePort selection{};
+    c::ConfiguredUpdateOwner owner(update,f.config.port(),platform.port(),
+        {&selection,[](void* p) noexcept -> std::optional<c::SelectionEvidence>{
+            auto& s=*static_cast<c::SelectionEvidencePort*>(p);return s.read?s.read(s.context):std::nullopt;
+        }},completion.evidence());
     const OtaStageAuthority authority{&bytes,[](void* p,c::UpdateRequest const&,c::FlashTicket,c::Tick) noexcept{
         return static_cast<Bytes*>(p)->allow;
     },[](void* p) noexcept -> std::optional<c::Tick>{return static_cast<Bytes*>(p)->now;}};
@@ -149,9 +153,10 @@ struct Fixture {
                 ManifestCommit::committed:ManifestCommit::refused;
         }
     },authority);
+    selection=stager.selection_port();
     if(kind==5)view.signature[0]^=1;
     const auto result=stager.stage(f.request,view,true);
-    if(kind==0){
+    if(kind==0||kind>=10){
         if(result!=OtaStageResult::staged_verified||bytes.begins!=1||bytes.writes!=1||
            bytes.ends!=1||bytes.reads!=1||bytes.manifests!=1||bytes.aborts||owner.observe(0).phase!=c::MaintenancePhase::lease_released)return 26;
     }else if(kind==5){
@@ -171,10 +176,50 @@ struct Fixture {
            bytes.aborts!=(kind==1?0U:1U)||bytes.begins!=(kind==1?0U:1U)||
            bytes.ends!=((kind==3||kind==8)?1U:0U)||bytes.manifests!=(kind==8?1U:0U))return 26;
     }
-    return stager.stage(f.request,view,true)==OtaStageResult::refused?0:26;
+    if(stager.stage(f.request,view,true)!=OtaStageResult::refused)return 26;
+    struct Selection {
+        unsigned kind{},checks{},prepares{},choices{},reads{},commits{};
+        bool selected{};
+        Bytes* bytes{};
+    } choose{kind,0,0,0,0,0,false,&bytes};
+    const OtaSelectionBackend backend{&choose,
+        [](void* p,OtaStagedReceipt const& r) noexcept{
+            auto& x=*static_cast<Selection*>(p);
+            return x.kind!=10&&r.request.image==manifest.image&&r.manifest.signature==signature&&
+                r.ticket.sequence!=0&&x.bytes->manifests==1;
+        },
+        [](void* p,OtaStagedReceipt const&) noexcept{
+            auto& x=*static_cast<Selection*>(p);++x.prepares;
+            return x.kind==11?ManifestCommit::unknown:ManifestCommit::committed;
+        },
+        [](void* p,OtaStagedReceipt const&) noexcept{
+            auto& x=*static_cast<Selection*>(p);++x.choices;x.selected=true;return x.kind!=12;
+        },
+        [](void* p,OtaStagedReceipt const&) noexcept{
+            auto& x=*static_cast<Selection*>(p);++x.reads;return x.selected&&x.kind!=13;
+        },
+        [](void* p,OtaStagedReceipt const&) noexcept{
+            auto& x=*static_cast<Selection*>(p);++x.commits;
+            return x.kind==14?ManifestCommit::unknown:ManifestCommit::committed;
+        }};
+    const OtaSelectionAuthority grant{&choose,[](void* p,OtaStagedReceipt const&,c::Tick) noexcept{
+        auto& x=*static_cast<Selection*>(p);++x.checks;
+        return x.kind!=15;
+    }};
+    if(stager.select(backend,grant,false)!=OtaSelectionResult::refused||choose.prepares||choose.choices)return 26;
+    if(kind==16)bytes.now=10;
+    const auto chosen=stager.select(backend,grant,true);
+    const auto expected=kind==0?OtaSelectionResult::selected:
+        (kind>=11&&kind<=14)?OtaSelectionResult::unknown:OtaSelectionResult::refused;
+    if(chosen!=expected||stager.select(backend,grant,true)!=OtaSelectionResult::refused)return 26;
+    if(kind==0){
+        if(choose.prepares!=1||choose.choices!=1||choose.reads!=2||choose.commits!=1||
+           owner.observe(0).phase!=c::MaintenancePhase::selected)return 26;
+    }else if(selection.read(selection.context)||choose.choices!=((kind>=12&&kind<=14)?1U:0U))return 26;
+    return 0;
 }
 [[gnu::noinline]] int candidate_update_fixture() noexcept {
-    for(unsigned kind=0;kind<10;++kind)if(auto r=staging_case(kind);r)return r;
+    for(unsigned kind=0;kind<17;++kind)if(auto r=staging_case(kind);r)return r;
     if(auto r=rollback_case();r)return r;
     if(auto r=revoked_case(false);r)return r;
     return revoked_case(true);

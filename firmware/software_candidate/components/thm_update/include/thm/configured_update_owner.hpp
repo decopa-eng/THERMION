@@ -26,6 +26,8 @@ public:
     [[nodiscard]] LeaseResult poll(std::optional<Tick>) noexcept;
     [[nodiscard]] LeaseResult cancel(FlashTicket,std::optional<Tick>) noexcept;
     [[nodiscard]] LeaseResult complete(FlashTicket,bool,std::optional<Tick>) noexcept;
+    // Necessary selection precondition, not an execution grant.
+    [[nodiscard]] bool selection_ready(UpdateRequest const&,FlashTicket,std::optional<Tick>) noexcept;
     [[nodiscard]] MaintenanceStatus observe(std::optional<Tick>) noexcept;
     [[nodiscard]] UpdateRequestPort request_port() & noexcept;
     UpdateRequestPort request_port() &&=delete;

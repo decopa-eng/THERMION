@@ -55,6 +55,14 @@ LeaseResult ConfiguredUpdateOwner::complete(FlashTicket t,bool cleanup,std::opti
     }else if(result==LeaseResult::draining)status_.phase=MaintenancePhase::draining;
     return result;
 }
+bool ConfiguredUpdateOwner::selection_ready(UpdateRequest const& request,FlashTicket ticket,std::optional<Tick> now) noexcept {
+    if(!clock(now)||active_||!released_||unresolved_release_||selected_||
+       status_.phase!=MaintenancePhase::lease_released||status_.request!=request||status_.ticket!=ticket||
+       *now>=request.intent.expiry||!config_.compatible(request,now))return false;
+    const auto boot=boot_.current(now);
+    return boot&&boot->observed_at==*now&&boot->running==request.rollback&&
+        boot->security==BootSecurity::verified&&boot->validation==BootValidation::confirmed&&boot->rollback_eligible;
+}
 MaintenanceStatus ConfiguredUpdateOwner::observe(std::optional<Tick> now) noexcept {
     if(!clock(now))return status_;
     if(active_){(void)poll(now);return status_;}
