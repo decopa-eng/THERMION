@@ -59,6 +59,8 @@ public:
     [[nodiscard]] bool begin_query(candidate::ReadOnlyQuery,candidate::SessionToken) noexcept;
     [[nodiscard]] SdkTlsQueryProgress step_query() noexcept;
     [[nodiscard]] std::optional<candidate::SessionPayload> take_query() noexcept;
+    // Single caller-owned result; unchanged on refusal, consumed on success.
+    [[nodiscard]] bool take_query_into(candidate::SessionPayload&) noexcept;
     // Combined handshake and fixed status operation, sharing caller's
     // original monotonic deadline. No renewed time budget after handshake.
     [[nodiscard]] bool begin_status_until(std::uint16_t,std::string_view,std::span<unsigned char const>,

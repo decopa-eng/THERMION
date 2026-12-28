@@ -181,15 +181,18 @@ PrinterHttpProgress CandidatePrinter::step_http() noexcept {
     if(progress==P::pending)return progress;
     if(progress!=P::delivered){close();return P::refused;}
     const auto received=platform_monotonic_tick();
-    std::optional<SessionPayload> payload;
-    if(auto* plain=std::get_if<PrinterHttpExchange>(&http_))payload=plain->take(received);
+    // Both transports write into one result buffer; no optional-return
+    // assignment temporaries. Retire the transport before provider callbacks.
+    SessionPayload payload{};
+    bool taken=false;
+    if(auto* plain=std::get_if<PrinterHttpExchange>(&http_))taken=plain->take_into(payload,received);
 #ifdef ESP_PLATFORM
-    else if(auto* tls=std::get_if<SdkLocalTls>(&http_))payload=tls->take_query();
+    else if(auto* tls=std::get_if<SdkLocalTls>(&http_))taken=tls->take_query_into(payload);
 #endif
     http_.emplace<std::monostate>();
     const auto now=platform_monotonic_tick();
-    if(!payload||!received||!platform_within_deadline(now,*received,http_deadline_)||
-       !submit_at(payload->token,{payload->bytes.data(),payload->size},http_deadline_,*now)){
+    if(!taken||!received||!platform_within_deadline(now,*received,http_deadline_)||
+       !submit_at(payload.token,{payload.bytes.data(),payload.size},http_deadline_,*now)){
         close();return P::refused;
     }
     return P::delivered;

@@ -56,6 +56,8 @@ public:
         candidate::NetworkTick deadline,std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] PrinterHttpProgress step(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] std::optional<candidate::SessionPayload> take(std::optional<candidate::NetworkTick>) noexcept;
+    // Single caller-owned result; unchanged on refusal, consumed on success.
+    [[nodiscard]] bool take_into(candidate::SessionPayload&,std::optional<candidate::NetworkTick>) noexcept;
     void cancel() noexcept;
 };
 }

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "revision": 521,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "396f810dcc208296253cb2ce36ac00474d8105f5",
+  "previous_ci": {
+    "runtime_run": 52312658686,
+    "runtime_cases": "8/8",
+    "native_target_run": 52312658630,
+    "native_checks": 8678,
+    "continuity_runs": [
+      52316987912,
+      52316987903,
+      52316987955,
+      52316987964
+    ],
+    "printer_step_http_frame_bytes": 752
+  },
+  "change": "Replace optional-return assignment temporaries in CandidatePrinter::step_http with a single caller-owned SessionPayload and direct consuming take_into / take_query_into operations. Preserve existing optional-return compatibility wrappers, failure output unchanged, one-shot consumption, transport destruction before provider callbacks and post-transfer deadline recheck.",
+  "tests": "Existing native plain transport regressions; existing actual SDK Linux 8-case runtime suite now exercises direct take for successful and rejected composite exchanges, sentinel unchanged on refusal and repeated take refused. Isolated target link and compiler stack evidence. No added duplicate suites.",
+  "acceptance": "Verify exact CI and compare measured CandidatePrinter::step_http frame against Rev520 752 bytes; if no reduction reconsider design. No whole-call-chain or runtime RAM/CPU claim.",
+  "limitations": [
+    "Exact CI pending; no verified frame reduction yet.",
+    "Linux runtime exercises TLS owner and provider classes, not root application; target link only.",
+    "No external printer connection, production trust/credentials, physical/product/independent acceptance. INT-344-B/C open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

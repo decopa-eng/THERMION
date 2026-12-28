@@ -97,9 +97,11 @@ extern "C" void app_main(){
                 progress=tls.step_status();
                 if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
             }
-            const auto response=tls.take_query();
+            SessionPayload response{};
+            response.size=1;response.bytes[0]=0xa5;
+            const bool taken=tls.take_query_into(response);
             if(query){
-                if(progress!=Q::delivered||!response||response->token!=token)fail("encrypted delivery");
+                if(progress!=Q::delivered||!taken||response.token!=token)fail("encrypted delivery");
                 const pa::AdvisoryConfig cfg{{moon?pa::PrinterProvider::klipper:pa::PrinterProvider::prusa,11,22},
                                              true,true,false,1000000,0,0};
                 // Feed the same production provider session/decoder sequence
@@ -108,8 +110,8 @@ extern "C" void app_main(){
                 if(!now||*now>=*deadline)fail("provider deadline");
                 auto deliver=[&](auto& owner){
                     if(!owner.begin(identity,1,*deadline,*now)||
-                       owner.start(token,response->size,*deadline,*now)!=SessionResult::accepted||
-                       owner.fragment(token,0,{response->bytes.data(),response->size},true,*now)!=SessionResult::complete||
+                       owner.start(token,response.size,*deadline,*now)!=SessionResult::accepted||
+                       owner.fragment(token,0,{response.bytes.data(),response.size},true,*now)!=SessionResult::complete||
                        !owner.ingest(token,*now)||owner.notify(token,true,*now)!=SessionResult::notified)fail("provider delivery");
                     const auto view=owner.view(now);
                     if(view.network!=identity||!view.observation.activity||view.observation.activity->value!=pa::PrinterActivity::printing||
@@ -119,7 +121,9 @@ extern "C" void app_main(){
                 if(moon){MoonrakerOwner owner(network,cfg);deliver(owner);}
                 else {PrusaLinkOwner owner(network,cfg);deliver(owner);}
                 std::printf("THERMION_TLS_ADVISORY %s PASS\n",moon?"moonraker":"prusalink");
-            }else if(progress!=Q::refused||response)fail("invalid TLS response delivered");
+            }else if(progress!=Q::refused||taken||response.size!=1||response.bytes[0]!=0xa5)
+                fail("invalid TLS response delivered or output modified");
+            if(tls.take_query_into(response))fail("repeated direct take");
         }
     }else if(result!=P::refused||(flags&required)!=required){
         std::fprintf(stderr,"THERMION_TLS_CERT_EVIDENCE case=%s result=%u flags=%lu required=%lu\n",

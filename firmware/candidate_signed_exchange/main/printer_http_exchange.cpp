@@ -158,8 +158,13 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
     complete_=true;return P::delivered;
 }
 std::optional<SessionPayload> PrinterHttpExchange::take(std::optional<NetworkTick> now) noexcept {
-    if(!complete_)return {};
-    if(!live(now)){cancel();return {};}
-    auto result=payload_;cancel();return result;
+    std::optional<SessionPayload> result{std::in_place};
+    if(!take_into(*result,now))result.reset();
+    return result;
+}
+bool PrinterHttpExchange::take_into(SessionPayload& result,std::optional<NetworkTick> now) noexcept {
+    if(!complete_)return false;
+    if(!live(now)){cancel();return false;}
+    result=payload_;cancel();return true;
 }
 }

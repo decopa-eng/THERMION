@@ -194,10 +194,15 @@ SdkTlsQueryProgress SdkLocalTls::step_status() noexcept {
     return P::pending;
 }
 std::optional<SessionPayload> SdkLocalTls::take_query() noexcept {
-    if(busy_||!tls_||!query_complete_)return {};
+    std::optional<SessionPayload> result{std::in_place};
+    if(!take_query_into(*result))result.reset();
+    return result;
+}
+bool SdkLocalTls::take_query_into(SessionPayload& result) noexcept {
+    if(busy_||!tls_||!query_complete_)return false;
     Busy guard(busy_);
-    if(!live()){retire();return {};}
-    auto result=response_;retire();return result;
+    if(!live()){retire();return false;}
+    result=response_;retire();return true;
 }
 }
 #endif
