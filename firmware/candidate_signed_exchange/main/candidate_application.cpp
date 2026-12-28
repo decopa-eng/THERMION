@@ -333,7 +333,7 @@ bool CandidateApplication::start_periodic_printer(NvsPrinterTrustAuthority& auth
     return true;
 }
 std::optional<NetworkTick> CandidateApplication::next_printer_poll_tick() const noexcept {
-    if(busy_||closed_||printer_schedule_.state!=PrinterSchedule::State::waiting)return {};
+    if(busy_||closed_||wifi_network_retired_||printer_schedule_.state!=PrinterSchedule::State::waiting)return {};
     return printer_schedule_.due;
 }
 PeriodicPrinterProgress CandidateApplication::poll_periodic_printer() noexcept {
@@ -342,9 +342,12 @@ PeriodicPrinterProgress CandidateApplication::poll_periodic_printer() noexcept {
     if(busy_||closed_)return P::refused;
     Busy busy(busy_);
     auto& run=printer_schedule_;
-    if(run.state==S::complete)return P::complete;
     if(run.state==S::idle||run.state==S::retired)return P::refused;
     auto fail=[&]() noexcept {retire_printer_schedule();return P::refused;};
+    // A borrowed network gate can observe sticky loss between owner turns.
+    // Never publish an old completion or pending due tick after that loss.
+    if(wifi_network_retired_)return fail();
+    if(run.state==S::complete)return P::complete;
     const auto now=platform_monotonic_tick();
     if(!platform_within_deadline(now,run.last,run.deadline)||wifi_network_retired_||
        wifi_state_!=WifiSetupResult::committed)return fail();

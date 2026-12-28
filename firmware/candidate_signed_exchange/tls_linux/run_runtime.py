@@ -111,8 +111,10 @@ def execute(binary, directory, mode):
             if mode in ("query","moon") and "THERMION_TLS_RECOVERY_ROOT_RETIRED PASS" not in proc.stdout:
                 raise RuntimeError("missing approved recovery retirement evidence")
             if mode=="moon" and ("THERMION_TLS_REPEATED_STATUS PASS" not in proc.stdout or
-                                 "THERMION_TLS_APPROVED_SESSION_RESTART PASS" not in proc.stdout):
-                raise RuntimeError("missing repeated or replacement root observation")
+                                 "THERMION_TLS_APPROVED_SESSION_RESTART PASS" not in proc.stdout or
+                                 "THERMION_TLS_WAITING_GATE_LOSS PASS" not in proc.stdout or
+                                 "THERMION_TLS_COMPLETED_GATE_LOSS PASS" not in proc.stdout):
+                raise RuntimeError("missing periodic root lifecycle evidence")
             if mode in ("moon","revoked"):
                 expected_marker = ("THERMION_TLS_NVS_ROOT_ADVISORY PASS" if mode=="moon"
                                    else "THERMION_TLS_NVS_POST_RESPONSE_REVOKE PASS")

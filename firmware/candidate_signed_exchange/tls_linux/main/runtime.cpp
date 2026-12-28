@@ -302,7 +302,7 @@ extern "C" void app_main(){
                 fail("root STOP retirement");
             if(moon&&!cancel_trust.retired())fail("STOP grant not retired");
         }
-        if(moon){
+        if(moon)for(bool lost:{false,true}){
             RootNetwork canceled_network;auto canceled_ports=canceled_network.ports();
             NvsPrinterTrustAuthority canceled_authority(17,anchor.port());
             canceled_ports.printer_tls_trust=canceled_authority.port();
@@ -313,12 +313,28 @@ extern "C" void app_main(){
                !canceled.select_printer(canceled_ports.network,cfg)||
                !canceled.start_periodic_printer(canceled_authority,endpoint,"thermion.test",{ca.data(),size},
                                                wall,root_token,750000,5000000,2,true)||
-               !canceled.next_printer_poll_tick()||
-               canceled.local_stop()!=thm::LocalStopStatus::delivered_mock||
-               canceled.next_printer_poll_tick()||
+               !canceled.next_printer_poll_tick())
+                fail("periodic cancellation fixture");
+            if(lost){
+                const auto gate=canceled.wifi_network_port();
+                if(!gate.context)fail("periodic loss gate");
+                canceled_network.available=false;
+                // Borrowed callback alone marks loss; no root dashboard or
+                // service poll may perform cleanup before the due-tick check.
+                if(gate.current(platform_monotonic_tick())||canceled.next_printer_poll_tick())
+                    fail("retired schedule still advertised");
+                canceled_network.available=true;
+                if(canceled.poll_periodic_printer()!=PeriodicPrinterProgress::refused||
+                   canceled.wifi_setup_state()!=WifiSetupResult::committed||
+                   gate.current(platform_monotonic_tick()))
+                    fail("waiting schedule revived after loss");
+                std::printf("THERMION_TLS_WAITING_GATE_LOSS PASS\n");
+            }else if(canceled.local_stop()!=thm::LocalStopStatus::delivered_mock)
+                fail("periodic STOP before socket");
+            if(canceled.next_printer_poll_tick()||
                canceled.poll_periodic_printer()!=PeriodicPrinterProgress::refused||
                canceled.printer_view().network)
-                fail("periodic STOP before socket");
+                fail("periodic cancellation retirement");
         }
         RootNetwork f;auto ports=f.ports();RootPreferences prefs;
         if(moon)ports.printer_tls_trust=trust.port();
@@ -425,6 +441,15 @@ extern "C" void app_main(){
            app.wifi_connection_state()!=WifiConnectionState::admitted)
             fail("healthy recovery refused");
         f.available=false;
+        if(moon){
+            // Completed run still owns replacement eligibility until the
+            // gate loses its admitted identity. A direct borrowed-port
+            // observation must invalidate it before any display poll.
+            if(old_gate.current(platform_monotonic_tick())||
+               app.poll_periodic_printer()!=R::refused)
+                fail("completed schedule survived borrowed gate loss");
+            std::printf("THERMION_TLS_COMPLETED_GATE_LOSS PASS\n");
+        }
         const auto lost=app.local_dashboard();
         if(lost.wifi!=WifiConnectionState::retired||lost.printer.provider||lost.printer.activity||
            lost.printer.progress_permille||app.printer_view().network||

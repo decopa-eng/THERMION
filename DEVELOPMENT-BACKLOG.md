@@ -1253,3 +1253,7 @@ Rev534 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-
 Rev534 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-STATION-SHUTDOWN-DEADLINE-REV534-VERIFIED.json), exact 35bf0129a3e9a1a2de923cfa3027059ca8e922f4, SDK Linux 9/9, native 8730/8730, target 84 units, six workflows SUCCESS. Source-reviewed absolute shutdown deadline, compile/link only for actual station. Measured 19120 B fixture frame follow-up; no physical/product/independent admission.
 
 Rev535 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-FIXTURE-STACK-REV535.json) separate non-inlined station trust fixture, no concurrent root allocation, valid earlier guard fields and partial trust refusal. Exact target link/frame evidence pending; no production change or physical execution.
+
+Rev535 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-STATION-FIXTURE-STACK-REV535-VERIFIED.json) exact ca68f5c3642e5fb17ff17dc0d6e143f7e6e1f23f, five workflows SUCCESS, native 8730/8730, target 84 units. Maximum fixture frame -7104 B, static text +286 B; target link-only, no runtime RAM claim.
+
+Rev536 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PRINTER-OBSERVED-GATE-LOSS-REV536.json) sticky borrowed gate loss suppresses stale scheduled tick/completion and retires on owner poll. Existing SDK Linux case expanded without extra server connection; exact CI pending. INT-344-B/C open.
