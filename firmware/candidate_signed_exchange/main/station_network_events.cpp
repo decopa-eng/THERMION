@@ -32,6 +32,7 @@ bool StationNetworkEvents::consume(StationEvent event,std::optional<NetworkTick>
         if(!associated_)return false;
         if(address_==max){terminal_=true;return false;}
         ++address_;value.identity.address=address_;value.phase=LinkPhase::addressed;break;
+    case StationEvent::started:
     case StationEvent::disconnected:
     case StationEvent::ipv4_lost:
         associated_=false;
@@ -55,10 +56,19 @@ bool StationEventQueue::enqueue(StationEvent event,std::optional<NetworkTick> no
 bool StationEventQueue::enqueue_association(std::span<std::uint8_t const> ssid,std::optional<NetworkTick> now) noexcept {
     return enqueue_checked(StationEvent::associated,now,ssid);
 }
+void StationEventQueue::retire_locked() noexcept {
+    lost_=true;trial_ssid_.fill(0);trial_ssid_size_=0;snapshot_.reset();
+}
+std::optional<NetworkTick> StationEventQueue::first_start() noexcept {
+    Guard guard(*this);
+    if(lost_||pretrial_activity_||trial_||head_!=tail_||!start_seen_)return {};
+    return start_tick_;
+}
 bool StationEventQueue::arm_trial(WifiSetupRequest const& request,std::span<std::uint8_t const> ssid,
     NetworkTick start) noexcept {
     Guard guard(*this);
-    if(lost_||trial_||head_!=tail_||(snapshot_&&snapshot_->phase!=LinkPhase::disconnected)||
+    if(lost_||pretrial_activity_||trial_||head_!=tail_||snapshot_||
+       (last_read_&&start<*last_read_)||(last_enqueued_&&start<*last_enqueued_)||
        !request.sequence||!request.expected_generation||!request.profile||start>=request.expiry||
        ssid.empty()||ssid.size()>trial_ssid_.size())return false;
     trial_=request;trial_start_=start;trial_ssid_size_=ssid.size();
@@ -68,21 +78,34 @@ bool StationEventQueue::enqueue_checked(StationEvent event,std::optional<Network
     std::span<std::uint8_t const> ssid) noexcept {
     Guard guard(*this);
     if(lost_)return false;
-    if(!now||event==StationEvent::stream_lost){lost_=true;return false;}
+    if(!now||event==StationEvent::stream_lost||
+       (last_enqueued_&&*now<*last_enqueued_)||(last_read_&&*now<*last_read_)){
+        retire_locked();return false;
+    }
+    last_enqueued_=now;
+    if(!trial_){
+        if(event==StationEvent::started&&!start_seen_&&!pretrial_activity_){
+            start_seen_=true;start_tick_=now;
+        }else{
+            // Never allow a first-connect trial after ANY prior station
+            // activity, even if its positive status later expires.
+            pretrial_activity_=true;
+        }
+    }
     if(trial_){
         // No positive observation from a stale, repeated or foreign
         // association. Loss is terminal for this single attempt lane.
-        if(*now<trial_start_||*now>=trial_->expiry){lost_=true;return false;}
+        if(*now<trial_start_||*now>=trial_->expiry){retire_locked();return false;}
         if(event==StationEvent::associated&&!trial_associated_&&
            ssid.size()==trial_ssid_size_&&std::equal(ssid.begin(),ssid.end(),trial_ssid_.begin())){
             trial_associated_=true;
             trial_ssid_.fill(0);trial_ssid_size_=0;
         }else if(event==StationEvent::ipv4_ready&&trial_associated_&&!trial_addressed_){
             trial_addressed_=true;trial_ip_=*now;
-        }else{lost_=true;return false;}
+        }else{retire_locked();return false;}
     }
     const auto next=(head_+1U)%slots;
-    if(next==tail_){lost_=true;return false;}
+    if(next==tail_){retire_locked();return false;}
     queue_[head_]={event,*now};
     head_=next;
     return true;
@@ -98,8 +121,10 @@ std::optional<NetworkStatus> StationEventQueue::current(std::optional<NetworkTic
     unsigned remaining{};
     {
         Guard guard(*this);
-        if(!now){lost_=true;return {};}
         if(lost_)return {};
+        if(!now||(last_read_&&*now<*last_read_)){retire_locked();return {};}
+        // Advance the read floor only on a completely consumed snapshot,
+        // not a read that encounters a future event or an overlapping batch.
         remaining=(head_+slots-tail_)%slots;
     }
     // At most eight entries from the initial batch. The lock covers one
@@ -124,7 +149,7 @@ std::optional<NetworkStatus> StationEventQueue::current(std::optional<NetworkTic
     {
         Guard guard(*this);
         if(lost_||head_!=tail_)return {};
-        snapshot_=status;
+        snapshot_=status;last_read_=now;
     }
     return status;
 }
@@ -150,8 +175,11 @@ std::optional<NetworkStatus> SdkStationEvents::current(std::optional<NetworkTick
     if(!attached_||!instance_)return {};
     return events_.port().current(now);
 }
+std::optional<NetworkTick> SdkStationEvents::first_start() noexcept {
+    return attached_&&instance_?events_.first_start():std::nullopt;
+}
 bool SdkStationEvents::arm_trial(WifiSetupRequest const& r,std::span<std::uint8_t const> ssid,NetworkTick start) noexcept {
-    return attached_&&instance_&&events_.arm_trial(r,ssid,start);
+    return first_start().has_value()&&events_.arm_trial(r,ssid,start);
 }
 std::optional<WifiTrialEvidence> SdkStationEvents::trial_evidence() noexcept {
     return attached_&&instance_?events_.trial_evidence():std::nullopt;
@@ -196,7 +224,7 @@ bool SdkStationEvents::consume(esp_event_base_t base,std::int32_t event,void con
             if(!connected.ssid_len||connected.ssid_len>sizeof(connected.ssid))return stream_lost(now);
             return events_.enqueue_association({connected.ssid,connected.ssid_len},now);
         }
-        case WIFI_EVENT_STA_START:
+        case WIFI_EVENT_STA_START:return events_.enqueue(StationEvent::started,now);
         case WIFI_EVENT_STA_DISCONNECTED:
         case WIFI_EVENT_STA_STOP:return events_.enqueue(StationEvent::disconnected,now);
         default:return false;

@@ -12,7 +12,7 @@
 #include <mutex>
 #endif
 namespace thm::qualification {
-enum class StationEvent : std::uint8_t { associated, ipv4_ready, disconnected, ipv4_lost, stream_lost };
+enum class StationEvent : std::uint8_t { associated, ipv4_ready, disconnected, ipv4_lost, stream_lost, started };
 // Serialized event consumer. Caller owns ordered, loss-detecting delivery
 // and one owner per boot; no polling-based inference of continuous Wi-Fi.
 // Every association and IPv4 acquisition changes the corresponding
@@ -47,13 +47,16 @@ class StationEventQueue final {
     StationNetworkEvents events_;
     std::array<Entry,slots> queue_{};
     unsigned head_{},tail_{};
-    bool lost_{};
+    bool lost_{},pretrial_activity_{},start_seen_{};
+    std::optional<candidate::NetworkTick> last_enqueued_{},last_read_{};
+    std::optional<candidate::NetworkTick> start_tick_{};
     std::optional<candidate::WifiSetupRequest> trial_{};
     std::array<std::uint8_t,32> trial_ssid_{};
     std::size_t trial_ssid_size_{};
     candidate::NetworkTick trial_start_{},trial_ip_{};
     bool trial_associated_{},trial_addressed_{};
     std::optional<candidate::NetworkStatus> snapshot_{};
+    void retire_locked() noexcept;
     [[nodiscard]] bool enqueue_checked(StationEvent,std::optional<candidate::NetworkTick>,
         std::span<std::uint8_t const>) noexcept;
 #ifdef ESP_PLATFORM
@@ -92,6 +95,9 @@ public:
     // Arm only under independently established exclusive first-connect
     // ownership and old-producer quiescence. Queue silence alone is NOT
     // a producer fence. No SDK command or attempt identity is inferred.
+    // No prior association, IP, loss, or repeated start may be hidden by
+    // draining/expiry. A fresh-start witness is historical, not a fence.
+    [[nodiscard]] std::optional<candidate::NetworkTick> first_start() noexcept;
     [[nodiscard]] bool arm_trial(candidate::WifiSetupRequest const&,std::span<std::uint8_t const> ssid,
         candidate::NetworkTick start) noexcept;
     // Historical snapshot of the SAME consumed network event; no clock
@@ -128,6 +134,7 @@ public:
     [[nodiscard]] bool attach_default() noexcept;
     [[nodiscard]] bool detach_default() noexcept;
     [[nodiscard]] bool registered() const noexcept{return instance_!=nullptr;}
+    [[nodiscard]] std::optional<candidate::NetworkTick> first_start() noexcept;
     [[nodiscard]] bool arm_trial(candidate::WifiSetupRequest const&,std::span<std::uint8_t const>,
         candidate::NetworkTick) noexcept;
     [[nodiscard]] std::optional<candidate::WifiTrialEvidence> trial_evidence() noexcept;

@@ -1842,6 +1842,33 @@ void peer_provision_tests(){
                       !pending.arm_trial(trial_request,ssid,1),
                       "pending old event cannot arm a trial");
             }
+            {
+                StationEventQueue first(20);
+                check(first.enqueue(StationEvent::started,0)&&!first.first_start()&&
+                      !first.port().current(0)&&first.first_start()==0&&
+                      first.arm_trial(trial_request,ssid,1),
+                      "single consumed fresh start is historical first-connect witness");
+            }
+            {
+                StationEventQueue prior(20);
+                check(prior.enqueue(StationEvent::associated,0)&&
+                      prior.enqueue(StationEvent::disconnected,1)&&!prior.port().current(2)&&
+                      !prior.arm_trial(trial_request,ssid,2),
+                      "drained prior association cannot masquerade as first connect");
+            }
+            {
+                StationEventQueue duplicate(20);
+                check(duplicate.enqueue(StationEvent::started,0)&&
+                      duplicate.enqueue(StationEvent::started,1)&&!duplicate.port().current(1)&&
+                      !duplicate.first_start()&&!duplicate.arm_trial(trial_request,ssid,2),
+                      "duplicate start prevents first-connect attribution");
+            }
+            {
+                StationEventQueue regressed(20);
+                check(!regressed.port().current(4)&&!regressed.arm_trial(trial_request,ssid,3)&&
+                      !regressed.enqueue_association(ssid,3)&&!regressed.port().current(5),
+                      "old producer tick cannot resurrect queue after newer read");
+            }
             StationEventQueue overflow(20);
             check(overflow.enqueue(StationEvent::associated,0)&&overflow.enqueue(StationEvent::ipv4_ready,0)&&
                   addressed_identity(overflow.port().current(0),0)==id,"queue overflow fixture addressed");

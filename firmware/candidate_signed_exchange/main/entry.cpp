@@ -18,6 +18,7 @@
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
+#include "station_lifecycle.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -36,8 +37,12 @@ using namespace thm::qualification;
     // Construct the real SDK port but never execute a radio operation.
     StationCredentialSlot credential;
     if(credential.provision(0,{},{},0,false))return 25;
+    SdkStationLifecycle lifecycle(1000000);
+    if(lifecycle.prepare(false)||lifecycle.events()||
+       lifecycle.request_start(1000000,false,false,false)!=thm::WifiStartPhase::failed||
+       lifecycle.poll_start()!=thm::WifiStartPhase::failed)return 25;
     SdkStationEvents station(nullptr,1000000);
-    SdkStationTrialWitness witness(station,{});
+    SdkStationTrialWitness witness(station,lifecycle.witness());
     StationTrialDriver trial(credential.port(),sdk_station_radio(),witness.port());
     NvsWifiProfileBackend profile(trial.port());
     if(profile.open_existing(false))return 25;

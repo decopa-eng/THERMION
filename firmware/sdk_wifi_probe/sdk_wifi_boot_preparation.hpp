@@ -13,8 +13,10 @@ enum class WifiBootResult : std::uint8_t {
 // On failure retain any acquired global resources for boot lifetime.
 // A prepared netif is NOT an attributed link or publication authority.
 class SdkWifiPreparedSession;
+namespace qualification { class SdkStationLifecycle; }
 class SdkWifiBootPreparation final {
     friend class SdkWifiPreparedSession;
+    friend class qualification::SdkStationLifecycle;
     esp_netif_t* netif_{};
     WifiBootResult result_{WifiBootResult::fresh};
     // Only the nonmoving session composition may consume the resource.
