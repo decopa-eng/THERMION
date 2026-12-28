@@ -1,5 +1,7 @@
 # THERMION — Current project state and continuity ledger
 
+**Active software-first continuity (Rev500 candidate, 2026-12-28; Ajan 00 technical self-review):** [Receipt](spec/review/CANDIDATE-WIFI-DURABLE-AUTHORITY-REV500.json) ties local key release and sealed credential writes to actual selected durable profile, separate external grants and fresh pre/post read-only checks. Next-generation secret cannot precede selection. Rev499 corrected native ON/OFF passed; target pending at inspection. Rev500 exact CI pending. Cross-namespace interruption recovery, exclusive ownership, producer-fenced reconnect and physical acceptance remain open.
+
 **Rev499 SDK compatibility follow-up:** Rev498 native ON/OFF passed; isolated-link [52261271233](https://github.com/decopa-eng/THERMION/actions/runs/52261271233) failed on removed legacy `hmac_key_id_t` type. Use the actual PSA descriptor field type, preserve the existing bounded slot and security checks. Exact corrected CI pending; no physical execution.
 
 **Active software-first continuity (Rev499 candidate, 2026-12-28; Ajan 00 technical self-review):** [Receipt](spec/review/CANDIDATE-WIFI-BOUND-WRITER-REV499.json) binds sealed Wi-Fi writer to device-key release and separate flash/entropy authority with one absolute deadline; native-only raw-key seam. Four integrated cases and exact next-generation migration. Rev498 native ON/OFF successful at inspection, target pending. Rev499 exact CI pending. INT-344-B open; no physical/product admission.

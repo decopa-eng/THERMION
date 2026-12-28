@@ -28,7 +28,7 @@ class NvsWifiProfileBackend final {
     std::optional<candidate::WifiSetupRequest> active_{};
     std::optional<candidate::WifiProfileRecord> previous_{};
     bool attempted_{},busy_{};
-    [[nodiscard]] std::optional<candidate::WifiProfileRecord> read_raw(nvs_handle_t) const noexcept;
+    [[nodiscard]] static std::optional<candidate::WifiProfileRecord> read_raw(nvs_handle_t) noexcept;
     [[nodiscard]] std::optional<candidate::WifiProfileRecord> read() noexcept;
     [[nodiscard]] bool stage(candidate::WifiSetupRequest const&) noexcept;
     [[nodiscard]] std::optional<candidate::WifiTrialEvidence> trial() noexcept;
@@ -40,6 +40,9 @@ public:
     ~NvsWifiProfileBackend();
     NvsWifiProfileBackend(NvsWifiProfileBackend const&)=delete;
     NvsWifiProfileBackend& operator=(NvsWifiProfileBackend const&)=delete;
+    // Fresh read-only durable selection, no initialization or mutation.
+    // Caller must maintain exclusive profile/flash ownership.
+    [[nodiscard]] static std::optional<candidate::WifiProfileRecord> read_existing() noexcept;
     [[nodiscard]] bool open_existing(bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupBackend backend() & noexcept;
     candidate::WifiSetupBackend backend() &&=delete;

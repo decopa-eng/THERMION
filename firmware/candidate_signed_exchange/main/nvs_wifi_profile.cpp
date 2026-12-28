@@ -35,13 +35,18 @@ static_assert([]{
     return read_be64<4>(b)==0x8123456789abcdefULL&&read_be64<12>(b)==0xfedcba9876543210ULL;
 }());
 }
-std::optional<WifiProfileRecord> NvsWifiProfileBackend::read_raw(nvs_handle_t h) const noexcept {
+std::optional<WifiProfileRecord> NvsWifiProfileBackend::read_raw(nvs_handle_t h) noexcept {
     Bytes b{};std::size_t size=b.size();
     if(!h||nvs_get_blob(h,key,b.data(),&size)!=ESP_OK||size!=b.size()||
        b[0]!='T'||b[1]!='H'||b[2]!='W'||b[3]!='1')return {};
     WifiProfileRecord r{read_be64<4>(b),read_be64<12>(b)};
     if(!r.generation||!r.profile)return {};
     return r;
+}
+std::optional<WifiProfileRecord> NvsWifiProfileBackend::read_existing() noexcept {
+    nvs_handle_t ro{};
+    if(nvs_open_from_partition(partition,space,NVS_READONLY,&ro)!=ESP_OK||!ro)return {};
+    const auto record=read_raw(ro);nvs_close(ro);return record;
 }
 NvsWifiProfileBackend::~NvsWifiProfileBackend(){close();}
 void NvsWifiProfileBackend::close_raw() noexcept {
@@ -61,9 +66,7 @@ bool NvsWifiProfileBackend::open_existing(bool approval) noexcept {
     if(busy_||attempted_||!approval||!driver_.context||!driver_.stage||
        !driver_.observe||!driver_.finish||!driver_.abort)return false;
     Busy busy(busy_);attempted_=true;
-    nvs_handle_t ro{};
-    if(nvs_open_from_partition(partition,space,NVS_READONLY,&ro)!=ESP_OK||!ro)return false;
-    const auto record=read_raw(ro);nvs_close(ro);
+    const auto record=read_existing();
     if(!record)return false;
     nvs_handle_t rw{};
     if(nvs_open_from_partition(partition,space,NVS_READWRITE,&rw)!=ESP_OK||!rw)return false;

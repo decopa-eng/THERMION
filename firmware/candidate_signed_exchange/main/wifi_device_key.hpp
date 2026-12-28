@@ -36,6 +36,53 @@ struct WifiKeyReleaseAuthority {
     // The caller retains this authority for the complete synchronous use.
     bool (*check)(void*,std::uint64_t,candidate::WifiProfileRecord,candidate::NetworkTick) noexcept{};
 };
+// Tie independent external grants to the actual durable selected record.
+// These read-only checks are not a lock or anti-rollback anchor. The
+// external authorities must retain exclusive ownership through use.
+class NvsWifiProfileAuthority final {
+    const std::uint64_t domain_;
+    const WifiKeyReleaseAuthority key_;
+    const SealedWifiWriteAuthority flash_;
+    bool busy_{};
+    template<class Grant>
+    [[nodiscard]] bool check(Grant grant,std::uint64_t domain,candidate::WifiProfileRecord profile,
+        candidate::NetworkTick deadline) noexcept {
+        if(busy_||!domain_||domain!=domain_||!profile.generation||!profile.profile||
+           !grant.context||!grant.check)return false;
+        busy_=true;
+        struct Clear{bool& flag;~Clear(){flag=false;}} clear{busy_};
+        const auto start=platform_monotonic_tick();
+        if(!start||*start>=deadline||NvsWifiProfileBackend::read_existing()!=profile)return false;
+        const auto before=platform_monotonic_tick();
+        if(!platform_within_deadline(before,*start,deadline)||
+           !grant.check(grant.context,domain,profile,deadline))return false;
+        const auto after=platform_monotonic_tick();
+        if(!platform_within_deadline(after,*before,deadline)||
+           NvsWifiProfileBackend::read_existing()!=profile)return false;
+        return platform_within_deadline(platform_monotonic_tick(),*after,deadline);
+    }
+public:
+    NvsWifiProfileAuthority(std::uint64_t domain,WifiKeyReleaseAuthority key,
+        SealedWifiWriteAuthority flash) noexcept:domain_(domain),key_(key),flash_(flash){}
+    NvsWifiProfileAuthority(NvsWifiProfileAuthority const&)=delete;
+    NvsWifiProfileAuthority& operator=(NvsWifiProfileAuthority const&)=delete;
+    [[nodiscard]] WifiKeyReleaseAuthority key() & noexcept {
+        return {this,[](void* p,std::uint64_t domain,candidate::WifiProfileRecord profile,
+            candidate::NetworkTick deadline) noexcept{
+            auto& self=*static_cast<NvsWifiProfileAuthority*>(p);
+            return self.check(self.key_,domain,profile,deadline);
+        }};
+    }
+    [[nodiscard]] SealedWifiWriteAuthority flash() & noexcept {
+        return {this,[](void* p,std::uint64_t domain,candidate::WifiProfileRecord profile,
+            candidate::NetworkTick deadline) noexcept{
+            auto& self=*static_cast<NvsWifiProfileAuthority*>(p);
+            return self.check(self.flash_,domain,profile,deadline);
+        }};
+    }
+    WifiKeyReleaseAuthority key() &&=delete;
+    SealedWifiWriteAuthority flash() &&=delete;
+};
 class WifiDeviceKeyOwner final {
     const std::uint64_t domain_;
     const WifiHardwareKeyPort hardware_;

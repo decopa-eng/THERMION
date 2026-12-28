@@ -4610,10 +4610,13 @@ void wifi_device_key_tests(){
 void bound_sealed_wifi_writer_tests(){
     using namespace thm::qualification;
     using R=SealedWifiCommit;
-    struct Fixture{unsigned derives{},grants{},kind{};WifiProfileRecord selected{1,10};};
-    for(unsigned kind=0;kind<4;++kind){
+    struct Fixture{unsigned derives{},grants{},kind{};WifiProfileRecord selected{1,10};WifiNvsTestStore profile{};};
+    for(unsigned kind=0;kind<7;++kind){
         Fixture f;f.kind=kind;
         SealedWifiNvsTestStore store;store.allow_write=true;sealed_wifi_nvs_test_store=&store;
+        wifi_nvs_test_store=&f.profile;
+        if(kind==4)f.profile.saved[19]=11;
+        if(kind==5)f.profile.missing=true;
         const WifiHardwareKeyPort hardware{&f,[](void*) noexcept{return true;},
             [](void* p,WifiKeyContext const& input,WifiDeviceKey& out) noexcept{
                 auto& x=*static_cast<Fixture*>(p);++x.derives;out.fill(42);
@@ -4625,10 +4628,12 @@ void bound_sealed_wifi_writer_tests(){
         const SealedWifiWriteAuthority flash{&f,[](void* p,std::uint64_t domain,
             WifiProfileRecord selected,NetworkTick) noexcept{
                 auto& x=*static_cast<Fixture*>(p);++x.grants;
+                if(x.kind==6)x.profile.saved[19]=11;
                 return domain==17&&selected==x.selected&&x.kind!=1;}};
         const EntropyAuthorityPort entropy{&f,[](void const*) noexcept -> std::uint64_t{return 1;}};
-        WifiDeviceKeyOwner key_owner(17,hardware,release);
-        BoundSealedWifiWriter writer(key_owner.source(),entropy,flash);
+        NvsWifiProfileAuthority selected_profile(17,release,flash);
+        WifiDeviceKeyOwner key_owner(17,hardware,selected_profile.key());
+        BoundSealedWifiWriter writer(key_owner.source(),entropy,selected_profile.flash());
         constexpr std::array<std::uint8_t,2> ssid{'T','H'};
         constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
         check(writer.commit({},f.selected,{},ssid,password,5000000,false)==R::refused&&
@@ -4636,26 +4641,34 @@ void bound_sealed_wifi_writer_tests(){
         const auto result=writer.commit({},f.selected,{},ssid,password,5000000,true);
         check(result==(kind==0?R::committed:R::refused)&&
               f.derives==((kind==0||kind==2)?1U:0U)&&store.writes==(kind==0?1U:0U)&&
-              !store.live&&writer.commit({},f.selected,{},ssid,password,5000000,true)==R::refused,
-              "bound writer release and flash authority required, one attempt");
+              !store.live&&!f.profile.live&&!f.profile.rw&&!f.profile.writes&&
+              writer.commit({},f.selected,{},ssid,password,5000000,true)==R::refused,
+              "bound writer exact durable selection and independent grants required, one attempt");
+        if(kind==4||kind==5)check(!f.grants&&!f.derives&&!store.opens,"stale or unavailable profile denied before grant");
+        if(kind==6)check(f.grants==1&&!f.derives&&!store.opens,"profile drift during grant denied before key release");
         if(kind==0){
             const auto first=store.record;
             const auto prior=f.selected;f.selected={2,20};
             auto changed=password;changed[0]='y';
-            BoundSealedWifiWriter update(key_owner.source(),entropy,flash);
+            BoundSealedWifiWriter stale(key_owner.source(),entropy,selected_profile.flash());
+            check(stale.commit(prior,f.selected,first,ssid,changed,5000000,true)==R::refused&&
+                  store.writes==1&&store.record==first,"cannot advance secret before durable profile selection");
+            f.profile.saved[11]=2;f.profile.saved[19]=20;
+            BoundSealedWifiWriter update(key_owner.source(),entropy,selected_profile.flash());
             check(update.commit(prior,f.selected,first,ssid,changed,5000000,true)==R::committed&&
                   store.writes==2&&store.commits==2&&store.record!=first,
                   "same hardware key authenticates prior and writes next selected generation");
             WifiDeviceKey key{};
             const auto source=key_owner.source();const auto now=platform_monotonic_tick();
             StationCredentials out{};
-            check(now&&source.resolve(source.context,17,f.selected,*now+1000000,key)&&
+            check(now&&!source.resolve(source.context,17,prior,*now+1000000,key)&&
+                  source.resolve(source.context,17,f.selected,*now+1000000,key)&&
                   !read_sealed_wifi_credentials(17,prior,key,out)&&
                   read_sealed_wifi_credentials(17,f.selected,key,out)&&out.password[0]=='y',
                   "old generation denied and new generation readable through same authority");
             sodium_memzero(key.data(),key.size());sodium_memzero(&out,sizeof(out));
         }
-        sealed_wifi_nvs_test_store=nullptr;
+        sealed_wifi_nvs_test_store=nullptr;wifi_nvs_test_store=nullptr;
     }
 }
 void sealed_wifi_writer_tests(){

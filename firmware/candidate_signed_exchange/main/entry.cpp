@@ -87,11 +87,12 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     StationCredentialSlot credential;
     // Link-only fixture; absent release authority denies before HMAC or eFuse access.
     SdkWifiHmacRoot hmac(6);
-    WifiDeviceKeyOwner device_key(17,hmac.port(),{});
+    NvsWifiProfileAuthority selected_profile(17,{},{});
+    WifiDeviceKeyOwner device_key(17,hmac.port(),selected_profile.key());
     const auto key_source=device_key.source();
     WifiDeviceKey denied_key{};
     if(key_source.resolve(key_source.context,17,{1,2},1000000,denied_key))return 25;
-    BoundSealedWifiWriter sealed(key_source,{},{});
+    BoundSealedWifiWriter sealed(key_source,{},selected_profile.flash());
     if(credential.provision(0,{},{},0,false)||
        sealed.commit({},{1,2},{},{},{},1000000,false)!=SealedWifiCommit::refused)return 25;
     SdkStationLifecycle lifecycle(1000000);
