@@ -297,6 +297,16 @@ WifiSetupResult CandidateApplication::begin_wifi_setup(std::uint64_t sequence,
 WifiSetupResult CandidateApplication::begin_local_wifi_setup(std::uint64_t sequence,
     std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,
     std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool approval) noexcept {
+    return local_wifi_raw(sequence,expected_generation,profile,duration,ssid,password,approval,false);
+}
+WifiSetupResult CandidateApplication::begin_local_wifi_restore(std::uint64_t sequence,
+    std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,
+    std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool approval) noexcept {
+    return local_wifi_raw(sequence,expected_generation,profile,duration,ssid,password,approval,true);
+}
+WifiSetupResult CandidateApplication::local_wifi_raw(std::uint64_t sequence,
+    std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,
+    std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool approval,bool restore) noexcept {
     using R=WifiSetupResult;
     if(!wifi_setup_allowed(approval)||!wifi_credentials_||!sequence||!expected_generation||!profile||
        !duration)return R::refused;
@@ -306,16 +316,16 @@ WifiSetupResult CandidateApplication::begin_local_wifi_setup(std::uint64_t seque
     if(!wifi_credentials_->provision(profile,ssid,password,ttl,true))return R::refused;
     // The backend consumes credentials synchronously in stage. On any
     // outcome close the slot, including refusal before the stage callback.
-    const auto result=begin_wifi_raw(sequence,expected_generation,profile,duration);
+    const auto result=begin_wifi_raw(sequence,expected_generation,profile,duration,restore);
     wifi_credentials_->close();
     return result;
 }
 WifiSetupResult CandidateApplication::begin_wifi_raw(std::uint64_t sequence,
-    std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration) noexcept {
+    std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,bool restore) noexcept {
     using R=WifiSetupResult;
     const auto now=platform_monotonic_tick(),expiry=platform_deadline(now,duration);
     if(!expiry)return R::refused;
-    const auto result=wifi_setup_.start({sequence,expected_generation,profile,*expiry},now);
+    const auto result=wifi_setup_.start({sequence,expected_generation,profile,*expiry,restore},now);
     if(result==R::testing)wifi_sequence_=sequence;
     capture_wifi(result);return result;
 }

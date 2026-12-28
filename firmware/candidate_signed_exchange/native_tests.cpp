@@ -4595,7 +4595,7 @@ void application_nvs_wifi_tests(){
         check(reopened.open_existing(true)&&port.read(port.context)==WifiProfileRecord{2,20}&&
               f.storage.writes==1,"explicit reopen retains exact selected reference");
     }
-    {
+    for(const bool restore:{false,true}){
         Fixture f;
         StationCredentialSlot slot;
         // Native radio/lifecycle doubles only. The real event queue
@@ -4628,18 +4628,22 @@ void application_nvs_wifi_tests(){
               app.begin_wifi_setup(1,1,20,5000000,true)==W::refused&&
               app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,false)==W::refused&&f.starts==0,
               "no preapproval network or raw local credential bypass");
-        check(app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,true)==W::testing&&
-              f.starts==1&&f.storage.writes==0&&!app.select_printer(events.port(),config),
+        const auto selected=restore?10U:20U;
+        const auto started=restore?app.begin_local_wifi_restore(1,1,selected,5000000,ssid,password,true):
+            app.begin_local_wifi_setup(1,1,selected,5000000,ssid,password,true);
+        check(started==W::testing&&f.starts==1&&f.storage.writes==0&&!app.select_printer(events.port(),config),
               "explicit local input reaches real driver once without durable write");
         StationCredentials out{};const auto port=slot.port();
-        check(!port.resolve(port.context,20,out)&&!out.password_size,
+        check(!port.resolve(port.context,selected,out)&&!out.password_size,
               "slot consumed before trial approval");
         const auto event=platform_monotonic_tick();if(!event)std::abort();
         check(events.enqueue_association(ssid,event)&&events.enqueue(StationEvent::ipv4_ready,event)&&
               !events.trial_evidence()&&
-              app.confirm_wifi_setup(1,true)==W::committed&&f.storage.writes==1&&
+              app.confirm_wifi_setup(1,true)==W::committed&&f.storage.writes==(restore?0U:1U)&&
+              f.storage.commits==(restore?0U:1U)&&f.storage.saved[11]==(restore?1U:2U)&&
               events.trial_evidence()&&events.trial_evidence()->observed_at==*event&&
-              f.storage.saved[19]==20&&app.select_printer(events.port(),config)&&
+              events.trial_evidence()->request.restore_existing==restore&&
+              f.storage.saved[19]==selected&&app.select_printer(events.port(),config)&&
               app.begin_local_wifi_setup(2,2,30,5000000,ssid,password,true)==W::refused&&
               f.starts==1&&f.aborts==0,
               "exact local input to durable profile and gated printer; no credential replay");
@@ -4655,6 +4659,23 @@ void application_nvs_wifi_tests(){
         check(app.begin_local_wifi_setup(1,99,20,5000000,ssid,password,true)==W::refused&&
               f.starts==0&&f.storage.writes==0&&!port.resolve(port.context,20,out)&&!out.password_size,
               "unused credential wiped on pre-stage rejection");
+    }
+    for(unsigned kind=0;kind<3;++kind){
+        Fixture f;NvsWifiProfileBackend backend(f.driver());
+        check(backend.open_existing(true),"restore fault fixture");
+        WifiSetupOwner owner(backend.backend(),f.approval(),f.wifi.port(),10);
+        const WifiSetupRequest request{1,1,kind==0?20U:10U,10,true};
+        if(kind==0){
+            check(owner.start(request,0)==W::refused&&!f.starts&&!f.storage.writes,"restore cannot change selected profile");
+            continue;
+        }
+        check(owner.start(request,0)==W::testing&&f.active==request,"restore requires new trial");
+        f.evidence=WifiTrialEvidence{request,{2,1},1};
+        if(kind==1)f.storage.saved[19]=11;
+        if(kind==2)f.finish_ok=false;
+        check(f.wifi.submit({{2,1},1,1,LinkPhase::addressed},1)&&
+              owner.confirm(1,1)==W::unknown&&!owner.committed_identity()&&!f.storage.writes&&
+              !f.storage.commits&&f.aborts==1,"changed profile or uncertain restore finalization never admits network");
     }
     for(unsigned kind=0;kind<3;++kind){
         Fixture f;NvsWifiProfileBackend backend(f.driver());

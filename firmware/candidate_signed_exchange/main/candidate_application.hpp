@@ -95,7 +95,9 @@ class CandidateApplication final {
     [[nodiscard]] candidate::NetworkStatusPort admitted_network(candidate::NetworkStatusPort) noexcept;
     void capture_wifi(candidate::WifiSetupResult) noexcept;
     [[nodiscard]] bool wifi_setup_allowed(bool) const noexcept;
-    [[nodiscard]] candidate::WifiSetupResult begin_wifi_raw(std::uint64_t,std::uint64_t,std::uint64_t,candidate::NetworkTick) noexcept;
+    [[nodiscard]] candidate::WifiSetupResult begin_wifi_raw(std::uint64_t,std::uint64_t,std::uint64_t,candidate::NetworkTick,bool restore=false) noexcept;
+    [[nodiscard]] candidate::WifiSetupResult local_wifi_raw(std::uint64_t,std::uint64_t,std::uint64_t,
+        candidate::NetworkTick,std::span<std::uint8_t const>,std::span<std::uint8_t const>,bool,bool) noexcept;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
@@ -161,6 +163,11 @@ public:
     // buffers. Never retain spans or leave unused credentials in the slot.
     // With a bound local slot the raw begin path is unavailable.
     [[nodiscard]] candidate::WifiSetupResult begin_local_wifi_setup(std::uint64_t sequence,
+        std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,
+        std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool local_approval) noexcept;
+    // Fresh boot, exact stored profile, freshly entered credentials and
+    // independent start/commit approval. No automatic reconnection.
+    [[nodiscard]] candidate::WifiSetupResult begin_local_wifi_restore(std::uint64_t sequence,
         std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,
         std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult confirm_wifi_setup(std::uint64_t sequence,bool local_approval) noexcept;

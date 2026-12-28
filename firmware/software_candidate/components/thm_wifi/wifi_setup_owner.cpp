@@ -30,7 +30,7 @@ R WifiSetupOwner::start(WifiSetupRequest const& r,std::optional<NetworkTick> now
        !backend_.context||!backend_.read||!backend_.stage||!backend_.trial||!backend_.commit||!backend_.abort||
        !approved(WifiSetupAction::start,r,*now))return R::refused;
     auto old=backend_.read(backend_.context);
-    if(!old||!old->generation||old->generation!=r.expected_generation||old->profile==r.profile||old->generation==std::numeric_limits<std::uint64_t>::max())return R::refused;
+    if(!old||!old->generation||old->generation!=r.expected_generation||(r.restore_existing?old->profile!=r.profile:old->profile==r.profile||old->generation==std::numeric_limits<std::uint64_t>::max()))return R::refused;
     if(watermark_&&(old->generation<watermark_->generation||(old->generation==watermark_->generation&&old!=watermark_))){committed_identity_.reset();terminal_=true;return R::unknown;}
     auto live=network_.current(now);
     if(live&&(live->evaluated_at!=*now||live->observed_at>*now||!live->identity.link))return R::refused;
@@ -66,7 +66,7 @@ R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now)
     live=network_.current(now);
     if(!final_trial||final_trial->network!=trial->network||
        final_trial->observed_at!=trial->observed_at||!matches(*final_trial,live,*now))return R::refused;
-    WifiProfileRecord next{previous_->generation+1,active_->profile};
+    const WifiProfileRecord next=active_->restore_existing?*previous_:WifiProfileRecord{previous_->generation+1,active_->profile};
     bool committed=backend_.commit(backend_.context,*active_,*previous_,next);
     auto stored=backend_.read(backend_.context);
     if(!committed||stored!=next){(void)abort();terminal_=true;return R::unknown;}

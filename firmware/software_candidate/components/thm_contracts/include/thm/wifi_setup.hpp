@@ -9,6 +9,9 @@ struct WifiProfileRecord {
 struct WifiSetupRequest {
     std::uint64_t sequence{},expected_generation{},profile{};
     NetworkTick expiry{};
+    // Explicit first-connect reuse of the exact durable reference; never
+    // automatic reconnect or implicit approval of previously used secrets.
+    bool restore_existing{};
     constexpr bool operator==(WifiSetupRequest const&) const noexcept=default;
 };
 enum class WifiSetupAction : std::uint8_t { start,commit };

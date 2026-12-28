@@ -79,8 +79,8 @@ bool NvsWifiProfileBackend::stage(WifiSetupRequest const& r) noexcept {
     if(busy_||!handle_||active_||!r.sequence||!r.profile||!r.expiry)return false;
     Busy busy(busy_);
     const auto old=read_raw(handle_);
-    if(!old||old->generation!=r.expected_generation||old->profile==r.profile||
-       old->generation==std::numeric_limits<std::uint64_t>::max())return false;
+    if(!old||old->generation!=r.expected_generation||(r.restore_existing?old->profile!=r.profile:old->profile==r.profile||
+       old->generation==std::numeric_limits<std::uint64_t>::max()))return false;
     active_=r;previous_=old;
     // Retain the exact attempted identity even on a false stage result;
     // the owner must be able to request cleanup after partial effects.
@@ -95,11 +95,26 @@ std::optional<WifiTrialEvidence> NvsWifiProfileBackend::trial() noexcept {
 }
 bool NvsWifiProfileBackend::commit(WifiSetupRequest const& r,WifiProfileRecord old,WifiProfileRecord next) noexcept {
     if(busy_||!handle_||active_!=r||previous_!=old||
-       old.generation==std::numeric_limits<std::uint64_t>::max()||
-       next.generation!=old.generation+1||next.profile!=r.profile||
-       old.profile==next.profile)return false;
+       (r.restore_existing?(old!=next||old.profile!=r.profile):
+        (old.generation==std::numeric_limits<std::uint64_t>::max()||
+         next.generation!=old.generation+1||next.profile!=r.profile||
+         old.profile==next.profile)))return false;
     Busy busy(busy_);
     if(read_raw(handle_)!=old)return false;
+    if(r.restore_existing){
+        // Fresh trial for an existing record: no flash write, no generation
+        // increment. Reopen the durable reference before releasing the trial.
+        close_raw();
+        nvs_handle_t ro{};
+        if(nvs_open_from_partition(partition,space,NVS_READONLY,&ro)!=ESP_OK||!ro)return false;
+        const auto durable=read_raw(ro);nvs_close(ro);
+        if(durable!=old)return false;
+        nvs_handle_t rw{};
+        if(nvs_open_from_partition(partition,space,NVS_READWRITE,&rw)!=ESP_OK||!rw)return false;
+        handle_=rw;
+        if(read_raw(handle_)!=old||!driver_.finish(driver_.context,r)){close_raw();return false;}
+        active_.reset();previous_.reset();return true;
+    }
     const auto bytes=encode(next);
     if(nvs_set_blob(handle_,key,bytes.data(),bytes.size())!=ESP_OK||
        nvs_commit(handle_)!=ESP_OK||read_raw(handle_)!=next){
