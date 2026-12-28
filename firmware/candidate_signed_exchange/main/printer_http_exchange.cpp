@@ -47,7 +47,7 @@ bool PrinterHttpExchange::begin(OwnedStream&& incoming,ReadOnlyQuery query,Sessi
     std::string_view path;
     switch(query){
     case ReadOnlyQuery::prusalink_status:path=prusalink_query;break;
-    case ReadOnlyQuery::moonraker_status:path="/printer/objects/query?webhooks=state&print_stats=state&virtual_sdcard=progress";break;
+    case ReadOnlyQuery::moonraker_status:path=moonraker_query;break;
     default:cancel();return false;
     }
     const auto port=peer_port(stream_->fd_);

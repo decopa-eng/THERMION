@@ -17,6 +17,8 @@ class CandidatePrinter final {
     std::optional<PrinterHttpExchange> http_{};
     candidate::NetworkTick http_deadline_{};
     bool closed_{};
+    [[nodiscard]] bool begin_at(candidate::NetworkIdentity,std::uint64_t,candidate::NetworkTick,candidate::NetworkTick) noexcept;
+    [[nodiscard]] bool submit_at(candidate::SessionToken,std::span<std::uint8_t const>,candidate::NetworkTick,candidate::NetworkTick) noexcept;
 public:
     CandidatePrinter() noexcept=default;
     CandidatePrinter(CandidatePrinter const&)=delete;

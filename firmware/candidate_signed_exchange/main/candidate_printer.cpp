@@ -32,9 +32,12 @@ bool CandidatePrinter::begin(NetworkIdentity id,std::uint64_t session,NetworkTic
     const auto now=platform_monotonic_tick();
     if(!now){close();return false;}
     const auto expiry=platform_deadline(now,duration);
+    return expiry&&begin_at(id,session,*expiry,*now);
+}
+bool CandidatePrinter::begin_at(NetworkIdentity id,std::uint64_t session,NetworkTick expiry,NetworkTick now) noexcept {
     return std::visit([&](auto& owner) noexcept {
         if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return false;
-        else return expiry&&owner.begin(id,session,*expiry,now);
+        else return owner.begin(id,session,expiry,now);
     },owner_);
 }
 bool CandidatePrinter::submit(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick duration) noexcept {
@@ -42,12 +45,15 @@ bool CandidatePrinter::submit(SessionToken token,std::span<std::uint8_t const> f
     const auto now=platform_monotonic_tick();
     if(!now){close();return false;}
     const auto expiry=platform_deadline(now,duration);
+    return expiry&&submit_at(token,frame,*expiry,*now);
+}
+bool CandidatePrinter::submit_at(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick expiry,NetworkTick now) noexcept {
     bool retire=false;
     const bool accepted=std::visit([&](auto& owner) noexcept {
         if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return false;
         else {
-            if(!expiry||frame.empty()||frame.size()>session_capacity||
-               owner.start(token,frame.size(),*expiry,now)!=SessionResult::accepted)return false;
+            if(frame.empty()||frame.size()>session_capacity||
+               owner.start(token,frame.size(),expiry,now)!=SessionResult::accepted)return false;
             if(owner.fragment(token,0,frame,true,now)!=SessionResult::complete||
                !owner.ingest(token,now)||owner.notify(token,true,now)!=SessionResult::notified){
                 retire=true;return false;
@@ -78,7 +84,7 @@ bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,Networ
     if(std::holds_alternative<MoonrakerOwner>(owner_))query=ReadOnlyQuery::moonraker_status;
     if(!query)return false;
     const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
-    if(!deadline||!begin(token.network,token.session,duration))return false;
+    if(!deadline||!begin_at(token.network,token.session,*deadline,*now))return false;
     http_.emplace(network_);http_deadline_=*deadline;
     if(!http_->begin(static_cast<OwnedStream&&>(stream),*query,token,*deadline,now)){
         close();return false;
@@ -95,7 +101,7 @@ PrinterHttpProgress CandidatePrinter::step_http() noexcept {
     auto payload=http_->take(now);
     http_.reset();
     if(!payload||!now||*now>=http_deadline_||
-       !submit(payload->token,{payload->bytes.data(),payload->size},http_deadline_-*now)){
+       !submit_at(payload->token,{payload->bytes.data(),payload->size},http_deadline_,*now)){
         close();return P::refused;
     }
     return P::delivered;

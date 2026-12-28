@@ -3262,10 +3262,19 @@ void application_printer_http_tests(){
         constexpr SessionToken token{L::http,id,1,1};
         check(app.begin_printer_http(std::move(incoming),token,1000000)&&!incoming.valid()&&
               app.step_printer_http()==P::pending,"HTTP stream transferred, no synchronous read");
-        std::array<char,192> request{};
-        const auto len=recv(pair.server,request.data(),request.size(),MSG_DONTWAIT);
+        std::array<char,192> request{};std::size_t used{};
+        // A stream write/read may be partial. Collect only the bounded
+        // request until its header terminator, advancing the same exchange.
+        for(unsigned i=0;i<100&&used<request.size();++i){
+            const auto len=recv(pair.server,request.data()+used,request.size()-used,MSG_DONTWAIT);
+            if(len>0)used+=static_cast<std::size_t>(len);
+            if(std::string_view(request.data(),used).ends_with("\r\n\r\n"))break;
+            if(app.step_printer_http()!=P::pending)break;
+            std::this_thread::yield();
+        }
         const auto path=provider==Provider::prusa?"GET /api/v1/status HTTP/1.1\r\n":"GET /printer/objects/query?webhooks=state&print_stats=state&virtual_sdcard=progress HTTP/1.1\r\n";
-        check(len>0&&std::string_view(request.data(),static_cast<std::size_t>(len)).starts_with(path)&&
+        const std::string_view received(request.data(),used);
+        check(received.starts_with(path)&&received.ends_with("\r\n\r\n")&&
               app.step_printer_http()==P::pending,"exact fixed query; no reply remains pending");
         const std::string_view body=provider==Provider::prusa?R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})":R"({"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}})";
         const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
