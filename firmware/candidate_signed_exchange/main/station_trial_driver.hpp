@@ -21,7 +21,13 @@ struct StationCredentialSource {
 // must wipe its own input buffers. One serialized owner; the borrowed
 // port cannot outlive this object. Expiry is checked on access, not by
 // a background timer; close/destruction also wipes the retained bytes.
+class CandidateApplication;
 class StationCredentialSlot final {
+    friend class CandidateApplication;
+    // Only the root may discard an unconsumed credential after a proven
+    // pre-stage refusal. No reset API for consumed/expired/closed slots.
+    static bool valid_input(std::span<std::uint8_t const>,std::span<std::uint8_t const>) noexcept;
+    void discard_before_stage(std::uint64_t profile) noexcept;
     StationCredentials secret_{};
     std::uint64_t profile_{};
     candidate::NetworkTick expiry_{},created_{};

@@ -322,15 +322,17 @@ WifiSetupResult CandidateApplication::local_wifi_raw(std::uint64_t sequence,
     std::span<std::uint8_t const> ssid,std::span<std::uint8_t const> password,bool approval,bool restore) noexcept {
     using R=WifiSetupResult;
     if(!wifi_setup_allowed(approval)||!wifi_credentials_||!sequence||!expected_generation||!profile||
-       !duration)return R::refused;
+       !duration||!StationCredentialSlot::valid_input(ssid,password))return R::refused;
     Busy busy(busy_);
     constexpr NetworkTick maximum_credential_duration=60000000;
     const auto ttl=duration<maximum_credential_duration?duration:maximum_credential_duration;
     if(!wifi_credentials_->provision(profile,ssid,password,ttl,true))return R::refused;
-    // The backend consumes credentials synchronously in stage. On any
-    // outcome close the slot, including refusal before the stage callback.
+    // WifiSetupOwner::start returns refused only before invoking stage.
+    // Wipe unused input and allow a new explicit submission in that case;
+    // consumed, expired, canceled or uncertain attempts remain terminal.
     const auto result=begin_wifi_raw(sequence,expected_generation,profile,duration,restore);
-    wifi_credentials_->close();
+    if(result==R::refused)wifi_credentials_->discard_before_stage(profile);
+    else wifi_credentials_->close();
     return result;
 }
 WifiSetupResult CandidateApplication::begin_wifi_raw(std::uint64_t sequence,

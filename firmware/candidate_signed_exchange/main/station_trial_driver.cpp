@@ -26,6 +26,18 @@ bool valid_credentials(StationCredentials const& c) noexcept {
 }
 }
 StationCredentialSlot::~StationCredentialSlot(){close();}
+bool StationCredentialSlot::valid_input(std::span<std::uint8_t const> ssid,
+    std::span<std::uint8_t const> password) noexcept {
+    return !ssid.empty()&&ssid.size()<=32&&password.size()>=8&&password.size()<=63&&
+        std::all_of(ssid.begin(),ssid.end(),[](auto b){return b!=0;})&&
+        std::all_of(password.begin(),password.end(),[](auto b){return b>=0x20&&b<=0x7e;});
+}
+void StationCredentialSlot::discard_before_stage(std::uint64_t profile) noexcept {
+    const auto now=platform_monotonic_tick();
+    const bool unused=ready_&&profile_==profile&&now&&*now>=created_&&*now<expiry_;
+    close(); // always wipe before allowing another explicit local input
+    if(unused)attempted_=false;
+}
 void StationCredentialSlot::close() noexcept {
     attempted_=true;ready_=false;profile_=0;expiry_=created_=0;
     sodium_memzero(&secret_,sizeof(secret_));

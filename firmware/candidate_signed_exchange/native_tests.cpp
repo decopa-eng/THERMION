@@ -4664,9 +4664,17 @@ void application_nvs_wifi_tests(){
         constexpr std::array<std::uint8_t,2> ssid{'T','H'};
         constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
         const auto port=slot.port();StationCredentials out{};
+        auto malformed=password;malformed[2]=0;
+        check(app.begin_local_wifi_setup(1,1,20,5000000,ssid,malformed,true)==W::refused&&
+              !f.starts&&!f.storage.writes&&!port.resolve(port.context,20,out),
+              "invalid local input never consumes slot or reaches stage");
         check(app.begin_local_wifi_setup(1,99,20,5000000,ssid,password,true)==W::refused&&
               f.starts==0&&f.storage.writes==0&&!port.resolve(port.context,20,out)&&!out.password_size,
               "unused credential wiped on pre-stage rejection");
+        check(app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,true)==W::testing&&
+              f.starts==1&&!f.storage.writes&&app.cancel_wifi_setup(1)==W::canceled&&f.aborts==1&&
+              app.begin_local_wifi_setup(2,1,30,5000000,ssid,password,true)==W::refused&&f.starts==1,
+              "corrected explicit input reaches stage once, actual attempt cannot be repeated");
     }
     for(unsigned kind=0;kind<3;++kind){
         Fixture f;NvsWifiProfileBackend backend(f.driver());
