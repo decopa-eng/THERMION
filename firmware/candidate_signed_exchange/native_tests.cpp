@@ -3409,42 +3409,48 @@ void application_nvs_wifi_tests(){
     {
         Fixture f;
         StationCredentialSlot slot;
-        // Native radio/witness doubles only. Exercise the concrete local
-        // input -> slot -> station trial -> NVS -> common network gate.
+        // Native radio/lifecycle doubles only. The real event queue
+        // supplies the historical receipt and the exact same network port.
+        StationEventQueue events(10000000);
         StationTrialDriver trial(slot.port(),
             {&f,[](void* p,StationCredentials const& secret) noexcept {
                 auto& v=*static_cast<Fixture*>(p);++v.starts;
                 return secret.ssid_size==2&&secret.ssid[0]=='T'&&secret.ssid[1]=='H'&&
                     secret.password_size==8&&secret.password[7]=='x';
             },[](void* p) noexcept {++static_cast<Fixture*>(p)->aborts;return true;}},
-            {&f,[](void* p,WifiSetupRequest const& r) noexcept{
-                 static_cast<Fixture*>(p)->active=r;return true;
-             },[](void* p) noexcept{return static_cast<Fixture*>(p)->evidence;},
-             [](void*,WifiSetupRequest const&) noexcept{return true;}});
+            {&events,[](void*,WifiSetupRequest const&) noexcept{return true;},
+             [](void* p) noexcept{return static_cast<StationEventQueue*>(p)->trial_evidence();},
+             [](void* p,WifiSetupRequest const&) noexcept{
+                 (void)static_cast<StationEventQueue*>(p)->enqueue(StationEvent::stream_lost,{});
+                 return true;
+             },[](void* p,WifiSetupRequest const& r,std::span<std::uint8_t const> ssid,NetworkTick tick) noexcept{
+                 return static_cast<StationEventQueue*>(p)->arm_trial(r,ssid,tick);
+             }});
         NvsWifiProfileBackend backend(trial.port());
         check(backend.open_existing(true),"local input real profile backend");
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},
-            {backend.backend(),f.approval(),f.wifi.port(),5000000,1000000,&slot});
+            {backend.backend(),f.approval(),events.port(),5000000,1000000,&slot});
         constexpr std::array<std::uint8_t,2> ssid{'T','H'};
         constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
         const auto before=platform_monotonic_tick();if(!before)std::abort();
-        check(f.wifi.submit({{1,1},1,*before,LinkPhase::addressed},before),"local input network fixture");
+        check(!events.port().current(before)&&!events.trial_evidence(),"fresh first-connect event fixture");
         const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
-        check(!app.select_printer(f.wifi.port(),config)&&
+        check(!app.select_printer(events.port(),config)&&
               app.begin_wifi_setup(1,1,20,5000000,true)==W::refused&&
               app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,false)==W::refused&&f.starts==0,
               "no preapproval network or raw local credential bypass");
-         check(app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,true)==W::testing&&
-              f.starts==1&&f.storage.writes==0&&!app.select_printer(f.wifi.port(),config),
+        check(app.begin_local_wifi_setup(1,1,20,5000000,ssid,password,true)==W::testing&&
+              f.starts==1&&f.storage.writes==0&&!app.select_printer(events.port(),config),
               "explicit local input reaches real driver once without durable write");
         StationCredentials out{};const auto port=slot.port();
         check(!port.resolve(port.context,20,out)&&!out.password_size,
               "slot consumed before trial approval");
-        const auto event=platform_monotonic_tick();if(!event||!f.active)std::abort();
-        f.evidence=WifiTrialEvidence{*f.active,{2,1},*event};
-        check(f.wifi.submit({{2,1},1,*event,LinkPhase::addressed},event)&&
+        const auto event=platform_monotonic_tick();if(!event)std::abort();
+        check(events.enqueue_association(ssid,event)&&events.enqueue(StationEvent::ipv4_ready,event)&&
+              !events.trial_evidence()&&
               app.confirm_wifi_setup(1,true)==W::committed&&f.storage.writes==1&&
-              f.storage.saved[19]==20&&app.select_printer(f.wifi.port(),config)&&
+              events.trial_evidence()&&events.trial_evidence()->observed_at==*event&&
+              f.storage.saved[19]==20&&app.select_printer(events.port(),config)&&
               app.begin_local_wifi_setup(2,2,30,5000000,ssid,password,true)==W::refused&&
               f.starts==1&&f.aborts==0,
               "exact local input to durable profile and gated printer; no credential replay");
