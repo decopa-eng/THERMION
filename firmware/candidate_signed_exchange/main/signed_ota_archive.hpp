@@ -1,5 +1,6 @@
 #pragma once
 #include "boot_confirmation.hpp"
+#include "platform_clock.hpp"
 namespace thm::qualification {
 // Externally signed durable archive acknowledgement. Separate trust key
 // from firmware signing; no local history inference or health promotion.
@@ -112,6 +113,85 @@ public:
         return {this,[](void*) noexcept{return read();}};
     }
     OtaArchiveSource port() &&=delete;
+};
+// Explicit serialized import into an existing provisioned cache. The
+// caller supplies fresh independently verified boot recovery and exclusive
+// local authority. Zero marker is provisioned externally, not created here.
+// No signing, archive deletion, boot verdict or journal mutation.
+class NvsOtaArchiveCache final {
+    const std::uint64_t domain_;
+    const std::array<std::uint8_t,32> key_;
+    bool attempted_{},busy_{};
+    static std::optional<OtaArchiveProof> read(nvs_handle_t h) noexcept {
+        OtaArchiveProof bytes{};std::size_t size=bytes.size();
+        if(nvs_get_blob(h,"ack",bytes.data(),&size)!=ESP_OK||size!=bytes.size())return {};
+        return bytes;
+    }
+    bool older(OtaArchiveProof const& old,OtaArchiveProof const& next,
+        candidate::BootIdentity const& running) const noexcept {
+        if(old==OtaArchiveProof{}||old==next)return true;
+        // Domain-separated signed prior acknowledgement; never replace a
+        // different acknowledgement of the same or a newer boot generation.
+        for(std::size_t i=0;i<24;++i)if(old[i]!=next[i])return false;
+        if(crypto_sign_verify_detached(old.data()+OtaArchiveMessage{}.size(),old.data(),
+            OtaArchiveMessage{}.size(),key_.data())!=0)return false;
+        constexpr std::size_t offset=16+8+OtaSelectionJournalBytes{}.size()+1;
+        std::uint64_t generation{};
+        for(unsigned i=0;i<8;++i)generation=(generation<<8)|old[offset+i];
+        return generation&&generation<running.generation;
+    }
+public:
+    NvsOtaArchiveCache(std::uint64_t domain,std::array<std::uint8_t,32> key) noexcept:domain_(domain),key_(key){}
+    NvsOtaArchiveCache(NvsOtaArchiveCache const&)=delete;
+    NvsOtaArchiveCache& operator=(NvsOtaArchiveCache const&)=delete;
+    [[nodiscard]] ManifestCommit import(OtaArchiveProof const& expected,OtaArchiveProof const& proof,
+        BootConfirmationSample const& sample,BootConfirmationAuthority health,
+        candidate::Tick duration,bool approval) noexcept {
+        using namespace candidate;
+        using R=ManifestCommit;
+        if(busy_||attempted_||!approval||!domain_||!known_digest(key_)||!duration||
+           !sample.view.running||!sample.view.observed_at||!sample.view.completed_at||
+           !health.context||!health.check)return R::refused;
+        struct Guard {bool& b;explicit Guard(bool& f) noexcept:b(f){b=true;}~Guard(){b=false;}} busy(busy_);
+        attempted_=true;
+        auto floor=platform_monotonic_tick();
+        const auto deadline=platform_deadline(floor,duration);
+        if(!deadline)return R::refused;
+        auto now=[&]() noexcept -> std::optional<Tick>{
+            const auto t=platform_monotonic_tick();
+            if(!t||*t<*floor||*t>=*deadline||*t<*sample.view.completed_at||
+               *sample.view.completed_at<*sample.view.observed_at||
+               *t-*sample.view.observed_at>=duration)return {};
+            floor=t;return t;
+        };
+        // Verify the exact supplied bytes using the same verifier as the
+        // retirement reader, but do not turn archive proof into health.
+        auto immutable=proof;
+        SignedOtaArchive verifier(domain_,key_,{&immutable,[](void* p) noexcept{
+            return std::optional{*static_cast<OtaArchiveProof*>(p)};
+        }},health);
+        const auto grant=verifier.port();
+        auto authorized=[&]() noexcept{
+            const auto t=now();
+            return t&&grant.check(grant.context,sample,*t)&&now().has_value();
+        };
+        if(!authorized()||!older(expected,proof,*sample.view.running))return R::refused;
+        NvsOtaArchiveSource existing;
+        const auto source=existing.port();
+        if(source.read(source.context)!=expected||!authorized())return R::refused;
+        if(expected==proof)return source.read(source.context)==proof&&now()?R::committed:R::refused;
+        {
+            nvs_handle_t h{};
+            if(nvs_open_from_partition("thm_local","ota_archive",NVS_READWRITE,&h)!=ESP_OK||!h)return R::refused;
+            struct Close {nvs_handle_t h;~Close(){nvs_close(h);}} close{h};
+            if(read(h)!=expected||!now())return R::refused;
+            if(nvs_set_blob(h,"ack",proof.data(),proof.size())!=ESP_OK||
+               nvs_commit(h)!=ESP_OK||read(h)!=proof)return R::unknown;
+        }
+        if(source.read(source.context)!=proof||!authorized()||
+           source.read(source.context)!=proof||!now())return R::unknown;
+        return R::committed;
+    }
 };
 #endif
 }

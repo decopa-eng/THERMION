@@ -96,7 +96,7 @@ struct ManifestNvsTestStore {
     bool pending_b{};
     unsigned commits{};
     bool journal{},journal_close_drift{},archive{};
-    std::optional<thm::qualification::OtaArchiveProof> archive_proof{};
+    std::optional<thm::qualification::OtaArchiveProof> archive_proof{},archive_pending{};
     std::optional<thm::qualification::OtaSelectionJournalBytes> journal_record{},journal_pending{};
 };
 ManifestNvsTestStore* manifest_nvs_test_store{};
@@ -109,6 +109,7 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
         ++x.rw;if(!x.allow_write)return 1;
         if(x.drift&&x.a)(*x.a)[0]^=1;
         if(x.drift&&x.journal_record)(*x.journal_record)[0]^=1;
+        if(x.drift&&x.archive_proof)(*x.archive_proof)[0]^=1;
         *out=x.live=8;return ESP_OK;
     }
     if(wifi_nvs_test_store){
@@ -142,7 +143,8 @@ void nvs_close(nvs_handle_t handle){
         auto& x=*manifest_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
         if(handle==8&&x.journal_close_drift&&x.journal_record&&x.commits)(*x.journal_record)[0]^=1;
-        ++x.closes;x.live=0;x.pending.reset();x.journal_pending.reset();return;
+        if(handle==8&&x.journal_close_drift&&x.archive_proof&&x.commits)(*x.archive_proof)[0]^=1;
+        ++x.closes;x.live=0;x.pending.reset();x.journal_pending.reset();x.archive_pending.reset();return;
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
@@ -209,6 +211,12 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;++x.writes;
         const auto key=std::string_view(key_name);
+        if(x.archive){
+            if(handle!=8||handle!=x.live||!input||key!="ack"||
+               size!=thm::qualification::OtaArchiveProof{}.size())return 1;
+            x.archive_pending.emplace();
+            std::copy_n(static_cast<std::uint8_t const*>(input),size,x.archive_pending->begin());return ESP_OK;
+        }
         if(x.journal){
             if(handle!=8||handle!=x.live||!input||key!="transaction"||
                size!=thm::qualification::OtaSelectionJournalBytes{}.size())return 1;
@@ -242,6 +250,12 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
 esp_err_t nvs_commit(nvs_handle_t handle){
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
+        if(x.archive){
+            if(handle!=8||handle!=x.live||!x.archive_pending)return 1;
+            ++x.commits;if(x.fail_commit)return 1;
+            if(!x.false_ack)x.archive_proof=x.archive_pending;
+            x.archive_pending.reset();return ESP_OK;
+        }
         if(x.journal){
             if(handle!=8||handle!=x.live||!x.journal_pending)return 1;
             ++x.commits;if(x.fail_commit)return 1;
@@ -3846,6 +3860,41 @@ void manifest_writer_tests(){
                   !store.rw&&!store.writes&&!store.live,
                   "signed archive receipt binds exact domain, journal, boot, history and fresh health");
             manifest_nvs_test_store=nullptr;
+            if(kind==0){
+                for(unsigned case_id=0;case_id<10;++case_id){
+                    ManifestNvsTestStore cache;cache.archive=true;cache.allow_write=true;
+                    OtaArchiveProof expected{},incoming=proof;
+                    if(case_id==1)expected=proof;
+                    cache.archive_proof=expected;
+                    if(case_id==2)incoming.back()^=1;
+                    if(case_id==3)cache.archive_proof.reset();
+                    if(case_id==4)cache.drift=true;
+                    if(case_id==5)cache.fail_commit=true;
+                    if(case_id==6)cache.false_ack=true;
+                    if(case_id==7)cache.journal_close_drift=true;
+                    manifest_nvs_test_store=&cache;
+                    auto live=sample;
+                    const auto tick=platform_monotonic_tick();
+                    if(!tick)std::abort();
+                    live.view.observed_at=live.view.completed_at=tick;
+                    struct Health {unsigned kind,calls{};} health{case_id};
+                    const BootConfirmationAuthority authority{&health,[](void* p,BootConfirmationSample const&,Tick) noexcept{
+                        auto& h=*static_cast<Health*>(p);++h.calls;
+                        return h.kind!=8&&(h.kind!=9||h.calls<3);
+                    }};
+                    NvsOtaArchiveCache writer(17,key);
+                    check(writer.import(expected,incoming,live,authority,1000000,false)==ManifestCommit::refused&&
+                          !cache.ro&&!cache.rw,"unapproved cache import is inert");
+                    const auto result=writer.import(expected,incoming,live,authority,1000000,true);
+                    const auto want=case_id<2?ManifestCommit::committed:
+                        (case_id>=5&&case_id<=7)||case_id==9?ManifestCommit::unknown:ManifestCommit::refused;
+                    check(result==want&&!cache.live&&cache.writes==
+                          ((case_id==0||(case_id>=5&&case_id<=7)||case_id==9)?1U:0U)&&
+                          writer.import(expected,incoming,live,authority,1000000,true)==ManifestCommit::refused,
+                          "authenticated existing cache import compare, reopen, admission and no retry");
+                    manifest_nvs_test_store=nullptr;
+                }
+            }
         }
         for(unsigned kind=0;kind<13;++kind){
             struct IssuerFixture {
