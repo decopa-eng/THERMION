@@ -71,6 +71,7 @@ public:
 };
 #ifdef ESP_PLATFORM
 class SdkBootConfirmation final {
+    friend class SdkOtaArchiveReceiver;
     NvsOtaSelectionJournal& journal_;
     SdkBootObserver& observer_;
     const candidate::ImageTrustPolicy policy_;

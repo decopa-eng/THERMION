@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 483,
+  "revision": 484,
   "status": "CANDIDATE_PENDING_EXACT_CI",
   "policy": "THM-POL-002",
   "task": "INT-344-B",
@@ -18,5 +18,9 @@
     "input_commit": "dacb8b5be3a4eac37b26238934855aeb52d9705f",
     "finding": "Verified receipt copied but NVS write used caller-owned input; callback could change caller storage.",
     "correction": "Pass proof, expected record and boot sample by value, verify and persist the same owned snapshot. One targeted mutation regression. Exact CI pending."
+  },
+  "live_observation_review": {
+    "input_commit": "82b51ffe4429ad634a178aa939d00abd75b783cd",
+    "change": "Require fresh observation port at every admission including post-commit. SDK wrapper binds actual signed boot/journal sampler. Preserve owned input snapshots and older-generation guard. Refuse identity or journal drift, stale or missing samples under original deadline. Six focused additional cases including pending and predecessor."
   }
 }

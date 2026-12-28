@@ -118,6 +118,10 @@ public:
 // caller supplies fresh independently verified boot recovery and exclusive
 // local authority. Zero marker is provisioned externally, not created here.
 // No signing, archive deletion, boot verdict or journal mutation.
+struct OtaArchiveObservation {
+    void* context{};
+    std::optional<BootConfirmationSample> (*sample)(void*,candidate::Tick deadline) noexcept{};
+};
 class NvsOtaArchiveCache final {
     const std::uint64_t domain_;
     const std::array<std::uint8_t,32> key_;
@@ -145,13 +149,12 @@ public:
     NvsOtaArchiveCache(NvsOtaArchiveCache const&)=delete;
     NvsOtaArchiveCache& operator=(NvsOtaArchiveCache const&)=delete;
     [[nodiscard]] ManifestCommit import(OtaArchiveProof expected,OtaArchiveProof proof,
-        BootConfirmationSample sample,BootConfirmationAuthority health,
+        OtaArchiveObservation observation,BootConfirmationAuthority health,
         candidate::Tick duration,bool approval) noexcept {
         using namespace candidate;
         using R=ManifestCommit;
         if(busy_||attempted_||!approval||!domain_||!known_digest(key_)||!duration||
-           !sample.view.running||!sample.view.observed_at||!sample.view.completed_at||
-           !health.context||!health.check)return R::refused;
+           !observation.context||!observation.sample||!health.context||!health.check)return R::refused;
         struct Guard {bool& b;explicit Guard(bool& f) noexcept:b(f){b=true;}~Guard(){b=false;}} busy(busy_);
         attempted_=true;
         auto floor=platform_monotonic_tick();
@@ -159,9 +162,7 @@ public:
         if(!deadline)return R::refused;
         auto now=[&]() noexcept -> std::optional<Tick>{
             const auto t=platform_monotonic_tick();
-            if(!t||*t<*floor||*t>=*deadline||*t<*sample.view.completed_at||
-               *sample.view.completed_at<*sample.view.observed_at||
-               *t-*sample.view.observed_at>=duration)return {};
+            if(!t||*t<*floor||*t>=*deadline)return {};
             floor=t;return t;
         };
         // Verify the exact supplied bytes using the same verifier as the
@@ -172,11 +173,22 @@ public:
             return std::optional{*static_cast<OtaArchiveProof*>(p)};
         }},health);
         const auto grant=verifier.port();
+        std::optional<BootConfirmationSample> initial;
         auto authorized=[&]() noexcept{
+            const auto began=now();
+            if(!began)return false;
+            const auto sample=observation.sample(observation.context,*deadline);
             const auto t=now();
-            return t&&grant.check(grant.context,sample,*t)&&now().has_value();
+            if(!sample||!t||!sample->view.running||!sample->view.observed_at||!sample->view.completed_at||
+               *sample->view.observed_at<*began||*sample->view.completed_at<*sample->view.observed_at||
+               *sample->view.completed_at>*t)return false;
+            if(initial&&(sample->record!=initial->record||sample->view.running!=initial->view.running||
+               sample->view.phase!=initial->view.phase))return false;
+            if(!grant.check(grant.context,*sample,*t)||!now())return false;
+            if(!initial)initial=sample;
+            return true;
         };
-        if(!authorized()||!older(expected,proof,*sample.view.running))return R::refused;
+        if(!authorized()||!older(expected,proof,*initial->view.running))return R::refused;
         NvsOtaArchiveSource existing;
         const auto source=existing.port();
         if(source.read(source.context)!=expected||!authorized())return R::refused;
@@ -194,5 +206,22 @@ public:
         return R::committed;
     }
 };
+#ifdef ESP_PLATFORM
+// Actual signed SDK/journal observations, not a caller-stamped snapshot.
+// Exclusive maintenance ownership and explicit approval still required.
+class SdkOtaArchiveReceiver final {
+    SdkBootConfirmation& boot_;
+    NvsOtaArchiveCache cache_;
+public:
+    SdkOtaArchiveReceiver(SdkBootConfirmation& boot,std::uint64_t domain,
+        std::array<std::uint8_t,32> key) noexcept:boot_(boot),cache_(domain,key){}
+    [[nodiscard]] ManifestCommit import(OtaArchiveProof const& expected,OtaArchiveProof const& proof,
+        BootConfirmationAuthority authority,candidate::Tick duration,bool approval) noexcept {
+        return cache_.import(expected,proof,{&boot_,[](void* p,candidate::Tick deadline) noexcept{
+            return static_cast<SdkBootConfirmation*>(p)->sample(deadline);
+        }},authority,duration,approval);
+    }
+};
+#endif
 #endif
 }

@@ -3860,8 +3860,8 @@ void manifest_writer_tests(){
                   !store.rw&&!store.writes&&!store.live,
                   "signed archive receipt binds exact domain, journal, boot, history and fresh health");
             manifest_nvs_test_store=nullptr;
-            if(kind==0){
-                for(unsigned case_id=0;case_id<11;++case_id){
+            if(kind<3){
+                for(unsigned case_id=0;case_id<(kind==0?15U:1U);++case_id){
                     ManifestNvsTestStore cache;cache.archive=true;cache.allow_write=true;
                     OtaArchiveProof expected{},incoming=proof;
                     if(case_id==1)expected=proof;
@@ -3874,26 +3874,35 @@ void manifest_writer_tests(){
                     if(case_id==7)cache.journal_close_drift=true;
                     manifest_nvs_test_store=&cache;
                     auto live=sample;
-                    const auto tick=platform_monotonic_tick();
-                    if(!tick)std::abort();
-                    live.view.observed_at=live.view.completed_at=tick;
-                    struct Health {unsigned kind,calls{};OtaArchiveProof* input;BootConfirmationSample* sample;};
-                    Health health{case_id,0,&incoming,&live};
+                    struct Health {unsigned kind,calls{},samples{};OtaArchiveProof* input;BootConfirmationSample* sample;};
+                    Health health{case_id,0,0,&incoming,&live};
+                    const OtaArchiveObservation observation{&health,[](void* p,Tick) noexcept -> std::optional<BootConfirmationSample>{
+                        auto& h=*static_cast<Health*>(p);++h.samples;
+                        auto result=*h.sample;
+                        const auto tick=platform_monotonic_tick();
+                        if(!tick)return {};
+                        result.view.observed_at=result.view.completed_at=tick;
+                        if((h.kind==11&&h.samples==2)||(h.kind==12&&h.samples==3))
+                            ++result.view.running->generation;
+                        if(h.kind==13&&h.samples==2)result.view.observed_at=0;
+                        if(h.kind==14&&h.samples==2)return {};
+                        return result;
+                    }};
                     const BootConfirmationAuthority authority{&health,[](void* p,BootConfirmationSample const&,Tick) noexcept{
                         auto& h=*static_cast<Health*>(p);++h.calls;
-                        if(h.kind==10&&h.calls==1){h.input->back()^=1;h.sample->record[0]^=1;}
+                        if(h.kind==10&&h.calls==1)h.input->back()^=1;
                         return h.kind!=8&&(h.kind!=9||h.calls<3);
                     }};
                     NvsOtaArchiveCache writer(17,key);
-                    check(writer.import(expected,incoming,live,authority,1000000,false)==ManifestCommit::refused&&
+                    check(writer.import(expected,incoming,observation,authority,1000000,false)==ManifestCommit::refused&&
                           !cache.ro&&!cache.rw,"unapproved cache import is inert");
-                    const auto result=writer.import(expected,incoming,live,authority,1000000,true);
+                    const auto result=writer.import(expected,incoming,observation,authority,1000000,true);
                     const auto want=(case_id<2||case_id==10)?ManifestCommit::committed:
-                        (case_id>=5&&case_id<=7)||case_id==9?ManifestCommit::unknown:ManifestCommit::refused;
+                        (case_id>=5&&case_id<=7)||case_id==9||case_id==12?ManifestCommit::unknown:ManifestCommit::refused;
                     check(result==want&&!cache.live&&cache.writes==
-                          ((case_id==0||(case_id>=5&&case_id<=7)||case_id>=9)?1U:0U)&&
+                          ((case_id==0||(case_id>=5&&case_id<=7)||case_id==9||case_id==10||case_id==12)?1U:0U)&&
                           (case_id!=10||cache.archive_proof==proof)&&
-                          writer.import(expected,incoming,live,authority,1000000,true)==ManifestCommit::refused,
+                          writer.import(expected,incoming,observation,authority,1000000,true)==ManifestCommit::refused,
                           "authenticated existing cache import compare, reopen, admission and no retry");
                     manifest_nvs_test_store=nullptr;
                 }

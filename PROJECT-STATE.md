@@ -1,5 +1,7 @@
 # THERMION — Current project state and continuity ledger
 
+**Active software-first continuity (Rev484 candidate, 2026-12-28; Ajan 00 technical self-review):** [Receipt](spec/review/CANDIDATE-OTA-ARCHIVE-CACHE-REV482.json) preserves concurrent immutable NVS import and adds fresh signed boot/journal observation at every admission, actual SDK receiver binding and six focused regressions. Rev482 exact CI successful; Rev484 exact CI pending. INT-344-B active; 25/25 scoped offline packages unchanged. Next verify CI and qualify delivery/provisioning contract. No physical/product admission.
+
 **Rev483 cache self-review:** Own immutable acknowledgement, expected cache and boot sample snapshots across external callbacks; targeted caller-storage drift regression. Rev480 corrected 52245402084, Rev481 52245572638 and Rev482 52245854427 exact software CI successful. Latest cache CI pending.
 
 **Rev483 cache integration review:** Existing-only signed archive acknowledgement import added with exact prior snapshot, independent live health, original current-boot sample, bounded clock, signature/domain/identity verification and RO reopen. No auto repair or local signing. Rev480 corrected native 7898/7898; exact current CI pending. [Receipt](spec/review/CANDIDATE-OTA-ARCHIVE-CACHE-REV482.json).
