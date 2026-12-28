@@ -71,32 +71,48 @@ StationCredentialSource StationCredentialSlot::port() & noexcept {
     }};
 }
 StationTrialDriver::~StationTrialDriver(){if(active_)(void)abort(*active_);}
+std::optional<NetworkTick> StationTrialDriver::tick() const noexcept {
+#ifdef THERMION_TEST_NVS
+    if(test_clock_)return test_clock_(test_clock_context_);
+#endif
+    return platform_monotonic_tick();
+}
 bool StationTrialDriver::stage(WifiSetupRequest const& request) noexcept {
     if(busy_||attempted_||!request.sequence||!request.expected_generation||!request.profile)return false;
     Busy busy(busy_);attempted_=true;active_=request;
-    const auto before=platform_monotonic_tick();
+    const auto before=tick();
     if(!before||*before>=request.expiry||!credentials_.context||!credentials_.resolve||
        !radio_.context||!radio_.start||!radio_.disconnect||!witness_.context||
        !witness_.prepare||!witness_.observe||!witness_.quiescent||
        !witness_.prepare(witness_.context,request))return false;
+    const auto prepared=tick();
+    if(!platform_within_deadline(prepared,*before,request.expiry))return false;
     StationCredentials secret{};Wipe wipe{secret};
-    if(!credentials_.resolve(credentials_.context,request.profile,secret)||!valid_credentials(secret)||
+    if(!credentials_.resolve(credentials_.context,request.profile,secret)||!valid_credentials(secret))return false;
+    const auto resolved=tick();
+    if(!platform_within_deadline(resolved,*prepared,request.expiry)||
        !witness_.prepare(witness_.context,request))return false;
-    const auto start=platform_monotonic_tick();
-    if(!start||*start<*before||*start>=request.expiry)return false;
+    const auto start=tick();
+    if(!platform_within_deadline(start,*resolved,request.expiry))return false;
     started_at_=*start;
-    if(witness_.arm&&!witness_.arm(witness_.context,request,
-        {secret.ssid.data(),secret.ssid_size},*start))return false;
+    if(witness_.arm){
+        // Even a failed arm can have changed the collector. Cleanup must
+        // fence it before claiming cancellation, even without radio I/O.
+        arm_attempted_=true;
+        if(!witness_.arm(witness_.context,request,{secret.ssid.data(),secret.ssid_size},*start))return false;
+    }
+    const auto armed=tick();
+    if(!platform_within_deadline(armed,*start,request.expiry))return false;
     radio_attempted_=true;
-    if(!radio_.start(radio_.context,secret))return false;
-    const auto after=platform_monotonic_tick();
-    if(!after||*after<started_at_||*after>=request.expiry)return false;
+    if(!radio_.start(radio_.context,secret,*armed,request.expiry))return false;
+    const auto after=tick();
+    if(!platform_within_deadline(after,*armed,request.expiry))return false;
     started_=true;return true;
 }
 std::optional<WifiTrialEvidence> StationTrialDriver::evidence() noexcept {
     if(!active_||!started_)return {};
     const auto trial=witness_.observe(witness_.context);
-    const auto now=platform_monotonic_tick();
+    const auto now=tick();
     if(!trial||!now||*now>=active_->expiry||trial->request!=active_||
        !trial->network.link||!trial->network.address||
        trial->observed_at<started_at_||trial->observed_at>*now)return {};
@@ -112,7 +128,7 @@ bool StationTrialDriver::finish(WifiSetupRequest const& request) noexcept {
     const auto final=evidence();
     if(!final||final->request!=observed_->request||final->network!=observed_->network||
        final->observed_at!=observed_->observed_at)return false;
-    active_.reset();observed_.reset();started_=false;return true;
+    active_.reset();observed_.reset();started_=false;arm_attempted_=radio_attempted_=false;return true;
 }
 bool StationTrialDriver::abort(WifiSetupRequest const& request) noexcept {
     if(busy_||active_!=request)return false;
@@ -120,9 +136,10 @@ bool StationTrialDriver::abort(WifiSetupRequest const& request) noexcept {
     // Copy before resetting: destructor can pass an alias to active_.
     const auto exact=request;
     active_.reset();observed_.reset();started_=false;
-    if(!radio_attempted_)return true;
-    radio_attempted_=false;
-    const bool requested=radio_.disconnect(radio_.context);
+    if(!radio_attempted_&&!arm_attempted_)return true;
+    const bool disconnect=radio_attempted_;
+    radio_attempted_=arm_attempted_=false;
+    const bool requested=!disconnect||radio_.disconnect(radio_.context);
     const bool drained=witness_.quiescent(witness_.context,exact);
     return requested&&drained;
 }
@@ -136,18 +153,23 @@ WifiTrialDriver StationTrialDriver::port() & noexcept {
 #ifdef ESP_PLATFORM
 namespace {
 struct ConfigWipe {wifi_config_t& value;~ConfigWipe(){sodium_memzero(&value,sizeof(value));}};
-bool sdk_start(void*,StationCredentials const& c) noexcept {
-    if(!valid_credentials(c))return false;
+bool sdk_start(void*,StationCredentials const& c,NetworkTick floor,NetworkTick deadline) noexcept {
+    auto current=[&]() noexcept {
+        const auto now=platform_monotonic_tick();
+        if(!platform_within_deadline(now,floor,deadline))return false;
+        floor=*now;return true;
+    };
+    if(!valid_credentials(c)||!current())return false;
     wifi_mode_t mode=WIFI_MODE_NULL;
     if(esp_wifi_get_mode(&mode)!=ESP_OK||mode!=WIFI_MODE_STA||
-       esp_wifi_set_storage(WIFI_STORAGE_RAM)!=ESP_OK)return false;
+       !current()||esp_wifi_set_storage(WIFI_STORAGE_RAM)!=ESP_OK)return false;
     wifi_config_t config{};ConfigWipe wipe{config};
     std::copy_n(c.ssid.begin(),c.ssid_size,config.sta.ssid);
     std::copy_n(c.password.begin(),c.password_size,config.sta.password);
     config.sta.threshold.authmode=WIFI_AUTH_WPA2_PSK;
     config.sta.pmf_cfg.capable=true;
-    if(esp_wifi_set_config(WIFI_IF_STA,&config)!=ESP_OK)return false;
-    return esp_wifi_connect()==ESP_OK;
+    if(!current()||esp_wifi_set_config(WIFI_IF_STA,&config)!=ESP_OK)return false;
+    return current()&&esp_wifi_connect()==ESP_OK;
 }
 bool sdk_disconnect(void*) noexcept {return esp_wifi_disconnect()==ESP_OK;}
 }

@@ -4496,7 +4496,10 @@ void station_trial_driver_tests(){
     struct Fixture {
         std::optional<WifiTrialEvidence> trial{};
         unsigned preparations{},resolves{},starts{},disconnects{},drains{},arms{};
-        bool allowed{true},valid{true},started{true},drained{true};
+        bool allowed{true},valid{true},started{true},drained{true},arm_ok{true};
+        std::optional<NetworkTick> clock{10};
+        unsigned arm_fault{};
+        NetworkTick radio_floor{},radio_deadline{};
         StationCredentialSource credentials() noexcept {
             return {this,[](void* p,std::uint64_t id,StationCredentials& c) noexcept {
                 auto& f=*static_cast<Fixture*>(p);++f.resolves;
@@ -4508,8 +4511,9 @@ void station_trial_driver_tests(){
             }};
         }
         StationRadioPort radio() noexcept {
-            return {this,[](void* p,StationCredentials const& c) noexcept {
+            return {this,[](void* p,StationCredentials const& c,NetworkTick floor,NetworkTick deadline) noexcept {
                 auto& f=*static_cast<Fixture*>(p);++f.starts;
+                f.radio_floor=floor;f.radio_deadline=deadline;
                 return f.started&&c.ssid_size==2&&c.ssid[0]=='T'&&c.password_size==8&&c.password[7]=='x';
             },[](void* p) noexcept {++static_cast<Fixture*>(p)->disconnects;return true;}};
         }
@@ -4521,7 +4525,10 @@ void station_trial_driver_tests(){
                 auto& f=*static_cast<Fixture*>(p);++f.drains;return f.drained;
             },[](void* p,WifiSetupRequest const&,std::span<std::uint8_t const> ssid,NetworkTick) noexcept {
                 auto& f=*static_cast<Fixture*>(p);++f.arms;
-                return ssid.size()==2&&ssid[0]=='T'&&ssid[1]=='H';
+                if(f.arm_fault==1)f.clock=20;
+                if(f.arm_fault==2)f.clock=9;
+                if(f.arm_fault==3)f.clock.reset();
+                return f.arm_ok&&ssid.size()==2&&ssid[0]=='T'&&ssid[1]=='H';
             }};
         }
     };
@@ -4561,6 +4568,22 @@ void station_trial_driver_tests(){
         check(clean==(kind!=3)&&f.disconnects==(kind>=2?1U:0U)&&f.drains==(kind>=2?1U:0U)&&
               !port.abort(port.context,r)&&!port.stage(port.context,r),
               "one cleanup, no positive quiescence without witness, no retry");
+    }
+    for(unsigned kind=0;kind<5;++kind){
+        Fixture f;
+        f.arm_fault=kind<4?kind:0;
+        f.arm_ok=kind!=4;
+        f.drained=kind!=4;
+        StationTrialDriver driver(f.credentials(),f.radio(),f.witness(),&f,
+            [](void* p) noexcept{return static_cast<Fixture*>(p)->clock;});
+        const auto port=driver.port();const WifiSetupRequest r{1,1,20,20};
+        const bool accepted=port.stage(port.context,r);
+        check(accepted==(kind==0)&&f.arms==1&&f.starts==(kind==0?1U:0U)&&
+              (kind!=0||(f.radio_floor==10&&f.radio_deadline==20)),
+              "fresh arm clock required before radio, original deadline propagated");
+        check(port.abort(port.context,r)==(kind!=4)&&f.drains==1&&
+              f.disconnects==(kind==0?1U:0U)&&!port.abort(port.context,r)&&!port.stage(port.context,r),
+              "partially armed collector fenced once without spurious disconnect or retry");
     }
     {
         Fixture f;StationTrialDriver driver(f.credentials(),f.radio(),f.witness());
@@ -4815,7 +4838,7 @@ void application_nvs_wifi_tests(){
         // supplies the historical receipt and the exact same network port.
         StationEventQueue events(10000000);
         StationTrialDriver trial(slot.port(),
-            {&f,[](void* p,StationCredentials const& secret) noexcept {
+            {&f,[](void* p,StationCredentials const& secret,NetworkTick,NetworkTick) noexcept {
                 auto& v=*static_cast<Fixture*>(p);++v.starts;
                 return secret.ssid_size==2&&secret.ssid[0]=='T'&&secret.ssid[1]=='H'&&
                     secret.password_size==8&&secret.password[7]=='x';

@@ -49,7 +49,10 @@ public:
 // stop, not proof of quiescence. No automatic reconnect or retries.
 struct StationRadioPort {
     void* context{};
-    bool (*start)(void*,StationCredentials const&) noexcept{};
+    // Original absolute deadline; SDK adapters must check fresh time
+    // before each potentially mutating call, not just on return.
+    bool (*start)(void*,StationCredentials const&,candidate::NetworkTick floor,
+        candidate::NetworkTick deadline) noexcept{};
     bool (*disconnect)(void*) noexcept{};
 };
 // Independently supplied exclusive lifecycle/attempt evidence. All
@@ -79,7 +82,12 @@ class StationTrialDriver final {
     std::optional<candidate::WifiSetupRequest> active_{};
     std::optional<candidate::WifiTrialEvidence> observed_{};
     candidate::NetworkTick started_at_{};
-    bool attempted_{},radio_attempted_{},started_{},busy_{};
+    bool attempted_{},arm_attempted_{},radio_attempted_{},started_{},busy_{};
+#ifdef THERMION_TEST_NVS
+    void* test_clock_context_{};
+    std::optional<candidate::NetworkTick> (*test_clock_)(void*) noexcept{};
+#endif
+    [[nodiscard]] std::optional<candidate::NetworkTick> tick() const noexcept;
     [[nodiscard]] bool stage(candidate::WifiSetupRequest const&) noexcept;
     [[nodiscard]] std::optional<candidate::WifiTrialEvidence> evidence() noexcept;
     [[nodiscard]] std::optional<candidate::WifiTrialEvidence> observe() noexcept;
@@ -88,6 +96,12 @@ class StationTrialDriver final {
 public:
     StationTrialDriver(StationCredentialSource credentials,StationRadioPort radio,StationTrialWitness witness) noexcept:
         credentials_(credentials),radio_(radio),witness_(witness){}
+#ifdef THERMION_TEST_NVS
+    // Deterministic fault injection only, no additional target state.
+    StationTrialDriver(StationCredentialSource credentials,StationRadioPort radio,StationTrialWitness witness,
+        void* context,std::optional<candidate::NetworkTick> (*clock)(void*) noexcept) noexcept:
+        credentials_(credentials),radio_(radio),witness_(witness),test_clock_context_(context),test_clock_(clock){}
+#endif
     ~StationTrialDriver();
     StationTrialDriver(StationTrialDriver const&)=delete;
     StationTrialDriver& operator=(StationTrialDriver const&)=delete;
