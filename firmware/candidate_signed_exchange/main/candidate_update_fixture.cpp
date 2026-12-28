@@ -204,22 +204,22 @@ struct Fixture {
         }};
     const OtaSelectionAuthority grant{&choose,[](void* p,OtaStagedReceipt const&,c::Tick) noexcept{
         auto& x=*static_cast<Selection*>(p);++x.checks;
-        return x.kind!=15;
+        return x.kind!=15&&(x.kind!=17||x.reads<2);
     }};
     if(stager.select(backend,grant,false)!=OtaSelectionResult::refused||choose.prepares||choose.choices)return 26;
     if(kind==16)bytes.now=10;
     const auto chosen=stager.select(backend,grant,true);
     const auto expected=kind==0?OtaSelectionResult::selected:
-        (kind>=11&&kind<=14)?OtaSelectionResult::unknown:OtaSelectionResult::refused;
+        ((kind>=11&&kind<=14)||kind==17)?OtaSelectionResult::unknown:OtaSelectionResult::refused;
     if(chosen!=expected||stager.select(backend,grant,true)!=OtaSelectionResult::refused)return 26;
     if(kind==0){
         if(choose.prepares!=1||choose.choices!=1||choose.reads!=2||choose.commits!=1||
            owner.observe(0).phase!=c::MaintenancePhase::selected)return 26;
-    }else if(selection.read(selection.context)||choose.choices!=((kind>=12&&kind<=14)?1U:0U))return 26;
+    }else if(selection.read(selection.context)||choose.choices!=(((kind>=12&&kind<=14)||kind==17)?1U:0U))return 26;
     return 0;
 }
 [[gnu::noinline]] int candidate_update_fixture() noexcept {
-    for(unsigned kind=0;kind<17;++kind)if(auto r=staging_case(kind);r)return r;
+    for(unsigned kind=0;kind<18;++kind)if(auto r=staging_case(kind);r)return r;
     if(auto r=rollback_case();r)return r;
     if(auto r=revoked_case(false);r)return r;
     return revoked_case(true);

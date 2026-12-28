@@ -114,7 +114,7 @@ OtaSelectionResult LeasedOtaStager::select(OtaSelectionBackend backend,OtaSelect
     if(backend.complete(backend.context,receipt)!=ManifestCommit::committed||!allowed(false))return R::unknown;
     // Re-read after durable completion; publication records the original
     // completed observation, not a timestamp refreshed by a later reader.
-    if(!backend.read_selected(backend.context,receipt))return R::unknown;
+    if(!backend.read_selected(backend.context,receipt)||!allowed(false))return R::unknown;
     const auto observed=now();
     if(!observed)return R::unknown;
     selected_=SelectionEvidence{receipt.ticket,receipt.request.image,*observed};
