@@ -94,13 +94,15 @@ struct OtaRecoveryView {
        boot.observed_at!=measured.observed_at||current_tick<boot.observed_at||
        current_tick-boot.observed_at>=maximum_age||
        boot.security!=BootSecurity::verified||!hardware_consistent(measured,boot,{})||
-       boot.running.slot!=measured.slot||!boot.running.generation||
+       !known_slot(measured.slot)||boot.running.slot!=measured.slot||!boot.running.generation||
        !known_digest(boot.running.digest)||boot.running.generation<r.rollback.generation||
+       (measured.sdk_validation!=BootValidation::pending&&measured.sdk_validation!=BootValidation::confirmed&&
+        measured.sdk_validation!=BootValidation::rejected)||
        (boot.validation!=BootValidation::pending&&boot.validation!=BootValidation::confirmed&&
         boot.validation!=BootValidation::rejected))return {};
     const auto view=[&](P phase) noexcept {return OtaRecoveryView{phase,record->completed,boot.running};};
     const bool predecessor=boot.running.slot==r.rollback.slot&&boot.running.digest==r.rollback.digest;
-    const bool candidate=boot.running.slot==r.image.target&&boot.running.digest==r.image.digest;
+    const bool candidate_running=boot.running.slot==r.image.target&&boot.running.digest==r.image.digest;
     if(predecessor&&boot.validation==BootValidation::confirmed&&measured.sdk_validation==BootValidation::confirmed){
         // Before reboot the candidate may already be selected. The old
         // generation cannot establish a post-reboot outcome.
@@ -108,7 +110,7 @@ struct OtaRecoveryView {
         if(measured.sdk_running_selected&&boot.rollback_eligible)return view(P::predecessor_running);
         return {};
     }
-    if(!candidate||boot.running.generation<=r.rollback.generation||r.image.bytes>measured.capacity)return {};
+    if(!candidate_running||boot.running.generation<=r.rollback.generation||r.image.bytes>measured.capacity)return {};
     if(boot.validation==BootValidation::rejected)return view(P::candidate_rejected);
     if(!measured.sdk_running_selected)return {};
     if(boot.validation==BootValidation::pending&&

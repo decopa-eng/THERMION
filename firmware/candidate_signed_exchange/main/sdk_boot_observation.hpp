@@ -169,6 +169,10 @@ public:
     [[nodiscard]] bool inspect_target(candidate::VerifiedTransfer const&) noexcept;
     [[nodiscard]] OtaTargetInspectionPort target_port() & noexcept;
     OtaTargetInspectionPort target_port() &&=delete;
+    // Original completion floor, not a refreshed observation timestamp.
+    [[nodiscard]] std::optional<candidate::Tick> completed_sample_tick() const noexcept {
+        return !busy_&&!terminal_&&measurement_&&evidence_?last_tick_:std::nullopt;
+    }
     [[nodiscard]] candidate::BootEvidenceSource source() & noexcept;
     candidate::BootEvidenceSource source() &&=delete;
 };

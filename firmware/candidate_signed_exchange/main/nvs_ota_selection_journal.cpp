@@ -67,7 +67,7 @@ bool NvsOtaSelectionJournal::consistent(OtaStagedReceipt const& r) noexcept {
     Busy busy(busy_);
     if(selection_record(r,completed_)!=record_||read_existing()!=record_){terminal_=true;return false;}
     return true;
- }
+}
 #ifdef ESP_PLATFORM
 OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBootObserver& observer,
     candidate::ImageTrustPolicy const& policy,candidate::Tick duration,bool approval) noexcept {
@@ -78,6 +78,7 @@ OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBoot
     const auto raw=journal.historical(true);
     if(!raw)return {};
     if(*raw==idle_selection_record()){
+        if(journal.historical(true)!=raw)return {};
         const auto end=platform_monotonic_tick();
         return end&&*end>=*start&&*end<*deadline?OtaRecoveryView{OtaRecoveryPhase::idle,false,{}}:OtaRecoveryView{};
     }
@@ -96,7 +97,9 @@ OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBoot
     const auto measured=observer.sample(*deadline-*tick,true);
     const auto evidence_source=observer.source();
     const auto evidence=evidence_source.read(evidence_source.context);
-    if(!measured||!evidence||measured->observed_at<*tick)return {};
+    const auto sample_done=observer.completed_sample_tick();
+    if(!measured||!evidence||!sample_done||measured->observed_at<*tick||
+       *sample_done<measured->observed_at||*sample_done>=*deadline)return {};
     NvsInstalledManifest check;
     if(!check.open_existing(true))return {};
     const auto after_source=check.source();
@@ -105,7 +108,7 @@ OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBoot
     if(!after||encode_installed_manifest(*before)!=encode_installed_manifest(*after)||
        journal.historical(true)!=raw)return {};
     const auto now=platform_monotonic_tick();
-    if(!now||*now<measured->observed_at||*now>=*deadline)return {};
+    if(!now||*now<*sample_done||*now>=*deadline)return {};
     const auto result=reconcile_ota_record(*raw,policy,*after,*measured,*evidence,*now,duration);
     const auto final=platform_monotonic_tick();
     if(!final||*final<*now||*final>=*deadline||journal.historical(true)!=raw)return {};

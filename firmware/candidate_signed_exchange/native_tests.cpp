@@ -3668,6 +3668,9 @@ void manifest_writer_tests(){
         check(phase()==P::candidate_confirmed,"exact signed confirmed running candidate");
         boot.validation=BootValidation::rejected;boot.rollback_eligible=false;
         check(phase()==P::candidate_rejected,"negative runtime result is diagnostic only");
+        measured.sdk_validation=static_cast<BootValidation>(255);
+        check(phase()==P::unavailable,"malformed SDK state cannot establish negative boot history");
+        measured.sdk_validation=BootValidation::confirmed;
         boot={{3,BootSlot::a,r.rollback.digest},1,BootValidation::confirmed,BootSecurity::verified,true};
         measured.slot=BootSlot::a;measured.address=0x10000;
         check(phase()==P::predecessor_running,"new predecessor boot does not establish actual rollback history");
