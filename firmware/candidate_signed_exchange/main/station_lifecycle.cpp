@@ -46,12 +46,15 @@ Phase SdkStationLifecycle::poll_start() noexcept {
     admitted_=phase==Phase::start_observed;
     return phase;
 }
+SdkStationEvents* SdkStationLifecycle::ready_events() noexcept {
+    return !retired_&&admitted_&&events_&&events_->attached()&&
+        events_->start_evidence()==StationStartEvidence::observed?&*events_:nullptr;
+}
 bool SdkStationLifecycle::trial_ready(WifiSetupRequest const& request) noexcept {
     // Do not advance the shared network clock here; WifiSetupOwner has
     // already captured the transaction tick. The queue arm independently
     // rejects pending activity. External exclusivity must persist.
-    return !retired_&&admitted_&&events_&&events_->first_start().has_value()&&
-        request.sequence&&request.profile&&request.expected_generation;
+    return ready_events()&&request.sequence&&request.profile&&request.expected_generation;
 }
 void SdkStationLifecycle::retire() noexcept {
     retired_=true;admitted_=false;start_.invalidate();

@@ -1,0 +1,46 @@
+#pragma once
+#ifdef ESP_PLATFORM
+#include "candidate_application.hpp"
+#include "station_lifecycle.hpp"
+namespace thm::qualification {
+// Stable boot-lifetime composition of existing providers, not an admitted
+// physical product. One serialized, non-reentrant owner. The lifecycle,
+// local storage and approval sources must outlive this object. Neither
+// construction nor binding initializes NVS or starts the station.
+// Application consumers must not retain/use the returned pointer across
+// close/shutdown. Keep registered lifecycle context alive through reboot.
+struct SdkStationApplicationConfig {
+    thm::MockSafetyConfig safety{};
+    thm::NumericMockConfig numeric{};
+    candidate::NetworkTick status_age{};
+    std::uint64_t diagnostic_session{};
+    CandidateLocalStorage storage{};
+    candidate::ImageTrustPolicy image_policy{};
+    candidate::WifiSetupApproval approval{};
+    candidate::NetworkTick maximum_setup_duration{},maximum_trial_age{};
+};
+class SdkStationApplication final {
+    SdkStationLifecycle& lifecycle_;
+    StationCredentialSlot credentials_{};
+    std::optional<SdkStationTrialWitness> witness_{};
+    std::optional<StationTrialDriver> trial_{};
+    std::optional<NvsWifiProfileBackend> profile_{};
+    std::optional<CandidateApplication> app_{};
+    bool attempted_{},closed_{};
+public:
+    explicit SdkStationApplication(SdkStationLifecycle& lifecycle) noexcept:lifecycle_(lifecycle){}
+    SdkStationApplication(SdkStationApplication const&)=delete;
+    SdkStationApplication& operator=(SdkStationApplication const&)=delete;
+    ~SdkStationApplication();
+    [[nodiscard]] bool bind_existing(SdkStationApplicationConfig const&,bool local_approval) noexcept;
+    [[nodiscard]] CandidateApplication* application() noexcept;
+    [[nodiscard]] candidate::NetworkStatusPort network() noexcept;
+    // Close root before NVS and retire publication; no implicit SDK stop.
+    void close() noexcept;
+    // Only this composition knows its root is closed. Other external
+    // consumers must also be retired and exclusive ownership maintained.
+    [[nodiscard]] thm::WifiTeardownPhase begin_shutdown(std::uint64_t attempt,
+        candidate::NetworkTick duration,bool exclusive_sta,bool other_consumers_retired) noexcept;
+};
+}
+#endif

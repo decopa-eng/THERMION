@@ -1,0 +1,44 @@
+#include "sdk_station_application.hpp"
+#ifdef ESP_PLATFORM
+namespace thm::qualification {
+SdkStationApplication::~SdkStationApplication(){close();}
+bool SdkStationApplication::bind_existing(SdkStationApplicationConfig const& config,bool approval) noexcept {
+    if(attempted_||closed_||!approval)return false;
+    attempted_=true;
+    auto* events=lifecycle_.ready_events();
+    if(!events||!config.status_age||!config.diagnostic_session||!config.approval.context||
+       !config.approval.check||!config.maximum_setup_duration||!config.maximum_trial_age||
+       config.maximum_trial_age>config.maximum_setup_duration){close();return false;}
+    // Both ports originate from the exact same collector; no caller can
+    // substitute an independently timestamped or synthetic network source.
+    witness_.emplace(*events,lifecycle_.witness());
+    trial_.emplace(credentials_.port(),sdk_station_radio(),witness_->port());
+    profile_.emplace(trial_->port());
+    if(!profile_->open_existing(true)||lifecycle_.ready_events()!=events){close();return false;}
+    app_.emplace(config.safety,config.numeric,config.status_age,config.diagnostic_session,
+        config.storage,config.image_policy,CandidateWifiSetup{profile_->backend(),config.approval,
+            events->port(),config.maximum_setup_duration,config.maximum_trial_age,&credentials_});
+    return true;
+}
+CandidateApplication* SdkStationApplication::application() noexcept {
+    return !closed_&&app_?&*app_:nullptr;
+}
+candidate::NetworkStatusPort SdkStationApplication::network() noexcept {
+    auto* events=lifecycle_.events();
+    return application()&&events?events->port():candidate::NetworkStatusPort{};
+}
+void SdkStationApplication::close() noexcept {
+    if(closed_)return;
+    closed_=true;attempted_=true;
+    if(app_)app_->close();
+    if(profile_)profile_->close();
+    credentials_.close();
+    lifecycle_.retire();
+}
+thm::WifiTeardownPhase SdkStationApplication::begin_shutdown(std::uint64_t attempt,
+    candidate::NetworkTick duration,bool exclusive,bool consumers_retired) noexcept {
+    close();
+    return lifecycle_.begin_teardown(attempt,duration,exclusive,consumers_retired);
+}
+}
+#endif

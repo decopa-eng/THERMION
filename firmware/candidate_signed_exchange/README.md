@@ -218,3 +218,5 @@ Rev457: concrete SDK station trial witness uses exact armed request, resolved SS
 Rev458: reuse existing SDK boot preparation and one-shot start probe; nonmoving boot-lifetime lifecycle owner checks historical first STA start, refuses prior/repeated activity and backward queue ticks. Requires exclusive owner and loss accounting; no positive teardown witness or physical execution. Rev458 CI pending.
 
 Rev459: same station lifecycle reuses existing WifiTeardown, SDK stop and ordered drain marker. Explicit shutdown after consumer retirement, exact external producer proof, no positive quiescence inferred from disconnect, no restart/deinit or destruction authority. Target denies physical execution. Rev459 exact CI pending.
+
+Rev460: nonmoving SDK station application composition, same first-start event collector for witness and application network, owned one-use credentials/trial/NVS profile/root. Explicit close retires root/profile before shutdown, no automatic startup or physical operation. Rev460 exact CI pending.

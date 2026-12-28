@@ -19,6 +19,7 @@
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
 #include "station_lifecycle.hpp"
+#include "sdk_station_application.hpp"
 #include "thm/network_status_owner.hpp"
 #include "thm/api_credential_owner.hpp"
 #include <cstdlib>
@@ -31,6 +32,15 @@ using namespace thm::qualification;
 // storage concurrently. Explicit non-inlining keeps per-case compiler
 // frames independently observable even in the size-optimized target.
 #ifdef ESP_PLATFORM
+[[gnu::noinline]] int station_application_case() noexcept {
+    SdkStationLifecycle lifecycle(1000000);
+    SdkStationApplication binding(lifecycle);
+    if(binding.bind_existing({},false)||binding.application()||binding.network().context||
+       binding.bind_existing({},true)||binding.application()||binding.network().context||
+       binding.begin_shutdown(1,1000000,false,false)!=thm::WifiTeardownPhase::failed||
+       binding.bind_existing({},true))return 26;
+    binding.close();return 0;
+}
 [[gnu::noinline]] int durable_service_case() noexcept {
     NvsLocalStorage local(17);
     // No local credential input or qualified attempt witness in this fixture.
@@ -257,6 +267,7 @@ int exchange_fixture() noexcept {
     using namespace thm::candidate;
     NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);
 #ifdef ESP_PLATFORM
+    if(auto result=station_application_case();result!=0)return result;
     if(auto result=durable_service_case();result!=0)return result;
 #endif
     if(auto result=raw_exchange_cases(wifi,store,modes);result!=0)return result;

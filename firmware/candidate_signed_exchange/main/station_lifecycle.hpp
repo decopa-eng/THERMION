@@ -45,6 +45,8 @@ public:
         bool exclusive_sta,bool initial_producers_quiescent,bool upstream_loss_accounted) noexcept;
     [[nodiscard]] thm::WifiStartPhase poll_start() noexcept;
     [[nodiscard]] SdkStationEvents* events() noexcept{return events_?&*events_:nullptr;}
+    // Only the actual attached collector from this admitted first start.
+    [[nodiscard]] SdkStationEvents* ready_events() noexcept;
     [[nodiscard]] StationLifecycleWitness witness() & noexcept;
     StationLifecycleWitness witness() &&=delete;
     // Explicit asynchronous shutdown after retiring the application and
