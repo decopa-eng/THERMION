@@ -95,6 +95,15 @@ struct CandidateNetworkTurn {
     std::optional<PeriodicPrinterProgress> periodic{};
     std::optional<candidate::NetworkTick> next_periodic_tick{};
 #endif
+    // Advisory absolute next owner wake, in the platform monotonic epoch.
+    // Caller supplies a fresh tick and both positive cadences (active <=
+    // monitor). No I/O, scheduling, lease or authorization. Monitor also
+    // bounds observation latency during setup/idle; caller must wake on
+    // explicit new work, STOP and external events independently of this
+    // hint. Empty on invalid input, overflow or no live lane to monitor.
+    [[nodiscard]] std::optional<candidate::NetworkTick> next_wake(
+        std::optional<candidate::NetworkTick> now,candidate::NetworkTick active_interval,
+        candidate::NetworkTick monitor_interval) const noexcept;
 };
 enum class WifiRestoreRecordState : std::uint8_t {
     refused, selection_unavailable, record_unavailable, empty_slot,

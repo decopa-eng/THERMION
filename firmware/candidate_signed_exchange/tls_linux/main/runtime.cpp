@@ -359,6 +359,15 @@ extern "C" void app_main(){
             const auto turn=app.poll_network_turn();
             if(turn.wifi!=WifiConnectionState::admitted||turn.signed_exchange||turn.service_running)
                 fail("network owner turn admission");
+            const auto now=platform_monotonic_tick();
+            if(!now||!turn.next_wake(now,1000,5000))fail("network turn wake hint");
+            if(turn.printer_http==Q::pending
+#ifdef ESP_PLATFORM
+               ||turn.periodic==R::pending
+#endif
+            ){
+                if(turn.next_wake(now,1000,5000)!=*now+1000)fail("active transport wake cadence");
+            }
             if(!moon)return turn.printer_http.value_or(Q::refused);
             if(turn.printer_http)fail("mixed printer lanes");
             const auto result=turn.periodic.value_or(R::refused);
@@ -396,7 +405,11 @@ extern "C" void app_main(){
             const auto turn=app.poll_network_turn();
             if(!due||!now||*due<=*now||turn.wifi!=WifiConnectionState::admitted||
                turn.periodic!=R::waiting||turn.next_periodic_tick!=due||
-               app.next_printer_poll_tick()!=due)fail("periodic early poll");
+               app.next_printer_poll_tick()!=due||
+               turn.next_wake(*now,1000,5000)!=std::min(*due,*now+5000)||
+               turn.next_wake(*now,1000,1000000)!=*due||
+               turn.next_wake(*due+1,1000,5000)!=*due+1)fail("periodic early poll or wake hint");
+            std::printf("THERMION_TLS_NETWORK_WAKE_HINT PASS\n");
             // Only the qualification harness waits; production root never
             // sleeps or loops. The event loop can use the exposed due tick.
             while(true){

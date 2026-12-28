@@ -1277,3 +1277,7 @@ Rev540 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-COOPERAT
 Rev541 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-COOPERATIVE-SETUP-TURN-REV541.json) cooperative turn monitors existing setup expiry/selection drift without confirmation or retry; native targeted healthy and terminal cleanup cases. Exact CI pending; no physical admission.
 
 Rev540 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-COOPERATIVE-NETWORK-TURN-REV540-VERIFIED.json), exact aed143b431531c08460df044d706d74115f80093, six workflows SUCCESS; SDK Linux 9/9 with two owner turn markers, native 8816/8816, target 84 units, text +486 B, station fixture frame +176 B, maximum frame and measured layouts unchanged. Rev541 separately pending. No physical/product/independent admission.
+
+Rev541 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-COOPERATIVE-SETUP-TURN-REV541-VERIFIED.json) exact 90ae0af399153fb666223470702ad1d1f74de5e4, six workflows SUCCESS; SDK Linux 9/9, native 8832/8832, target 84 units, text +16 B with measured layouts unchanged.
+
+Rev542 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-WAKE-HINT-REV542.json) pure advisory next wake using caller cadences and earlier periodic due, overflow/terminal refusal; native and existing SDK tests, no additional external service. Exact CI pending; no production scheduler or physical admission.

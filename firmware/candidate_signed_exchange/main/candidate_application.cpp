@@ -522,6 +522,23 @@ WifiConnectionState CandidateApplication::wifi_connection_state() noexcept {
     Busy busy(busy_);
     return wifi_connection_raw();
 }
+std::optional<NetworkTick> CandidateNetworkTurn::next_wake(
+    std::optional<NetworkTick> now,NetworkTick active_interval,NetworkTick monitor_interval) const noexcept {
+    if((wifi!=WifiConnectionState::testing&&wifi!=WifiConnectionState::admitted)||
+       !now||!active_interval||active_interval>monitor_interval)return {};
+    bool pending=wifi==WifiConnectionState::admitted&&
+        (service_active||printer_http==PrinterHttpProgress::pending);
+#ifdef ESP_PLATFORM
+    pending=pending||(wifi==WifiConnectionState::admitted&&periodic==PeriodicPrinterProgress::pending);
+#endif
+    const auto wake=platform_deadline(now,pending?active_interval:monitor_interval);
+    if(!wake)return {};
+#ifdef ESP_PLATFORM
+    if(wifi==WifiConnectionState::admitted&&next_periodic_tick&&*next_periodic_tick<*wake)
+        return std::max(*now,*next_periodic_tick);
+#endif
+    return wake;
+}
 CandidateNetworkTurn CandidateApplication::poll_network_turn() noexcept {
     CandidateNetworkTurn result{};
     if(closed_){result.wifi=WifiConnectionState::closed;return result;}

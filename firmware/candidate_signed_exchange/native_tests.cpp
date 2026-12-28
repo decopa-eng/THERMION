@@ -3168,7 +3168,8 @@ void peer_provision_tests(){
                     const auto turn=service.poll_network_turn();
                     check(turn.wifi==WifiConnectionState::admitted&&turn.signed_exchange&&
                           turn.printer_http==PrinterHttpProgress::pending&&turn.service_running&&
-                          !closed_fd(fd),"one healthy turn drives both already admitted consumers");
+                          !closed_fd(fd)&&turn.next_wake(100,10,100)==110,
+                          "one healthy turn drives both already admitted consumers and schedules active cadence");
                 }
                 link.available=false;
                 // Check cleanup before a second observer could mask a bug.
@@ -3178,7 +3179,8 @@ void peer_provision_tests(){
                 else if(path==4){
                     const auto turn=service.poll_network_turn();
                     refused=turn.wifi==WifiConnectionState::retired&&!turn.signed_exchange&&
-                        !turn.printer_http&&!turn.service_running&&!turn.service_active;
+                        !turn.printer_http&&!turn.service_running&&!turn.service_active&&
+                        !turn.next_wake(100,10,100);
                 }
                 else refused=!gate.current(platform_monotonic_tick())&&
                     service.wifi_connection_state()==WifiConnectionState::retired;
@@ -5454,6 +5456,20 @@ void application_wifi_setup_tests(){
     };
     const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
     {
+        CandidateNetworkTurn hint{};
+        check(!hint.next_wake(100,10,100),"unavailable network has no wake hint");
+        hint.wifi=WifiConnectionState::admitted;
+        check(hint.next_wake(100,10,100)==200&&
+              !hint.next_wake({},10,100)&&!hint.next_wake(100,0,100)&&
+              !hint.next_wake(100,101,100)&&
+              !hint.next_wake(std::numeric_limits<NetworkTick>::max()-5,10,100),
+              "idle cadence and invalid or overflowing hint refusal");
+        hint.service_active=true;
+        check(hint.next_wake(100,10,100)==110,"active signed cadence");
+        hint.wifi=WifiConnectionState::testing;
+        check(hint.next_wake(100,10,100)==200,"setup monitoring cadence cannot be accelerated by stale progress");
+    }
+    {
         Fixture f;auto ports=f.ports();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
         Fixture alternate_initial;
@@ -5492,7 +5508,7 @@ void application_wifi_setup_tests(){
         const auto healthy=app.poll_network_turn();
         check(healthy.wifi==WifiConnectionState::testing&&!healthy.signed_exchange&&
               !healthy.printer_http&&!healthy.service_running&&f.commits==0&&
-              f.aborts==0&&f.network_reads==reads,
+              f.aborts==0&&f.network_reads==reads&&healthy.next_wake(100,10,100)==200,
               "setup turn monitors trial without confirming or driving consumers");
         if(expired){
             // Wait only in the host fixture, not the owner turn. Expiry
@@ -5506,8 +5522,8 @@ void application_wifi_setup_tests(){
               !app.wifi_network_port().context&&app.confirm_wifi_setup(1,true)==R::refused&&
               f.record==(expired?WifiProfileRecord{1,10}:WifiProfileRecord{2,30}),
               "setup turn cleans expired or drifted trial without commit or publication");
-        check(app.poll_network_turn().wifi==expected&&f.aborts==1,
-              "terminal setup turn does not repeat cleanup");
+        check(app.poll_network_turn().wifi==expected&&f.aborts==1&&!ended.next_wake(100,10,100),
+              "terminal setup turn does not repeat cleanup or schedule a wake");
     }
     {
         Fixture f;auto ports=f.ports();
