@@ -1,6 +1,7 @@
 """Separate selected-runtime image evidence; no target execution or flash."""
 import hashlib,json,os,pathlib,re,shlex,subprocess,sys
 from stack_evidence import stack_for_command
+from selected_image_fit import audit_image_fit
 root=pathlib.Path(sys.argv[1]).resolve()
 sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
 build=root/"build"
@@ -42,6 +43,7 @@ for pattern in (r"^CONFIG_LIBC_PICOLIBC=y$",r"^CONFIG_MBEDTLS_HAVE_TIME_DATE=y$"
 elf=build/"thm_selected_runtime.elf"
 binary=build/"thm_selected_runtime.bin"
 assert elf.is_file() and binary.is_file() and binary.stat().st_size>0
+fit=audit_image_fit(config,(build/"partition_table/partition-table.bin").read_bytes(),binary.stat().st_size)
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)
 for name in ("app_main","CandidateApplication::local_stop(","CandidateApplication::local_dashboard(",
              "CandidateApplication::poll_network_turn(","NotifyWait"):
@@ -62,6 +64,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "entry_stack":entry_stack,"section_bytes":sections,
     "elf_bytes":elf.stat().st_size,"elf_sha256":digest(elf),
     "image_bytes":binary.stat().st_size,"image_sha256":digest(binary),
+    "generated_partition_fit":fit,
     "dependency_lock_sha256":fixture["dependency_lock_sha256"],
     "fixture_elf_sha256":fixture["elf_sha256"],"sdkconfig_sha256":digest(root/"sdkconfig"),
     "runtime_executed":False,"physical_operation_authorized":False,

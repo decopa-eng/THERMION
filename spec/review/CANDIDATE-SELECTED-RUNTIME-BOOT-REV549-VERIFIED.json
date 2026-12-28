@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "revision": 549,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_NATIVE_REGRESSION_ISOLATED_TARGET_LINK_AND_SELECTED_IMAGE",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "2b0db336ba30c450fc8e1637ba4738b1c7aebc9a",
+  "candidate_receipt": "spec/review/CANDIDATE-SELECTED-RUNTIME-BOOT-REV549.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52380102612,
+    "job_id": 162018143884,
+    "exact_checkout_verified": true,
+    "checks": "9/9",
+    "additional_selected_boot": "PASS",
+    "markers": [
+      "THERMION_SDK_SELECTED_BOOT PASS",
+      "THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED"
+    ],
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "native": {
+    "run_id": 52380102662,
+    "jobs": [
+      {
+        "id": 162018143765,
+        "sanitizers": "ON",
+        "checks": 4456,
+        "passed": 4456
+      },
+      {
+        "id": 162018143979,
+        "sanitizers": "OFF",
+        "checks": 4456,
+        "passed": 4456
+      }
+    ],
+    "combined_checks": 8912,
+    "delta_per_profile": 11,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 162018144070,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19719492,
+    "elf_sha256": "a36bb96e4c738a882bdd47f3e58ed40925cca901e651b70769f7576fdf6ad5b4",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170380,
+      ".flash.text": 981522,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev548": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 66,
+      ".iram0.text": 0
+    },
+    "entry_fixture_max_frame_bytes": 12048,
+    "station_application_case_frame_bytes": 11888,
+    "root_object_bytes": 7584,
+    "tls_owner_bytes": 864,
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "selected_runtime": {
+    "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
+    "first_party_units": 82,
+    "shared_source_units": 81,
+    "elf_bytes": 13856428,
+    "elf_sha256": "da8488aa1f420611b22dac5700b04eaaa0c2cf3257d044f6c4eb1dd4ef548d54",
+    "image_bytes": 656544,
+    "image_sha256": "282e46af75635c14667e77c8f165a5b52047d653f7734b287896da658ec25d11",
+    "fixture_elf_sha256": "a36bb96e4c738a882bdd47f3e58ed40925cca901e651b70769f7576fdf6ad5b4",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "sdkconfig_sha256": "f769b05eb7cdc2f7a1d9a2b70c9f6af477f4724f6a45cc0eaceb577fa32c0fee",
+    "section_bytes": {
+      ".dram0.bss": 15840,
+      ".dram0.data": 7900,
+      ".flash.rodata": 126120,
+      ".flash.text": 486472,
+      ".iram0.text": 35362
+    },
+    "section_delta_vs_rev548": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 192,
+      ".flash.text": 132,
+      ".iram0.text": 0
+    },
+    "image_delta_bytes": 336,
+    "entry_stack": {
+      "app_main_bytes": 416,
+      "app_main_delta_bytes": -912,
+      "constructor_bytes": 608,
+      "sdk_advance_bytes": 512,
+      "max_reported_entry_unit_frame_bytes": 608,
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "call_chain_bound": false
+    },
+    "runtime_executed": false,
+    "physical_operation_authorized": false,
+    "product_acceptance": false,
+    "artifact_uploaded": false
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52380102836,
+      52380102579,
+      52380102674,
+      52380102612,
+      52380102662,
+      52380102659
+    ]
+  },
+  "review": "Exact native shared boot failure boundaries and idle verified; SDK Linux standalone startup marker and nine TLS cases passed. Selected ELF/BIN and fixture link verified. Selected app_main per-function frame 1328 -> 416 B (-912 B), largest reported entry-unit frame 608 B; BIN +336 B, text +132 B, rodata +192 B; static DRAM/IRAM unchanged. No call-chain or runtime stack claim.",
+  "limitations": [
+    "Selected profile remains inhibited, no admitted hardware, storage, radio, credentials or external producers. SDK Linux startup uses portable owner and local bit fixture, not target FreeRTOS execution. No target runtime resource, device geometry, physical/product or independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

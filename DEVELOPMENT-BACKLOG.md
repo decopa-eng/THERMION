@@ -1315,3 +1315,7 @@ Rev548 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED
 Rev548 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-RUNTIME-PROFILE-REV548-VERIFIED.json), exact 8aff3ea0ecaf9bde809e28c31d094fc0e6122ea0, six workflows SUCCESS; native 8890/8890, SDK Linux 9/9, fixture 84 units; selected profile 82 units, ELF 13852284 B, application BIN 656208 B, separate measured sections and frames. No actual target execution or upload.
 
 Rev549 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-RUNTIME-BOOT-REV549.json) shared nonblocking selected startup, exact failure dispositions, honest diagnostic report; native targeted startup regressions and one SDK Linux standalone non-network boot check. Existing selected build audit retained; exact CI pending. No hardware admission.
+
+Rev549 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-RUNTIME-BOOT-REV549-VERIFIED.json), exact 2b0db336ba30c450fc8e1637ba4738b1c7aebc9a, six workflows SUCCESS; native 8912/8912, SDK Linux 9/9 TLS plus selected boot PASS, fixture 84 units, selected BIN 656544 B (+336), app_main frame 416 B (-912), static DRAM/IRAM unchanged. No target runtime or physical admission.
+
+Rev550 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-IMAGE-FIT-REV550.json) selected image fit against generated table and sdkconfig geometry, existing partition inspector unchanged, focused tests once in current target job. No firmware code or layout change; exact CI pending. Live index synchronized.

@@ -4,6 +4,7 @@ on:
     paths:
       - 'firmware/candidate_signed_target/**'
       - 'firmware/candidate_signed_exchange/**'
+      - 'firmware/update_mock/inspect_partition_table.py'
       - 'firmware/sdk_wifi_probe/sdk_wifi_boot_preparation.*'
       - 'firmware/sdk_wifi_probe/sdk_wifi_start_probe.*'
       - 'firmware/sdk_wifi_probe/sdk_wifi_stop_probe.*'
@@ -30,6 +31,7 @@ on:
     paths:
       - 'firmware/candidate_signed_target/**'
       - 'firmware/candidate_signed_exchange/**'
+      - 'firmware/update_mock/inspect_partition_table.py'
       - 'firmware/sdk_wifi_probe/sdk_wifi_boot_preparation.*'
       - 'firmware/sdk_wifi_probe/sdk_wifi_start_probe.*'
       - 'firmware/sdk_wifi_probe/sdk_wifi_stop_probe.*'
@@ -116,6 +118,10 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host "$RUNNER_TEMP/sodium-target/firmware/"
+          # Reuse the previously qualified read-only partition inspector.
+          mkdir -p "$RUNNER_TEMP/sodium-target/firmware/update_mock"
+          cp firmware/update_mock/inspect_partition_table.py "$RUNNER_TEMP/sodium-target/firmware/update_mock/"
+          cmp firmware/update_mock/inspect_partition_table.py "$RUNNER_TEMP/sodium-target/firmware/update_mock/inspect_partition_table.py"
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware/sdk_wifi_probe"
           for src in sdk_wifi_boot_preparation.hpp sdk_wifi_boot_preparation.cpp sdk_wifi_start_probe.hpp sdk_wifi_start_probe.cpp sdk_wifi_stop_probe.hpp sdk_wifi_stop_probe.cpp sdk_wifi_drain_probe.hpp sdk_wifi_drain_probe.cpp; do
             cp "firmware/sdk_wifi_probe/$src" "$RUNNER_TEMP/sodium-target/firmware/sdk_wifi_probe/$src"
@@ -152,6 +158,8 @@ jobs:
             # pins and reusing applicable compiled objects. No flash, monitor,
             # artifact upload, or target execution.
             idf.py -B build -DTHERMION_SELECTED_RUNTIME=ON reconfigure
-            idf.py -B build app
+            idf.py -B build app partition-table
+            export PYTHONPATH=/work/firmware/update_mock
+            python3 test_selected_image_fit.py
             python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /tmp/thermion-fixture-link.log
           '
