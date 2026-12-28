@@ -33,6 +33,9 @@ public:
     [[nodiscard]] bool poll_idle() noexcept;
     [[nodiscard]] bool running() const noexcept{return !busy_&&runtime_&&runtime_->running();}
     [[nodiscard]] bool active() const noexcept{return !busy_&&runtime_&&runtime_->active();}
+    [[nodiscard]] std::optional<candidate::NetworkTick> cleanup_deadline() const noexcept {
+        return !busy_&&runtime_?runtime_->cleanup_deadline():std::nullopt;
+    }
     // Stop is local, reversible by explicit start with an admitted grant.
     // Close is terminal and never changes the durable generation itself.
     void stop() noexcept;

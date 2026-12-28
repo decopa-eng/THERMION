@@ -531,11 +531,13 @@ std::optional<NetworkTick> CandidateNetworkTurn::next_wake(
 #ifdef ESP_PLATFORM
     pending=pending||(wifi==WifiConnectionState::admitted&&periodic==PeriodicPrinterProgress::pending);
 #endif
-    const auto wake=platform_deadline(now,pending?active_interval:monitor_interval);
-    if(!wake)return {};
+    auto wake=platform_deadline(now,pending?active_interval:monitor_interval);
+    auto clamp=[&](std::optional<NetworkTick> deadline) noexcept {
+        if(deadline&&(!wake||*deadline<*wake))wake=std::max(*now,*deadline);
+    };
+    clamp(cleanup_deadline);
 #ifdef ESP_PLATFORM
-    if(wifi==WifiConnectionState::admitted&&next_periodic_tick&&*next_periodic_tick<*wake)
-        return std::max(*now,*next_periodic_tick);
+    if(wifi==WifiConnectionState::admitted)clamp(next_periodic_tick);
 #endif
     return wake;
 }
@@ -550,6 +552,10 @@ CandidateNetworkTurn CandidateApplication::poll_network_turn() noexcept {
     // Poll may abort/clean up, but cannot confirm or initiate a trial.
     if(wifi_state_==WifiSetupResult::testing)(void)poll_wifi_setup();
     result.wifi=wifi_connection_state();
+    if(result.wifi==WifiConnectionState::testing){
+        if(wifi_setup_deadline_)result.cleanup_deadline=wifi_setup_deadline_;
+        return result;
+    }
     if(result.wifi!=WifiConnectionState::admitted)return result;
     auto retired=[]() noexcept {
         CandidateNetworkTurn value{};value.wifi=WifiConnectionState::retired;return value;
@@ -569,6 +575,17 @@ CandidateNetworkTurn CandidateApplication::poll_network_turn() noexcept {
     if(wifi_network_retired_)return retired();
     result.service_running=service_.running();
     result.service_active=service_.active();
+    result.cleanup_deadline=service_.cleanup_deadline();
+    auto earlier=[&](NetworkTick deadline) noexcept {
+        if(deadline&&(!result.cleanup_deadline||deadline<*result.cleanup_deadline))
+            result.cleanup_deadline=deadline;
+    };
+    if(printer_.http_pending())earlier(printer_.http_deadline_);
+#ifdef ESP_PLATFORM
+    using S=PrinterSchedule::State;
+    if(printer_schedule_.state==S::waiting||printer_schedule_.state==S::pending)
+        earlier(printer_schedule_.deadline);
+#endif
     return result;
 }
 WifiConnectionState CandidateApplication::wifi_connection_raw() noexcept {
@@ -618,7 +635,7 @@ void CandidateApplication::capture_wifi(WifiSetupResult result) noexcept {
     wifi_state_=result;
     // Observed committed-network loss is boot-lifetime sticky; no
     // transaction result may reset that admission barrier.
-    if(result!=WifiSetupResult::testing)wifi_sequence_=0;
+    if(result!=WifiSetupResult::testing){wifi_sequence_=0;wifi_setup_deadline_=0;}
 }
 bool CandidateApplication::wifi_setup_allowed(bool approval) const noexcept {
     using R=WifiSetupResult;
@@ -666,7 +683,7 @@ WifiSetupResult CandidateApplication::begin_wifi_raw(std::uint64_t sequence,
     const auto now=platform_monotonic_tick(),expiry=platform_deadline(now,duration);
     if(!expiry)return R::refused;
     const auto result=wifi_setup_.start({sequence,expected_generation,profile,*expiry,restore},now);
-    if(result==R::testing)wifi_sequence_=sequence;
+    if(result==R::testing){wifi_sequence_=sequence;wifi_setup_deadline_=*expiry;}
     capture_wifi(result);return result;
 }
 WifiSetupResult CandidateApplication::begin_stored_wifi_restore(std::uint64_t sequence,
@@ -716,7 +733,7 @@ WifiSetupResult CandidateApplication::stored_wifi_raw(std::uint64_t sequence,
     const auto staged=platform_monotonic_tick();
     const auto result=platform_within_deadline(staged,*now,*deadline)?
         wifi_setup_.start({sequence,selected.generation,profile,*deadline,true},staged):R::refused;
-    if(result==R::testing)wifi_sequence_=sequence;
+    if(result==R::testing){wifi_sequence_=sequence;wifi_setup_deadline_=*deadline;}
     capture_wifi(result);
     if(result==R::refused)wifi_credentials_->discard_before_stage(profile);
     else wifi_credentials_->close();

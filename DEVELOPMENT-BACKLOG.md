@@ -1281,3 +1281,7 @@ Rev540 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-
 Rev541 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-COOPERATIVE-SETUP-TURN-REV541-VERIFIED.json) exact 90ae0af399153fb666223470702ad1d1f74de5e4, six workflows SUCCESS; SDK Linux 9/9, native 8832/8832, target 84 units, text +16 B with measured layouts unchanged.
 
 Rev542 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-WAKE-HINT-REV542.json) pure advisory next wake using caller cadences and earlier periodic due, overflow/terminal refusal; native and existing SDK tests, no additional external service. Exact CI pending; no production scheduler or physical admission.
+
+Rev542 verified (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-WAKE-HINT-REV542-VERIFIED.json) exact ebed44d9dd8f2118603abdcbbb025a9384e11719, six workflows SUCCESS; SDK Linux 9/9, native 8840/8840, target 84 units, measured linked sections and layouts unchanged; no production CPU claim.
+
+Rev543 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-CLEANUP-DEADLINE-REV543.json) original cleanup deadlines cap advisory wake; preserve pinned Wi-Fi owner, no extra I/O, extend native/SDK fixtures without extra connection. Exact CI pending; no production scheduler or physical admission.

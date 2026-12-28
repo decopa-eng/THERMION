@@ -7,6 +7,7 @@ namespace thm::qualification {
 // one credential lifetime, without exposing a typed or legacy fallback.
 enum class ChallengeAccept : std::uint8_t { pending, accepted, rejected, retired };
 class ChallengeListener final {
+    friend class LocalIssuedRuntime;
     friend class LocalIssuedExchange;
     friend class LocalIssuedService;
     candidate::NetworkStatusPort network_;
@@ -62,6 +63,7 @@ public:
 // ticks and client ticks remain distinct; no comparison across domains.
 // A failed/canceled operation retires its owned server reservation/queue.
 class LocalIssuedExchange final {
+    friend class LocalIssuedRuntime;
     enum class Phase : std::uint8_t { idle, active, awaiting_reply, terminal };
     ChallengeListener& listener_;
     LocalClientExchange client_;
@@ -112,6 +114,14 @@ public:
 // owner. Seeds are copied at construction and the copies erased; no seed
 // is retained for restart. A retired runtime must be explicitly rebuilt.
 class LocalIssuedRuntime final {
+    friend class PlatformIssuedRuntime;
+    // Only the platform wrapper combines these same-epoch deadlines.
+    [[nodiscard]] std::optional<candidate::NetworkTick> server_cleanup_deadline() const noexcept {
+        if(busy_||!running())return {};
+        if(service_.exchange_&&service_.exchange_->server_deadline_<listener_.expiry_)
+            return service_.exchange_->server_deadline_;
+        return listener_.expiry_;
+    }
     PlatformEntropy entropy_;
     ChallengeClient client_;
     ChallengeListener listener_;
@@ -165,6 +175,10 @@ public:
     [[nodiscard]] bool poll_idle() noexcept;
     [[nodiscard]] bool active() const noexcept{return runtime_.active();}
     [[nodiscard]] bool running() const noexcept{return runtime_.running();}
+    // Both endpoints share this boot-local epoch; no provider callback.
+    [[nodiscard]] std::optional<candidate::NetworkTick> cleanup_deadline() const noexcept {
+        return runtime_.server_cleanup_deadline();
+    }
     void stop() noexcept{runtime_.stop();}
 };
 static_assert(sizeof(PlatformIssuedRuntime)==sizeof(LocalIssuedRuntime));

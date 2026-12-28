@@ -3151,6 +3151,13 @@ void peer_provision_tests(){
                       service.start(wifi.network,1000000,*expiry,seed,server_seed)&&
                       (!pending||service.begin_for(ApiOperation::status,0,1000000,true)),
                       "shared Wi-Fi signed runtime fixture");
+                if(path==0){
+                    const auto idle=service.poll_network_turn();
+                    check(idle.wifi==WifiConnectionState::admitted&&idle.service_running&&!idle.service_active&&
+                          idle.cleanup_deadline==expiry&&
+                          idle.next_wake(*expiry-1,10,100)==expiry,
+                          "idle signed runtime supplies original listener expiry");
+                }
                 const auto gate=service.wifi_network_port();
                 const pa::AdvisoryConfig printer_config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
                 TcpPair pair;const int fd=pair.client;pair.client=-1;
@@ -3168,8 +3175,10 @@ void peer_provision_tests(){
                     const auto turn=service.poll_network_turn();
                     check(turn.wifi==WifiConnectionState::admitted&&turn.signed_exchange&&
                           turn.printer_http==PrinterHttpProgress::pending&&turn.service_running&&
-                          !closed_fd(fd)&&turn.next_wake(100,10,100)==110,
-                          "one healthy turn drives both already admitted consumers and schedules active cadence");
+                          !closed_fd(fd)&&turn.next_wake(100,10,100)==110&&turn.cleanup_deadline&&
+                          *turn.cleanup_deadline<*expiry&&
+                          turn.next_wake(*turn.cleanup_deadline-1,10,100)==turn.cleanup_deadline,
+                          "one healthy turn drives both consumers and caps active cadence at earliest expiry");
                 }
                 link.available=false;
                 // Check cleanup before a second observer could mask a bug.
@@ -3180,7 +3189,7 @@ void peer_provision_tests(){
                     const auto turn=service.poll_network_turn();
                     refused=turn.wifi==WifiConnectionState::retired&&!turn.signed_exchange&&
                         !turn.printer_http&&!turn.service_running&&!turn.service_active&&
-                        !turn.next_wake(100,10,100);
+                        !turn.cleanup_deadline&&!turn.next_wake(100,10,100);
                 }
                 else refused=!gate.current(platform_monotonic_tick())&&
                     service.wifi_connection_state()==WifiConnectionState::retired;
@@ -5466,6 +5475,13 @@ void application_wifi_setup_tests(){
               "idle cadence and invalid or overflowing hint refusal");
         hint.service_active=true;
         check(hint.next_wake(100,10,100)==110,"active signed cadence");
+        hint.cleanup_deadline=105;
+        check(hint.next_wake(100,10,100)==105&&hint.next_wake(106,10,100)==106,
+              "earlier or overdue cleanup bounds active cadence");
+        hint.cleanup_deadline=std::numeric_limits<NetworkTick>::max()-2;
+        check(hint.next_wake(std::numeric_limits<NetworkTick>::max()-5,10,100)==hint.cleanup_deadline,
+              "finite known cleanup survives cadence overflow");
+        hint.cleanup_deadline.reset();
         hint.wifi=WifiConnectionState::testing;
         check(hint.next_wake(100,10,100)==200,"setup monitoring cadence cannot be accelerated by stale progress");
     }
@@ -5508,8 +5524,10 @@ void application_wifi_setup_tests(){
         const auto healthy=app.poll_network_turn();
         check(healthy.wifi==WifiConnectionState::testing&&!healthy.signed_exchange&&
               !healthy.printer_http&&!healthy.service_running&&f.commits==0&&
-              f.aborts==0&&f.network_reads==reads&&healthy.next_wake(100,10,100)==200,
-              "setup turn monitors trial without confirming or driving consumers");
+              f.aborts==0&&f.network_reads==reads&&healthy.next_wake(100,10,100)==200&&
+              f.staged&&healthy.cleanup_deadline==f.staged->expiry&&
+              healthy.next_wake(f.staged->expiry-1,10,100)==f.staged->expiry,
+              "setup turn monitors original deadline without confirming or driving consumers");
         if(expired){
             // Wait only in the host fixture, not the owner turn. Expiry
             // is a real platform monotonic deadline rather than a fake receipt.
@@ -5522,7 +5540,8 @@ void application_wifi_setup_tests(){
               !app.wifi_network_port().context&&app.confirm_wifi_setup(1,true)==R::refused&&
               f.record==(expired?WifiProfileRecord{1,10}:WifiProfileRecord{2,30}),
               "setup turn cleans expired or drifted trial without commit or publication");
-        check(app.poll_network_turn().wifi==expected&&f.aborts==1&&!ended.next_wake(100,10,100),
+        check(app.poll_network_turn().wifi==expected&&f.aborts==1&&!ended.cleanup_deadline&&
+              !ended.next_wake(100,10,100),
               "terminal setup turn does not repeat cleanup or schedule a wake");
     }
     {

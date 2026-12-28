@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "revision": 543,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "ebed44d9dd8f2118603abdcbbb025a9384e11719",
+  "previous_verified": "spec/review/CANDIDATE-NETWORK-WAKE-HINT-REV542-VERIFIED.json",
+  "finding": "Wake cadence could exceed a known exclusive cleanup deadline, and overflow discarded representable earlier due ticks.",
+  "change": "Expose earliest known cleanup deadline in cooperative turn: original approved setup expiry mirrored only while testing to preserve pinned Wi-Fi owner, signed platform same-epoch listener/active server deadline, manual or periodic HTTP transport expiry and periodic run expiry. Clamp advisory wake to earlier known deadline/due tick, overdue to now, including finite deadline when cadence overflows. No extra I/O, no automatic scheduler, no new authority.",
+  "tests": "Extend existing native setup/idle signed/simultaneous-consumer fixture and pure overdue/overflow checks; existing SDK Linux query/Moonraker tests exercise deadline clamping and require new marker without new server connection.",
+  "limitations": [
+    "Exact CI pending. Mirrored setup deadline may increase root object size; measure exact target evidence before claim. Wake hint is advisory; caller must wake independently on STOP/new work/external events. Real scheduling, CPU measurements, physical/product/independent acceptance remain open. No claim of exact expiry for independently changing provider leases."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

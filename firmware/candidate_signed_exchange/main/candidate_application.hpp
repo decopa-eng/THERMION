@@ -89,6 +89,8 @@ enum class WifiConnectionState : std::uint8_t {
 struct CandidateNetworkTurn {
     WifiConnectionState wifi{WifiConnectionState::unavailable};
     bool service_running{},service_active{};
+    // Earliest known exclusive transaction/transport expiry; not a lease.
+    std::optional<candidate::NetworkTick> cleanup_deadline{};
     std::optional<ChallengeTcpResult> signed_exchange{};
     std::optional<PrinterHttpProgress> printer_http{};
 #ifdef ESP_PLATFORM
@@ -100,7 +102,9 @@ struct CandidateNetworkTurn {
     // monitor). No I/O, scheduling, lease or authorization. Monitor also
     // bounds observation latency during setup/idle; caller must wake on
     // explicit new work, STOP and external events independently of this
-    // hint. Empty on invalid input, overflow or no live lane to monitor.
+    // hint. Clamp to the earliest known cleanup deadline and periodic
+    // due tick, including overdue deadlines. Empty on invalid input,
+    // unrepresentable unconstrained wake or no live lane to monitor.
     [[nodiscard]] std::optional<candidate::NetworkTick> next_wake(
         std::optional<candidate::NetworkTick> now,candidate::NetworkTick active_interval,
         candidate::NetworkTick monitor_interval) const noexcept;
@@ -173,6 +177,9 @@ class CandidateApplication final {
 #endif
     candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
     std::uint64_t wifi_sequence_{};
+    // Mirror the exact approved trial deadline only while testing. Keep
+    // the previously qualified WifiSetupOwner source and ABI unchanged.
+    candidate::NetworkTick wifi_setup_deadline_{};
     bool network_used_{},wifi_network_retired_{};
     [[nodiscard]] bool manual_printer_allowed() const noexcept {
 #ifdef ESP_PLATFORM

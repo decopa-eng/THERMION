@@ -366,7 +366,10 @@ extern "C" void app_main(){
                ||turn.periodic==R::pending
 #endif
             ){
-                if(turn.next_wake(now,1000,5000)!=*now+1000)fail("active transport wake cadence");
+                if(!turn.cleanup_deadline||
+                   turn.next_wake(now,1000,5000)!=std::max(*now,std::min(*now+1000,*turn.cleanup_deadline))||
+                   turn.next_wake(*turn.cleanup_deadline-1,1000,5000)!=turn.cleanup_deadline)
+                    fail("active transport cleanup deadline");
             }
             if(!moon)return turn.printer_http.value_or(Q::refused);
             if(turn.printer_http)fail("mixed printer lanes");
@@ -408,7 +411,8 @@ extern "C" void app_main(){
                app.next_printer_poll_tick()!=due||
                turn.next_wake(*now,1000,5000)!=std::min(*due,*now+5000)||
                turn.next_wake(*now,1000,1000000)!=*due||
-               turn.next_wake(*due+1,1000,5000)!=*due+1)fail("periodic early poll or wake hint");
+               turn.next_wake(*due+1,1000,5000)!=*due+1||!turn.cleanup_deadline||
+               *turn.cleanup_deadline<=*due)fail("periodic early poll or wake hint");
             std::printf("THERMION_TLS_NETWORK_WAKE_HINT PASS\n");
             // Only the qualification harness waits; production root never
             // sleeps or loops. The event loop can use the exposed due tick.
@@ -455,6 +459,7 @@ extern "C" void app_main(){
             std::printf("THERMION_TLS_PERIODIC_STATUS PASS\n");
             std::printf("THERMION_TLS_REPEATED_STATUS PASS\n");
         }
+        std::printf("THERMION_TLS_NETWORK_CLEANUP_DEADLINE PASS\n");
         std::printf("THERMION_TLS_NETWORK_OWNER_TURN PASS\n");
         const auto old_gate=app.wifi_network_port();
         if(!old_gate.context||app.prepare_network_recovery(true)||
