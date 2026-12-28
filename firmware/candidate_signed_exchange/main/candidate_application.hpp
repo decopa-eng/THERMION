@@ -71,6 +71,16 @@ struct CandidateWifiSetup {
     StationCredentialSlot* local_credentials{};
     WifiStoredCredentialSource stored_credentials{};
 };
+// Local diagnostic states, not a new network admission or credential
+// authority. Durable setup result is deliberately separate from live state.
+enum class WifiConnectionState : std::uint8_t {
+    unavailable, unconfigured, idle, testing, canceled, admitted, retired, uncertain, closed
+};
+enum class WifiRestoreRecordState : std::uint8_t {
+    refused, selection_unavailable, record_unavailable, empty_slot,
+    malformed_or_foreign, older_header_unverified, future_header_unverified,
+    conflicting_header_unverified, matching_header_unverified
+};
 class CandidateApplication final {
     thm::MockSensor sensor_;
     thm::MockSafety safety_;
@@ -200,6 +210,13 @@ public:
     [[nodiscard]] candidate::WifiSetupResult poll_wifi_setup() noexcept;
     [[nodiscard]] candidate::WifiSetupResult cancel_wifi_setup(std::uint64_t sequence) noexcept;
     [[nodiscard]] candidate::WifiSetupResult wifi_setup_state() const noexcept{return wifi_state_;}
+    // Local display can distinguish historical commit from live admission.
+    // Does not export a port or consume the network-use eligibility.
+    [[nodiscard]] WifiConnectionState wifi_connection_state() noexcept;
+    // Explicit local storage inspection only. Never releases a key,
+    // decrypts, changes storage or starts radio. Matching header is NOT
+    // authentication; inspection cannot authorize a restore or repair.
+    [[nodiscard]] WifiRestoreRecordState inspect_wifi_restore(bool local_approval) noexcept;
     // Borrowed revocable port, never the raw collector. Export consumes
     // pre-network-use setup eligibility. Caller must not outlive this root.
     [[nodiscard]] candidate::NetworkStatusPort wifi_network_port() noexcept;

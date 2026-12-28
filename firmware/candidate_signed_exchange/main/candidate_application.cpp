@@ -280,6 +280,40 @@ NetworkStatusPort CandidateApplication::admitted_network(NetworkStatusPort netwo
         return static_cast<CandidateApplication*>(p)->confirmed_network(now);
     }};
 }
+WifiConnectionState CandidateApplication::wifi_connection_state() noexcept {
+    using S=WifiConnectionState;
+    if(closed_)return S::closed;
+    if(busy_)return S::unavailable;
+    if(!wifi_configured_)return S::unconfigured;
+    Busy busy(busy_);
+    switch(wifi_state_){
+    case WifiSetupResult::testing:return S::testing;
+    case WifiSetupResult::canceled:return S::canceled;
+    case WifiSetupResult::unknown:return S::uncertain;
+    case WifiSetupResult::committed:
+        return confirmed_network(platform_monotonic_tick())?S::admitted:S::retired;
+    default:return S::idle;
+    }
+}
+WifiRestoreRecordState CandidateApplication::inspect_wifi_restore(bool approval) noexcept {
+    using S=WifiRestoreRecordState;
+    if(!wifi_setup_allowed(approval)||!wifi_credentials_||!wifi_stored_credentials_.configured())return S::refused;
+    Busy busy(busy_);
+    const auto selected=NvsWifiProfileBackend::read_existing();
+    if(!selected)return S::selection_unavailable;
+    const auto record=read_sealed_wifi_record();
+    // Re-read selection across the independent storage boundary.
+    if(NvsWifiProfileBackend::read_existing()!=selected)return S::selection_unavailable;
+    if(!record)return S::record_unavailable;
+    const auto hint=sealed_wifi_identity_hint(*record,wifi_stored_credentials_.domain);
+    if(!hint)return S::malformed_or_foreign;
+    if(*hint==WifiProfileRecord{})return S::empty_slot;
+    if(std::all_of(record->begin()+32,record->begin()+56,[](auto b){return b==0;}))return S::malformed_or_foreign;
+    if(hint->generation<selected->generation)return S::older_header_unverified;
+    if(hint->generation>selected->generation)return S::future_header_unverified;
+    if(*hint!=*selected)return S::conflicting_header_unverified;
+    return S::matching_header_unverified;
+}
 NetworkStatusPort CandidateApplication::wifi_network_port() noexcept {
     if(busy_||closed_||!wifi_configured_||wifi_state_!=WifiSetupResult::committed)return {};
     Busy busy(busy_);

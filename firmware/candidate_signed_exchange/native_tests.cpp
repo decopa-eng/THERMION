@@ -4940,6 +4940,34 @@ void application_nvs_wifi_tests(){
             check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!f.starts,
                   "tampered authentication tag refused");
             sealed.record.back()^=1;
+            using S=WifiRestoreRecordState;
+            const auto original=sealed.record;
+            const auto calls=key_authority.calls,derives=key_authority.derives,opens=sealed.opens;
+            check(app.inspect_wifi_restore(false)==S::refused&&sealed.opens==opens,
+                  "unapproved local diagnostic does not read secret storage");
+            f.storage.missing=true;
+            check(app.inspect_wifi_restore(true)==S::selection_unavailable&&sealed.opens==opens,
+                  "diagnostic distinguishes unavailable selection");
+            f.storage.missing=false;sealed.short_read=true;
+            check(app.inspect_wifi_restore(true)==S::record_unavailable,"diagnostic short or missing record");
+            sealed.short_read=false;sealed.record={};
+            check(app.inspect_wifi_restore(true)==S::empty_slot,"diagnostic explicit empty slot");
+            sealed.record=original;sealed.record[15]^=1;
+            check(app.inspect_wifi_restore(true)==S::malformed_or_foreign,"diagnostic foreign header");
+            sealed.record=original;sealed.record[32]=0;
+            check(app.inspect_wifi_restore(true)==S::malformed_or_foreign,"diagnostic invalid nonce");
+            sealed.record=original;sealed.record[23]=2;
+            check(app.inspect_wifi_restore(true)==S::future_header_unverified,"diagnostic future generation hint");
+            sealed.record=original;sealed.record[31]=11;
+            check(app.inspect_wifi_restore(true)==S::conflicting_header_unverified,"diagnostic conflicting profile hint");
+            sealed.record=original;f.storage.saved[11]=2;
+            check(app.inspect_wifi_restore(true)==S::older_header_unverified,"diagnostic interrupted profile transition hint");
+            f.storage.saved[11]=1;sealed.record.back()^=1;
+            check(app.inspect_wifi_restore(true)==S::matching_header_unverified&&
+                  key_authority.calls==calls&&key_authority.derives==derives&&!f.starts&&!f.storage.writes&&
+                  !sealed.writes&&!sealed.live&&!f.storage.nested_ro,
+                  "even tampered tag only matches unverified header; diagnostic never releases key or writes");
+            sealed.record=original;
             started=app.begin_selected_wifi_restore(1,5000000,true);
             check(!sealed.live&&sealed.opens==sealed.closes&&!f.storage.writes&&
                   !f.storage.nested_ro&&f.storage.live==6&&key_authority.derives>0,
@@ -5216,11 +5244,13 @@ void application_wifi_setup_tests(){
     {
         Fixture f;auto ports=f.ports();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
-        check(!app.wifi_network_port().context&&
-              app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&!app.wifi_network_port().context,
+        check(app.wifi_connection_state()==WifiConnectionState::idle&&!app.wifi_network_port().context&&
+              app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&!app.wifi_network_port().context&&
+              app.wifi_connection_state()==WifiConnectionState::testing,
               "no raw publication before exact committed trial");
         f.trial_ready=true;
-        check(app.confirm_wifi_setup(1,true)==R::committed,"exported gate fixture");
+        check(app.confirm_wifi_setup(1,true)==R::committed&&
+              app.wifi_connection_state()==WifiConnectionState::admitted,"exported gate fixture");
         const auto gate=app.wifi_network_port();
         const auto now=platform_monotonic_tick();
         check(gate.context&&gate.read&&gate.context!=ports.network.context&&
@@ -5228,14 +5258,15 @@ void application_wifi_setup_tests(){
               app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&
               app.select_printer(gate,config),"exported gate is live, accepted by root and consumes setup eligibility");
         f.id={3,1};
-        const auto after=platform_monotonic_tick();
-        check(!gate.current(after)&&!app.wifi_network_port().context,
-              "retained export denies changed link without reissuing port");
+        check(app.wifi_connection_state()==WifiConnectionState::retired&&
+              app.wifi_setup_state()==R::committed&&!gate.current(platform_monotonic_tick())&&!app.wifi_network_port().context,
+              "live diagnostic distinguishes retired link from historical durable commit");
         f.id={2,1};
         check(!gate.current(platform_monotonic_tick())&&!app.wifi_network_port().context,
               "old export cannot regain authority after observed loss");
         app.close();
-        check(!gate.current(platform_monotonic_tick())&&!app.wifi_network_port().context,
+        check(app.wifi_connection_state()==WifiConnectionState::closed&&
+              !gate.current(platform_monotonic_tick())&&!app.wifi_network_port().context,
               "retained export refuses after root close");
     }
     {
