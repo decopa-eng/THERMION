@@ -7,7 +7,8 @@ class WifiSetupOwner final {
     WifiSetupBackend backend_;
     WifiSetupApproval approval_;
     NetworkStatusPort network_;
-    NetworkTick const ttl_;
+    NetworkTick const ttl_,trial_age_;
+    NetworkTick started_at_{};
     std::optional<NetworkTick> last_now_{};
     std::optional<WifiSetupRequest> active_{};
     std::optional<WifiProfileRecord> previous_{};
@@ -17,8 +18,13 @@ class WifiSetupOwner final {
     [[nodiscard]] WifiSetupResult abort() noexcept;
     [[nodiscard]] bool clock(std::optional<NetworkTick>) noexcept;
     [[nodiscard]] bool approved(WifiSetupAction,WifiSetupRequest const&,NetworkTick) noexcept;
+    [[nodiscard]] bool matches(WifiTrialEvidence const&,std::optional<NetworkStatus> const&,NetworkTick) const noexcept;
 public:
-    WifiSetupOwner(WifiSetupBackend b,WifiSetupApproval a,NetworkStatusPort n,NetworkTick ttl) noexcept:backend_(b),approval_(a),network_(n),ttl_(ttl){}
+    // Default retains exact-tick synthetic policy. Explicit nonzero age
+    // permits original timestamped asynchronous evidence, never retiming.
+    WifiSetupOwner(WifiSetupBackend b,WifiSetupApproval a,NetworkStatusPort n,NetworkTick ttl,
+        NetworkTick maximum_trial_age=0) noexcept:
+        backend_(b),approval_(a),network_(n),ttl_(ttl),trial_age_(maximum_trial_age){}
     WifiSetupOwner(WifiSetupOwner const&)=delete;
     WifiSetupOwner& operator=(WifiSetupOwner const&)=delete;
     [[nodiscard]] WifiSetupResult start(WifiSetupRequest const&,std::optional<NetworkTick>) noexcept;

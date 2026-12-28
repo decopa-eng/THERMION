@@ -34,8 +34,9 @@ struct Fixture {
         if(f.commit_checks==2&&f.change_on_final)(void)f.wifi.submit({{3,1},1,1,LinkPhase::addressed},1);
         if(f.commit_checks==2&&f.lose_trial_on_final)f.evidence.reset();
         return f.allow_commit&&!(f.commit_checks==2&&f.deny_final);}};}
-    WifiSetupOwner owner{backend(),approval(),wifi.port(),10};
-    WifiSetupClient client{owner.port()};
+    WifiSetupOwner owner;
+    WifiSetupClient client;
+    explicit Fixture(NetworkTick age=0):owner(backend(),approval(),wifi.port(),10,age),client(owner.port()){};
     WifiSetupRequest request{1,1,20,10};
     void begin(){check(wifi.submit({{1,1},1,0,LinkPhase::addressed},0),"old link");check(client.start(request,0)==R::testing,"stage");}
     void trial(NetworkTick tick=1){check(wifi.submit({{2,1},1,tick,LinkPhase::addressed},tick),"new link");evidence=WifiTrialEvidence{request,{2,1},tick};}
@@ -82,6 +83,22 @@ void failures(){
            "confirmed profile with changed post-commit link locks without rollback or retry");}
     WifiSetupClient missing({});check(missing.poll(0)==R::refused&&missing.start({},0)==R::refused&&missing.confirm(1,0)==R::refused&&missing.cancel(1,0)==R::refused,"absent port");
 }
+void asynchronous_trial(){
+    {Fixture f(2);f.begin();f.trial(1);
+     check(f.client.confirm(1,3)==R::committed&&f.record==WifiProfileRecord{2,20}&&f.commits==1,
+           "original event at inclusive explicit age boundary admitted");}
+    {Fixture f(2);f.begin();f.trial(1);
+     check(f.client.confirm(1,4)==R::refused&&f.commits==0&&f.client.cancel(1,4)==R::canceled,
+           "expired attributed trial refuses despite current association");}
+    {Fixture f(2);f.begin();f.trial(1);f.evidence->observed_at=2;
+     check(f.client.confirm(1,2)==R::refused&&f.commits==0,
+           "retimed trial cannot match original live network event");}
+    {Fixture f(2);f.begin();f.trial(1);f.evidence->observed_at=3;
+     check(f.client.confirm(1,2)==R::refused&&f.commits==0,
+           "future event refuses without unsigned age underflow");}
+    {Fixture f(11);check(f.client.start(f.request,0)==R::refused&&f.stages==0,
+           "trial freshness policy cannot exceed transaction lifetime");}
+}
 static_assert(!std::is_copy_constructible_v<WifiSetupOwner>);
 }
-int main(){normal();failures();std::printf("THERMION_SOFTWARE_WIFI_SETUP %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){normal();failures();asynchronous_trial();std::printf("THERMION_SOFTWARE_WIFI_SETUP %u/%u\n",n-failed,n);return failed?1:0;}

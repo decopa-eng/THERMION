@@ -16,6 +16,9 @@ struct WifiSetupApproval {
     void* context{};
     bool (*check)(void*,WifiSetupAction,WifiSetupRequest const&,NetworkTick) noexcept{};
 };
+// Original attributed IP-event tick, not the approval/read time. The owner
+// accepts a nonzero age only under explicit bounded policy, and requires
+// the same timestamp and identity from the live network port.
 struct WifiTrialEvidence {
     WifiSetupRequest request{};
     NetworkIdentity network{};

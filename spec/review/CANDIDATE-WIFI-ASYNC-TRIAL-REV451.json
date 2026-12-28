@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "revision": 451,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "3dbbc3119531c218371ac908182b104f19a68b19",
+  "task": "INT-344-B",
+  "change": "Explicit bounded original asynchronous Wi-Fi trial event age, default exact-tick compatibility, stage tick floor, exact active request, new link, same network identity and original event tick through final approval and post-commit readback. No retiming of events; maximum trial age cannot exceed transaction TTL. Root forwards construction-time policy.",
+  "verified_rev449": {
+    "commit": "aad05977f3b29f8fc356759021a121d522c3c029",
+    "run_id": 52219599076,
+    "jobs_successful": 3,
+    "native_checks": 7160,
+    "simulator_checks": 136,
+    "parser_tests": 14,
+    "first_party_units": 66,
+    "elf_sha256": "e02efc4225f2c604027aa857d6fed07766064bbda3cb78125a36b2019ede9242"
+  },
+  "rev450_ci": {
+    "run_id": 52219887948,
+    "jobs": [
+      {
+        "id": 161483080147,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 161483080347,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161483080413,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "tests": "Existing owner tests preserve strict default; add inclusive bound, stale, retimed, future and invalid policy cases. Existing common-root native test forwards bounded policy and preserves original timestamp. Existing automatic workflows only.",
+  "limitations": [
+    "Rev451 exact CI pending. Real credential storage, attempt attribution, SDK connection/rollback and physical platform evidence remain open; this is a prerequisite contract, not an admitted SDK backend.",
+    "Maximum age is an explicit local construction-time policy; no default relaxation. No physical operation or product acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

@@ -49,6 +49,7 @@ struct CandidateWifiSetup {
     candidate::WifiSetupApproval approval{};
     candidate::NetworkStatusPort network{};
     candidate::NetworkTick maximum_duration{};
+    candidate::NetworkTick maximum_trial_age{}; // zero retains exact-tick policy
 };
 class CandidateApplication final {
     thm::MockSensor sensor_;

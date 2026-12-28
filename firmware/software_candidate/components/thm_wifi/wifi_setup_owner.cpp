@@ -18,9 +18,15 @@ bool WifiSetupOwner::clock(std::optional<NetworkTick> now) noexcept {
 bool WifiSetupOwner::approved(WifiSetupAction action,WifiSetupRequest const& r,NetworkTick now) noexcept {
     return approval_.context&&approval_.check&&approval_.check(approval_.context,action,r,now);
 }
+bool WifiSetupOwner::matches(WifiTrialEvidence const& trial,std::optional<NetworkStatus> const& live,NetworkTick now) const noexcept {
+    return active_&&trial.request==*active_&&trial.network.link>prior_link_&&
+        trial.observed_at>=started_at_&&trial.observed_at<=now&&
+        now-trial.observed_at<=trial_age_&&
+        addressed_identity(live,now)==trial.network&&live&&live->observed_at==trial.observed_at;
+}
 R WifiSetupOwner::start(WifiSetupRequest const& r,std::optional<NetworkTick> now) noexcept {
     if(!clock(now))return R::unknown;
-    if(active_||!ttl_||!r.sequence||r.sequence<=sequence_||!r.profile||r.expiry<=*now||r.expiry-*now>ttl_||
+    if(active_||!ttl_||trial_age_>ttl_||!r.sequence||r.sequence<=sequence_||!r.profile||r.expiry<=*now||r.expiry-*now>ttl_||
        !backend_.context||!backend_.read||!backend_.stage||!backend_.trial||!backend_.commit||!backend_.abort||
        !approved(WifiSetupAction::start,r,*now))return R::refused;
     auto old=backend_.read(backend_.context);
@@ -29,7 +35,7 @@ R WifiSetupOwner::start(WifiSetupRequest const& r,std::optional<NetworkTick> now
     auto live=network_.current(now);
     if(live&&(live->evaluated_at!=*now||live->observed_at>*now||!live->identity.link))return R::refused;
     prior_link_=live?live->identity.link:0;
-    watermark_=previous_=old;sequence_=r.sequence;active_=r;
+    watermark_=previous_=old;sequence_=r.sequence;active_=r;started_at_=*now;
     if(!backend_.stage(backend_.context,r)||backend_.read(backend_.context)!=previous_)return abort();
     return R::testing;
 }
@@ -44,8 +50,7 @@ R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now)
     if(active_->sequence!=sequence||!approved(WifiSetupAction::commit,*active_,*now))return R::refused;
     auto trial=backend_.trial(backend_.context);
     auto live=network_.current(now);
-    if(!trial||trial->request!=*active_||trial->observed_at!=*now||trial->network.link<=prior_link_||
-       addressed_identity(live,now)!=trial->network||!live||live->observed_at!=*now)return R::refused;
+    if(!trial||!matches(*trial,live,*now))return R::refused;
     if(backend_.read(backend_.context)!=previous_)return abort();
     // The storage read and local approval are callbacks: do not commit on
     // an earlier network observation if either changes the live connection.
@@ -54,21 +59,20 @@ R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now)
     // changing the network identity. Re-read both before the write.
     const auto final_trial=backend_.trial(backend_.context);
     live=network_.current(now);
-    if(!final_trial||final_trial->request!=*active_||final_trial->network!=trial->network||
-       final_trial->observed_at!=*now||
-       addressed_identity(live,now)!=trial->network||!live||live->observed_at!=*now)return R::refused;
+    if(!final_trial||final_trial->network!=trial->network||
+       final_trial->observed_at!=trial->observed_at||!matches(*final_trial,live,*now))return R::refused;
     WifiProfileRecord next{previous_->generation+1,active_->profile};
     bool committed=backend_.commit(backend_.context,*active_,*previous_,next);
     auto stored=backend_.read(backend_.context);
     if(!committed||stored!=next){(void)abort();terminal_=true;return R::unknown;}
-    watermark_=next;active_.reset();previous_.reset();
+    watermark_=next;
     // A confirmed durable profile is not proof that its tested association
     // survived the commit and subsequent storage readback. Do not undo a
     // known committed record or retry automatically on lost network proof.
     live=network_.current(now);
-    if(addressed_identity(live,now)!=trial->network||!live||live->observed_at!=*now){
-        terminal_=true;return R::unknown;
-    }
+    const bool retained=matches(*trial,live,*now);
+    active_.reset();previous_.reset();
+    if(!retained){terminal_=true;return R::unknown;}
     return R::committed;
 }
 R WifiSetupOwner::cancel(std::uint64_t sequence,std::optional<NetworkTick> now) noexcept {

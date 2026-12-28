@@ -31,7 +31,7 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain),
     image_verifier_(image_policy,{this,[](void* p) noexcept {
         return static_cast<CandidateApplication*>(p)->image_view_;
-    }}),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration),wifi_network_(wifi.network){}
+    }}),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration,wifi.maximum_trial_age),wifi_network_(wifi.network){}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;

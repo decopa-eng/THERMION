@@ -3153,7 +3153,7 @@ void application_wifi_setup_tests(){
         std::optional<WifiTrialEvidence> evidence{};
         NetworkIdentity id{1,1};
         unsigned starts{},commits{},aborts{};
-        bool allow{true},abort_ok{true},trial_ready{},change_on_commit{};
+        bool allow{true},abort_ok{true},trial_ready{},change_on_commit{},asynchronous_trial{};
         CandidateWifiSetup ports() noexcept {
             return {{this,
                 [](void* p) noexcept -> std::optional<WifiProfileRecord>{return static_cast<Fixture*>(p)->record;},
@@ -3177,14 +3177,15 @@ void application_wifi_setup_tests(){
                     auto& f=*static_cast<Fixture*>(p);
                     // Explicit synthetic exact-tick evidence, not a claim
                     // that an asynchronous SDK event has this timestamp.
-                    if(action==WifiSetupAction::commit&&f.trial_ready){
+                    if(action==WifiSetupAction::commit&&f.trial_ready&&!f.asynchronous_trial){
                         f.id={2,1};f.evidence=WifiTrialEvidence{r,f.id,now};
                     }
                     return f.allow;
                 }},
                 {this,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
                     auto& f=*static_cast<Fixture*>(p);if(!now)return {};
-                    return NetworkStatus{LinkPhase::addressed,f.id,*now,*now};
+                    const auto observed=f.asynchronous_trial&&f.evidence?f.evidence->observed_at:*now;
+                    return NetworkStatus{LinkPhase::addressed,f.id,*now,observed};
                 }},10000000};
         }
     };
@@ -3223,6 +3224,17 @@ void application_wifi_setup_tests(){
               app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&
               app.local_stop()==thm::LocalStopStatus::delivered_mock,
               "post-commit association loss blocks network despite durable success; STOP independent");
+    }
+    {
+        Fixture f;f.asynchronous_trial=true;auto ports=f.ports();ports.maximum_trial_age=1000000;
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&f.staged,"asynchronous trial fixture");
+        const auto observed=platform_monotonic_tick();
+        if(!observed||!f.staged)std::abort();
+        f.id={2,1};f.evidence=WifiTrialEvidence{*f.staged,f.id,*observed};
+        check(app.confirm_wifi_setup(1,true)==R::committed&&f.commits==1&&
+              f.evidence->observed_at==*observed&&app.select_printer(ports.network,config),
+              "application admits bounded original event without retiming");
     }
     for(bool cleanup:{true,false}){
         Fixture f;auto ports=f.ports();
