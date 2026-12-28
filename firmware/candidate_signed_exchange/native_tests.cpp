@@ -3708,6 +3708,43 @@ void manifest_writer_tests(){
                   owner.confirm(grant,10,true)==BootConfirmationResult::refused,
                   "exact pending boot, health admission, readback and one-shot confirmation");
         }
+        for(unsigned kind=0;kind<10;++kind){
+            struct RetirementFixture {
+                BootConfirmationSample before,after;
+                unsigned kind{},samples{},writes{};
+                Tick now{1};
+            } x{{*record,confirmed_view},{*record,confirmed_view},kind};
+            x.before.view.completed_at=1;x.after.view.completed_at=1;
+            if(kind==1)x.before.view.phase=P::candidate_pending;
+            if(kind==2)x.before.record=*selection_record(receipt,false);
+            if(kind==3)x.before.view.phase=P::predecessor_running;
+            if(kind==5)++x.after.view.running->generation;
+            if(kind==6)x.after.record[4]=1;
+            BootConfirmationOwner owner({&x,
+                [](void* p,Tick) noexcept -> std::optional<BootConfirmationSample>{
+                    auto& f=*static_cast<RetirementFixture*>(p);
+                    return ++f.samples==1?f.before:f.after;
+                },nullptr,[](void* p) noexcept -> std::optional<Tick>{
+                    return static_cast<RetirementFixture*>(p)->now;
+                },[](void* p,BootConfirmationSample const&,Tick,Tick) noexcept{
+                    auto& f=*static_cast<RetirementFixture*>(p);++f.writes;
+                    if(f.kind==7)return ManifestCommit::unknown;
+                    if(f.kind==8)f.now=11;
+                    if(f.kind==9)return ManifestCommit::refused;
+                    return ManifestCommit::committed;
+                }});
+            const BootRetirementAuthority grant{&x,[](void* p,BootConfirmationSample const&,Tick) noexcept{
+                return static_cast<RetirementFixture*>(p)->kind!=4;
+            }};
+            check(owner.retire(grant,10,false)==BootRetirementResult::refused&&!x.samples&&!x.writes,
+                  "unapproved journal retirement is inert");
+            const auto result=owner.retire(grant,10,true);
+            check(result==(kind==0?BootRetirementResult::retired:
+                  (kind==7||kind==8)?BootRetirementResult::unknown:BootRetirementResult::refused)&&
+                  x.writes==((kind==0||kind>=7)?1U:0U)&&
+                  owner.retire(grant,10,true)==BootRetirementResult::refused,
+                  "confirmed candidate journal retirement, exact fresh identity and terminal uncertainty");
+        }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
         for(unsigned kind=0;kind<15;++kind){
             struct RollbackFixture {

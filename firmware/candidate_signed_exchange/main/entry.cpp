@@ -51,7 +51,8 @@ using namespace thm::qualification;
     NvsOtaSelectionJournal history;
     SdkBootConfirmation confirm(history,boot,{});
     if(confirm.confirm({},1000000,false)!=BootConfirmationResult::refused||
-       confirm.reject({},1000000,false)!=BootRollbackResult::refused)return 26;
+       confirm.reject({},1000000,false)!=BootRollbackResult::refused||
+       confirm.retire({},1000000,false)!=BootRetirementResult::refused)return 26;
     if(inspect_sdk_ota_recovery(history,boot,{},1000000,false).phase!=OtaRecoveryPhase::unavailable)return 26;
     if(boot.sample(1000000,false)||boot_owner.current(platform_monotonic_tick())||
        boot.target_port().compatible({}))return 26;

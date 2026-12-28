@@ -69,6 +69,29 @@ bool NvsOtaSelectionJournal::consistent(OtaStagedReceipt const& r) noexcept {
     return true;
 }
 #ifdef ESP_PLATFORM
+ManifestCommit NvsOtaSelectionJournal::retire_confirmed(OtaSelectionJournalBytes const& expected,
+    candidate::Tick not_before,candidate::Tick deadline) noexcept {
+    using R=ManifestCommit;
+    if(busy_||attempted_||terminal_)return R::refused;
+    Busy busy(busy_);attempted_=true;terminal_=true;
+    const auto record=decode_selection_record(expected);
+    if(!record||!record->completed||read_existing()!=expected)return R::refused;
+    const auto idle=idle_selection_record();
+    {
+        nvs_handle_t h{};
+        if(nvs_open_from_partition(partition,space,NVS_READWRITE,&h)!=ESP_OK||!h)return R::refused;
+        Close close{h};
+        if(read(h)!=expected)return R::refused;
+        const auto tick=platform_monotonic_tick();
+        if(!tick||*tick<not_before||*tick>=deadline)return R::refused;
+        if(nvs_set_blob(h,key,idle.data(),idle.size())!=ESP_OK||nvs_commit(h)!=ESP_OK||
+           read(h)!=idle)return R::unknown;
+        not_before=*tick;
+    }
+    if(read_existing()!=idle)return R::unknown;
+    const auto done=platform_monotonic_tick();
+    return done&&*done>=not_before&&*done<deadline?R::committed:R::unknown;
+}
 OtaRecoveryView inspect_sdk_ota_recovery(NvsOtaSelectionJournal& journal,SdkBootObserver& observer,
     candidate::ImageTrustPolicy const& policy,candidate::Tick duration,bool approval) noexcept {
     using namespace candidate;

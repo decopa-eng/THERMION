@@ -13,6 +13,7 @@ struct BootConfirmationBackend {
     std::optional<BootConfirmationSample> (*sample)(void*,candidate::Tick deadline) noexcept{};
     bool (*mark_valid)(void*,BootConfirmationSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept{};
     std::optional<candidate::Tick> (*clock)(void*) noexcept{};
+    ManifestCommit (*retire)(void*,BootConfirmationSample const&,candidate::Tick,candidate::Tick) noexcept{};
 };
 struct BootConfirmationAuthority {
     void* context{};
@@ -37,6 +38,13 @@ struct BootRollbackAuthority {
     void* context{};
     bool (*check)(void*,BootRollbackSample const&,candidate::Tick) noexcept{};
 };
+// Separate authority attests durable archival of the exact record and
+// qualified current health/config/quiescence. No inferred rollback.
+struct BootRetirementAuthority {
+    void* context{};
+    bool (*check)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
+};
+enum class BootRetirementResult : std::uint8_t { refused,retired,unknown };
 class BootConfirmationOwner final {
     const BootConfirmationBackend backend_;
     const BootRollbackBackend rollback_;
@@ -48,6 +56,7 @@ public:
     BootConfirmationOwner& operator=(BootConfirmationOwner const&)=delete;
     [[nodiscard]] BootRollbackResult reject(BootRollbackAuthority,candidate::Tick duration,bool local_approval) noexcept;
     [[nodiscard]] BootConfirmationResult confirm(BootConfirmationAuthority,candidate::Tick duration,bool local_approval) noexcept;
+    [[nodiscard]] BootRetirementResult retire(BootRetirementAuthority,candidate::Tick duration,bool local_approval) noexcept;
 };
 #ifdef ESP_PLATFORM
 class SdkBootConfirmation final {
@@ -59,12 +68,14 @@ class SdkBootConfirmation final {
     [[nodiscard]] bool mark_valid(BootConfirmationSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
     [[nodiscard]] std::optional<BootRollbackSample> rollback_sample(candidate::Tick deadline) noexcept;
     [[nodiscard]] bool mark_invalid(BootRollbackSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
+    [[nodiscard]] ManifestCommit retire_confirmed(BootConfirmationSample const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
 public:
     SdkBootConfirmation(NvsOtaSelectionJournal&,SdkBootObserver&,candidate::ImageTrustPolicy) noexcept;
     SdkBootConfirmation(SdkBootConfirmation const&)=delete;
     SdkBootConfirmation& operator=(SdkBootConfirmation const&)=delete;
     [[nodiscard]] BootRollbackResult reject(BootRollbackAuthority,candidate::Tick duration,bool local_approval) noexcept;
     [[nodiscard]] BootConfirmationResult confirm(BootConfirmationAuthority,candidate::Tick duration,bool local_approval) noexcept;
+    [[nodiscard]] BootRetirementResult retire(BootRetirementAuthority,candidate::Tick duration,bool local_approval) noexcept;
 };
 #endif
 }

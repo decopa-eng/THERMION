@@ -128,6 +128,10 @@ class NvsOtaSelectionJournal final {
     bool attempted_{},completed_{},terminal_{},busy_{};
     [[nodiscard]] static std::optional<OtaSelectionJournalBytes> read_existing() noexcept;
     [[nodiscard]] static ManifestCommit replace(OtaSelectionJournalBytes const&,OtaSelectionJournalBytes const&) noexcept;
+#ifdef ESP_PLATFORM
+    friend class SdkBootConfirmation;
+    [[nodiscard]] ManifestCommit retire_confirmed(OtaSelectionJournalBytes const&,candidate::Tick not_before,candidate::Tick deadline) noexcept;
+#endif
 public:
     NvsOtaSelectionJournal() noexcept=default;
     NvsOtaSelectionJournal(NvsOtaSelectionJournal const&)=delete;
