@@ -66,11 +66,32 @@ MaintenanceStatus ConfiguredUpdateOwner::observe(std::optional<Tick> now) noexce
     // A borrowed boot port is not necessarily wrapped by BootEvidenceOwner.
     // Never restamp a stale/future sample or count malformed evidence as a
     // seen candidate (which would incorrectly establish rollback history).
-    if(!b||b->observed_at!=*now||b->security!=BootSecurity::verified||
+    if(!b||b->observed_at!=*now||
+       (b->security!=BootSecurity::verified&&b->security!=BootSecurity::unknown&&b->security!=BootSecurity::failed)||
        b->running.generation<=r.rollback.generation||!known_slot(b->running.slot)||
        !known_digest(b->running.digest)||
        (b->validation!=BootValidation::pending&&b->validation!=BootValidation::confirmed&&
         b->validation!=BootValidation::rejected)){
+        status_.phase=MaintenancePhase::unknown;return status_;
+    }
+    // A direct borrowed port may bypass BootEvidenceOwner's continuity
+    // checks. Reject older generations even after missing evidence, and
+    // permanently quarantine contradictions within one boot generation.
+    if(prior_boot_){
+        if(b->running.generation<prior_boot_->running.generation){
+            status_.phase=MaintenancePhase::unknown;return status_;
+        }
+        if(b->running.generation==prior_boot_->running.generation&&
+           (b->running!=prior_boot_->running||
+            (prior_boot_->validation!=BootValidation::pending&&b->validation!=prior_boot_->validation)||
+            (prior_boot_->security==BootSecurity::failed&&b->security!=BootSecurity::failed))){
+            terminal_=true;status_.phase=MaintenancePhase::unknown;return status_;
+        }
+    }
+    // Preserve well-formed negative security evidence, but never publish
+    // it as a candidate or count it toward rollback history.
+    prior_boot_=b;
+    if(b->security!=BootSecurity::verified){
         status_.phase=MaintenancePhase::unknown;return status_;
     }
     status_.running=b->running;

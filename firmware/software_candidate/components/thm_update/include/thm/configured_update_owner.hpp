@@ -13,6 +13,8 @@ class ConfiguredUpdateOwner final {
     LeaseCompletionEvidencePort completion_;
     MaintenanceStatus status_{};
     std::optional<Tick> last_now_{};
+    // Keep a watermark even when the public status becomes unknown.
+    std::optional<BootEvidence> prior_boot_{};
     bool terminal_{},active_{},released_{},unresolved_release_{},selected_{},candidate_seen_{};
     [[nodiscard]] bool clock(std::optional<Tick>) noexcept;
 public:

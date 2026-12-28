@@ -210,6 +210,44 @@ int main(){
     check(direct.observe(2).phase==P::confirmed,"fresh valid candidate can confirm");
     raw.boot.running={5,c::BootSlot::a,digest(1)};raw.boot.observed_at=3;
     check(direct.observe(3).phase==P::rolled_back,"fresh valid rollback");
+    raw.boot.running={4,c::BootSlot::b,digest(2)};raw.boot.observed_at=4;
+    check(direct.observe(4).phase==P::unknown&&!direct.observe(4).running,
+          "older generation cannot revive confirmed candidate after rollback");
+    raw.boot.running={5,c::BootSlot::a,digest(1)};
+    check(direct.observe(4).phase==P::rolled_back,"valid current evidence recovers without lowering watermark");
+    raw.boot.running={5,c::BootSlot::b,digest(2)};
+    check(direct.observe(4).phase==P::unknown&&!direct.observe(4).running,
+          "same generation contradictory identity quarantines direct port");
+    raw.boot.running={6,c::BootSlot::a,digest(1)};raw.boot.observed_at=5;
+    check(direct.observe(5).phase==P::unknown&&!direct.observe(5).running,
+          "new generation cannot clear contradiction in this transaction");
+    for(unsigned kind=0;kind<2;++kind){
+        Fixture x;x.record.schema=2;
+        check(x.config.reload(0),"direct boot continuity fixture");
+        c::ConfiguredUpdateOwner owner(x.update,x.config.port(),
+            {&x,[](void* p,std::optional<c::Tick>) noexcept -> std::optional<c::BootEvidence>{
+                auto& f=*static_cast<Fixture*>(p);return f.boot_available?std::optional{f.boot}:std::nullopt;
+            }},
+            {&x,[](void* p) noexcept{return static_cast<Fixture*>(p)->selection;}},x.witness.evidence());
+        auto ticket=owner.request(x.req,0);
+        if(!ticket){check(false,"continuity lease");return 1;}
+        check(owner.complete(*ticket,true,0)==R::released,"continuity release");
+        x.selection=c::SelectionEvidence{*ticket,x.req.image,0};
+        check(owner.observe(0).phase==P::selected,"continuity selection");
+        x.boot.running={2,c::BootSlot::b,digest(2)};x.boot.observed_at=1;
+        if(kind==0)x.boot.security=c::BootSecurity::failed;
+        check(owner.observe(1).phase==(kind==0?P::unknown:P::confirmed),"negative security or confirmed boot");
+        x.boot_available=false;
+        check(owner.observe(2).phase==P::unknown,"missing sample does not clear watermark");
+        x.boot_available=true;x.boot.observed_at=3;
+        if(kind==0)x.boot.security=c::BootSecurity::verified;
+        else x.boot.validation=c::BootValidation::pending;
+        check(owner.observe(3).phase==P::unknown&&!owner.observe(3).running,
+              "same generation security or validation contradiction cannot revive");
+        x.boot.running={3,c::BootSlot::a,digest(1)};x.boot.observed_at=4;
+        x.boot.validation=c::BootValidation::confirmed;
+        check(owner.observe(4).phase==P::unknown,"contradiction terminal after later boot");
+    }
     std::printf("THERMION_SOFTWARE_CONFIG_STATUS %u/%u\n",n-failed,n);
     return failed?1:0;
 }

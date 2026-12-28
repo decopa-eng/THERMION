@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "revision": 461,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "612d9a52dee744b9d28e286730adf28809347a7a",
+  "task": "INT-344-B",
+  "finding": "Configured update observation accepted a raw boot port without retaining generation/identity/validation/security continuity. Older candidate evidence after rollback, same-generation identity contradiction, or failed security overwritten by verified could publish misleading maintenance state.",
+  "change": "Retain last well-formed boot observation including negative security, reject lower generation without reducing watermark, terminal quarantine on same-generation identity, final-validation or failed-security contradiction. Missing/invalid data does not erase watermark. Negative security never counts as candidate seen or published running identity. No change to actual flash/boot authority.",
+  "previous_ci": {
+    "commit": "612d9a52dee744b9d28e286730adf28809347a7a",
+    "run_id": 52224572830,
+    "jobs": [
+      {
+        "id": 161498119442,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 161498119694,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161498119849,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "tests": "Extend existing maintenance_config_status_tests.cpp direct-port fixture for rollback then stale candidate, recovery with current evidence, same-generation identity contradiction, negative security and validation regression across missing evidence. Existing automatic software and target suites only.",
+  "limitations": [
+    "Boot evidence is still supplied by a borrowed port. Actual platform boot trust/OTA storage, hardware and physical acceptance remain open. No physical operation or product acceptance. Rev461 exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
