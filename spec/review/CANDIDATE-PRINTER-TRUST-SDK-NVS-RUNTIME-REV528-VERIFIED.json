@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "revision": 528,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_NVS_TLS_RUNTIME_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "45dfeda7170b326909db6385d80ce3c7fd93b085",
+  "candidate_receipt": "spec/review/CANDIDATE-PRINTER-TRUST-SDK-NVS-RUNTIME-REV528.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52335708996,
+    "job_id": 161865857944,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_FLASH_EMULATED_NVS_AND_SAME_CONTAINER_TLS",
+    "checks": "9/9",
+    "application_root": {
+      "prusalink": "PASS",
+      "moonraker": "PASS"
+    },
+    "nvs_markers": [
+      "THERMION_TLS_NVS_PROFILE_REOPEN PASS",
+      "THERMION_TLS_NVS_DISABLED_REOPEN PASS",
+      "THERMION_TLS_NVS_ROOT_ADVISORY PASS",
+      "THERMION_TLS_NVS_POST_RESPONSE_REVOKE PASS"
+    ],
+    "durable_printer_trust_executed": true,
+    "partition_reopen_same_process": true,
+    "synthetic_anchor_wifi_preferences": true,
+    "actual_separate_peer": false,
+    "physical_flash": false,
+    "first_party_warning_markers": 0
+  },
+  "native": {
+    "run_id": 52335708966,
+    "jobs": [
+      {
+        "id": 161865858088,
+        "sanitizers": "OFF",
+        "checks": 4356,
+        "passed": 4356
+      },
+      {
+        "id": 161865858420,
+        "sanitizers": "ON",
+        "checks": 4356,
+        "passed": 4356
+      }
+    ],
+    "combined_checks": 8712,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161865858498,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19471548,
+    "elf_sha256": "25a81f0578e15c78d43fc633fa835b4d031386e6874e72af3f46fc419f237f00",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170332,
+      ".flash.text": 970174
+    },
+    "section_delta_vs_rev527": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 0
+    },
+    "printer_layout": {
+      "application_bytes": 7368,
+      "exchange_bytes": 584,
+      "http_storage_bytes": 872,
+      "http_storage_savings_vs_two_owners_bytes": 576,
+      "printer_owner_bytes": 1872,
+      "tls_owner_bytes": 864,
+      "previous_transport_bytes": 56,
+      "transport_bytes": 48,
+      "transport_savings_bytes": 8,
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "runtime_executed": false
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "printer_step_http_bytes": 480,
+      "tls_live_bytes": 288,
+      "printer_begin_tls_raw_bytes": 320,
+      "call_chain_bound": false
+    }
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "runs": [
+      {
+        "id": 52335709074,
+        "name": "Neutral specification consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52335709051,
+        "name": "Independent review preparation",
+        "conclusion": "success"
+      },
+      {
+        "id": 52335708936,
+        "name": "Development workflow consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52335709108,
+        "name": "Documentation consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52335708996,
+        "name": "Software actual SDK TLS runtime",
+        "conclusion": "success"
+      },
+      {
+        "id": 52335708966,
+        "name": "Software isolated signed HTTP exchange",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "review": "All six exact workflows successful. Linux SDK markers confirm actual NVS profile provisioning and partition reopen, durable authority root advisory and durable revocation after response before take, disabled profile reopen. Test-only initialization and synthetic independent anchor remain separate from production. No production source changes; static target sections, object sizes and measured printer step frame unchanged versus Rev527. No manual duplicate tests.",
+  "next": "Review remaining production trust provisioning and realistic bounded repeated status-session lifecycle; prioritize useful software functionality that can be qualified without a physical device. Keep independent anchor and device acceptance separate; avoid repeating existing NVS/TLS coverage without a behavior change.",
+  "limitations": [
+    "SDK Linux uses flash emulation and same-process partition deinit/reinit, not physical flash, process restart or power-loss qualification.",
+    "Independent anchor, Wi-Fi and preference witnesses synthetic; no production hardware anchor, real separate peer or credentials.",
+    "ESP32-C3 link only; no runtime heap/CPU or whole stack bounds. INT-344-B/C open; prior 25/25 scoped offline packages unchanged; no physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
