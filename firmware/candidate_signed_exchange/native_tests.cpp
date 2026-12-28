@@ -21,6 +21,7 @@
 #include "station_trial_driver.hpp"
 #include "sdk_boot_observation.hpp"
 #include "signed_boot_attestation.hpp"
+#include "nvs_installed_manifest.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <algorithm>
@@ -80,8 +81,22 @@ struct WifiNvsTestStore {
     bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{};
 };
 WifiNvsTestStore* wifi_nvs_test_store{};
+struct ManifestNvsTestStore {
+    std::optional<thm::qualification::InstalledManifestBytes> a{},b{};
+    unsigned ro{},rw{},reads{},closes{},writes{};
+    nvs_handle_t live{};
+    bool missing{},short_read{};
+};
+ManifestNvsTestStore* manifest_nvs_test_store{};
 }
 esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_open_mode_t mode,nvs_handle_t* out){
+    if(manifest_nvs_test_store){
+        auto& x=*manifest_nvs_test_store;
+        if(mode!=NVS_READONLY){++x.rw;return 1;}
+        ++x.ro;
+        if(std::string_view(partition)!="thm_local"||std::string_view(name)!="boot_manifest"||x.live||!out||x.missing)return 1;
+        *out=x.live=7;return ESP_OK;
+    }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(std::string_view(partition)!="thm_local"||std::string_view(name)!="wifi_profile"||x.live||!out)return 1;
@@ -109,6 +124,11 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     *out=x.live;return ESP_OK;
 }
 void nvs_close(nvs_handle_t handle){
+    if(manifest_nvs_test_store){
+        auto& x=*manifest_nvs_test_store;
+        if(!handle||handle!=x.live)std::abort();
+        ++x.closes;x.live=0;return;
+    }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
@@ -124,6 +144,16 @@ void nvs_close(nvs_handle_t handle){
     ++x.closes;x.live=0;x.pending.reset();
 }
 esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::size_t* size){
+    if(manifest_nvs_test_store){
+        auto& x=*manifest_nvs_test_store;++x.reads;
+        if(!handle||handle!=x.live||!out||!size)return 1;
+        const auto key=std::string_view(key_name);
+        if(key!="slot_a"&&key!="slot_b")return 1;
+        auto const& record=key=="slot_a"?x.a:x.b;
+        if(!record||*size<record->size())return 1;
+        std::copy(record->begin(),record->end(),static_cast<std::uint8_t*>(out));
+        *size=record->size()-(x.short_read?1U:0U);return ESP_OK;
+    }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(!handle||handle!=x.live||std::string_view(key_name)!="selected"||x.missing||
@@ -150,6 +180,7 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
     *size=x.saved->size();return ESP_OK;
 }
 esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* input,std::size_t size){
+    if(manifest_nvs_test_store){++manifest_nvs_test_store->writes;return 1;}
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(handle!=6||handle!=x.live||std::string_view(key_name)!="selected"||!input||size!=x.pending.size())return 1;
@@ -170,6 +201,7 @@ esp_err_t nvs_set_blob(nvs_handle_t handle,char const* key_name,void const* inpu
     std::copy_n(static_cast<std::uint8_t const*>(input),size,x.pending->begin());return ESP_OK;
 }
 esp_err_t nvs_commit(nvs_handle_t handle){
+    if(manifest_nvs_test_store){++manifest_nvs_test_store->writes;return 1;}
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(handle!=6||handle!=x.live||!x.staged)return 1;
@@ -3253,6 +3285,39 @@ void application_image_inspection_tests(){
     SignedBootAttestation boot_authority(policy,installed,runtime);
     BootPartitionObservation measured{BootSlot::b,0x190000,0x180000,ImageDigest{9},
         BootValidation::confirmed,12,true,4};
+    // Canonical signed manifest bytes plus signature, exactly as stored.
+    InstalledManifestBytes wire{};
+    const auto encoded=encode_manifest(manifest);
+    std::copy(encoded.begin(),encoded.end(),wire.begin());
+    std::copy(signature.begin(),signature.end(),wire.begin()+encoded.size());
+    {
+        ManifestNvsTestStore store;store.b=wire;manifest_nvs_test_store=&store;
+        {
+            NvsInstalledManifest saved;
+            auto source=saved.source();
+            check(!saved.open_existing(false)&&store.ro==0&&saved.open_existing(true)&&
+                  store.ro==1&&!store.rw,"installed manifest existing read-only admission");
+            SignedBootAttestation persisted(policy,source,runtime);
+            const auto receipt=bind_boot_observation(measured,persisted.port());
+            check(receipt&&receipt->manifest_bytes==3&&receipt->evidence.running.digest==digest,
+                  "actual NVS read path verifies existing signed fixture");
+            check(!source.read(source.context,BootSlot::a),"absent slot refused");
+            store.a=wire;
+            check(!source.read(source.context,BootSlot::a),"wrong-slot signed record refused");
+            store.short_read=true;
+            check(!source.read(source.context,BootSlot::b),"short manifest record refused");
+            store.short_read=false;
+            (*store.b)[0]^=1;
+            check(!source.read(source.context,BootSlot::b),"wrong wire domain refused");
+            store.b=wire;store.b->back()^=1;
+            check(!bind_boot_observation(measured,persisted.port()),"stored bad signature refused");
+            saved.close();
+            check(!saved.open_existing(true)&&!source.read(source.context,BootSlot::b)&&
+                  store.closes==1&&!store.writes&&!store.rw,"close terminal and no writes");
+        }
+        manifest_nvs_test_store=nullptr;
+    }
+    boot_fixture.witnesses=0;
     const auto bound=bind_boot_observation(measured,boot_authority.port());
     check(bound&&bound->manifest_bytes==3&&bound->evidence.running.digest==digest&&
           bound->evidence.running.digest!=measured.sdk_digest&&boot_fixture.witnesses==1,

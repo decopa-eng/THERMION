@@ -230,3 +230,5 @@ Rev464: common maintenance diagnostic invokes optional SDK target inspection onl
 Rev465: exact attested transfer length and actual running-partition read-only SHA-256 in bounded 256-byte chunks. Only matching bytes publish boot identity; original SDK digest and final metadata recheck retained. No write/selection or physical admission; exact CI pending.
 
 Rev466: installed canonical signed manifest adapter checks actual product/layout/security policy and exact runtime witness before readback. No signature-only boot trust, automatic selection or physical admission. Rev466 exact CI pending.
+
+Rev467: existing read-only NVS installed manifest source, slot-specific 186-byte canonical V1 manifest/signature, strict decode, existing signature/runtime/readback validation mandatory. No namespace creation or write. Rev467 exact CI pending.
