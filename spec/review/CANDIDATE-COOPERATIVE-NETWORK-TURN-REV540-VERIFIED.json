@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "revision": 540,
+  "status": "VERIFIED_SCOPED_SDK_LINUX_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "aed143b431531c08460df044d706d74115f80093",
+  "candidate_receipt": "spec/review/CANDIDATE-COOPERATIVE-NETWORK-TURN-REV540.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52366234433,
+    "job_id": 161970511574,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_FLASH_EMULATED_NVS_AND_SAME_CONTAINER_TLS",
+    "checks": "9/9",
+    "markers": [
+      "THERMION_TLS_NETWORK_OWNER_TURN PASS (query)",
+      "THERMION_TLS_NETWORK_OWNER_TURN PASS (moon)",
+      "THERMION_TLS_WAITING_GATE_LOSS PASS",
+      "THERMION_TLS_COMPLETED_GATE_LOSS PASS"
+    ],
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "native": {
+    "run_id": 52366234312,
+    "jobs": [
+      {
+        "id": 161970511398,
+        "sanitizers": "ON",
+        "checks": 4408,
+        "passed": 4408
+      },
+      {
+        "id": 161970511715,
+        "sanitizers": "OFF",
+        "checks": 4408,
+        "passed": 4408
+      }
+    ],
+    "combined_checks": 8816,
+    "delta_per_profile": 9,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161970511730,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19654572,
+    "elf_sha256": "35bd8cdd50864020200b2c705101bc65a2d9b3e82f290389a14401f6841ef374",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170332,
+      ".flash.text": 978028,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev539": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 486,
+      ".iram0.text": 0
+    },
+    "entry_fixture_max_frame_bytes": 12016,
+    "station_application_case_frame_bytes": 11504,
+    "station_application_case_delta_bytes": 176,
+    "root_object_bytes": 7576,
+    "tls_owner_bytes": 864,
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52366234343,
+      52366234304,
+      52366234373,
+      52366234351,
+      52366234433,
+      52366234312
+    ]
+  },
+  "review": "Exact native cooperative simultaneous-consumer turn and shared-loss retirement passed, including display-independent operation. SDK Linux query and Moonraker owner-turn markers passed. Target link-only fixture verifies compilation of composition forwarding. Static text +486 B, station application fixture frame +176 B, measured maximum fixture frame, static data and root/TLS layouts unchanged. Rev541 adds setup trial cleanup separately.",
+  "limitations": [
+    "Synthetic Wi-Fi and native signed loopback; same-container SDK TLS and flash-emulated NVS. No physical radio, production task scheduling or product/independent acceptance. INT-344-B/C open; prior 25/25 scoped offline packages unchanged."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
