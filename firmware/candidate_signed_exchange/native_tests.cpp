@@ -3954,9 +3954,77 @@ void manifest_writer_tests(){
                 if(unlinkat(fd,n.c_str(),0)!=0)std::abort();
                 if(fchmod(fd,0755)!=0)std::abort();
                 HostOtaArchive denied(fd);
-                check(denied.persist(message)==ManifestCommit::refused&&!denied.read(other),
-                      "non-private archive directory refused");
+                check(denied.persist(message)==ManifestCommit::refused&&!denied.read(other)&&
+                      archive.persist(message)==ManifestCommit::refused&&!archive.read(other),
+                      "non-private archive directory refused even after owner construction");
                 if(fchmod(fd,0700)!=0)std::abort();
+            }
+            // Real durable files, external test signer, and the actual device
+            // verifier joined through the same one-shot retirement owner.
+            for(unsigned kind=0;kind<5;++kind){
+                const auto domain=std::uint64_t{30}+kind;
+                const bool predecessor=kind==1;
+                const auto raw=kind==2?*selection_record(receipt,false):*record;
+                const BootIdentity live=predecessor?BootIdentity{4,r.rollback.slot,r.rollback.digest}:current;
+                const BootIdentity rejected=predecessor?BootIdentity{3,r.image.target,r.image.digest}:BootIdentity{};
+                const auto msg=encode_ota_archive(domain,raw,live,rejected,predecessor);
+                struct ExternalFixture {
+                    unsigned kind{},checks{},signs{};
+                    int fd;
+                    std::string path;
+                    OtaArchiveMessage expected;
+                } external{kind,0,0,fd,filename(msg),msg};
+                HostOtaArchiveIssuer issuer(fd,domain,key,{&external,
+                    [](void* p,OtaArchiveMessage const& m,Tick) noexcept{
+                        auto& f=*static_cast<ExternalFixture*>(p);++f.checks;
+                        return f.kind!=3&&m==f.expected;
+                    }},{&external,[](void* p,OtaArchiveMessage const& m) noexcept -> std::optional<ImageSignature>{
+                        auto& f=*static_cast<ExternalFixture*>(p);++f.signs;
+                        HostOtaArchive archive(f.fd);
+                        if(archive.read(m)!=m)return {};
+                        ImageSignature signature{};
+                        std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(
+                            EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,seed.data(),seed.size()),EVP_PKEY_free);
+                        std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
+                        auto size=signature.size();
+                        if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
+                           EVP_DigestSign(ctx.get(),signature.data(),&size,m.data(),m.size())!=1||size!=signature.size())
+                            return {};
+                        if(f.kind==4&&unlinkat(f.fd,f.path.c_str(),0)!=0)std::abort();
+                        return signature;
+                    }});
+                auto result=issuer.issue(raw,live,rejected,predecessor,10000000,true);
+                const bool success=kind<3;
+                check(result.status==(success?OtaArchiveIssueStatus::issued:
+                      kind==3?OtaArchiveIssueStatus::refused:OtaArchiveIssueStatus::unknown)&&
+                      result.proof.has_value()==success&&external.signs==(kind==3?0U:1U),
+                      "real file-backed issuer never publishes without durable archive");
+                if(success){
+                    struct Retirement {
+                        BootConfirmationSample sample;
+                        OtaArchiveProof proof;
+                        unsigned writes{};
+                    } x{{raw,confirmed_view},*result.proof};
+                    x.sample.view.running=live;x.sample.view.completed_at=1;
+                    x.sample.view.journal_completed=kind!=2;
+                    if(predecessor)x.sample.view.phase=P::predecessor_running;
+                    SignedOtaArchive verifier(domain,key,{&x,[](void* p) noexcept{
+                        return std::optional{static_cast<Retirement*>(p)->proof};
+                    }},{&x,[](void*,BootConfirmationSample const&,Tick) noexcept{return true;}});
+                    BootConfirmationOwner owner({&x,[](void* p,Tick) noexcept{
+                        return std::optional{static_cast<Retirement*>(p)->sample};
+                    },nullptr,[](void*) noexcept -> std::optional<Tick>{return 1;},
+                    [](void* p,BootConfirmationSample const&,Tick,Tick) noexcept{
+                        ++static_cast<Retirement*>(p)->writes;return ManifestCommit::committed;
+                    }});
+                    HostOtaArchive reopened(fd);
+                    check(reopened.read(msg)==msg&&owner.retire(verifier.port(),10,true)==BootRetirementResult::retired&&
+                          x.writes==1,"durable archive to signed proof to qualified retirement");
+                    if(unlinkat(fd,external.path.c_str(),0)!=0)std::abort();
+                }else{
+                    HostOtaArchive reopened(fd);
+                    check(!reopened.read(msg),"denied or lost archive never published");
+                }
             }
             if(unlinkat(fd,filename(other).c_str(),0)!=0||close(fd)!=0||rmdir(directory)!=0)std::abort();
         }

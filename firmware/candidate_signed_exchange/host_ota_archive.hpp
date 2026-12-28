@@ -27,6 +27,11 @@ class HostOtaArchive final {
         // Name includes terminator after 68 characters.
         return out;
     }
+    bool private_directory() const noexcept {
+        struct stat st{};
+        return dir_>=0&&fstat(dir_,&st)==0&&S_ISDIR(st.st_mode)&&
+               st.st_uid==geteuid()&&(st.st_mode&0077)==0;
+    }
     static bool private_regular(int fd) noexcept {
         struct stat st{};
         return fstat(fd,&st)==0&&S_ISREG(st.st_mode)&&st.st_uid==geteuid()&&
@@ -66,27 +71,67 @@ public:
     HostOtaArchive& operator=(HostOtaArchive const&)=delete;
     [[nodiscard]] std::optional<OtaArchiveMessage> read(OtaArchiveMessage const& m) noexcept {
         Lock lock(dir_);const auto n=name(m);
-        if(!lock.held||!n)return {};
+        if(!lock.held||!n||!private_directory())return {};
         const auto bytes=read_locked(*n,false);
-        return bytes==m?bytes:std::nullopt;
+        return bytes==m&&private_directory()?bytes:std::nullopt;
     }
     [[nodiscard]] ManifestCommit persist(OtaArchiveMessage const& m) noexcept {
         using R=ManifestCommit;
         Lock lock(dir_);const auto n=name(m);
-        if(!lock.held||!n)return R::refused;
+        if(!lock.held||!n||!private_directory())return R::refused;
         const int fd=openat(dir_,n->data(),O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);
         if(fd<0){
             if(errno!=EEXIST)return R::refused;
             // Existing exact record is idempotent only after durability
             // is established again. Never overwrite a collision or partial.
             if(read_locked(*n,true)!=m)return R::refused;
-            return fsync(dir_)==0?R::committed:R::unknown;
+            return fsync(dir_)==0&&private_directory()?R::committed:R::unknown;
         }
         auto bytes=m;
         bool ok=transfer(fd,bytes.data(),bytes.size(),true)&&fsync(fd)==0;
         if(close(fd)!=0)ok=false;
-        if(!ok||fsync(dir_)!=0||read_locked(*n,false)!=m)return R::unknown;
+        if(!ok||fsync(dir_)!=0||read_locked(*n,false)!=m||!private_directory())return R::unknown;
         return R::committed;
+    }
+};
+// Independent history and signing ports are deliberately distinct. No
+// default authorization, no local private key and no device-side signer.
+struct HostOtaHistoryPort {
+    void* context{};
+    bool (*authorize)(void*,OtaArchiveMessage const&,candidate::Tick) noexcept{};
+};
+struct HostOtaSignerPort {
+    void* context{};
+    std::optional<candidate::ImageSignature> (*sign)(void*,OtaArchiveMessage const&) noexcept{};
+};
+class HostOtaArchiveIssuer final {
+    HostOtaArchive archive_;
+    const HostOtaHistoryPort history_;
+    const HostOtaSignerPort signer_;
+    OtaArchiveIssuer issuer_;
+public:
+    HostOtaArchiveIssuer(int directory_fd,std::uint64_t domain,std::array<std::uint8_t,32> key,
+        HostOtaHistoryPort history,HostOtaSignerPort signer) noexcept:
+        archive_(directory_fd),history_(history),signer_(signer),issuer_(domain,key,{this,
+            [](void* p,OtaArchiveMessage const& m,candidate::Tick tick) noexcept{
+                auto const& h=static_cast<HostOtaArchiveIssuer*>(p)->history_;
+                return h.context&&h.authorize&&h.authorize(h.context,m,tick);
+            },[](void* p,OtaArchiveMessage const& m) noexcept{
+                return static_cast<HostOtaArchiveIssuer*>(p)->archive_.persist(m);
+            },[](void* p,OtaArchiveMessage const& m) noexcept{
+                return static_cast<HostOtaArchiveIssuer*>(p)->archive_.read(m);
+            },[](void* p,OtaArchiveMessage const& m) noexcept -> std::optional<candidate::ImageSignature>{
+                auto const& s=static_cast<HostOtaArchiveIssuer*>(p)->signer_;
+                if(!s.context||!s.sign)return {};
+                return s.sign(s.context,m);
+            },[](void*) noexcept{return platform_monotonic_tick();}}){}
+    HostOtaArchiveIssuer(HostOtaArchiveIssuer const&)=delete;
+    HostOtaArchiveIssuer& operator=(HostOtaArchiveIssuer const&)=delete;
+    [[nodiscard]] OtaArchiveIssueResult issue(OtaSelectionJournalBytes const& raw,
+        candidate::BootIdentity const& current,candidate::BootIdentity const& rejected,
+        bool predecessor,candidate::Tick duration,bool approval) noexcept {
+        if(!history_.context||!history_.authorize||!signer_.context||!signer_.sign)return {};
+        return issuer_.issue(raw,current,rejected,predecessor,duration,approval);
     }
 };
 }
