@@ -11,6 +11,7 @@
 #include "platform_entropy.hpp"
 #include "platform_clock.hpp"
 #include "station_network_events.hpp"
+#include "sdk_local_tls.hpp"
 #include "peer_provision.hpp"
 #include "blob_checkpoint.hpp"
 #include "durable_local_service.hpp"
@@ -45,6 +46,15 @@ template<class T> concept RawSdkRetirement = requires(T& x,BootRetirementAuthori
     x.retire(a,1000000,true);
 };
 static_assert(!RawSdkRetirement<SdkBootConfirmation>);
+[[gnu::noinline]] int sdk_tls_case() noexcept {
+    // Link qualification only. Missing network/time authority must
+    // refuse before SDK allocation or any connection.
+    SdkLocalTls tls({},{});
+    std::array<unsigned char,1> invalid_ca{0};
+    if(tls.begin(1,"thermion.test",invalid_ca,{1,1},1000000,true)||
+       tls.step()!=SdkTlsProgress::refused)return 27;
+    tls.close();return 0;
+}
 [[gnu::noinline]] int station_application_case() noexcept {
     NvsInstalledManifest installed;
     const auto source=installed.source();
@@ -326,6 +336,7 @@ int exchange_fixture() noexcept {
     using namespace thm::candidate;
     NetworkStatusOwner wifi(20);ApiCredentialOwner store;thm::MockModes modes(7);
 #ifdef ESP_PLATFORM
+    if(auto result=sdk_tls_case();result!=0)return result;
     if(auto result=station_application_case();result!=0)return result;
     if(auto result=durable_service_case();result!=0)return result;
 #endif

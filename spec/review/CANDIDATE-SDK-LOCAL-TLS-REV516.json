@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "revision": 516,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "14b2223f024e3cf8c17fa7f5f99234f9aee76f0d",
+  "previous_ci": {
+    "run_id": 52304336063,
+    "conclusion": "success",
+    "native_checks": 8678,
+    "continuity_runs": [
+      52305062337,
+      52305062326,
+      52305062199,
+      52305062190
+    ]
+  },
+  "change": "Original isolated SDK TLS handshake owner using esp_tls_conn_new_async, explicit immutable CA DER, snapshotted expected name, no insecure fallback, mandatory MbedTLS certificate date checking and separate trusted wall-time port matching system time. One numeric loopback endpoint, bounded local deadline, live network generation checks, exact socket peer confirmation and terminal cleanup. No handle export, application payload, printer credential or external endpoint. Actual target link required.",
+  "public_api_references": [
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/protocols/esp_tls.html",
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/kconfig-reference.html"
+  ],
+  "tests": "Existing exact native regression and isolated target link, negative target fixture retained in ELF but not executed. Audit requires actual SDK TLS symbols and certificate date configuration. No duplicate synthetic TLS policy tests. Real TLS handshake runtime, wrong-CA/name/time cases and SDK allocation/latency measurement remain unverified; next qualify with actual TLS server in software-only environment if supported.",
+  "limitations": [
+    "Target-specific SDK owner; native regression does not execute this owner or prove TLS handshake.",
+    "Trusted wall clock and immutable CA source must be supplied by an admitted composition; no actual time or root provisioning added. Exact system-time equality may conservatively refuse near a second boundary.",
+    "SDK async call may have nonzero internal latency; no whole-call real-time or resource claim.",
+    "No encrypted application data yet; no external transport, authentication/product or physical admission. INT-344-B/C open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

@@ -1,0 +1,87 @@
+#include "sdk_local_tls.hpp"
+#ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#include "lwip/inet.h"
+#include "lwip/sockets.h"
+#include <algorithm>
+namespace thm::qualification {
+using namespace candidate;
+namespace {
+struct Busy{bool& b;explicit Busy(bool& flag) noexcept:b(flag){b=true;}~Busy(){b=false;}};
+bool valid_name(std::string_view name) noexcept {
+    if(name.empty()||name.size()>63||name.front()=='.'||name.back()=='.')return false;
+    // No wildcard, URI, IP authority separator or embedded NUL.
+    for(char ch:name)if(!((ch>='a'&&ch<='z')||(ch>='A'&&ch<='Z')||
+                          (ch>='0'&&ch<='9')||ch=='.'||ch=='-'))return false;
+    return true;
+}
+}
+void SdkLocalTls::retire() noexcept {
+    attempted_=true;verified_=false;
+    if(tls_){auto* old=tls_;tls_=nullptr;(void)esp_tls_conn_destroy(old);}
+    config_={};name_.fill(0);identity_={};last_=deadline_=0;last_wall_=0;port_=0;
+}
+void SdkLocalTls::close() noexcept {if(!busy_)retire();}
+bool SdkLocalTls::live() noexcept {
+    const auto now=platform_monotonic_tick();
+    if(!platform_within_deadline(now,last_,deadline_)||!wall_.context||!wall_.read)return false;
+    const auto trusted=wall_.read(wall_.context);
+    // SDK X.509 validity uses system wall time. Do not set it here and
+    // do not admit a missing/regressed or discrepant trusted clock.
+    const auto actual=std::time(nullptr);
+    if(!trusted||*trusted<=0||actual!=*trusted||*trusted<last_wall_)return false;
+    const auto sample=platform_monotonic_tick();
+    if(!platform_within_deadline(sample,*now,deadline_)||
+       addressed_identity(network_.current(sample),sample)!=identity_)return false;
+    const auto fresh=platform_monotonic_tick();
+    if(!platform_within_deadline(fresh,*sample,deadline_))return false;
+    last_=*fresh;last_wall_=*trusted;return true;
+}
+bool SdkLocalTls::begin(std::uint16_t port,std::string_view name,
+    std::span<unsigned char const> ca,NetworkIdentity identity,NetworkTick duration,bool approval) noexcept {
+    if(busy_||attempted_)return false;
+    Busy guard(busy_);
+    if(!approval||!port||!valid_name(name)||ca.empty()||ca.size()>4096||
+       !identity.link||!identity.address||!duration||duration>1000000)return false;
+    attempted_=true;
+    // Snapshot name before any borrowed callback. The CA is caller-owned
+    // immutable DER, not a mutable network-supplied certificate.
+    std::copy(name.begin(),name.end(),name_.begin());port_=port;identity_=identity;
+    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
+    if(!deadline){retire();return false;}
+    last_=*now;deadline_=*deadline;
+    if(!live()){retire();return false;}
+    config_.cacert_buf=ca.data();config_.cacert_bytes=static_cast<unsigned int>(ca.size());
+    config_.common_name=name_.data();config_.skip_common_name=false;
+    config_.non_block=true;config_.timeout_ms=1;
+    // Fail closed if X.509 date checking is not actually configured.
+#if !defined(CONFIG_MBEDTLS_HAVE_TIME_DATE) || !CONFIG_MBEDTLS_HAVE_TIME_DATE
+#error SDK certificate date verification required
+#endif
+    tls_=esp_tls_init();
+    if(!tls_||!live()){retire();return false;}
+    return true;
+}
+SdkTlsProgress SdkLocalTls::step() noexcept {
+    using P=SdkTlsProgress;
+    if(busy_||!tls_)return P::refused;
+    Busy guard(busy_);
+    if(!live()){retire();return P::refused;}
+    if(verified_)return P::verified;
+    // Numeric loopback only; never pass a caller name to DNS.
+    const int result=esp_tls_conn_new_async("127.0.0.1",9,static_cast<int>(port_),&config_,tls_);
+    if(result<0||!live()){retire();return P::refused;}
+    if(result==0)return P::pending;
+    if(result!=1){retire();return P::refused;}
+    // Successful TLS alone must not substitute for the selected endpoint.
+    int fd=-1;
+    sockaddr_in peer{};socklen_t len=sizeof(peer);
+    if(esp_tls_get_conn_sockfd(tls_,&fd)!=ESP_OK||fd<0||
+       getpeername(fd,reinterpret_cast<sockaddr*>(&peer),&len)!=0||
+       len!=sizeof(peer)||peer.sin_family!=AF_INET||
+       ntohl(peer.sin_addr.s_addr)!=INADDR_LOOPBACK||ntohs(peer.sin_port)!=port_||
+       !live()){retire();return P::refused;}
+    verified_=true;return P::verified;
+}
+}
+#endif

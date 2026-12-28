@@ -1,0 +1,50 @@
+#pragma once
+#ifdef ESP_PLATFORM
+#include "platform_clock.hpp"
+#include "esp_tls.h"
+#include <array>
+#include <span>
+#include <string_view>
+#include <ctime>
+namespace thm::qualification {
+// Independently established certificate-time authority, not ordinary
+// network reachability or a caller-set boolean. Borrowed for owner lifetime.
+// Return current trusted Unix seconds; absent/revoked authority denies TLS.
+// No time synchronization or network requests in this callback.
+struct TlsWallTimePort {
+    void* context{};
+    std::optional<std::time_t> (*read)(void*) noexcept{};
+};
+enum class SdkTlsProgress : std::uint8_t { refused, pending, verified };
+// One isolated SDK TLS client handshake. Actual SDK certificate chain,
+// name and validity checks; never exports a socket, credential or raw
+// TLS handle. Loopback only; no external endpoint or application payload.
+// The trusted CA DER is immutable and must outlive the owner. Its source
+// is explicitly supplied by local qualification, not discovery or TOFU.
+// Serialized, non-reentrant caller. No reconnect or insecure fallback.
+class SdkLocalTls final {
+    candidate::NetworkStatusPort network_;
+    TlsWallTimePort wall_;
+    esp_tls_cfg_t config_{};
+    esp_tls_t* tls_{};
+    std::array<char,64> name_{};
+    candidate::NetworkIdentity identity_{};
+    candidate::NetworkTick last_{},deadline_{};
+    std::time_t last_wall_{};
+    std::uint16_t port_{};
+    bool attempted_{},verified_{},busy_{};
+    [[nodiscard]] bool live() noexcept;
+    void retire() noexcept;
+public:
+    SdkLocalTls(candidate::NetworkStatusPort n,TlsWallTimePort wall) noexcept:network_(n),wall_(wall){}
+    ~SdkLocalTls(){retire();}
+    SdkLocalTls(SdkLocalTls const&)=delete;
+    SdkLocalTls& operator=(SdkLocalTls const&)=delete;
+    [[nodiscard]] bool begin(std::uint16_t port,std::string_view expected_name,
+        std::span<unsigned char const> trusted_ca_der,candidate::NetworkIdentity,
+        candidate::NetworkTick duration,bool local_approval) noexcept;
+    [[nodiscard]] SdkTlsProgress step() noexcept;
+    void close() noexcept;
+};
+}
+#endif
