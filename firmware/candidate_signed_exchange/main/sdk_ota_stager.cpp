@@ -83,9 +83,7 @@ bool SdkOtaStager::revalidate(OtaStagedReceipt const& r,bool selected) noexcept 
     return after&&*after>=context.floor&&*after<r.request.intent.expiry;
 }
 OtaSelectionResult SdkOtaStager::select(OtaSelectionAuthority authority,bool approval) noexcept {
-#if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
-    approval=false;
-#endif
+    approval=approval&&sdk_ota_mutation_permitted;
     return stager_.select({this,
         [](void* p,OtaStagedReceipt const& r) noexcept {
             return static_cast<SdkOtaStager*>(p)->revalidate(r,false);
@@ -112,9 +110,7 @@ SelectionEvidencePort SdkOtaStager::selection_port() & noexcept {return stager_.
 OtaStageResult SdkOtaStager::stage(UpdateRequest const& r,SignedImageView image,bool approval) noexcept {
     // A build with rollback disabled is never locally approved. Keep
     // the SDK adapter linkable for inspection, with no physical fixture.
-#if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
-    approval=false;
-#endif
+    approval=approval&&sdk_ota_mutation_permitted;
     return stager_.stage(r,image,approval&&authority_.context&&authority_.check);
 }
 }

@@ -84,7 +84,7 @@ struct WifiNvsTestStore {
     std::array<std::uint8_t,20> saved{'T','H','W','1',0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,10},pending{};
     unsigned ro{},rw{},closes{},writes{},commits{};
     nvs_handle_t live{};
-    bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{},boot_epoch{};
+    bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{},boot_epoch{},close_drift{},reopen_missing{};
 };
 WifiNvsTestStore* wifi_nvs_test_store{};
 struct ManifestNvsTestStore {
@@ -115,7 +115,7 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.boot_epoch?"boot_epoch":"wifi_profile")||x.live||!out)return 1;
-        if(mode==NVS_READONLY){++x.ro;x.live=5;}
+        if(mode==NVS_READONLY){++x.ro;if(x.reopen_missing&&x.commits)return 1;x.live=5;}
         else if(mode==NVS_READWRITE){++x.rw;x.live=6;if(x.changed_on_rw)x.saved[11]=2;}
         else return 1;
         *out=x.live;return ESP_OK;
@@ -149,6 +149,7 @@ void nvs_close(nvs_handle_t handle){
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(!handle||handle!=x.live)std::abort();
+        if(handle==6&&x.close_drift&&x.commits)x.saved[19]^=1;
         ++x.closes;x.live=0;x.staged=false;return;
     }
     if(local_nvs_test_store){
@@ -3389,7 +3390,8 @@ void application_image_inspection_tests(){
         {
             NvsBootRuntime epoch(17,runtime);
             check(!epoch.reserve(1,false)&&!store.ro&&epoch.reserve(1,true)&&
-                  epoch.generation()==2&&store.writes==1&&store.commits==1&&!epoch.reserve(2,true),
+                  epoch.generation()==2&&store.writes==1&&store.commits==1&&store.ro==2&&store.rw==1&&
+                  store.live==5&&!epoch.reserve(2,true),
                   "existing boot epoch reserves exactly one durable generation");
             SignedBootAttestation persisted(policy,installed,epoch.witness());
             const auto receipt=bind_boot_observation(measured,persisted.port());
@@ -3404,19 +3406,21 @@ void application_image_inspection_tests(){
         }
         wifi_nvs_test_store=nullptr;
     }
-    for(unsigned kind=0;kind<5;++kind){
+    for(unsigned kind=0;kind<7;++kind){
         WifiNvsTestStore store;store.boot_epoch=true;
         store.saved={'T','H','E','1',0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,1};
         if(kind==0)store.saved[11]=18;
         if(kind==1)store.changed_on_rw=true;
         if(kind==2)store.fail_commit=true;
         if(kind==3)store.false_ack=true;
+        if(kind==5)store.close_drift=true;
+        if(kind==6)store.reopen_missing=true;
         wifi_nvs_test_store=&store;
         {
             NvsBootRuntime epoch(17,runtime);
             check(!epoch.reserve(kind==4?2:1,true)&&!epoch.generation()&&!store.live&&
-                  !epoch.reserve(1,true)&&store.writes==(kind==2||kind==3?1U:0U),
-                  "foreign domain, drift, failed commit, false ack or stale predecessor fail closed");
+                  !epoch.reserve(1,true)&&store.writes==(kind==2||kind==3||kind>=5?1U:0U),
+                  "foreign domain, drift, failed commit, false ack, stale predecessor or reopened state fail closed");
         }
         wifi_nvs_test_store=nullptr;
     }
@@ -4583,7 +4587,8 @@ void application_nvs_wifi_tests(){
         f.evidence=WifiTrialEvidence{*f.active,{2,1},*now};
         check(f.wifi.submit({{2,1},1,*now,LinkPhase::addressed},now)&&
               app.confirm_wifi_setup(1,true)==W::committed&&f.storage.saved[11]==2&&
-              f.storage.saved[19]==20&&f.storage.writes==1&&f.storage.commits==1&&f.finishes==1&&!f.active,
+              f.storage.saved[19]==20&&f.storage.writes==1&&f.storage.commits==1&&f.finishes==1&&!f.active&&
+              f.storage.ro==2&&f.storage.rw==2,
               "root durable opaque reference after exact live trial");
         app.close();backend.close();
         NvsWifiProfileBackend reopened(f.driver());const auto port=reopened.backend();
@@ -4660,7 +4665,7 @@ void application_nvs_wifi_tests(){
               f.storage.writes==0&&!f.storage.live&&!backend.open_existing(true),
               "missing malformed or changed record cannot create or retry");
     }
-    for(unsigned kind=0;kind<4;++kind){
+    for(unsigned kind=0;kind<6;++kind){
         Fixture f;NvsWifiProfileBackend backend(f.driver());
         check(backend.open_existing(true),"NVS transaction failure fixture");
         WifiSetupOwner owner(backend.backend(),f.approval(),f.wifi.port(),10);
@@ -4674,10 +4679,12 @@ void application_nvs_wifi_tests(){
         }
         f.evidence=WifiTrialEvidence{request,{2,1},1};
         f.storage.fail_commit=kind==1;f.storage.false_ack=kind==2;f.finish_ok=kind!=3;
+        f.storage.close_drift=kind==4;f.storage.reopen_missing=kind==5;
         check(f.wifi.submit({{2,1},1,1,LinkPhase::addressed},1)&&
               owner.confirm(1,1)==W::unknown&&f.storage.writes==1&&f.storage.commits==1&&
               !f.storage.live&&owner.start({2,2,30,9},1)==W::unknown&&f.storage.writes==1&&
-              f.aborts==1&&!f.active&&f.storage.saved[19]==(kind==3?20U:10U),
+              f.aborts==1&&!f.active&&f.storage.saved[19]==(kind==4?21U:kind==3||kind==5?20U:10U)&&
+              f.finishes==(kind==3?1U:0U),
               "ambiguous write or finalization quiesces exact trial once without compensating write");
         backend.close();
         check(f.aborts==1&&f.storage.writes==1,"terminal close never repeats trial cleanup or write");

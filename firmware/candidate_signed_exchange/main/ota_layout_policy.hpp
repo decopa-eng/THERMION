@@ -1,6 +1,30 @@
 #pragma once
 #include "thm/update_request.hpp"
+#ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
 namespace thm::qualification {
+// This candidate does not admit irreversible anti-rollback/eFuse updates.
+// Use one compile-time policy for every SDK OTA mutation, not just verdicts.
+[[nodiscard]] constexpr bool ota_mutation_permitted(bool rollback,bool anti_rollback) noexcept {
+    return rollback&&!anti_rollback;
+}
+static_assert(!ota_mutation_permitted(false,false)&&!ota_mutation_permitted(false,true)&&
+              ota_mutation_permitted(true,false)&&!ota_mutation_permitted(true,true));
+#ifdef ESP_PLATFORM
+inline constexpr bool sdk_ota_mutation_permitted=ota_mutation_permitted(
+#if defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) && CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
+    true,
+#else
+    false,
+#endif
+#if defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK) && CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK
+    true
+#else
+    false
+#endif
+);
+#endif
 // Scoped geometry of the two OTA slots and their metadata. This is not
 // a complete partition-table authentication or permission to write.
 // The expected geometry and nonzero layout ID must come from a trusted

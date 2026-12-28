@@ -356,9 +356,7 @@ ManifestCommit SdkBootConfirmation::retire_confirmed(BootConfirmationSample cons
 }
 BootRetirementResult SdkBootConfirmation::retire(std::uint64_t domain,std::array<std::uint8_t,32> const& key,
     BootConfirmationAuthority authority,Tick duration,bool approval) noexcept {
-#if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)
-    approval=false;
-#endif
+    approval=approval&&sdk_ota_mutation_permitted;
     // Keep the real owner linked in the isolated rollback-disabled
     // qualification. Its explicit approval guard rejects before mutation.
     if(!duration||!distinct_ota_archive_key(domain,key,policy_.trusted_key)||
@@ -368,15 +366,11 @@ BootRetirementResult SdkBootConfirmation::retire(std::uint64_t domain,std::array
     return owner_.retire(proof.port(),duration,approval);
 }
 BootRollbackResult SdkBootConfirmation::reject(BootRollbackAuthority authority,Tick duration,bool approval) noexcept {
-#if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)
-    approval=false;
-#endif
+    approval=approval&&sdk_ota_mutation_permitted;
     return owner_.reject(authority,duration,approval);
 }
 BootConfirmationResult SdkBootConfirmation::confirm(BootConfirmationAuthority authority,Tick duration,bool approval) noexcept {
-#if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE || defined(CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK)
-    approval=false;
-#endif
+    approval=approval&&sdk_ota_mutation_permitted;
     return owner_.confirm(authority,duration,approval);
 }
 }

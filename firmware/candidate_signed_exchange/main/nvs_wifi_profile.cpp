@@ -107,6 +107,17 @@ bool NvsWifiProfileBackend::commit(WifiSetupRequest const& r,WifiProfileRecord o
         // further NVS access after an ambiguous write.
         close_raw();return false;
     }
+    // Independently reopen after commit before finalizing the live trial.
+    // Restore the original RW ownership only after exact RO and RW checks.
+    close_raw();
+    nvs_handle_t ro{};
+    if(nvs_open_from_partition(partition,space,NVS_READONLY,&ro)!=ESP_OK||!ro)return false;
+    const auto durable=read_raw(ro);nvs_close(ro);
+    if(durable!=next)return false;
+    nvs_handle_t rw{};
+    if(nvs_open_from_partition(partition,space,NVS_READWRITE,&rw)!=ESP_OK||!rw)return false;
+    handle_=rw;
+    if(read_raw(handle_)!=next){close_raw();return false;}
     // Known durable new reference: never compensate or repeat the write.
     // If finish is uncertain, preserve the exact trial identity for the
     // owner's one abort/quiescence attempt, but close storage immediately.

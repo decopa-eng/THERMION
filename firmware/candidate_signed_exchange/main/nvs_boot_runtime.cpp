@@ -60,6 +60,13 @@ bool NvsBootRuntime::reserve(std::uint64_t expected,bool approval) noexcept {
     const auto bytes=encode_epoch(domain_,next);
     if(nvs_set_blob(rw,key,bytes.data(),bytes.size())!=ESP_OK||nvs_commit(rw)!=ESP_OK||
        read_epoch(rw)!=next){close_raw();return false;}
+    // A same-handle read is not sufficient evidence of durable state.
+    // Keep only a newly opened read-only handle for the runtime witness.
+    close_raw();
+    nvs_handle_t verified{};
+    if(nvs_open_from_partition(partition,space,NVS_READONLY,&verified)!=ESP_OK||!verified)return false;
+    handle_=verified;
+    if(read_epoch(handle_)!=next){close_raw();return false;}
     generation_=next;return true;
 }
 std::optional<std::uint64_t> NvsBootRuntime::generation() noexcept {
