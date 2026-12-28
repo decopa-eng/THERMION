@@ -32,15 +32,16 @@ def execute(binary, directory, mode):
     ctx.minimum_version = ctx.maximum_version = ssl.TLSVersion.TLSv1_2
     ctx.load_cert_chain(directory/(cert+".pem"), directory/(cert+".key"))
     query_mode = mode in ("query", "abrupt", "trailing", "moon")
+    address = socket.gethostbyname(socket.gethostname()) if mode=="moon" else "127.0.0.1"
     state = {"accepted": False, "handshake": False, "data": False, "exact": False, "sent": False}
     with socket.socket() as listener:
-        listener.bind(("127.0.0.1", 0))
+        listener.bind((address, 0))
         listener.listen(1)
         listener.settimeout(4)
         def server():
             try:
                 conn, peer = listener.accept()
-                state["accepted"] = peer[0] == "127.0.0.1"
+                state["accepted"] = peer[0] == address
                 with conn:
                     conn.settimeout(3)
                     with ctx.wrap_socket(conn, server_side=True) as secured:
@@ -83,7 +84,7 @@ def execute(binary, directory, mode):
         thread.start()
         try:
             env = dict(os.environ, THM_TLS_CA=str(directory/("other.der" if mode=="ca" else "root.der")),
-                       THM_TLS_PORT=str(listener.getsockname()[1]), THM_TLS_CASE=mode)
+                       THM_TLS_PORT=str(listener.getsockname()[1]), THM_TLS_CASE=mode, THM_TLS_LAN_IP=address)
             proc = subprocess.run([str(binary)], env=env, timeout=8, capture_output=True, text=True)
             print(proc.stdout, end="")
             print(proc.stderr, end="", file=sys.stderr)

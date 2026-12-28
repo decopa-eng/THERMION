@@ -9,6 +9,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <sodium.h>
+#include <arpa/inet.h>
 namespace {
 using namespace thm::qualification;
 using namespace thm::candidate;
@@ -60,6 +62,22 @@ struct RootPreferences {
             if(f.record!=before)return thm::ConfigCommit::not_committed;
             f.record=after;++f.writes;return thm::ConfigCommit::committed;
         }},{},0};
+    }
+};
+struct RootTrust {
+    LanTlsEndpoint endpoint{};
+    SessionToken token{};
+    ReadOnlyQuery query{};
+    std::array<unsigned char,32> digest{};
+    bool allow{true};
+    unsigned reads{};
+    LanTlsTrustPort port() noexcept {
+        return {this,[](void* p,LanTlsAdmission const& request,NetworkTick now) noexcept {
+            auto& f=*static_cast<RootTrust*>(p);++f.reads;
+            return f.allow&&request.endpoint==f.endpoint&&request.token==f.token&&
+                request.query==f.query&&request.expected_name=="thermion.test"&&
+                request.ca_sha256==f.digest&&now<request.deadline;
+        }};
     }
 };
 [[noreturn]] void fail(char const* reason){
@@ -122,35 +140,81 @@ extern "C" void app_main(){
         const auto p=static_cast<std::uint16_t>(port);
         constexpr NetworkIdentity admitted{2,1};
         constexpr SessionToken root_token{TransportLane::http,admitted,1,1};
+        // Moonraker uses an explicitly admitted non-loopback private address
+        // on the isolated CI container; PrusaLink keeps the prior loopback.
+        RootTrust trust;
+        if(moon){
+            const auto* ip=std::getenv("THM_TLS_LAN_IP");
+            in_addr numeric{};
+            if(!ip||inet_pton(AF_INET,ip,&numeric)!=1)fail("LAN fixture address");
+            const auto addr=ntohl(numeric.s_addr);
+            trust.endpoint={addr,addr,p};trust.token=root_token;trust.query=selected;
+            if(!valid_lan_endpoint(trust.endpoint)||
+               crypto_hash_sha256(trust.digest.data(),ca.data(),size)!=0)fail("LAN fixture trust");
+            // Wrong scope/digest and revoked lease refuse before connection.
+            const auto check_start=platform_monotonic_tick(),check_end=platform_deadline(check_start,1000000);
+            if(!check_end)fail("LAN fixture time");
+            auto wrong=trust.endpoint;wrong.port=static_cast<std::uint16_t>(p==65535?p-1:p+1);
+            {
+                SdkLocalTls denied(network,wall);
+                // Lower-level fixture network identity differs from root.
+                auto local_token=root_token;local_token.network=identity;
+                auto lower=trust;lower.token=local_token;
+                if(denied.begin_lan_status_until(wrong,"thermion.test",{ca.data(),size},lower.port(),selected,
+                     local_token,*check_start,*check_end,true))fail("foreign endpoint");
+            }
+            {
+                auto local_token=root_token;local_token.network=identity;
+                auto lower=trust;lower.token=local_token;lower.digest[0]^=1;
+                SdkLocalTls denied(network,wall);
+                if(denied.begin_lan_status_until(trust.endpoint,"thermion.test",{ca.data(),size},lower.port(),selected,
+                     local_token,*check_start,*check_end,true))fail("foreign CA");
+            }
+            {
+                auto local_token=root_token;local_token.network=identity;
+                auto lower=trust;lower.token=local_token;
+                SdkLocalTls retired(network,wall);
+                if(!retired.begin_lan_status_until(trust.endpoint,"thermion.test",{ca.data(),size},lower.port(),selected,
+                      local_token,*check_start,*check_end,true))fail("LAN revoke fixture");
+                lower.allow=false;
+                if(retired.step_status()!=SdkTlsQueryProgress::refused)fail("LAN revoke before connect");
+            }
+        }
+        auto begin_root=[&](CandidateApplication& app,bool approval){
+            if(moon)return app.begin_lan_printer_tls(trust.endpoint,"thermion.test",{ca.data(),size},
+                                                    wall,root_token,1000000,approval);
+            return app.begin_local_printer_tls(p,"thermion.test",{ca.data(),size},wall,root_token,1000000,approval);
+        };
         {
-            RootNetwork f;auto ports=f.ports();
+            RootNetwork f;auto ports=f.ports();if(moon)ports.printer_tls_trust=trust.port();
             CandidateApplication canceled({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},
                                           10000000,1,{}, {},ports);
             if(canceled.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
                canceled.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
                !canceled.select_printer(ports.network,cfg)||
-               !canceled.begin_local_printer_tls(p,"thermion.test",{ca.data(),size},wall,root_token,1000000,true))
+               !begin_root(canceled,true))
                 fail("root STOP fixture");
             if(canceled.local_stop()!=thm::LocalStopStatus::delivered_mock||
                canceled.step_printer_http()!=Q::refused||canceled.printer_view().network||
-               canceled.begin_local_printer_tls(p,"thermion.test",{ca.data(),size},wall,root_token,1000000,true))
+               begin_root(canceled,true))
                 fail("root STOP retirement");
         }
         RootNetwork f;auto ports=f.ports();RootPreferences prefs;
+        if(moon)ports.printer_tls_trust=trust.port();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,prefs.ports(),{},ports);
         if(app.select_printer(ports.network,cfg)||
            app.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
            app.select_printer(ports.network,cfg)||
            app.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
            !app.select_printer(ports.network,cfg)||
-           app.begin_local_printer_tls(p,"thermion.test",{ca.data(),size},wall,root_token,1000000,false)||
-           !app.begin_local_printer_tls(p,"thermion.test",{ca.data(),size},wall,root_token,1000000,true))
+           begin_root(app,false)||
+           !begin_root(app,true))
             fail("root admitted TLS begin");
         const auto initial=app.local_dashboard();
         if(!initial.enabled||initial.wifi!=WifiConnectionState::admitted||
            initial.printer.activity||initial.printer.progress_permille||
            app.begin_local_printer_http(p,root_token,1000000,true)||
-           app.begin_local_printer_tls(p,"thermion.test",{ca.data(),size},wall,root_token,1000000,true)||
+           begin_root(app,true)||
            app.submit_printer(root_token,std::span<const std::uint8_t>{},1000000))
             fail("root pending operation isolation");
         auto progress=Q::pending;
@@ -181,6 +245,7 @@ extern "C" void app_main(){
             fail("root sticky retirement");
         app.close();
         if(app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)fail("root terminal close");
+        if(moon){if(trust.reads<2)fail("LAN trust observations");std::printf("THERMION_TLS_PRIVATE_IPV4 PASS\n");}
         std::printf("THERMION_TLS_ADVISORY %s PASS\n",moon?"moonraker":"prusalink");
         std::printf("THERMION_TLS_PRINTER_OWNER %s PASS\n",moon?"moonraker":"prusalink");
         std::printf("THERMION_TLS_APPLICATION_ROOT %s PASS\n",moon?"moonraker":"prusalink");

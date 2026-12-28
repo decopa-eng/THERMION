@@ -70,6 +70,9 @@ struct CandidateWifiSetup {
     candidate::NetworkTick maximum_trial_age{}; // zero retains exact-tick policy
     StationCredentialSlot* local_credentials{};
     WifiStoredCredentialSource stored_credentials{};
+#ifdef ESP_PLATFORM
+    LanTlsTrustPort printer_tls_trust{}; // independently provisioned local authority
+#endif
 };
 // Local diagnostic states, not a new network admission or credential
 // authority. Durable setup result is deliberately separate from live state.
@@ -125,6 +128,9 @@ class CandidateApplication final {
     StationCredentialSlot* const wifi_credentials_;
     const WifiStoredCredentialSource wifi_stored_credentials_;
     const bool wifi_configured_;
+#ifdef ESP_PLATFORM
+    const LanTlsTrustPort printer_tls_trust_;
+#endif
     candidate::WifiSetupResult wifi_state_{candidate::WifiSetupResult::refused};
     std::uint64_t wifi_sequence_{};
     bool network_used_{},wifi_network_retired_{};
@@ -205,6 +211,10 @@ public:
     // Approved local TLS status operation. CA bytes are immutable and
     // wall-time witness is borrowed for the pending operation lifetime.
     [[nodiscard]] bool begin_local_printer_tls(std::uint16_t,std::string_view,std::span<unsigned char const>,
+        TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick duration,bool local_approval) noexcept;
+    // Private IPv4 only; committed network and construction-bound trust
+    // authority required. No credentials, discovery or printer commands.
+    [[nodiscard]] bool begin_lan_printer_tls(LanTlsEndpoint,std::string_view,std::span<unsigned char const>,
         TlsWallTimePort,candidate::SessionToken,candidate::NetworkTick duration,bool local_approval) noexcept;
 #endif
     [[nodiscard]] PrinterHttpProgress step_printer_http() noexcept;

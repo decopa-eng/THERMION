@@ -161,6 +161,8 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
 #ifdef ESP_PLATFORM
        service.begin_local_printer_tls(1,"thermion.test",std::span<unsigned char const>{},{},
           {TransportLane::http,{1,1},1,1},5,true)||
+       service.begin_lan_printer_tls({0xc0a80102,0xc0a80103,1},"thermion.test",{}, {},
+          {TransportLane::http,{1,1},1,1},5,true)||
 #endif
        service.step_printer_http()!=PrinterHttpProgress::refused||
        service.printer_view().network||service.inspect_update({},true))return 25;

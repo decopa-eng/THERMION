@@ -37,7 +37,11 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     wifi_stored_credentials_(wifi.stored_credentials),
     wifi_configured_(wifi.backend.context||wifi.backend.read||wifi.backend.stage||wifi.backend.trial||
         wifi.backend.commit||wifi.backend.abort||wifi.approval.context||wifi.approval.check||
-        wifi.network.context||wifi.network.read||wifi.maximum_duration||wifi.maximum_trial_age||wifi.local_credentials||!wifi.stored_credentials.empty()){}
+        wifi.network.context||wifi.network.read||wifi.maximum_duration||wifi.maximum_trial_age||wifi.local_credentials||!wifi.stored_credentials.empty())
+#ifdef ESP_PLATFORM
+    ,printer_tls_trust_(wifi.printer_tls_trust)
+#endif
+{}
 CandidateApplication::~CandidateApplication(){close();}
 thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
@@ -250,6 +254,12 @@ bool CandidateApplication::begin_local_printer_tls(std::uint16_t port,std::strin
     if(busy_||closed_||!approval)return false;
     Busy busy(busy_);
     return network_allowed()&&printer_.begin_tls_local(port,name,ca,wall,token,duration);
+}
+bool CandidateApplication::begin_lan_printer_tls(LanTlsEndpoint endpoint,std::string_view name,
+    std::span<unsigned char const> ca,TlsWallTimePort wall,SessionToken token,NetworkTick duration,bool approval) noexcept {
+    if(busy_||closed_||!approval||wifi_state_!=WifiSetupResult::committed||!printer_tls_trust_.configured())return false;
+    Busy busy(busy_);
+    return printer_.begin_tls_lan(endpoint,name,ca,wall,printer_tls_trust_,token,duration);
 }
 #endif
 PrinterHttpProgress CandidateApplication::step_printer_http() noexcept {

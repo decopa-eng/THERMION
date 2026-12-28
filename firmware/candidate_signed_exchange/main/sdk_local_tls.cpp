@@ -15,6 +15,8 @@
 #endif
 #include <algorithm>
 #include <charconv>
+#include <cstring>
+#include <sodium.h>
 #include "thm/http_response_reader.hpp"
 namespace thm::qualification {
 using namespace candidate;
@@ -32,6 +34,7 @@ void SdkLocalTls::retire() noexcept {
     attempted_=true;verified_=false;
     if(tls_){auto* old=tls_;tls_=nullptr;(void)esp_tls_conn_destroy(old);}
     config_={};name_.fill(0);identity_={};last_=deadline_=0;last_wall_=0;port_=0;
+    endpoint_={};trust_={};ca_sha256_.fill(0);
     response_={};request_.fill(0);request_size_=sent_=0;query_started_=query_complete_=status_started_=false;
 }
 void SdkLocalTls::close() noexcept {if(!busy_)retire();}
@@ -46,8 +49,21 @@ bool SdkLocalTls::live() noexcept {
     const auto sample=platform_monotonic_tick();
     if(!platform_within_deadline(sample,*now,deadline_)||
        addressed_identity(network_.current(sample),sample)!=identity_)return false;
+    const auto observed=platform_monotonic_tick();
+    if(!platform_within_deadline(observed,*sample,deadline_))return false;
+    if(endpoint_.peer){
+        const LanTlsAdmission request{endpoint_,response_.token,status_query_,name_.data(),ca_sha256_,deadline_};
+        if(!trust_.configured()||!trust_.check(trust_.context,request,*observed))return false;
+        // The borrowed CA is immutable by contract. Check its approved
+        // digest after all callbacks until SDK negotiation completes.
+        if(!verified_){
+            std::array<unsigned char,32> actual_ca{};
+            if(crypto_hash_sha256(actual_ca.data(),config_.cacert_buf,config_.cacert_bytes)!=0||
+               actual_ca!=ca_sha256_)return false;
+        }
+    }
     const auto fresh=platform_monotonic_tick();
-    if(!platform_within_deadline(fresh,*sample,deadline_))return false;
+    if(!platform_within_deadline(fresh,*observed,deadline_))return false;
     last_=*fresh;last_wall_=*trusted;return true;
 }
 bool SdkLocalTls::begin(std::uint16_t port,std::string_view name,
@@ -56,18 +72,26 @@ bool SdkLocalTls::begin(std::uint16_t port,std::string_view name,
     return deadline&&begin_until(port,name,ca,identity,*now,*deadline,approval);
 }
 bool SdkLocalTls::begin_until(std::uint16_t port,std::string_view name,
-    std::span<unsigned char const> ca,NetworkIdentity identity,NetworkTick start,NetworkTick deadline,bool approval) noexcept {
+    std::span<unsigned char const> ca,NetworkIdentity identity,NetworkTick start,NetworkTick deadline,bool approval,
+    LanTlsEndpoint endpoint,LanTlsTrustPort trust,SessionToken token,ReadOnlyQuery query) noexcept {
     if(busy_||attempted_)return false;
     Busy guard(busy_);
     if(!approval||!port||!valid_name(name)||ca.empty()||ca.size()>4096||
        !identity.link||!identity.address||deadline<=start||deadline-start>1000000)return false;
+    if(endpoint.peer&&(!valid_lan_endpoint(endpoint)||endpoint.port!=port||!trust.configured()||
+       token.network!=identity||token.lane!=TransportLane::http||!token.session||!token.operation||
+       read_only_query_path(query).empty()))return false;
     attempted_=true;
     // Snapshot name before any borrowed callback. The CA is caller-owned
     // immutable DER, not a mutable network-supplied certificate.
     std::copy(name.begin(),name.end(),name_.begin());port_=port;identity_=identity;
     last_=start;deadline_=deadline;
-    if(!live()){retire();return false;}
     config_.cacert_buf=ca.data();config_.cacert_bytes=static_cast<unsigned int>(ca.size());
+    if(endpoint.peer){
+        endpoint_=endpoint;trust_=trust;status_query_=query;response_.token=token;status_started_=true;
+        if(crypto_hash_sha256(ca_sha256_.data(),ca.data(),ca.size())!=0){retire();return false;}
+    }
+    if(!live()){retire();return false;}
     config_.common_name=name_.data();config_.skip_common_name=false;
     config_.non_block=true;config_.timeout_ms=1;
     // Fail closed if X.509 date checking is not actually configured.
@@ -84,8 +108,12 @@ SdkTlsProgress SdkLocalTls::step() noexcept {
     Busy guard(busy_);
     if(!live()){retire();return P::refused;}
     if(verified_)return P::verified;
-    // Numeric loopback only; never pass a caller name to DNS.
-    const int result=esp_tls_conn_new_async("127.0.0.1",9,static_cast<int>(port_),&config_,tls_);
+    // Numeric endpoint only; never pass the certificate name to DNS.
+    std::array<char,16> numeric{};
+    in_addr remote{};remote.s_addr=htonl(endpoint_.peer?endpoint_.peer:INADDR_LOOPBACK);
+    if(!inet_ntop(AF_INET,&remote,numeric.data(),static_cast<socklen_t>(numeric.size()))){retire();return P::refused;}
+    const int result=esp_tls_conn_new_async(numeric.data(),static_cast<int>(std::strlen(numeric.data())),
+                                          static_cast<int>(port_),&config_,tls_);
     if(result<0){
         esp_tls_error_handle_t error{};
         int code{},flags{};
@@ -117,8 +145,16 @@ SdkTlsProgress SdkLocalTls::step() noexcept {
     if(esp_tls_get_conn_sockfd(tls_,&fd)!=ESP_OK||fd<0||
        getpeername(fd,reinterpret_cast<sockaddr*>(&peer),&len)!=0||
        len!=sizeof(peer)||peer.sin_family!=AF_INET||
-       ntohl(peer.sin_addr.s_addr)!=INADDR_LOOPBACK||ntohs(peer.sin_port)!=port_||
-       !live()){retire();return P::refused;}
+       ntohl(peer.sin_addr.s_addr)!=(endpoint_.peer?endpoint_.peer:INADDR_LOOPBACK)||ntohs(peer.sin_port)!=port_){
+        retire();return P::refused;
+    }
+    if(endpoint_.peer){
+        sockaddr_in source{};socklen_t size=sizeof(source);
+        if(getsockname(fd,reinterpret_cast<sockaddr*>(&source),&size)!=0||
+           size!=sizeof(source)||source.sin_family!=AF_INET||
+           ntohl(source.sin_addr.s_addr)!=endpoint_.source){retire();return P::refused;}
+    }
+    if(!live()){retire();return P::refused;}
     verified_=true;return P::verified;
 }
 bool SdkLocalTls::begin_query(ReadOnlyQuery query,SessionToken token) noexcept {
@@ -181,6 +217,12 @@ bool SdkLocalTls::begin_status_until(std::uint16_t port,std::string_view name,st
         return false;
     if(!begin_until(port,name,ca,token.network,start,deadline,approval))return false;
     status_query_=query;response_.token=token;status_started_=true;return true;
+}
+bool SdkLocalTls::begin_lan_status_until(LanTlsEndpoint endpoint,std::string_view name,
+    std::span<unsigned char const> ca,LanTlsTrustPort trust,ReadOnlyQuery query,
+    SessionToken token,NetworkTick start,NetworkTick deadline,bool approval) noexcept {
+    return valid_lan_endpoint(endpoint)&&trust.configured()&&
+        begin_until(endpoint.port,name,ca,token.network,start,deadline,approval,endpoint,trust,token,query);
 }
 SdkTlsQueryProgress SdkLocalTls::step_status() noexcept {
     using P=SdkTlsQueryProgress;
