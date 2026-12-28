@@ -3102,8 +3102,10 @@ void peer_provision_tests(){
             }
             // A shared admitted Wi-Fi gate must retire the signed runtime
             // at the first serialized root observation, even if its own
-            // transport was not polled. Exercise idle and pending service.
-            for(bool pending:{false,true}){
+            // transport was not polled. Exercise idle and pending service,
+            // and loss first observed by either active transport itself.
+            for(unsigned path=0;path<4;++path){
+                const bool pending=path!=0;
                 disk=NvsTestStore{encode_checkpoint(initial)};
                 anchor.saved=checkpoint_anchor(initial);
                 struct Link {
@@ -3150,13 +3152,27 @@ void peer_provision_tests(){
                       (!pending||service.begin_for(ApiOperation::status,0,1000000,true)),
                       "shared Wi-Fi signed runtime fixture");
                 const auto gate=service.wifi_network_port();
-                check(gate.context&&service.wifi_connection_state()==WifiConnectionState::admitted&&
-                      service.running()&&service.active()==pending,"healthy root observation preserves signed runtime");
+                const pa::AdvisoryConfig printer_config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
+                TcpPair pair;const int fd=pair.client;pair.client=-1;
+                OwnedStream stream(fd);
+                check(gate.context&&service.select_printer(gate,printer_config)&&
+                      service.begin_printer({1,1},1,5000000)&&
+                      service.begin_printer_http(std::move(stream),{L::http,{1,1},1,1},1000000)&&
+                      service.wifi_connection_state()==WifiConnectionState::admitted&&
+                      service.running()&&service.active()==pending&&!closed_fd(fd),
+                      "healthy root observation preserves both consumers");
                 link.available=false;
-                check(!gate.current(platform_monotonic_tick())&&
-                      service.wifi_connection_state()==WifiConnectionState::retired&&
-                      !service.running()&&!service.active()&&!service.step().claim,
-                      "root observation retires signed runtime immediately after borrowed gate loss");
+                // Check cleanup before a second observer could mask a bug.
+                bool refused=false;
+                if(path==2)refused=service.step_printer_http()==PrinterHttpProgress::refused;
+                else if(path==3)refused=!service.step().claim;
+                else refused=!gate.current(platform_monotonic_tick())&&
+                    service.wifi_connection_state()==WifiConnectionState::retired;
+                check(refused&&!service.running()&&!service.active()&&closed_fd(fd),
+                      "first serialized network loss observer retires both consumers");
+                check(service.wifi_connection_state()==WifiConnectionState::retired&&
+                      !service.step().claim&&service.step_printer_http()==PrinterHttpProgress::refused,
+                      "both transports remain refused after root retirement");
                 link.available=true;
                 check(!service.start(wifi.network,1000000,*expiry,seed,server_seed)&&
                       !service.poll_idle()&&!service.begin_for(ApiOperation::status,0,1000000,true)&&

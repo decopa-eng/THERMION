@@ -1261,3 +1261,5 @@ Rev536 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-PRINTER-
 Rev537 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-SHARED-NETWORK-CONSUMER-RETIREMENT-REV537.json) shared network loss retires both root consumers, signed runtime idle/pending native fixture, no durable mutation. Rev536 SDK Linux 9/9 and native 8730/8730 inspected, target pending at inspection. Exact Rev537 CI pending; no physical admission.
 
 Rev536 verified (2026-12-28, Ajan 00): [Verified receipt](spec/review/CANDIDATE-PRINTER-OBSERVED-GATE-LOSS-REV536-VERIFIED.json), exact 33b47824c0a485f99787134ba387d8022e50927a, all six workflows SUCCESS; SDK Linux 9/9, both gate loss markers, native 8730/8730, target 84 units, text +16 B with measured layouts unchanged. Rev537 separate pending. No physical/product/independent admission.
+
+Rev538 candidate (2026-12-28, Ajan 00): [Receipt](spec/review/CANDIDATE-NETWORK-TRANSPORT-BOUNDARY-REV538.json) complete pre/post shared transport boundary retirement; expand native simultaneous-consumer fixture to first-observer printer and signed transport turns. Exact CI pending; no physical admission.

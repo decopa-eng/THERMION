@@ -168,6 +168,7 @@ class CandidateApplication final {
     [[nodiscard]] std::optional<candidate::NetworkStatus> observe_confirmed_network() noexcept;
     // Only at a serialized root boundary, after nested consumer callbacks.
     void retire_network_consumers() noexcept;
+    [[nodiscard]] bool retire_if_network_lost() noexcept;
     [[nodiscard]] candidate::NetworkStatusPort admitted_network(candidate::NetworkStatusPort) noexcept;
     void capture_wifi(candidate::WifiSetupResult) noexcept;
     [[nodiscard]] bool wifi_setup_allowed(bool) const noexcept;
