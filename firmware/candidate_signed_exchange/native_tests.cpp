@@ -3240,9 +3240,34 @@ void application_image_inspection_tests(){
           "independent image vector verifies without execution authority");
     const auto preflight=app.maintenance_preflight(image,true);
     check(preflight.image_verified&&!preflight.mode_ready&&!preflight.safety_clear&&
-          !preflight.physical_backend_admitted&&app.mode().stop_asserted(),
+          !preflight.physical_backend_admitted&&!preflight.ota_target_compatible&&app.mode().stop_asserted(),
           "valid signature is not maintenance admission");
     check(!app.maintenance_preflight(image,false).image_verified,"preflight requires explicit local approval");
+    struct PlatformFixture {
+        unsigned calls{};
+        bool allow{true};
+        CandidateImage expected{};
+        BootIdentity rollback{};
+    } platform{0,true,manifest.image,manifest.rollback};
+    OtaTargetInspectionPort target{&platform,[](void* p,VerifiedTransfer const& t) noexcept {
+        auto& f=*static_cast<PlatformFixture*>(p);++f.calls;
+        return f.allow&&t.image==f.expected&&t.rollback==f.rollback&&t.integrity&&t.compatibility&&t.authorization;
+    }};
+    CandidateApplication composed({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{},policy,{},target);
+    check(composed.inspect_update(image,true)&&platform.calls==0&&
+          !composed.maintenance_preflight(image,false).ota_target_compatible&&platform.calls==0,
+          "signature inspection and denied preflight do not sample platform");
+    const auto matched=composed.maintenance_preflight(image,true);
+    check(matched.image_verified&&matched.ota_target_compatible&&!matched.physical_backend_admitted&&
+          !matched.mode_ready&&!matched.safety_clear&&platform.calls==1,
+          "platform match is diagnostic only after verified transfer");
+    platform.allow=false;
+    check(!composed.maintenance_preflight(image,true).ota_target_compatible&&platform.calls==2,
+          "fresh platform refusal not cached");
+    bytes[0]^=1;
+    check(!composed.maintenance_preflight(image,true).image_verified&&platform.calls==2,
+          "invalid signed bytes never reach platform provider");
+    bytes[0]^=1;
     bytes[0]^=1;
     check(!app.inspect_update(image,true),"changed candidate bytes refused");
     bytes[0]^=1;
@@ -3304,6 +3329,38 @@ void ota_layout_policy_tests(){
     check(matches_ota_layout(read_only,read_only.expected)&&
           !ota_image_fits(read_only,read_only.expected,BootSlot::a,image),
           "read-only target may be observed but never admitted for write");
+}
+void ota_target_binding_tests(){
+    using namespace thm::qualification;
+    constexpr OtaGeometry g{0x400000,{0x10000,0x180000,false,false},
+        {0x190000,0x180000,false,false},{0xe000,0x2000,false,false}};
+    constexpr OtaLayoutPolicy policy{4,0x9000,g};
+    BootPartitionObservation m{BootSlot::a,g.a.address,g.a.capacity,{},BootValidation::confirmed,12,true,4};
+    m.sdk_digest[0]=1;
+    BootEvidence boot{{9,BootSlot::a,{}},12,BootValidation::confirmed,BootSecurity::verified,true};
+    boot.running.digest[0]=2;
+    VerifiedTransfer transfer{{{},g.b.capacity,BootSlot::b,4},boot.running,10,true,true,true};
+    transfer.image.digest[0]=3;
+    check(matches_update_target(policy,g,m,boot,transfer,3),"exact independently attested rollback and inactive slot fit");
+    check(!matches_update_target(policy,g,m,boot,transfer,2),"exclusive freshness deadline");
+    for(unsigned kind=0;kind<12;++kind){
+        auto x=m;auto b=boot;auto t=transfer;auto geometry=g;
+        switch(kind){
+        case 0:++t.rollback.generation;break;
+        case 1:t.rollback.digest[0]^=1;break;
+        case 2:t.image.target=BootSlot::a;break;
+        case 3:++t.image.bytes;break;
+        case 4:x.layout=5;break;
+        case 5:x.capacity-=0x1000;break;
+        case 6:b.security=BootSecurity::unknown;break;
+        case 7:b.rollback_eligible=false;break;
+        case 8:t.observed_at=13;break;
+        case 9:--b.observed_at;break;
+        case 10:t.authorization=false;break;
+        default:geometry.b.readonly=true;break;
+        }
+        check(!matches_update_target(policy,geometry,x,b,t,3),"mismatched boot, transfer, layout or time refuses");
+    }
 }
 void boot_observation_binding_tests(){
     using namespace thm::qualification;
@@ -3958,6 +4015,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();boot_observation_binding_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_observation_binding_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

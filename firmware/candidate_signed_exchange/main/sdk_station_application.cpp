@@ -19,7 +19,7 @@ bool SdkStationApplication::bind_existing(SdkStationApplicationConfig const& con
     if(!profile_->open_existing(true)||lifecycle_.ready_events()!=events){close();return false;}
     app_.emplace(config.safety,config.numeric,config.status_age,config.diagnostic_session,
         config.storage,config.image_policy,CandidateWifiSetup{profile_->backend(),config.approval,
-            events->port(),config.maximum_setup_duration,config.maximum_trial_age,&credentials_});
+            events->port(),config.maximum_setup_duration,config.maximum_trial_age,&credentials_},config.ota_target);
     return true;
 }
 CandidateApplication* SdkStationApplication::application() noexcept {

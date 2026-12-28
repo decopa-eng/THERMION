@@ -224,3 +224,5 @@ Rev460: nonmoving SDK station application composition, same first-start event co
 Rev462: explicit read-only SDK OTA running partition observation; SDK app image digest is not the signed transfer byte digest. Separate trusted exact boot attestation required; SDK valid is not application self-test. No flash write, selection, confirmation or reboot. Rev462 exact CI pending.
 
 Rev463: scoped exact trusted OTA layout policy and read-only SDK geometry verification, main flash capacity agreement and unique slot/metadata observations; boot receipt binds layout ID. No assumed production offsets, full partition authentication or write authority. Rev463 exact CI pending.
+
+Rev464: common maintenance diagnostic invokes optional SDK target inspection only after fresh verified signed bytes; exact attested rollback identity, layout and capacity, bounded original verification tick, no cached authorization or flash lease. SDK station composition forwards the inspector. No physical/product admission; exact CI pending.

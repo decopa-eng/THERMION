@@ -48,10 +48,11 @@ std::optional<BootValidation> state(esp_partition_t const* p) noexcept {
 std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_duration,bool approval) noexcept {
     if(busy_)return {};
     Busy busy(busy_);
-    measurement_.reset();evidence_.reset();
+    measurement_.reset();evidence_.reset();geometry_.reset();
     if(terminal_||!approval||!maximum_duration||!matches_ota_layout(layout_,layout_.expected))return {};
     const auto before=platform_monotonic_tick(),deadline=platform_deadline(before,maximum_duration);
     if(!deadline||(last_tick_&&*before<*last_tick_)){terminal_=true;return {};}
+    last_tick_=before;
     const auto* running=esp_ota_get_running_partition();
     if(!running||running->type!=ESP_PARTITION_TYPE_APP||!running->address||!running->size)return {};
     BootSlot slot;
@@ -79,8 +80,27 @@ std::optional<BootPartitionObservation> SdkBootObserver::sample(Tick maximum_dur
     if(!done||*done<*after){terminal_=true;return {};}
     last_tick_=done;
     if(*done>=*deadline)return {};
-    measurement_=m;evidence_=bound;
+    measurement_=m;evidence_=bound;geometry_=initial_geometry;
     return measurement_;
+}
+bool SdkBootObserver::inspect_target(VerifiedTransfer const& transfer) noexcept {
+    if(busy_||terminal_||!inspection_duration_||!authority_.context||!authority_.read||
+       !transfer.integrity||!transfer.compatibility||!transfer.authorization||
+       !ota_image_fits(layout_,layout_.expected,transfer.rollback.slot,transfer.image))return false;
+    const auto now=platform_monotonic_tick();
+    const auto deadline=platform_deadline(transfer.observed_at,inspection_duration_);
+    if(!now||!deadline||*now<transfer.observed_at||*now>=*deadline)return false;
+    // Sample after actual signed-byte verification. Bound total elapsed
+    // time from the verifier's original tick, not a restamped transfer.
+    const auto measured=sample(*deadline-*now,true);
+    const auto done=platform_monotonic_tick();
+    return measured&&geometry_&&evidence_&&done&&*done>=measured->observed_at&&*done<*deadline&&
+        matches_update_target(layout_,*geometry_,*measured,*evidence_,transfer,inspection_duration_);
+}
+OtaTargetInspectionPort SdkBootObserver::target_port() & noexcept {
+    return {this,[](void* p,VerifiedTransfer const& transfer) noexcept {
+        return static_cast<SdkBootObserver*>(p)->inspect_target(transfer);
+    }};
 }
 BootEvidenceSource SdkBootObserver::source() & noexcept {
     return {this,[](void* p) noexcept -> std::optional<BootEvidence>{

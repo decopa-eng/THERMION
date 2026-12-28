@@ -14,6 +14,7 @@
 #include "thm/signed_image_verifier.hpp"
 #include "thm/wifi_setup_owner.hpp"
 #include "thm/api_mode_status_owner.hpp"
+#include "ota_layout_policy.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 // First common non-actuating application root. No sensor input or hardware
@@ -41,6 +42,7 @@ struct CandidateMaintenanceView {
     bool mode_ready{};
     bool safety_clear{};
     bool physical_backend_admitted{}; // always false in this root
+    bool ota_target_compatible{}; // diagnostic only; not maintenance admission
 };
 class StationCredentialSlot;
 // Borrowed profile transaction providers and optional local volatile
@@ -79,6 +81,7 @@ class CandidateApplication final {
     CandidatePrinter printer_;
     std::optional<candidate::SignedImageView> image_view_{};
     candidate::SignedImageVerifier image_verifier_;
+    const OtaTargetInspectionPort ota_target_;
     candidate::WifiSetupOwner wifi_setup_;
     const candidate::NetworkStatusPort wifi_network_;
     StationCredentialSlot* const wifi_credentials_;
@@ -97,13 +100,13 @@ class CandidateApplication final {
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
     [[nodiscard]] bool refresh() noexcept;
-    [[nodiscard]] bool inspect_image_raw(candidate::SignedImageView) noexcept;
+    [[nodiscard]] std::optional<candidate::VerifiedTransfer> inspect_image_raw(candidate::SignedImageView) noexcept;
     void stop_raw() noexcept;
 public:
     CandidateApplication(thm::MockSafetyConfig config,thm::NumericMockConfig numeric,
         candidate::NetworkTick status_age,std::uint64_t diagnostic_session,
         CandidateLocalStorage storage={},candidate::ImageTrustPolicy image_policy={},
-        CandidateWifiSetup wifi={}) noexcept;
+        CandidateWifiSetup wifi={},OtaTargetInspectionPort ota_target={}) noexcept;
     ~CandidateApplication();
     CandidateApplication(CandidateApplication const&)=delete;
     CandidateApplication& operator=(CandidateApplication const&)=delete;

@@ -18,6 +18,7 @@ struct SdkStationApplicationConfig {
     candidate::ImageTrustPolicy image_policy{};
     candidate::WifiSetupApproval approval{};
     candidate::NetworkTick maximum_setup_duration{},maximum_trial_age{};
+    OtaTargetInspectionPort ota_target{}; // borrowed, outlives root
 };
 class SdkStationApplication final {
     SdkStationLifecycle& lifecycle_;

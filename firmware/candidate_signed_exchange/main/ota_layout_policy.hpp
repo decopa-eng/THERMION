@@ -15,6 +15,16 @@ struct OtaGeometry {
     OtaRegion a{},b{},metadata{};
     constexpr bool operator==(OtaGeometry const&) const noexcept=default;
 };
+// Diagnostic compatibility observation only. The borrowed port must
+// inspect fresh platform evidence, never return a cached authorization.
+// No write, flash lease, selection or maintenance authority.
+struct OtaTargetInspectionPort {
+    void* context{};
+    bool (*inspect)(void*,candidate::VerifiedTransfer const&) noexcept{};
+    [[nodiscard]] bool compatible(candidate::VerifiedTransfer const& transfer) const noexcept {
+        return context&&inspect&&inspect(context,transfer);
+    }
+};
 struct OtaLayoutPolicy {
     std::uint64_t id{};
     std::uint32_t reserved_end{};

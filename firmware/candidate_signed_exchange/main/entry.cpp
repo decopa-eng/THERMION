@@ -36,7 +36,8 @@ using namespace thm::qualification;
 [[gnu::noinline]] int station_application_case() noexcept {
     SdkBootObserver boot;
     BootEvidenceOwner boot_owner(boot.source());
-    if(boot.sample(1000000,false)||boot_owner.current(platform_monotonic_tick()))return 26;
+    if(boot.sample(1000000,false)||boot_owner.current(platform_monotonic_tick())||
+       boot.target_port().compatible({}))return 26;
     SdkStationLifecycle lifecycle(1000000);
     SdkStationApplication binding(lifecycle);
     if(binding.bind_existing({},false)||binding.application()||binding.network().context||
@@ -95,7 +96,7 @@ using namespace thm::qualification;
        service.step_printer_http()!=PrinterHttpProgress::refused||
        service.printer_view().network||service.inspect_update({},true))return 25;
     const auto preflight=service.maintenance_preflight({},true);
-    if(preflight.image_verified||preflight.mode_ready||preflight.safety_clear||preflight.physical_backend_admitted)return 25;
+    if(preflight.image_verified||preflight.mode_ready||preflight.safety_clear||preflight.physical_backend_admitted||preflight.ota_target_compatible)return 25;
     service.stop();service.close();local.close();profile.close();
     return service.running()?25:0;
 }

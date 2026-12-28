@@ -46,6 +46,26 @@ struct BootAttestationPort {
          e.validation!=BootValidation::confirmed)))return {};
     return e;
 }
+// Combine independently attested manifest identity with the measured
+// geometry. Both digest domains remain separate. This is a necessary
+// preflight check, not a storage or execution grant.
+[[nodiscard]] inline bool matches_update_target(OtaLayoutPolicy const& policy,OtaGeometry const& geometry,
+    BootPartitionObservation const& measured,candidate::BootEvidence const& boot,
+    candidate::VerifiedTransfer const& transfer,candidate::Tick maximum_age) noexcept {
+    using namespace candidate;
+    if(!maximum_age||!transfer.integrity||!transfer.compatibility||!transfer.authorization||
+       !known_slot(measured.slot)||!known_digest(measured.sdk_digest)||
+       measured.layout!=policy.id||measured.sdk_validation!=BootValidation::confirmed||
+       !measured.sdk_rollback_possible||boot.validation!=BootValidation::confirmed||
+       boot.security!=BootSecurity::verified||!boot.rollback_eligible||
+       !boot.running.generation||!known_digest(boot.running.digest)||
+       boot.running.slot!=measured.slot||boot.running!=transfer.rollback||
+       boot.observed_at!=measured.observed_at||transfer.observed_at>measured.observed_at||
+       measured.observed_at-transfer.observed_at>=maximum_age)return false;
+    const auto running=measured.slot==BootSlot::a?geometry.a:geometry.b;
+    return measured.address==running.address&&measured.capacity==running.capacity&&
+        ota_image_fits(policy,geometry,measured.slot,transfer.image);
+}
 #ifdef ESP_PLATFORM
 // Explicit synchronous read-only sampling; serialized exclusive access to
 // partition/update metadata required. Never called from thermal control
@@ -54,17 +74,23 @@ struct BootAttestationPort {
 class SdkBootObserver final {
     const BootAttestationPort authority_;
     const OtaLayoutPolicy layout_;
+    const candidate::Tick inspection_duration_;
+    std::optional<OtaGeometry> geometry_{};
     std::optional<BootPartitionObservation> measurement_{};
     std::optional<candidate::BootEvidence> evidence_{};
     std::optional<candidate::Tick> last_tick_{};
     bool busy_{},terminal_{};
 public:
-    explicit SdkBootObserver(BootAttestationPort authority={},OtaLayoutPolicy layout={}) noexcept:
-        authority_(authority),layout_(layout){}
+    explicit SdkBootObserver(BootAttestationPort authority={},OtaLayoutPolicy layout={},
+        candidate::Tick maximum_inspection_duration=0) noexcept:
+        authority_(authority),layout_(layout),inspection_duration_(maximum_inspection_duration){}
     SdkBootObserver(SdkBootObserver const&)=delete;
     SdkBootObserver& operator=(SdkBootObserver const&)=delete;
     [[nodiscard]] std::optional<BootPartitionObservation> sample(candidate::Tick maximum_duration,
         bool local_approval) noexcept;
+    [[nodiscard]] bool inspect_target(candidate::VerifiedTransfer const&) noexcept;
+    [[nodiscard]] OtaTargetInspectionPort target_port() & noexcept;
+    OtaTargetInspectionPort target_port() &&=delete;
     [[nodiscard]] candidate::BootEvidenceSource source() & noexcept;
     candidate::BootEvidenceSource source() &&=delete;
 };

@@ -11,7 +11,7 @@ struct WipeSeeds{AuthKey& a;AuthKey& b;~WipeSeeds(){sodium_memzero(a.data(),a.si
 }
 CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     thm::NumericMockConfig numeric,NetworkTick status_age,std::uint64_t diagnostic_session,
-    CandidateLocalStorage storage,ImageTrustPolicy image_policy,CandidateWifiSetup wifi) noexcept:
+    CandidateLocalStorage storage,ImageTrustPolicy image_policy,CandidateWifiSetup wifi,OtaTargetInspectionPort ota_target) noexcept:
     sensor_(config.sensor),safety_(config),modes_(config.generation),
     status_(modes_,status_age),config_(config.generation),epoch_(config.sensor.epoch),
     // Both reads are within one serialized synchronous evaluation. The
@@ -32,7 +32,7 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain),
     image_verifier_(image_policy,{this,[](void* p) noexcept {
         return static_cast<CandidateApplication*>(p)->image_view_;
-    }}),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration,wifi.maximum_trial_age),wifi_network_(wifi.network),wifi_credentials_(wifi.local_credentials),
+    }}),ota_target_(ota_target),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration,wifi.maximum_trial_age),wifi_network_(wifi.network),wifi_credentials_(wifi.local_credentials),
     wifi_configured_(wifi.backend.context||wifi.backend.read||wifi.backend.stage||wifi.backend.trial||
         wifi.backend.commit||wifi.backend.abort||wifi.approval.context||wifi.approval.check||
         wifi.network.context||wifi.network.read||wifi.maximum_duration||wifi.maximum_trial_age||wifi.local_credentials){}
@@ -220,23 +220,24 @@ bool CandidateApplication::inspect_update(SignedImageView image,bool local_appro
     if(busy_||closed_||!local_approval)return false;
     Busy busy(busy_);
     if(service_.running()||!modes_.view().stop_asserted())return false;
-    return inspect_image_raw(image);
+    return inspect_image_raw(image).has_value();
 }
 CandidateMaintenanceView CandidateApplication::maintenance_preflight(SignedImageView image,bool approval) noexcept {
     if(busy_||closed_||!approval)return {};
     Busy busy(busy_);
     if(service_.running()||!network_allowed()||!modes_.view().stop_asserted()||!refresh())return {};
-    const bool verified=inspect_image_raw(image);
+    const auto verified=inspect_image_raw(image);
+    const bool compatible=verified&&ota_target_.compatible(*verified);
     const auto mode=modes_.view();
     // The actual core has no admitted sensor/protection/backend evidence.
     // Never treat STOP, stored history or a valid image as safety clearance.
-    return {verified,mode.ready&&!mode.terminal,decision_.current==0&&decision_.latched==0,false};
+    return {verified.has_value(),mode.ready&&!mode.terminal,decision_.current==0&&decision_.latched==0,false,compatible};
 }
-bool CandidateApplication::inspect_image_raw(SignedImageView image) noexcept {
+std::optional<VerifiedTransfer> CandidateApplication::inspect_image_raw(SignedImageView image) noexcept {
     // The caller owns the immutable bytes for this synchronous inspection.
     // Never retain the borrowed span or a successful verification result.
     image_view_=image;
-    const bool verified=image_verifier_.current(platform_monotonic_tick()).has_value();
+    const auto verified=image_verifier_.current(platform_monotonic_tick());
     image_view_.reset();
     return verified;
 }
