@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "revision": 505,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "a31841e4063ff614f45d0e368ba5d5b99a50be02",
+  "change": "Add explicit local selected-profile restore without caller-supplied opaque profile/generation. Both stored restore entry points share original absolute deadline, exact fresh durable selection before key release and recheck after authenticated decryption, no credential publication on drift. Extend actual root native integration to use NVS-bound authority and WifiDeviceKeyOwner with simulated hardware; model independent read-only handle while existing profile RW owner remains open. No profile/secret writes for restore.",
+  "tests": "Reuse existing stored restore fixture with missing selection and no-approval denial, exact stored-profile success through actual authority composition, existing tamper/key failures and handle lifetime assertions. Existing isolated candidate CI only; no manual dispatch.",
+  "limitations": [
+    "No actual HMAC execution, local product UI, automatic reconnect or physical producer fencing. Selected restore still requires explicit start and commit approvals, trusted composition and new boot-lifetime owner. Rev504 CI pending at inspection; Rev505 exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

@@ -86,7 +86,7 @@ struct WifiNvsTestStore {
     std::array<std::uint8_t,20> saved{'T','H','W','1',0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,10},pending{};
     unsigned ro{},rw{},closes{},writes{},commits{};
     nvs_handle_t live{};
-    bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{},boot_epoch{},close_drift{},reopen_missing{};
+    bool missing{},changed_on_rw{},fail_commit{},false_ack{},staged{},boot_epoch{},close_drift{},reopen_missing{},nested_ro{};
 };
 WifiNvsTestStore* wifi_nvs_test_store{};
 struct SealedWifiNvsTestStore {
@@ -131,7 +131,14 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
-        if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.boot_epoch?"boot_epoch":"wifi_profile")||x.live||!out)return 1;
+        if(std::string_view(partition)!="thm_local"||std::string_view(name)!=(x.boot_epoch?"boot_epoch":"wifi_profile")||!out)return 1;
+        // ESP NVS allows an independent RO handle while an existing
+        // profile owner retains its RW handle. Keep their lifetimes separate.
+        if(x.live){
+            if(x.boot_epoch||x.live!=6||x.nested_ro||mode!=NVS_READONLY)return 1;
+            ++x.ro;if(x.missing||(x.reopen_missing&&x.commits))return 1;
+            x.nested_ro=true;*out=5;return ESP_OK;
+        }
         if(mode==NVS_READONLY){++x.ro;if(x.reopen_missing&&x.commits)return 1;x.live=5;}
         else if(mode==NVS_READWRITE){++x.rw;x.live=6;if(x.changed_on_rw)x.saved[11]=2;}
         else return 1;
@@ -170,7 +177,8 @@ void nvs_close(nvs_handle_t handle){
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
-        if(!handle||handle!=x.live)std::abort();
+        if(handle==5&&x.nested_ro){x.nested_ro=false;++x.closes;return;}
+        if(!handle||handle!=x.live||x.nested_ro)std::abort();
         if(handle==6&&x.close_drift&&x.commits)x.saved[19]^=1;
         ++x.closes;x.live=0;x.staged=false;return;
     }
@@ -213,7 +221,8 @@ esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::s
     }
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
-        if(!handle||handle!=x.live||std::string_view(key_name)!=(x.boot_epoch?"generation":"selected")||x.missing||
+        if(!handle||(handle!=x.live&&!(handle==5&&x.nested_ro))||
+           std::string_view(key_name)!=(x.boot_epoch?"generation":"selected")||x.missing||
            !out||!size||*size<x.saved.size())return 1;
         std::copy(x.saved.begin(),x.saved.end(),static_cast<std::uint8_t*>(out));
         *size=x.saved.size();return ESP_OK;
@@ -4853,15 +4862,22 @@ void application_nvs_wifi_tests(){
              }});
         NvsWifiProfileBackend backend(trial.port());
         check(backend.open_existing(true),"local input real profile backend");
-        struct KeyAuthority {SealedWifiCredentialKey key{1};unsigned calls{};bool deny{};};
+        struct KeyAuthority {SealedWifiCredentialKey key{1};unsigned calls{},derives{};bool deny{};};
         KeyAuthority key_authority;
-        const WifiStoredCredentialSource stored{17,&key_authority,[](void* p,std::uint64_t domain,
-            WifiProfileRecord selected,NetworkTick deadline,SealedWifiCredentialKey& output) noexcept{
+        const WifiKeyReleaseAuthority release{&key_authority,[](void* p,std::uint64_t domain,
+            WifiProfileRecord selected,NetworkTick deadline) noexcept{
             auto& a=*static_cast<KeyAuthority*>(p);++a.calls;
-            output=a.key; // even a denying provider can fill its output
             const auto now=platform_monotonic_tick();
             return !a.deny&&domain==17&&selected==WifiProfileRecord{1,10}&&now&&*now<deadline;
         }};
+        const WifiHardwareKeyPort hardware{&key_authority,[](void*) noexcept{return true;},
+            [](void* p,WifiKeyContext const& context,WifiDeviceKey& output) noexcept{
+                auto& a=*static_cast<KeyAuthority*>(p);++a.derives;output=a.key;
+                return context==wifi_key_context(17);
+            }};
+        NvsWifiProfileAuthority durable_authority(17,release,{});
+        WifiDeviceKeyOwner key_owner(17,hardware,durable_authority.key());
+        const auto stored=key_owner.source();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},
             {backend.backend(),f.approval(),events.port(),5000000,1000000,&slot,kind==2?stored:WifiStoredCredentialSource{}});
         constexpr std::array<std::uint8_t,2> ssid{'T','H'};
@@ -4891,11 +4907,17 @@ void application_nvs_wifi_tests(){
                 sealed.record.data()+32,test_key.data())!=0||length!=114)std::abort();
             sodium_memzero(plain.data(),plain.size());
             sealed_wifi_nvs_test_store=&sealed;
-            check(app.begin_stored_wifi_restore(1,1,10,5000000,false)==W::refused&&
+            check(app.begin_selected_wifi_restore(1,5000000,false)==W::refused&&
                   !key_authority.calls&&!sealed.opens&&!f.starts,"stored credential requires explicit local approval");
+            f.storage.missing=true;
+            check(app.begin_selected_wifi_restore(1,5000000,true)==W::refused&&
+                  !key_authority.calls&&!key_authority.derives&&!sealed.opens&&!f.starts,
+                  "missing durable selection cannot release key or start radio");
+            f.storage.missing=false;
             key_authority.deny=true;
             check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&
-                  key_authority.calls==1&&!sealed.opens&&!f.starts,"key authority refusal before NVS or radio");
+                  key_authority.calls==1&&!key_authority.derives&&!sealed.opens&&!f.starts,
+                  "key authority refusal before secret NVS or radio");
             key_authority.deny=false;
             check(app.begin_stored_wifi_restore(1,2,10,5000000,true)==W::refused&&
                   app.begin_stored_wifi_restore(1,1,11,5000000,true)==W::refused&&!sealed.opens&&!f.starts,
@@ -4918,12 +4940,13 @@ void application_nvs_wifi_tests(){
             check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!f.starts,
                   "tampered authentication tag refused");
             sealed.record.back()^=1;
-            started=app.begin_stored_wifi_restore(1,1,10,5000000,true);
-            check(!sealed.live&&sealed.opens==sealed.closes&&!f.storage.writes,
-                  "existing encrypted record read-only, closed before trial completion");
+            started=app.begin_selected_wifi_restore(1,5000000,true);
+            check(!sealed.live&&sealed.opens==sealed.closes&&!f.storage.writes&&
+                  !f.storage.nested_ro&&f.storage.live==6&&key_authority.derives>0,
+                  "selected profile restore through real durable authority and key owner; read-only handles closed");
             sealed_wifi_nvs_test_store=nullptr;
         }else{
-            check(app.begin_stored_wifi_restore(1,1,10,5000000,true)==W::refused&&!key_authority.calls&&!f.starts,
+            check(app.begin_selected_wifi_restore(1,5000000,true)==W::refused&&!key_authority.calls&&!f.starts,
                   "unconfigured key source cannot restore stored credentials");
             started=restore?app.begin_local_wifi_restore(1,1,selected,5000000,ssid,password,true):
                 app.begin_local_wifi_setup(1,1,selected,5000000,ssid,password,true);

@@ -129,6 +129,7 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     if(display.heater_applied()||display.fan_rotation())return 25;
     if(service.begin_local_wifi_setup(1,1,2,5,{},{},false)!=WifiSetupResult::refused||
        service.begin_stored_wifi_restore(1,1,2,5,false)!=WifiSetupResult::refused||
+       service.begin_selected_wifi_restore(1,5,false)!=WifiSetupResult::refused||
        service.begin_wifi_setup(1,1,2,5,true)!=WifiSetupResult::refused||
        service.confirm_wifi_setup(1,true)!=WifiSetupResult::refused||
        service.poll_wifi_setup()!=WifiSetupResult::refused||

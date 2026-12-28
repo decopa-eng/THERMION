@@ -112,6 +112,8 @@ class CandidateApplication final {
     [[nodiscard]] candidate::WifiSetupResult begin_wifi_raw(std::uint64_t,std::uint64_t,std::uint64_t,candidate::NetworkTick,bool restore=false) noexcept;
     [[nodiscard]] candidate::WifiSetupResult local_wifi_raw(std::uint64_t,std::uint64_t,std::uint64_t,
         candidate::NetworkTick,std::span<std::uint8_t const>,std::span<std::uint8_t const>,bool,bool) noexcept;
+    [[nodiscard]] candidate::WifiSetupResult stored_wifi_raw(std::uint64_t,
+        std::optional<candidate::WifiProfileRecord>,candidate::NetworkTick,bool) noexcept;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
@@ -190,6 +192,10 @@ public:
     [[nodiscard]] candidate::WifiSetupResult begin_stored_wifi_restore(std::uint64_t sequence,
         std::uint64_t expected_generation,std::uint64_t profile,candidate::NetworkTick duration,
         bool local_approval) noexcept;
+    // Resolve the current durable selection locally, without requiring
+    // the caller to know profile identifiers. Still a fresh approved trial.
+    [[nodiscard]] candidate::WifiSetupResult begin_selected_wifi_restore(std::uint64_t sequence,
+        candidate::NetworkTick duration,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult confirm_wifi_setup(std::uint64_t sequence,bool local_approval) noexcept;
     [[nodiscard]] candidate::WifiSetupResult poll_wifi_setup() noexcept;
     [[nodiscard]] candidate::WifiSetupResult cancel_wifi_setup(std::uint64_t sequence) noexcept;

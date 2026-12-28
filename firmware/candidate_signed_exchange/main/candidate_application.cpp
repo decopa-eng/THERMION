@@ -349,24 +349,41 @@ WifiSetupResult CandidateApplication::begin_wifi_raw(std::uint64_t sequence,
 WifiSetupResult CandidateApplication::begin_stored_wifi_restore(std::uint64_t sequence,
     std::uint64_t expected_generation,std::uint64_t profile,NetworkTick duration,
     bool approval) noexcept {
+    if(!expected_generation||!profile)return WifiSetupResult::refused;
+    return stored_wifi_raw(sequence,WifiProfileRecord{expected_generation,profile},duration,approval);
+}
+WifiSetupResult CandidateApplication::begin_selected_wifi_restore(std::uint64_t sequence,
+    NetworkTick duration,bool approval) noexcept {
+    return stored_wifi_raw(sequence,std::nullopt,duration,approval);
+}
+WifiSetupResult CandidateApplication::stored_wifi_raw(std::uint64_t sequence,
+    std::optional<WifiProfileRecord> requested,NetworkTick duration,bool approval) noexcept {
     using R=WifiSetupResult;
-    if(!wifi_setup_allowed(approval)||!wifi_credentials_||!sequence||!expected_generation||!profile||
+    if(!wifi_setup_allowed(approval)||!wifi_credentials_||!sequence||
        !duration||!wifi_stored_credentials_.configured())return R::refused;
     Busy busy(busy_);
     const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
     if(!deadline)return R::refused;
+    const auto durable=NvsWifiProfileBackend::read_existing();
+    const auto selected_at=platform_monotonic_tick();
+    if(!durable||(requested&&*requested!=*durable)||
+       !platform_within_deadline(selected_at,*start,*deadline))return R::refused;
+    const auto selected=*durable;
+    const auto profile=selected.profile;
     StationCredentials secret{};
     struct Wipe{StationCredentials& value;~Wipe(){sodium_memzero(&value,sizeof(value));}} wipe{secret};
-    const WifiProfileRecord selected{expected_generation,profile};
     const auto domain=wifi_stored_credentials_.domain;
     SealedWifiCredentialKey key{};
     struct WipeKey{SealedWifiCredentialKey& value;~WipeKey(){sodium_memzero(value.data(),value.size());}} wipe_key{key};
     if(!wifi_stored_credentials_.resolve(wifi_stored_credentials_.context,domain,selected,*deadline,key)||
        std::all_of(key.begin(),key.end(),[](auto b){return b==0;}))return R::refused;
     const auto resolved=platform_monotonic_tick();
-    if(!platform_within_deadline(resolved,*start,*deadline)||
+    if(!platform_within_deadline(resolved,*selected_at,*deadline)||
        !read_sealed_wifi_credentials(domain,selected,key,secret))return R::refused;
     sodium_memzero(key.data(),key.size());
+    // The key provider and storage read are external boundaries. Refuse
+    // any selection drift before exposing a credential to the trial slot.
+    if(NvsWifiProfileBackend::read_existing()!=selected)return R::refused;
     const auto now=platform_monotonic_tick();
     if(!platform_within_deadline(now,*resolved,*deadline))return R::refused;
     const auto ttl=std::min<NetworkTick>(*deadline-*now,60000000);
@@ -375,7 +392,7 @@ WifiSetupResult CandidateApplication::begin_stored_wifi_restore(std::uint64_t se
     sodium_memzero(&secret,sizeof(secret));
     const auto staged=platform_monotonic_tick();
     const auto result=platform_within_deadline(staged,*now,*deadline)?
-        wifi_setup_.start({sequence,expected_generation,profile,*deadline,true},staged):R::refused;
+        wifi_setup_.start({sequence,selected.generation,profile,*deadline,true},staged):R::refused;
     if(result==R::testing)wifi_sequence_=sequence;
     capture_wifi(result);
     if(result==R::refused)wifi_credentials_->discard_before_stage(profile);
