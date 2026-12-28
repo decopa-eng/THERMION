@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "revision": 524,
+  "status": "VERIFIED_SCOPED_PRIVATE_IPV4_SDK_LINUX_RUNTIME_NATIVE_REGRESSION_AND_ISOLATED_TARGET_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "0f855b3477ff6f39ae9d181268eea3bd2939fa0b",
+  "candidate_receipt": "spec/review/CANDIDATE-PRIVATE-IPV4-TLS-ADMISSION-REV524.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52326923170,
+    "job_id": 161835720139,
+    "exact_checkout_verified": true,
+    "scope": "PINNED_ESP_IDF_LINUX_SAME_CONTAINER_PRIVATE_IPV4_AND_LOOPBACK_TLS",
+    "cases": [
+      {
+        "name": "valid",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "ca",
+        "flags": 8,
+        "conclusion": "success"
+      },
+      {
+        "name": "name",
+        "flags": 4,
+        "conclusion": "success"
+      },
+      {
+        "name": "expired",
+        "flags": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "query",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "abrupt",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "trailing",
+        "flags": 0,
+        "conclusion": "success"
+      },
+      {
+        "name": "moon",
+        "flags": 0,
+        "conclusion": "success"
+      }
+    ],
+    "checks": "8/8",
+    "application_root": {
+      "prusalink": "PASS",
+      "moonraker": "PASS"
+    },
+    "private_ipv4_marker": "THERMION_TLS_PRIVATE_IPV4 PASS",
+    "admission_negative_scope": "Wrong port, wrong CA digest and revocation before SDK connection; assertions within Moonraker case",
+    "synthetic_wifi_preferences_and_trust": true,
+    "actual_separate_peer": false,
+    "production_authority_admitted": false,
+    "first_party_warning_markers": 0
+  },
+  "native": {
+    "run_id": 52326923031,
+    "jobs": [
+      {
+        "id": 161835720415,
+        "sanitizers": "OFF",
+        "checks": 4339,
+        "passed": 4339
+      },
+      {
+        "id": 161835720250,
+        "sanitizers": "ON",
+        "checks": 4339,
+        "passed": 4339
+      }
+    ],
+    "combined_checks": 8678,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "sdk_tls_owner_executed": false
+  },
+  "target": {
+    "job_id": 161835719862,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19373432,
+    "elf_sha256": "7b722f0c53a4adbe406cb57fe456a5b5d3a9d4aa04196ac9a1c0668879527058",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170124,
+      ".flash.text": 964066
+    },
+    "section_delta_vs_rev523": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": -16,
+      ".flash.text": 2786
+    },
+    "printer_layout": {
+      "application_bytes": 7328,
+      "exchange_bytes": 584,
+      "http_storage_bytes": 840,
+      "http_storage_savings_vs_two_owners_bytes": 576,
+      "printer_owner_bytes": 1840,
+      "tls_owner_bytes": 832,
+      "previous_transport_bytes": 56,
+      "transport_bytes": 48,
+      "transport_savings_bytes": 8,
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "runtime_executed": false
+    },
+    "layout_delta_vs_rev523": {
+      "application_bytes": 64,
+      "printer_owner_bytes": 56,
+      "tls_owner_bytes": 56,
+      "http_storage_bytes": 56
+    },
+    "stack": {
+      "scope": "FIRST_PARTY_GCC_FUNCTION_FRAMES_ONLY",
+      "printer_step_http_bytes": 480,
+      "tls_live_bytes": 272,
+      "printer_begin_tls_raw_bytes": 272,
+      "call_chain_bound": false
+    }
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "runs": [
+      {
+        "id": 52326923160,
+        "name": "Neutral specification consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52326923067,
+        "name": "Documentation consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52326923297,
+        "name": "Independent review preparation",
+        "conclusion": "success"
+      },
+      {
+        "id": 52326923540,
+        "name": "Development workflow consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52326923170,
+        "name": "Software actual SDK TLS runtime",
+        "conclusion": "success"
+      },
+      {
+        "id": 52326923031,
+        "name": "Software isolated signed HTTP exchange",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "review": "Exact eight Linux SDK case markers and private IPv4 marker inspected, including actual CandidateApplication Moonraker positive case and existing admission refusal assertions. Native OFF/ON and isolated target logs matched exact tested commit. Static text +2786 B, rodata -16 B, static DRAM unchanged; root +64 B, TLS owner +56 B, printer step frame unchanged versus Rev523. No duplicate manual runs. Same-container private IPv4 is not a separate network peer or production identity. Source address checked after negotiation before application bytes, not bound before TCP or to an interface.",
+  "next": "Implement a concrete, locally provisioned and revocable printer trust authority with explicit lifecycle and exact operation binding; verify it in the existing root private IPv4 scenario. Review source/interface enforcement and post-handshake revocation before application bytes or delivery. Preserve no credentials or physical authority until separately qualified; no repeat of existing TLS cases as standalone work.",
+  "limitations": [
+    "Private IPv4 runtime is same-container internal Docker network, with synthetic Wi-Fi/preferences/trust port and test CA/time; not separate real printer or physical radio.",
+    "Source address checked after TCP/TLS negotiation before application payload; no pre-connect source/interface binding or proof of route identity.",
+    "Production trust authority, durable provisioning, real printer interoperability/credentials and actual ESP32-C3 runtime remain open.",
+    "Static sections, same-ABI object sizes and individual compiler frames are not runtime heap, CPU or full stack evidence.",
+    "INT-344-B/C open; prior 25/25 scoped offline packages unchanged; no physical/product/independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
