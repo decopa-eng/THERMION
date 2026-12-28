@@ -50,13 +50,26 @@ R WifiSetupOwner::confirm(std::uint64_t sequence,std::optional<NetworkTick> now)
     // The storage read and local approval are callbacks: do not commit on
     // an earlier network observation if either changes the live connection.
     if(!approved(WifiSetupAction::commit,*active_,*now))return R::refused;
+    // Approval may also invalidate the backend's trial evidence without
+    // changing the network identity. Re-read both before the write.
+    const auto final_trial=backend_.trial(backend_.context);
     live=network_.current(now);
-    if(addressed_identity(live,now)!=trial->network||!live||live->observed_at!=*now)return R::refused;
+    if(!final_trial||final_trial->request!=*active_||final_trial->network!=trial->network||
+       final_trial->observed_at!=*now||
+       addressed_identity(live,now)!=trial->network||!live||live->observed_at!=*now)return R::refused;
     WifiProfileRecord next{previous_->generation+1,active_->profile};
     bool committed=backend_.commit(backend_.context,*active_,*previous_,next);
     auto stored=backend_.read(backend_.context);
     if(!committed||stored!=next){(void)abort();terminal_=true;return R::unknown;}
-    watermark_=next;active_.reset();previous_.reset();return R::committed;
+    watermark_=next;active_.reset();previous_.reset();
+    // A confirmed durable profile is not proof that its tested association
+    // survived the commit and subsequent storage readback. Do not undo a
+    // known committed record or retry automatically on lost network proof.
+    live=network_.current(now);
+    if(addressed_identity(live,now)!=trial->network||!live||live->observed_at!=*now){
+        terminal_=true;return R::unknown;
+    }
+    return R::committed;
 }
 R WifiSetupOwner::cancel(std::uint64_t sequence,std::optional<NetworkTick> now) noexcept {
     if(!clock(now))return R::unknown;

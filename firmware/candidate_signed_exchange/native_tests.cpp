@@ -3153,7 +3153,7 @@ void application_wifi_setup_tests(){
         std::optional<WifiTrialEvidence> evidence{};
         NetworkIdentity id{1,1};
         unsigned starts{},commits{},aborts{};
-        bool allow{true},abort_ok{true},trial_ready{};
+        bool allow{true},abort_ok{true},trial_ready{},change_on_commit{};
         CandidateWifiSetup ports() noexcept {
             return {{this,
                 [](void* p) noexcept -> std::optional<WifiProfileRecord>{return static_cast<Fixture*>(p)->record;},
@@ -3164,7 +3164,9 @@ void application_wifi_setup_tests(){
                 [](void* p,WifiSetupRequest const& r,WifiProfileRecord old,WifiProfileRecord next) noexcept {
                     auto& f=*static_cast<Fixture*>(p);
                     if(f.staged!=r||f.record!=old)return false;
-                    ++f.commits;f.record=next;f.staged.reset();return true;
+                    ++f.commits;f.record=next;f.staged.reset();
+                    if(f.change_on_commit)f.id={3,1};
+                    return true;
                 },
                 [](void* p,WifiSetupRequest const&) noexcept {
                     auto& f=*static_cast<Fixture*>(p);++f.aborts;
@@ -3210,6 +3212,17 @@ void application_wifi_setup_tests(){
               app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&f.starts==1&&
               !app.thermal().heater.applied()&&!app.thermal().fan.applied(),
               "confirmed setup opens network boundary only; no reconfiguration after admission");
+    }
+    {
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"post-commit loss fixture");
+        f.trial_ready=true;f.change_on_commit=true;
+        check(app.confirm_wifi_setup(1,true)==R::unknown&&f.record==WifiProfileRecord{2,20}&&
+              f.commits==1&&f.aborts==0&&!app.select_printer(ports.network,config)&&
+              app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&
+              app.local_stop()==thm::LocalStopStatus::delivered_mock,
+              "post-commit association loss blocks network despite durable success; STOP independent");
     }
     for(bool cleanup:{true,false}){
         Fixture f;auto ports=f.ports();

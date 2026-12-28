@@ -16,7 +16,7 @@ struct Fixture {
     std::optional<WifiTrialEvidence> evidence{};
     bool allow_start{true},allow_commit{true},stage_ok{true},abort_ok{true},commit_ok{true},apply_commit{true};
     unsigned stages{},commits{},aborts{},commit_checks{};
-    bool deny_final{},change_on_final{};
+    bool deny_final{},change_on_final{},lose_trial_on_final{},change_on_commit{};
     WifiSetupBackend backend(){return {this,
         [](void* p) noexcept{return static_cast<Fixture*>(p)->record;},
         [](void* p,WifiSetupRequest const& r) noexcept{auto& f=*static_cast<Fixture*>(p);++f.stages;f.staged=r;return f.stage_ok;},
@@ -25,12 +25,14 @@ struct Fixture {
             auto& f=*static_cast<Fixture*>(p);++f.commits;if(f.staged!=r||f.record!=old)return false;
             if(f.apply_commit)f.record=next;
             if(f.commit_ok)f.staged.reset();
+            if(f.change_on_commit)(void)f.wifi.submit({{3,1},1,1,LinkPhase::addressed},1);
             return f.commit_ok;},
         [](void* p,WifiSetupRequest const&) noexcept{auto& f=*static_cast<Fixture*>(p);++f.aborts;if(f.abort_ok)f.staged.reset();return f.abort_ok;}};}
     WifiSetupApproval approval(){return {this,[](void* p,WifiSetupAction a,WifiSetupRequest const&,NetworkTick) noexcept{
         auto& f=*static_cast<Fixture*>(p);if(a==WifiSetupAction::start)return f.allow_start;
         ++f.commit_checks;
         if(f.commit_checks==2&&f.change_on_final)(void)f.wifi.submit({{3,1},1,1,LinkPhase::addressed},1);
+        if(f.commit_checks==2&&f.lose_trial_on_final)f.evidence.reset();
         return f.allow_commit&&!(f.commit_checks==2&&f.deny_final);}};}
     WifiSetupOwner owner{backend(),approval(),wifi.port(),10};
     WifiSetupClient client{owner.port()};
@@ -70,6 +72,14 @@ void failures(){
     {Fixture f;f.record.reset();check(f.client.start(f.request,0)==R::refused,"storage unavailable");}
     {Fixture f;f.begin();f.trial();f.deny_final=true;check(f.client.confirm(1,1)==R::refused&&f.commits==0,"late local approval loss");check(f.client.cancel(1,1)==R::canceled,"late approval cleanup");}
     {Fixture f;f.begin();f.trial();f.change_on_final=true;check(f.client.confirm(1,1)==R::refused&&f.commits==0,"late link change refuses commit");check(f.client.cancel(1,1)==R::canceled,"late link cleanup");}
+    {Fixture f;f.begin();f.trial();f.lose_trial_on_final=true;
+     check(f.client.confirm(1,1)==R::refused&&f.commits==0&&f.client.cancel(1,1)==R::canceled,
+           "late loss of exact trial refuses write and allows cleanup");}
+    {Fixture f;f.begin();f.trial();f.change_on_commit=true;
+     check(f.client.confirm(1,1)==R::unknown&&f.record==WifiProfileRecord{2,20}&&
+           f.commits==1&&f.aborts==0&&!f.staged&&f.client.poll(1)==R::unknown&&
+           f.client.start({2,2,30,5},1)==R::unknown,
+           "confirmed profile with changed post-commit link locks without rollback or retry");}
     WifiSetupClient missing({});check(missing.poll(0)==R::refused&&missing.start({},0)==R::refused&&missing.confirm(1,0)==R::refused&&missing.cancel(1,0)==R::refused,"absent port");
 }
 static_assert(!std::is_copy_constructible_v<WifiSetupOwner>);
