@@ -4,16 +4,22 @@ namespace thm::qualification {
 using namespace candidate;
 namespace {
 struct Busy {bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
-bool matches(BootConfirmationSample const& sample,BootValidation expected,Tick began,Tick now) noexcept {
+bool matches(BootConfirmationSample const& sample,BootValidation expected,Tick began,Tick now,bool permit_pending=false) noexcept {
     const auto record=decode_selection_record(sample.record);
     auto const& v=sample.view;
-    if(!record||!record->completed||!v.journal_completed||!v.running||!v.observed_at||!v.completed_at||
+    if(!record||(!record->completed&&!permit_pending)||record->completed!=v.journal_completed||!v.running||!v.observed_at||!v.completed_at||
        v.sdk_validation!=expected||*v.observed_at<began||*v.completed_at<*v.observed_at||*v.completed_at>now)
         return false;
     auto const& r=record->receipt.request;
     return v.running->generation>r.rollback.generation&&v.running->slot==r.image.target&&
         v.running->digest==r.image.digest&&v.phase==(expected==BootValidation::pending?
             OtaRecoveryPhase::candidate_pending:OtaRecoveryPhase::candidate_confirmed);
+}
+// Incomplete original journal remains incomplete even after a boot verdict.
+template<class Authority>
+bool incomplete_allowed(Authority const& a,BootConfirmationSample const& s,Tick tick) noexcept {
+    const auto record=decode_selection_record(s.record);
+    return record&&(record->completed||(a.pending_reconciliation&&a.pending_reconciliation(a.context,s,tick)));
 }
 }
 BootConfirmationResult BootConfirmationOwner::confirm(BootConfirmationAuthority authority,Tick duration,bool approval) noexcept {
@@ -32,8 +38,8 @@ BootConfirmationResult BootConfirmationOwner::confirm(BootConfirmationAuthority 
     const auto began=*floor;
     const auto before=backend_.sample(backend_.context,*deadline);
     auto tick=now();
-    if(!before||!tick||!matches(*before,BootValidation::pending,began,*tick)||
-       !authority.check(authority.context,*before,*tick))return R::refused;
+    if(!before||!tick||!matches(*before,BootValidation::pending,began,*tick,true)||
+       !authority.check(authority.context,*before,*tick)||!incomplete_allowed(authority,*before,*tick))return R::refused;
     const auto admitted=now();
     if(!admitted)return R::refused;
     // Mutation attempted: missing or contradictory evidence is unknown.
@@ -43,9 +49,9 @@ BootConfirmationResult BootConfirmationOwner::confirm(BootConfirmationAuthority 
     if(!after_start)return R::unknown;
     const auto after=backend_.sample(backend_.context,*deadline);
     tick=now();
-    if(!after||!tick||!matches(*after,BootValidation::confirmed,*after_start,*tick)||
+    if(!after||!tick||!matches(*after,BootValidation::confirmed,*after_start,*tick,true)||
        after->record!=before->record||after->view.running!=before->view.running||
-       !authority.check(authority.context,*after,*tick)||!now())return R::unknown;
+       !authority.check(authority.context,*after,*tick)||!incomplete_allowed(authority,*after,*tick)||!now())return R::unknown;
     return R::confirmed;
 }
 // The backend is responsible for actual predecessor signature, bytes,
@@ -54,7 +60,7 @@ namespace {
 bool rollback_matches(BootRollbackSample const& sample,BootValidation expected,Tick began,Tick now) noexcept {
     const auto record=decode_selection_record(sample.current.record);
     auto const& v=sample.current.view;
-    if(!record||!record->completed||!v.journal_completed||!v.running||
+    if(!record||record->completed!=v.journal_completed||!v.running||
        !v.observed_at||!v.completed_at||v.phase!=OtaRecoveryPhase::candidate_rejected||
        v.sdk_validation!=expected||*v.observed_at<began||*v.completed_at<*v.observed_at||*v.completed_at>now)return false;
     auto const& r=record->receipt.request;
@@ -83,7 +89,7 @@ BootRollbackResult BootConfirmationOwner::reject(BootRollbackAuthority authority
     const auto before=rollback_.sample(rollback_.context,*deadline);
     auto tick=now();
     if(!before||!tick||!rollback_matches(*before,BootValidation::pending,began,*tick)||
-       !authority.check(authority.context,*before,*tick))return R::refused;
+       !authority.check(authority.context,*before,*tick)||!incomplete_allowed(authority,before->current,*tick))return R::refused;
     const auto admitted=now();
     if(!admitted)return R::refused;
     // Health admission may take time. Revalidate the actual signed current
@@ -92,9 +98,11 @@ BootRollbackResult BootConfirmationOwner::reject(BootRollbackAuthority authority
     tick=now();
     if(!fresh||!tick||!rollback_matches(*fresh,BootValidation::pending,*admitted,*tick)||
        fresh->current.record!=before->current.record||fresh->current.view.running!=before->current.view.running||
-       encode_installed_manifest(fresh->predecessor)!=encode_installed_manifest(before->predecessor))
-        return R::refused;
-    if(!rollback_.mark_invalid(rollback_.context,*fresh,*tick,*deadline))return R::unknown;
+       encode_installed_manifest(fresh->predecessor)!=encode_installed_manifest(before->predecessor)||
+       !incomplete_allowed(authority,fresh->current,*tick))return R::refused;
+    const auto final_admission=now();
+    if(!final_admission)return R::refused;
+    if(!rollback_.mark_invalid(rollback_.context,*fresh,*final_admission,*deadline))return R::unknown;
     const auto after_start=now();
     if(!after_start)return R::unknown;
     const auto after=rollback_.sample(rollback_.context,*deadline);
@@ -102,7 +110,7 @@ BootRollbackResult BootConfirmationOwner::reject(BootRollbackAuthority authority
     if(!after||!tick||!rollback_matches(*after,BootValidation::rejected,*after_start,*tick)||
        after->current.record!=before->current.record||after->current.view.running!=before->current.view.running||
        encode_installed_manifest(after->predecessor)!=encode_installed_manifest(before->predecessor)||
-       !authority.check(authority.context,*after,*tick)||!now())return R::unknown;
+       !authority.check(authority.context,*after,*tick)||!incomplete_allowed(authority,after->current,*tick)||!now())return R::unknown;
     return R::predecessor_selected;
 }
 namespace {
@@ -204,7 +212,7 @@ bool SdkBootConfirmation::mark_valid(BootConfirmationSample const& sample,Tick n
     if(!start||*start<not_before||*start>=deadline||journal_.historical(true)!=sample.record||
        !sample.view.running||!sample.view.completed_at||*sample.view.completed_at>not_before)return false;
     const auto record=decode_selection_record(sample.record);
-    if(!record||!record->completed)return false;
+    if(!record||!matches(sample,BootValidation::pending,0,not_before,true))return false;
     NvsInstalledManifest installed;
     if(!installed.open_existing(true))return false;
     const auto source=installed.source();
@@ -233,7 +241,7 @@ std::optional<BootRollbackSample> SdkBootConfirmation::rollback_sample(Tick dead
     if(!current||current->view.phase!=OtaRecoveryPhase::candidate_rejected||!current->view.completed_at||
        !current->view.sdk_validation)return {};
     const auto record=decode_selection_record(current->record);
-    if(!record||!record->completed)return {};
+    if(!record||record->completed!=current->view.journal_completed)return {};
     auto const& r=record->receipt.request;
     const bool rejected=current->view.sdk_validation==BootValidation::rejected;
     if(!rejected&&current->view.sdk_validation!=BootValidation::pending)return {};
@@ -283,7 +291,7 @@ bool SdkBootConfirmation::mark_invalid(BootRollbackSample const& s,Tick not_befo
     if(!start||*start<not_before||*start>=deadline||!s.current.view.completed_at||
        *s.current.view.completed_at>not_before||journal_.historical(true)!=s.current.record)return false;
     const auto record=decode_selection_record(s.current.record);
-    if(!record||!record->completed)return false;
+    if(!record||!rollback_matches(s,BootValidation::pending,0,not_before))return false;
     auto const& r=record->receipt.request;
     NvsInstalledManifest installed;
     if(!installed.open_existing(true))return false;

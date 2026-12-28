@@ -29,5 +29,10 @@
     "finding": "Journal captured only the old record, not the exact admitted update request; prepare could substitute another compatible request or bypass admission on idle. Prepare/complete readback used only the writable handle.",
     "correction": "Bind the full admitted request, mandate admission, fail terminally on drift at pre-erase/finalization/manifest boundaries, compare exact captured base and reopen read-only after replacement. No per-chunk NVS reads.",
     "tests": "Five focused additions for missing admission, changed intent, changed digest, pre-flash base drift and post-close persistence drift; existing native/target CI only."
+  },
+  "boot_verdict_review": {
+    "input_commit": "6a4e00e193240e3a0697781b96310a03ad132ce3",
+    "finding": "Incomplete journal could be retired only after confirmed candidate or proven predecessor, but existing boot verdict owner refused every incomplete record even with actual new pending candidate boot.",
+    "correction": "Explicit separate pending admission in existing confirm/reject flow without rewriting selection history, journal consistency and exact new candidate identity, repeat pending approval before/after mutation and after rollback revalidation, existing health and signed readback checks. Preserve terminal states 5/6, exact stage binding and Rev480 archive. Eight focused regression scenarios. Exact CI pending."
   }
 }

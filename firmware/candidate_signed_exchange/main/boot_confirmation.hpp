@@ -21,6 +21,8 @@ struct BootConfirmationAuthority {
     // thermal/network/flash quiescence and deployed no-eFuse-write policy.
     // Signature or SDK state alone is insufficient. Check before and after.
     bool (*check)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
+    // Separate incomplete-transaction admission; never changes history.
+    bool (*pending_reconciliation)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
 };
 // Rejection is not reboot or proof that the predecessor has run.
 // Separate authority attests failed health and predecessor compatibility.
@@ -37,6 +39,7 @@ struct BootRollbackBackend {
 struct BootRollbackAuthority {
     void* context{};
     bool (*check)(void*,BootRollbackSample const&,candidate::Tick) noexcept{};
+    bool (*pending_reconciliation)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
 };
 // Separate authority attests durable archival of the exact record and
 // qualified current health/config/quiescence. Rollback additionally

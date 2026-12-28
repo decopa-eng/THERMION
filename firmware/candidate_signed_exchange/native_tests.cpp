@@ -3675,12 +3675,14 @@ void manifest_writer_tests(){
         const auto pending_view=reconcile_ota_record(*record,policy,next,measured,boot,2,5);
         auto confirmed_view=pending_view;confirmed_view.phase=P::candidate_confirmed;
         confirmed_view.sdk_validation=BootValidation::confirmed;
-        for(unsigned kind=0;kind<12;++kind){
+        for(unsigned kind=0;kind<16;++kind){
             struct ConfirmationFixture {
                 BootConfirmationSample before,after;
                 unsigned kind{},samples{},marks{},checks{};
                 Tick now{1};
             } x{{*record,pending_view},{*record,confirmed_view},kind};
+            if(kind>=12){x.before.record=x.after.record=*selection_record(receipt,false);
+                x.before.view.journal_completed=x.after.view.journal_completed=false;}
             x.before.view.completed_at=1;
             x.after.view.observed_at=2;x.after.view.completed_at=2;
             if(kind==1)x.before.view.sdk_validation=BootValidation::confirmed;
@@ -3701,18 +3703,22 @@ void manifest_writer_tests(){
                     return f.kind!=5;
                 },
                 [](void* p) noexcept -> std::optional<Tick>{return static_cast<ConfirmationFixture*>(p)->now;}});
-            const BootConfirmationAuthority grant{&x,[](void* p,BootConfirmationSample const&,Tick) noexcept{
+            BootConfirmationAuthority grant{&x,[](void* p,BootConfirmationSample const&,Tick) noexcept{
                 auto& f=*static_cast<ConfirmationFixture*>(p);++f.checks;
                 if(f.kind==4)f.now=11;
                 if(f.kind==11)f.now=0;
                 return f.kind!=10&&(f.kind!=9||f.checks==1);
             }};
+            if(kind==12||kind==14||kind==15)grant.pending_reconciliation=[](void* p,BootConfirmationSample const& s,Tick) noexcept{
+                auto& f=*static_cast<ConfirmationFixture*>(p);
+                return f.kind!=14&&(f.kind!=15||s.view.phase==P::candidate_pending);
+            };
             check(owner.confirm(grant,10,false)==BootConfirmationResult::refused&&!x.samples&&!x.marks,
                   "unapproved boot confirmation is inert");
             const auto result=owner.confirm(grant,10,true);
-            const auto expected=kind==0?BootConfirmationResult::confirmed:
-                (kind<5||kind>=10)?BootConfirmationResult::refused:BootConfirmationResult::unknown;
-            check(result==expected&&x.marks==((kind==0||(kind>=5&&kind<10))?1U:0U)&&
+            const auto expected=(kind==0||kind==12)?BootConfirmationResult::confirmed:
+                (kind<5||(kind>=10&&kind!=15))?BootConfirmationResult::refused:BootConfirmationResult::unknown;
+            check(result==expected&&x.marks==((kind==0||(kind>=5&&kind<10)||kind==12||kind==15)?1U:0U)&&
                   owner.confirm(grant,10,true)==BootConfirmationResult::refused,
                   "exact pending boot, health admission, readback and one-shot confirmation");
         }
@@ -3840,12 +3846,14 @@ void manifest_writer_tests(){
             manifest_nvs_test_store=nullptr;
         }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
-        for(unsigned kind=0;kind<15;++kind){
+        for(unsigned kind=0;kind<19;++kind){
             struct RollbackFixture {
                 BootRollbackSample before,after;
                 unsigned kind{},samples{},marks{},checks{},confirmation_calls{};
                 Tick now{1};
             } x{{{*record,rejected_view},prior},{{*record,rejected_view},prior},kind};
+            if(kind>=15){x.before.current.record=x.after.current.record=*selection_record(receipt,false);
+                x.before.current.view.journal_completed=x.after.current.view.journal_completed=false;}
             x.before.current.view.completed_at=1;
             x.after.current.view.observed_at=2;x.after.current.view.completed_at=2;
             x.after.current.view.sdk_validation=BootValidation::rejected;
@@ -3879,17 +3887,21 @@ void manifest_writer_tests(){
                     if(f.now<floor||f.now>=deadline)return false;
                     f.now=2;return f.kind!=5;
                 }});
-            const BootRollbackAuthority grant{&x,[](void* p,BootRollbackSample const&,Tick) noexcept{
+            BootRollbackAuthority grant{&x,[](void* p,BootRollbackSample const&,Tick) noexcept{
                 auto& f=*static_cast<RollbackFixture*>(p);++f.checks;
                 if(f.kind==4)f.now=11;
                 return f.kind!=13&&(f.kind!=9||f.checks==1);
             }};
+            if(kind==15||kind==17||kind==18)grant.pending_reconciliation=[](void* p,BootConfirmationSample const& s,Tick) noexcept{
+                auto& f=*static_cast<RollbackFixture*>(p);
+                return (f.kind!=17||f.samples==1)&&(f.kind!=18||s.view.sdk_validation==BootValidation::pending);
+            };
             check(owner.reject(grant,10,false)==BootRollbackResult::refused&&!x.samples&&!x.marks,
                   "unapproved rollback is inert");
             const auto result=owner.reject(grant,10,true);
-            check(result==(kind==0?BootRollbackResult::predecessor_selected:
-                          (kind<5||(kind>=10&&kind<14))?BootRollbackResult::refused:BootRollbackResult::unknown)&&
-                  x.marks==((kind==0||(kind>=5&&kind<10)||kind==14)?1U:0U)&&
+            check(result==((kind==0||kind==15)?BootRollbackResult::predecessor_selected:
+                          (kind<5||(kind>=10&&kind<14)||kind==16||kind==17)?BootRollbackResult::refused:BootRollbackResult::unknown)&&
+                  x.marks==((kind==0||(kind>=5&&kind<10)||kind==14||kind==15||kind==18)?1U:0U)&&
                   owner.reject(grant,10,true)==BootRollbackResult::refused&&
                   owner.confirm({&x,[](void*,BootConfirmationSample const&,Tick) noexcept{return true;}},10,true)==
                       BootConfirmationResult::refused&&!x.confirmation_calls,
