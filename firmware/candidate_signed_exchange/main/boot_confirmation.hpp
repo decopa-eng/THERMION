@@ -1,0 +1,48 @@
+#pragma once
+#include "nvs_ota_selection_journal.hpp"
+namespace thm::qualification {
+enum class BootConfirmationResult : std::uint8_t { refused,confirmed,unknown };
+struct BootConfirmationSample {
+    OtaSelectionJournalBytes record{};
+    OtaRecoveryView view{};
+};
+// Fresh independently verified current-boot samples. Serialized exclusive
+// owner throughout; historical tickets and timestamps are not live authority.
+struct BootConfirmationBackend {
+    void* context{};
+    std::optional<BootConfirmationSample> (*sample)(void*,candidate::Tick deadline) noexcept{};
+    bool (*mark_valid)(void*,BootConfirmationSample const&,candidate::Tick deadline) noexcept{};
+    std::optional<candidate::Tick> (*clock)(void*) noexcept{};
+};
+struct BootConfirmationAuthority {
+    void* context{};
+    // Independent qualified health, exact current boot, config compatibility,
+    // thermal/network/flash quiescence and deployed no-eFuse-write policy.
+    // Signature or SDK state alone is insufficient. Check before and after.
+    bool (*check)(void*,BootConfirmationSample const&,candidate::Tick) noexcept{};
+};
+class BootConfirmationOwner final {
+    const BootConfirmationBackend backend_;
+    bool attempted_{},busy_{};
+public:
+    explicit BootConfirmationOwner(BootConfirmationBackend backend) noexcept:backend_(backend){}
+    BootConfirmationOwner(BootConfirmationOwner const&)=delete;
+    BootConfirmationOwner& operator=(BootConfirmationOwner const&)=delete;
+    [[nodiscard]] BootConfirmationResult confirm(BootConfirmationAuthority,candidate::Tick duration,bool local_approval) noexcept;
+};
+#ifdef ESP_PLATFORM
+class SdkBootConfirmation final {
+    NvsOtaSelectionJournal& journal_;
+    SdkBootObserver& observer_;
+    const candidate::ImageTrustPolicy policy_;
+    BootConfirmationOwner owner_;
+    [[nodiscard]] std::optional<BootConfirmationSample> sample(candidate::Tick deadline) noexcept;
+    [[nodiscard]] bool mark_valid(BootConfirmationSample const&,candidate::Tick deadline) noexcept;
+public:
+    SdkBootConfirmation(NvsOtaSelectionJournal&,SdkBootObserver&,candidate::ImageTrustPolicy) noexcept;
+    SdkBootConfirmation(SdkBootConfirmation const&)=delete;
+    SdkBootConfirmation& operator=(SdkBootConfirmation const&)=delete;
+    [[nodiscard]] BootConfirmationResult confirm(BootConfirmationAuthority,candidate::Tick duration,bool local_approval) noexcept;
+};
+#endif
+}

@@ -67,6 +67,8 @@ struct OtaRecoveryView {
     // selector succeeded or that a candidate ever booted.
     bool journal_completed{};
     std::optional<candidate::BootIdentity> running{};
+    std::optional<candidate::BootValidation> sdk_validation{};
+    std::optional<candidate::Tick> observed_at{},completed_at{};
 };
 // Boot evidence must come from independently qualified current-boot
 // observation and exact partition readback, not the journal. This pure
@@ -100,7 +102,7 @@ struct OtaRecoveryView {
         measured.sdk_validation!=BootValidation::rejected)||
        (boot.validation!=BootValidation::pending&&boot.validation!=BootValidation::confirmed&&
         boot.validation!=BootValidation::rejected))return {};
-    const auto view=[&](P phase) noexcept {return OtaRecoveryView{phase,record->completed,boot.running};};
+    const auto view=[&](P phase) noexcept {return OtaRecoveryView{phase,record->completed,boot.running,measured.sdk_validation,boot.observed_at,{}};};
     const bool predecessor=boot.running.slot==r.rollback.slot&&boot.running.digest==r.rollback.digest;
     const bool candidate_running=boot.running.slot==r.image.target&&boot.running.digest==r.image.digest;
     if(predecessor&&boot.validation==BootValidation::confirmed&&measured.sdk_validation==BootValidation::confirmed){

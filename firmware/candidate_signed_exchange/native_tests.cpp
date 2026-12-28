@@ -23,6 +23,7 @@
 #include "signed_boot_attestation.hpp"
 #include "nvs_installed_manifest.hpp"
 #include "nvs_ota_selection_journal.hpp"
+#include "boot_confirmation.hpp"
 #include "nvs_boot_runtime.hpp"
 #include <arpa/inet.h>
 #include <fcntl.h>
@@ -3662,6 +3663,48 @@ void manifest_writer_tests(){
         auto boot=BootEvidence{{3,BootSlot::b,r.image.digest},1,BootValidation::pending,BootSecurity::verified,false};
         const auto phase=[&]() noexcept {return reconcile_ota_record(*record,policy,next,measured,boot,2,5).phase;};
         check(phase()==P::candidate_pending,"new boot uses new epoch, not old selection deadline");
+        // Synthetic SDK and health doubles; no actual device permission.
+        const auto pending_view=reconcile_ota_record(*record,policy,next,measured,boot,2,5);
+        auto confirmed_view=pending_view;confirmed_view.phase=P::candidate_confirmed;
+        confirmed_view.sdk_validation=BootValidation::confirmed;
+        for(unsigned kind=0;kind<10;++kind){
+            struct ConfirmationFixture {
+                BootConfirmationSample before,after;
+                unsigned kind{},samples{},marks{},checks{};
+                Tick now{1};
+            } x{{*record,pending_view},{*record,confirmed_view},kind};
+            x.before.view.completed_at=1;
+            x.after.view.observed_at=2;x.after.view.completed_at=2;
+            if(kind==1)x.before.view.sdk_validation=BootValidation::confirmed;
+            if(kind==2)x.before.record=*selection_record(receipt,false);
+            if(kind==3)x.before.view.observed_at=0;
+            if(kind==6)++x.after.view.running->generation;
+            if(kind==7)x.after.record[4]=1;
+            if(kind==8)x.after.view.phase=P::candidate_pending;
+            BootConfirmationOwner owner({&x,
+                [](void* p,Tick) noexcept -> std::optional<BootConfirmationSample>{
+                    auto& f=*static_cast<ConfirmationFixture*>(p);++f.samples;
+                    return f.samples==1?f.before:f.after;
+                },
+                [](void* p,BootConfirmationSample const&,Tick) noexcept{
+                    auto& f=*static_cast<ConfirmationFixture*>(p);++f.marks;f.now=2;
+                    return f.kind!=5;
+                },
+                [](void* p) noexcept -> std::optional<Tick>{return static_cast<ConfirmationFixture*>(p)->now;}});
+            const BootConfirmationAuthority grant{&x,[](void* p,BootConfirmationSample const&,Tick) noexcept{
+                auto& f=*static_cast<ConfirmationFixture*>(p);++f.checks;
+                if(f.kind==4)f.now=11;
+                return f.kind!=9||f.checks==1;
+            }};
+            check(owner.confirm(grant,10,false)==BootConfirmationResult::refused&&!x.samples&&!x.marks,
+                  "unapproved boot confirmation is inert");
+            const auto result=owner.confirm(grant,10,true);
+            const auto expected=kind==0?BootConfirmationResult::confirmed:
+                kind<5?BootConfirmationResult::refused:BootConfirmationResult::unknown;
+            check(result==expected&&x.marks==((kind==0||kind>=5)?1U:0U)&&
+                  owner.confirm(grant,10,true)==BootConfirmationResult::refused,
+                  "exact pending boot, health admission, readback and one-shot confirmation");
+        }
         boot.validation=BootValidation::confirmed;boot.rollback_eligible=true;
         check(phase()==P::unavailable,"SDK pending cannot establish confirmed candidate");
         measured.sdk_validation=BootValidation::confirmed;

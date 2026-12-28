@@ -250,3 +250,5 @@ Rev473: one-shot selection transaction consumes private verified staging receipt
 Rev474: actual SDK selection under separate exclusive authority, provisioned exact idle/pending/completed NVS journal, original signed bytes and persisted manifest revalidated, selected slot readback. No auto-reboot, reset or physical operation. Exact CI pending.
 
 Rev475: read-only historical OTA journal and signed manifest reconciliation against fresh actual SDK boot observation. Old ticks and tickets never replayed, predecessor running is not proven rollback, no automatic boot verdict, journal clear or reboot. Exact CI pending.
+
+Rev476: explicit one-shot SDK mark-valid under completed journal, fresh verified pending identity, independent health/config/quiescence and no-eFuse-write authority, exact same-boot readback. Journal retained; no rollback/reboot/physical execution. Exact CI pending.

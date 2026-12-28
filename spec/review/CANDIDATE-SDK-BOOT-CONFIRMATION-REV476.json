@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "revision": 476,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "input_commit": "3eae185cb6bdf10f15bdef93fdcb84bb8da8cd2c",
+  "task": "INT-344-B",
+  "change": "One-shot SDK boot confirmation using exact completed historical journal, fresh signed pending candidate and current boot generation, independent health/config/quiescence approval, bounded monotonic deadline, actual SDK pending state and selected running slot immediately before mark-valid, same boot identity and exact journal confirmed readback afterward. Deny rollback-disabled or antirollback-enabled build, never advance eFuse. Unknown after mutation never retried, journal retained. Target denied fixture only.",
+  "previous_ci": {
+    "commit": "3eae185cb6bdf10f15bdef93fdcb84bb8da8cd2c",
+    "run_id": 52233283614,
+    "jobs": [
+      {
+        "id": 161525769058,
+        "name": "isolated-link",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161525769247,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 161525769333,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "first_party_units": 80,
+    "elf_sha256": "d79def8c77ec3673e56bd12dd1439a22e4631d3a71a4bbc094a9f726ef6090f1"
+  },
+  "tests": "Existing signed recovery fixture with ten targeted confirmation scenarios. Native profiles and exact target link only.",
+  "references": [
+    "https://github.com/espressif/esp-idf/blob/v6.1.1/components/app_update/esp_ota_ops.c",
+    "https://github.com/espressif/esp-idf/blob/v6.1.1/components/app_update/include/esp_ota_ops.h"
+  ],
+  "limitations": [
+    "Actual health, trusted boot generation, deployed rollback and no-eFuse-write compatibility, exclusive thermal/flash owner mandatory. No device operations. SDK rejection/rollback and qualified journal retirement remain open. No physical/product acceptance; exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
