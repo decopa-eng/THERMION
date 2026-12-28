@@ -4,6 +4,7 @@
 #include "thm/prusalink_observation.hpp"
 #include "thm/snapmaker_status_observation.hpp"
 #include <variant>
+#include "printer_http_exchange.hpp"
 namespace thm::qualification {
 // One selected read-only provider per application lifetime. In-place
 // variant storage: no simultaneous provider objects, heap or fallback.
@@ -12,6 +13,9 @@ namespace thm::qualification {
 class CandidatePrinter final {
     std::variant<std::monostate,candidate::BambuReportOwner,candidate::MoonrakerOwner,
         candidate::PrusaLinkOwner,candidate::SnapmakerStatusOwner> owner_{};
+    candidate::NetworkStatusPort network_{};
+    std::optional<PrinterHttpExchange> http_{};
+    candidate::NetworkTick http_deadline_{};
     bool closed_{};
 public:
     CandidatePrinter() noexcept=default;
@@ -26,6 +30,11 @@ public:
     [[nodiscard]] bool submit(candidate::SessionToken,std::span<std::uint8_t const>,
         candidate::NetworkTick duration) noexcept;
     [[nodiscard]] candidate::NativeAdvisory view() noexcept;
+    // Fresh one-operation session; only the fixed query of the selected
+    // HTTP provider. Transfer is nonblocking, local IPv4 qualification only.
+    [[nodiscard]] bool begin_http(OwnedStream&&,candidate::SessionToken,candidate::NetworkTick duration) noexcept;
+    [[nodiscard]] PrinterHttpProgress step_http() noexcept;
+    void cancel_http() noexcept;
     void close() noexcept;
 };
 }

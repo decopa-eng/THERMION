@@ -3246,6 +3246,69 @@ void application_wifi_setup_tests(){
               "no staging without a configured network observation provider");
     }
 }
+void application_printer_http_tests(){
+    using namespace thm::qualification;
+    using P=PrinterHttpProgress;
+    using Provider=pa::PrinterProvider;
+    for(const auto provider:{Provider::prusa,Provider::klipper}){
+        NetworkStatusOwner wifi(10000000);
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
+        const pa::AdvisoryConfig config{{provider,11,22},true,true,false,10000000,0,0};
+        const auto tick=platform_monotonic_tick();if(!tick)std::abort();
+        constexpr NetworkIdentity id{1,1};
+        check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config),"HTTP provider setup");
+        TcpPair pair;const int fd=pair.client;pair.client=-1;
+        OwnedStream incoming(fd);
+        constexpr SessionToken token{L::http,id,1,1};
+        check(app.begin_printer_http(std::move(incoming),token,1000000)&&!incoming.valid()&&
+              app.step_printer_http()==P::pending,"HTTP stream transferred, no synchronous read");
+        std::array<char,192> request{};
+        const auto len=recv(pair.server,request.data(),request.size(),MSG_DONTWAIT);
+        const auto path=provider==Provider::prusa?"GET /api/v1/status HTTP/1.1\r\n":"GET /printer/objects/query?webhooks=state&print_stats=state&virtual_sdcard=progress HTTP/1.1\r\n";
+        check(len>0&&std::string_view(request.data(),static_cast<std::size_t>(len)).starts_with(path)&&
+              app.step_printer_http()==P::pending,"exact fixed query; no reply remains pending");
+        const std::string_view body=provider==Provider::prusa?R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})":R"({"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.5}}}})";
+        const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
+            "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
+        if(send(pair.server,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||
+           shutdown(pair.server,SHUT_WR)!=0)std::abort();
+        auto result=P::pending;
+        for(unsigned i=0;i<100&&result==P::pending;++i){
+            result=app.step_printer_http();
+            if(result==P::pending)std::this_thread::yield();
+        }
+        const auto view=app.printer_view();
+        check(result==P::delivered&&closed_fd(fd)&&view.observation.progress_permille&&
+              view.observation.progress_permille->value==500&&
+              app.step_printer_http()==P::refused&&!app.thermal().heater.applied(),
+              "EOF validates and delivers exact one-shot passive report");
+    }
+    for(unsigned kind=0;kind<3;++kind){
+        NetworkStatusOwner wifi(10000000);
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
+        const pa::AdvisoryConfig config{{Provider::prusa,11,22},true,true,false,10000000,0,0};
+        const auto tick=platform_monotonic_tick();if(!tick)std::abort();
+        constexpr NetworkIdentity id{1,1};constexpr SessionToken token{L::http,id,1,1};
+        check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config),"failure fixture");
+        TcpPair pair;const int fd=pair.client;pair.client=-1;
+        OwnedStream stream(fd);
+        check(app.begin_printer_http(std::move(stream),token,1000000)&&app.step_printer_http()==P::pending,"pending HTTP fixture");
+        if(kind==0){
+            check(app.local_stop()==thm::LocalStopStatus::delivered_mock,"STOP during pending HTTP");
+        }else if(kind==1){
+            const auto now=platform_monotonic_tick();if(!now)std::abort();
+            check(wifi.submit({{2,1},1,*now,LinkPhase::addressed},now),"network changes during pending HTTP");
+        }else{
+            std::array<char,session_capacity+1> over{};over.fill('x');
+            if(send(pair.server,over.data(),over.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(over.size())||
+               shutdown(pair.server,SHUT_WR)!=0)std::abort();
+        }
+        auto result=app.step_printer_http();
+        for(unsigned i=0;i<100&&result==P::pending;++i){result=app.step_printer_http();std::this_thread::yield();}
+        check(result==P::refused&&closed_fd(fd)&&!app.printer_view().network,
+              "STOP, link change or overlength refuses and closes stream");
+    }
+}
 void application_printer_tests(){
     using namespace thm::qualification;
     using P=pa::PrinterProvider;using A=pa::PrinterActivity;
@@ -3351,6 +3414,6 @@ void application_printer_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

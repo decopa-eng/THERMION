@@ -128,6 +128,7 @@ thm::LocalStopStatus CandidateApplication::local_stop() noexcept {
 void CandidateApplication::stop_raw() noexcept {
     modes_.stop();
     service_.stop();
+    printer_.cancel_http();
     cycle_tick_.reset();
     thermal_={};
     // STOP precedes logging; absent time or diagnostic failure cannot block it.
@@ -196,6 +197,16 @@ bool CandidateApplication::begin_printer(NetworkIdentity id,std::uint64_t sessio
 bool CandidateApplication::submit_printer(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick duration) noexcept {
     if(busy_||closed_)return false;
     Busy busy(busy_);return network_allowed()&&printer_.submit(token,frame,duration);
+}
+bool CandidateApplication::begin_printer_http(OwnedStream&& stream,SessionToken token,NetworkTick duration) noexcept {
+    if(busy_||closed_)return false;
+    Busy busy(busy_);
+    return network_allowed()&&printer_.begin_http(static_cast<OwnedStream&&>(stream),token,duration);
+}
+PrinterHttpProgress CandidateApplication::step_printer_http() noexcept {
+    if(busy_||closed_)return PrinterHttpProgress::refused;
+    Busy busy(busy_);
+    return network_allowed()?printer_.step_http():PrinterHttpProgress::refused;
 }
 NativeAdvisory CandidateApplication::printer_view() noexcept {
     if(busy_||closed_)return {};

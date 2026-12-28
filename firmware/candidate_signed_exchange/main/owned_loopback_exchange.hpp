@@ -9,6 +9,7 @@ class OwnedStream final {
     friend class ChallengeTcp;
     friend class LoopbackConnector;
     friend class ChallengeListener;
+    friend class PrinterHttpExchange;
     int fd_{-1};
     void reset() noexcept;
 public:

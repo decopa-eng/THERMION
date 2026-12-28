@@ -55,6 +55,8 @@ using namespace thm::qualification;
        service.select_printer({}, {})||
        service.begin_printer({1,1},1,5)||
        service.submit_printer({TransportLane::http,{1,1},1,1},{},5)||
+       service.begin_printer_http(OwnedStream{}, {TransportLane::http,{1,1},1,1},5)||
+       service.step_printer_http()!=PrinterHttpProgress::refused||
        service.printer_view().network||service.inspect_update({},true))return 25;
     const auto preflight=service.maintenance_preflight({},true);
     if(preflight.image_verified||preflight.mode_ready||preflight.safety_clear||preflight.physical_backend_admitted)return 25;

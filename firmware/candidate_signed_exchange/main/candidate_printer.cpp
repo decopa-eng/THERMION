@@ -11,6 +11,7 @@ bool CandidatePrinter::select(NetworkStatusPort network,pa::AdvisoryConfig confi
     using P=pa::PrinterProvider;
     if(config.source.provider!=P::bambu&&!serial.empty())return false;
     if(config.source.provider!=P::snapmaker&&profile!=SnapmakerProfile::unconfirmed)return false;
+    network_=network;
     switch(config.source.provider){
     case P::bambu:
         if(serial.empty()||serial.size()>bambu_serial_limit)return false;
@@ -27,7 +28,7 @@ bool CandidatePrinter::select(NetworkStatusPort network,pa::AdvisoryConfig confi
     }
 }
 bool CandidatePrinter::begin(NetworkIdentity id,std::uint64_t session,NetworkTick duration) noexcept {
-    if(closed_)return false;
+    if(closed_||http_)return false;
     const auto now=platform_monotonic_tick();
     if(!now){close();return false;}
     const auto expiry=platform_deadline(now,duration);
@@ -37,7 +38,7 @@ bool CandidatePrinter::begin(NetworkIdentity id,std::uint64_t session,NetworkTic
     },owner_);
 }
 bool CandidatePrinter::submit(SessionToken token,std::span<std::uint8_t const> frame,NetworkTick duration) noexcept {
-    if(closed_)return false;
+    if(closed_||http_)return false;
     const auto now=platform_monotonic_tick();
     if(!now){close();return false;}
     const auto expiry=platform_deadline(now,duration);
@@ -69,8 +70,41 @@ NativeAdvisory CandidatePrinter::view() noexcept {
         else return owner.view(now);
     },owner_);
 }
+bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,NetworkTick duration) noexcept {
+    if(closed_||http_||token.lane!=TransportLane::http||token.operation!=1||
+       !duration||duration>1000000||!stream.valid())return false;
+    std::optional<ReadOnlyQuery> query;
+    if(std::holds_alternative<PrusaLinkOwner>(owner_))query=ReadOnlyQuery::prusalink_status;
+    if(std::holds_alternative<MoonrakerOwner>(owner_))query=ReadOnlyQuery::moonraker_status;
+    if(!query)return false;
+    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
+    if(!deadline||!begin(token.network,token.session,duration))return false;
+    http_.emplace(network_);http_deadline_=*deadline;
+    if(!http_->begin(static_cast<OwnedStream&&>(stream),*query,token,*deadline,now)){
+        close();return false;
+    }
+    return true;
+}
+PrinterHttpProgress CandidatePrinter::step_http() noexcept {
+    using P=PrinterHttpProgress;
+    if(closed_||!http_)return P::refused;
+    const auto progress=http_->step(platform_monotonic_tick());
+    if(progress==P::pending)return progress;
+    if(progress!=P::delivered){close();return P::refused;}
+    const auto now=platform_monotonic_tick();
+    auto payload=http_->take(now);
+    http_.reset();
+    if(!payload||!now||*now>=http_deadline_||
+       !submit(payload->token,{payload->bytes.data(),payload->size},http_deadline_-*now)){
+        close();return P::refused;
+    }
+    return P::delivered;
+}
+void CandidatePrinter::cancel_http() noexcept {
+    if(http_)close();
+}
 void CandidatePrinter::close() noexcept {
-    closed_=true;
+    http_.reset();closed_=true;
     owner_.emplace<std::monostate>();
 }
 }
