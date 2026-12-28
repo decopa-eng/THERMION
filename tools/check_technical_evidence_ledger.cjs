@@ -123,7 +123,13 @@ console.log("THERMION_OWNERSHIP_LEDGER "+JSON.stringify(selftest268(j("spec/revi
 function validate269(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const paths=["spec/review/TECHNICAL-EVIDENCE-REV268.json","tools/board_resource_model.hpp","tools/test_board_resource_model.cpp",".github/workflows/development-workflow.yml","spec/review/DECISIONS.json"];
- req(eq(Object.keys(v.source_blobs),paths),"Rev269 source inventory");for(const p of paths)req(read(p).sha===v.source_blobs[p],"Rev269 pin drift "+p);
+ const historicalWorkflow=".github/workflows/development-workflow.yml";
+ // Rev269 pinned the workflow that actually ran its host model. The
+ // current workflow may evolve (e.g. checkout depth for historical pins).
+ // All other current receipt/source validation and negative cases remain.
+ req(eq(Object.keys(v.source_blobs),paths),"Rev269 source inventory");
+ for(const p of paths)req((p===historicalWorkflow?
+  historicalBlob("87c8404cbce537197036afa05b238443a0397d8d",p):read(p).sha)===v.source_blobs[p],"Rev269 pin drift "+p);
  req(v.previous_ledger.path===paths[0]&&v.previous_ledger.blob_sha===read(paths[0]).sha,"Rev269 predecessor");
  const prior=JSON.parse(read(paths[0]).content),formal=JSON.parse(read(paths[4]).content),old=prior.remaining_requirements.filter(x=>x.id!==prior.assertion.id);
  const ids=["THM-NR-01-02","THM-NR-01-03"],ranges=[[[31,37],[45,50],[53,78]],[[38,50],[53,54],[59,60]]],commit="87c8404cbce537197036afa05b238443a0397d8d";
@@ -140,7 +146,7 @@ function validate269(v,read){
  req(eq(counts,v.counts),"Rev269 derived counts");return counts;
 }
 function selftest269(v,read){
- const counts=validate269(v,read),cases=[x=>x.rows.pop(),x=>x.rows.reverse(),x=>x.anchors.pop(),x=>x.anchors[0].tier="PRODUCT",x=>x.anchors[1].whole_objective_executed=true,x=>x.anchors[0].source_ranges[0].source_lines[0]="forged",x=>x.model_ci[1].passed=1393,x=>x.model_ci[1].job_id=0,x=>x.counts.remaining_without_direct_assertion=0,x=>x.source_blobs["tools/board_resource_model.hpp"]="bad",x=>x.rows[0].independent_acceptance=true,x=>x.physical_operation_authorized=true];
+ const counts=validate269(v,read),cases=[x=>x.rows.pop(),x=>x.rows.reverse(),x=>x.anchors.pop(),x=>x.anchors[0].tier="PRODUCT",x=>x.anchors[1].whole_objective_executed=true,x=>x.anchors[0].source_ranges[0].source_lines[0]="forged",x=>x.model_ci[1].passed=1393,x=>x.model_ci[1].job_id=0,x=>x.counts.remaining_without_direct_assertion=0,x=>x.source_blobs["tools/board_resource_model.hpp"]="bad",x=>x.source_blobs[".github/workflows/development-workflow.yml"]="bad",x=>x.rows[0].independent_acceptance=true,x=>x.physical_operation_authorized=true];
  let rejected=0;for(const mutate of cases){const x=JSON.parse(JSON.stringify(v));mutate(x);let fail=false;try{validate269(x,read)}catch{fail=true}if(!fail)throw Error("Rev269 negative accepted "+rejected);++rejected;}return {...counts,negative_cases_rejected:rejected};
 }
 console.log("THERMION_BOARD_EVIDENCE_LEDGER "+JSON.stringify(selftest269(j("spec/review/TECHNICAL-EVIDENCE-REV269.json"),read)));
