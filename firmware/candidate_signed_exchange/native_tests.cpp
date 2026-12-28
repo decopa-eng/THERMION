@@ -5301,27 +5301,57 @@ void application_wifi_setup_tests(){
         check(display.enabled&&display.wifi==WifiConnectionState::admitted&&
               f.network_reads==reads+1&&!prefs.writes,
               "live dashboard samples exact committed identity without storage mutation");
+        check(!display.printer.provider&&!display.printer.activity&&!display.printer.progress_permille&&
+              app.select_printer(ports.network,config)&&app.begin_printer({2,1},1,5000000),
+              "dashboard printer absent until explicit session");
+        display=app.local_dashboard();
+        check(display.printer.provider==pa::PrinterProvider::prusa&&!display.printer.activity&&
+              !display.printer.progress_permille,"session without report is not idle or zero");
+        auto report=[&](std::uint64_t op,std::string_view body){
+            const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
+                "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
+            return app.submit_printer({L::http,{2,1},1,op},
+                {reinterpret_cast<std::uint8_t const*>(frame.data()),frame.size()},1000000);
+        };
+        check(report(1,R"({"printer":{"state":"PRINTING"},"job":{"progress":0}})"),
+              "dashboard receives zero progress report");
+        display=app.local_dashboard();
+        check(display.printer.activity==pa::PrinterActivity::printing&&
+              display.printer.progress_permille==0,"known zero progress is distinct from unknown");
+        check(report(2,R"({"printer":{"state":"BUSY"}})"),"dashboard receives unknown report");
+        display=app.local_dashboard();
+        check(!display.printer.activity&&!display.printer.progress_permille,
+              "unknown report clears both previous fields");
+        check(report(3,R"({"printer":{"state":"PAUSED"},"job":{"progress":50}})"),
+              "dashboard receives paused report");
+        display=app.local_dashboard();
+        check(display.printer.activity==pa::PrinterActivity::paused&&display.printer.progress_permille==500&&
+              !display.history.heater_applied()&&!display.history.fan_rotation(),
+              "fresh advisory is display-only");
         check(app.update_preferences({1,{false,0},true}).status==thm::ConfigStatus::committed,
               "disable dashboard using existing preference transaction");
         const auto disabled_reads=f.network_reads;
         display=app.local_dashboard();
         check(!display.enabled&&display.wifi==WifiConnectionState::unavailable&&
-              f.network_reads==disabled_reads,"disabled dashboard does not query network");
+              !display.printer.provider&&!display.printer.activity&&!display.printer.progress_permille&&
+              f.network_reads==disabled_reads,"disabled dashboard hides printer and does not query network");
         check(app.update_preferences({2,{true,1},true}).status==thm::ConfigStatus::committed,
               "enable dashboard using existing preference transaction");
         TcpPair pair;const int fd=pair.client;pair.client=-1;
         OwnedStream pending(fd);
-        check(app.select_printer(ports.network,config)&&app.begin_printer({2,1},1,5000000)&&
-              app.begin_printer_http(std::move(pending),{L::http,{2,1},1,1},1000000)&&
+        check(app.begin_printer_http(std::move(pending),{L::http,{2,1},1,4},1000000)&&
               app.step_printer_http()==PrinterHttpProgress::pending,
               "dashboard pending printer stream fixture");
         f.network_missing=true;
-        check(app.local_dashboard().wifi==WifiConnectionState::retired&&app.wifi_setup_state()==R::committed&&
-              closed_fd(fd),
-              "first dashboard loss observation closes pending stream, retains durable commit");
+        display=app.local_dashboard();
+        check(display.wifi==WifiConnectionState::retired&&app.wifi_setup_state()==R::committed&&
+              !display.printer.provider&&!display.printer.activity&&!display.printer.progress_permille&&closed_fd(fd),
+              "first dashboard loss observation clears advisory and pending stream, retains durable commit");
         f.network_missing=false;
-        check(app.local_dashboard().wifi==WifiConnectionState::retired,
-              "dashboard never revives retired connection");
+        display=app.local_dashboard();
+        check(display.wifi==WifiConnectionState::retired&&!display.printer.provider&&
+              !display.printer.activity&&!display.printer.progress_permille,
+              "dashboard never revives retired connection or advisory");
         prefs.missing=true;
         check(!app.local_dashboard().enabled&&app.local_stop()==thm::LocalStopStatus::delivered_mock,
               "missing preferences hide dashboard without affecting STOP");
@@ -5345,7 +5375,7 @@ void application_wifi_setup_tests(){
               app.local_stop()==thm::LocalStopStatus::delivered_mock,
               "retired gate cannot revive, local STOP independent");
     }
-    for(bool export_observer:{false,true}){
+    for(unsigned observer=0;observer<3;++observer){
         Fixture f;auto ports=f.ports();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
         check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"root network observer fixture");
@@ -5357,11 +5387,13 @@ void application_wifi_setup_tests(){
         check(app.begin_printer_http(std::move(pending),{L::http,{2,1},1,1},1000000)&&
               app.step_printer_http()==PrinterHttpProgress::pending,"root observer pending socket");
         // A healthy direct observation must not consume the pending stream.
-        const bool healthy=export_observer?app.wifi_network_port().context!=nullptr:
+        const bool healthy=observer==2?!app.select_printer(ports.network,config):
+            observer==1?app.wifi_network_port().context!=nullptr:
             app.wifi_connection_state()==WifiConnectionState::admitted;
         check(healthy&&!closed_fd(fd),"healthy root observation preserves owned socket");
         f.id={3,1};
-        const bool retired=export_observer?!app.wifi_network_port().context:
+        const bool retired=observer==2?!app.select_printer(ports.network,config):
+            observer==1?!app.wifi_network_port().context:
             app.wifi_connection_state()==WifiConnectionState::retired;
         check(retired&&closed_fd(fd),"first root observation closes pending socket on identity replacement");
         f.id={2,1};

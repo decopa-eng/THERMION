@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "revision": 511,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "4e8394779d346004a42c80e457968a8e882f5dc2",
+  "previous_ci": {
+    "run_id": 52297569214,
+    "conclusion": "success",
+    "native_checks": 8602,
+    "first_party_units": 82,
+    "continuity_runs": [
+      52298227111,
+      52298227104,
+      52298227061,
+      52298227010
+    ]
+  },
+  "change": "Compose the existing selected printer owner's fresh passive advisory into the confirmed local dashboard preference: optional provider, activity, progress permille only. Unknown is not zero; no history reuse, remote timestamp, chamber or control grant. Reconcile Wi-Fi retirement observed during the nested printer view. Route matching root network-source admission checks through existing safe direct-observation helper to drain a pending printer socket on observed loss without destroying borrowed callbacks.",
+  "tests": "Extend existing configured Wi-Fi dashboard fixture: no report, known zero, unknown replacement, paused progress, display disabled without network reads, link retirement clearing fields and socket. Extend existing root observer loop to matching source-selection denial. Target entry default display checks. Exact existing native ON/OFF and isolated link CI only.",
+  "limitations": [
+    "Local typed display model only; no physical framebuffer, external printer authentication or real network transport.",
+    "An enabled dashboard may sample the existing passive printer owner in addition to Wi-Fi state; no new polling scheduler, allocation, or outbound query.",
+    "No physical runtime or product admission; no independent review."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

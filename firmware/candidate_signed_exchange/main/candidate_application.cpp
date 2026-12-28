@@ -105,7 +105,21 @@ CandidateLocalDisplay CandidateApplication::local_dashboard() noexcept {
     // History remains historical. Wi-Fi state is sampled separately at
     // the current time; missing history cannot masquerade as live data.
     const auto history=display_history_raw();
-    return {true,history,wifi_connection_raw()};
+    auto wifi=wifi_connection_raw();
+    CandidatePrinterDisplay printer{};
+    if(wifi==WifiConnectionState::admitted||wifi==WifiConnectionState::unconfigured){
+        const auto advisory=printer_.view();
+        // The second owner observation can itself be the first observer
+        // of link loss. Do not return an admitted Wi-Fi snapshot in that case.
+        if(wifi_network_retired_)wifi=WifiConnectionState::retired;
+        else if(advisory.network&&advisory.observation.identity){
+            printer.provider=advisory.observation.identity->source.provider;
+            if(advisory.observation.activity)printer.activity=advisory.observation.activity->value;
+            if(advisory.observation.progress_permille)
+                printer.progress_permille=advisory.observation.progress_permille->value;
+        }
+    }
+    return {true,history,wifi,printer};
 }
 thm::ConfigOutcome CandidateApplication::reload_preferences() noexcept {
     if(busy_||closed_)return {};
@@ -292,7 +306,7 @@ bool CandidateApplication::network_source_allowed(NetworkStatusPort network) noe
     const bool raw=network.context==wifi_network_.context&&network.read==wifi_network_.read;
     const bool exported=network.context==gated.context&&network.read==gated.read;
     if(!raw&&!exported)return false;
-    return confirmed_network(platform_monotonic_tick()).has_value();
+    return observe_confirmed_network().has_value();
 }
 NetworkStatusPort CandidateApplication::admitted_network(NetworkStatusPort network) noexcept {
     if(wifi_state_!=WifiSetupResult::committed)return network;

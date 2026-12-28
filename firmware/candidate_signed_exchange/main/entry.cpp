@@ -128,7 +128,8 @@ static_assert(!RawSdkRetirement<SdkBootConfirmation>);
     const auto display=service.local_display();
     const auto dashboard=service.local_dashboard();
     if(display.heater_applied()||display.fan_rotation()||dashboard.enabled||
-       dashboard.wifi!=WifiConnectionState::unavailable)return 25;
+       dashboard.wifi!=WifiConnectionState::unavailable||dashboard.printer.provider||
+       dashboard.printer.activity||dashboard.printer.progress_permille)return 25;
     if(service.begin_local_wifi_setup(1,1,2,5,{},{},false)!=WifiSetupResult::refused||
        service.begin_stored_wifi_restore(1,1,2,5,false)!=WifiSetupResult::refused||
        service.begin_selected_wifi_restore(1,5,false)!=WifiSetupResult::refused||

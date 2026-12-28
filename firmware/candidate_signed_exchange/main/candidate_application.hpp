@@ -81,11 +81,20 @@ enum class WifiRestoreRecordState : std::uint8_t {
     malformed_or_foreign, older_header_unverified, future_header_unverified,
     conflicting_header_unverified, matching_header_unverified
 };
+// Current, unauthenticated printer advisory for the local display only.
+// Missing fields are unknown, not idle or zero. No remote measurement
+// timestamp, credential, chamber reading or control authority is exported.
+struct CandidatePrinterDisplay {
+    std::optional<candidate::pa::PrinterProvider> provider{};
+    std::optional<candidate::pa::PrinterActivity> activity{};
+    std::optional<std::uint16_t> progress_permille{};
+};
 // Local display composition, not a device framebuffer or a control port.
 struct CandidateLocalDisplay {
     bool enabled{};
     thm::LocalDisplay history{};
     WifiConnectionState wifi{WifiConnectionState::unavailable};
+    CandidatePrinterDisplay printer{};
 };
 class CandidateApplication final {
     thm::MockSensor sensor_;
