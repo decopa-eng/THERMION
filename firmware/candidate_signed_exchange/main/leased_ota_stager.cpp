@@ -68,7 +68,13 @@ OtaStageResult LeasedOtaStager::stage(UpdateRequest const& request,SignedImageVi
     ImageDigest actual{};
     if(crypto_hash_sha256_final(&hash,actual.data())!=0||
        sodium_memcmp(actual.data(),request.image.digest.data(),actual.size())!=0||!allowed())return drain();
-    if(!backend_.persist_manifest(backend_.context,request,{image.manifest,image.signature})||!allowed())return drain();
+    const auto manifest=backend_.persist_manifest(backend_.context,request,{image.manifest,image.signature});
+    if(manifest!=ManifestCommit::committed){
+        const auto cleanup=drain();
+        // Quiescent cleanup is not a definitive persistent record result.
+        return manifest==ManifestCommit::refused?cleanup:R::unknown;
+    }
+    if(!allowed())return drain();
     if(owner_.complete(*ticket,true,tick)!=LeaseResult::released)return drain();
     const auto phase=owner_.status_port().current(tick).phase;
     const auto finished=now();

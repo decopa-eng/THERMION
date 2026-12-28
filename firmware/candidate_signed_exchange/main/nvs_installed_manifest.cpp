@@ -44,7 +44,8 @@ ManifestCommit NvsManifestWriter::commit(UpdateRequest const& r,InstalledManifes
     nvs_close(ro);
     if(!running.available||!running.bytes||!target.available)return R::refused;
     const auto prior=decode_installed_manifest(*running.bytes,r.rollback.slot);
-    if(!prior||prior->manifest.image.digest!=r.rollback.digest||!authentic(*prior,policy_))return R::refused;
+    if(!prior||prior->manifest.image.digest!=r.rollback.digest||
+       prior->manifest.rollback.generation>=r.rollback.generation||!authentic(*prior,policy_))return R::refused;
     // A stale or corrupt inactive manifest is not an authority; only its
     // exact observed bytes are used for the exclusive compare-before-write.
     nvs_handle_t rw{};

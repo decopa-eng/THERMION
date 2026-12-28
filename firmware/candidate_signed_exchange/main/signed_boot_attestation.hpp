@@ -9,6 +9,7 @@ struct InstalledManifest {
     candidate::SignedImageManifest manifest{};
     candidate::ImageSignature signature{};
 };
+enum class ManifestCommit : std::uint8_t { refused, committed, unknown };
 struct InstalledManifestSource {
     void* context{};
     std::optional<InstalledManifest> (*read)(void*,candidate::BootSlot) noexcept{};

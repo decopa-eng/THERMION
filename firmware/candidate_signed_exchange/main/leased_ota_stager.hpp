@@ -14,7 +14,7 @@ struct OtaStageBackend {
     bool (*read)(void*,std::size_t,std::span<std::uint8_t>) noexcept{};
     bool (*abort)(void*) noexcept{};
     // Called only after exact readback under the still-held lease.
-    bool (*persist_manifest)(void*,candidate::UpdateRequest const&,InstalledManifest const&) noexcept{};
+    ManifestCommit (*persist_manifest)(void*,candidate::UpdateRequest const&,InstalledManifest const&) noexcept{};
 };
 struct OtaStageAuthority {
     void* context{};

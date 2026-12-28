@@ -143,8 +143,10 @@ struct Fixture {
         [](void* p) noexcept{auto& b=*static_cast<Bytes*>(p);++b.aborts;return b.kind!=6;},
         [](void* p,c::UpdateRequest const& r,InstalledManifest const& m) noexcept{
             auto& b=*static_cast<Bytes*>(p);++b.manifests;
+            if(b.kind==9)return ManifestCommit::unknown;
             return b.kind!=8&&b.ends==1&&b.reads==1&&r.image==m.manifest.image&&
-                r.rollback==m.manifest.rollback&&m.signature==signature;
+                r.rollback==m.manifest.rollback&&m.signature==signature?
+                ManifestCommit::committed:ManifestCommit::refused;
         }
     },authority);
     if(kind==5)view.signature[0]^=1;
@@ -158,6 +160,9 @@ struct Fixture {
     }else if(kind==6){
         if(result!=OtaStageResult::unknown||bytes.aborts!=1||bytes.ends||
            lease.state()!=c::LeaseState::draining)return 26;
+    }else if(kind==9){
+        if(result!=OtaStageResult::unknown||bytes.manifests!=1||bytes.aborts!=1||
+           owner.observe(0).phase!=c::MaintenancePhase::drained_released)return 26;
     }else if(kind==7){
         if(result!=OtaStageResult::aborted||bytes.aborts!=1||bytes.ends||
            owner.observe(10).phase!=c::MaintenancePhase::drained_released)return 26;
@@ -169,7 +174,7 @@ struct Fixture {
     return stager.stage(f.request,view,true)==OtaStageResult::refused?0:26;
 }
 [[gnu::noinline]] int candidate_update_fixture() noexcept {
-    for(unsigned kind=0;kind<9;++kind)if(auto r=staging_case(kind);r)return r;
+    for(unsigned kind=0;kind<10;++kind)if(auto r=staging_case(kind);r)return r;
     if(auto r=rollback_case();r)return r;
     if(auto r=revoked_case(false);r)return r;
     return revoked_case(true);

@@ -12,8 +12,9 @@ SdkOtaStager::SdkOtaStager(ConfiguredUpdateOwner& owner,ImageTrustPolicy policy,
         [](void* p) noexcept{return static_cast<SdkOtaStager*>(p)->abort();},
         [](void* p,UpdateRequest const& r,InstalledManifest const& m) noexcept{
             auto& self=*static_cast<SdkOtaStager*>(p);
-            return !self.handle_&&self.request_&&*self.request_==r&&self.current_target()&&
-                self.manifest_writer_.commit(r,m)==ManifestCommit::committed;
+            if(self.handle_||!self.request_||*self.request_!=r||!self.current_target())
+                return ManifestCommit::refused;
+            return self.manifest_writer_.commit(r,m);
         }
     },{this,[](void* p,UpdateRequest const& r,FlashTicket t,Tick now) noexcept{
         const auto& source=static_cast<SdkOtaStager*>(p)->authority_;

@@ -49,7 +49,6 @@ using InstalledManifestBytes=std::array<std::uint8_t,186>;
 // verified the candidate's complete readback. This is not a selection port.
 // Existing namespace and matching signed running manifest required.
 // No restoration or retry after an uncertain write.
-enum class ManifestCommit : std::uint8_t { refused, committed, unknown };
 class NvsManifestWriter final {
     const candidate::ImageTrustPolicy policy_;
     bool attempted_{},busy_{};
