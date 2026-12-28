@@ -1,15 +1,19 @@
 #include "sdk_ota_stager.hpp"
 #ifdef ESP_PLATFORM
+#include "platform_clock.hpp"
 namespace thm::qualification {
 using namespace candidate;
 SdkOtaStager::SdkOtaStager(ConfiguredUpdateOwner& owner,ImageTrustPolicy policy,OtaLayoutPolicy layout,
-    OtaStageAuthority authority) noexcept:layout_(layout),stager_(owner,policy,{this,
+    OtaStageAuthority authority) noexcept:layout_(layout),authority_(authority),stager_(owner,policy,{this,
         [](void* p,UpdateRequest const& r) noexcept{return static_cast<SdkOtaStager*>(p)->begin(r);},
         [](void* p,std::span<std::uint8_t const> b) noexcept{return static_cast<SdkOtaStager*>(p)->write(b);},
         [](void* p) noexcept{return static_cast<SdkOtaStager*>(p)->finish();},
         [](void* p,std::size_t o,std::span<std::uint8_t> b) noexcept{return static_cast<SdkOtaStager*>(p)->read(o,b);},
         [](void* p) noexcept{return static_cast<SdkOtaStager*>(p)->abort();}
-    },authority){}
+    },{this,[](void* p,UpdateRequest const& r,FlashTicket t,Tick now) noexcept{
+        const auto& source=static_cast<SdkOtaStager*>(p)->authority_;
+        return source.context&&source.check&&source.check(source.context,r,t,now);
+    },[](void*) noexcept{return platform_monotonic_tick();}}){}
 bool SdkOtaStager::begin(UpdateRequest const& r) noexcept {
     if(target_||handle_||request_)return false;
     const auto* p=sdk_ota_staging_target(layout_,r);
@@ -48,7 +52,7 @@ OtaStageResult SdkOtaStager::stage(UpdateRequest const& r,SignedImageView image,
 #if !defined(CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE) || !CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE
     approval=false;
 #endif
-    return stager_.stage(r,image,approval);
+    return stager_.stage(r,image,approval&&authority_.context&&authority_.check);
 }
 }
 #endif

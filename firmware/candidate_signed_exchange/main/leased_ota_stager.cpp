@@ -64,7 +64,9 @@ OtaStageResult LeasedOtaStager::stage(UpdateRequest const& request,SignedImageVi
     if(crypto_hash_sha256_final(&hash,actual.data())!=0||
        sodium_memcmp(actual.data(),request.image.digest.data(),actual.size())!=0||!allowed())return drain();
     if(owner_.complete(*ticket,true,tick)!=LeaseResult::released)return drain();
-    return owner_.status_port().current(tick).phase==MaintenancePhase::lease_released?
+    const auto phase=owner_.status_port().current(tick).phase;
+    const auto finished=now();
+    return finished&&*finished<request.intent.expiry&&phase==MaintenancePhase::lease_released?
         R::staged_verified:R::unknown;
 }
 }

@@ -8,6 +8,7 @@ namespace thm::qualification {
 // unknown cleanup; destructor never retries a write or erases a slot.
 class SdkOtaStager final {
     const OtaLayoutPolicy layout_;
+    const OtaStageAuthority authority_;
     esp_partition_t const* target_{};
     std::optional<candidate::UpdateRequest> request_{};
     std::optional<esp_ota_handle_t> handle_{};
