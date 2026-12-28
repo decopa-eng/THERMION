@@ -90,6 +90,13 @@ def execute(binary, directory, mode):
             print(proc.stderr, end="", file=sys.stderr)
             if proc.returncode or "THERMION_TLS_RUNTIME_CASE "+mode+" flags=" not in proc.stdout:
                 raise RuntimeError("client failed: "+mode)
+            if mode in ("moon","revoked"):
+                expected_marker = ("THERMION_TLS_NVS_ROOT_ADVISORY PASS" if mode=="moon"
+                                   else "THERMION_TLS_NVS_POST_RESPONSE_REVOKE PASS")
+                for marker in ("THERMION_TLS_NVS_PROFILE_REOPEN PASS",
+                               "THERMION_TLS_NVS_DISABLED_REOPEN PASS", expected_marker):
+                    if marker not in proc.stdout:
+                        raise RuntimeError("missing SDK NVS evidence: "+marker)
         finally:
             thread.join(5)
         if thread.is_alive() or not state["accepted"] or state["data"]:

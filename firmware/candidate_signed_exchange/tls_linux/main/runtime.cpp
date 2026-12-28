@@ -1,5 +1,7 @@
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
+#include "nvs_printer_trust.hpp"
+#include "nvs_flash.h"
 #include "mbedtls/x509.h"
 #include "thm/http_response_reader.hpp"
 #include "thm/prusalink_observation.hpp"
@@ -16,8 +18,9 @@ using namespace thm::qualification;
 using namespace thm::candidate;
 constexpr NetworkIdentity identity{1,1};
 struct Witness {bool network{true},time{true};};
-// Explicit software-only Wi-Fi transaction witness. No radio, actual
-// NVS provisioning or physical authority. Root must still commit it.
+// Explicit software-only Wi-Fi transaction witness. No radio or
+// physical authority. Root must still commit it. Durable trust tests
+// separately seed the corresponding selected Wi-Fi record in test NVS.
 struct RootNetwork {
     WifiProfileRecord record{1,10};
     std::optional<WifiSetupRequest> staged{};
@@ -67,6 +70,65 @@ struct RootPreferences {
 [[noreturn]] void fail(char const* reason){
     std::fprintf(stderr,"THERMION_TLS_FAIL %s\n",reason);
     std::exit(1);
+}
+// The only synthetic security dependency of this storage fixture is
+// the independent anchor. It is intentionally not represented as hardware
+// rollback resistance. The NVS API and flash-emulated partition are real SDK.
+struct TestPrinterAnchor {
+    std::optional<CheckpointAnchor> value{};
+    CheckpointAnchorPort port() noexcept {
+        return {this,[](void* p) noexcept{return static_cast<TestPrinterAnchor*>(p)->value;},
+            [](void* p,CheckpointAnchor const& before,CheckpointAnchor const& after) noexcept {
+                auto& a=*static_cast<TestPrinterAnchor*>(p);
+                if(a.value!=before||before.generation==UINT64_MAX||after.generation!=before.generation+1)return false;
+                a.value=after;return true;
+            }};
+    }
+};
+constexpr PrinterTrustProfile empty_profile{17,0};
+void seed_nvs(char const* space,char const* key,std::span<std::uint8_t const> bytes){
+    // Test-only initialization of an otherwise empty flash-emulated partition.
+    // Never linked into the ESP32-C3 qualification or application.
+    nvs_handle_t h{};
+    if(nvs_open_from_partition("thm_local",space,NVS_READONLY,&h)==ESP_OK){
+        nvs_close(h);fail("unexpected preexisting fixture namespace");
+    }
+    if(nvs_open_from_partition("thm_local",space,NVS_READWRITE,&h)!=ESP_OK||!h)
+        fail("test NVS namespace");
+    const bool saved=nvs_set_blob(h,key,bytes.data(),bytes.size())==ESP_OK&&nvs_commit(h)==ESP_OK;
+    nvs_close(h);
+    if(!saved)fail("test NVS initial record");
+}
+void reopen_nvs(){
+    if(nvs_flash_deinit_partition("thm_local")!=ESP_OK||
+       nvs_flash_init_partition("thm_local")!=ESP_OK)fail("test NVS reopen");
+}
+void provision_nvs(TestPrinterAnchor& anchor,PrinterTrustProfile const& profile){
+    if(nvs_flash_init_partition("thm_local")!=ESP_OK)fail("test NVS init");
+    // Canonical selected Wi-Fi {generation 2, profile 20}; distinct
+    // from the radio witness, and independently encoded for readback.
+    constexpr std::array<std::uint8_t,20> wifi{'T','H','W','1',0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,20};
+    seed_nvs("wifi_profile","selected",wifi);
+    seed_nvs("printer_trust","profile",encode_printer_trust(empty_profile));
+    anchor.value=printer_trust_anchor(empty_profile);
+    if(!anchor.value||NvsPrinterTrustStore::load(17,anchor.port())!=empty_profile||
+       NvsWifiProfileBackend::read_existing()!=profile.wifi||
+       NvsPrinterTrustStore::replace(empty_profile,profile,anchor.port(),1000000,true)!=PrinterTrustCommit::committed)
+        fail("SDK NVS provision");
+    reopen_nvs();
+    if(NvsPrinterTrustStore::load(17,anchor.port())!=profile||
+       NvsWifiProfileBackend::read_existing()!=profile.wifi)fail("SDK NVS persisted profile");
+    std::printf("THERMION_TLS_NVS_PROFILE_REOPEN PASS\n");
+}
+void disable_nvs(TestPrinterAnchor& anchor,PrinterTrustProfile const& profile){
+    auto disabled=empty_profile;disabled.generation=profile.generation+1;
+    if(NvsPrinterTrustStore::replace(profile,disabled,anchor.port(),1000000,true)!=PrinterTrustCommit::committed)
+        fail("SDK NVS durable revoke");
+    reopen_nvs();
+    NvsPrinterTrustAuthority fresh(17,anchor.port());
+    if(NvsPrinterTrustStore::load(17,anchor.port())!=disabled||
+       fresh.issue({TransportLane::http,identity,1,1},1000000,true))fail("SDK NVS disabled reopen");
+    std::printf("THERMION_TLS_NVS_DISABLED_REOPEN PASS\n");
 }
 }
 extern "C" void app_main(){
@@ -129,7 +191,10 @@ extern "C" void app_main(){
         // on the isolated CI container; PrusaLink keeps the prior loopback.
         LanTlsEndpoint endpoint{};
         std::array<unsigned char,32> digest{};
-        LanTlsTrustOwner trust,cancel_trust;
+        LanTlsTrustOwner cancel_trust;
+        TestPrinterAnchor anchor;
+        PrinterTrustProfile profile{};
+        NvsPrinterTrustAuthority trust(17,anchor.port());
         if(moon){
             const auto* ip=std::getenv("THM_TLS_LAN_IP");
             in_addr numeric{};
@@ -140,10 +205,7 @@ extern "C" void app_main(){
             const auto check_start=platform_monotonic_tick(),check_end=platform_deadline(check_start,1000000);
             const auto expires=platform_deadline(check_start,5000000);
             if(!check_end||!expires)fail("LAN fixture time");
-            if(trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,false)||
-               !trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,true)||
-               trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,true)||
-               !cancel_trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,true))
+            if(!cancel_trust.provision(endpoint,root_token,selected,"thermion.test",digest,*check_start,*expires,true))
                 fail("LAN explicit provisioning");
             auto local_token=root_token;local_token.network=identity;
             auto wrong=endpoint;wrong.port=static_cast<std::uint16_t>(p==65535?p-1:p+1);
@@ -216,6 +278,10 @@ extern "C" void app_main(){
                 if(!lease.retired()||port.claim(port.context,request,*check_start))fail("lease replay");
             }
         }
+        if(moon){
+            profile={17,1,{2,20},endpoint,selected,{"thermion.test"},digest,true};
+            provision_nvs(anchor,profile);
+        }
         auto begin_root=[&](CandidateApplication& app,bool approval){
             if(moon)return app.begin_lan_printer_tls(endpoint,"thermion.test",{ca.data(),size},
                                                     wall,root_token,1000000,approval);
@@ -244,6 +310,8 @@ extern "C" void app_main(){
            app.select_printer(ports.network,cfg)||
            app.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
            !app.select_printer(ports.network,cfg)||
+           (moon&&(trust.issue(root_token,5000000,false)||!trust.issue(root_token,5000000,true)||
+                   trust.issue(root_token,5000000,true)))||
            begin_root(app,false)||
            !begin_root(app,true))
             fail("root admitted TLS begin");
@@ -283,7 +351,16 @@ extern "C" void app_main(){
         app.close();
         if(app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)fail("root terminal close");
         if(moon){
-            if(!trust.retired())fail("delivered grant not retired");
+            // A delivered grant cannot be claimed again even while its
+            // durable profile remains enabled. A fresh owner is required.
+            const auto n=platform_monotonic_tick(),d=platform_deadline(n,1000000);
+            if(!d)fail("delivered grant clock");
+            auto grant=trust.port();
+            const LanTlsAdmission request{endpoint,root_token,selected,"thermion.test",digest,*d};
+            if(grant.claim(grant.context,request,*n))fail("delivered grant replay");
+            disable_nvs(anchor,profile);
+            if(nvs_flash_deinit_partition("thm_local")!=ESP_OK)fail("SDK NVS cleanup");
+            std::printf("THERMION_TLS_NVS_ROOT_ADVISORY PASS\n");
             std::printf("THERMION_TLS_INTERFACE_BOUND PASS\n");
             std::printf("THERMION_TLS_PRIVATE_IPV4 PASS\n");
         }
@@ -300,13 +377,16 @@ extern "C" void app_main(){
         const auto addr=ntohl(numeric.s_addr);
         const LanTlsEndpoint endpoint{addr,addr,static_cast<std::uint16_t>(port),{"eth0"}};
         std::array<unsigned char,32> digest{};
-        LanTlsTrustOwner trust;
-        if(crypto_hash_sha256(digest.data(),ca.data(),size)!=0||
-           !trust.provision(endpoint,token,selected,"thermion.test",digest,*start,*deadline,true))
-            fail("revocation provisioning");
+        if(crypto_hash_sha256(digest.data(),ca.data(),size)!=0)fail("revocation digest");
+        const PrinterTrustProfile profile{17,1,{2,20},endpoint,selected,{"thermion.test"},digest,true};
+        TestPrinterAnchor anchor;
+        provision_nvs(anchor,profile);
+        NvsPrinterTrustAuthority trust(17,anchor.port());
+        if(!trust.issue(token,5000000,true))fail("durable revocation provisioning");
+        const auto begin=platform_monotonic_tick(),until=platform_deadline(begin,1000000);
         SdkLocalTls tls(network,wall);
-        if(!tls.begin_lan_status_until(endpoint,"thermion.test",{ca.data(),size},trust.port(),selected,
-                                      token,*start,*deadline,true))fail("revocation begin");
+        if(!until||!tls.begin_lan_status_until(endpoint,"thermion.test",{ca.data(),size},trust.port(),selected,
+                                      token,*begin,*until,true))fail("revocation begin");
         using Q=SdkTlsQueryProgress;
         auto progress=Q::pending;
         for(unsigned i=0;i<2000&&progress==Q::pending;++i){
@@ -314,10 +394,12 @@ extern "C" void app_main(){
             if(progress==Q::pending){timespec delay{0,1000000};(void)nanosleep(&delay,nullptr);}
         }
         if(progress!=Q::delivered)fail("revocation response");
-        trust.revoke();
+        disable_nvs(anchor,profile);
         SessionPayload output{};output.size=1;output.bytes[0]=0xa5;
         if(tls.take_query_into(output)||output.size!=1||output.bytes[0]!=0xa5||
-           tls.step_status()!=Q::refused||!trust.retired())fail("revoked response delivered");
+           tls.step_status()!=Q::refused)fail("revoked response delivered");
+        if(nvs_flash_deinit_partition("thm_local")!=ESP_OK)fail("SDK NVS cleanup");
+        std::printf("THERMION_TLS_NVS_POST_RESPONSE_REVOKE PASS\n");
         std::printf("THERMION_TLS_POST_HANDSHAKE_REVOKE PASS\n");
         std::printf("THERMION_TLS_RUNTIME_CASE revoked flags=0 PASS\n");
         std::fflush(stdout);std::exit(0);
