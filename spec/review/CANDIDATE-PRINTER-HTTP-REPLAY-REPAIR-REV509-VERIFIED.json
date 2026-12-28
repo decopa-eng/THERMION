@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "revision": 509,
+  "status": "VERIFIED_SCOPED_NATIVE_AND_ISOLATED_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "826b7a1064be93f24877bc1c7acb2e6a1702baba",
+  "candidate_receipt": "spec/review/CANDIDATE-PRINTER-HTTP-REPLAY-REPAIR-REV509.json",
+  "run_id": 52267233736,
+  "conclusion": "success",
+  "native": {
+    "jobs": [
+      {
+        "id": 161635131515,
+        "sanitizers": "OFF",
+        "checks": 4288,
+        "passed": 4288
+      },
+      {
+        "id": 161635131610,
+        "sanitizers": "ON",
+        "checks": 4288,
+        "passed": 4288
+      }
+    ],
+    "combined_checks": 8576,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161635131175,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 82,
+    "elf_bytes": 18105876,
+    "elf_sha256": "7abc10b924f770e411216dd622ec52f3b52e8c58434bebf5dca90d4fb1d88044",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_version": "1.0.22~1",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false
+  },
+  "continuity_runs": [
+    52267233951,
+    52267233921,
+    52267233812
+  ],
+  "review": "Reviewed actual Rev509 diff, CandidatePrinter and PrinterHttpExchange ownership/deadline path, Moonraker eventtime guard and existing loopback test. Exact advancing eventtimes and duplicate negative retained; first passive view of changed network closes pending stream. No new material defect established in this scoped review; no repeat of accepted test. Passive HTTP deadline branch inspected, not separately isolated by a new test.",
+  "limitations": [
+    "Actual external printer transport/authentication, real network and device runtime are not verified.",
+    "Target ELF includes debug sections; not a flash image size or physical resource measurement.",
+    "INT-344-B and INT-344-C remain open; prior 25/25 scoped offline packages unchanged; no new product closure.",
+    "Same-agent technical review; no independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
