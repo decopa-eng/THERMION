@@ -28,6 +28,12 @@ class SdkStationLifecycle final {
     // A claim is consumed for the boot lifetime, even on failed binding.
     [[nodiscard]] SdkStationEvents* claim_application() noexcept;
     [[nodiscard]] bool trial_ready(candidate::WifiSetupRequest const&) noexcept;
+    // Composition owner freezes the deadline before retiring the root.
+    // Even an expired budget still retires publication/handlers, but
+    // cannot authorize a subsequent radio stop.
+    [[nodiscard]] thm::WifiTeardownPhase begin_teardown_until(std::uint64_t attempt,
+        std::optional<candidate::NetworkTick> start,std::optional<candidate::NetworkTick> deadline,
+        bool exclusive_sta,bool consumers_retired) noexcept;
     struct TeardownOps {
         SdkStationLifecycle& self;
         [[nodiscard]] bool handlers_attached() noexcept;

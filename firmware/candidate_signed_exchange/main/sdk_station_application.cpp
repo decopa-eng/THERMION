@@ -48,19 +48,21 @@ thm::WifiTeardownPhase SdkStationApplication::begin_recovery_shutdown(std::uint6
     candidate::NetworkTick duration,bool approval,bool exclusive,bool consumers_retired) noexcept {
     using P=thm::WifiTeardownPhase;
     if(closed_||!owns_lifecycle_||!app_||!approval||!exclusive||!consumers_retired||
-       !attempt||!platform_deadline(platform_monotonic_tick(),duration)||
-       lifecycle_.teardown_phase()!=P::fresh)return P::failed;
-    if(!app_->prepare_network_recovery(true))return P::failed;
+       !attempt||lifecycle_.teardown_phase()!=P::fresh)return P::failed;
+    const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
+    if(!deadline||!app_->prepare_network_recovery(true))return P::failed;
     // Close root, profile and credential slot before retiring publication.
     // The existing bounded lifecycle teardown still requires the external
     // producer receipt and ordered drain; no implicit reinitialization.
-    return begin_shutdown(attempt,duration,exclusive,consumers_retired);
+    close();
+    return lifecycle_.begin_teardown_until(attempt,start,deadline,exclusive,consumers_retired);
 }
 thm::WifiTeardownPhase SdkStationApplication::begin_shutdown(std::uint64_t attempt,
     candidate::NetworkTick duration,bool exclusive,bool consumers_retired) noexcept {
+    const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,duration);
     close();
     if(!owns_lifecycle_)return thm::WifiTeardownPhase::failed;
-    return lifecycle_.begin_teardown(attempt,duration,exclusive,consumers_retired);
+    return lifecycle_.begin_teardown_until(attempt,start,deadline,exclusive,consumers_retired);
 }
 }
 #endif

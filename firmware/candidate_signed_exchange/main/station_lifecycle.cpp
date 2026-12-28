@@ -97,12 +97,22 @@ bool SdkStationLifecycle::TeardownOps::close_marker() noexcept {return self.drai
 thm::WifiTeardownPhase SdkStationLifecycle::begin_teardown(std::uint64_t attempt,NetworkTick duration,
     bool exclusive,bool consumers_retired) noexcept {
     if(teardown_.phase()!=thm::WifiTeardownPhase::fresh)return teardown_.phase();
+    const auto start=platform_monotonic_tick();
+    return begin_teardown_until(attempt,start,platform_deadline(start,duration),exclusive,consumers_retired);
+}
+thm::WifiTeardownPhase SdkStationLifecycle::begin_teardown_until(std::uint64_t attempt,
+    std::optional<NetworkTick> start,std::optional<NetworkTick> deadline,
+    bool exclusive,bool consumers_retired) noexcept {
+    if(teardown_.phase()!=thm::WifiTeardownPhase::fresh)return teardown_.phase();
     // Publication revocation precedes handler removal and any radio stop.
+    // Re-sample after root/profile/credential retirement and this call's
+    // own publication revocation; never create a fresh duration budget.
     retire();
-    const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,duration);
+    const auto now=platform_monotonic_tick();
+    const bool live=start&&deadline&&platform_within_deadline(now,*start,*deadline);
     TeardownOps ops{*this};
     return teardown_.begin(ops,attempt,now.value_or(0),deadline.value_or(0),
-        exclusive&&stop_.has_value()&&deadline.has_value(),consumers_retired);
+        exclusive&&stop_.has_value()&&live,consumers_retired);
 }
 thm::WifiTeardownPhase SdkStationLifecycle::poll_teardown() noexcept {
     TeardownOps ops{*this};

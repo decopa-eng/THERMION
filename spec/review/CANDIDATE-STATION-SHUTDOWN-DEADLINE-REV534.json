@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "revision": 534,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "c2a1db43c7cf5b30f88e664dd68b4e63d984d28c",
+  "previous_verified": "spec/review/CANDIDATE-STATION-RECOVERY-BOUNDARY-REV533-VERIFIED.json",
+  "change": "Freeze shutdown/recovery absolute monotonic deadline before application close; pass original start/deadline to private lifecycle entry. Re-sample after all root/profile/credential/publication retirement. Missing, regressed or expired clock denies radio stop through existing teardown state machine while still retiring handlers. No new lifetime or reboot authority. Direct lifecycle teardown likewise freezes its duration before publication retirement.",
+  "tests": "Existing automatic isolated target link and teardown/native regression; no duplicate manual suite. The actual SDK radio path remains non-executed. No new claim of end-to-end runtime timing verification.",
+  "limitations": [
+    "Exact CI pending. Actual target radio shutdown timing and producer quiescence require later physical evidence. Existing one-shot lifecycle and no automatic reconnect/reboot retained."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
