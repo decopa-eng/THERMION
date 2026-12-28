@@ -26,10 +26,8 @@ CandidateApplication* SdkStationApplication::application() noexcept {
     return !closed_&&app_?&*app_:nullptr;
 }
 candidate::NetworkStatusPort SdkStationApplication::network() noexcept {
-    auto* events=lifecycle_.events();
     auto* app=application();
-    return app&&events&&app->wifi_setup_state()==candidate::WifiSetupResult::committed?
-        events->port():candidate::NetworkStatusPort{};
+    return app?app->wifi_network_port():candidate::NetworkStatusPort{};
 }
 void SdkStationApplication::close() noexcept {
     if(closed_)return;

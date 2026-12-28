@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "revision": 492,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "input_commit": "c5bcd5f29181fe24baaf71dfce0c9fff819b7825",
+  "change": "Bind SDK station application network publication to the same revocable exact committed identity gate as root consumers, never raw event collector. Export consumes profile setup eligibility; retained port denies observed loss, replacement link, and root close. Root accepts its own exported port without recursive reads; raw internal source still wrapped for native qualification.",
+  "tests": "Six grouped focused assertions in existing application Wi-Fi integration suite; existing native and target CI. Rev490 and Rev491 exact isolated CI 3/3 successful.",
+  "limitations": [
+    "One boot-lifetime SDK station owner remains intentional. Same-lifetime restart requires qualified producer drain and SDK ownership transfer; no automatic reconnect or physical operation. New boot with fresh local credentials uses Rev490 restoration. Exact CI pending."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

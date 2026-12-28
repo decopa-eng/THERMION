@@ -35,8 +35,8 @@ public:
     ~SdkStationApplication();
     [[nodiscard]] bool bind_existing(SdkStationApplicationConfig const&,bool local_approval) noexcept;
     [[nodiscard]] CandidateApplication* application() noexcept;
-    // The exact source to pass to the root's start/select APIs, available
-    // only after a committed setup. This is not a separate admission lease.
+    // Revocable root gate, available only for the exact live committed
+    // identity. Never export the raw collector or a reusable lease.
     [[nodiscard]] candidate::NetworkStatusPort network() noexcept;
     // Close root before NVS and retire publication; no implicit SDK stop.
     void close() noexcept;

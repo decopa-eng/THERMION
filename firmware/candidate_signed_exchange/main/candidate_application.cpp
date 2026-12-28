@@ -264,7 +264,10 @@ std::optional<NetworkStatus> CandidateApplication::confirmed_network(std::option
 bool CandidateApplication::network_source_allowed(NetworkStatusPort network) noexcept {
     if(!network_allowed())return false;
     if(wifi_state_!=WifiSetupResult::committed)return true;
-    if(network.context!=wifi_network_.context||network.read!=wifi_network_.read)return false;
+    const auto gated=admitted_network(wifi_network_);
+    const bool raw=network.context==wifi_network_.context&&network.read==wifi_network_.read;
+    const bool exported=network.context==gated.context&&network.read==gated.read;
+    if(!raw&&!exported)return false;
     return confirmed_network(platform_monotonic_tick()).has_value();
 }
 NetworkStatusPort CandidateApplication::admitted_network(NetworkStatusPort network) noexcept {
@@ -274,6 +277,15 @@ NetworkStatusPort CandidateApplication::admitted_network(NetworkStatusPort netwo
     return {this,[](void* p,std::optional<NetworkTick> now) noexcept{
         return static_cast<CandidateApplication*>(p)->confirmed_network(now);
     }};
+}
+NetworkStatusPort CandidateApplication::wifi_network_port() noexcept {
+    if(busy_||closed_||!wifi_configured_||wifi_state_!=WifiSetupResult::committed)return {};
+    Busy busy(busy_);
+    if(!confirmed_network(platform_monotonic_tick()))return {};
+    // An exported borrower may retain the port until this root closes.
+    // No profile transaction may silently rebind that old borrower.
+    network_used_=true;
+    return admitted_network(wifi_network_);
 }
 void CandidateApplication::capture_wifi(WifiSetupResult result) noexcept {
     // A refused mismatched/unauthorized operation must not erase an active

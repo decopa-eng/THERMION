@@ -175,6 +175,9 @@ public:
     [[nodiscard]] candidate::WifiSetupResult poll_wifi_setup() noexcept;
     [[nodiscard]] candidate::WifiSetupResult cancel_wifi_setup(std::uint64_t sequence) noexcept;
     [[nodiscard]] candidate::WifiSetupResult wifi_setup_state() const noexcept{return wifi_state_;}
+    // Borrowed revocable port, never the raw collector. Export consumes
+    // pre-network-use setup eligibility. Caller must not outlive this root.
+    [[nodiscard]] candidate::NetworkStatusPort wifi_network_port() noexcept;
     void stop() noexcept;
     void close() noexcept;
 };

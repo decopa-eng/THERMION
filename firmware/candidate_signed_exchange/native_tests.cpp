@@ -4824,6 +4824,31 @@ void application_wifi_setup_tests(){
     {
         Fixture f;auto ports=f.ports();
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
+        check(!app.wifi_network_port().context&&
+              app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&!app.wifi_network_port().context,
+              "no raw publication before exact committed trial");
+        f.trial_ready=true;
+        check(app.confirm_wifi_setup(1,true)==R::committed,"exported gate fixture");
+        const auto gate=app.wifi_network_port();
+        const auto now=platform_monotonic_tick();
+        check(gate.context&&gate.read&&gate.context!=ports.network.context&&
+              addressed_identity(gate.current(now),now)==NetworkIdentity{2,1}&&
+              app.begin_wifi_setup(2,2,30,5000000,true)==R::refused&&
+              app.select_printer(gate,config),"exported gate is live, accepted by root and consumes setup eligibility");
+        f.id={3,1};
+        const auto after=platform_monotonic_tick();
+        check(!gate.current(after)&&!app.wifi_network_port().context,
+              "retained export denies changed link without reissuing port");
+        f.id={2,1};
+        check(!gate.current(platform_monotonic_tick())&&!app.wifi_network_port().context,
+              "old export cannot regain authority after observed loss");
+        app.close();
+        check(!gate.current(platform_monotonic_tick())&&!app.wifi_network_port().context,
+              "retained export refuses after root close");
+    }
+    {
+        Fixture f;auto ports=f.ports();
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
         check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing,"active network gate fixture");
         f.trial_ready=true;
         check(app.confirm_wifi_setup(1,true)==R::committed&&app.select_printer(ports.network,config)&&
