@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "revision": 514,
+  "status": "VERIFIED_SCOPED_NATIVE_AND_ISOLATED_LINK",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "edae75833f742e43644185933390bf6b2bfa7e3b",
+  "candidate_receipt": "spec/review/CANDIDATE-PRINTER-TRANSPORT-STORAGE-REV514.json",
+  "run_id": 52302852284,
+  "conclusion": "success",
+  "native": {
+    "jobs": [
+      {
+        "id": 161753751655,
+        "sanitizers": "OFF",
+        "checks": 4333,
+        "passed": 4333
+      },
+      {
+        "id": 161753751792,
+        "sanitizers": "ON",
+        "checks": 4333,
+        "passed": 4333
+      }
+    ],
+    "combined_checks": 8666,
+    "additional_checks_vs_rev513": 0,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "target": {
+    "job_id": 161753751241,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 82,
+    "elf_bytes": 18212864,
+    "elf_sha256": "30d23e1f7724bf86cabf09a3c13fd848dace58a9b45bd6066dfb911b3acd680e",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_version": "1.0.22~1",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "first_party_warning_markers": 0,
+    "runtime_executed": false,
+    "authentication_admitted": false,
+    "physical_operation_authorized": false,
+    "section_bytes": {
+      ".dram0.bss": 19304,
+      ".dram0.data": 14360,
+      ".flash.rodata": 155772,
+      ".flash.text": 880386
+    },
+    "section_delta_vs_rev513": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 16
+    },
+    "printer_layout": {
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "transport_bytes": 48,
+      "previous_transport_bytes": 56,
+      "transport_savings_bytes": 8,
+      "exchange_bytes": 584,
+      "printer_owner_bytes": 1592,
+      "application_bytes": 7072,
+      "runtime_executed": false
+    }
+  },
+  "continuity_runs": [
+    52302852368,
+    52302852266,
+    52302852217,
+    52302852212
+  ],
+  "review": "Exact native counters, target link and printer layout markers inspected. Existing lifecycle regressions reused without new cases; strict same-ABI storage reduction verified, instrumentation absent from linked image per successful audit. Transport storage reduction 8 bytes (14.29%); static text cost 16 bytes. No further duplicate runs warranted.",
+  "limitations": [
+    "Same-ABI transport field storage comparison, not a historical binary or runtime RAM/CPU measurement; full prior root size not measured.",
+    "Local loopback only; no external printer authentication or device operation.",
+    "INT-344-B/C remain open; 25/25 prior scoped offline packages unchanged.",
+    "Same-agent technical review; not independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
