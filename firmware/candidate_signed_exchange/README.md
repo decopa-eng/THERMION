@@ -236,3 +236,5 @@ Rev467: existing read-only NVS installed manifest source, slot-specific 186-byte
 Rev468: actual read-only SDK secure boot/encryption flags bound to boot observation, positive runtime trust requires actual secure boot and optional explicit encryption requirement; flags never substitute for independent trust, generation or health. No eFuse mutation or physical acceptance. Exact CI pending.
 
 Rev469: existing-only NVS boot epoch one-shot reservation, exact trusted predecessor/domain, durable readback, fresh runtime binding before/after independent evidence. NVS is not an antirollback anchor; no automatic security/health promotion or physical operation. Exact CI pending.
+
+Rev469 review: Rev468 target failed on SDK inline eFuse HAL sign conversions. Use public ESP32-C3 eFuse field read and current encryption API, deny virtual eFuse trust, no warning suppression or eFuse mutation. Corrected CI pending.

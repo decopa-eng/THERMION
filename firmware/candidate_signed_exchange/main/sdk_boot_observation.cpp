@@ -4,8 +4,8 @@
 #include "esp_ota_ops.h"
 #include "esp_partition.h"
 #include "esp_flash.h"
-#include "esp_secure_boot.h"
-#include "esp_flash_encrypt.h"
+#include "esp_efuse.h"
+#include "esp_efuse_table.h"
 namespace thm::qualification {
 using namespace candidate;
 namespace {
@@ -36,9 +36,16 @@ std::optional<OtaGeometry> geometry(esp_partition_t const* running,BootSlot slot
        configured!=physical)return {};
     return OtaGeometry{configured,region(*a),region(*b),region(*meta)};
 }
-BootHardwareState hardware_state() noexcept {
-    // Read only: never enable either feature or write any eFuse.
-    return {esp_secure_boot_enabled(),esp_flash_encryption_enabled()};
+std::optional<BootHardwareState> hardware_state() noexcept {
+    // ESP32-C3's public eFuse read API, not the deprecated flash-encryption
+    // alias or the SDK's inline HAL header. Virtual eFuse values cannot
+    // qualify actual hardware trust. No writes or irreversible operations.
+#if CONFIG_IDF_TARGET_ESP32C3 && !defined(CONFIG_EFUSE_VIRTUAL) && !defined(CONFIG_EFUSE_VIRTUAL_KEEP_IN_FLASH)
+    return BootHardwareState{esp_efuse_read_field_bit(ESP_EFUSE_SECURE_BOOT_EN),
+        esp_efuse_is_flash_encryption_enabled()};
+#else
+    return {};
+#endif
 }
 std::optional<BootValidation> state(esp_partition_t const* p) noexcept {
     esp_ota_img_states_t raw{};
