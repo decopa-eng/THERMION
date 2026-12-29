@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: publish the local Rev603 candidate with an authenticated, non-force expected-head update; verify exact hosted SDK Linux loopback 12/12, existing SDK TLS and selected boot, applicable native/isolated/selected target CI and record checks. Keep Rev602 verified until exact CI completes. Target lwIP preview admission remains blocked on bounded TCPIP-core dispatch/cleanup and trusted TCP descriptor provenance; no new target adapter or synthetic ownership layers. After verification examine selected network-owner STOP/deadline behavior at existing SDK socket calls and continue unblocked integration. No external, physical, independent, product or release admission.",
+    "priority": "WF-10 / WF-11 / WF-15 / INT-344-B: trace the existing signed local service and network-owner STOP/deadline boundary. ChallengeTcp::step uses a pre-recv tick through handle_wire and send_once, while PlatformIssuedRuntime checks time only after the entire turn; determine with an actual delayed provider/loopback differential whether late signed response bytes can be sent after expiry. If reproduced, fix the platform-clock path without changing explicit synthetic tick contracts or promising hard SDK dispatch or physical STOP latency. Preserve already-applied logical STOP, no external/physical/product/release admission. Target web adapter remains blocked on bounded TCPIP dispatch/cleanup and trusted TCP descriptor provenance.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: publish the local Rev603 candidate with an authenticated, non-force expected-head update; verify exact hosted SDK Linux loopback 12/12, existing SDK TLS and selected boot, applicable native/isolated/selected target CI and record checks. Keep Rev602 verified until exact CI completes. Target lwIP preview admission remains blocked on bounded TCPIP-core dispatch/cleanup and trusted TCP descriptor provenance; no new target adapter or synthetic ownership layers. After verification examine selected network-owner STOP/deadline behavior at existing SDK socket calls and continue unblocked integration. No external, physical, independent, product or release admission.",
+    "next": "WF-10 / WF-11 / WF-15 / INT-344-B: trace the existing signed local service and network-owner STOP/deadline boundary. ChallengeTcp::step uses a pre-recv tick through handle_wire and send_once, while PlatformIssuedRuntime checks time only after the entire turn; determine with an actual delayed provider/loopback differential whether late signed response bytes can be sent after expiry. If reproduced, fix the platform-clock path without changing explicit synthetic tick contracts or promising hard SDK dispatch or physical STOP latency. Preserve already-applied logical STOP, no external/physical/product/release admission. Target web adapter remains blocked on bounded TCPIP dispatch/cleanup and trusted TCP descriptor provenance.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 603,
       "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603.json",
-      "latest_verified_revision": 602,
-      "latest_verified_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
-      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
+      "latest_verified_revision": 603,
+      "latest_verified_commit": "2a112b5985cbe6be3fac89d4e2f5e9779a435a67",
+      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: publish the local Rev603 candidate with an authenticated, non-force expected-head update; verify exact hosted SDK Linux loopback 12/12, existing SDK TLS and selected boot, applicable native/isolated/selected target CI and record checks. Keep Rev602 verified until exact CI completes. Target lwIP preview admission remains blocked on bounded TCPIP-core dispatch/cleanup and trusted TCP descriptor provenance; no new target adapter or synthetic ownership layers. After verification examine selected network-owner STOP/deadline behavior at existing SDK socket calls and continue unblocked integration. No external, physical, independent, product or release admission.",
+      "next_executable_action": "WF-10 / WF-11 / WF-15 / INT-344-B: trace the existing signed local service and network-owner STOP/deadline boundary. ChallengeTcp::step uses a pre-recv tick through handle_wire and send_once, while PlatformIssuedRuntime checks time only after the entire turn; determine with an actual delayed provider/loopback differential whether late signed response bytes can be sent after expiry. If reproduced, fix the platform-clock path without changing explicit synthetic tick contracts or promising hard SDK dispatch or physical STOP latency. Preserve already-applied logical STOP, no external/physical/product/release admission. Target web adapter remains blocked on bounded TCPIP dispatch/cleanup and trusted TCP descriptor provenance.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 12,
         "native_checks_per_profile": 4870,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 602,
-        "sdk_linux_evidence_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
+        "sdk_linux_evidence_revision": 603,
+        "sdk_linux_evidence_commit": "2a112b5985cbe6be3fac89d4e2f5e9779a435a67",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "2a112b5985cbe6be3fac89d4e2f5e9779a435a67",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "656c7c3420a011e3a088a08173f0f747d424bc90",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 602,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
+        "revision": 603,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 602,
-          "commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
-          "receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
+          "revision": 603,
+          "commit": "2a112b5985cbe6be3fac89d4e2f5e9779a435a67",
+          "receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603-VERIFIED.json",
           "image_bytes": 663536,
-          "image_sha256": "7f9a7ff2fe73f61f42f7622e68e9169c0060985ba03f5bfa393c189b86b17d6f",
+          "image_sha256": "02aba30b65e4f309530a556f5e0f82efae2120a35100b051f70f6d003edb54c0",
           "elf_bytes": 14008200,
-          "elf_sha256": "c6b21bb7833e057d55fc3d8e4b7b092332d2b05dd6567afa1529299d0dfd9367",
+          "elf_sha256": "a17052d71f088c06eb9013d52c482c041feb691432bdd5c2d4b3da73f9df4cd8",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85522,7 +85522,7 @@
           "quarantine_manifest": {
             "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "b7742982ac97aad1607344a6cd7bb4c010d2ad627edddab1f37590f5580baa1a"
+            "sha256": "eb6d90b4e3fccf34b5f5e9b9eed52edc8d1d62306f1399a88c93e71a70758287"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85816,15 +85816,19 @@
         "target_adapter_linked": false
       },
       "linux_web_idle_cutoff": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 603,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603.json",
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603-VERIFIED.json",
         "local_posix_checks": "3/3",
         "expected_sdk_loopback_checks": 12,
         "target_adapter_linked": false,
         "target_network_admitted": false,
         "target_contract_status": "BLOCKED_NO_BOUNDED_TCPIP_DISPATCH_RELEASE_CONTRACT",
-        "publication": "LOCAL_CANDIDATE_AWAITING_AUTHENTICATED_WRITE"
+        "publication": "REMOTE_EXACT_SOURCE_CI_VERIFIED",
+        "tested_commit": "2a112b5985cbe6be3fac89d4e2f5e9779a435a67",
+        "sdk_loopback_checks": "12/12",
+        "sdk_loopback_run_id": 52623526426,
+        "sdk_loopback_job_id": 162843797987
       }
     },
     "historical_integration_through_rev360": {
