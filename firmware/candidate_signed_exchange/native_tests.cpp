@@ -5813,6 +5813,15 @@ void application_wifi_setup_tests(){
               "malformed notification after clock fault does not repeat cleanup");
     }
     {
+        static_assert(owner_finite_tick_cap(0)==0);
+        static_assert(owner_finite_tick_cap(1)==0);
+        static_assert(owner_finite_tick_cap(UINT16_MAX)==UINT16_MAX-1U);
+        static_assert(owner_finite_tick_cap(UINT32_MAX)==UINT32_MAX-1U);
+        static_assert(owner_finite_tick_cap(std::uint64_t{UINT32_MAX}+1U)==UINT32_MAX);
+        static_assert(owner_finite_tick_cap(UINT64_MAX)==UINT32_MAX);
+        check(owner_wait_ticks(0,UINT64_MAX,1000,owner_finite_tick_cap(UINT64_MAX))==UINT32_MAX&&
+              owner_wait_ticks(0,UINT64_MAX,1000,owner_finite_tick_cap(UINT32_MAX))==UINT32_MAX-1U,
+              "finite wait saturates without using the actual SDK indefinite sentinel");
         check(owner_wait_ticks(10,10,100,65534)==0&&owner_wait_ticks(10,9,100,65534)==0&&
               owner_wait_ticks(0,1,100,65534)==1&&owner_wait_ticks(0,10000,100,65534)==1&&
               owner_wait_ticks(0,10001,100,65534)==2&&

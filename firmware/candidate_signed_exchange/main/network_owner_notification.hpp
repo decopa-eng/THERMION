@@ -13,6 +13,14 @@ inline constexpr std::uint32_t owner_display_bit=4U;
 inline constexpr std::uint32_t owner_input_loss_bit=8U;
 inline constexpr std::uint32_t owner_notification_mask=owner_work_bit|owner_stop_bit|
     owner_display_bit|owner_input_loss_bit;
+// Keep the finite conversion within its uint32_t arithmetic domain and
+// strictly below the SDK's actual indefinite sentinel. Narrow only after
+// subtracting in the wide domain; a 64-bit sentinel must not wrap.
+[[nodiscard]] constexpr std::uint32_t owner_finite_tick_cap(std::uint64_t indefinite) noexcept {
+    if(!indefinite)return 0;
+    const auto last=indefinite-1U;
+    return last>UINT32_MAX?UINT32_MAX:static_cast<std::uint32_t>(last);
+}
 // Finite waits round up to avoid spinning for a sub-tick remainder.
 // Saturate BEFORE arithmetic can overflow and never use the indefinite
 // RTOS sentinel for a finite deadline. A deadline is not a guarantee of

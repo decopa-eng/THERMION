@@ -57,8 +57,10 @@ public:
                 result.network=loop_.wait_clock_failed();
                 return result;
             }
-            static_assert(sizeof(TickType_t)<=sizeof(std::uint32_t));
-            constexpr auto cap=static_cast<std::uint32_t>(portMAX_DELAY)-1U;
+            // Linux uses 64-bit ticks; ESP32-C3 uses 32-bit ticks.
+            // Bound in the wide domain before narrowing to the converter.
+            static_assert(sizeof(TickType_t)<=sizeof(std::uint64_t));
+            constexpr auto cap=owner_finite_tick_cap(static_cast<std::uint64_t>(portMAX_DELAY));
             static_assert(cap>0&&configTICK_RATE_HZ>0);
             timeout=static_cast<TickType_t>(owner_wait_ticks(*now,*result.network.wake,
                 static_cast<std::uint32_t>(configTICK_RATE_HZ),cap));
