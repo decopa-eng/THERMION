@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "revision": 606,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "84178688ecfe94567bcc9cb8b915c3e1bd8b385d",
+  "input_content_tree": "d0b7abcff6f14beee6b1a924b458f50b81e4fc83",
+  "branch": "integration/rev606-linux-web-request-intake",
+  "previous_verified": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605-VERIFIED.json",
+  "previous_verified_commit": "36cce93afac17daa80fed24d2359a07c22c57148",
+  "scope": "SELECTED_SDK_LINUX_STATIC_PREVIEW_CANONICAL_EOF_FRAMED_TCP_REQUEST_INTAKE",
+  "takeover": {
+    "owner_resume": "2026-12-29 UTC explicit continue request; resume from live Rev605, not stale Rev588",
+    "rev588_source": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+    "main_head_verified": "84178688ecfe94567bcc9cb8b915c3e1bd8b385d",
+    "main_tree": "d0b7abcff6f14beee6b1a924b458f50b81e4fc83",
+    "prior_source_exact_ci": "Rev605 verified 6/6 workflows, 8/8 jobs; main record checks observed successful",
+    "main_ahead_of_rev588": 51
+  },
+  "defect": {
+    "old_path": "Rev605 selected Linux test creates response using preclassified caller plan and accepted TCP descriptor, but never reads peer request. Contract explicitly required trusted classification. Intentional low-level response seam remains available, not a product security bypass.",
+    "differential": "Direct Rev605 narrow POSIX witness with actual loopback TCP, no peer request, approved GET plan: first step progressed and peer received 172 B header (expected no wire bytes for the new intake profile). New canonical intake path checks no response before EOF, exact body or HEAD, rejects malformed/late/trailing/overbound requests."
+  },
+  "design": {
+    "framing": "Strict qualification-only canonical GET or HEAD / HTTP/1.1, Host: thermion.local, optional single Accept-Encoding field, exact CRLF, EOF by peer write-half-close required. No extra headers/body/pipelining. Not normal browser HTTP interoperability.",
+    "ownership": "One transferred fd, unique caller-supplied scope, existing local IPv4 TCP provenance check; single nonblocking recv per step, maximum 257 bytes including one overflow witness; stale scope ignored. Live monotonic/admission samples before and after receive; original lifetime/idle retained across bind, no intake/header progress credit, no extra send until subsequent step. Close once on malformed/non-200, expiry, denial or cancellation. Original trusted-plan response seam retained for prior scoped regressions.",
+    "security": "No external listener, credentials, API command route, new target provider or product admission. Same source-exposed original development; no reference implementation copied."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "requirements_scope_note": "Static preview local request and bounded transfer only; no full product, independent, physical, browser accessibility or target runtime acceptance.",
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23, -Wall -Wextra -Wconversion -Wsign-conversion -Werror, original POSIX TCP/web/clock/asset units. Narrow stand-in selected-root admission with owner/inhibit/retire behavior; actual SDK selected root not executed locally.",
+    "baseline": {
+      "no_request_sent": true,
+      "wire_bytes": 172,
+      "progress": 1,
+      "exit_code": 1,
+      "owner_size_bytes": 360,
+      "log_sha256": "92546d0caa932bcd6b15f287cb4fecd2a13c6045b9dc1b8d8c5879b2380e4c46"
+    },
+    "fixed": {
+      "checks": "24/24",
+      "exit_code": 0,
+      "previous_checks": 12,
+      "new_checks": 12,
+      "asan_ubsan": "PASS",
+      "lsan": "disabled for narrowed local run",
+      "owner_size_bytes": 632,
+      "owner_size_delta": 272,
+      "log_sha256": "4d0f48ba35a1c09f8bca31b020d91971bb9d107ef496f2024e3ebc29536a8ad1",
+      "asset_gzip_bytes": 1224,
+      "asset_gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9"
+    },
+    "tests": "GET/HEAD fragmentation and no bytes before EOF; empty, wrong route/method, q=0, duplicate Host, pipeline, delayed trailing data and one-byte overflow, idle expiry and admission retirement. Prior 12 response lifecycle/release checks retained."
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "selected_app_slot_remaining_bytes": 384832,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": 12
+  },
+  "tests_planned": [
+    "Full exact SDK Linux fixture 24/24, selected-root admission, TLS 9/9",
+    "Native exact ON/OFF 4879 each, no native source change",
+    "ESP32-C3 isolated and selected link, compare actual resource evidence; only SDK Linux files changed",
+    "Documentation checks"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "scope": "Original repository source and public API contract exposure; inspected strict envelope, bounded nonblocking I/O, EOF witness, monotonic samples, scope, cleanup and common response seam. No other firmware implementation consulted or copied."
+  },
+  "limitations": [
+    "Strict fixture-only protocol requires peer half-close; not browser/server admission. Caller still owns unique scope allocation and trusted accepted descriptor; target dispatch/release remains blocked.",
+    "Measured local Linux class size +272 B; no ESP32-C3 code change or measured runtime RAM claimed; actual full SDK Linux and target CI pending.",
+    "Local clone route failed TLS certificate validation; connector exact git object publication used; no insecure TLS override."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev606 SDK Linux preview 24/24 (12 new actual TCP intake cases), existing TLS 9/9 and selected-root checks; native ON/OFF 4879/4879 each, unchanged ESP32-C3 isolated/selected link and resource comparison, and record consistency. Retain Rev605 verified until exact CI; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted descriptor provenance, no external or physical admission.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

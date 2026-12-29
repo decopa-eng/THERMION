@@ -48,35 +48,95 @@ WebProviderRelease LinuxWebPreview::close(void* context,WebTransferScope scope,W
     auto& self=*static_cast<LinuxWebPreview*>(context);
     return scope==self.scope_?self.release():WebProviderRelease::failed;
 }
+namespace {
+// Strict qualification profile, not a general HTTP parser. The entire
+// EOF-framed envelope must match; no extra headers, body or pipelining.
+std::optional<WebPreviewPlan> request_plan(std::string_view wire) noexcept {
+    WebMethod method=WebMethod::invalid;
+    if(wire.starts_with("GET ")){method=WebMethod::get;wire.remove_prefix(4);}
+    else if(wire.starts_with("HEAD ")){method=WebMethod::head;wire.remove_prefix(5);}
+    else return {};
+    constexpr std::string_view prefix="/ HTTP/1.1\r\nHost: thermion.local\r\n";
+    if(!wire.starts_with(prefix))return {};
+    wire.remove_prefix(prefix.size());
+    if(wire=="\r\n")
+        return plan_web_preview({WebAdmission::admitted,method,WebRoute::preview,false,{}});
+    constexpr std::string_view encoding="Accept-Encoding: ";
+    if(!wire.starts_with(encoding)||!wire.ends_with("\r\n\r\n"))return {};
+    wire.remove_prefix(encoding.size());wire.remove_suffix(4);
+    // No control characters, obs-fold, extra lines or injected headers.
+    for(char ch:wire)if(static_cast<unsigned char>(ch)<0x20||static_cast<unsigned char>(ch)>0x7e)return {};
+    return plan_web_preview({WebAdmission::admitted,method,WebRoute::preview,true,wire});
+}
+}
+bool LinuxWebPreview::initialize() noexcept {
+    const auto now=platform_monotonic_tick();
+    int protocol{};socklen_t length=sizeof(protocol);
+    if(!now||!scope_.connection||!scope_.request||!budget_.lifetime||!budget_.idle||
+       fd_<0||!detail::local_stream(fd_)||
+       ::getsockopt(fd_,SOL_SOCKET,SO_PROTOCOL,&protocol,&length)!=0||
+       length!=sizeof(protocol)||protocol!=IPPROTO_TCP)return false;
+    start_=last_=progress_=*now;
+    return sample().has_value();
+}
+void LinuxWebPreview::bind(WebPreviewPlan const& plan) noexcept {
+    intake_=false;
+    provider_.emplace(WebRawProvider{this,valid_now,send,close},scope_);
+    transport_.emplace(provider_->bind(),plan,
+        WebTransferObservation{scope_,start_,WebAdmission::admitted},budget_);
+}
+void LinuxWebPreview::retire(WebLifecycleEnd end) noexcept {
+    intake_=false;unbound_end_=end;
+    if(fd_>=0)unbound_cleanup_=release()==WebProviderRelease::confirmed?
+        WebCleanup::released:WebCleanup::failed;
+}
 LinuxWebPreview::LinuxWebPreview(int& fd,WebTransferScope scope,WebTransferBudget budget,
     WebPreviewPlan const& plan,LinuxPreviewAdmission admission) noexcept
     :fd_(std::exchange(fd,-1)),scope_(scope),budget_(budget),admission_(admission) {
-    const auto now=platform_monotonic_tick();
-    int protocol{};socklen_t length=sizeof(protocol);
-    if(now&&scope_.connection&&scope_.request&&budget_.lifetime&&budget_.idle&&
-       plan.status()==200&&fd_>=0&&detail::local_stream(fd_)&&
-       ::getsockopt(fd_,SOL_SOCKET,SO_PROTOCOL,&protocol,&length)==0&&
-       length==sizeof(protocol)&&protocol==IPPROTO_TCP){
-        start_=last_=progress_=*now;
-        if(sample()){
-            provider_.emplace(WebRawProvider{this,valid_now,send,close},scope_);
-            transport_.emplace(provider_->bind(),plan,
-                WebTransferObservation{scope_,start_,WebAdmission::admitted},budget_);
-            return;
-        }
+    if(plan.status()==200&&initialize())bind(plan);
+    else retire(WebLifecycleEnd::faulted);
+}
+LinuxWebPreview::LinuxWebPreview(int& fd,WebTransferScope scope,WebTransferBudget budget,
+    LinuxPreviewAdmission admission) noexcept
+    :fd_(std::exchange(fd,-1)),scope_(scope),budget_(budget),admission_(admission) {
+    if(initialize()){intake_=true;unbound_end_=WebLifecycleEnd::none;
+        unbound_cleanup_=WebCleanup::pending;}
+    else retire(WebLifecycleEnd::faulted);
+}
+WebStep LinuxWebPreview::receive() noexcept {
+    // At most one nonblocking read per step. The EOF witness is mandatory
+    // even after the header terminator, detecting delayed trailing bytes.
+    const auto got=::recv(fd_,request_.data()+request_size_,
+        request_.size()-request_size_,MSG_DONTWAIT);
+    const int error=errno;
+    if(!sample()){retire(WebLifecycleEnd::faulted);return WebStep::terminal;}
+    if(got<0){
+        if(error==EAGAIN||error==EWOULDBLOCK||error==EINTR)return WebStep::blocked;
+        retire(WebLifecycleEnd::faulted);return WebStep::terminal;
     }
-    if(fd_>=0)unbound_cleanup_=release()==WebProviderRelease::confirmed?
-        WebCleanup::released:WebCleanup::failed;
+    if(got>0){
+        request_size_+=static_cast<std::size_t>(got);
+        if(request_size_<=request_limit)return WebStep::progressed;
+        retire(WebLifecycleEnd::faulted);return WebStep::terminal;
+    }
+    const auto plan=request_plan({request_.data(),request_size_});
+    if(!plan||plan->status()!=200){retire(WebLifecycleEnd::faulted);return WebStep::terminal;}
+    bind(*plan); // preserve original connection lifetime and idle origin
+    return WebStep::progressed;
 }
 LinuxWebPreview::~LinuxWebPreview() noexcept {
     transport_.reset(); // bound owner closes before the provider is destroyed
     if(fd_>=0)(void)release();
 }
 WebStep LinuxWebPreview::step(WebTransferScope scope) noexcept {
-    if(!transport_||scope!=scope_||transport_->end()!=WebLifecycleEnd::none)
-        return WebStep::ignored;
+    if(scope!=scope_||!ready()||end()!=WebLifecycleEnd::none)return WebStep::ignored;
     const auto now=sample();
-    if(!now){transport_->cancel(scope_);return WebStep::terminal;}
+    if(!now){
+        if(intake_)retire(WebLifecycleEnd::faulted);
+        else transport_->cancel(scope_);
+        return WebStep::terminal;
+    }
+    if(intake_)return receive();
     const auto credited=transport_->acknowledged();
     const auto result=transport_->step({scope_,*now,WebAdmission::admitted});
     // Match the transport lifecycle's idle origin exactly: only a confirmed
@@ -87,6 +147,8 @@ WebStep LinuxWebPreview::step(WebTransferScope scope) noexcept {
     return result;
 }
 void LinuxWebPreview::cancel(WebTransferScope scope) noexcept {
-    if(transport_&&scope==scope_)transport_->cancel(scope_);
+    if(scope!=scope_)return;
+    if(intake_)retire(WebLifecycleEnd::cancelled);
+    else if(transport_)transport_->cancel(scope_);
 }
 }

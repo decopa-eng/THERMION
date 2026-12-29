@@ -131,6 +131,127 @@ std::string expected_header(std::size_t size){
 bool terminal_clean(LinuxWebPreview const& response) noexcept {
     return !response.ready()&&response.cleanup()==WebCleanup::released;
 }
+bool write_request(int peer,std::string_view wire) noexcept {
+    for(unsigned n=0;n<64&&!wire.empty();++n){
+        const auto sent=::send(peer,wire.data(),wire.size(),MSG_DONTWAIT|MSG_NOSIGNAL);
+        if(sent>0)wire.remove_prefix(static_cast<std::size_t>(sent));
+        else if(sent<0&&(errno==EINTR||errno==EAGAIN||errno==EWOULDBLOCK)){
+            if(!wait_us(1000))return false;
+        }else return false;
+    }
+    return wire.empty();
+}
+bool progressed(LinuxWebPreview& response,WebTransferScope scope) noexcept {
+    for(unsigned n=0;n<64;++n){
+        const auto step=response.step(scope);
+        if(step==WebStep::progressed)return true;
+        if(step!=WebStep::blocked||!wait_us(1000))return false;
+    }
+    return false;
+}
+void finish_request(LinuxWebPreview& response,WebTransferScope scope) noexcept {
+    for(unsigned n=0;n<128&&response.ready();++n)
+        if(response.step(scope)==WebStep::blocked&&!wait_us(1000))break;
+}
+// Actual selected-root admission, real TCP request bytes, one unique scope
+// and one descriptor owner. No external listener or real credential.
+unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
+    std::string const& header) noexcept {
+    constexpr WebTransferBudget budget{1000000,500000};
+    constexpr std::string_view get_wire="GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n";
+    constexpr std::string_view head_wire="HEAD / HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+    unsigned passed{};
+    for(bool body:{true,false}){
+        Pair pair;if(!pair.valid())return refused(passed,__LINE__);
+        const int fd=pair.owner;Approval approval{&root};
+        const WebTransferScope scope{body?21U:22U,1};
+        LinuxWebPreview response(pair.owner,scope,budget,approval.port());
+        const auto reads=approval.reads;
+        if(!response.ready()||pair.owner!=-1||response.cleanup()!=WebCleanup::pending||
+           response.step({scope.connection,2})!=WebStep::ignored||approval.reads!=reads)
+            return refused(passed,__LINE__);
+        const auto wire=body?get_wire:head_wire;
+        if(!write_request(pair.peer,wire.substr(0,7))||!progressed(response,scope)||
+           !no_bytes(pair.peer)||!write_request(pair.peer,wire.substr(7))||
+           !progressed(response,scope)||!no_bytes(pair.peer))return refused(passed,__LINE__);
+        // A complete but not EOF-framed header cannot admit a response.
+        for(unsigned n=0;n<8;++n){
+            const auto step=response.step(scope);
+            if(step==WebStep::terminal||!no_bytes(pair.peer))return refused(passed,__LINE__);
+        }
+        if(::shutdown(pair.peer,SHUT_WR)!=0)return refused(passed,__LINE__);
+        finish_request(response,scope);
+        const auto& result=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::complete||
+           !closed_fd(fd)||!result.eof||!result.text().starts_with(header)||
+           result.size!=header.size()+(body?get.content_length():0)||
+           response.acknowledged()!=(body?get.content_length():0))return refused(passed,__LINE__);
+        if(body){
+            for(std::size_t off=0;off<get.content_length();){
+                const auto bytes=get.chunk(off,512);
+                if(bytes.empty()||std::memcmp(result.bytes.data()+header.size()+off,bytes.data(),bytes.size()))
+                    return refused(passed,__LINE__);
+                off+=bytes.size();
+            }
+        }
+        ++passed;
+    }
+    const std::array<std::string_view,6> invalid{{
+        "", "GET /control HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
+        "POST / HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
+        "GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip;q=0\r\n\r\n",
+        "GET / HTTP/1.1\r\nHost: thermion.local\r\nHost: thermion.local\r\n\r\n",
+        "GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\nGET / HTTP/1.1\r\nHost: thermion.local\r\n\r\n"
+    }};
+    for(auto wire:invalid){
+        Pair pair;if(!pair.valid())return refused(passed,__LINE__);
+        const int fd=pair.owner;Approval approval{&root};
+        const WebTransferScope scope{23U+passed,1};
+        LinuxWebPreview response(pair.owner,scope,budget,approval.port());
+        if(!response.ready()||!write_request(pair.peer,wire)||::shutdown(pair.peer,SHUT_WR)!=0)
+            return refused(passed,__LINE__);
+        finish_request(response,scope);const auto& result=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::faulted||
+           !closed_fd(fd)||!result.eof||result.size||response.acknowledged())
+            return refused(passed,__LINE__);
+        ++passed;
+    }
+    for(bool overflow:{false,true}){
+        Pair pair;if(!pair.valid())return refused(passed,__LINE__);
+        const int fd=pair.owner;Approval approval{&root};
+        const WebTransferScope scope{40U+passed,1};
+        LinuxWebPreview response(pair.owner,scope,budget,approval.port());
+        // Delayed trailing request data, including one-byte overflow.
+        const auto tail=overflow?std::string(257-get_wire.size(),'x'):std::string("x");
+        if(!write_request(pair.peer,get_wire)||!progressed(response,scope)||!no_bytes(pair.peer)||
+           !write_request(pair.peer,tail)||::shutdown(pair.peer,SHUT_WR)!=0)
+            return refused(passed,__LINE__);
+        finish_request(response,scope);const auto& result=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::faulted||
+           !closed_fd(fd)||result.size||response.acknowledged())return refused(passed,__LINE__);
+        ++passed;
+    }
+    for(bool expire:{true,false}){
+        Pair pair;if(!pair.valid())return refused(passed,__LINE__);
+        const int fd=pair.owner;Approval approval{&root};
+        const WebTransferScope scope{60U+passed,1};
+        LinuxWebPreview response(pair.owner,scope,expire?WebTransferBudget{1000000,100000}:budget,
+            approval.port());
+        if(!response.ready()||!write_request(pair.peer,get_wire)||!progressed(response,scope)||
+           !no_bytes(pair.peer))return refused(passed,__LINE__);
+        if(expire){if(!wait_us(150000))return refused(passed,__LINE__);}
+        else approval.allowed=false;
+        if(::shutdown(pair.peer,SHUT_WR)!=0)return refused(passed,__LINE__);
+        finish_request(response,scope);
+        const auto& result=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::faulted||
+           !closed_fd(fd)||!result.eof||result.size||response.acknowledged()||
+           response.step(scope)!=WebStep::ignored)return refused(passed,__LINE__);
+        ++passed;
+    }
+    return passed;
+}
+
 }
 unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     if(!root.owner_available()||!root.inhibited()||!root.thermal_denial_observed())return refused(0,__LINE__);
@@ -288,6 +409,9 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
             return refused(passed,__LINE__);
         ++passed;
     }
+    const auto intake=intake_checks(root,get,header);
+    passed+=intake;
+    if(intake!=12)return refused(passed,__LINE__);
     {
         Pair pair;if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};const WebTransferScope scope{9,1};
