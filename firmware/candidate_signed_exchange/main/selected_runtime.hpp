@@ -1,5 +1,7 @@
 #pragma once
 #include "network_owner_loop.hpp"
+#include "thm/mock_board.hpp"
+#include "thm/mock_hal.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 // First selected runtime profile: deliberately no board configuration,
@@ -7,6 +9,8 @@ namespace thm::qualification {
 // narrow facade cannot start a network operation or grant physical I/O.
 // Do not use the empty Wi-Fi configuration as a product admission.
 class SelectedRuntimeRoot final {
+    thm::MockBoard board_{};
+    thm::MockHal hal_{board_};
     CandidateApplication root_{{},{},0,1};
 public:
     SelectedRuntimeRoot() noexcept=default;
@@ -16,6 +20,17 @@ public:
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept{return root_.local_stop();}
     [[nodiscard]] CandidateLocalDisplay local_dashboard() noexcept{return root_.local_dashboard();}
     void close() noexcept{root_.close();}
+    // Reuse the qualified unavailable-provider implementations. This is
+    // a negative admission check, not board detection or electrical proof.
+    // No raw input is forwarded, even if an inconsistent provider appears.
+    [[nodiscard]] bool providers_unavailable() const noexcept {
+        const auto board=board_.observe();
+        return board.disposition==thm::BoardDisposition::unqualified&&
+            !board.qualified_revision&&!board.resources_admitted&&
+            !hal_.raw(thm::SensorRole::chamber)&&!hal_.raw(thm::SensorRole::element)&&
+            !hal_.local_input()&&!hal_.input_available()&&!hal_.indicator_available()&&
+            hal_.feedback()==thm::MockEvidence::unknown;
+    }
     [[nodiscard]] bool inhibited() const noexcept {
         const auto mode=root_.mode();
         return mode.stop_asserted()&&!mode.ready&&!root_.running()&&!root_.active();
@@ -118,7 +133,7 @@ template<class Present>
 }
 enum class SelectedBootStatus : std::uint8_t {
     ready, stop_post_failed, stop_not_observed, display_post_failed,
-    initial_turn_invalid, presentation_invalid, presentation_sink_failed
+    initial_turn_invalid, presentation_invalid, presentation_sink_failed, provider_scope_invalid
 };
 // The actual firmware and host/SDK qualification call the same bounded
 // startup sequence. Post must accept local STOP/display/loss bits; Next
@@ -137,6 +152,7 @@ template<class Post,class Next,class Present>
         if(!event.stop||!selected_runtime_event_ok(event)||!root.inhibited())
             return refuse(B::stop_not_observed);
     }
+    if(!root.providers_unavailable())return refuse(B::provider_scope_invalid);
     if(input.presentation(1,1,post)!=SelectedInputStatus::posted)
         return refuse(B::display_post_failed);
     {

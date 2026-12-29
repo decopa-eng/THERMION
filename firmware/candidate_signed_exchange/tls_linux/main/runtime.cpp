@@ -153,6 +153,8 @@ extern "C" void app_main(){
         if(boot!=SelectedBootStatus::ready||!selected.inhibited()||
            idle.network.state!=NetworkLoopState::waiting||!selected_runtime_event_ok(idle))
             fail("selected runtime boot");
+        if(!selected.providers_unavailable())fail("selected unavailable board providers");
+        std::puts("THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS");
         // Same portable owner used by the selected ESP32 entry. The
         // Linux fixture uses a local bit witness, not hardware input.
         SelectedLocalInputStream input(1);

@@ -60,7 +60,8 @@ extern "C" void app_main(){
             return;
         }
         if(!selected_runtime_event_ok(event)||!root.inhibited()){refuse();return;}
-        if(event.display&&!selected_runtime_present(*event.display,present)){refuse();return;}
+        if(event.display&&(!root.providers_unavailable()||
+                          !selected_runtime_present(*event.display,present))){refuse();return;}
     }
 }
 #endif

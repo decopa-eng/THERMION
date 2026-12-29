@@ -5583,6 +5583,18 @@ void application_wifi_setup_tests(){
         }
     }
     {
+        // The selected root uses actual unavailable board/HAL implementations,
+        // not fabricated zero readings or synthetic resource admission.
+        SelectedRuntimeRoot provider_root;
+        check(provider_root.providers_unavailable(),"selected root actual board and HAL unavailable");
+        check(provider_root.local_stop()==thm::LocalStopStatus::delivered_mock&&
+              provider_root.inhibited()&&provider_root.providers_unavailable(),
+              "logical STOP does not create any provider capability");
+        provider_root.close();
+        check(provider_root.providers_unavailable()&&provider_root.inhibited(),
+              "retirement never grants provider capability");
+    }
+    {
         // Trusted, sequenced presentation producer; no real GPIO or task.
         using S=SelectedInputStatus;
         SelectedLocalInputStream stream(7);

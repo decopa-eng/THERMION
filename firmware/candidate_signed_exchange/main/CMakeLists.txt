@@ -1,6 +1,10 @@
 set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
 if(THERMION_SELECTED_RUNTIME)
-    set(ENTRY_SOURCES "selected_runtime.cpp" "${FW}/sdk_wifi_probe/sdk_resource_sample.cpp")
+    set(ENTRY_SOURCES "selected_runtime.cpp" "${FW}/sdk_wifi_probe/sdk_resource_sample.cpp"
+        "${FW}/target_mock/components/thm_board/mock_board.cpp"
+        "${FW}/target_mock/components/thm_hal/mock_hal.cpp")
+    set(ENTRY_INCLUDES "${FW}/target_mock/components/thm_board/include"
+        "${FW}/target_mock/components/thm_hal/include")
 else()
     set(ENTRY_SOURCES "entry.cpp" "candidate_update_fixture.cpp" "${FW}/candidate_signed_target/main/fixture.cpp")
 endif()
@@ -52,7 +56,7 @@ idf_component_register(SRCS ${ENTRY_SOURCES} "signed_http_exchange.cpp" "owned_l
     "${FW}/host/components/thm_config/mock_config.cpp"
     "${FW}/host/components/thm_config/mock_fault_journal.cpp"
     "${FW}/candidate_sodium/main/sodium_verifier.cpp"
-    PRIV_INCLUDE_DIRS
+    PRIV_INCLUDE_DIRS ${ENTRY_INCLUDES}
     "${FW}/sdk_wifi_probe"
     "${FW}/network_mock/components/thm_wifi/include"
     "${FW}/software_candidate/components/thm_contracts/include"

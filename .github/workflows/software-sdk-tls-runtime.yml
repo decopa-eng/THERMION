@@ -97,6 +97,8 @@ on:
       - 'firmware/host/components/thm_output_gate/include/**'
       - 'firmware/host/components/thm_diagnostics/include/**'
       - 'firmware/host/components/thm_local_ui/include/**'
+      - 'firmware/target_mock/components/thm_board/**'
+      - 'firmware/target_mock/components/thm_hal/**'
       - 'firmware/host/components/thm_config/include/**'
       - 'firmware/candidate_signed_exchange/main/*.hpp'
       - 'firmware/candidate_signed_exchange/main/CMakeLists.txt'
@@ -215,6 +217,8 @@ on:
       - 'firmware/host/components/thm_output_gate/include/**'
       - 'firmware/host/components/thm_diagnostics/include/**'
       - 'firmware/host/components/thm_local_ui/include/**'
+      - 'firmware/target_mock/components/thm_board/**'
+      - 'firmware/target_mock/components/thm_hal/**'
       - 'firmware/host/components/thm_config/include/**'
       - 'firmware/candidate_signed_exchange/main/*.hpp'
       - 'firmware/candidate_signed_exchange/main/CMakeLists.txt'
@@ -255,6 +259,8 @@ jobs:
           docker pull "$image"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware" "$RUNNER_TEMP/tls-runtime/tools/offline"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host firmware/network_mock "$RUNNER_TEMP/tls-runtime/firmware/"
+          mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components"
+          cp -a firmware/target_mock/components/thm_board firmware/target_mock/components/thm_hal "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components/"
           cp tools/offline/{printer_advisory_model,bounded_json_syntax}.hpp "$RUNNER_TEMP/tls-runtime/tools/offline/"
           curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.bz2 -o "$RUNNER_TEMP/tls-runtime/libsodium.tar.bz2"
           echo "51b93737bf62e8549b0e94dce0fba92169e31c8ecc160883460a9bdaa6d2c298  $RUNNER_TEMP/tls-runtime/libsodium.tar.bz2" | sha256sum -c -

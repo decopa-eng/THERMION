@@ -20,6 +20,9 @@ entry="candidate_signed_exchange/main/selected_runtime.cpp"
 expected[entry]=digest(root/"main/selected_runtime.cpp")
 sampler="sdk_wifi_probe/sdk_resource_sample.cpp"
 expected[sampler]=digest(root.parent/sampler)
+board_units=("target_mock/components/thm_board/mock_board.cpp",
+             "target_mock/components/thm_hal/mock_hal.cpp")
+for path in board_units:expected[path]=digest(root.parent/path)
 found={};entry_stack=None;sampler_stack=None
 component=root/"managed_components/espressif__libsodium"
 for c in json.loads((build/"compile_commands.json").read_text()):
@@ -49,7 +52,9 @@ assert elf.is_file() and binary.is_file() and binary.stat().st_size>0
 fit=audit_image_fit(config,(build/"partition_table/partition-table.bin").read_bytes(),binary.stat().st_size)
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)
 for name in ("app_main","CandidateApplication::local_stop(","CandidateApplication::local_dashboard(",
-             "CandidateApplication::poll_network_turn(","NotifyWait","thm::sample_internal_heap(","report_boot_heap()"):
+             "CandidateApplication::poll_network_turn(","thm::MockBoard::observe() const",
+             "thm::MockHal::raw(","thm::MockHal::local_input() const", "thm::MockHal::feedback() const",
+             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap(","report_boot_heap()"):
     assert name in symbols,name
 for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update_fixture()",
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",
@@ -65,6 +70,9 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "first_party_units":len(found),"first_party":found,
     "shared_source_units":len(found.keys() & fixture["first_party"].keys()),
     "selected_only_source_units":sorted(found.keys()-fixture["first_party"].keys()),
+    "board_provider_headers":{p:digest(root.parent/p) for p in (
+        "target_mock/components/thm_board/include/thm/mock_board.hpp",
+        "target_mock/components/thm_hal/include/thm/mock_hal.hpp")},
     "resource_sampler_header_sha256":digest(root.parent/"sdk_wifi_probe/sdk_resource_sample.hpp"),
     "resource_sampler_stack":sampler_stack,
     "entry_stack":entry_stack,"section_bytes":sections,

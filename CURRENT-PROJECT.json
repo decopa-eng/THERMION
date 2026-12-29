@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Integrate original board-provider admission boundary into selected non-actuating runtime with explicit unavailable state and verified mapping prerequisites; no unqualified physical provider or actual device operation. Continue feasible local presentation integration.",
+    "priority": "Verify Rev554 exact native, SDK Linux and isolated selected target board/HAL integration, source/header hashes, link scope and image fit; continue qualified local presentation without physical provider admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85332,7 +85332,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 553,
+    "revision": 554,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85378,13 +85378,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Integrate original board-provider admission boundary into selected non-actuating runtime with explicit unavailable state and verified mapping prerequisites; no unqualified physical provider or actual device operation. Continue feasible local presentation integration.",
+    "next": "Verify Rev554 exact native, SDK Linux and isolated selected target board/HAL integration, source/header hashes, link scope and image fit; continue qualified local presentation without physical provider admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 553,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-INPUT-LOSS-REV553.json",
+      "candidate_revision": 554,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-BOARD-HAL-REV554.json",
       "latest_verified_revision": 553,
       "latest_verified_commit": "3eb222ae55fea338af8bf81c1e656331e460b96a",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-INPUT-LOSS-REV553-VERIFIED.json",
@@ -85393,7 +85393,7 @@
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Integrate original board-provider admission boundary into selected non-actuating runtime with explicit unavailable state and verified mapping prerequisites; no unqualified physical provider or actual device operation. Continue feasible local presentation integration.",
+      "next_executable_action": "Verify Rev554 exact native, SDK Linux and isolated selected target board/HAL integration, source/header hashes, link scope and image fit; continue qualified local presentation without physical provider admission.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4497,
@@ -85463,8 +85463,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "3eb222ae55fea338af8bf81c1e656331e460b96a",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85473,11 +85473,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "32eaf286654bb7fd4b285e0d71e411d294c689ab",
+      "candidate_input_commit": "12d708df7acf5303f7a1a6cedc7715624f974749",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 553,
-        "receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-INPUT-LOSS-REV553.json",
+        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "revision": 554,
+        "receipt": "spec/review/CANDIDATE-SELECTED-BOARD-HAL-REV554.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -85517,7 +85517,8 @@
         "generated_partition_fit": "VERIFIED_REV553_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
-        "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY"
+        "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
+        "board_hal": "PENDING_EXACT_CI"
       }
     },
     "historical_integration_through_rev360": {

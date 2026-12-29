@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 554,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "12d708df7acf5303f7a1a6cedc7715624f974749",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-LOCAL-INPUT-LOSS-REV553-VERIFIED.json",
+  "change": "Reuse existing original unmodified MockBoard and MockHal in selected non-actuating composition. Check unqualified board, absent qualified revision/resource admission, absent chamber/element observations, absent local input and indicator, unknown feedback after logical STOP before first presentation and at later explicit presentations. Contradictory provider scope refuses root; no polling cadence, physical driver, sensor submission, resource grant or external producer. Selected target adds only two existing units; fixture composition unchanged. Native and SDK Linux compile same providers; selected link auditor requires provider symbols and exact source/header hashes.",
+  "tests": "Three focused native checks in each existing profile; standalone SDK Linux marker required in existing boot process; existing target fixture/selected link and fit with extended inventory, normal documentation guards. No additional workflow or repeated successful historical test.",
+  "limitations": [
+    "Negative admission only, not qualified board detection, pin mapping, electrical behavior or positive provider grant. Mock HAL deliberately unavailable. Actual target execution, resource measurements and physical acceptance deferred. Technical self-review only."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

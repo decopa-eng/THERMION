@@ -3,6 +3,8 @@ set(CAND "${CMAKE_CURRENT_LIST_DIR}/../../main")
 set(FW "${CAND}/../..")
 set(SODIUM "${FW}/../sodium-install")
 idf_component_register(SRCS "runtime.cpp"
+    "${FW}/target_mock/components/thm_board/mock_board.cpp"
+    "${FW}/target_mock/components/thm_hal/mock_hal.cpp"
     "${CAND}/signed_http_exchange.cpp"
     "${CAND}/owned_loopback_exchange.cpp"
     "${CAND}/local_stream.cpp"
@@ -70,6 +72,8 @@ idf_component_register(SRCS "runtime.cpp"
     "${FW}/host/components/thm_config/mock_fault_journal.cpp"
     "${FW}/candidate_sodium/main/sodium_verifier.cpp"
     PRIV_INCLUDE_DIRS "${CAND}" "${SODIUM}/include"
+    "${FW}/target_mock/components/thm_board/include"
+    "${FW}/target_mock/components/thm_hal/include"
     "${FW}/network_mock/components/thm_wifi/include"
     "${FW}/software_candidate/components/thm_contracts/include"
     "${FW}/software_candidate/components/thm_wifi/include"
