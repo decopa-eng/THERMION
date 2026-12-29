@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Verify Rev558 selected target thermal per-function compiler stack evidence and configured main-task capacity, exact image impact and parser regressions; retain Rev557 SDK Linux evidence only after verifying unchanged runtime inputs. No physical execution or inferred full call-chain bound.",
+    "priority": "Review the selected thermal startup path for avoidable aggregate temporaries using verified compiler-frame evidence; implement a measurable improvement only if denial semantics and existing contracts are preserved. Otherwise continue the next missing non-actuating selected integration. No repeated desk models or physical execution.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85378,29 +85378,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify Rev558 selected target thermal per-function compiler stack evidence and configured main-task capacity, exact image impact and parser regressions; retain Rev557 SDK Linux evidence only after verifying unchanged runtime inputs. No physical execution or inferred full call-chain bound.",
+    "next": "Review the selected thermal startup path for avoidable aggregate temporaries using verified compiler-frame evidence; implement a measurable improvement only if denial semantics and existing contracts are preserved. Otherwise continue the next missing non-actuating selected integration. No repeated desk models or physical execution.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 558,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-STACK-REV558.json",
-      "latest_verified_revision": 557,
-      "latest_verified_commit": "595d0a0d59556e2969375094b8cbbec57a0f2808",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-DENIAL-REV557-VERIFIED.json",
+      "latest_verified_revision": 558,
+      "latest_verified_commit": "88c826e1f63c1f9a4b8e20dae458bcc674bbc084",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-STACK-REV558-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Verify Rev558 selected target thermal per-function compiler stack evidence and configured main-task capacity, exact image impact and parser regressions; retain Rev557 SDK Linux evidence only after verifying unchanged runtime inputs. No physical execution or inferred full call-chain bound.",
+      "next_executable_action": "Review the selected thermal startup path for avoidable aggregate temporaries using verified compiler-frame evidence; implement a measurable improvement only if denial semantics and existing contracts are preserved. Otherwise continue the next missing non-actuating selected integration. No repeated desk models or physical execution.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 5,
         "native_checks_per_profile": 4515,
         "sdk_linux_cases": 9,
         "sdk_linux_evidence_revision": 557,
         "sdk_linux_evidence_commit": "595d0a0d59556e2969375094b8cbbec57a0f2808",
-        "sdk_linux_status": "EXACT_EXECUTED",
+        "sdk_linux_status": "REUSED_UNCHANGED_INPUTS",
         "isolated_target_units": 84
       },
       "int_344": {
@@ -85412,7 +85412,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-DENIAL-REV557-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-STACK-REV558-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85463,8 +85463,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "88c826e1f63c1f9a4b8e20dae458bcc674bbc084",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85475,19 +85475,19 @@
       },
       "candidate_input_commit": "437c4e87db54765fe98d827efc99b2496b58ab71",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 558,
         "receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-STACK-REV558.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 557,
-          "commit": "595d0a0d59556e2969375094b8cbbec57a0f2808",
-          "receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-DENIAL-REV557-VERIFIED.json",
+          "revision": 558,
+          "commit": "88c826e1f63c1f9a4b8e20dae458bcc674bbc084",
+          "receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-STACK-REV558-VERIFIED.json",
           "image_bytes": 658672,
-          "image_sha256": "8769783f57cedcabdf2df25b95f1577ee79fd818b74a123deb75b80dddd3878a",
+          "image_sha256": "a0e2723c21b37684d26a5a210629a99ffd0582b73990de2b3bf281c255238081",
           "elf_bytes": 13923052,
-          "elf_sha256": "00a7a50123c9c86fff86d4ac083b9ed517ae779a5a31a3bb7ff3839d65015c5e",
+          "elf_sha256": "00715d7314ac4182806c69a7ad0552148c9acf68b45ec09d9e654d95507692f2",
           "first_party_units": 85,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85514,14 +85514,14 @@
             "write_authorized": false
           }
         },
-        "generated_partition_fit": "VERIFIED_REV557_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV558_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "STALE_DISPLAY_AFTER_RETIREMENT_REFUSED_NATIVE_AND_SDK_LINUX",
         "thermal_denial": "ACTUAL_MOCK_CHAIN_NATIVE_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "thermal_startup_stack": "PENDING_EXACT_CI"
+        "thermal_startup_stack": "VERIFIED_REV558_COMPILER_FRAMES_ONLY"
       }
     },
     "historical_integration_through_rev360": {
