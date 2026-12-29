@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev593 SDK Linux root TLS name preflight in query and moon modes with retained provider/authority and STOP behavior, both non-actuating ESP32-C3 links, native and record checks; compare matched Rev592 resource evidence. No real credentials, external printer, physical operation, flash or release.",
+    "priority": "WF-15/INT-344-B and linked WF-10/11/12: review only demonstrated remaining SDK, lifecycle or local/web integration gaps. No live HTTP backend, external provider or real credential admission absent required evidence. Preserve all physical, product and release gates. Rev593 scoped verification complete.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev593 SDK Linux root TLS name preflight in query and moon modes with retained provider/authority and STOP behavior, both non-actuating ESP32-C3 links, native and record checks; compare matched Rev592 resource evidence. No real credentials, external printer, physical operation, flash or release.",
+    "next": "WF-15/INT-344-B and linked WF-10/11/12: review only demonstrated remaining SDK, lifecycle or local/web integration gaps. No live HTTP backend, external provider or real credential admission absent required evidence. Preserve all physical, product and release gates. Rev593 scoped verification complete.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 593,
       "candidate_receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593.json",
-      "latest_verified_revision": 592,
-      "latest_verified_commit": "3b73d472748b76b72d353c0e0144334cf47df206",
-      "latest_verified_receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592-VERIFIED.json",
+      "latest_verified_revision": 593,
+      "latest_verified_commit": "3da801a88bcbf6a8775ca35eab8f3efff1390f8b",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev593 SDK Linux root TLS name preflight in query and moon modes with retained provider/authority and STOP behavior, both non-actuating ESP32-C3 links, native and record checks; compare matched Rev592 resource evidence. No real credentials, external printer, physical operation, flash or release.",
+      "next_executable_action": "WF-15/INT-344-B and linked WF-10/11/12: review only demonstrated remaining SDK, lifecycle or local/web integration gaps. No live HTTP backend, external provider or real credential admission absent required evidence. Preserve all physical, product and release gates. Rev593 scoped verification complete.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4649,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 592,
-        "sdk_linux_evidence_commit": "3b73d472748b76b72d353c0e0144334cf47df206",
+        "sdk_linux_evidence_revision": 593,
+        "sdk_linux_evidence_commit": "3da801a88bcbf6a8775ca35eab8f3efff1390f8b",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "3da801a88bcbf6a8775ca35eab8f3efff1390f8b",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85481,19 +85481,19 @@
       },
       "candidate_input_commit": "61a5101775245ed929f4da4a1e27b4dfb42ce3bc",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 593,
         "receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 592,
-          "commit": "3b73d472748b76b72d353c0e0144334cf47df206",
-          "receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592-VERIFIED.json",
-          "image_bytes": 662384,
-          "image_sha256": "18e46ceba8ac927aba0f62e916633e486ed44e29ef877f25ffb09c41535053db",
-          "elf_bytes": 13988512,
-          "elf_sha256": "01ba49fb815b51b899c637c1062e27aadcb8cfa81ba16d0be1fec0b92220a2d9",
+          "revision": 593,
+          "commit": "3da801a88bcbf6a8775ca35eab8f3efff1390f8b",
+          "receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593-VERIFIED.json",
+          "image_bytes": 662480,
+          "image_sha256": "82ae771cc19df3efaf85df04961ead80fb17f2c40acfe0162840df255ffc2a4e",
+          "elf_bytes": 13989708,
+          "elf_sha256": "e3548be66267cba09648519b49b7c93b195ee43c76816beb6415e00e2befa506",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,10 +85510,10 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 662384,
+            "image_bytes": 662480,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 386192,
+            "remaining_app_bytes": 386096,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
@@ -85522,7 +85522,7 @@
           "quarantine_manifest": {
             "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "f20f5ab040831c340b0f0c47110b048f947c59671ace2d7ffddb42384e121552"
+            "sha256": "e3e47e7ec6584895d8d407647b1748af85a68783ecc0e262285951bc6760c88c"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85679,10 +85679,15 @@
         "actual_sdk_registry_detach_executed": false
       },
       "printer_tls_name_preflight": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 593,
-        "receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593.json",
-        "scope": "EXISTING_TLS_NAME_CONTRACT_BEFORE_PRINTER_SESSION_AND_BORROWED_NETWORK_CALLBACKS"
+        "receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593-VERIFIED.json",
+        "scope": "EXISTING_TLS_NAME_CONTRACT_BEFORE_PRINTER_SESSION_AND_BORROWED_NETWORK_CALLBACKS",
+        "tested_commit": "3da801a88bcbf6a8775ca35eab8f3efff1390f8b",
+        "sdk_linux_modes": "2/2",
+        "malformed_name_refusals_total": 4,
+        "sdk_marker": "THERMION_TLS_ROOT_NAME_PREFLIGHT PASS",
+        "actual_external_printer_admitted": false
       }
     },
     "historical_integration_through_rev360": {
