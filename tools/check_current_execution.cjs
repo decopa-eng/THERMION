@@ -68,20 +68,31 @@ function validateCurrentExecution(m, files, load, phaseIds) {
    eq(previous.linux_runtime?.checks,v.linux_runtime.checks,"carried SDK results");
    eq(previous.linux_runtime?.exact_checkout_verified,true,"carried SDK original checkout");
    eq(previous.linux_runtime?.reused_from===undefined,true,"carried SDK direct source");
-   eq(carried.scope,"UNCHANGED_SDK_LINUX_INPUTS_BUILD_AUDIT_ONLY","carried SDK scope");
    const paths=carried.changed_paths;
+   const targetEntry="firmware/candidate_signed_exchange/main/selected_runtime.cpp";
+   const targetOnly=Array.isArray(paths)&&paths.includes(targetEntry);
+   eq(carried.scope,targetOnly?"UNCHANGED_SDK_LINUX_INPUTS_TARGET_ENTRY_ONLY":"UNCHANGED_SDK_LINUX_INPUTS_BUILD_AUDIT_ONLY","carried SDK scope");
+   if(targetOnly){
+     // Only the ESP target entry is excluded from the explicit Linux source list.
+     // Record the unchanged manifest identity at both endpoints; this is
+     // evidence lineage, not an automatic proof of the remote build graph.
+     const exclusion=carried.target_entry_exclusion;
+     eq(exclusion?.path,"firmware/candidate_signed_exchange/tls_linux/main/CMakeLists.txt","carried SDK source manifest");
+     eq(sha(exclusion?.source_blob)&&exclusion.source_blob===exclusion.target_blob,true,"carried SDK unchanged source manifest");
+     eq(exclusion?.selected_entry_absent,true,"carried SDK selected entry excluded");
+   }
    const permitted=new Set([".github/workflows/software-signed-exchange.yml",
       "firmware/candidate_signed_exchange/audit_selected_runtime.py",
       "firmware/candidate_signed_exchange/selected_image_fit.py",
       "firmware/candidate_signed_exchange/test_selected_image_fit.py",
       // Build evidence parsers and this documentation-only lineage guard.
-      // Never allow application code or SDK Linux workflow inputs here.
+      // No shared application code or SDK Linux workflow inputs allowed.
       "firmware/candidate_signed_exchange/stack_evidence.py",
       "firmware/candidate_signed_exchange/test_stack_evidence.py",
       "tools/check_current_execution.cjs",
       "CURRENT-PROJECT.json","PROJECT-STATE.md","DEVELOPMENT-BACKLOG.md"]);
    eq(Array.isArray(paths)&&paths.length>0&&new Set(paths).size===paths.length&&
-      paths.every(p=>permitted.has(p)||/^spec\/review\/CANDIDATE-.*-REV\d+(-VERIFIED)?\.json$/.test(p)),
+      paths.every(p=>permitted.has(p)||(targetOnly&&p===targetEntry)||/^spec\/review\/CANDIDATE-.*-REV\d+(-VERIFIED)?\.json$/.test(p)),
       true,"carried SDK build-only path inventory");
  }else if(v.linux_runtime?.tested_commit!==undefined)
    eq(v.linux_runtime.tested_commit,v.tested_commit,"SDK exact commit binding");
