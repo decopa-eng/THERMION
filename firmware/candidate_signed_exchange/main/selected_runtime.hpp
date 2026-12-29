@@ -107,12 +107,6 @@ inline constexpr char selected_runtime_boot_report[]=
         !h.evicted&&!h.rejected&&!h.loss_known&&!h.counters_saturated&&!h.latest&&
         !h.capture_age&&!h.snapshot_evaluated_at;
 }
-// The diagnostic console sink is separate from the disabled physical
-// display. Never publish a valid-looking report for a contradictory view.
-template<class Present>
-[[nodiscard]] bool selected_runtime_present(CandidateLocalDisplay const& d,Present&& present) noexcept {
-    return selected_disabled_display_ok(d)&&present(selected_runtime_boot_report);
-}
 // Scope check for the selected profile only, not a product safety
 // interlock. No unknown provider may be presented as a working one.
 [[nodiscard]] inline bool selected_runtime_event_ok(NetworkOwnerEventResult const& event) noexcept {
@@ -130,6 +124,23 @@ template<class Present>
         &&!turn.periodic&&!turn.next_periodic_tick
 #endif
         ;
+}
+// One checked publication path for startup and subsequent local events.
+// Root is the serialized owner; a test witness can exercise contradictory
+// observations without adding an injectable physical provider. No report
+// for a non-display turn, non-inhibited owner, or contradictory provider.
+// Caller retires the root on every non-presented result.
+enum class SelectedPresentationStatus : std::uint8_t {
+    presented, invalid_event, provider_scope_invalid, sink_failed
+};
+template<class Root,class Present>
+[[nodiscard]] SelectedPresentationStatus selected_runtime_present(Root const& root,
+    NetworkOwnerEventResult const& event,Present&& present) noexcept {
+    using P=SelectedPresentationStatus;
+    if(!event.display||!selected_runtime_event_ok(event)||!root.inhibited())
+        return P::invalid_event;
+    if(!root.providers_unavailable())return P::provider_scope_invalid;
+    return present(selected_runtime_boot_report)?P::presented:P::sink_failed;
 }
 enum class SelectedBootStatus : std::uint8_t {
     ready, stop_post_failed, stop_not_observed, display_post_failed,
@@ -152,7 +163,6 @@ template<class Post,class Next,class Present>
         if(!event.stop||!selected_runtime_event_ok(event)||!root.inhibited())
             return refuse(B::stop_not_observed);
     }
-    if(!root.providers_unavailable())return refuse(B::provider_scope_invalid);
     if(input.presentation(1,1,post)!=SelectedInputStatus::posted)
         return refuse(B::display_post_failed);
     {
@@ -162,10 +172,12 @@ template<class Post,class Next,class Present>
     }
     {
         const auto event=next();
-        if(!event.display||!selected_runtime_event_ok(event)||!root.inhibited())
-            return refuse(B::presentation_invalid);
-        if(!selected_runtime_present(*event.display,present))
-            return refuse(B::presentation_sink_failed);
+        switch(selected_runtime_present(root,event,present)){
+        case SelectedPresentationStatus::presented:break;
+        case SelectedPresentationStatus::invalid_event:return refuse(B::presentation_invalid);
+        case SelectedPresentationStatus::provider_scope_invalid:return refuse(B::provider_scope_invalid);
+        case SelectedPresentationStatus::sink_failed:return refuse(B::presentation_sink_failed);
+        }
     }
     return B::ready;
 }

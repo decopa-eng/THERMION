@@ -5540,7 +5540,7 @@ void application_wifi_setup_tests(){
                       "typed presentation posts only local display");
                 const auto display=loop.dispatch_notifications(bits);bits=0;
                 check(display.display&&selected_runtime_event_ok(display)&&
-                      selected_runtime_present(*display.display,present)&&reports==2,
+                      selected_runtime_present(selected,display,present)==SelectedPresentationStatus::presented&&reports==2,
                       "explicit local presentation emits one validated report");
                 check(selected_local_request(SelectedLocalRequest::stop,post)&&bits==owner_stop_bit,
                       "typed STOP posts only local stop");
@@ -5555,7 +5555,18 @@ void application_wifi_setup_tests(){
         // zero-valued optional. Contradictory views cannot reach the sink.
         unsigned calls=0;
         auto sink=[&](char const*) noexcept {++calls;return true;};
-        check(selected_runtime_present({},sink)&&calls==1,"empty disabled projection can report");
+        using P=SelectedPresentationStatus;
+        struct PresentationWitness {
+            bool inhibited_state{true},unavailable{true};
+            mutable unsigned provider_reads{};
+            bool inhibited() const noexcept{return inhibited_state;}
+            bool providers_unavailable() const noexcept{++provider_reads;return unavailable;}
+        } witness;
+        NetworkOwnerEventResult valid{};
+        valid.network.state=NetworkLoopState::waiting;
+        valid.display.emplace();
+        check(selected_runtime_present(witness,valid,sink)==P::presented&&calls==1&&
+              witness.provider_reads==1,"empty disabled projection and unavailable providers can report");
         for(unsigned field=0;field<15;++field){
             CandidateLocalDisplay d{};
             switch(field){
@@ -5578,9 +5589,35 @@ void application_wifi_setup_tests(){
             NetworkOwnerEventResult event{};
             event.network.state=NetworkLoopState::waiting;
             event.display=d;
-            check(!selected_runtime_event_ok(event)&&!selected_runtime_present(d,sink)&&calls==1,
+            check(!selected_runtime_event_ok(event)&&selected_runtime_present(witness,event,sink)==P::invalid_event&&
+                  calls==1&&witness.provider_reads==1,
                   "contradictory disabled projection never reaches sink");
         }
+        witness.unavailable=false;
+        check(selected_runtime_present(witness,valid,sink)==P::provider_scope_invalid&&
+              calls==1&&witness.provider_reads==2,
+              "contradictory provider at publication refuses report");
+        witness.inhibited_state=false;
+        check(selected_runtime_present(witness,valid,sink)==P::invalid_event&&
+              calls==1&&witness.provider_reads==2,
+              "non-inhibited owner cannot read provider or publish");
+        witness.inhibited_state=true;witness.unavailable=true;
+        auto no_display=valid;no_display.display.reset();
+        check(selected_runtime_present(witness,no_display,sink)==P::invalid_event&&
+              calls==1&&witness.provider_reads==2,
+              "waiting without display cannot publish");
+        auto coalesced=valid;coalesced.stop=thm::LocalStopStatus::delivered_mock;
+        check(selected_runtime_present(witness,coalesced,sink)==P::invalid_event&&
+              calls==1&&witness.provider_reads==2,
+              "contradictory STOP and display cannot publish");
+        auto wake=valid;wake.network.wake=0;
+        check(selected_runtime_present(witness,wake,sink)==P::invalid_event&&
+              calls==1&&witness.provider_reads==2,
+              "even zero-valued wake cannot publish");
+        auto reject=[&](char const*) noexcept {++calls;return false;};
+        check(selected_runtime_present(witness,valid,reject)==P::sink_failed&&
+              calls==2&&witness.provider_reads==3,
+              "valid report sink failure remains explicit");
     }
     {
         // The selected root uses actual unavailable board/HAL implementations,

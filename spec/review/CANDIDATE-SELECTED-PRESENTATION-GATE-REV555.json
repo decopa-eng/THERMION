@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 555,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "a59e98974e4710c7133399e4cee343089fcaea73",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-BOARD-HAL-REV554-VERIFIED.json",
+  "change": "Unify startup and later diagnostic presentation in the same checked function; remove the unchecked display-only publication helper. Require actual display event, coherent disabled projection, inhibited root and unavailable providers immediately before the sink. Move the startup provider check from before the display request to publication, keeping STOP first and the existing three non-actuating turns; no additional provider reads on successful publication. Invalid event, provider contradiction and sink failure have distinct results; callers retire on any refusal. Native witness exercises contradictions without adding an injectable physical provider.",
+  "tests": "Existing native profiles plus six focused cases per profile (provider contradiction, non-inhibited owner, missing display, coalesced STOP, zero-valued wake and sink failure), existing 15 projection mutations now exercise shared gate; existing SDK Linux shared startup and target link/fit plus normal documentation guards. No extra workflow.",
+  "limitations": [
+    "Provider check is negative software admission, not hardware observation or positive capability. Boot provider check occurs at publication rather than before non-actuating display dispatch. Console sink acknowledgement is not physical transmission or a hard latency guarantee. Actual target execution and physical/resource acceptance deferred. Technical self-review only."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

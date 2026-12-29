@@ -59,9 +59,13 @@ extern "C" void app_main(){
             std::puts("THERMION_SELECTED_RUNTIME INPUT_LOST");
             return;
         }
-        if(!selected_runtime_event_ok(event)||!root.inhibited()){refuse();return;}
-        if(event.display&&(!root.providers_unavailable()||
-                          !selected_runtime_present(*event.display,present))){refuse();return;}
+        if(event.display){
+            if(selected_runtime_present(root,event,present)!=SelectedPresentationStatus::presented){
+                refuse();return;
+            }
+        }else if(!selected_runtime_event_ok(event)||!root.inhibited()){
+            refuse();return;
+        }
     }
 }
 #endif
