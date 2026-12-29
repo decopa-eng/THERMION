@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev568 selected asset automatic generation in clean ESP32-C3 and SDK Linux builds, unchanged native tests, image/manifest identity and documentation. Then advance WF-12/WF-15 only on meaningful qualified transport integration, or WF-13/WF-19 measured resource improvements. No listener, device I/O, flash, upload or release.",
+    "priority": "Reduce avoidable legacy CI path fan-out for selected-runtime-only asset build infrastructure without excluding shared asset/runtime changes. Then advance WF-12/WF-15 through meaningful qualified transport integration or WF-13/WF-19 measured resource improvements. No actual HTTP listener, physical operation, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85379,29 +85379,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev568 selected asset automatic generation in clean ESP32-C3 and SDK Linux builds, unchanged native tests, image/manifest identity and documentation. Then advance WF-12/WF-15 only on meaningful qualified transport integration, or WF-13/WF-19 measured resource improvements. No listener, device I/O, flash, upload or release.",
+    "next": "Reduce avoidable legacy CI path fan-out for selected-runtime-only asset build infrastructure without excluding shared asset/runtime changes. Then advance WF-12/WF-15 through meaningful qualified transport integration or WF-13/WF-19 measured resource improvements. No actual HTTP listener, physical operation, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 568,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-BUILD-REV568.json",
-      "latest_verified_revision": 567,
-      "latest_verified_commit": "9505129943f8ee800dd64b0aa0caad4437e800a7",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATIC-WEB-PREVIEW-REV567-VERIFIED.json",
+      "latest_verified_revision": 568,
+      "latest_verified_commit": "25262d88cc5edbb36f42484a71c4dc3920eb5350",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-BUILD-REV568-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev568 selected asset automatic generation in clean ESP32-C3 and SDK Linux builds, unchanged native tests, image/manifest identity and documentation. Then advance WF-12/WF-15 only on meaningful qualified transport integration, or WF-13/WF-19 measured resource improvements. No listener, device I/O, flash, upload or release.",
+      "next_executable_action": "Reduce avoidable legacy CI path fan-out for selected-runtime-only asset build infrastructure without excluding shared asset/runtime changes. Then advance WF-12/WF-15 through meaningful qualified transport integration or WF-13/WF-19 measured resource improvements. No actual HTTP listener, physical operation, flash, upload or release.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 12,
         "native_checks_per_profile": 4553,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 567,
-        "sdk_linux_evidence_commit": "9505129943f8ee800dd64b0aa0caad4437e800a7",
+        "sdk_linux_evidence_revision": 568,
+        "sdk_linux_evidence_commit": "25262d88cc5edbb36f42484a71c4dc3920eb5350",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85414,7 +85414,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATIC-WEB-PREVIEW-REV567-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-BUILD-REV568-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85465,8 +85465,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "25262d88cc5edbb36f42484a71c4dc3920eb5350",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,19 +85477,19 @@
       },
       "candidate_input_commit": "9732cce46b6da630d0e0a0712e702b297d3e2954",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 568,
         "receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-BUILD-REV568.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 567,
-          "commit": "9505129943f8ee800dd64b0aa0caad4437e800a7",
-          "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-WEB-PREVIEW-REV567-VERIFIED.json",
+          "revision": 568,
+          "commit": "25262d88cc5edbb36f42484a71c4dc3920eb5350",
+          "receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-BUILD-REV568-VERIFIED.json",
           "image_bytes": 661792,
-          "image_sha256": "aa86aa75cad7b19b2ac81e274246586663d1571f3e96ba2ea4429b156b082d04",
-          "elf_bytes": 13982472,
-          "elf_sha256": "a573001bdd66834b78fe2d431d0485dbb9912ac26b2e341b3ef182fc4b2aeff4",
+          "image_sha256": "0f7ded7cb47e6f95ed035d76ee8dff8480bf48db37986645729579a786636c3e",
+          "elf_bytes": 13982512,
+          "elf_sha256": "07e334bd64cde68398001339b3d5d604636b23e6d48188fcc2dd01b4e1b91921",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85516,11 +85516,13 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16172,
+            "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "d2924e50cd63c28cd72c3c7d8f226c3a7d221b06604c833d34491b8ed625e9aa"
+            "sha256": "cf5f5ffb770d1e866b29eb505457fc67eda8e4d1eadbc4bcc4528e2e2fccc7dc"
           },
           "static_web_preview": {
+            "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
+            "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
             "generated_header_sha256": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
             "gzip_bytes": 1224,
             "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
@@ -85536,21 +85538,21 @@
             "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
           }
         },
-        "generated_partition_fit": "VERIFIED_REV567_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV568_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "STALE_DISPLAY_AFTER_RETIREMENT_REFUSED_NATIVE_AND_SDK_LINUX",
         "thermal_denial": "ACTUAL_MOCK_CHAIN_NATIVE_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "thermal_startup_stack": "VERIFIED_REV567_COMPILER_FRAMES_ONLY",
-        "reset_reason_report": "VERIFIED_REV567_LINK_ONLY",
-        "main_task_stack_report": "VERIFIED_REV567_LINK_ONLY",
-        "image_identity": "VERIFIED_REV567_BUILD_ONLY",
-        "quarantine_manifest": "VERIFIED_REV567_BUILD_ONLY",
+        "thermal_startup_stack": "VERIFIED_REV568_COMPILER_FRAMES_ONLY",
+        "reset_reason_report": "VERIFIED_REV568_LINK_ONLY",
+        "main_task_stack_report": "VERIFIED_REV568_LINK_ONLY",
+        "image_identity": "VERIFIED_REV568_BUILD_ONLY",
+        "quarantine_manifest": "VERIFIED_REV568_BUILD_ONLY",
         "notification_validation": "NATIVE_AND_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
         "static_web_preview": "NATIVE_AND_SDK_LINUX_VERIFIED_EXACT_DROM_ASSET_TARGET_LINK_ONLY",
-        "asset_build": "PENDING_EXACT_CI"
+        "asset_build": "ACTUAL_SDK_LINUX_AND_ESP32C3_AUTOMATIC_GENERATION_VERIFIED"
       }
     },
     "historical_integration_through_rev360": {
