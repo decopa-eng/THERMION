@@ -96,11 +96,18 @@ NativeAdvisory CandidatePrinter::view() noexcept {
         else return owner.view(now);
     },owner_);
     // A passive display read can be the first observer of session loss.
-    // Do not keep an owned pending socket (or sensitive request) alive
-    // until a later transport step when that admission is already gone.
-    if(http_pending()&&(result.network!=session_network_||*now>=http_deadline_)){
+    // Its borrowed network callback may also cross a previously admitted
+    // session or HTTP cutoff while still returning a valid entry receipt.
+    // No extra provider call or synthetic bad clock through the shared
+    // network; retire only this provider after the visitor has returned.
+    const auto after=platform_monotonic_tick();
+    if(!after||*after<*now||
+       (session_&&*now<session_deadline_&&*after>=session_deadline_)||
+       (http_pending()&&(result.network!=session_network_||*after>=http_deadline_))){
         close();return {};
     }
+    // A session already expired at entry, with no owned transport, still
+    // follows the provider's ordinary explicit higher-ID renewal contract.
     return result;
 }
 bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,NetworkTick duration,

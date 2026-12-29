@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "revision": 599,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-11",
+    "WF-15",
+    "WF-12"
+  ],
+  "input_commit": "16013b71072e7bc5665d471a7021501320546e52",
+  "input_content_tree": "921a61dfefe21f17456d14258bf2e3ce40ea2ad0",
+  "branch": "integration/rev599-printer-passive-view-deadline",
+  "previous_verified": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
+  "previous_verified_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
+  "scope": "PASSIVE_PRINTER_VIEW_SESSION_AND_OWNED_HTTP_COMPLETION_CUTOFF",
+  "date_utc": "2026-12-29T20:32:55Z",
+  "defect": "CandidatePrinter::view used its pre-provider clock for the result and pending transport cleanup. A valid original borrowed network receipt can return after the already-admitted session cutoff or shorter owned HTTP cutoff, exposing stale advisory/revisions and leaving the socket open.",
+  "design": "After the visitor returns, re-sample platform monotonic time; refuse missing/backward same-turn clock, an initially live session crossing its original cutoff, or pending transport loss/expiry using the new sample. Close only the selected CandidatePrinter and its owned transport; do not make another provider observation or send a synthetic missing tick through shared network. Ordinary session already expired at entry with no owned transport follows existing explicit higher-ID renewal. No additional persistent state, retiming of observation, or auto-retry.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/candidate_printer.cpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "prior_main_ci": {
+    "commit": "16013b71072e7bc5665d471a7021501320546e52",
+    "run_ids": [
+      52606290318,
+      52606290232,
+      52606290297,
+      52606290333,
+      52606290308,
+      52606290330
+    ],
+    "all_success": true,
+    "branch": "main",
+    "first_attempt": true
+  },
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23, sanitizer OFF, existing warning/error flags; Wno-unused-function only in temporary narrowed test harness",
+    "dependency": "Locally built static official libsodium 1.0.22-RELEASE tag 77e1ce5d6dee871c49ef211222ba18ef0c486bda; reused unchanged Rev597 objects, recompiled only CandidatePrinter for fixed differential; not exact hosted toolchain or tarball.",
+    "focused_entry": "application_printer_tests",
+    "old_code": "66/71",
+    "old_exit_code": 1,
+    "old_log_sha256": "175c98b1011e8dcf82c550e87ec314977697ea64ba3b0d87afa7c4a9cb184fe2",
+    "expected_failures": 5,
+    "fixed_code": "71/71",
+    "fixed_exit_code": 0,
+    "fixed_log_sha256": "40bb0fbef819668c0b9d2541f342a06c35d5f55437426473c54fe3c4b8f440dc",
+    "expected_new_checks_per_profile": 28,
+    "scope": "Actual CLOCK_MONOTONIC; 750000 us session or HTTP budget, delayed original valid receipt 760000 us. Prior parsed PrusaLink advisory, actual isolated TCP pair for pending HTTP. Ordinary expiry control uses 100000 us and 110000 us wait. No missing/regressed clock injection.",
+    "logs_archived": false
+  },
+  "tests_planned": [
+    "Exact native ON/OFF: expected 4824 each. Four timely/late standalone session and shorter owned HTTP cases, observed deadline bounds, no stale network/lane/advisory/revision, no extra callback or retry, socket closed before send, shared network preserved, ordinary explicit renewal retained.",
+    "Existing exact SDK Linux regression 9/9 including actual SDK TLS query and dashboard deadline fixture; new delay witness native only, not new TLS overrun injection.",
+    "Exact isolated/selected ESP32-C3 links, matched resource comparison and current execution guard."
+  ],
+  "baseline": {
+    "source_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
+    "main_head": "16013b71072e7bc5665d471a7021501320546e52",
+    "native_checks_per_profile": 4796,
+    "sdk_linux_cases": 9,
+    "selected_image_bytes": 663232,
+    "selected_image_sha256": "18a4e4efcdd481225f7f149852c0921b93b3deb952004970512114a87aeaddd5"
+  },
+  "review": "Owner-authorized original THERMION software, repository source exposure, technical self-review not independent. No external reference firmware or USB Flasher changes.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-11 / WF-15 / INT-344-B (linked WF-12): inspect CandidatePrinter::view post-provider monotonic observation against the original session/owned HTTP cleanup cutoff. Prove with a valid, delayed synthetic network receipt whether stale advisory or pending transport survives the deadline; if demonstrated, refuse stale result and retire only the affected provider with targeted controls. Preserve selected unconfigured preview, no external printer/credentials, physical operation, flash or release.",
+    "priority": "WF-11 / WF-15 / INT-344-B (linked WF-12): verify exact Rev599 passive printer view deadline candidate native ON/OFF, existing SDK Linux regression, isolated/selected ESP32-C3 link and matched resource/record evidence. Scope session and pending transport cutoff, not field age re-evaluation; no physical/external operation, flash or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 598,
+    "revision": 599,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-11 / WF-15 / INT-344-B (linked WF-12): inspect CandidatePrinter::view post-provider monotonic observation against the original session/owned HTTP cleanup cutoff. Prove with a valid, delayed synthetic network receipt whether stale advisory or pending transport survives the deadline; if demonstrated, refuse stale result and retire only the affected provider with targeted controls. Preserve selected unconfigured preview, no external printer/credentials, physical operation, flash or release.",
+    "next": "WF-11 / WF-15 / INT-344-B (linked WF-12): verify exact Rev599 passive printer view deadline candidate native ON/OFF, existing SDK Linux regression, isolated/selected ESP32-C3 link and matched resource/record evidence. Scope session and pending transport cutoff, not field age re-evaluation; no physical/external operation, flash or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 598,
-      "candidate_receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598.json",
+      "candidate_revision": 599,
+      "candidate_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599.json",
       "latest_verified_revision": 598,
       "latest_verified_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
       "latest_verified_receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-11 / WF-15 / INT-344-B (linked WF-12): inspect CandidatePrinter::view post-provider monotonic observation against the original session/owned HTTP cleanup cutoff. Prove with a valid, delayed synthetic network receipt whether stale advisory or pending transport survives the deadline; if demonstrated, refuse stale result and retire only the affected provider with targeted controls. Preserve selected unconfigured preview, no external printer/credentials, physical operation, flash or release.",
+      "next_executable_action": "WF-11 / WF-15 / INT-344-B (linked WF-12): verify exact Rev599 passive printer view deadline candidate native ON/OFF, existing SDK Linux regression, isolated/selected ESP32-C3 link and matched resource/record evidence. Scope session and pending transport cutoff, not field age re-evaluation; no physical/external operation, flash or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4796,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,7 +85479,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "c3ed5b36dad887f142c4752de041e6c133e8d0a7",
+      "candidate_input_commit": "16013b71072e7bc5665d471a7021501320546e52",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 598,
@@ -85745,6 +85745,15 @@
         "sdk_linux_cases": "2/2",
         "sdk_marker": "THERMION_SDK_DASHBOARD_DEADLINE 2/2 PASS",
         "missing_or_regressed_clock_separately_injected": false
+      },
+      "printer_passive_view_deadline": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 599,
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599.json",
+        "scope": "PASSIVE_PRINTER_VIEW_SESSION_AND_OWNED_HTTP_COMPLETION_CUTOFF",
+        "focused_local_old": "66/71",
+        "focused_local_fixed": "71/71",
+        "expected_native_new_checks_per_profile": 28
       }
     },
     "historical_integration_through_rev360": {

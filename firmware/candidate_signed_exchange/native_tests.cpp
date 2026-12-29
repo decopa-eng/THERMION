@@ -7086,6 +7086,96 @@ void application_printer_tests(){
         check(!app.printer_view().network&&!app.select_printer(wifi.port(),config,serial,profile)&&
               !app.begin_printer(id,3,1000000)&&!send(token,test.body),"closed application denies printer input");
     }
+    // Passive view with a valid original network receipt that returns
+    // after either the existing session or a shorter owned HTTP deadline.
+    // A previously delivered advisory must not escape; no second network
+    // callback, synthetic loss, or automatic restart may be introduced.
+    for(bool pending:{false,true})for(bool late:{false,true}){
+        constexpr NetworkTick budget=750000;
+        constexpr NetworkIdentity id{1,1};
+        NetworkStatusOwner wifi(10000000);
+        struct ViewProbe {
+            NetworkStatusOwner* source;
+            unsigned reads{};
+            bool armed{},delay{};
+            std::optional<NetworkTick> entered{},finished{};
+            std::optional<NetworkStatus> receipt{};
+        } probe{&wifi};
+        NetworkStatusPort borrowed{&probe,[](void* p,std::optional<NetworkTick> tick) noexcept {
+            auto& x=*static_cast<ViewProbe*>(p);++x.reads;
+            const auto report=x.source->current(tick);
+            if(x.armed){
+                x.armed=false;x.entered=tick;x.receipt=report;
+                if(x.delay)std::this_thread::sleep_for(std::chrono::microseconds(760000));
+                x.finished=platform_monotonic_tick();
+            }
+            return report;
+        }};
+        CandidatePrinter printer;
+        const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,10000000,0,0};
+        const auto started=platform_monotonic_tick();if(!started)std::abort();
+        check(wifi.submit({id,1,*started,LinkPhase::addressed},started)&&printer.select(borrowed,config)&&
+              printer.begin(id,1,pending?5000000:budget),"passive view deadline fixture selected session");
+        auto lower=started,upper=platform_monotonic_tick();
+        constexpr std::string_view body=R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
+        const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
+            "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
+        const SessionToken token{L::http,id,1,1};
+        check(printer.submit(token,{reinterpret_cast<const std::uint8_t*>(frame.data()),frame.size()},100000)&&
+              printer.view().observation.progress_permille.has_value(),"passive view fixture has actual prior advisory");
+        std::optional<TcpPair> pair;int fd=-1;
+        if(pending){
+            pair.emplace();fd=pair->client;pair->client=-1;
+            lower=platform_monotonic_tick();
+            const bool begun=printer.begin_http(OwnedStream(fd),{L::http,id,1,2},budget);
+            upper=platform_monotonic_tick();
+            check(begun&&!closed_fd(fd),"passive view owns a shorter HTTP operation before read");
+        }
+        const auto reads=probe.reads;
+        probe.armed=true;probe.delay=late;
+        const auto view=printer.view();
+        check(lower&&upper&&probe.entered&&probe.finished&&probe.receipt&&
+              addressed_identity(probe.receipt,probe.entered)==id&&*probe.entered<*lower+budget&&
+              (late?*probe.finished>=*upper+budget:*probe.finished<*lower+budget)&&probe.reads==reads+1,
+              "passive view used one valid original witness within or crossing exact deadline bounds");
+        check(late?(!view.network&&!view.lane&&!view.observation.identity&&!view.observation.activity&&
+                    !view.observation.progress_permille&&!view.revisions.activity&&!view.revisions.progress):
+                   (view.network==id&&view.lane==L::http&&view.observation.identity&&
+                    view.observation.activity&&view.observation.activity->value==A::printing&&
+                    view.observation.progress_permille&&view.observation.progress_permille->value==500&&
+                    view.revisions.activity==1&&view.revisions.progress==1),
+              "late passive result has no advisory or stale revisions; timely report is unchanged");
+        if(pending){
+            char byte{};const auto count=recv(pair->server,&byte,1,MSG_DONTWAIT);
+            check(late?(closed_fd(fd)&&count==0):(!closed_fd(fd)&&count<0&&(errno==EAGAIN||errno==EWOULDBLOCK)),
+                  "late passive view closes owned HTTP before any send; timely view preserves pending socket");
+        }
+        if(late){
+            const auto before=probe.reads;
+            check(!printer.view().network&&printer.step_http()==PrinterHttpProgress::refused&&
+                  !printer.begin(id,2,1000000)&&probe.reads==before,
+                  "late passive view terminally retires only selected provider without retries or reads");
+        }
+        const auto after=platform_monotonic_tick();
+        check(after&&addressed_identity(wifi.current(after),after)==id,
+              "passive deadline disposition preserves shared live network");
+        if(pending&&!late)printer.cancel_http();
+    }
+    // Ordinary expiry already visible at entry is not a crossed callback
+    // cutoff. Preserve the explicit higher-ID renewal contract if no HTTP
+    // transport is owned; never restart the session automatically.
+    {
+        constexpr NetworkIdentity id{1,1};NetworkStatusOwner wifi(10000000);
+        CandidatePrinter printer;
+        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,10000000,0,0};
+        check(wifi.submit({id,1,*now,LinkPhase::addressed},now)&&printer.select(wifi.port(),config)&&
+              printer.begin(id,1,100000),"passive view already-expired session control");
+        std::this_thread::sleep_for(std::chrono::microseconds(110000));
+        check(!printer.view().network&&!printer.view().observation.identity&&
+              printer.begin(id,2,1000000)&&printer.view().network==id,
+              "ordinary expired session allows only explicit higher-ID renewal without owned HTTP");
+    }
     // A complete provider notification can return its original valid
     // network receipt even after the operation's absolute deadline.
     // Cover the common submit gate directly and via the owned HTTP EOF path.
