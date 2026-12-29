@@ -131,7 +131,7 @@ for c in json.loads((build/"compile_commands.json").read_text()):
     assert any(pathlib.Path(x).name=="riscv32-esp-elf-g++" for x in args[:3])
     found[rel]=digest(p)
     if rel==entry:entry_stack=stack_for_command(c,args,build,
-        ("void app_main()", "report_boot_reset()", "report_boot_heap()", "report_boot_stack()"),
+        ("void app_main()", "report_boot_reset()", "report_boot_heap()", "report_boot_stack()", "report_heap_sample("),
         ("SelectedRuntimeRoot::SelectedRuntimeRoot()", "SdkNetworkOwnerLoop<Root>::advance()",
          "NetworkOwnerLoop<Root>::dispatch_notifications(", "SelectedRuntimeRoot::providers_unavailable()",
          "NetworkOwnerLoop<Root>::dispatch(bool)"))
@@ -195,7 +195,7 @@ for name in ("app_main","CandidateApplication::local_stop(","CandidateApplicatio
              "thm::plan_web_preview(", "thm::web_asset_representation()",
              "thm::MockBoard::observe() const",
              "thm::MockHal::raw(","thm::MockHal::local_input() const", "thm::MockHal::feedback() const",
-             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap_pair(","report_boot_heap()", "report_boot_reset()", "esp_reset_reason", "report_boot_stack()", "uxTaskGetStackHighWaterMark"):
+             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap_pair(","report_boot_heap()", "report_heap_sample(", "report_boot_reset()", "esp_reset_reason", "report_boot_stack()", "uxTaskGetStackHighWaterMark"):
     assert name in symbols,name
 for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update_fixture()",
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "revision": 586,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-13",
+    "WF-19"
+  ],
+  "input_commit": "3c1597bfce3d254ec7d0b64c53ae02e9eafb08d1",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-PAIR-REV585-VERIFIED.json",
+  "previous_verification_record_workflows": {
+    "commit": "3c1597bfce3d254ec7d0b64c53ae02e9eafb08d1",
+    "success": 4,
+    "total": 4,
+    "ids": [
+      52533788660,
+      52533788780,
+      52533788722,
+      52533788683
+    ]
+  },
+  "finding": "Rev585 paired report added 608 B image including 224 B rodata. Duplicate metric format strings offer a narrowly scoped measurable optimization opportunity.",
+  "changes": [
+    "One noinline formatter for both distinct lane/scope labels, all existing metric fields and shared pair elapsed value. Internal diagnostic line gains additive pair_elapsed_us; no sampling or budget change, exactly two successful printf calls retained. Failure line unchanged.",
+    "Require actual helper link and capture matched per-function frame in existing audit; retain all existing guards."
+  ],
+  "tests": {
+    "expected_native_checks_per_profile": 4588,
+    "scope": "Applicable automatic native/target and record checks; compare selected image, rodata, text, tracked RAM/IRAM, report and helper direct frame sum against Rev585. No redundant SDK Linux run; carry only direct Rev584 evidence after exact allowed diff and unchanged source manifest."
+  },
+  "baseline": {
+    "revision": 585,
+    "image_bytes": 662432,
+    "flash_text_bytes": 489868,
+    "flash_rodata_bytes": 128616,
+    "static_dram_bytes": 23748,
+    "iram_text_bytes": 35362,
+    "app_main_frame_bytes": 432,
+    "report_boot_heap_frame_bytes": 128,
+    "sampler_largest_compiler_frame_bytes": 128
+  },
+  "linux_input_exclusion": {
+    "path": "firmware/candidate_signed_exchange/tls_linux/main/CMakeLists.txt",
+    "source_blob": "67966bce6f583802e2fb2e86711b259ad1fa2baf",
+    "selected_entry_absent": true
+  },
+  "decision_rule": "No claimed improvement before exact CI; retain only if measured size benefit justifies direct call-frame tradeoff, otherwise restore Rev585 without weakening audit.",
+  "limitations": [
+    "Target build only, no runtime output verification or physical heap values. Additive diagnostic field is not a change to a public C ABI, wire or persisted contract. Direct compiler frame sum is not a full call-chain bound. No physical operation."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
