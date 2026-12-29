@@ -367,6 +367,64 @@ extern "C" void app_main(){
         if(!post(owner_work_bit)||finite.advance().network.state!=NetworkLoopState::notification_invalid||
            witness.polls!=polls_before_empty||witness.closes!=1)
             fail("SDK empty notification terminal state");
+        // The actual SDK adapter must use the due wake after a late
+        // display rather than wait indefinitely or return stale data.
+        // A STOP posted during that callback still wins the next dispatch.
+        struct DashboardDeadlineWitness {
+            TaskHandle_t task{};
+            std::optional<NetworkTick> deadline{},entered{},finished{};
+            unsigned polls{},stops{},displays{},closes{};
+            bool post_stop{},posted{};
+            CandidateNetworkTurn poll_network_turn() noexcept {
+                ++polls;CandidateNetworkTurn turn{};
+                turn.wifi=polls==1?WifiConnectionState::admitted:WifiConnectionState::retired;
+                if(polls==1)turn.cleanup_deadline=deadline;
+                return turn;
+            }
+            thm::LocalStopStatus local_stop() noexcept {++stops;return thm::LocalStopStatus::delivered_mock;}
+            CandidateLocalDisplay local_dashboard() noexcept {
+                ++displays;entered=platform_monotonic_tick();
+                // This is an isolated Linux test callback, not an SDK
+                // provider implementation or an actual device delay.
+                if(entered&&deadline&&*entered<*deadline)
+                    ::usleep(static_cast<useconds_t>(*deadline-*entered+1000));
+                finished=platform_monotonic_tick();
+                if(post_stop)posted=signal_owner_stop(task);
+                CandidateLocalDisplay display{};display.wifi=WifiConnectionState::retired;return display;
+            }
+            void close() noexcept {++closes;}
+        };
+        for(bool post_stop:{false,true}){
+            DashboardDeadlineWitness late{};late.task=task;late.post_stop=post_stop;
+            late.deadline=platform_deadline(platform_monotonic_tick(),500000);
+            SdkNetworkOwnerLoop late_loop(late,task,1000000,2000000);
+            if(!late.deadline||!post(owner_work_bit|owner_display_bit))fail("SDK dashboard due fixture post");
+            const auto scheduled=late_loop.try_advance();
+            if(scheduled.network.state!=NetworkLoopState::serviced||!scheduled.network.turn||
+               scheduled.network.wake!=late.deadline||scheduled.display||scheduled.stop||late.polls!=1||late.displays)
+                fail("SDK dashboard due scheduled");
+            const auto result=late_loop.advance();
+            if(!late.entered||!late.finished||*late.entered>=*late.deadline||*late.finished<*late.deadline||
+               late.displays!=1||late.closes||result.display||result.network.wake)
+                fail("SDK overdue dashboard refused");
+            if(post_stop){
+                if(!late.posted||!result.stop||*result.stop!=thm::LocalStopStatus::delivered_mock||
+                   result.network.turn||late.stops!=1||late.polls!=1)
+                    fail("SDK overdue dashboard STOP priority");
+                const auto cleanup=late_loop.try_advance();
+                if(cleanup.network.state!=NetworkLoopState::serviced||!cleanup.network.turn||
+                   cleanup.network.turn->wifi!=WifiConnectionState::retired||cleanup.network.wake||
+                   cleanup.stop||cleanup.display||late.polls!=2)
+                    fail("SDK overdue dashboard separate post-STOP cleanup");
+            }else if(result.stop||result.network.state!=NetworkLoopState::serviced||!result.network.turn||
+                     result.network.turn->wifi!=WifiConnectionState::retired||late.polls!=2||late.stops)
+                fail("SDK overdue dashboard immediate cleanup");
+            const auto quiet=late_loop.try_advance();
+            if(quiet.network.state!=NetworkLoopState::waiting||quiet.network.turn||quiet.network.wake||
+               quiet.stop||quiet.display||late.polls!=2||late.displays!=1||late.closes)
+                fail("SDK overdue dashboard no retry");
+        }
+        std::puts("THERMION_SDK_DASHBOARD_DEADLINE 2/2 PASS");
         std::puts("THERMION_SDK_SELECTED_EMPTY_NOTIFICATION PASS");
         std::puts("THERMION_SDK_SELECTED_OWNER_ADAPTER PASS");
         std::puts("THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS");

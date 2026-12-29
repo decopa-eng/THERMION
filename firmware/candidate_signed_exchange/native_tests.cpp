@@ -6109,14 +6109,19 @@ void application_wifi_setup_tests(){
         struct RetiringDisplayRoot {
             unsigned polls{},displays{},stops{},closes{};
             bool retired{};
+            std::optional<NetworkTick> expires{};
             CandidateNetworkTurn poll_network_turn() noexcept {
                 ++polls;CandidateNetworkTurn turn{};
                 turn.wifi=retired?WifiConnectionState::retired:WifiConnectionState::admitted;
+                if(!retired)turn.cleanup_deadline=expires;
                 return turn;
             }
             thm::LocalStopStatus local_stop() noexcept {++stops;return thm::LocalStopStatus::delivered_mock;}
             CandidateLocalDisplay local_dashboard() noexcept {
                 ++displays;retired=true;CandidateLocalDisplay display{};
+                const auto now=platform_monotonic_tick();
+                if(now&&expires&&*now<*expires)
+                    std::this_thread::sleep_for(std::chrono::microseconds(*expires-*now+1000));
                 display.wifi=WifiConnectionState::retired;return display;
             }
             void close() noexcept {++closes;}
@@ -6141,6 +6146,27 @@ void application_wifi_setup_tests(){
               !retired_idle.network.turn&&!retired_idle.network.wake&&!retired_idle.display&&!retired_idle.stop&&
               retiring.polls==2&&retiring.displays==1&&!retiring.stops&&!retiring.closes,
               "retirement forces one fresh turn and leaves no stale display or wake");
+        // A late retiring dashboard must also keep an immediately due
+        // wake until the next dispatch. Clearing it while suppressing the
+        // display would allow the SDK adapter to wait indefinitely.
+        RetiringDisplayRoot late_retiring;
+        late_retiring.expires=platform_deadline(platform_monotonic_tick(),750000);
+        NetworkOwnerLoop late_retiring_loop(late_retiring,1000000000,2000000000);
+        const auto before_late=late_retiring_loop.dispatch_notifications(owner_work_bit|owner_display_bit);
+        const auto late_display=late_retiring_loop.dispatch_notifications(0);
+        check(late_retiring.expires&&before_late.network.state==NetworkLoopState::serviced&&
+              before_late.network.wake==late_retiring.expires&&late_retiring.retired&&late_retiring.displays==1&&
+              late_display.network.state==NetworkLoopState::waiting&&late_display.network.wake==late_retiring.expires&&
+              !late_display.network.turn&&!late_display.stop&&!late_display.display&&late_retiring.polls==1,
+              "late retiring dashboard suppressed without dropping due wake");
+        const auto late_retired_turn=late_retiring_loop.dispatch_notifications(0);
+        const auto late_retired_idle=late_retiring_loop.dispatch_notifications(0);
+        check(late_retired_turn.network.state==NetworkLoopState::serviced&&late_retired_turn.network.turn&&
+              late_retired_turn.network.turn->wifi==WifiConnectionState::retired&&!late_retired_turn.network.wake&&
+              !late_retired_turn.display&&!late_retired_turn.stop&&late_retired_idle.network.state==NetworkLoopState::waiting&&
+              !late_retired_idle.network.turn&&!late_retired_idle.network.wake&&!late_retired_idle.display&&
+              late_retiring.polls==2&&late_retiring.displays==1&&!late_retiring.stops&&!late_retiring.closes,
+              "late retiring dashboard forces fresh turn without further presentation or repeated cleanup");
         // A live turn without a representable next wake is terminal.
         // In particular, a provisional network result must not escape
         // the named result on this failure path.
@@ -6299,6 +6325,84 @@ void application_wifi_setup_tests(){
         check(app.poll_network_turn().wifi==expected&&f.aborts==1&&!ended.cleanup_deadline&&
               !ended.next_wake(100,10,100),
               "terminal setup turn does not repeat cleanup or schedule a wake");
+    }
+    // Actual composed application root with an existing synthetic Wi-Fi
+    // trial, and a borrowed preference read crossing its cleanup deadline.
+    // The callback only reads mock preference state; it cannot commit or
+    // consume the trial. Use the actual monotonic epoch, not a fake tick.
+    for(unsigned phase=0;phase<3;++phase){
+        Fixture f;auto ports=f.ports();
+        struct Preference {
+            std::optional<NetworkTick> delay_until{},entered{},finished{};
+            unsigned reads{},writes{};
+        } prefs;
+        const CandidateLocalStorage local{{&prefs,[](void* p) noexcept -> thm::ConfigRead {
+            auto& x=*static_cast<Preference*>(p);++x.reads;x.entered=platform_monotonic_tick();
+            if(x.entered&&x.delay_until&&*x.entered<*x.delay_until)
+                std::this_thread::sleep_for(std::chrono::microseconds(*x.delay_until-*x.entered+1000));
+            x.finished=platform_monotonic_tick();
+            return {thm::ConfigReadStatus::record,thm::MockConfigRecord{thm::mock_config_schema,1,{true,1}}};
+        },[](void* p,thm::MockConfigRecord const&,thm::MockConfigRecord const&) noexcept {
+            ++static_cast<Preference*>(p)->writes;return thm::ConfigCommit::not_committed;
+        }},{},0};
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,local,{},ports);
+        check(app.begin_wifi_setup(1,1,20,750000,true)==R::testing&&f.staged,
+              "dashboard cleanup deadline trial fixture");
+        if(!f.staged)std::abort();
+        const auto expiry=f.staged->expiry;
+        NetworkOwnerLoop loop(app,2000000,5000000);
+        const auto first=loop.dispatch_notifications(owner_work_bit|owner_display_bit);
+        check(first.network.state==NetworkLoopState::serviced&&first.network.turn&&
+              first.network.turn->wifi==WifiConnectionState::testing&&first.network.wake==expiry&&
+              !first.display&&!first.stop&&!prefs.reads&&!f.aborts,
+              "first owner turn defers display to the explicit trial cleanup deadline");
+        const auto network_reads=f.network_reads;
+        if(phase==1)prefs.delay_until=expiry;
+        if(phase==2){
+            const auto now=platform_monotonic_tick();
+            if(now&&*now<expiry)std::this_thread::sleep_for(std::chrono::microseconds(expiry-*now+1000));
+        }
+        const auto display=loop.dispatch_notifications(0);
+        if(phase==0){
+            check(display.network.state==NetworkLoopState::waiting&&!display.network.turn&&
+                  display.network.wake==expiry&&!display.stop&&display.display&&display.display->enabled&&
+                  display.display->wifi==WifiConnectionState::testing&&prefs.reads==1&&prefs.entered&&
+                  prefs.finished&&*prefs.finished<expiry&&!f.aborts&&!prefs.writes,
+                  "timely trial dashboard retains exact pending cleanup wake");
+            const auto quiet=loop.dispatch_notifications(0);
+            check(quiet.network.state==NetworkLoopState::waiting&&quiet.network.wake==expiry&&
+                  !quiet.display&&!quiet.network.turn&&prefs.reads==1&&!f.aborts,
+                  "timely display consumes its request without additional read");
+        }else if(phase==1){
+            check(prefs.entered&&prefs.finished&&*prefs.entered<expiry&&*prefs.finished>=expiry&&
+                  prefs.reads==1&&!prefs.writes&&!f.aborts,
+                  "borrowed preference read started before and returned after exact cleanup deadline");
+            check(display.network.state==NetworkLoopState::waiting&&display.network.wake==expiry&&
+                  !display.network.turn&&!display.stop&&!display.display,
+                  "late dashboard suppressed without consuming next serialized cleanup turn");
+            const auto cleanup=loop.dispatch_notifications(0);
+            check(cleanup.network.state==NetworkLoopState::serviced&&cleanup.network.turn&&
+                  cleanup.network.turn->wifi==WifiConnectionState::canceled&&!cleanup.network.wake&&
+                  !cleanup.display&&!cleanup.stop&&f.aborts==1&&!f.staged&&!f.commits&&prefs.reads==1,
+                  "due cleanup executes once on next turn without retrying late display");
+            const auto quiet=loop.dispatch_notifications(0);
+            check(quiet.network.state==NetworkLoopState::waiting&&!quiet.network.turn&&!quiet.network.wake&&
+                  !quiet.display&&!quiet.stop&&f.aborts==1&&prefs.reads==1,
+                  "late display creates no retry, work or wake after cleanup");
+        }else{
+            check(display.network.state==NetworkLoopState::serviced&&display.network.turn&&
+                  display.network.turn->wifi==WifiConnectionState::canceled&&!display.network.wake&&
+                  !display.stop&&!display.display&&!prefs.reads&&f.aborts==1&&!f.staged&&!f.commits,
+                  "already due cleanup takes priority without reading pending dashboard");
+            const auto fresh=loop.dispatch_notifications(0);
+            check(fresh.network.state==NetworkLoopState::waiting&&!fresh.network.turn&&!fresh.network.wake&&
+                  !fresh.stop&&fresh.display&&fresh.display->enabled&&fresh.display->wifi==WifiConnectionState::canceled&&
+                  prefs.reads==1&&!prefs.writes&&f.aborts==1,
+                  "unattempted display serviced only on separate fresh waiting turn");
+        }
+        check(f.record==WifiProfileRecord{1,10}&&!f.commits&&f.network_reads==network_reads&&!prefs.writes&&
+              !app.wifi_network_port().context,
+              "dashboard deadline paths preserve prior profile without extra network reads, admission or writes");
     }
     {
         Fixture f;auto ports=f.ports();

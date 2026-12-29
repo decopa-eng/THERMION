@@ -169,7 +169,8 @@ def main():
         raise RuntimeError("selected preview size invalid")
     for marker in ("THERMION_SDK_SELECTED_EMPTY_NOTIFICATION PASS",
                    "THERMION_SDK_SELECTED_CLOCK_FAILED PASS",
-                   "THERMION_SDK_SELECTED_PUBLICATION_FAILURE PASS"):
+                   "THERMION_SDK_SELECTED_PUBLICATION_FAILURE PASS",
+                   "THERMION_SDK_DASHBOARD_DEADLINE 2/2 PASS"):
         if marker not in lines:
             raise RuntimeError("missing selected terminal evidence: "+marker)
     print("THERMION_SDK_SELECTED_PUBLICATION 2/2")

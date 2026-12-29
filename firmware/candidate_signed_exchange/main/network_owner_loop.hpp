@@ -108,6 +108,19 @@ public:
         display_pending_=false;
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
         result.display=root_.local_dashboard();
+        // A borrowed dashboard provider can return after the previously
+        // observed wake. Re-sample before exposing presentation; a bad
+        // clock retires the root just as it does after network work.
+        const auto after=platform_monotonic_tick();
+        if(!after||(last_&&*after<*last_)){
+            result.display.reset();result.network=clock_failed();return result;
+        }
+        last_=after;
+        // Consume the attempted request, not the due network turn. Keep
+        // the original now-due wake even if the dashboard observed
+        // retirement; the SDK adapter must not wait indefinitely. No
+        // automatic display retry or coalesced network claim.
+        if(wake_&&*after>=*wake_){result.display.reset();return result;}
         if(result.display->wifi==WifiConnectionState::retired||result.display->wifi==WifiConnectionState::closed){
             initialized_=false;wake_.reset();result.network.wake.reset();
         }
