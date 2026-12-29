@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "revision": 593,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-11",
+    "WF-15",
+    "WF-10",
+    "WF-12"
+  ],
+  "input_commit": "61a5101775245ed929f4da4a1e27b4dfb42ce3bc",
+  "input_content_tree": "84d5eea61ace65a5433c143cbc3cb5bcc0de9de9",
+  "branch": "integration/rev593-printer-tls-name-preflight",
+  "previous_verified": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592-VERIFIED.json",
+  "previous_verified_commit": "3b73d472748b76b72d353c0e0144334cf47df206",
+  "scope": "EXISTING_TLS_NAME_CONTRACT_BEFORE_PRINTER_SESSION_AND_BORROWED_NETWORK_CALLBACKS",
+  "defect": "CandidatePrinter::begin_tls_raw only prechecked server name emptiness and length, while SdkLocalTls::begin_until checked valid_tls_name after prepare_http_session. A malformed name within the length limit could consume the provider session or observe shared network loss before the concrete TLS adapter refused, potentially closing the selected passive printer. Trusted local input only; no external exploit claim.",
+  "design": "Apply existing valid_tls_name predicate at concrete printer entry before session preparation and any borrowed network callbacks. Keep exact lower TLS validation, immutable name snapshot, endpoint/trust/deadline checks, STOP and all admission boundaries.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/candidate_printer.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "tests_planned": [
+    "Actual SDK Linux query and moon root STOP fixtures add invalid slash and leading-dot names; second invalid request is made while borrowed synthetic network temporarily unavailable. Both must refuse and subsequently preserve admitted root, trust and successful valid start plus STOP; Python runner requires marker in both cases. Existing isolated server response counts retained; no extra socket or real external peer.",
+    "Existing exact push native ON/OFF, SDK Linux, ESP32-C3 isolated/selected links and record checks; no extra unrelated test jobs. Compare matched resource evidence against Rev592."
+  ],
+  "baseline": {
+    "source_commit": "3b73d472748b76b72d353c0e0144334cf47df206",
+    "main_head": "61a5101775245ed929f4da4a1e27b4dfb42ce3bc",
+    "native_checks_per_profile": 4649,
+    "sdk_linux_cases": 9,
+    "selected_image_bytes": 662384,
+    "selected_image_sha256": "18e46ceba8ac927aba0f62e916633e486ed44e29ef877f25ffb09c41535053db"
+  },
+  "review": "Owner-authorized original development with repository source exposure; technical self-review not independent.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

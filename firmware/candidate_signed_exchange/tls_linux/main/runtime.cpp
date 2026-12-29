@@ -522,10 +522,10 @@ extern "C" void app_main(){
             profile={17,1,{2,20},endpoint,selected,{"thermion.test"},digest,true};
             provision_nvs(anchor,profile);
         }
-        auto begin_root=[&](CandidateApplication& app,bool approval){
-            if(moon)return app.begin_lan_printer_tls(endpoint,"thermion.test",{ca.data(),size},
+        auto begin_root=[&](CandidateApplication& app,bool approval,std::string_view name="thermion.test"){
+            if(moon)return app.begin_lan_printer_tls(endpoint,name,{ca.data(),size},
                                                     wall,root_token,1000000,approval);
-            return app.begin_local_printer_tls(p,"thermion.test",{ca.data(),size},wall,root_token,1000000,approval);
+            return app.begin_local_printer_tls(p,name,{ca.data(),size},wall,root_token,1000000,approval);
         };
         {
             RootNetwork f;auto ports=f.ports();if(moon)ports.printer_tls_trust=cancel_trust.port();
@@ -533,9 +533,19 @@ extern "C" void app_main(){
                                           10000000,1,{}, {},ports);
             if(canceled.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
                canceled.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
-               !canceled.select_printer(ports.network,cfg)||
-               !begin_root(canceled,true))
+               !canceled.select_printer(ports.network,cfg))
                 fail("root STOP fixture");
+            // Refuse invalid names before touching the provider session.
+            // While the borrowed network is unavailable, malformed local
+            // input must not observe its loss or retire root admission.
+            if(begin_root(canceled,true,"thermion/test"))fail("invalid TLS name admitted");
+            f.available=false;
+            if(begin_root(canceled,true,".thermion.test"))fail("invalid TLS name with unavailable network");
+            f.available=true;
+            if(canceled.wifi_connection_state()!=WifiConnectionState::admitted||
+               (moon&&cancel_trust.retired())||!begin_root(canceled,true))
+                fail("invalid TLS name consumed provider or network authority");
+            std::printf("THERMION_TLS_ROOT_NAME_PREFLIGHT PASS\n");
             if(canceled.local_stop()!=thm::LocalStopStatus::delivered_mock||
                canceled.step_printer_http()!=Q::refused||canceled.printer_view().network||
                begin_root(canceled,true))

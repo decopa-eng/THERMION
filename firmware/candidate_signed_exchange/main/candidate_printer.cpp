@@ -170,7 +170,9 @@ bool CandidatePrinter::begin_tls_lan(LanTlsEndpoint endpoint,std::string_view na
 }
 bool CandidatePrinter::begin_tls_raw(std::uint16_t port,std::string_view name,std::span<unsigned char const> ca,
     TlsWallTimePort wall,SessionToken token,NetworkTick duration,LanTlsEndpoint endpoint,LanTlsTrustPort trust,NetworkTick absolute_limit) noexcept {
-    if(closed_||http_pending()||!port||name.empty()||name.size()>63||ca.empty()||ca.size()>4096||
+    // Match the concrete TLS adapter's name contract before provider/session
+    // callbacks can consume admission or retire an otherwise valid printer.
+    if(closed_||http_pending()||!port||!valid_tls_name(name)||ca.empty()||ca.size()>4096||
        !wall.context||!wall.read||token.lane!=TransportLane::http||!token.operation||!token.session||
        !token.network.link||!token.network.address||!duration||duration>1000000)return false;
     std::optional<ReadOnlyQuery> query;

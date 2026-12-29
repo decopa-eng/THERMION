@@ -112,8 +112,9 @@ def execute(binary, directory, mode):
                                                "THERMION_TLS_NETWORK_OWNER_TURN PASS" not in proc.stdout or
                                                "THERMION_TLS_NETWORK_CLEANUP_DEADLINE PASS" not in proc.stdout or
                                                "THERMION_TLS_NETWORK_SCHEDULED_LOOP PASS" not in proc.stdout or
-                                               "THERMION_TLS_OWNER_PRESENTATION PASS" not in proc.stdout):
-                raise RuntimeError("missing recovery or network owner turn evidence")
+                                               "THERMION_TLS_OWNER_PRESENTATION PASS" not in proc.stdout or
+                                               "THERMION_TLS_ROOT_NAME_PREFLIGHT PASS" not in proc.stdout):
+                raise RuntimeError("missing recovery, TLS name preflight or network owner turn evidence")
             if mode=="moon" and ("THERMION_TLS_NETWORK_WAKE_HINT PASS" not in proc.stdout or
                                  "THERMION_TLS_REPEATED_STATUS PASS" not in proc.stdout or
                                  "THERMION_TLS_APPROVED_SESSION_RESTART PASS" not in proc.stdout or
