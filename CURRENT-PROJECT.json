@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-11 / WF-12 / WF-15 / INT-344-B: publish the exact Rev600 candidate branch with a non-force expected-head update once GitHub write capability is available; collect six applicable exact CI workflows, native ON/OFF (4870 expected each), SDK Linux regression and isolated/selected ESP32-C3 links, compare matched resources with Rev599, then promote only verified evidence. Local ASan/UBSan passed with leak detection disabled because the executor rejected LSan; hosted LSan remains required. Preserve all external peer, physical, product, independent and release gates.",
+    "priority": "WF-13 / WF-11 / WF-15 / INT-344-B: inspect the measured Rev600 CandidatePrinter::view compiler-frame regression (256 to 352 B) and selected image growth (+480 B); implement a smaller equivalent freshness projection only if demonstrated, preserving original timestamps, unknown/zero semantics, no extra read and live session/transport. Use focused regression and matched target sections/frames, then continue selected SDK transport/provider integration; no repeated model-only tests or physical, peer, product, independent or release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-11 / WF-12 / WF-15 / INT-344-B: publish the exact Rev600 candidate branch with a non-force expected-head update once GitHub write capability is available; collect six applicable exact CI workflows, native ON/OFF (4870 expected each), SDK Linux regression and isolated/selected ESP32-C3 links, compare matched resources with Rev599, then promote only verified evidence. Local ASan/UBSan passed with leak detection disabled because the executor rejected LSan; hosted LSan remains required. Preserve all external peer, physical, product, independent and release gates.",
+    "next": "WF-13 / WF-11 / WF-15 / INT-344-B: inspect the measured Rev600 CandidatePrinter::view compiler-frame regression (256 to 352 B) and selected image growth (+480 B); implement a smaller equivalent freshness projection only if demonstrated, preserving original timestamps, unknown/zero semantics, no extra read and live session/transport. Use focused regression and matched target sections/frames, then continue selected SDK transport/provider integration; no repeated model-only tests or physical, peer, product, independent or release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 600,
       "candidate_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600.json",
-      "latest_verified_revision": 599,
-      "latest_verified_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
+      "latest_verified_revision": 600,
+      "latest_verified_commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-11 / WF-12 / WF-15 / INT-344-B: publish the exact Rev600 candidate branch with a non-force expected-head update once GitHub write capability is available; collect six applicable exact CI workflows, native ON/OFF (4870 expected each), SDK Linux regression and isolated/selected ESP32-C3 links, compare matched resources with Rev599, then promote only verified evidence. Local ASan/UBSan passed with leak detection disabled because the executor rejected LSan; hosted LSan remains required. Preserve all external peer, physical, product, independent and release gates.",
+      "next_executable_action": "WF-13 / WF-11 / WF-15 / INT-344-B: inspect the measured Rev600 CandidatePrinter::view compiler-frame regression (256 to 352 B) and selected image growth (+480 B); implement a smaller equivalent freshness projection only if demonstrated, preserving original timestamps, unknown/zero semantics, no extra read and live session/transport. Use focused regression and matched target sections/frames, then continue selected SDK transport/provider integration; no repeated model-only tests or physical, peer, product, independent or release admission.",
       "verified_ci": {
-        "workflows": 6,
-        "native_checks_per_profile": 4824,
+        "workflows": 36,
+        "native_checks_per_profile": 4870,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 599,
-        "sdk_linux_evidence_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
+        "sdk_linux_evidence_revision": 600,
+        "sdk_linux_evidence_commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "12869545cf24da9ef491020742c637418ce578e7",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 599,
-        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
+        "revision": 600,
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 599,
-          "commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
-          "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
-          "image_bytes": 663296,
-          "image_sha256": "76b4034b8fe205dc87fb117fdec258ceffec78e7bbb80bf017e08260dd6cf0a3",
-          "elf_bytes": 14002152,
-          "elf_sha256": "b729385085ec83825a06ffbf8b3bda3682e4f7d31a2ccee56aac2f951b397441",
+          "revision": 600,
+          "commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
+          "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json",
+          "image_bytes": 663776,
+          "image_sha256": "876f9f05f4ba993350bcc5b3c773c6b38d66372bb86f1d0e7a0ab6454c89ed96",
+          "elf_bytes": 14007748,
+          "elf_sha256": "167945ffe38018f16a511d3356e4f2e9d153732828f770d4f6a3072859d3dd9f",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,19 +85510,19 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 663296,
+            "image_bytes": 663776,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 385280,
+            "remaining_app_bytes": 384800,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16343,
+            "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "86317d638ed42b3b31e02d4d99fb12efb2a5b0da001874e6530c2b04893dcb97"
+            "sha256": "698ffb7dc80847d4c18120077b845bbb58d9799ffdd0a59c1ea61f866de5ddd3"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85760,16 +85760,21 @@
         "missing_or_regressed_clock_separately_injected": false
       },
       "printer_passive_field_freshness": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 600,
-        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600.json",
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json",
         "scope": "PASSIVE_PRINTER_FIELD_FRESHNESS_AT_PUBLICATION_WITH_LIVE_SESSION",
         "focused_local_old": "43/46",
         "focused_local_fixed": "46/46",
         "native_local_off": "4870/4870",
         "native_local_asan_ubsan": "4870/4870 (LSan disabled locally after executor refusal)",
         "expected_native_new_checks_per_profile": 46,
-        "github_write_pending": true
+        "github_write_pending": false,
+        "tested_commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
+        "native_new_checks_per_profile": 46,
+        "hosted_native_on_off": "4870/4870 each; hosted default leak detection retained",
+        "target_view_frame_bytes": 352,
+        "selected_image_delta_bytes": 480
       }
     },
     "historical_integration_through_rev360": {
