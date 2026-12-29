@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / WF-13 / INT-344-B: verify corrected Rev602 actual SDK Linux isolated preview 9/9 (real selected boot, monotonic EINTR-safe fixture waits/peer observations, explicit failure diagnostics), existing TLS and selected regression, exact native and target named-frame/link evidence. Initial SDK Linux runtime failure preserved; no adapter safety relaxation, external or physical admission. Promote only exact verified corrected source.",
+    "priority": "WF-12 / WF-15 / INT-344-B: inspect pinned ESP32-C3 SDK lwIP connected-socket nonblocking write and synchronous close semantics against the verified Linux one-shot preview owner. Establish a scoped compile/link-only target adapter only if the target API provides the necessary ownership and disposition contract; reuse current OwnedStream/local endpoint policy without HTTPD deferred-close assumptions. If evidence is insufficient record exact blocker and continue other unblocked selected integration. No target listener execution, external connection, credential, radio, peer, physical or release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / WF-13 / INT-344-B: verify corrected Rev602 actual SDK Linux isolated preview 9/9 (real selected boot, monotonic EINTR-safe fixture waits/peer observations, explicit failure diagnostics), existing TLS and selected regression, exact native and target named-frame/link evidence. Initial SDK Linux runtime failure preserved; no adapter safety relaxation, external or physical admission. Promote only exact verified corrected source.",
+    "next": "WF-12 / WF-15 / INT-344-B: inspect pinned ESP32-C3 SDK lwIP connected-socket nonblocking write and synchronous close semantics against the verified Linux one-shot preview owner. Establish a scoped compile/link-only target adapter only if the target API provides the necessary ownership and disposition contract; reuse current OwnedStream/local endpoint policy without HTTPD deferred-close assumptions. If evidence is insufficient record exact blocker and continue other unblocked selected integration. No target listener execution, external connection, credential, radio, peer, physical or release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 602,
       "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602.json",
-      "latest_verified_revision": 601,
-      "latest_verified_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json",
+      "latest_verified_revision": 602,
+      "latest_verified_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
+      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / WF-13 / INT-344-B: verify corrected Rev602 actual SDK Linux isolated preview 9/9 (real selected boot, monotonic EINTR-safe fixture waits/peer observations, explicit failure diagnostics), existing TLS and selected regression, exact native and target named-frame/link evidence. Initial SDK Linux runtime failure preserved; no adapter safety relaxation, external or physical admission. Promote only exact verified corrected source.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: inspect pinned ESP32-C3 SDK lwIP connected-socket nonblocking write and synchronous close semantics against the verified Linux one-shot preview owner. Establish a scoped compile/link-only target adapter only if the target API provides the necessary ownership and disposition contract; reuse current OwnedStream/local endpoint policy without HTTPD deferred-close assumptions. If evidence is insufficient record exact blocker and continue other unblocked selected integration. No target listener execution, external connection, credential, radio, peer, physical or release admission.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4870,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 601,
-        "sdk_linux_evidence_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
+        "sdk_linux_evidence_revision": 602,
+        "sdk_linux_evidence_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "f1bfd1de39b23de44a4dca34c9b9dd04607c0a17",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 601,
-        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json",
+        "revision": 602,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 601,
-          "commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
-          "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json",
+          "revision": 602,
+          "commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
+          "receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
           "image_bytes": 663536,
-          "image_sha256": "4b357eaec8f736fa9439a3e403cf730d9015d586e4cc81464a45e841365edcbd",
+          "image_sha256": "7f9a7ff2fe73f61f42f7622e68e9169c0060985ba03f5bfa393c189b86b17d6f",
           "elf_bytes": 14008200,
-          "elf_sha256": "ea9af7e1637bda17a2edaf36cacbf847d06907717cd4d1e9a5fc6bc444d68f5a",
+          "elf_sha256": "c6b21bb7833e057d55fc3d8e4b7b092332d2b05dd6567afa1529299d0dfd9367",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16343,
+            "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "103943f736126b77e013320d126ce85a0c436821af90bee183b82b8f3b94e274"
+            "sha256": "b7742982ac97aad1607344a6cd7bb4c010d2ad627edddab1f37590f5580baa1a"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85791,12 +85791,15 @@
         "isolated_view_frame_after_bytes": null,
         "isolated_view_frame_top_five_cutoff_bytes": 224,
         "isolated_view_frame_scope": "NOT_AMONG_REPORTED_TOP_FIVE; IF_EMITTED_FRAME_AT_MOST_FIFTH_REPORTED_SIZE; EXACT_NAMED_FRAME_NOT_OBSERVED",
-        "selected_image_delta_bytes": -240
+        "selected_image_delta_bytes": -240,
+        "named_frame_followup_revision": 602,
+        "named_frame_followup_receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
+        "named_frame_followup_bytes": 80
       },
       "linux_web_loopback": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 602,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602.json",
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
         "scope": "SELECTED_STATIC_PREVIEW_ISOLATED_SDK_LINUX_OWNED_TCP_LOOPBACK_RESPONSE",
         "local_host_checks": "9/9",
         "expected_sdk_loopback_checks": 9,
@@ -85804,7 +85807,13 @@
         "expected_native_new_checks_per_profile": 0,
         "interim_failure": "spec/review/LINUX-WEB-LOOPBACK-REV602-INTERIM-FAILURE.json",
         "interim_failed_commit": "5fb9378ca74acab2829887da40b5dfe0e2c9e812",
-        "corrected_local_host_checks": "9/9"
+        "corrected_local_host_checks": "9/9",
+        "tested_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
+        "sdk_loopback_checks": "9/9",
+        "sdk_loopback_run_id": 52619885635,
+        "sdk_loopback_job_id": 162831411328,
+        "native_new_checks_per_profile": 0,
+        "target_adapter_linked": false
       }
     },
     "historical_integration_through_rev360": {
