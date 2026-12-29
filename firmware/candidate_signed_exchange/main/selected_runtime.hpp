@@ -185,6 +185,29 @@ template<class Root,class Present>
     if(!root.providers_unavailable())return P::provider_scope_invalid;
     return present(selected_runtime_boot_report)?P::presented:P::sink_failed;
 }
+// Shared steady-state owner disposition used by the selected target and
+// executable SDK qualification. A terminal event is accepted only when
+// retirement has already occurred; contradictory results close the root.
+// No report or automatic rearm on terminal events or refusal.
+enum class SelectedOwnerDisposition : std::uint8_t { keep_running, input_lost, notification_invalid, refused };
+template<class Root,class Present>
+[[nodiscard]] SelectedOwnerDisposition selected_runtime_handle_event(Root& root,
+    NetworkOwnerEventResult const& event,Present&& present) noexcept {
+    using D=SelectedOwnerDisposition;
+    const auto refuse=[&]() noexcept {root.close();return D::refused;};
+    if(event.network.state==NetworkLoopState::input_lost||
+       event.network.state==NetworkLoopState::notification_invalid){
+        if(event.network.turn||event.network.wake||event.stop||event.display||
+           root.owner_available()||!root.inhibited())return refuse();
+        return event.network.state==NetworkLoopState::input_lost?D::input_lost:D::notification_invalid;
+    }
+    if(event.display){
+        if(selected_runtime_present(root,event,present)!=SelectedPresentationStatus::presented)return refuse();
+    }else if(!selected_runtime_event_ok(event)||!root.owner_available()||!root.inhibited()){
+        return refuse();
+    }
+    return D::keep_running;
+}
 enum class SelectedBootStatus : std::uint8_t {
     ready, stop_post_failed, stop_not_observed, display_post_failed,
     initial_turn_invalid, presentation_invalid, presentation_sink_failed, provider_scope_invalid, thermal_denial_invalid

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "revision": 575,
+  "status": "REJECTED_UNPROVEN_STACK_BENEFIT_DESPITE_PASSING_CI",
+  "policy": "THM-POL-002",
+  "tested_commit": "c5df738a6692f3207261ae89c6b095dd587692d2",
+  "candidate_receipt": "spec/review/CANDIDATE-NETWORK-DISPATCH-RESULT-REV575.json",
+  "baseline_verified_receipt": "spec/review/CANDIDATE-OWNER-DISPATCH-PROVIDER-STACK-REV573-VERIFIED.json",
+  "workflows": [
+    {
+      "id": 52508223124,
+      "name": "Development workflow consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52508223031,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52508223085,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "id": 52508223008,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52508223011,
+      "name": "Software actual SDK TLS runtime",
+      "conclusion": "success"
+    },
+    {
+      "id": 52508223072,
+      "name": "Software isolated signed HTTP exchange",
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "job_ids": [
+      162447036860,
+      162447036945
+    ],
+    "checks_per_profile": 4558,
+    "sim_update_per_profile": 68,
+    "stack_parser_per_profile": 8,
+    "first_party_warning_markers": 0
+  },
+  "sdk_linux": {
+    "job_id": 162447036309,
+    "checks": "9/9",
+    "selected_owner_adapter": "PASS"
+  },
+  "target": {
+    "job_id": 162447036544,
+    "exact_checkout_verified": true,
+    "first_party_units": 84,
+    "selected_units": 87,
+    "elf_sha256": "3c87977650a337f411da24a147b80ce85f409920316052dac97802fe8858e7e6",
+    "elf_bytes": 13982732,
+    "bin_sha256": "942de38a295955b8c4a56d06ec0232dd190b8699ebaa598f9fe86019e914c0cf",
+    "bin_bytes": 661584,
+    "section_bytes": {
+      ".comment": 47,
+      ".debug_abbrev": 501945,
+      ".debug_aranges": 57136,
+      ".debug_frame": 196664,
+      ".debug_info": 5590464,
+      ".debug_line": 2488083,
+      ".debug_line_str": 8144,
+      ".debug_loc": 2006387,
+      ".debug_loclists": 133004,
+      ".debug_ranges": 204928,
+      ".debug_rnglists": 14666,
+      ".debug_str": 1238896,
+      ".dram0.bss": 15848,
+      ".dram0.data": 7900,
+      ".dram0.dummy": 35840,
+      ".dram0.heap_start": 8,
+      ".flash.appdesc": 256,
+      ".flash.init_array": 260,
+      ".flash.rodata": 128344,
+      ".flash.tbss": 36,
+      ".flash.tdata": 16,
+      ".flash.text": 489288,
+      ".flash_rodata_dummy": 524288,
+      ".iram0.bss": 0,
+      ".iram0.data": 0,
+      ".iram0.end": 0,
+      ".iram0.text": 35362,
+      ".iram0.text_end": 478,
+      ".noinit": 0,
+      ".noload": 4,
+      ".riscv.attributes": 81,
+      ".rtc.force_fast": 0,
+      ".rtc.force_slow": 36,
+      ".rtc.text": 0,
+      ".rtc_noinit": 0,
+      ".rtc_reserved": 24
+    },
+    "entry_stack": {
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "functions": 19,
+      "largest_frames": [
+        {
+          "bytes": 432,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:53:17:void app_main()",
+          "kind": "static"
+        },
+        {
+          "bytes": 352,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:76:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:45:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 112,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:47:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+          "kind": "static"
+        },
+        {
+          "bytes": 64,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:33:24:void {anonymous}::report_boot_heap()",
+          "kind": "static"
+        }
+      ],
+      "matched_function_records": {
+        "NetworkOwnerLoop<Root>::dispatch(bool)": [],
+        "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+          {
+            "bytes": 352,
+            "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:76:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "SdkNetworkOwnerLoop<Root>::advance()": [
+          {
+            "bytes": 208,
+            "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:45:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+        "SelectedRuntimeRoot::providers_unavailable()": [
+          {
+            "bytes": 112,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:47:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+            "kind": "static"
+          }
+        ],
+        "report_boot_heap()": [
+          {
+            "bytes": 64,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:33:24:void {anonymous}::report_boot_heap()",
+            "kind": "static"
+          }
+        ],
+        "report_boot_reset()": [
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:10:24:void {anonymous}::report_boot_reset()",
+            "kind": "static"
+          }
+        ],
+        "report_boot_stack()": [
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:17:24:void {anonymous}::report_boot_stack()",
+            "kind": "static"
+          }
+        ],
+        "void app_main()": [
+          {
+            "bytes": 432,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:53:17:void app_main()",
+            "kind": "static"
+          }
+        ]
+      }
+    },
+    "generated_partition_fit": {
+      "app_slot": {
+        "flags": 0,
+        "kind": 0,
+        "label": "factory",
+        "offset": 65536,
+        "size": 1048576,
+        "subtype": 0
+      },
+      "authenticated": false,
+      "configured_flash_bytes": 2097152,
+      "configured_table_offset": 32768,
+      "device_geometry_verified": false,
+      "image_bytes": 661584,
+      "ota_admitted": false,
+      "partition_count": 3,
+      "remaining_app_bytes": 386992,
+      "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
+      "table_bytes": 3072,
+      "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "write_authorized": false
+    },
+    "image_identity_refusals": {
+      "passed": 4,
+      "scope": "IN_MEMORY_GENERATED_IMAGE_MUTATIONS_ONLY",
+      "total": 4
+    },
+    "quarantine_manifest": {
+      "bytes": 16342,
+      "path": "selected-quarantine-manifest.json",
+      "sha256": "bf426b1f6e59c853287ffde98530b19d36ba928c0253629a8fe06961827c8358"
+    }
+  },
+  "comparison": {
+    "notification_dispatch_before_bytes": 176,
+    "notification_dispatch_after_bytes": 352,
+    "network_dispatch_before_bytes": 208,
+    "network_dispatch_after_bytes": null,
+    "app_main_bytes": 432,
+    "bin_delta_bytes": -32,
+    "flash_text_delta_bytes": -44,
+    "static_dram_delta_bytes": 0,
+    "iram_delta_bytes": 0
+  },
+  "decision": "Functional tests passed. Separate dispatch frame record absent; absence is not proof of zero cost or inlining. Notification dispatch frame doubled, whole-call-chain/peak not established; 32-byte image reduction insufficient to justify uncertain stack change. Conservatively restore Rev573 network owner source, retain new overflow regression assertion, move to shared steady-state integration. No claim of measured total stack regression or gain.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

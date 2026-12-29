@@ -56,7 +56,6 @@ extern "C" void app_main(){
     static SelectedRuntimeRoot root;
     const auto task=xTaskGetCurrentTaskHandle();
     SdkNetworkOwnerLoop loop(root,task,1000,5000);
-    auto refuse=[&]() noexcept {root.close();std::puts("THERMION_SELECTED_RUNTIME REFUSED");};
     auto present=[&](char const* report) noexcept {
         const auto bytes=selected_web_preview_size(root);
         if(!bytes)return false;
@@ -80,23 +79,14 @@ extern "C" void app_main(){
     report_boot_stack();
     for(;;){
         const auto event=loop.advance();
-        if(event.network.state==NetworkLoopState::input_lost||
-           event.network.state==NetworkLoopState::notification_invalid){
-            // The serialized owner already closed the root. No report or
-            // automatic rearm; this is not physical STOP evidence.
-            if(event.network.turn||event.network.wake||event.stop||event.display||root.owner_available()||!root.inhibited()){
-                refuse();return;
-            }
-            std::puts(event.network.state==NetworkLoopState::input_lost?
-                "THERMION_SELECTED_RUNTIME INPUT_LOST":"THERMION_SELECTED_RUNTIME NOTIFICATION_INVALID");
-            return;
-        }
-        if(event.display){
-            if(selected_runtime_present(root,event,present)!=SelectedPresentationStatus::presented){
-                refuse();return;
-            }
-        }else if(!selected_runtime_event_ok(event)||!root.owner_available()||!root.inhibited()){
-            refuse();return;
+        switch(selected_runtime_handle_event(root,event,present)){
+        case SelectedOwnerDisposition::keep_running:break;
+        case SelectedOwnerDisposition::input_lost:
+            std::puts("THERMION_SELECTED_RUNTIME INPUT_LOST");return;
+        case SelectedOwnerDisposition::notification_invalid:
+            std::puts("THERMION_SELECTED_RUNTIME NOTIFICATION_INVALID");return;
+        case SelectedOwnerDisposition::refused:
+            std::puts("THERMION_SELECTED_RUNTIME REFUSED");return;
         }
     }
 }

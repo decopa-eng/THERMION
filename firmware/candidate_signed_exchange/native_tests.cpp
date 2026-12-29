@@ -5674,6 +5674,41 @@ void application_wifi_setup_tests(){
         check(selected_runtime_present(witness,valid,reject)==P::sink_failed&&
               calls==2&&witness.provider_reads==3,
               "valid report sink failure remains explicit");
+        // Exercise the actual target steady-state decision, including
+        // no duplicate close for valid terminal events and fail-closed
+        // retirement of contradictory receipts and a failed report sink.
+        struct OwnerWitness {
+            bool live{true},stopped{true},unavailable{true};
+            unsigned closes{},reports{};
+            bool owner_available() const noexcept{return live;}
+            bool inhibited() const noexcept{return stopped;}
+            bool providers_unavailable() const noexcept{return unavailable;}
+            void close() noexcept{++closes;live=false;stopped=true;}
+        };
+        using D=SelectedOwnerDisposition;
+        for(const auto terminal:{NetworkLoopState::input_lost,NetworkLoopState::notification_invalid}){
+            OwnerWitness owner;owner.live=false;
+            NetworkOwnerEventResult event{};event.network.state=terminal;
+            auto report=[&](char const*) noexcept {++owner.reports;return true;};
+            const auto expected=terminal==NetworkLoopState::input_lost?D::input_lost:D::notification_invalid;
+            check(selected_runtime_handle_event(owner,event,report)==expected&&!owner.closes&&!owner.reports,
+                  "valid terminal event requires no additional close or report");
+            event.network.wake=0;
+            check(selected_runtime_handle_event(owner,event,report)==D::refused&&owner.closes==1&&!owner.reports,
+                  "terminal event with stale wake is refused");
+        }
+        OwnerWitness live;
+        auto report=[&](char const*) noexcept {++live.reports;return false;};
+        check(selected_runtime_handle_event(live,no_display,report)==D::keep_running&&
+              !live.closes&&!live.reports,"quiet owner event remains live without publication");
+        check(selected_runtime_handle_event(live,valid,report)==D::refused&&
+              live.closes==1&&live.reports==1&&!live.live,"failed presentation retires the actual owner decision");
+        OwnerWitness contradictory;
+        NetworkOwnerEventResult false_loss{};false_loss.network.state=NetworkLoopState::input_lost;
+        auto no_report=[&](char const*) noexcept {++contradictory.reports;return true;};
+        check(selected_runtime_handle_event(contradictory,false_loss,no_report)==D::refused&&
+              contradictory.closes==1&&!contradictory.reports,"terminal receipt cannot claim a still-live owner retired");
+
     }
     {
         // The selected root uses actual unavailable board/HAL implementations,

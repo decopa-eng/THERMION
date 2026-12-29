@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "revision": 576,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-13",
+    "WF-19"
+  ],
+  "input_commit": "c5df738a6692f3207261ae89c6b095dd587692d2",
+  "previous_verified": "spec/review/CANDIDATE-OWNER-DISPATCH-PROVIDER-STACK-REV573-VERIFIED.json",
+  "rejected_predecessor": "spec/review/CANDIDATE-NETWORK-DISPATCH-RESULT-REV575-REJECTED.json",
+  "baseline": {
+    "revision": 573,
+    "tested_commit": "1dc6198418df08cea5cd3cfea4e039445d2c145a",
+    "image_bytes": 661616,
+    "static_dram_bytes": 23748,
+    "iram_text_bytes": 35362,
+    "app_main_frame_bytes": 432,
+    "network_dispatch_frame_bytes": 208,
+    "notification_dispatch_frame_bytes": 176
+  },
+  "changes": [
+    "Restore Rev573 network owner implementation exactly; retain Rev575 overflow regression test and frame selector.",
+    "Move actual selected steady-state event disposition into shared selected_runtime_handle_event; target uses same handler exercised by executable SDK Linux. Preserve all close/report ordering, terminal state and inhibition checks; no new authority.",
+    "Add seven targeted native checks for terminal validity, stale wake, quiet turn, sink failure and false retirement; use shared handler for SDK live presentation, input loss and malformed notification."
+  ],
+  "tests": "Automatically triggered exact native ON/OFF, SDK Linux and selected target build/link; no duplicate dispatch. Check resource changes against verified baseline; no runtime or physical claims.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

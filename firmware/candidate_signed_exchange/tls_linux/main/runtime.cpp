@@ -179,7 +179,7 @@ extern "C" void app_main(){
         const auto prior_display=loop.advance();
         unsigned reports=0;
         auto sink=[&](char const*) noexcept {++reports;return true;};
-        if(selected_runtime_present(selected,prior_display,sink)!=SelectedPresentationStatus::presented||reports!=1)
+        if(selected_runtime_handle_event(selected,prior_display,sink)!=SelectedOwnerDisposition::keep_running||reports!=1)
             fail("selected live presentation");
         // Actual FreeRTOS task notifications in the SDK Linux profile;
         // still no hardware input or physical STOP claim.
@@ -189,7 +189,8 @@ extern "C" void app_main(){
             fail("selected input loss post");
         if(!post(owner_stop_bit|owner_work_bit))fail("selected SDK coalesced post");
         const auto loss=loop.advance();
-        if(loss.network.state!=NetworkLoopState::input_lost||loss.network.turn||
+        if(selected_runtime_handle_event(selected,loss,sink)!=SelectedOwnerDisposition::input_lost||reports!=1||
+           loss.network.state!=NetworkLoopState::input_lost||loss.network.turn||
            loss.network.wake||loss.stop||loss.display||!selected.inhibited()||
            !signal_owner_display(task)||loop.advance().network.state!=NetworkLoopState::input_lost||
            selected.poll_network_turn().wifi!=WifiConnectionState::closed)
@@ -206,7 +207,8 @@ extern "C" void app_main(){
         if(!post(16U|owner_work_bit|owner_stop_bit|owner_display_bit))
             fail("selected malformed SDK post");
         const auto invalid=malformed_loop.advance();
-        if(invalid.network.state!=NetworkLoopState::notification_invalid||
+        if(selected_runtime_handle_event(malformed,invalid,sink)!=SelectedOwnerDisposition::notification_invalid||reports!=1||
+           invalid.network.state!=NetworkLoopState::notification_invalid||
            invalid.network.turn||invalid.network.wake||invalid.stop||invalid.display||
            malformed.owner_available()||!malformed.inhibited()||
            !signal_owner_display(task)||

@@ -26,11 +26,8 @@ template<class Root> class NetworkOwnerLoop final {
     const candidate::NetworkTick active_,monitor_;
     std::optional<candidate::NetworkTick> last_{},wake_{};
     bool initialized_{},busy_{},failed_{},display_pending_{},input_lost_{},notification_invalid_{};
-    void latch_clock_failure() noexcept {
-        failed_=true;display_pending_=false;wake_.reset();root_.close();
-    }
     [[nodiscard]] NetworkLoopResult clock_failed() noexcept {
-        latch_clock_failure();
+        failed_=true;display_pending_=false;wake_.reset();root_.close();
         return {NetworkLoopState::clock_failed,{},{}};
     }
 public:
@@ -118,38 +115,28 @@ public:
     // Early timer dispatch is cheap: no root/provider read. Missing or
     // regressed platform time terminates this adapter and closes the root.
     [[nodiscard]] NetworkLoopResult dispatch(bool signaled=false) noexcept {
-        // One named result, eligible for NRVO. A failed clock or missing
-        // live wake must erase the provisional turn before closing.
-        NetworkLoopResult result{};
-        if(busy_)return result;
-        if(input_lost_){result.state=NetworkLoopState::input_lost;return result;}
-        if(notification_invalid_){result.state=NetworkLoopState::notification_invalid;return result;}
-        if(!active_||active_>monitor_)return result;
-        if(failed_){result.state=NetworkLoopState::clock_failed;return result;}
-        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
-        const auto fail=[&]() noexcept {
-            result.turn.reset();result.wake.reset();result.state=NetworkLoopState::clock_failed;
-            latch_clock_failure();
-        };
+        if(busy_)return {};
+        if(input_lost_)return {NetworkLoopState::input_lost,{},{}};
+        if(notification_invalid_)return {NetworkLoopState::notification_invalid,{},{}};
+        if(!active_||active_>monitor_)return {};
+        if(failed_)return {NetworkLoopState::clock_failed,{},{}};
+        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
         const auto now=platform_monotonic_tick();
-        if(!now||(last_&&*now<*last_)){fail();return result;}
+        if(!now||(last_&&*now<*last_))return clock_failed();
         last_=now;
-        if(initialized_&&!signaled&&(!wake_||*now<*wake_)){
-            result.state=NetworkLoopState::waiting;result.wake=wake_;
-            return result;
-        }
+        if(initialized_&&!signaled&&(!wake_||*now<*wake_))
+            return {NetworkLoopState::waiting,{},wake_};
         initialized_=true;
-        result.turn=root_.poll_network_turn();
+        auto turn=root_.poll_network_turn();
         const auto after=platform_monotonic_tick();
-        if(!after||*after<*now){fail();return result;}
+        if(!after||*after<*now)return clock_failed();
         last_=after;
-        wake_=result.turn->next_wake(after,active_,monitor_);
+        wake_=turn.next_wake(after,active_,monitor_);
         // No representable wake for a live lane is a scheduling fault,
         // not permission to leave resources alive indefinitely.
-        if(!wake_&&(result.turn->wifi==WifiConnectionState::testing||
-                   result.turn->wifi==WifiConnectionState::admitted)){fail();return result;}
-        result.state=NetworkLoopState::serviced;result.wake=wake_;
-        return result;
+        if(!wake_&&(turn.wifi==WifiConnectionState::testing||
+                   turn.wifi==WifiConnectionState::admitted))return clock_failed();
+        return {NetworkLoopState::serviced,turn,wake_};
     }
 };
 }
