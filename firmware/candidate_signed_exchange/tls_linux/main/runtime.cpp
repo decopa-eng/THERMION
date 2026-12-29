@@ -153,7 +153,20 @@ extern "C" void app_main(){
         if(boot!=SelectedBootStatus::ready||!selected.inhibited()||
            idle.network.state!=NetworkLoopState::waiting||!selected_runtime_event_ok(idle))
             fail("selected runtime boot");
-        selected.close();
+        // Same portable owner used by the selected ESP32 entry. The
+        // Linux fixture uses a local bit witness, not hardware input.
+        SelectedLocalInputStream input(1);
+        auto post=[&](std::uint32_t value) noexcept {bits|=value;return true;};
+        if(input.presentation(1,1,post)!=SelectedInputStatus::posted||
+           input.presentation(1,3,post)!=SelectedInputStatus::loss_posted)
+            fail("selected input loss post");
+        const auto loss=loop.dispatch_notifications(bits|owner_stop_bit|owner_work_bit);
+        if(loss.network.state!=NetworkLoopState::input_lost||loss.network.turn||
+           loss.network.wake||loss.stop||loss.display||!selected.inhibited()||
+           loop.dispatch_notifications(owner_display_bit).network.state!=NetworkLoopState::input_lost||
+           selected.poll_network_turn().wifi!=WifiConnectionState::closed)
+            fail("selected input loss dispatch");
+        std::puts("THERMION_SDK_SELECTED_INPUT_LOSS PASS");
         std::puts("THERMION_SDK_SELECTED_BOOT PASS");
         std::fflush(stdout);std::exit(0);
     }

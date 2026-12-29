@@ -15,6 +15,11 @@ namespace thm::qualification {
 [[nodiscard]] inline bool signal_owner_display(TaskHandle_t task) noexcept {
     return task&&xTaskNotify(task,owner_display_bit,eSetBits)==pdPASS;
 }
+// Only trusted local task-context producers may signal stream loss. A
+// successful post means queued notification, not physical STOP delivery.
+[[nodiscard]] inline bool signal_owner_input_loss(TaskHandle_t task) noexcept {
+    return task&&xTaskNotify(task,owner_input_loss_bit,eSetBits)==pdPASS;
+}
 template<class Root> class SdkNetworkOwnerLoop final {
     NetworkOwnerLoop<Root> loop_;
     TaskHandle_t const task_;

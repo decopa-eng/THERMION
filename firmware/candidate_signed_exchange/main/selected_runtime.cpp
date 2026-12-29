@@ -39,6 +39,7 @@ extern "C" void app_main(){
     const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
         if(bits==owner_stop_bit)return signal_owner_stop(task);
         if(bits==owner_display_bit)return signal_owner_display(task);
+        if(bits==owner_input_loss_bit)return signal_owner_input_loss(task);
         return false;
     },[&]() noexcept {return loop.try_advance();},present);
     if(boot!=SelectedBootStatus::ready){
@@ -49,6 +50,15 @@ extern "C" void app_main(){
     report_boot_heap();
     for(;;){
         const auto event=loop.advance();
+        if(event.network.state==NetworkLoopState::input_lost){
+            // The serialized owner already closed the root. No report or
+            // automatic rearm; this is not physical STOP evidence.
+            if(event.network.turn||event.network.wake||event.stop||event.display||!root.inhibited()){
+                refuse();return;
+            }
+            std::puts("THERMION_SELECTED_RUNTIME INPUT_LOST");
+            return;
+        }
         if(!selected_runtime_event_ok(event)||!root.inhibited()){refuse();return;}
         if(event.display&&!selected_runtime_present(*event.display,present)){refuse();return;}
     }

@@ -5583,6 +5583,85 @@ void application_wifi_setup_tests(){
         }
     }
     {
+        // Trusted, sequenced presentation producer; no real GPIO or task.
+        using S=SelectedInputStatus;
+        SelectedLocalInputStream stream(7);
+        unsigned posts=0;
+        std::uint32_t bits=0;
+        auto post=[&](std::uint32_t value) noexcept {++posts;bits|=value;return true;};
+        check(stream.presentation(8,1,post)==S::invalid&&
+              stream.presentation(7,0,post)==S::invalid&&posts==0,
+              "foreign session or zero sequence posts nothing");
+        SelectedLocalInputStream unbound(0);
+        check(unbound.presentation(0,1,post)==S::invalid&&posts==0,
+              "unbound input cannot present");
+        check(stream.presentation(7,1,post)==S::posted&&bits==owner_display_bit&&posts==1,
+              "first exact sequence posts presentation only");
+        check(stream.presentation(7,1,post)==S::replay&&posts==1,
+              "replayed presentation cannot post");
+        check(stream.presentation(7,2,post)==S::posted&&posts==2&&bits==owner_display_bit,
+              "contiguous requests may coalesce without losing sequence validation");
+        check(stream.presentation(7,4,post)==S::loss_posted&&posts==3&&
+              bits==(owner_display_bit|owner_input_loss_bit),
+              "sequence gap posts distinct terminal input loss");
+        check(stream.presentation(7,3,post)==S::loss_posted&&
+              stream.notify_loss(post)==S::loss_posted&&posts==3,
+              "lost stream cannot resume or repost loss");
+        check(stream.stop(post)&&posts==4&&(bits&owner_stop_bit),
+              "dedicated STOP remains independent of lost stream metadata");
+        SelectedRuntimeRoot selected;
+        NetworkOwnerLoop loop(selected,1000,5000);
+        check(loop.dispatch().state==NetworkLoopState::serviced,"selected input owner initialized");
+        const auto lost=loop.dispatch_notifications(bits|owner_work_bit);
+        check(lost.network.state==NetworkLoopState::input_lost&&!lost.network.turn&&
+              !lost.network.wake&&!lost.stop&&!lost.display&&!selected_runtime_event_ok(lost)&&
+              selected.inhibited()&&selected.poll_network_turn().wifi==WifiConnectionState::closed,
+              "coalesced loss dominates STOP, work and display and closes actual root");
+        check(loop.dispatch_notifications(owner_stop_bit|owner_display_bit).network.state==NetworkLoopState::input_lost&&
+              loop.dispatch(true).state==NetworkLoopState::input_lost&&
+              loop.wait_clock_failed().state==NetworkLoopState::input_lost&&
+              !loop.observe_wait_clock(0)&&loop.local_stop()==thm::LocalStopStatus::unavailable,
+              "terminal loss prevents later provider work or false STOP receipt");
+        // Failure to queue a notification never counts as delivery.
+        for(bool loss_post_ok:{false,true}){
+            SelectedLocalInputStream failed(7);
+            unsigned attempts=0;
+            auto fail_post=[&](std::uint32_t value) noexcept {
+                ++attempts;return value==owner_input_loss_bit&&loss_post_ok;
+            };
+            const auto expected=loss_post_ok?S::loss_posted:S::loss_post_failed;
+            check(failed.presentation(7,1,fail_post)==expected&&attempts==2&&
+                  failed.presentation(7,2,fail_post)==expected&&
+                  failed.notify_loss(fail_post)==expected&&attempts==2,
+                  "presentation post failure escalates once; loss delivery failure remains explicit");
+        }
+        SelectedLocalInputStream explicit_loss(0);
+        bits=0;posts=0;
+        check(explicit_loss.notify_loss(post)==S::loss_posted&&bits==owner_input_loss_bit&&posts==1,
+              "explicit loss bypasses invalid stream metadata");
+        // Observe exact close calls without adding a physical provider.
+        struct LossRoot {
+            unsigned polls{},stops{},displays{},closes{};
+            CandidateNetworkTurn poll_network_turn() noexcept {++polls;return {};}
+            thm::LocalStopStatus local_stop() noexcept {++stops;return thm::LocalStopStatus::delivered_mock;}
+            CandidateLocalDisplay local_dashboard() noexcept {++displays;return {};}
+            void close() noexcept {++closes;}
+        } witness;
+        NetworkOwnerLoop invalid(witness,2,1);
+        const auto first=invalid.dispatch_notifications(owner_input_loss_bit|owner_stop_bit|owner_work_bit|owner_display_bit);
+        const auto again=invalid.dispatch_notifications(owner_input_loss_bit);
+        check(first.network.state==NetworkLoopState::input_lost&&
+              again.network.state==NetworkLoopState::input_lost&&witness.closes==1&&
+              !witness.polls&&!witness.stops&&!witness.displays,
+              "loss bypasses invalid cadence and closes exactly once before any work");
+        LossRoot clock_witness;
+        NetworkOwnerLoop clock_loop(clock_witness,1,2);
+        check(clock_loop.wait_clock_failed().state==NetworkLoopState::clock_failed&&clock_witness.closes==1&&
+              clock_loop.dispatch_notifications(owner_input_loss_bit).network.state==NetworkLoopState::input_lost&&
+              clock_witness.closes==1&&!clock_witness.polls&&!clock_witness.stops&&!clock_witness.displays,
+              "input loss after clock failure does not repeat root cleanup");
+    }
+    {
         check(owner_wait_ticks(10,10,100,65534)==0&&owner_wait_ticks(10,9,100,65534)==0&&
               owner_wait_ticks(0,1,100,65534)==1&&owner_wait_ticks(0,10000,100,65534)==1&&
               owner_wait_ticks(0,10001,100,65534)==2&&

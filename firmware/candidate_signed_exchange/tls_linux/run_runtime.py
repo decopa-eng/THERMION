@@ -146,6 +146,8 @@ def main():
     print(proc.stderr,end="",file=sys.stderr)
     if proc.returncode or "THERMION_SDK_SELECTED_BOOT PASS" not in proc.stdout:
         raise RuntimeError("selected runtime boot failed")
+    if "THERMION_SDK_SELECTED_INPUT_LOSS PASS" not in proc.stdout:
+        raise RuntimeError("selected runtime input loss missing")
     if "board=unqualified sensor=unavailable heater=unobserved fan=unobserved" not in proc.stdout:
         raise RuntimeError("selected runtime diagnostic disposition missing")
     with tempfile.TemporaryDirectory() as tmp:

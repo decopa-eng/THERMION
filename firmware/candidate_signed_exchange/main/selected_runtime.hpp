@@ -23,15 +23,59 @@ public:
 };
 // Only trusted local task-context callers may submit these requests.
 // No raw network work bit, thermal intent or physical input admission.
-enum class SelectedLocalRequest : std::uint8_t { stop, presentation };
+enum class SelectedLocalRequest : std::uint8_t { stop, presentation, input_loss };
 template<class Post>
 [[nodiscard]] bool selected_local_request(SelectedLocalRequest request,Post&& post) noexcept {
     switch(request){
     case SelectedLocalRequest::stop:return post(owner_stop_bit);
     case SelectedLocalRequest::presentation:return post(owner_display_bit);
+    case SelectedLocalRequest::input_loss:return post(owner_input_loss_bit);
     }
     return false;
 }
+// One serialized, trusted local task-context producer. Presentation is
+// sequenced; STOP and explicit loss are independent of stream metadata.
+// No implicit rebind/retry, GPIO, ISR, network peer or thermal authority.
+// A failed loss notification is an explicit unresolved delivery failure;
+// caller must retire its producer and escalate, never claim STOP occurred.
+enum class SelectedInputStatus : std::uint8_t {
+    posted, invalid, replay, loss_posted, loss_post_failed
+};
+class SelectedLocalInputStream final {
+    const std::uint64_t session_;
+    std::uint64_t last_{};
+    std::optional<SelectedInputStatus> loss_{};
+public:
+    explicit SelectedLocalInputStream(std::uint64_t session) noexcept:session_(session){}
+    SelectedLocalInputStream(SelectedLocalInputStream const&)=delete;
+    SelectedLocalInputStream& operator=(SelectedLocalInputStream const&)=delete;
+    template<class Post>
+    [[nodiscard]] SelectedInputStatus notify_loss(Post&& post) noexcept {
+        if(loss_)return *loss_;
+        // Latch before invoking the trusted, non-reentrant post adapter.
+        loss_=SelectedInputStatus::loss_post_failed;
+        if(selected_local_request(SelectedLocalRequest::input_loss,post))
+            loss_=SelectedInputStatus::loss_posted;
+        return *loss_;
+    }
+    template<class Post>
+    [[nodiscard]] SelectedInputStatus presentation(std::uint64_t session,
+        std::uint64_t sequence,Post&& post) noexcept {
+        using S=SelectedInputStatus;
+        if(loss_)return *loss_;
+        if(!session_||session!=session_||!sequence)return S::invalid;
+        if(sequence<=last_)return S::replay;
+        if(sequence-last_!=1)return notify_loss(post);
+        if(!selected_local_request(SelectedLocalRequest::presentation,post))
+            return notify_loss(post);
+        last_=sequence;
+        return S::posted;
+    }
+    template<class Post>
+    [[nodiscard]] bool stop(Post&& post) noexcept {
+        return selected_local_request(SelectedLocalRequest::stop,post);
+    }
+};
 // Constant, credential-free diagnostic disposition; no measured
 // temperature, physical output or actual network state is inferred.
 inline constexpr char selected_runtime_boot_report[]=
@@ -77,7 +121,7 @@ enum class SelectedBootStatus : std::uint8_t {
     initial_turn_invalid, presentation_invalid, presentation_sink_failed
 };
 // The actual firmware and host/SDK qualification call the same bounded
-// startup sequence. Post must accept only local STOP/display bits; Next
+// startup sequence. Post must accept local STOP/display/loss bits; Next
 // must be a nonblocking notification dispatch, not an indefinite wait.
 // Exactly three dispatches and one diagnostic sink call on success.
 // Sink failure retires the root; no automatic restart or retry.
@@ -86,13 +130,15 @@ template<class Post,class Next,class Present>
     Post&& post,Next&& next,Present&& present) noexcept {
     using B=SelectedBootStatus;
     auto refuse=[&](B reason) noexcept {root.close();return reason;};
-    if(!selected_local_request(SelectedLocalRequest::stop,post))return refuse(B::stop_post_failed);
+    SelectedLocalInputStream input(1);
+    if(!input.stop(post))return refuse(B::stop_post_failed);
     {
         const auto event=next();
         if(!event.stop||!selected_runtime_event_ok(event)||!root.inhibited())
             return refuse(B::stop_not_observed);
     }
-    if(!selected_local_request(SelectedLocalRequest::presentation,post))return refuse(B::display_post_failed);
+    if(input.presentation(1,1,post)!=SelectedInputStatus::posted)
+        return refuse(B::display_post_failed);
     {
         const auto event=next();
         if(!event.network.turn||!selected_runtime_event_ok(event)||!root.inhibited())

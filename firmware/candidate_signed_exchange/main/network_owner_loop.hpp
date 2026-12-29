@@ -10,7 +10,7 @@ namespace thm::qualification {
 // before a network turn whenever STOP is requested. Wake this loop on
 // new work or external events. An unconsumed result
 // must be handled in the same owner turn; it is never cached here.
-enum class NetworkLoopState : std::uint8_t { invalid, waiting, serviced, clock_failed };
+enum class NetworkLoopState : std::uint8_t { invalid, waiting, serviced, clock_failed, input_lost };
 struct NetworkLoopResult {
     NetworkLoopState state{NetworkLoopState::invalid};
     std::optional<CandidateNetworkTurn> turn{};
@@ -25,7 +25,7 @@ template<class Root> class NetworkOwnerLoop final {
     Root& root_;
     const candidate::NetworkTick active_,monitor_;
     std::optional<candidate::NetworkTick> last_{},wake_{};
-    bool initialized_{},busy_{},failed_{},display_pending_{};
+    bool initialized_{},busy_{},failed_{},display_pending_{},input_lost_{};
     [[nodiscard]] NetworkLoopResult clock_failed() noexcept {
         failed_=true;display_pending_=false;wake_.reset();root_.close();
         return {NetworkLoopState::clock_failed,{},{}};
@@ -40,7 +40,7 @@ public:
     // from before STOP. Caller must dispatch again before sleeping.
     // Only the serialized owner can invoke this; no callback reentry.
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept {
-        if(busy_)return thm::LocalStopStatus::unavailable;
+        if(busy_||input_lost_)return thm::LocalStopStatus::unavailable;
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
         initialized_=false;display_pending_=false;wake_.reset();
         return root_.local_stop();
@@ -49,6 +49,7 @@ public:
     // Terminate rather than sleep on an untrustworthy time source.
     [[nodiscard]] NetworkLoopResult wait_clock_failed() noexcept {
         if(busy_)return {};
+        if(input_lost_)return {NetworkLoopState::input_lost,{},{}};
         if(failed_)return {NetworkLoopState::clock_failed,{},{}};
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
         return clock_failed();
@@ -56,17 +57,27 @@ public:
     // Observe the additional clock sample used to compute a wait. A
     // regression between dispatch and wait is terminal too.
     [[nodiscard]] bool observe_wait_clock(std::optional<candidate::NetworkTick> now) noexcept {
-        if(busy_||failed_)return false;
+        if(busy_||failed_||input_lost_)return false;
         if(!now||(last_&&*now<*last_)){(void)wait_clock_failed();return false;}
         last_=now;return true;
     }
-    // Priority STOP consumes its turn and discards coalesced presentation.
+    // Trusted input loss is terminal. Root::close() must assert logical STOP
+    // before cleanup (both application roots do). No extra STOP invocation,
+    // stale wake, provider poll, or presentation on this or later turns.
+    // Ordinary priority STOP consumes its turn and discards coalesced presentation.
     // Due network work takes priority over display; a pending display is
     // serviced only on a waiting turn. Never combine a network claim
     // with a later dashboard read (that read can itself observe loss).
     // No display cache, extra polling cadence or provider start.
     [[nodiscard]] NetworkOwnerEventResult dispatch_notifications(std::uint32_t bits) noexcept {
         if(busy_)return {};
+        if(input_lost_)return {{NetworkLoopState::input_lost,{},{}},{},{}};
+        if(bits&owner_input_loss_bit){
+            struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
+            input_lost_=true;initialized_=false;display_pending_=false;wake_.reset();
+            if(!failed_)root_.close();
+            return {{NetworkLoopState::input_lost,{},{}},{},{}};
+        }
         if(bits&owner_stop_bit)return {{},local_stop(),{}};
         if(bits&owner_display_bit)display_pending_=true;
         auto result=dispatch((bits&owner_work_bit)!=0);
@@ -85,7 +96,9 @@ public:
     // Early timer dispatch is cheap: no root/provider read. Missing or
     // regressed platform time terminates this adapter and closes the root.
     [[nodiscard]] NetworkLoopResult dispatch(bool signaled=false) noexcept {
-        if(busy_||!active_||active_>monitor_)return {};
+        if(busy_)return {};
+        if(input_lost_)return {NetworkLoopState::input_lost,{},{}};
+        if(!active_||active_>monitor_)return {};
         if(failed_)return {NetworkLoopState::clock_failed,{},{}};
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
         const auto now=platform_monotonic_tick();

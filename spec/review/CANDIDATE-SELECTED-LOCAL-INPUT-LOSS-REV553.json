@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "revision": 553,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "32eaf286654bb7fd4b285e0d71e411d294c689ab",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV552-VERIFIED.json",
+  "change": "Introduce trusted serialized local presentation stream with nonzero session and exact monotonically contiguous sequence; reject foreign/zero/replayed inputs. Explicit loss or sequence gap latches terminal state and posts dedicated owner loss bit once. Failed presentation post escalates once to loss, failed loss post is explicit unresolved notification failure; no automatic retry or rebind. Independent STOP remains available at producer boundary. Owner loss dominates coalesced STOP/work/display, clears cached wake and display, closes root (logical STOP before cleanup), no later dispatch; no duplicate close after clock fault. Shared selected startup uses local stream for initial STOP/presentation; selected ESP32 entry handles terminal loss separately and validates no stale result. SDK Linux standalone boot exercises stream loss with local bit witness and requires explicit PASS marker. No external physical input producer admitted.",
+  "tests": "Existing native ON/OFF with focused stream and loss tests, SDK Linux selected startup/loss and TLS, existing isolated target link/fit and documentation checks. No extra job or physical execution.",
+  "limitations": [
+    "Trusted serialized non-reentrant task-context producer only. Posting notification is not delivery, physical STOP or authenticated provenance. Producer lifetime and escalation after failed loss delivery must be established before external admission. Coalesced presentation bits do not guarantee a display per sequence. No GPIO, actual device, thermal actuation or board mapping. Technical self-review only."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
