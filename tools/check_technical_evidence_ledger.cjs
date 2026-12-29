@@ -631,7 +631,7 @@ function validate308(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const lp="spec/review/TECHNICAL-EVIDENCE-REV307.json",prev=JSON.parse(read(lp).content),ports=JSON.parse(read("spec/MODULE-PORTS.json").content).bindings,formal=JSON.parse(read("spec/review/DECISIONS.json").content);
  const pins={"tools/offline/transport_session_model.hpp":"79ff7c8a784ff9ece8053608fdc84d3dbf4f32da","tools/test_transport_session_model.cpp":"bfbe45f15767e49e676583cf8d6c3eb0a1726552",".github/workflows/offline-session-model.yml":"473f9be17efefcf3df5f552fd91e8441f530d2fa","spec/neutral/BEHAVIORAL-SPECIFICATION.md":"e8c3fcefbca20278c927d122f50f078696126568","spec/neutral/VERIFICATION-PLAN.md":"cad383dca9dbd3efe839183a370875237688cefd","spec/MODULE-GRAPH.json":"73c1686d66c85cb6f1798b738362685abee5ef8b","spec/MODULE-PORTS.json":"c2a2dfb84359d285d6e76852226c88c73991fd76","DEVELOPMENT-ROLE-POLICY.json":"893c986efcd2541ee25c9d53e5cc3a729f572296","spec/review/P0-ACTIVE-SCOPE-2026-12-27.json":"9f2d36a7bbf01396ba30fe3b1fc435113c1ccf26",[lp]:read(lp).sha};
- req(eq(v.source_blobs,pins),"Rev308 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev308 source "+p);
+ req(eq(v.source_blobs,pins),"Rev308 pins");for(const [p,s] of Object.entries(pins))req((p==="DEVELOPMENT-ROLE-POLICY.json"?historicalBlob("d9c40b3c76e32b17752734c90ff5c61b3fb518f5",p):read(p).sha)===s,"Rev308 source "+p);
  req(v.schema_version===1&&v.revision===308&&v.status==="OFFLINE_DESIGN_WITNESS_VERIFIED_NOT_PORT_BINDING"&&v.scope==="SAME_AGENT_OFFLINE_SERIALIZED_TRANSPORT_LIFECYCLE_MODEL"&&v.tested_commit==="d9c40b3c76e32b17752734c90ff5c61b3fb518f5"&&eq(v.previous_verified_ledger,{path:lp,blob_sha:read(lp).sha}),"Rev308 identity");
  req(v.full_product_admission===false&&v.runtime_binding_verified===false&&v.independent_acceptance===false&&v.product_acceptance===false&&v.physical_operation_authorized===false&&formal.decisions.length===249&&formal.decisions.every(x=>x.disposition==="PENDING_INDEPENDENT_REVIEW"),"Rev308 scope");
  req(eq(v.related_open_bindings,["BIND-57","BIND-58","BIND-59"])&&eq(v.related_work_packages,["THM-WP-NET-08","THM-WP-NET-09","THM-WP-NET-12","THM-WP-NET-15"])&&v.related_open_bindings.every(id=>v.port_gap_rows.some(x=>x.id===id)&&eq(ports[Number(id.slice(5))-1].profiles,["product_candidate"]))&&eq(v.port_gap_rows,prev.port_gap_rows)&&eq(v.counts,prev.counts)&&v.new_binding_anchors===0,"Rev308 gaps");
@@ -646,7 +646,7 @@ function validate309(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const lp="spec/review/TECHNICAL-EVIDENCE-REV307.json",pp="spec/review/TECHNICAL-EVIDENCE-REV308-OFFLINE.json",prev=JSON.parse(read(lp).content),prior=JSON.parse(read(pp).content);
  const pins={"tools/offline/bounded_session_payload.hpp":"cf31d6523ee9f2974928241e8a6fb24e90322f08","tools/test_bounded_session_payload.cpp":"170bb050c4585335c532ab67578890aab640e8b2",".github/workflows/offline-bounded-payload.yml":"a8efd78a39f7863d7fc20b35caf2a3a1ced088af","tools/offline/transport_session_model.hpp":"79ff7c8a784ff9ece8053608fdc84d3dbf4f32da","spec/neutral/BEHAVIORAL-SPECIFICATION.md":"e8c3fcefbca20278c927d122f50f078696126568","spec/MODULE-PORTS.json":"c2a2dfb84359d285d6e76852226c88c73991fd76","DEVELOPMENT-ROLE-POLICY.json":"893c986efcd2541ee25c9d53e5cc3a729f572296",[pp]:read(pp).sha,[lp]:read(lp).sha};
- req(eq(v.source_blobs,pins)&&eq(v.source_recheck,{matched:9,total:9}),"Rev309 pins");for(const [p,s] of Object.entries(pins))req(read(p).sha===s,"Rev309 source "+p);
+ req(eq(v.source_blobs,pins)&&eq(v.source_recheck,{matched:9,total:9}),"Rev309 pins");for(const [p,s] of Object.entries(pins))req((p==="DEVELOPMENT-ROLE-POLICY.json"?historicalBlob("9ef3898db8a23201bc32433cd1f0adb462a8fcf3",p):read(p).sha)===s,"Rev309 source "+p);
  req(v.schema_version===1&&v.revision===309&&v.status==="OFFLINE_BYTE_ASSEMBLY_WITNESS_VERIFIED_NOT_PORT_BINDING"&&v.scope==="SAME_AGENT_OFFLINE_FIXED_CAPACITY_SERIALIZED_PAYLOAD_MODEL"&&v.tested_commit==="9ef3898db8a23201bc32433cd1f0adb462a8fcf3"&&eq(v.previous_verified_ledger,{path:lp,blob_sha:read(lp).sha})&&eq(v.previous_offline_evidence,{path:pp,blob_sha:read(pp).sha}),"Rev309 identity");
  req(v.full_product_admission===false&&v.runtime_binding_verified===false&&v.independent_acceptance===false&&v.product_acceptance===false&&v.physical_operation_authorized===false,"Rev309 scope");
  req(eq(v.related_open_bindings,prior.related_open_bindings)&&v.related_open_bindings.every(id=>v.port_gap_rows.some(x=>x.id===id))&&eq(v.port_gap_rows,prev.port_gap_rows)&&eq(v.counts,prev.counts)&&v.new_binding_anchors===0,"Rev309 gaps");
@@ -740,9 +740,10 @@ function validate315Preparation(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const paths=["spec/MODULE-PORTS.json","spec/review/TECHNICAL-EVIDENCE-REV307.json","spec/review/TECHNICAL-EVIDENCE-REV315-OFFLINE.json","DEVELOPMENT-ROLE-POLICY.json","spec/review/P0-ACTIVE-SCOPE-2026-12-27.json","DEVELOPMENT-WORKFLOW.md"];
  // The living workflow navigation can change after this desk snapshot.
- // Its historical pin is resolved in the exact receipt-introducing tree;
- // the other five immutable source pins still require the live blobs.
- const pins=Object.fromEntries(paths.map(p=>[p,p==="DEVELOPMENT-WORKFLOW.md"?historicalBlob("3543d6e2ce863b7528c2e86fa4a6682ccaef21ea",p):read(p).sha]));req(eq(v.sources,pins),"Rev315 preparation pins");
+ // Its historical pin and the role policy (now additively extended by
+ // the owner) are resolved in the exact receipt-introducing tree;
+ // the other four immutable source pins still require the live blobs.
+ const pins=Object.fromEntries(paths.map(p=>[p,p==="DEVELOPMENT-WORKFLOW.md"||p==="DEVELOPMENT-ROLE-POLICY.json"?historicalBlob("3543d6e2ce863b7528c2e86fa4a6682ccaef21ea",p):read(p).sha]));req(eq(v.sources,pins),"Rev315 preparation pins");
  const ports=JSON.parse(read(paths[0]).content).bindings,prev=JSON.parse(read(paths[1]).content),e=JSON.parse(read(paths[2]).content),policy=JSON.parse(read(paths[3]).content),p0=JSON.parse(read(paths[4]).content);
  req(v.schema_version===1&&v.revision===315&&v.status==="DESK_PREPARATION_ONLY_NOT_PRODUCT_ADMISSION"&&v.full_product_admission===false&&v.physical_operation_authorized===false&&v.product_acceptance===false&&v.independent_acceptance===false&&policy.full_product_admission===false&&p0.constraints.physical_operation_authorized===false,"Rev315 preparation scope");
  req(v.rows.length===25&&eq(v.rows.map(x=>x.id),prev.port_gap_rows.map(x=>x.id)),"Rev315 preparation coverage");
@@ -759,7 +760,7 @@ console.log("THERMION_PRODUCT_PREPARATION_EVIDENCE "+JSON.stringify(negative305(
 function validate316Policy(v,read){
  const req=(b,m)=>{if(!b)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const paths=["DEVELOPMENT-ROLE-POLICY.json","DEVELOPMENT-WORKFLOW.json","spec/review/P0-ACTIVE-SCOPE-2026-12-27.json","spec/review/TECHNICAL-EVIDENCE-REV307.json","spec/review/TECHNICAL-EVIDENCE-REV275.json","spec/review/PRODUCT-CANDIDATE-PREPARATION-REV315.json"];
- req(eq(v.sources,Object.fromEntries(paths.map(p=>[p,read(p).sha]))),"Rev316 source pins");
+ req(eq(v.sources,Object.fromEntries(paths.map(p=>[p,p==="DEVELOPMENT-ROLE-POLICY.json"?historicalBlob("e9cd6505a4cc3ce46b3902eabeacf5252e1e607f",p):read(p).sha]))),"Rev316 source pins");
  const prev=JSON.parse(read(paths[3]).content),prep=JSON.parse(read(paths[5]).content),rows=JSON.parse(read(paths[4]).content).rows.filter(x=>x.disposition==="RETAINED_REQUIRED_EVIDENCE_OPEN");
  req(v.schema_version===1&&v.revision===316&&v.id==="THM-POL-002"&&v.status==="ACTIVE_SOFTWARE_FIRST_OWNER_DIRECTIVE"&&v.full_product_admission===false&&v.physical_operation_authorized===false&&v.product_acceptance===false&&v.independent_acceptance===false,"Rev316 scope");
  req(v.software_rows.length===25&&eq(v.software_rows.map(x=>x.id),prev.port_gap_rows.map(x=>x.id)),"Rev316 software inventory");

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "CORRECTION_PENDING_EXACT_RECORD_CI",
+  "input_commit": "406c8bd47b6ef8df702a3476385f418d954fdb3a",
+  "scope": "HISTORICAL_POLICY_PIN_AND_LIVE_OWNER_OVERLAY_VALIDATION_ONLY",
+  "observed_failure": {
+    "run_id": 52578935926,
+    "job_id": 162690445431,
+    "conclusion": "failure",
+    "error": "pinned source drift DEVELOPMENT-ROLE-POLICY.json"
+  },
+  "historical_policy_blob": "893c986efcd2541ee25c9d53e5cc3a729f572296",
+  "live_policy_blob": "b9b90a4999b87fa6bd5b868a8482d7901953204b",
+  "historical_trees": {
+    "dossier": "5dbf724754119f6319fd4c1aefba7fe9a8c43da0",
+    "rev308": "d9c40b3c76e32b17752734c90ff5c61b3fb518f5",
+    "rev309": "9ef3898db8a23201bc32433cd1f0adb462a8fcf3",
+    "rev315": "3543d6e2ce863b7528c2e86fa4a6682ccaef21ea",
+    "rev316": "e9cd6505a4cc3ce46b3902eabeacf5252e1e607f"
+  },
+  "all_historical_policy_blobs_match": true,
+  "correction": "Validate original dossier input from the pinned historical Git tree; verify the live policy is exactly that historical policy plus the eight authorized additive fields and retained safety prohibitions. Ledger verifies the role-policy pin against each exact historical source tree. Do not rewrite old receipts or relax unrelated pins.",
+  "native_on": {
+    "run_id": 52578935848,
+    "job_id": 162690445355,
+    "passed": 4635,
+    "checks": 4635,
+    "conclusion": "success"
+  },
+  "native_off": {
+    "run_id": 52578935848,
+    "job_id": 162690445958,
+    "passed": 4635,
+    "checks": 4635,
+    "conclusion": "success"
+  },
+  "resource_comparison": "PENDING_EXACT_TARGET_EVIDENCE",
+  "sdk_linux": "PENDING",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false
+}
