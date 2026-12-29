@@ -230,7 +230,16 @@ Relevant current CI workflow files include `.github/workflows/software-signed-ex
 - Do not fabricate actual printer authentication/session, Wi-Fi radio operation, provider readiness or physical tests. The external transport remains not admitted.
 - No paid runner, paid service, external producer, flash, upload, release or physical action.
 
-## 10. First assignment after takeover
+## 10. Other THERMION workstream retained in this repository — Windows USB Flasher
+
+The repository also contains a separate Windows desktop utility under `tools/thermion_usb_flasher/` with its own README, requirements, source, tests and Windows GitHub Actions workflows. It is part of the project handover and must not be silently dropped:
+- It is a Qt-based Windows 10/11 USB serial GUI; the documented bundle includes esptool and has a GPL-2.0-or-later distributable licensing notice.
+- It supports explicit multi-BIN offsets and validates file existence, size, 4 KiB alignment and overlap; the address is not prefilled. It has no full-chip erase action and asks for explicit write confirmation.
+- Read `tools/thermion_usb_flasher/README.md`, inspect the actual implementation/tests and review `.github/workflows/thermion-usb-flasher-windows.yml` and `.github/workflows/usb-flasher-windows.yml` before changing or claiming status.
+- README's older “latest validated build” link is historical evidence; check live workflow runs and artifacts before treating it as current. A successful desktop build/smoke test is not physical ESP32-C3 USB/flash validation.
+- This utility's existence does not authorize flashing the Rev588 selected image, guessing offsets, erasing, writing eFuses, or performing a device operation. Exact image/partition identity and separate owner authorization are mandatory.
+
+## 11. First assignment after takeover
 
 Start at **INT-344-B / WF-15**, with WF-10/WF-11/WF-12 as active dependencies. Review the current network/provider lifecycle and the precise remaining open ports against live source and the contract graph. Identify one concrete, externally observable software gap that can be closed without introducing a real external producer or physical action. Implement the bounded fix, its minimal targeted regression, exact integration evidence and durable record update. Do not restart the project from scratch or repeat already-verified Rev588 cases.
 
