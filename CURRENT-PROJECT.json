@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev594 native HTTP send, would-block receive, data receive and parsed EOF post-I/O deadline refusals and positive controls; retain SDK Linux selected/isolated checks and ESP32-C3 comparative links. No real credentials, external printer, physical operation, flash or release.",
+    "priority": "WF-15 / INT-344-B (linked WF-10, WF-11, WF-12): review remaining concrete owner lifecycle, SDK local transport and web integration gap against verified Rev594; select only a demonstrated software defect and verify the relevant change with matched resource evidence. No real credentials, external printer, physical operation, flash or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev594 native HTTP send, would-block receive, data receive and parsed EOF post-I/O deadline refusals and positive controls; retain SDK Linux selected/isolated checks and ESP32-C3 comparative links. No real credentials, external printer, physical operation, flash or release.",
+    "next": "WF-15 / INT-344-B (linked WF-10, WF-11, WF-12): review remaining concrete owner lifecycle, SDK local transport and web integration gap against verified Rev594; select only a demonstrated software defect and verify the relevant change with matched resource evidence. No real credentials, external printer, physical operation, flash or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 594,
       "candidate_receipt": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594.json",
-      "latest_verified_revision": 593,
-      "latest_verified_commit": "3da801a88bcbf6a8775ca35eab8f3efff1390f8b",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593-VERIFIED.json",
+      "latest_verified_revision": 594,
+      "latest_verified_commit": "9eaa7ac23dde322db457051326c745aeddd2afff",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev594 native HTTP send, would-block receive, data receive and parsed EOF post-I/O deadline refusals and positive controls; retain SDK Linux selected/isolated checks and ESP32-C3 comparative links. No real credentials, external printer, physical operation, flash or release.",
+      "next_executable_action": "WF-15 / INT-344-B (linked WF-10, WF-11, WF-12): review remaining concrete owner lifecycle, SDK local transport and web integration gap against verified Rev594; select only a demonstrated software defect and verify the relevant change with matched resource evidence. No real credentials, external printer, physical operation, flash or release.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4649,
+        "native_checks_per_profile": 4701,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 593,
-        "sdk_linux_evidence_commit": "3da801a88bcbf6a8775ca35eab8f3efff1390f8b",
+        "sdk_linux_evidence_revision": 594,
+        "sdk_linux_evidence_commit": "9eaa7ac23dde322db457051326c745aeddd2afff",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "9eaa7ac23dde322db457051326c745aeddd2afff",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85481,19 +85481,19 @@
       },
       "candidate_input_commit": "e41ebfd9bf3fa3e50d1d3e373a8726720c22d927",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 594,
-        "receipt": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594.json",
+        "receipt": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 593,
-          "commit": "3da801a88bcbf6a8775ca35eab8f3efff1390f8b",
-          "receipt": "spec/review/CANDIDATE-PRINTER-TLS-NAME-PREFLIGHT-REV593-VERIFIED.json",
-          "image_bytes": 662480,
-          "image_sha256": "82ae771cc19df3efaf85df04961ead80fb17f2c40acfe0162840df255ffc2a4e",
-          "elf_bytes": 13989708,
-          "elf_sha256": "e3548be66267cba09648519b49b7c93b195ee43c76816beb6415e00e2befa506",
+          "revision": 594,
+          "commit": "9eaa7ac23dde322db457051326c745aeddd2afff",
+          "receipt": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594-VERIFIED.json",
+          "image_bytes": 662624,
+          "image_sha256": "048ebddc18b5c871fa77fef7928a6cf0f8c66a54ba6fddfcee5281f6246c723a",
+          "elf_bytes": 13991144,
+          "elf_sha256": "676e3d940632ea893e1e58ba175e5428deac85bd52d80b3af217b896956228a4",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,19 +85510,19 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 662480,
+            "image_bytes": 662624,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 386096,
+            "remaining_app_bytes": 385952,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16344,
+            "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "e3e47e7ec6584895d8d407647b1748af85a68783ecc0e262285951bc6760c88c"
+            "sha256": "a660993f05bce9d57ea99e27b84f91420939d61a9cf0c209a42dd5d218063761"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85690,10 +85690,12 @@
         "actual_external_printer_admitted": false
       },
       "printer_http_post_io_clock": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 594,
-        "receipt": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594.json",
-        "scope": "BOUNDED_LOOPBACK_HTTP_POST_IO_MONOTONIC_DEADLINE"
+        "receipt": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594-VERIFIED.json",
+        "scope": "BOUNDED_LOOPBACK_HTTP_POST_IO_MONOTONIC_DEADLINE",
+        "tested_commit": "9eaa7ac23dde322db457051326c745aeddd2afff",
+        "native_new_checks_per_profile": 52
       }
     },
     "historical_integration_through_rev360": {
