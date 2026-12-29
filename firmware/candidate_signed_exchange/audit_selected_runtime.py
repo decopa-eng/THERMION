@@ -141,6 +141,7 @@ for c in json.loads((build/"compile_commands.json").read_text()):
 assert found==expected and entry_stack is not None and sampler_stack is not None
 assert thermal_stack.keys()==thermal_units.keys()
 assert not entry_stack['dynamic_unbounded'],entry_stack
+assert not sampler_stack['dynamic_unbounded'],sampler_stack
 assert all(not v['dynamic_unbounded'] for v in thermal_stack.values()),thermal_stack
 config=(root/"sdkconfig").read_text()
 for pattern in (r"^CONFIG_LIBC_PICOLIBC=y$",r"^CONFIG_MBEDTLS_HAVE_TIME_DATE=y$",
@@ -194,7 +195,7 @@ for name in ("app_main","CandidateApplication::local_stop(","CandidateApplicatio
              "thm::plan_web_preview(", "thm::web_asset_representation()",
              "thm::MockBoard::observe() const",
              "thm::MockHal::raw(","thm::MockHal::local_input() const", "thm::MockHal::feedback() const",
-             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap(","report_boot_heap()", "report_boot_reset()", "esp_reset_reason", "report_boot_stack()", "uxTaskGetStackHighWaterMark"):
+             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap_pair(","report_boot_heap()", "report_boot_reset()", "esp_reset_reason", "report_boot_stack()", "uxTaskGetStackHighWaterMark"):
     assert name in symbols,name
 for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update_fixture()",
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",
@@ -273,6 +274,10 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "resource_sampler_header_sha256":digest(root.parent/"sdk_wifi_probe/sdk_resource_sample.hpp"),
     "static_web_preview":web_evidence,
     "resource_sampler_stack":sampler_stack,
+    "boot_heap_report":{"scope":"SDK_SEQUENTIAL_INTERNAL_8BIT_AND_DMA_SUBSET_LINK_ONLY",
+                        "pair_budget_us":10000,"overlapping_pools":True,
+                        "atomic_snapshot":False,"hard_latency_bound":False,
+                        "runtime_executed":False,"heap_measured":False},
     "entry_stack":entry_stack,"section_bytes":sections,
     "reset_reason_report":{"scope":"SDK_RAW_RESET_REASON_LINK_ONLY",
                            "runtime_executed":False,"fault_cause_verified":False,

@@ -26,23 +26,31 @@ namespace {
                 static_cast<unsigned>(free_min),
                 static_cast<unsigned>(CONFIG_ESP_MAIN_TASK_STACK_SIZE));
 }
-// One diagnostic sample after logical STOP and before the idle wait.
-// No active control deadline, network, periodic measurement, heap-minimum
-// reset or new task. The SDK traversal budget is checked after return;
-// it is NOT a real-time execution bound. No output value on failure.
+// One sequential diagnostic pair after logical STOP, before idle.
+// DMA is an overlapping subset, not additional memory. The shared 10 ms
+// budget is checked after each SDK traversal, not a hard runtime bound.
+// No partial metrics, extra task, periodic polling or heap-minimum reset.
 [[gnu::noinline]] void report_boot_heap() noexcept {
-    const auto sample=thm::sample_internal_heap(10000);
-    if(sample.status!=thm::ResourceSampleStatus::sampled){
-        std::printf("THERMION_SELECTED_HEAP unavailable status=%u\n",
-                    static_cast<unsigned>(sample.status));
+    thm::HeapPairSample pair{};
+    if(thm::sample_internal_heap_pair(pair,10000)!=thm::HeapPairStatus::sampled){
+        std::printf("THERMION_SELECTED_HEAP unavailable pair_status=%u status=%u\n",
+                    static_cast<unsigned>(pair.status),static_cast<unsigned>(pair.detail));
         return;
     }
+    const auto& sample=pair.internal;
     std::printf("THERMION_SELECTED_HEAP scope=global_internal_8bit phase=inhibited_boot "
                 "free_bytes=%zu allocated_bytes=%zu largest_free_block=%zu "
                 "sum_per_heap_minimum_free_bytes=%zu elapsed_us=%llu\n",
                 sample.free_bytes,sample.allocated_bytes,sample.largest_free_block,
                 sample.minimum_free_bytes,
                 static_cast<unsigned long long>(sample.ended_us-sample.began_us));
+    const auto& dma=pair.dma;
+    std::printf("THERMION_SELECTED_HEAP_DMA scope=internal_dma_8bit_subset phase=inhibited_boot "
+                "free_bytes=%zu allocated_bytes=%zu largest_free_block=%zu "
+                "sum_per_heap_minimum_free_bytes=%zu elapsed_us=%llu pair_elapsed_us=%llu\n",
+                dma.free_bytes,dma.allocated_bytes,dma.largest_free_block,dma.minimum_free_bytes,
+                static_cast<unsigned long long>(dma.ended_us-dma.began_us),
+                static_cast<unsigned long long>(dma.ended_us-sample.began_us));
 }
 }
 // Separate, explicitly selected non-actuating image. No fixture main,
