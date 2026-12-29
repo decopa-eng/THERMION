@@ -1080,7 +1080,7 @@
     "run_id": 52543123747,
     "job_id": 162565785178,
     "exact_checkout_verified": true,
-    "tested_commit": "663e032b5bedb6544f07a82ce5d61f6a8f328020",
+    "tested_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
     "checks": "9/9",
     "markers": [
       "THERMION_SDK_SELECTED_THERMAL_DENIAL PASS",
@@ -2081,5 +2081,10 @@
       "passed": 3
     },
     "exact_checkout_verified": true
+  },
+  "record_correction": {
+    "reason": "The initial canonical alias mistakenly used the verification-record commit as SDK tested_commit. The actual SDK workflow ran on the candidate source commit 0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368; aligned evidence lineage to the exact candidate checkout.",
+    "source_workflow_run": 52543123747,
+    "source_job": 162565785178
   }
 }
