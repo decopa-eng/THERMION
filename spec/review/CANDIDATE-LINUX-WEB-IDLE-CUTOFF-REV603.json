@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "revision": 603,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "656c7c3420a011e3a088a08173f0f747d424bc90",
+  "input_content_tree": "d1bdfa9e6a3fbc78a4d7bc6af68a96fc4f18864b",
+  "branch": "integration/rev603-web-idle-cutoff",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
+  "previous_verified_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
+  "date_utc": "2026-12-29T21:58:32Z",
+  "scope": "ISOLATED_SDK_LINUX_WEB_PREVIEW_IDLE_CUTOFF_ALIGNMENT_AND_TARGET_SOCKET_CONTRACT_REVIEW",
+  "takeover": {
+    "live_main_verified_git_and_api": "656c7c3420a011e3a088a08173f0f747d424bc90",
+    "transfer_snapshot_commit": "66a10a6d96b9f6b2abe68d7caf081bde0a922c09",
+    "rev588_source": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+    "snapshots_are_ancestors": true,
+    "rev602_exact_source": "d693274a95d4419eda3aa61578d53684aa1f4666",
+    "rev602_exact_tree": "670e2c3a0d09e8ea13870253e42fd8ecbcd2d27e",
+    "post_rev602_diff": [
+      "CURRENT-PROJECT.json",
+      "DEVELOPMENT-BACKLOG.md",
+      "PROJECT-STATE.md",
+      "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json"
+    ],
+    "github_actions_run_and_job_metadata": {
+      "rev588": {
+        "runs": [
+          52543123747,
+          52543123847,
+          52543123911,
+          52543123770,
+          52543123863,
+          52543124029
+        ],
+        "jobs": [
+          162565785178,
+          162565785116,
+          162565785186,
+          162565785057,
+          162565785760,
+          162565785274,
+          162565785552,
+          162565785894
+        ]
+      },
+      "rev602": {
+        "runs": [
+          52619885495,
+          52619885501,
+          52619885422,
+          52619885475,
+          52619885515,
+          52619885635
+        ],
+        "jobs": [
+          162831410786,
+          162831410624,
+          162831410648,
+          162831410922,
+          162831411117,
+          162831411342,
+          162831411409,
+          162831411328
+        ]
+      },
+      "all_12_runs_exact_tested_source_and_success": true,
+      "all_16_jobs_success": true,
+      "logs_not_reexecuted_or_retrieved": true
+    },
+    "role": "Owner-authorized sole accountable original developer/integrator with repository/history source exposure under THM-POL-001; technical self-review, not independent. Public SDK source read solely for API semantics; no copied/adapted firmware implementation. USB Flasher not adopted or touched."
+  },
+  "target_contract_review": {
+    "status": "BLOCKED_NO_BOUNDED_TCPIP_DISPATCH_RELEASE_CONTRACT",
+    "idf_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "lwip_gitlink": "c6f2f878e7b0f86033214b85547d579be43351e3",
+    "source_files": {
+      "sockets.h": {
+        "url": "https://github.com/espressif/esp-lwip/blob/c6f2f878e7b0f86033214b85547d579be43351e3/src/include/lwip/sockets.h",
+        "sha256": "cd8af60d7acd3158103cd2b141884cecea79d4011daaa6c9e3f987bb21f8ad84"
+      },
+      "sockets.c": {
+        "url": "https://github.com/espressif/esp-lwip/blob/c6f2f878e7b0f86033214b85547d579be43351e3/src/api/sockets.c",
+        "sha256": "861822d05ac60f68228279036a966c26acb1282b8f2f7bd0c4672129c7fd74a4"
+      },
+      "api_lib.c": {
+        "url": "https://github.com/espressif/esp-lwip/blob/c6f2f878e7b0f86033214b85547d579be43351e3/src/api/api_lib.c",
+        "sha256": "5b61f1f067cf7a689dc42228aa6a9fb4a0d65d97697f5b74c03bc68d6c3265dc"
+      },
+      "api_msg.c": {
+        "url": "https://github.com/espressif/esp-lwip/blob/c6f2f878e7b0f86033214b85547d579be43351e3/src/api/api_msg.c",
+        "sha256": "ac3c486b362318ea265e8b8c07cf74fe571fe4197415fbd7de5b74390f9019ff"
+      },
+      "opt.h": {
+        "url": "https://github.com/espressif/esp-lwip/blob/c6f2f878e7b0f86033214b85547d579be43351e3/src/include/lwip/opt.h",
+        "sha256": "2bb26705d31a519a40d33eef250eb743a7efc50c5a2b6c0cc83a49f0a64d69cc"
+      },
+      "tcp.c": {
+        "url": "https://github.com/espressif/esp-lwip/blob/c6f2f878e7b0f86033214b85547d579be43351e3/src/core/tcp.c",
+        "sha256": "add731715c74fbcb50f85ce504e32168f93dd66c0d4f8aa42d355227f53fe59d"
+      },
+      "tcpip.c": {
+        "url": "https://github.com/espressif/esp-lwip/blob/c6f2f878e7b0f86033214b85547d579be43351e3/src/api/tcpip.c",
+        "sha256": "486a8ad6d219bd9c3ed5e030715d457589537678a059b74e4debe687657e03e9"
+      },
+      "Kconfig": {
+        "url": "https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/lwip/Kconfig",
+        "sha256": "bbbfaac1edeafd33b2574c3784ab81698113275e78dd7e6c0ec8dc295db29567"
+      },
+      "lwipopts.h": {
+        "url": "https://github.com/espressif/esp-idf/blob/051e4c4eb20346e043cdd47bc388fde75ff8af63/components/lwip/port/include/lwipopts.h",
+        "sha256": "5b5087d5c70de25c5c3be352ce4008344cf5d2e8b502a53234009d6ec603cc32"
+      }
+    },
+    "observations": [
+      "Pinned sockets.h supports MSG_DONTWAIT; SO_PROTOCOL is absent and MSG_NOSIGNAL is marked unimplemented. Trusted TCP socket origination would be required, not a raw fd assertion.",
+      "lwip_send uses NETCONN_COPY and NETCONN_DONTBLOCK; positive accepted byte count, ERR_WOULDBLOCK at zero progress and error uncertainty must remain distinct.",
+      "lwip_close invokes netconn_prepare_delete before freeing socket on success; on error socket release is not confirmed. TCP PCB may remain in deferred FIN/wait states; tcp_close_shutdown_fin can return OK with TF_CLOSEPEND. Do not infer FIN, peer EOF or full reclamation from descriptor release.",
+      "Both send and close pass through netconn_apimsg/tcpip_send_msg_wait_sem. Default CONFIG_LWIP_TCPIP_CORE_LOCKING is off (Kconfig); mailbox post and sys_arch_sem_wait(sem,0) provide no explicit bounded owner wait. Core-locking alternative takes the shared lock. MSG_DONTWAIT prevents TCP send-buffer wait, not this dispatch wait. Even if the raw TCP close queues FIN successfully, this does not prove a nonblocking owner callback.",
+      "SO_LINGER default disabled in pinned Kconfig; do not assert configured state or runtime timing from defaults. Existing transport port requires serialized nonblocking callbacks, exact scope and checked disposition. No actual target adapter added."
+    ],
+    "decision": "No compile/link-only adapter pretending to meet nonblocking ownership and release requirements. Defer only this provider; fix observable Linux transport deadline mismatch instead. No SDK source copied; checked public SDK semantics."
+  },
+  "defect": "LinuxWebPreview refreshed its own idle origin after any accepted raw send and at the later post-admission clock, while WebPreviewTransport explicitly does not renew idle on headers and WebPreviewLifecycle renews only positive body acknowledgment at the step observation tick. Actual local POSIX witnesses reproduced post-send approval crossing transport idle while adapter accepted additional 512 bytes and left socket live.",
+  "design": "Remove pending raw-progress flag; keep prior progress untouched throughout both live guards and socket call. At step return advance idle origin only if transport acknowledged body bytes increased, and assign the same pre-step observation tick that lifecycle uses. No changes to original lifetime, scope, generation, callback count, socket or cleanup policy, target/shared contracts, physical gates or external providers. No credit for late bytes even when peer received them.",
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "firmware/web_ui/SDK-HTTP-PROVIDER-MAPPING.md"
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-03",
+    "THM-NR-18-04",
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04",
+    "THM-NR-24-01"
+  ],
+  "requirements_scope_note": "Scoped partial ownership/resource/UI timing evidence; no independent/full acceptance.",
+  "local_validation": {
+    "compiler": "GCC 14.2.0, GNU C++23; strict warnings except unused-function in temporary narrow harness only",
+    "scope": "Exact new two cutoff cases + timely body-renewal case extracted from checked-in SDK Linux fixture into local temporary harness; actual production LinuxWebPreview/clock/local stream/shared web units and real IPv4 loopback; minimal local approval stub instead of actual SelectedRuntimeRoot. No actual SDK runtime or root-boot claim. SDK fixture syntax checked with actual selected-root header and THERMION_TEST_NVS, no warning override. ",
+    "baseline": {
+      "result": "0/2 (expected failures)",
+      "exit": 1,
+      "observed": [
+        "header: progressed, none, 512 acknowledged vs 0 before, 7 reads, socket live, 684 peer bytes, no EOF",
+        "body: progressed, none, 1024 acknowledged vs 512 before, 10 reads, socket live, 1196 peer bytes, no EOF"
+      ],
+      "initial_log_sha256": "6034e3d0e694e9cfb357a20a20266944daa485177e66d8e54c9a4aa0c6db56a7",
+      "diagnostic_log_sha256": "8b410a7cdc8896301ec9bc8b696dfaabea20dfdd97cdd7ed9a843dc8b949a981"
+    },
+    "fixed_cutoff": {
+      "result": "2/2",
+      "exit": 0,
+      "observed": [
+        "header: terminal faulted, 0 acknowledged, 7 reads, socket retired, 684 peer bytes/EOF",
+        "body: terminal faulted, 512 acknowledged unchanged, 10 reads, socket retired, 1196 peer bytes/EOF"
+      ],
+      "log_sha256": "8e8b36039822f9eda08f7183a1dc78efc4c6b2a6483bff99dc1f5c0684e633d2"
+    },
+    "final": {
+      "result": "3/3 including timely body renewal across initial idle window",
+      "exit": 0,
+      "log_sha256": "c756ba38b85b8c1980d0380ff5a2d9ce11659adf9a7e2a33e966d60f9f40b186",
+      "harness_sha256": "130966616bec426dc27975c8e6bdb0b92bf9adab0d9d426422c7ca8cb765fec3",
+      "build_script_sha256": "ea6b3d3b3bdeb585fee3b8890938d5d5b4dd718aa3b85f26a3dfad97c4ec2e3e"
+    },
+    "sanitizer": {
+      "initial_exit": 1,
+      "reason": "LeakSanitizer executor ptrace restriction; no PASS",
+      "initial_log_sha256": "705e875796b2d1a37172d2384ab8c61cbdd9189a972b4c8e19f22a75d4f44454",
+      "rerun_existing_binary": "ASan/UBSan halt_on_error=1; detect_leaks=0; 3/3, exit 0; hosted LSan remains required",
+      "log_sha256": "c756ba38b85b8c1980d0380ff5a2d9ce11659adf9a7e2a33e966d60f9f40b186"
+    },
+    "shared_transport": {
+      "result": "2560/2560",
+      "log_sha256": "3af150e00eae0951c89f05ab0e4e2c7ea77a38a8679ebb5c772af0ff988d7bf7"
+    },
+    "shared_provider": {
+      "result": "412/412",
+      "log_sha256": "6115fe2e1b9bd6e7f4254c759ecc770a10f401cb19fd51f1fdbba93bf979dc55"
+    },
+    "sdk_fixture_host_syntax": "PASS",
+    "python_syntax": "PASS",
+    "local_cmake_attempt": "cmake command not installed, no build executed; direct GCC build used instead",
+    "expected_sdk_loopback_cases": 12,
+    "previous_sdk_loopback_cases": 9,
+    "expected_native_checks_per_profile": 4870,
+    "documentation_consistency": {
+      "result": "PASS",
+      "negative_cases": "40/40",
+      "document_links": 1423,
+      "documents_checked": 15,
+      "scope": "Staged candidate, before final receipt result metadata and wording-only mapping clarification. Final staged/committed checker is required.",
+      "log_sha256": "7e13b3a38b4b0a6abddba3104270e1cb934cbc5ec3be37337a9d61e5e09de337"
+    }
+  },
+  "tests_planned": [
+    "Exact hosted SDK Linux 12/12 loopback with actual selected boot, retain prior TLS cases and selected startup markers.",
+    "Existing triggered native profiles and isolated/selected link evidence, without separately repeating unchanged links locally.",
+    "Exact applicable documentation and consistency CI; preserve original gates and denominators."
+  ],
+  "publication": {
+    "status": "LOCAL_CANDIDATE_AWAITING_AUTHENTICATED_WRITE",
+    "remote_head_at_start_and_recheck": "656c7c3420a011e3a088a08173f0f747d424bc90",
+    "github_cli_authenticated": false,
+    "non_force_dry_run": "Refused: no GitHub username/credential, terminal prompts disabled. No remote change.",
+    "candidate_commit": null
+  },
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "scope": [
+      "Checked old/new actual loopback negative and positive control, ownership/one-shot cleanup and progress semantics; inspected changed source and exact test marker consistency.",
+      "Target blocker audited against pinned public SDK source, not inferred from Linux behavior.",
+      "No reference implementation copied or adapted; source-exposed original development."
+    ]
+  },
+  "limitations": [
+    "Actual SDK CI, target link and new exact checkout evidence pending. Rev602 remains verified.",
+    "Local harness approval stub and host POSIX time are not actual SDK selected root or ESP32-C3 runtime.",
+    "No target adapter, external transport, credential, radio, device/physical operation, independent/product acceptance, artifact uploaded, flash, OTA or release."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: publish the local Rev603 candidate with an authenticated, non-force expected-head update; verify exact hosted SDK Linux loopback 12/12, existing SDK TLS and selected boot, applicable native/isolated/selected target CI and record checks. Keep Rev602 verified until exact CI completes. Target lwIP preview admission remains blocked on bounded TCPIP-core dispatch/cleanup and trusted TCP descriptor provenance; no new target adapter or synthetic ownership layers. After verification examine selected network-owner STOP/deadline behavior at existing SDK socket calls and continue unblocked integration. No external, physical, independent, product or release admission."
+}

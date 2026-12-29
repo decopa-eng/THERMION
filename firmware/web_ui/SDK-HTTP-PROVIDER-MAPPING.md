@@ -110,3 +110,23 @@ This is neither an ESP-IDF HTTP-server backend nor selected ESP32-C3 network
 admission. Request parsing, external peer/credential policy, target socket
 semantics, actual HTTPD context origin/close/drain and physical acceptance remain
 unqualified. No new target source or listener is admitted by this path.
+
+## Rev603 target socket contract disposition and Linux idle cutoff candidate
+
+The exact ESP-IDF 6.1.1 gitlink pins lwIP `c6f2f878e7b0f86033214b85547d579be43351e3`.
+`MSG_DONTWAIT` avoids TCP send-buffer waiting but both socket send and checked
+close dispatch through the synchronous TCPIP API-message path. The default
+mailbox/semaphore route has no explicit owner wait budget; core locking also
+requires the shared lock. `SO_PROTOCOL` is absent in the pinned socket header.
+Successful close invalidates the descriptor on the success path, not necessarily
+FIN delivery or complete PCB reclamation; close error does not confirm release.
+The pinned TCP implementation may schedule pending FIN after a successful close.
+Do not claim a nonblocking target `WebTransportPort` or copy the SDK implementation.
+No target adapter or runtime is admitted. See the [Rev603 candidate receipt](../../spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603.json) for exact source URLs, hashes and limitations.
+
+The locally reproduced Linux adapter idle-origin mismatch is corrected
+without changing the shared transport: headers do not renew idle; only positive
+body acknowledgement renews it at the same observation tick as the lifecycle.
+Fresh post-send admission crossing the old idle cutoff yields no new credit and
+terminal cleanup even if the peer received bytes. Three focused local real TCP
+cases pass; the actual SDK Linux selected-root fixture now requires 12/12 (pending).

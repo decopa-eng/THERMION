@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: inspect pinned ESP32-C3 SDK lwIP connected-socket nonblocking write and synchronous close semantics against the verified Linux one-shot preview owner. Establish a scoped compile/link-only target adapter only if the target API provides the necessary ownership and disposition contract; reuse current OwnedStream/local endpoint policy without HTTPD deferred-close assumptions. If evidence is insufficient record exact blocker and continue other unblocked selected integration. No target listener execution, external connection, credential, radio, peer, physical or release admission.",
+    "priority": "WF-12 / WF-15 / INT-344-B: publish the local Rev603 candidate with an authenticated, non-force expected-head update; verify exact hosted SDK Linux loopback 12/12, existing SDK TLS and selected boot, applicable native/isolated/selected target CI and record checks. Keep Rev602 verified until exact CI completes. Target lwIP preview admission remains blocked on bounded TCPIP-core dispatch/cleanup and trusted TCP descriptor provenance; no new target adapter or synthetic ownership layers. After verification examine selected network-owner STOP/deadline behavior at existing SDK socket calls and continue unblocked integration. No external, physical, independent, product or release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 602,
+    "revision": 603,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: inspect pinned ESP32-C3 SDK lwIP connected-socket nonblocking write and synchronous close semantics against the verified Linux one-shot preview owner. Establish a scoped compile/link-only target adapter only if the target API provides the necessary ownership and disposition contract; reuse current OwnedStream/local endpoint policy without HTTPD deferred-close assumptions. If evidence is insufficient record exact blocker and continue other unblocked selected integration. No target listener execution, external connection, credential, radio, peer, physical or release admission.",
+    "next": "WF-12 / WF-15 / INT-344-B: publish the local Rev603 candidate with an authenticated, non-force expected-head update; verify exact hosted SDK Linux loopback 12/12, existing SDK TLS and selected boot, applicable native/isolated/selected target CI and record checks. Keep Rev602 verified until exact CI completes. Target lwIP preview admission remains blocked on bounded TCPIP-core dispatch/cleanup and trusted TCP descriptor provenance; no new target adapter or synthetic ownership layers. After verification examine selected network-owner STOP/deadline behavior at existing SDK socket calls and continue unblocked integration. No external, physical, independent, product or release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 602,
-      "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602.json",
+      "candidate_revision": 603,
+      "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603.json",
       "latest_verified_revision": 602,
       "latest_verified_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
       "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-LOOPBACK-REV602-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: inspect pinned ESP32-C3 SDK lwIP connected-socket nonblocking write and synchronous close semantics against the verified Linux one-shot preview owner. Establish a scoped compile/link-only target adapter only if the target API provides the necessary ownership and disposition contract; reuse current OwnedStream/local endpoint policy without HTTPD deferred-close assumptions. If evidence is insufficient record exact blocker and continue other unblocked selected integration. No target listener execution, external connection, credential, radio, peer, physical or release admission.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: publish the local Rev603 candidate with an authenticated, non-force expected-head update; verify exact hosted SDK Linux loopback 12/12, existing SDK TLS and selected boot, applicable native/isolated/selected target CI and record checks. Keep Rev602 verified until exact CI completes. Target lwIP preview admission remains blocked on bounded TCPIP-core dispatch/cleanup and trusted TCP descriptor provenance; no new target adapter or synthetic ownership layers. After verification examine selected network-owner STOP/deadline behavior at existing SDK socket calls and continue unblocked integration. No external, physical, independent, product or release admission.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4870,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "d693274a95d4419eda3aa61578d53684aa1f4666",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,7 +85479,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "f1bfd1de39b23de44a4dca34c9b9dd04607c0a17",
+      "candidate_input_commit": "656c7c3420a011e3a088a08173f0f747d424bc90",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 602,
@@ -85814,6 +85814,17 @@
         "sdk_loopback_job_id": 162831411328,
         "native_new_checks_per_profile": 0,
         "target_adapter_linked": false
+      },
+      "linux_web_idle_cutoff": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 603,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603.json",
+        "local_posix_checks": "3/3",
+        "expected_sdk_loopback_checks": 12,
+        "target_adapter_linked": false,
+        "target_network_admitted": false,
+        "target_contract_status": "BLOCKED_NO_BOUNDED_TCPIP_DISPATCH_RELEASE_CONTRACT",
+        "publication": "LOCAL_CANDIDATE_AWAITING_AUTHENTICATED_WRITE"
       }
     },
     "historical_integration_through_rev360": {

@@ -19,7 +19,6 @@ std::optional<candidate::NetworkTick> LinuxWebPreview::sample() noexcept {
     const auto after=platform_monotonic_tick();
     if(!within(after,*before))return {};
     last_=*after;
-    if(progress_pending_){progress_=last_;progress_pending_=false;}
     return after;
 }
 bool LinuxWebPreview::valid_now(void* context,WebTransferScope scope) noexcept {
@@ -33,10 +32,8 @@ WebRawWrite LinuxWebPreview::send(void* context,WebTransferScope scope,
     // Exactly one nonblocking POSIX send. No wait, retry, send loop, or
     // SIGPIPE. Only a definite EAGAIN/EWOULDBLOCK is zero-byte backpressure.
     const auto result=::send(self.fd_,bytes.data(),bytes.size(),MSG_DONTWAIT|MSG_NOSIGNAL);
-    if(result>0&&static_cast<std::size_t>(result)<=bytes.size()){
-        self.progress_pending_=true; // credited only after the bridge's fresh guard
+    if(result>0&&static_cast<std::size_t>(result)<=bytes.size())
         return {WebRawOutcome::accepted,static_cast<std::size_t>(result)};
-    }
     if(result<0&&(errno==EAGAIN||errno==EWOULDBLOCK))return {WebRawOutcome::no_progress,0};
     return {};
 }
@@ -80,7 +77,14 @@ WebStep LinuxWebPreview::step(WebTransferScope scope) noexcept {
         return WebStep::ignored;
     const auto now=sample();
     if(!now){transport_->cancel(scope_);return WebStep::terminal;}
-    return transport_->step({scope_,*now,WebAdmission::admitted});
+    const auto credited=transport_->acknowledged();
+    const auto result=transport_->step({scope_,*now,WebAdmission::admitted});
+    // Match the transport lifecycle's idle origin exactly: only a confirmed
+    // positive body acknowledgement at this step's observation renews idle.
+    // Header progress and a later callback clock must never extend that
+    // budget. Guards during the write still use the prior idle origin.
+    if(transport_->acknowledged()>credited)progress_=*now;
+    return result;
 }
 void LinuxWebPreview::cancel(WebTransferScope scope) noexcept {
     if(transport_&&scope==scope_)transport_->cancel(scope_);

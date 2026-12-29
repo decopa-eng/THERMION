@@ -15,7 +15,6 @@ class LinuxWebPreview final {
     const WebTransferBudget budget_;
     const LinuxPreviewAdmission admission_;
     candidate::NetworkTick start_{},last_{},progress_{};
-    bool progress_pending_{};
     WebCleanup unbound_cleanup_{WebCleanup::unbound};
     std::optional<WebPreviewProvider> provider_{};
     std::optional<WebPreviewTransport> transport_{};

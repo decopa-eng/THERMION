@@ -237,6 +237,57 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
         if(!wire.eof||wire.text()!=header||!closed_fd(fd))return refused(passed,__LINE__);
         ++passed;
     }
+    // The shared transport starts idle at the original observation and
+    // refreshes it only for positive body acknowledgement, at the step's
+    // observation tick (not the later callback return). Exercise a write
+    // that is accepted by POSIX but whose post-send approval crosses that
+    // original idle cutoff. The late bytes may reach the peer; they must
+    // never be credited. No header or late-body timestamp may renew idle.
+    for(bool previous_body:{false,true}){
+        Pair pair;if(!pair.valid())return refused(passed,__LINE__);
+        const int fd=pair.owner;
+        Approval approval{&root};
+        const WebTransferScope scope{previous_body?11U:10U,1};
+        constexpr WebTransferBudget idle_budget{3000000,500000};
+        LinuxWebPreview response(pair.owner,scope,idle_budget,get,approval.port());
+        if(!response.ready())return refused(passed,__LINE__);
+        if(!previous_body&&!wait_us(350000))return refused(passed,__LINE__);
+        if(response.step(scope)!=WebStep::progressed||approval.reads!=4)return refused(passed,__LINE__);
+        if(previous_body){
+            approval.delay_at=7; // timely first body write; late callback still below idle
+            if(response.step(scope)!=WebStep::progressed||response.acknowledged()!=512||
+               approval.reads!=7)return refused(passed,__LINE__);
+        }
+        const auto credited=response.acknowledged();
+        approval.delay_at=previous_body?10U:7U;
+        const auto result=response.step(scope);
+        const auto& wire=read_wire(pair.peer);
+        if(result!=WebStep::terminal||response.end()!=WebLifecycleEnd::faulted||
+           !terminal_clean(response)||response.acknowledged()!=credited||
+           approval.reads!=approval.delay_at||!closed_fd(fd)||!wire.eof||
+           !wire.text().starts_with(header)||wire.size!=header.size()+credited+512||
+           response.step(scope)!=WebStep::ignored||approval.reads!=approval.delay_at)
+            return refused(passed,__LINE__);
+        ++passed;
+    }
+    // A genuine, timely positive body acknowledgement still renews idle:
+    // cross the original idle window, not the new body-progress window.
+    {
+        Pair pair;if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const WebTransferScope scope{12,1};
+        LinuxWebPreview response(pair.owner,scope,{3000000,500000},get,approval.port());
+        if(!response.ready()||!wait_us(300000)||response.step(scope)!=WebStep::progressed||
+           response.step(scope)!=WebStep::progressed||response.acknowledged()!=512||
+           !wait_us(300000)||response.step(scope)!=WebStep::progressed||
+           response.acknowledged()!=1024)return refused(passed,__LINE__);
+        for(unsigned n=0;n<16&&response.ready();++n)(void)response.step(scope);
+        const auto& wire=read_wire(pair.peer);
+        if(response.end()!=WebLifecycleEnd::complete||!terminal_clean(response)||
+           response.acknowledged()!=get.content_length()||!wire.eof||
+           !wire.text().starts_with(header)||wire.size!=header.size()+get.content_length())
+            return refused(passed,__LINE__);
+        ++passed;
+    }
     {
         Pair pair;if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};const WebTransferScope scope{9,1};
