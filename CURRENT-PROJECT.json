@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / WF-13 / INT-344-B: verify exact Rev602 SDK Linux isolated fixed-length preview response 9/9 plus existing TLS and selected regression, exact native ON/OFF and original isolated/selected target links, named CandidatePrinter::view frame and resources, record consistency. No external server/credentials/radio/peer, physical, independent, product or release admission. Promote only demonstrated scoped results.",
+    "priority": "WF-12 / WF-15 / WF-13 / INT-344-B: verify corrected Rev602 actual SDK Linux isolated preview 9/9 (real selected boot, monotonic EINTR-safe fixture waits/peer observations, explicit failure diagnostics), existing TLS and selected regression, exact native and target named-frame/link evidence. Initial SDK Linux runtime failure preserved; no adapter safety relaxation, external or physical admission. Promote only exact verified corrected source.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,7 +85383,7 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / WF-13 / INT-344-B: verify exact Rev602 SDK Linux isolated fixed-length preview response 9/9 plus existing TLS and selected regression, exact native ON/OFF and original isolated/selected target links, named CandidatePrinter::view frame and resources, record consistency. No external server/credentials/radio/peer, physical, independent, product or release admission. Promote only demonstrated scoped results.",
+    "next": "WF-12 / WF-15 / WF-13 / INT-344-B: verify corrected Rev602 actual SDK Linux isolated preview 9/9 (real selected boot, monotonic EINTR-safe fixture waits/peer observations, explicit failure diagnostics), existing TLS and selected regression, exact native and target named-frame/link evidence. Initial SDK Linux runtime failure preserved; no adapter safety relaxation, external or physical admission. Promote only exact verified corrected source.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / WF-13 / INT-344-B: verify exact Rev602 SDK Linux isolated fixed-length preview response 9/9 plus existing TLS and selected regression, exact native ON/OFF and original isolated/selected target links, named CandidatePrinter::view frame and resources, record consistency. No external server/credentials/radio/peer, physical, independent, product or release admission. Promote only demonstrated scoped results.",
+      "next_executable_action": "WF-12 / WF-15 / WF-13 / INT-344-B: verify corrected Rev602 actual SDK Linux isolated preview 9/9 (real selected boot, monotonic EINTR-safe fixture waits/peer observations, explicit failure diagnostics), existing TLS and selected regression, exact native and target named-frame/link evidence. Initial SDK Linux runtime failure preserved; no adapter safety relaxation, external or physical admission. Promote only exact verified corrected source.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4870,
@@ -85801,7 +85801,10 @@
         "local_host_checks": "9/9",
         "expected_sdk_loopback_checks": 9,
         "target_network_admitted": false,
-        "expected_native_new_checks_per_profile": 0
+        "expected_native_new_checks_per_profile": 0,
+        "interim_failure": "spec/review/LINUX-WEB-LOOPBACK-REV602-INTERIM-FAILURE.json",
+        "interim_failed_commit": "5fb9378ca74acab2829887da40b5dfe0e2c9e812",
+        "corrected_local_host_checks": "9/9"
       }
     },
     "historical_integration_through_rev360": {

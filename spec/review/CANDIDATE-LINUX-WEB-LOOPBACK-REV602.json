@@ -31,8 +31,16 @@
     "firmware/web_ui/SDK-HTTP-PROVIDER-MAPPING.md"
   ],
   "requirements": [
-    "THM-NR-12-02",
-    "THM-NR-12-03"
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-03",
+    "THM-NR-18-04",
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04",
+    "THM-NR-24-01",
+    "THM-NR-19-02",
+    "THM-NR-19-03"
   ],
   "prior_main_ci": {
     "commit": "f1bfd1de39b23de44a4dca34c9b9dd04607c0a17",
@@ -80,7 +88,10 @@
       "destructor after header closes and EOF",
       "actual selected root retirement after header prevents body, EOF"
     ],
-    "expected_native_checks_per_profile": 4870
+    "expected_native_checks_per_profile": 4870,
+    "corrected_fixture_checks": "9/9",
+    "corrected_fixture_log_sha256": "04e679cd124c4d2cf23188248d23e2f084302d323a6c2352e7e17d52d73de1c2",
+    "correction_scope": "Actual SDK selected_runtime_boot invoked before checks, real monotonic waits survive EINTR, finite peer read/poll/accept observation and per-assertion failure diagnostics. Same nine required scenarios and no changed adapter."
   },
   "baseline": {
     "source_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
@@ -107,5 +118,9 @@
   "release_authorized": false,
   "artifact_uploaded": false,
   "write_authorized": false,
-  "ota_admitted": false
+  "ota_admitted": false,
+  "interim_failure": "spec/review/LINUX-WEB-LOOPBACK-REV602-INTERIM-FAILURE.json",
+  "interim_failed_commit": "5fb9378ca74acab2829887da40b5dfe0e2c9e812",
+  "sdk_fixture_correction": "First hosted fixture returned a count without printing it; exact failing branch and cause were not established. Execution terminated quickly. Potential fixture weaknesses identified: non-boot direct root initialization, one-shot sleep without checking monotonic elapsed, peer poll/recv treating interrupted syscalls as terminal. Correct them without weakening wire or terminal criteria; report failing assertion line/count in corrected exact CI. No change to LinuxWebPreview adapter code.",
+  "requirements_scope_note": "Initial candidate receipt incorrectly carried Rev601 printer IDs THM-NR-12-02/03 as new web scope. They are regression context only; listed IDs are scoped partial evidence, not reviewed full acceptance. Initial exact source and interim receipt retained."
 }
