@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "revision": 552,
+  "status": "VERIFIED_SCOPED_SELECTED_LOCAL_PRESENTATION_AND_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "dcd32d1251ebcdb1544aeb721da1a0f6c174d469",
+  "candidate_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV552.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52459340012,
+    "job_id": 162284181822,
+    "exact_checkout_verified": true,
+    "tested_commit": "dcd32d1251ebcdb1544aeb721da1a0f6c174d469",
+    "checks": "9/9",
+    "additional_selected_boot": "PASS",
+    "markers": [
+      "THERMION_SDK_SELECTED_BOOT PASS",
+      "THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED"
+    ],
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0
+  },
+  "native": {
+    "run_id": 52459340041,
+    "jobs": [
+      {
+        "id": 162284182110,
+        "sanitizers": "OFF",
+        "checks": 4481,
+        "passed": 4481
+      },
+      {
+        "id": 162284182039,
+        "sanitizers": "ON",
+        "checks": 4481,
+        "passed": 4481
+      }
+    ],
+    "combined_checks": 8962,
+    "delta_per_profile": 25,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "simulated_update_checks_per_profile": "68/68"
+  },
+  "target": {
+    "job_id": 162284181806,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19719492,
+    "elf_sha256": "b44f31fb45391e48cb0c2ea37c43835f305cb7c0e3aa13c470322304e7c8d159",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170380,
+      ".flash.text": 981522,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev551": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 0,
+      ".iram0.text": 0
+    },
+    "root_object_bytes": 7584,
+    "tls_owner_bytes": 864,
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "selected_runtime": {
+    "artifact_uploaded": false,
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "elf_bytes": 13871404,
+    "elf_sha256": "586a37591bab67e280256c8f8f040286af6c79a8998a3f44e7f9dfcce81a8ad1",
+    "entry_stack": {
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "functions": 14,
+      "largest_frames": [
+        {
+          "bytes": 608,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:12:5:constexpr thm::qualification::SelectedRuntimeRoot::SelectedRuntimeRoot()",
+          "kind": "static"
+        },
+        {
+          "bytes": 512,
+          "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:40:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 416,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:31:17:void app_main()",
+          "kind": "static"
+        },
+        {
+          "bytes": 304,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:68:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:87:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "app_main_bytes": 416,
+      "app_main_delta_bytes": 0,
+      "max_reported_entry_unit_frame_bytes": 608,
+      "call_chain_bound": false
+    },
+    "first_party_units": 83,
+    "fixture_elf_sha256": "b44f31fb45391e48cb0c2ea37c43835f305cb7c0e3aa13c470322304e7c8d159",
+    "generated_partition_fit": {
+      "app_slot": {
+        "flags": 0,
+        "kind": 0,
+        "label": "factory",
+        "offset": 65536,
+        "size": 1048576,
+        "subtype": 0
+      },
+      "authenticated": false,
+      "configured_flash_bytes": 2097152,
+      "configured_table_offset": 32768,
+      "device_geometry_verified": false,
+      "image_bytes": 657328,
+      "ota_admitted": false,
+      "partition_count": 3,
+      "remaining_app_bytes": 391248,
+      "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
+      "table_bytes": 3072,
+      "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "write_authorized": false
+    },
+    "image_bytes": 657328,
+    "image_sha256": "92b042dcd00cae7cac0b569430a356d1bfdc346110bc4dcee5169edfc4bb8346",
+    "physical_operation_authorized": false,
+    "product_acceptance": false,
+    "resource_sampler_header_sha256": "b4601b5eaad00d1fedd3dbbffe7be68b5d96592139a3fdb800f1826eb4bf2c34",
+    "resource_sampler_stack": {
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "functions": 6,
+      "largest_frames": [
+        {
+          "bytes": 128,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:34:16:thm::HeapPairStatus thm::{anonymous}::pair_at(thm::HeapPairSample&, uint64_t, int64_t)",
+          "kind": "static"
+        },
+        {
+          "bytes": 64,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:6:16:thm::ResourceSample thm::{anonymous}::sample_heap_at(uint32_t, uint64_t, int64_t)",
+          "kind": "static"
+        },
+        {
+          "bytes": 32,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:27:16:thm::ResourceSample thm::sample_internal_heap(uint64_t)",
+          "kind": "static"
+        },
+        {
+          "bytes": 32,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:30:16:thm::ResourceSample thm::sample_internal_dma_heap(uint64_t)",
+          "kind": "static"
+        },
+        {
+          "bytes": 32,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:74:16:thm::HeapPairStatus thm::sample_internal_heap_pair_since(HeapPairSample&, uint64_t, uint64_t)",
+          "kind": "static"
+        }
+      ]
+    },
+    "runtime_executed": false,
+    "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
+    "sdkconfig_sha256": "f769b05eb7cdc2f7a1d9a2b70c9f6af477f4724f6a45cc0eaceb577fa32c0fee",
+    "section_bytes": {
+      ".dram0.bss": 15840,
+      ".dram0.data": 7900,
+      ".flash.rodata": 126344,
+      ".flash.text": 487036,
+      ".iram0.text": 35362
+    },
+    "selected_only_source_units": [
+      "candidate_signed_exchange/main/selected_runtime.cpp",
+      "sdk_wifi_probe/sdk_resource_sample.cpp"
+    ],
+    "shared_source_units": 81,
+    "section_delta_vs_rev551": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": 138,
+      ".iram0.text": 0
+    },
+    "image_delta_bytes": 144,
+    "resource_sampler_source_sha256": "dab519a3dcca09d882c827681b807fde461e132f5a4508c9ea70768c17b78f25",
+    "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
+    "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY"
+  },
+  "fit_tests": {
+    "job_id": 162284181806,
+    "tests": 3,
+    "passed": 3
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52459340062,
+      52459340092,
+      52459340090,
+      52459340041,
+      52459340022,
+      52459340012
+    ]
+  },
+  "review": "Ajan 00 technical self-review. Exact native ON/OFF +25 checks per profile, SDK Linux TLS and selected startup, isolated target and selected link/image audit all passed. Typed local requests reject unknown values and preserve STOP-only scope; 15 contradictory disabled projection fields rejected and sink not called; startup sink failure retires root. Selected BIN +144 B, flash text +138 B, rodata and measured static DRAM/IRAM unchanged. app_main frame unchanged. No first-party warning or sanitizer error markers in inspected logs; upstream libtool warnings excluded. No new source unit, task or polling.",
+  "limitations": [
+    "Console sink success denotes std::puts return, not confirmed physical transmission or bounded I/O latency. No external local input producer, GPIO mapping, physical display or actuator provider admitted. Actual ESP32-C3 execution and heap/CPU/Wi-Fi measurements deferred. Generated build geometry not device qualification. No independent or product acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
