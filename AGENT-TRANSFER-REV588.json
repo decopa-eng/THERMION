@@ -213,10 +213,12 @@
       }
     ],
     "final_readback": {
-      "status": "PENDING_AUDIT_ONLY_COMMIT",
-      "docs_consistency_run_id": 52570177289,
-      "docs_consistency_job_id": 162659898245,
-      "conclusion": "success"
+      "status": "PASS",
+      "tested_commit": "1b852d2a7123f350ec1f18b7f337f6c5f1ba86d6",
+      "docs_consistency_run_id": 52570734073,
+      "docs_consistency_job_id": 162661832513,
+      "conclusion": "success",
+      "scope": "Final committed handover markdown, machine-readable snapshot, current index, role/safety authority, README alignment and historical handover pointers reread. Docs checker reported passed=true, errors=[]; 40 negative mutations rejected."
     },
     "independent_audit": false
   }
