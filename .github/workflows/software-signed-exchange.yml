@@ -122,6 +122,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          source_commit="$(git rev-parse HEAD)"
+          test "$source_commit" = "$GITHUB_SHA"
+          git diff --quiet HEAD --
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host "$RUNNER_TEMP/sodium-target/firmware/"
           # Reuse the previously qualified read-only partition inspector.
@@ -155,7 +158,7 @@ jobs:
             test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
             idf.py -B build -DIDF_TARGET=esp32c3 -DTHERMION_SELECTED_RUNTIME=OFF reconfigure
           '
-          docker run --rm --network none -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
+          docker run --rm --network none -e THERMION_SOURCE_COMMIT="$source_commit" -e THERMION_SDK_IMAGE="$image" -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
             git config --global --add safe.directory "$IDF_PATH"
             test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
             python3 check_policy.py /work/firmware/candidate_signed_exchange dependency

@@ -169,6 +169,62 @@ for line in subprocess.check_output(["riscv32-esp-elf-size","-A",str(elf)],text=
     m=re.match(r"^\s*(\.[\w.]+)\s+(\d+)\s+\d+\s*$",line)
     if m:sections[m[1]]=int(m[2])
 assert sections and ".thm_layout_evidence" not in sections and ".thm_printer_layout" not in sections
+# Local, app-only quarantine manifest. The companion ELF and table are
+# evidence, not installation payloads. Do not create a flash/OTA package,
+# publish binaries or infer device compatibility from the build layout.
+source_commit=os.environ["THERMION_SOURCE_COMMIT"]
+sdk_image=os.environ["THERMION_SDK_IMAGE"]
+assert re.fullmatch(r"[0-9a-f]{40}",source_commit) and source_commit!="0"*40
+assert sdk_image=="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
+sdk_commit=subprocess.check_output(["git","-C",str(sdk),"rev-parse","HEAD"],text=True).strip()
+assert sdk_commit=="051e4c4eb20346e043cdd47bc388fde75ff8af63"
+compiler_version=subprocess.check_output(["riscv32-esp-elf-g++","-dumpfullversion"],text=True).strip()
+assert compiler_version=="15.2.0"
+# Recheck the resolved dependency tree after the selected reconfigure.
+# This ties the existing license observations to the selected input,
+# without claiming a complete linked-component SBOM or license review.
+inventory={}
+for path in component.rglob("*"):
+    assert not path.is_symlink(),path
+    if path.is_file():inventory[path.relative_to(component).as_posix()]=digest(path)
+tree_hash=hashlib.sha256(json.dumps(inventory,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+assert tree_hash==fixture["component_tree_sha256"] and len(inventory)==fixture["component_files"]
+licenses=fixture["license_hashes"]
+assert licenses and all(inventory.get(name)==value for name,value in licenses.items())
+def artifact(path):
+    return {"path":path.relative_to(build).as_posix(),"bytes":path.stat().st_size,"sha256":digest(path)}
+app=artifact(binary)
+linked_elf=artifact(elf)
+table=artifact(build/"partition_table/partition-table.bin")
+assert app["bytes"]==fit["image_bytes"] and app["sha256"]==image_identity["image_sha256"]
+assert linked_elf["sha256"]==image_identity["embedded_elf_sha256"]
+assert table["bytes"]==fit["table_bytes"] and table["sha256"]==fit["table_sha256"]
+manifest={
+    "schema_version":1,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+    "source_commit":source_commit,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
+    "sdk":{"commit":sdk_commit,"container":sdk_image,"compiler_version":compiler_version,
+           "target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
+    "inputs":{"sdkconfig_sha256":digest(root/"sdkconfig"),
+              "compile_commands_sha256":digest(build/"compile_commands.json"),
+              "dependency_lock_sha256":digest(root/"dependencies.lock"),
+              "first_party_source_sha256":found},
+    "dependency_evidence":{"name":"espressif/libsodium","version":fixture["component_version"],
+        "component_hash":fixture["component_hash"],"tree_sha256":tree_hash,
+        "file_count":len(inventory),"license_file_sha256":licenses,
+        "scope":"RESOLVED_COMPONENT_TREE_AND_LICENSE_FILE_OBSERVATIONS_ONLY",
+        "complete_sbom":False,"license_review_complete":False},
+    "app_payload":app,"companion_evidence":{"linked_elf":linked_elf,"partition_table":table},
+    "image_identity":image_identity,"generated_partition_fit":fit,
+    "archive_created":False,"artifact_uploaded":False,"authenticated":False,
+    "device_compatibility_verified":False,"write_authorized":False,
+    "ota_admitted":False,"runtime_executed":False,"release_authorized":False,
+    "product_acceptance":False,
+}
+manifest_path=build/"selected-quarantine-manifest.json"
+manifest_path.write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+assert json.loads(manifest_path.read_text(encoding="utf-8"))==manifest
+manifest_evidence={"file":artifact(manifest_path),"manifest":manifest}
+print("THERMION_SELECTED_QUARANTINE_MANIFEST "+json.dumps(manifest_evidence,sort_keys=True))
 print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "scope":"SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
     "first_party_units":len(found),"first_party":found,
@@ -197,6 +253,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "image_bytes":binary.stat().st_size,"image_sha256":digest(binary),
     "generated_partition_fit":fit,
     "image_identity":image_identity,"image_identity_refusals":image_refusals,
+    "quarantine_manifest":manifest_evidence["file"],
     "dependency_lock_sha256":fixture["dependency_lock_sha256"],
     "fixture_elf_sha256":fixture["elf_sha256"],"sdkconfig_sha256":digest(root/"sdkconfig"),
     "runtime_executed":False,"physical_operation_authorized":False,
