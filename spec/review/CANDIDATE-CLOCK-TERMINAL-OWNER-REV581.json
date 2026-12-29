@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "revision": 581,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "13d87715ccf6571d7db34d326f7219f9c9a4aa12",
+  "previous_verified": "spec/review/CANDIDATE-SDK-EMPTY-NOTIFICATION-REV580-VERIFIED.json",
+  "previous_verification_record_workflows": {
+    "commit": "13d87715ccf6571d7db34d326f7219f9c9a4aa12",
+    "success": 4,
+    "total": 4,
+    "ids": [
+      52520131661,
+      52520131709,
+      52520131640,
+      52520131626
+    ]
+  },
+  "finding": "Once clock_failed() closed root, direct local_stop and STOP notification could invoke root again; invalid cadence masked latched failure on dispatch. Actual CandidateApplication refuses closed root STOP, but adapter contract and synthetic root receipt were inconsistent.",
+  "changes": [
+    "Direct local_stop returns unavailable after failed_ is latched.",
+    "After terminal input-loss and notification-invalid checks and explicit input-loss priority, return clock_failed before ordinary or malformed notification dispatch. No extra close.",
+    "Dispatch returns latched clock_failed before validating cadence; initial invalid cadence still refuses work without blocking pre-failure STOP."
+  ],
+  "tests": {
+    "new_native_checks_per_profile": 16,
+    "expected_native_checks_per_profile": 4581,
+    "scope": "Two cadences, direct entry points, six subsequent notification combinations, explicit input loss. Exact automatic native ON/OFF, SDK Linux and selected target link; compare resources. No redundant manual dispatch."
+  },
+  "baseline": {
+    "revision": 580,
+    "image_bytes": 661632,
+    "static_dram_bytes": 23748,
+    "iram_text_bytes": 35362,
+    "app_main_frame_bytes": 432,
+    "owner_advance_frame_bytes": 208
+  },
+  "limitations": [
+    "Software lifecycle test; not actual clock fault on device or physical STOP latency. No new producer or provider."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

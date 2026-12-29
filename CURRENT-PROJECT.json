@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Continue INT-344-B non-actuating selected runtime integration; examine concrete owner lifecycle and actual SDK adapter gaps, preserve measured resource bounds. No external producer, physical operation, flash, upload or release.",
+    "priority": "Verify exact Rev581 terminal clock-failure owner behavior, 16 new native checks across valid/invalid cadence, SDK Linux existing selected boot/notification regression and selected target link/resource delta against Rev580. No external producer, physical operation, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85333,7 +85333,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 580,
+    "revision": 581,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85379,13 +85379,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Continue INT-344-B non-actuating selected runtime integration; examine concrete owner lifecycle and actual SDK adapter gaps, preserve measured resource bounds. No external producer, physical operation, flash, upload or release.",
+    "next": "Verify exact Rev581 terminal clock-failure owner behavior, 16 new native checks across valid/invalid cadence, SDK Linux existing selected boot/notification regression and selected target link/resource delta against Rev580. No external producer, physical operation, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 580,
-      "candidate_receipt": "spec/review/CANDIDATE-SDK-EMPTY-NOTIFICATION-REV580.json",
+      "candidate_revision": 581,
+      "candidate_receipt": "spec/review/CANDIDATE-CLOCK-TERMINAL-OWNER-REV581.json",
       "latest_verified_revision": 580,
       "latest_verified_commit": "3b6a04380c8c5d4b27ce6514dc3895f77cae20d2",
       "latest_verified_receipt": "spec/review/CANDIDATE-SDK-EMPTY-NOTIFICATION-REV580-VERIFIED.json",
@@ -85395,7 +85395,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Continue INT-344-B non-actuating selected runtime integration; examine concrete owner lifecycle and actual SDK adapter gaps, preserve measured resource bounds. No external producer, physical operation, flash, upload or release.",
+      "next_executable_action": "Verify exact Rev581 terminal clock-failure owner behavior, 16 new native checks across valid/invalid cadence, SDK Linux existing selected boot/notification regression and selected target link/resource delta against Rev580. No external producer, physical operation, flash, upload or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4565,
@@ -85465,8 +85465,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "3b6a04380c8c5d4b27ce6514dc3895f77cae20d2",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85475,11 +85475,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "c9cfc6412a803552bb278e47ab0f5732d44c9161",
+      "candidate_input_commit": "13d87715ccf6571d7db34d326f7219f9c9a4aa12",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 580,
-        "receipt": "spec/review/CANDIDATE-SDK-EMPTY-NOTIFICATION-REV580.json",
+        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "revision": 581,
+        "receipt": "spec/review/CANDIDATE-CLOCK-TERMINAL-OWNER-REV581.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {

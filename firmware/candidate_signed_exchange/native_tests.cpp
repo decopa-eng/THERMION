@@ -5846,6 +5846,30 @@ void application_wifi_setup_tests(){
               faulted.dispatch_notifications(16U|owner_stop_bit).network.state==NetworkLoopState::clock_failed&&
               clock_first.closes==1&&!clock_first.stops&&!clock_first.polls&&!clock_first.displays,
               "malformed notification after clock fault does not repeat cleanup");
+        // A closed clock-faulted root must not receive later STOP or work.
+        // Test both valid and invalid cadence; the latched fault dominates
+        // configuration checks, while explicit loss keeps its priority.
+        for(const auto cadence:{1U,3U}){
+            LossRoot after_fault;
+            NetworkOwnerLoop terminal(after_fault,cadence,2);
+            check(terminal.wait_clock_failed().state==NetworkLoopState::clock_failed&&
+                  terminal.local_stop()==thm::LocalStopStatus::unavailable&&
+                  terminal.dispatch(true).state==NetworkLoopState::clock_failed&&
+                  terminal.wait_clock_failed().state==NetworkLoopState::clock_failed&&
+                  !terminal.observe_wait_clock(0),
+                  "clock failure remains terminal across direct entry points");
+            for(std::uint32_t bits:{0U,owner_stop_bit,owner_display_bit,owner_work_bit,
+                owner_stop_bit|owner_display_bit|owner_work_bit,16U|owner_stop_bit}){
+                const auto event=terminal.dispatch_notifications(bits);
+                check(event.network.state==NetworkLoopState::clock_failed&&
+                      !event.network.turn&&!event.network.wake&&!event.stop&&!event.display&&
+                      after_fault.closes==1&&!after_fault.stops&&!after_fault.polls&&!after_fault.displays,
+                      "clock failure refuses later notifications without another root call");
+            }
+            check(terminal.dispatch_notifications(owner_input_loss_bit|owner_stop_bit).network.state==
+                  NetworkLoopState::input_lost&&after_fault.closes==1&&!after_fault.stops,
+                  "explicit input loss after clock failure preserves one close");
+        }
         // A display can observe retirement during a waiting turn. Its
         // receipt must discard the prior wake and force a fresh dispatch,
         // never combine a network claim with the display observation.
