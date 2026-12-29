@@ -58,12 +58,14 @@ for c in json.loads((build/"compile_commands.json").read_text()):
     assert [x for x in args if x.startswith("-std=")][-1]=="-std=gnu++23"
     assert any(pathlib.Path(x).name=="riscv32-esp-elf-g++" for x in args[:3])
     found[rel]=digest(p)
-    if rel==entry:entry_stack=stack_for_command(c,args,build)
+    if rel==entry:entry_stack=stack_for_command(c,args,build,
+        ("void app_main()", "report_boot_reset()", "report_boot_heap()", "report_boot_stack()"))
     if rel==sampler:sampler_stack=stack_for_command(c,args,build)
     if rel in thermal_units:
         thermal_stack[rel]=stack_for_command(c,args,build,*thermal_units[rel])
 assert found==expected and entry_stack is not None and sampler_stack is not None
 assert thermal_stack.keys()==thermal_units.keys()
+assert not entry_stack['dynamic_unbounded'],entry_stack
 assert all(not v['dynamic_unbounded'] for v in thermal_stack.values()),thermal_stack
 config=(root/"sdkconfig").read_text()
 for pattern in (r"^CONFIG_LIBC_PICOLIBC=y$",r"^CONFIG_MBEDTLS_HAVE_TIME_DATE=y$",
@@ -83,7 +85,7 @@ for name in ("app_main","CandidateApplication::local_stop(","CandidateApplicatio
              "thm::MockRegulationBoundary::evaluate(", "thm::MockHeater::evaluate(", "thm::MockFan::evaluate(",
              "thm::MockBoard::observe() const",
              "thm::MockHal::raw(","thm::MockHal::local_input() const", "thm::MockHal::feedback() const",
-             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap(","report_boot_heap()", "report_boot_reset()", "esp_reset_reason"):
+             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap(","report_boot_heap()", "report_boot_reset()", "esp_reset_reason", "report_boot_stack()", "uxTaskGetStackHighWaterMark"):
     assert name in symbols,name
 for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update_fixture()",
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",
@@ -106,7 +108,12 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "resource_sampler_stack":sampler_stack,
     "entry_stack":entry_stack,"section_bytes":sections,
     "reset_reason_report":{"scope":"SDK_RAW_RESET_REASON_LINK_ONLY",
-                           "runtime_executed":False,"fault_cause_verified":False},
+                           "runtime_executed":False,"fault_cause_verified":False,
+                           "startup_paths":["ready","refused"]},
+    "main_task_stack_report":{"scope":"SDK_MAIN_TASK_MINIMUM_FREE_BYTES_LINK_ONLY",
+                              "configured_bytes":int(main_stack[0]),
+                              "runtime_executed":False,"runtime_high_water_measured":False,
+                              "full_runtime_bound":False},
     "thermal_startup_stack":{
         "scope":"SELECTED_BUILD_PER_FUNCTION_GCC_FRAME_RECORDS_ONLY",
         "units":thermal_stack,"unit_count":len(thermal_stack),

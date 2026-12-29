@@ -11,6 +11,21 @@ namespace {
     std::printf("THERMION_SELECTED_RESET scope=raw_sdk_observation reason=%u\n",
                 static_cast<unsigned>(esp_reset_reason()));
 }
+// ESP-IDF RISC-V returns the minimum untouched stack in bytes, not
+// upstream FreeRTOS words. One scan after boot diagnostics, before idle;
+// not a hard peak bound, and subsequent logging/turns are not measured.
+[[gnu::noinline]] void report_boot_stack() noexcept {
+    static_assert(sizeof(StackType_t)==1);
+    const auto free_min=uxTaskGetStackHighWaterMark(nullptr);
+    if(free_min>CONFIG_ESP_MAIN_TASK_STACK_SIZE){
+        std::puts("THERMION_SELECTED_STACK unavailable");
+        return;
+    }
+    std::printf("THERMION_SELECTED_STACK scope=main_task phase=inhibited_boot "
+                "minimum_free_bytes=%u configured_bytes=%u\n",
+                static_cast<unsigned>(free_min),
+                static_cast<unsigned>(CONFIG_ESP_MAIN_TASK_STACK_SIZE));
+}
 // One diagnostic sample after logical STOP and before the idle wait.
 // No active control deadline, network, periodic measurement, heap-minimum
 // reset or new task. The SDK traversal budget is checked after return;
@@ -52,10 +67,12 @@ extern "C" void app_main(){
     if(boot!=SelectedBootStatus::ready){
         // The shared startup sequence has already retired the root.
         std::printf("THERMION_SELECTED_RUNTIME REFUSED boot=%u\n",static_cast<unsigned>(boot));
+        report_boot_reset();
         return;
     }
     report_boot_reset();
     report_boot_heap();
+    report_boot_stack();
     for(;;){
         const auto event=loop.advance();
         if(event.network.state==NetworkLoopState::input_lost){
