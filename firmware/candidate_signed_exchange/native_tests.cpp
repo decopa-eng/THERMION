@@ -5581,8 +5581,12 @@ void application_wifi_setup_tests(){
                       raw_get.chunk(0,512).data()==get.chunk(0,512).data()&&
                       raw_head.status()==200&&!raw_head.send_body()&&raw_head.content_length()==get.content_length()&&
                       raw_head.chunk(0,512).empty(),"offline wire GET and HEAD select exact existing asset");
-                for(const auto bad:std::array<std::string_view,12>{
+                for(const auto bad:std::array<std::string_view,16>{
                     "GET / HTTP/1.1\r\nHost: thermion.local\r\n",
+                    "GET / HTTP/1.1\nHost: thermion.local\n\n",
+                    "GET / HTTP/1.1\rHost: thermion.local\r\n\r\n",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\n\r",
+                    "ABCDEFGHIJKLMNOPQ / HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
                     "GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\nx",
                     "GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\nGET / HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
                     "GET / HTTP/1.1\r\nHost: foreign\r\n\r\n",

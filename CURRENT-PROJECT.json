@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev577 native ON/OFF, SDK Linux selected boot/preview and target link. Validate complete bounded offline wire classification, GET/HEAD asset identity, admission and retirement denial, invalid framing, encoding and resource deltas versus Rev576. No general browser compatibility, external HTTP listener, physical operation, flash, upload or release.",
+    "priority": "Verify exact Rev578 native ON/OFF, SDK Linux selected preview and all triggered target/module dependency, retention and matched-link workflows. Require existing web_response import contract unchanged, bounded CRLF/method scan and rejection tests pass, compare selected resource cost and immutable asset identity against Rev576. No general browser compatibility, external HTTP listener, physical operation, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85333,7 +85333,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 577,
+    "revision": 578,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85379,13 +85379,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev577 native ON/OFF, SDK Linux selected boot/preview and target link. Validate complete bounded offline wire classification, GET/HEAD asset identity, admission and retirement denial, invalid framing, encoding and resource deltas versus Rev576. No general browser compatibility, external HTTP listener, physical operation, flash, upload or release.",
+    "next": "Verify exact Rev578 native ON/OFF, SDK Linux selected preview and all triggered target/module dependency, retention and matched-link workflows. Require existing web_response import contract unchanged, bounded CRLF/method scan and rejection tests pass, compare selected resource cost and immutable asset identity against Rev576. No general browser compatibility, external HTTP listener, physical operation, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 577,
-      "candidate_receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-REV577.json",
+      "candidate_revision": 578,
+      "candidate_receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-SCAN-REV578.json",
       "latest_verified_revision": 576,
       "latest_verified_commit": "6fe314c20ddb0f213a9426eacfc4bcc86b3882ab",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-DISPOSITION-REV576-VERIFIED.json",
@@ -85395,7 +85395,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev577 native ON/OFF, SDK Linux selected boot/preview and target link. Validate complete bounded offline wire classification, GET/HEAD asset identity, admission and retirement denial, invalid framing, encoding and resource deltas versus Rev576. No general browser compatibility, external HTTP listener, physical operation, flash, upload or release.",
+      "next_executable_action": "Verify exact Rev578 native ON/OFF, SDK Linux selected preview and all triggered target/module dependency, retention and matched-link workflows. Require existing web_response import contract unchanged, bounded CRLF/method scan and rejection tests pass, compare selected resource cost and immutable asset identity against Rev576. No general browser compatibility, external HTTP listener, physical operation, flash, upload or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4565,
@@ -85475,11 +85475,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "c868c15ed53aa60270497fada2da64bb5f272344",
+      "candidate_input_commit": "0e1d7f4774cb4dca190f0017504724685dfa089f",
       "selected_runtime": {
         "status": "CANDIDATE_PENDING_EXACT_CI",
-        "revision": 577,
-        "receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-REV577.json",
+        "revision": 578,
+        "receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-SCAN-REV578.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {

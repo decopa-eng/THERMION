@@ -32,18 +32,28 @@ WebPreviewPlan plan_web_preview_wire(WebAdmission admission,bool complete,
     };
     if(admission!=WebAdmission::admitted||!complete||message.size()>512)return reject();
     const auto take_line=[&](std::string_view& line) noexcept {
-        const auto end=message.find("\r\n");
-        if(end==std::string_view::npos)return false;
-        line={message.data(),end};message.remove_prefix(end+2);return true;
+        // Scan the bounded message directly. Do not import a new libc
+        // search primitive through string_view::find on the target.
+        for(std::size_t i=0;i<message.size();++i){
+            if(message[i]=='\n')return false;
+            if(message[i]!='\r')continue;
+            if(i+1>=message.size()||message[i+1]!='\n')return false;
+            line={message.data(),i};message.remove_prefix(i+2);return true;
+        }
+        return false;
     };
     std::string_view line{};
     if(!take_line(line))return reject();
     constexpr std::string_view version=" HTTP/1.1";
-    const auto space=line.find(' ');
-    if(space==std::string_view::npos||!space||space>16||!line.ends_with(version)||
+    std::size_t space=0;
+    while(space<line.size()&&line[space]!=' '){
+        const char c=line[space];
+        if(space==16||c<'A'||c>'Z')return reject();
+        ++space;
+    }
+    if(space==line.size()||!space||!line.ends_with(version)||
        line.size()<=space+1+version.size())return reject();
     const std::string_view method{line.data(),space};
-    for(char c:method)if(c<'A'||c>'Z')return reject();
     req.method=method=="GET"?WebMethod::get:method=="HEAD"?WebMethod::head:WebMethod::unsupported;
     const std::string_view route{line.data()+space+1,line.size()-space-1-version.size()};
     if(route.empty()||route.front()!='/'||route.size()>128)return reject();

@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "revision": 577,
+  "status": "REJECTED_MODULE_IMPORT_CONTRACT_FAILURE",
+  "policy": "THM-POL-002",
+  "tested_commit": "0e1d7f4774cb4dca190f0017504724685dfa089f",
+  "candidate_receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-REV577.json",
+  "baseline_verified_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-DISPOSITION-REV576-VERIFIED.json",
+  "workflows": [
+    {
+      "id": 52511926897,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52511926881,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "id": 52511926964,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52511926889,
+      "name": "Development workflow consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52511926966,
+      "name": "WF04 original host foundation",
+      "conclusion": "success"
+    },
+    {
+      "id": 52511926981,
+      "name": "WF04 WF12 matched combined mock link",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52511926912,
+      "name": "WF04 bounded mock clean-build comparison",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52511926968,
+      "name": "WF12 isolated web asset retention link",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52511926946,
+      "name": "Software isolated signed HTTP exchange",
+      "conclusion": "success"
+    },
+    {
+      "id": 52511926971,
+      "name": "Software actual SDK TLS runtime",
+      "conclusion": "success"
+    },
+    {
+      "id": 52511927016,
+      "name": "WF04 bounded mock debug-path mapping experiment",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52511927264,
+      "name": "WF04 full bounded mock integration link",
+      "conclusion": "failure"
+    }
+  ],
+  "native": {
+    "job_ids": [
+      162459573954,
+      162459574391
+    ],
+    "checks_per_profile": 4580,
+    "sim_update_per_profile": 68,
+    "stack_parser_per_profile": 8,
+    "first_party_warning_markers": 0
+  },
+  "sdk_linux": {
+    "job_id": 162459573592,
+    "checks": "9/9",
+    "selected_preview": "PASS"
+  },
+  "target": {
+    "job_id": 162459574401,
+    "exact_checkout_verified": true,
+    "first_party_units": 84,
+    "selected_units": 87,
+    "bin_bytes": 662464,
+    "bin_sha256": "11e61ac82f8abc180686a2d2fb4558ff6175af2a71a7f1f9ecfd1aec79dc693d",
+    "elf_bytes": 13993612,
+    "elf_sha256": "0ba315fa1d4f575576ed8badd6480d15a4c4ccf16a888d759e442c2e3ab2dc0e",
+    "section_bytes": {
+      ".comment": 47,
+      ".debug_abbrev": 502464,
+      ".debug_aranges": 57176,
+      ".debug_frame": 196904,
+      ".debug_info": 5593947,
+      ".debug_line": 2490194,
+      ".debug_line_str": 8144,
+      ".debug_loc": 2009388,
+      ".debug_loclists": 133004,
+      ".debug_ranges": 205208,
+      ".debug_rnglists": 14666,
+      ".debug_str": 1239577,
+      ".dram0.bss": 15848,
+      ".dram0.data": 7900,
+      ".dram0.dummy": 35840,
+      ".dram0.heap_start": 8,
+      ".flash.appdesc": 256,
+      ".flash.init_array": 260,
+      ".flash.rodata": 128456,
+      ".flash.tbss": 36,
+      ".flash.tdata": 16,
+      ".flash.text": 490066,
+      ".flash_rodata_dummy": 524288,
+      ".iram0.bss": 0,
+      ".iram0.data": 0,
+      ".iram0.end": 0,
+      ".iram0.text": 35362,
+      ".iram0.text_end": 478,
+      ".noinit": 0,
+      ".noload": 4,
+      ".riscv.attributes": 81,
+      ".rtc.force_fast": 0,
+      ".rtc.force_slow": 36,
+      ".rtc.text": 0,
+      ".rtc_noinit": 0,
+      ".rtc_reserved": 24
+    },
+    "entry_stack": {
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "functions": 20,
+      "largest_frames": [
+        {
+          "bytes": 432,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:53:17:void app_main()",
+          "kind": "static"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:117:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:45:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 176,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:73:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 112,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:55:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+          "kind": "static"
+        }
+      ],
+      "matched_function_records": {
+        "NetworkOwnerLoop<Root>::dispatch(bool)": [
+          {
+            "bytes": 208,
+            "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:117:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+          {
+            "bytes": 176,
+            "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:73:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "SdkNetworkOwnerLoop<Root>::advance()": [
+          {
+            "bytes": 208,
+            "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:45:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+        "SelectedRuntimeRoot::providers_unavailable()": [
+          {
+            "bytes": 112,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:55:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+            "kind": "static"
+          }
+        ],
+        "report_boot_heap()": [
+          {
+            "bytes": 64,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:33:24:void {anonymous}::report_boot_heap()",
+            "kind": "static"
+          }
+        ],
+        "report_boot_reset()": [
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:10:24:void {anonymous}::report_boot_reset()",
+            "kind": "static"
+          }
+        ],
+        "report_boot_stack()": [
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:17:24:void {anonymous}::report_boot_stack()",
+            "kind": "static"
+          }
+        ],
+        "void app_main()": [
+          {
+            "bytes": 432,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:53:17:void app_main()",
+            "kind": "static"
+          }
+        ]
+      }
+    },
+    "quarantine_manifest": {
+      "bytes": 16344,
+      "path": "selected-quarantine-manifest.json",
+      "sha256": "f78f9578ccc54bccb46042786a5c7b593891f2768a4e804191dc79ae6eb36255"
+    }
+  },
+  "failure_evidence": {
+    "job_ids": [
+      162459576422,
+      162459573869,
+      162459573761,
+      162459574082,
+      162459573932
+    ],
+    "all_error": "ValueError: unexpected dependency web_response: memchr",
+    "root_cause": "string_view::find introduced a target libc import outside existing MEMORY_HELPERS contract",
+    "decision": "Keep functional integration, replace both search calls with explicit bounded scans. Do not broaden import allowlist or waive failed jobs."
+  },
+  "comparison": {
+    "bin_delta_bytes": 848,
+    "flash_text_delta_bytes": 734,
+    "flash_rodata_delta_bytes": 112,
+    "static_dram_delta_bytes": 0,
+    "iram_delta_bytes": 0
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

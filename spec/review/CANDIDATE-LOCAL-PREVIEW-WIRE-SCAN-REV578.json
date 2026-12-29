@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": 578,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "0e1d7f4774cb4dca190f0017504724685dfa089f",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-OWNER-DISPOSITION-REV576-VERIFIED.json",
+  "rejected_predecessor": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-REV577-REJECTED.json",
+  "baseline": {
+    "revision": 576,
+    "tested_commit": "6fe314c20ddb0f213a9426eacfc4bcc86b3882ab",
+    "image_bytes": 661616,
+    "static_dram_bytes": 23748,
+    "iram_text_bytes": 35362,
+    "app_main_frame_bytes": 432,
+    "network_dispatch_frame_bytes": 208,
+    "notification_dispatch_frame_bytes": 176,
+    "provider_check_frame_bytes": 112
+  },
+  "changes": [
+    "Replace string_view::find CRLF and method delimiter searches with explicit bounded scans; reject bare LF, stray CR and truncated CRLF immediately. Check uppercase method and 16-character limit during scanning.",
+    "Keep existing web_response module dependency allowlist unchanged and retain all Rev577 admission/route/encoding/completion semantics, selected HEAD path, prior test cases and immutable asset. Add four focused malformed line/method cases."
+  ],
+  "tests": "Automatic exact native, SDK Linux and all applicable target/retention/combined dependency and matched-build workflows. No duplicate dispatch or altered allowlist. Require actual target symbol import evidence, not merely host success.",
+  "limitations": [
+    "Rev577 functional CI passed but five target dependency checks failed. Rev578 correction not yet verified; new resource cost subject to review. No transport, physical, product or independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
