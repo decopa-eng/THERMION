@@ -12,7 +12,18 @@ namespace thm::qualification {
 class SelectedRuntimeRoot final {
     thm::MockBoard board_{};
     thm::MockHal hal_{board_};
-    CandidateApplication root_{{},{},0,1};
+    // Immutable unconfigured inputs, not a physical board profile. Avoid
+    // materializing large default argument aggregates on the boot stack.
+    // CandidateApplication copies values synchronously, never retains these
+    // references as configuration authority.
+    inline static constexpr thm::MockSafetyConfig safety_config_{};
+    inline static constexpr thm::NumericMockConfig numeric_config_{};
+    inline static constexpr CandidateLocalStorage storage_config_{};
+    inline static constexpr candidate::ImageTrustPolicy image_config_{};
+    inline static constexpr CandidateWifiSetup wifi_config_{};
+    inline static constexpr OtaTargetInspectionPort ota_config_{};
+    CandidateApplication root_{safety_config_,numeric_config_,0,1,
+        storage_config_,image_config_,wifi_config_,ota_config_};
 public:
     SelectedRuntimeRoot() noexcept=default;
     SelectedRuntimeRoot(SelectedRuntimeRoot const&)=delete;

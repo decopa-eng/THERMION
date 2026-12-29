@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "revision": 570,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-13",
+    "WF-19"
+  ],
+  "input_commit": "ec86dd61f1eb16eb97cf9baa1b09292d7db9f1cd",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-SCOPE-REV569-VERIFIED.json",
+  "change": "Remove by-value construction aggregate copies at the internal CandidateApplication constructor boundary; use immutable constexpr default inputs in selected root. Member initialization expressions unchanged; no references to argument aggregates retained, existing borrowed port lifetimes unchanged. Internal C++ ABI changes; rebuild all clients. Record named construction and advance frames in target audit even if no longer among largest five.",
+  "baseline": {
+    "revision": 569,
+    "commit": "3c8e2fad32eb5cb868154e76e018dcfddad08ffe",
+    "construction_frame_bytes": 608,
+    "advance_frame_bytes": 512,
+    "app_main_frame_bytes": 416,
+    "image_bytes": 661792,
+    "static_dram_bytes": 23748,
+    "iram_text_bytes": 35362
+  },
+  "tests": "Existing native ON/OFF and SDK Linux selected startup and configured application tests, exact ESP32-C3 isolated and selected target build; compare matched GCC named frame records and static sections, fit and image identity. No additional manual suite or physical test. Missing optional record is not zero bytes or proof of inlining.",
+  "limitations": [
+    "Savings not yet measured. Constant configuration may trade flash for stack. Existing provider contexts remain borrowed. No claim of call-chain stack bound, runtime heap/CPU, physical execution, actual HTTP server or product/independent/release acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

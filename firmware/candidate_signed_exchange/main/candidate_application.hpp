@@ -221,10 +221,13 @@ class CandidateApplication final {
     [[nodiscard]] std::optional<candidate::VerifiedTransfer> inspect_image_raw(candidate::SignedImageView) noexcept;
     void stop_raw() noexcept;
 public:
-    CandidateApplication(thm::MockSafetyConfig config,thm::NumericMockConfig numeric,
+    // Synchronously copy configuration values into owned members; do not
+    // retain references to the argument aggregates. Borrowed provider
+    // contexts retain their existing lifetime requirements.
+    CandidateApplication(thm::MockSafetyConfig const& config,thm::NumericMockConfig const& numeric,
         candidate::NetworkTick status_age,std::uint64_t diagnostic_session,
-        CandidateLocalStorage storage={},candidate::ImageTrustPolicy image_policy={},
-        CandidateWifiSetup wifi={},OtaTargetInspectionPort ota_target={}) noexcept;
+        CandidateLocalStorage const& storage={},candidate::ImageTrustPolicy const& image_policy={},
+        CandidateWifiSetup const& wifi={},OtaTargetInspectionPort const& ota_target={}) noexcept;
     ~CandidateApplication();
     CandidateApplication(CandidateApplication const&)=delete;
     CandidateApplication& operator=(CandidateApplication const&)=delete;

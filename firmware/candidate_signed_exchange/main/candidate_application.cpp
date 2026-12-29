@@ -13,9 +13,10 @@ namespace {
 struct Busy{bool& flag;explicit Busy(bool& f) noexcept:flag(f){flag=true;}~Busy(){flag=false;}};
 struct WipeSeeds{AuthKey& a;AuthKey& b;~WipeSeeds(){sodium_memzero(a.data(),a.size());sodium_memzero(b.data(),b.size());}};
 }
-CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
-    thm::NumericMockConfig numeric,NetworkTick status_age,std::uint64_t diagnostic_session,
-    CandidateLocalStorage storage,ImageTrustPolicy image_policy,CandidateWifiSetup wifi,OtaTargetInspectionPort ota_target) noexcept:
+CandidateApplication::CandidateApplication(thm::MockSafetyConfig const& config,
+    thm::NumericMockConfig const& numeric,NetworkTick status_age,std::uint64_t diagnostic_session,
+    CandidateLocalStorage const& storage,ImageTrustPolicy const& image_policy,
+    CandidateWifiSetup const& wifi,OtaTargetInspectionPort const& ota_target) noexcept:
     sensor_(config.sensor),safety_(config),modes_(config.generation),
     status_(modes_,status_age),config_(config.generation),epoch_(config.sensor.epoch),
     // Both reads are within one serialized synchronous evaluation. The
