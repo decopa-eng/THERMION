@@ -1,6 +1,6 @@
 set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
 if(THERMION_SELECTED_RUNTIME)
-    set(ENTRY_SOURCES "selected_runtime.cpp")
+    set(ENTRY_SOURCES "selected_runtime.cpp" "${FW}/sdk_wifi_probe/sdk_resource_sample.cpp")
 else()
     set(ENTRY_SOURCES "entry.cpp" "candidate_update_fixture.cpp" "${FW}/candidate_signed_target/main/fixture.cpp")
 endif()
@@ -84,5 +84,5 @@ idf_component_register(SRCS ${ENTRY_SOURCES} "signed_http_exchange.cpp" "owned_l
     "${FW}/host/components/thm_local_ui/include"
     "${FW}/host/components/thm_config/include"
     "${FW}/candidate_sodium/main"
-    PRIV_REQUIRES esp-tls lwip freertos esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash app_update esp_partition spi_flash efuse mbedtls espressif__libsodium)
+    PRIV_REQUIRES esp-tls lwip freertos heap esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash app_update esp_partition spi_flash efuse mbedtls espressif__libsodium)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)

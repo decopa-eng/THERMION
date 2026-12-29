@@ -85,4 +85,18 @@ for(const [name,mut] of [
  const bad=validateCurrentExecution(x,ff,fl,phaseIds).length>0;
  rejected.push({name,rejected:bad});if(!bad)errors.push("pending negative accepted: "+name);
 }
+// Validate retained SDK evidence without pretending that a new SDK run
+// occurred. Only applicable when the live verified receipt carries it.
+const liveReceipt=m.active_software_first.current_execution.latest_verified_receipt;
+const liveEvidence=json(liveReceipt);
+if(liveEvidence.linux_runtime?.reused_from){
+ for(const [name,mut] of [
+  ["carried SDK commit drift",x=>x.reused_from.commit="1".repeat(40)],
+  ["carried SDK changed runtime source",x=>x.reused_from.changed_paths.push("firmware/candidate_signed_exchange/main/candidate_application.cpp")]
+ ]){
+  const badReceipt=JSON.parse(JSON.stringify(liveEvidence));mut(badReceipt.linux_runtime);
+  const bad=validateCurrentExecution(m,files,p=>p===liveReceipt?badReceipt:json(p),phaseIds).length>0;
+  rejected.push({name,rejected:bad});if(!bad)errors.push("retained SDK negative accepted: "+name);
+ }
+}
 const result={passed:errors.length===0,errors,positive_pending_fixture_passed:pendingErrors.length===0,negative_cases:rejected,document_link_count:linkCount,documents_checked:linksDocs.length,pinned_records:indexed.length,unchanged_records:indexed.length-drift.length,recorded_editorial_deltas:drift,scope:"Documentation consistency only; not product or independent evidence."};console.log("THERMION_DOC_RESULT "+JSON.stringify(result));if(!result.passed)process.exitCode=1;

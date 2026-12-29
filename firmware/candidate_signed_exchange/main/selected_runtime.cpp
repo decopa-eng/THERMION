@@ -1,7 +1,28 @@
 #include "selected_runtime.hpp"
 #include "sdk_network_owner_loop.hpp"
+#include "sdk_resource_sample.hpp"
 #include <cstdio>
 #ifdef ESP_PLATFORM
+namespace {
+// One diagnostic sample after logical STOP and before the idle wait.
+// No active control deadline, network, periodic measurement, heap-minimum
+// reset or new task. The SDK traversal budget is checked after return;
+// it is NOT a real-time execution bound. No output value on failure.
+[[gnu::noinline]] void report_boot_heap() noexcept {
+    const auto sample=thm::sample_internal_heap(10000);
+    if(sample.status!=thm::ResourceSampleStatus::sampled){
+        std::printf("THERMION_SELECTED_HEAP unavailable status=%u\n",
+                    static_cast<unsigned>(sample.status));
+        return;
+    }
+    std::printf("THERMION_SELECTED_HEAP scope=global_internal_8bit phase=inhibited_boot "
+                "free_bytes=%zu allocated_bytes=%zu largest_free_block=%zu "
+                "sum_per_heap_minimum_free_bytes=%zu elapsed_us=%llu\n",
+                sample.free_bytes,sample.allocated_bytes,sample.largest_free_block,
+                sample.minimum_free_bytes,
+                static_cast<unsigned long long>(sample.ended_us-sample.began_us));
+}
+}
 // Separate, explicitly selected non-actuating image. No fixture main,
 // GPIO, station initialization, NVS initialization, key or OTA mutation.
 // No external producers are admitted yet. The only initial requests are
@@ -25,6 +46,7 @@ extern "C" void app_main(){
         return;
     }
     std::puts(selected_runtime_boot_report);
+    report_boot_heap();
     for(;;){
         const auto event=loop.advance();
         if(!selected_runtime_event_ok(event)||!root.inhibited()){refuse();return;}

@@ -18,7 +18,9 @@ for path in ("candidate_signed_exchange/main/entry.cpp",
     del expected[path]
 entry="candidate_signed_exchange/main/selected_runtime.cpp"
 expected[entry]=digest(root/"main/selected_runtime.cpp")
-found={};entry_stack=None
+sampler="sdk_wifi_probe/sdk_resource_sample.cpp"
+expected[sampler]=digest(root.parent/sampler)
+found={};entry_stack=None;sampler_stack=None
 component=root/"managed_components/espressif__libsodium"
 for c in json.loads((build/"compile_commands.json").read_text()):
     p=pathlib.Path(c["file"])
@@ -35,7 +37,8 @@ for c in json.loads((build/"compile_commands.json").read_text()):
     assert any(pathlib.Path(x).name=="riscv32-esp-elf-g++" for x in args[:3])
     found[rel]=digest(p)
     if rel==entry:entry_stack=stack_for_command(c,args,build)
-assert found==expected and entry_stack is not None
+    if rel==sampler:sampler_stack=stack_for_command(c,args,build)
+assert found==expected and entry_stack is not None and sampler_stack is not None
 config=(root/"sdkconfig").read_text()
 for pattern in (r"^CONFIG_LIBC_PICOLIBC=y$",r"^CONFIG_MBEDTLS_HAVE_TIME_DATE=y$",
                 r'^CONFIG_IDF_TARGET="esp32c3"$',r"^CONFIG_COMPILER_OPTIMIZATION_SIZE=y$"):
@@ -46,7 +49,7 @@ assert elf.is_file() and binary.is_file() and binary.stat().st_size>0
 fit=audit_image_fit(config,(build/"partition_table/partition-table.bin").read_bytes(),binary.stat().st_size)
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)
 for name in ("app_main","CandidateApplication::local_stop(","CandidateApplication::local_dashboard(",
-             "CandidateApplication::poll_network_turn(","NotifyWait"):
+             "CandidateApplication::poll_network_turn(","NotifyWait","thm::sample_internal_heap(","report_boot_heap()"):
     assert name in symbols,name
 for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update_fixture()",
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",
@@ -60,7 +63,10 @@ assert sections and ".thm_layout_evidence" not in sections and ".thm_printer_lay
 print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "scope":"SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
     "first_party_units":len(found),"first_party":found,
-    "shared_source_units":len(found)-1,
+    "shared_source_units":len(found.keys() & fixture["first_party"].keys()),
+    "selected_only_source_units":sorted(found.keys()-fixture["first_party"].keys()),
+    "resource_sampler_header_sha256":digest(root.parent/"sdk_wifi_probe/sdk_resource_sample.hpp"),
+    "resource_sampler_stack":sampler_stack,
     "entry_stack":entry_stack,"section_bytes":sections,
     "elf_bytes":elf.stat().st_size,"elf_sha256":digest(elf),
     "image_bytes":binary.stat().st_size,"image_sha256":digest(binary),

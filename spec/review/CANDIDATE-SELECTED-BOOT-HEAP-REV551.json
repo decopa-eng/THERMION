@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "revision": 551,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-13",
+    "WF-15",
+    "WF-19"
+  ],
+  "input_commit": "8db479d75f5869a223734aa0c3614a3a6d01b59c",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-IMAGE-FIT-REV550-VERIFIED.json",
+  "change": "Bind existing original SDK internal heap sampler into the selected image only, after successful bounded inhibited boot and before idle wait. Exactly one global internal 8-bit-capable heap observation; 10 ms post-return validity budget, not a real-time bound; success prints free/allocated/largest/sum-of-per-heap-minima and elapsed time, failure prints only status. No periodic sampling, control deadline, network or hardware enablement, heap reset or new task. Separate noinline report function preserves frame evidence. Selected audit verifies one additional source, shared inventory, linked sampler and report symbols, sampler header hash and per-function frames. Current execution guard distinguishes retained Rev549 SDK Linux evidence from exact Rev550 jobs and checks lineage/allowed build-only paths; two applicable negative mutations. Reuse existing sampler without modifying qualified sources.",
+  "tests": "Existing target selected build and exact link audit, generated partition fit retained; existing applicable native, SDK Linux and documentation workflows. No new synthetic sampler suite; previously qualified sampler remains unchanged. Target execution is deferred.",
+  "limitations": [
+    "Actual heap report not executed on ESP32-C3; no measured runtime heap, CPU, Wi-Fi or physical acceptance. SDK heap traversal may exceed the post-return budget; diagnostic only and no retry. Sample is global internal 8-bit heap, not application-only usage or simultaneous minimum. Generated geometry remains synthetic selected build configuration."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

@@ -51,8 +51,35 @@ function validateCurrentExecution(m, files, load, phaseIds) {
  eq(native.every(x=>x.checks===e.verified_ci?.native_checks_per_profile&&x.passed===x.checks),true,"native result count");
  eq(v.native?.combined_checks,2*e.verified_ci?.native_checks_per_profile,"combined native count");
  eq(v.native?.exact_checkout_verified,true,"native checkout");
- eq(v.linux_runtime?.exact_checkout_verified,true,"SDK Linux checkout");
+ eq(v.linux_runtime?.exact_checkout_verified,true,"SDK Linux source checkout");
  eq(v.linux_runtime?.checks,e.verified_ci?.sdk_linux_cases+"/"+e.verified_ci?.sdk_linux_cases,"SDK Linux result count");
+ // Build-only changes may retain an existing exact SDK Linux run. This
+ // is explicitly distinct from an execution at the latest candidate.
+ // Check recorded lineage and scope; static validation cannot itself
+ // verify a remote Git diff or job log.
+ const carried=v.linux_runtime?.reused_from;
+ if(carried){
+   const previous=readReceipt(carried.receipt,carried.revision,true);
+   eq(carried.revision<e.latest_verified_revision,true,"carried SDK older revision");
+   eq(previous.tested_commit,carried.commit,"carried SDK commit");
+   eq(v.linux_runtime.tested_commit,carried.commit,"carried SDK tested commit");
+   eq(previous.linux_runtime?.run_id,v.linux_runtime.run_id,"carried SDK run");
+   eq(previous.linux_runtime?.job_id,v.linux_runtime.job_id,"carried SDK job");
+   eq(previous.linux_runtime?.checks,v.linux_runtime.checks,"carried SDK results");
+   eq(previous.linux_runtime?.exact_checkout_verified,true,"carried SDK original checkout");
+   eq(previous.linux_runtime?.reused_from===undefined,true,"carried SDK direct source");
+   eq(carried.scope,"UNCHANGED_SDK_LINUX_INPUTS_BUILD_AUDIT_ONLY","carried SDK scope");
+   const paths=carried.changed_paths;
+   const permitted=new Set([".github/workflows/software-signed-exchange.yml",
+      "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+      "firmware/candidate_signed_exchange/selected_image_fit.py",
+      "firmware/candidate_signed_exchange/test_selected_image_fit.py",
+      "CURRENT-PROJECT.json","PROJECT-STATE.md","DEVELOPMENT-BACKLOG.md"]);
+   eq(Array.isArray(paths)&&paths.length>0&&new Set(paths).size===paths.length&&
+      paths.every(p=>permitted.has(p)||/^spec\/review\/CANDIDATE-.*-REV\d+(-VERIFIED)?\.json$/.test(p)),
+      true,"carried SDK build-only path inventory");
+ }else if(v.linux_runtime?.tested_commit!==undefined)
+   eq(v.linux_runtime.tested_commit,v.tested_commit,"SDK exact commit binding");
  eq(v.target?.exact_checkout_verified,true,"target checkout");
  eq(v.target?.first_party_units,e.verified_ci?.isolated_target_units,"target source units");
  eq(v.target?.runtime_executed,false,"target link not runtime");
