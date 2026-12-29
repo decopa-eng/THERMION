@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev569 selected-only CMake rule relocation, unchanged asset build semantics and source/section measurements, all actually triggered workflows, and intact shared-web path coverage. Then proceed with WF-12/WF-15 qualified integration or WF-13/WF-19 measured resource optimization; do not introduce synthetic transport solely to increase test counts. No physical operation, live HTTP listener, flash, upload or release.",
+    "priority": "Advance WF-13/WF-19 measured selected runtime resource improvements; inspect the 608 B construction and 512 B owner advance compiler frames and eliminate only demonstrated unnecessary copies or work while preserving STOP priority, clock faults, local presentation and explicit unavailable providers. WF-12/WF-15 real transport remains gated on meaningful qualified backend evidence. No synthetic test layering, live HTTP listener, physical operation, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85379,29 +85379,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev569 selected-only CMake rule relocation, unchanged asset build semantics and source/section measurements, all actually triggered workflows, and intact shared-web path coverage. Then proceed with WF-12/WF-15 qualified integration or WF-13/WF-19 measured resource optimization; do not introduce synthetic transport solely to increase test counts. No physical operation, live HTTP listener, flash, upload or release.",
+    "next": "Advance WF-13/WF-19 measured selected runtime resource improvements; inspect the 608 B construction and 512 B owner advance compiler frames and eliminate only demonstrated unnecessary copies or work while preserving STOP priority, clock faults, local presentation and explicit unavailable providers. WF-12/WF-15 real transport remains gated on meaningful qualified backend evidence. No synthetic test layering, live HTTP listener, physical operation, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 569,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-SCOPE-REV569.json",
-      "latest_verified_revision": 568,
-      "latest_verified_commit": "25262d88cc5edbb36f42484a71c4dc3920eb5350",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-BUILD-REV568-VERIFIED.json",
+      "latest_verified_revision": 569,
+      "latest_verified_commit": "3c8e2fad32eb5cb868154e76e018dcfddad08ffe",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-SCOPE-REV569-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev569 selected-only CMake rule relocation, unchanged asset build semantics and source/section measurements, all actually triggered workflows, and intact shared-web path coverage. Then proceed with WF-12/WF-15 qualified integration or WF-13/WF-19 measured resource optimization; do not introduce synthetic transport solely to increase test counts. No physical operation, live HTTP listener, flash, upload or release.",
+      "next_executable_action": "Advance WF-13/WF-19 measured selected runtime resource improvements; inspect the 608 B construction and 512 B owner advance compiler frames and eliminate only demonstrated unnecessary copies or work while preserving STOP priority, clock faults, local presentation and explicit unavailable providers. WF-12/WF-15 real transport remains gated on meaningful qualified backend evidence. No synthetic test layering, live HTTP listener, physical operation, flash, upload or release.",
       "verified_ci": {
         "workflows": 12,
         "native_checks_per_profile": 4553,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 568,
-        "sdk_linux_evidence_commit": "25262d88cc5edbb36f42484a71c4dc3920eb5350",
+        "sdk_linux_evidence_revision": 569,
+        "sdk_linux_evidence_commit": "3c8e2fad32eb5cb868154e76e018dcfddad08ffe",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85414,7 +85414,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-BUILD-REV568-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-SCOPE-REV569-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85465,8 +85465,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "3c8e2fad32eb5cb868154e76e018dcfddad08ffe",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,19 +85477,19 @@
       },
       "candidate_input_commit": "8b99b664a77a3838c0abe6018dbc9fe016682b1e",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 569,
         "receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-SCOPE-REV569.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 568,
-          "commit": "25262d88cc5edbb36f42484a71c4dc3920eb5350",
-          "receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-BUILD-REV568-VERIFIED.json",
+          "revision": 569,
+          "commit": "3c8e2fad32eb5cb868154e76e018dcfddad08ffe",
+          "receipt": "spec/review/CANDIDATE-SELECTED-WEB-ASSET-SCOPE-REV569-VERIFIED.json",
           "image_bytes": 661792,
-          "image_sha256": "0f7ded7cb47e6f95ed035d76ee8dff8480bf48db37986645729579a786636c3e",
+          "image_sha256": "33190718ef9d98b4c844cb3599594b66bf49b0ac9433dc506947c775e266a319",
           "elf_bytes": 13982512,
-          "elf_sha256": "07e334bd64cde68398001339b3d5d604636b23e6d48188fcc2dd01b4e1b91921",
+          "elf_sha256": "a36cc788317a47b27903dee69bd1f48eaae34330a70f822160e0b0c960d58eef",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85516,9 +85516,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16343,
+            "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "cf5f5ffb770d1e866b29eb505457fc67eda8e4d1eadbc4bcc4528e2e2fccc7dc"
+            "sha256": "06fa38eb4c06672fe4dccab870c14caa75bcbeb6a3bff72a33d9f86dff25dcaa"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85538,21 +85538,21 @@
             "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
           }
         },
-        "generated_partition_fit": "VERIFIED_REV568_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV569_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "STALE_DISPLAY_AFTER_RETIREMENT_REFUSED_NATIVE_AND_SDK_LINUX",
         "thermal_denial": "ACTUAL_MOCK_CHAIN_NATIVE_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "thermal_startup_stack": "VERIFIED_REV568_COMPILER_FRAMES_ONLY",
-        "reset_reason_report": "VERIFIED_REV568_LINK_ONLY",
-        "main_task_stack_report": "VERIFIED_REV568_LINK_ONLY",
-        "image_identity": "VERIFIED_REV568_BUILD_ONLY",
-        "quarantine_manifest": "VERIFIED_REV568_BUILD_ONLY",
+        "thermal_startup_stack": "VERIFIED_REV569_COMPILER_FRAMES_ONLY",
+        "reset_reason_report": "VERIFIED_REV569_LINK_ONLY",
+        "main_task_stack_report": "VERIFIED_REV569_LINK_ONLY",
+        "image_identity": "VERIFIED_REV569_BUILD_ONLY",
+        "quarantine_manifest": "VERIFIED_REV569_BUILD_ONLY",
         "notification_validation": "NATIVE_AND_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
         "static_web_preview": "NATIVE_AND_SDK_LINUX_VERIFIED_EXACT_DROM_ASSET_TARGET_LINK_ONLY",
-        "asset_build": "VERIFIED_REV568_RULE_CONTENT_RELOCATED_PENDING_EXACT_CI"
+        "asset_build": "RELOCATED_RULE_ACTUAL_SDK_LINUX_AND_ESP32C3_GENERATION_VERIFIED"
       }
     },
     "historical_integration_through_rev360": {
