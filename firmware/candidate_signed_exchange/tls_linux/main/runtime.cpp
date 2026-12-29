@@ -245,6 +245,19 @@ extern "C" void app_main(){
         if(!stopped.stop||*stopped.stop!=thm::LocalStopStatus::delivered_mock||
            stopped.display||stopped.network.turn||stopped.network.wake||witness.stops!=1)
             fail("SDK finite STOP priority");
+        // An actual SDK notification with a zero payload must retire the
+        // owner, unlike the preceding genuine finite wait timeout.
+        const auto polls_before_empty=witness.polls;
+        if(!post(0U))fail("SDK empty notification post");
+        const auto empty=finite.advance();
+        if(empty.network.state!=NetworkLoopState::notification_invalid||
+           empty.network.turn||empty.network.wake||empty.stop||empty.display||
+           witness.polls!=polls_before_empty||witness.stops!=1||witness.closes!=1)
+            fail("SDK empty notification retirement");
+        if(!post(owner_work_bit)||finite.advance().network.state!=NetworkLoopState::notification_invalid||
+           witness.polls!=polls_before_empty||witness.closes!=1)
+            fail("SDK empty notification terminal state");
+        std::puts("THERMION_SDK_SELECTED_EMPTY_NOTIFICATION PASS");
         std::puts("THERMION_SDK_SELECTED_OWNER_ADAPTER PASS");
         std::puts("THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS");
         std::puts("THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS");

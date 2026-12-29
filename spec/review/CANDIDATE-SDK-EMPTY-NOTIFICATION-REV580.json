@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "revision": 580,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "c9cfc6412a803552bb278e47ab0f5732d44c9161",
+  "previous_verified": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-ROLLBACK-REV579-VERIFIED.json",
+  "previous_verification_record_workflows": {
+    "commit": "c9cfc6412a803552bb278e47ab0f5732d44c9161",
+    "success": 4,
+    "total": 4,
+    "ids": [
+      52515000335,
+      52515000333,
+      52515000290,
+      52515000355
+    ]
+  },
+  "finding": "SDK take() erased distinction between pdTRUE with zero value and timeout; malformed reserved-slot notification could dispatch as timer rather than retire.",
+  "changes": [
+    "Return zero only on SDK timeout. For a delivered empty payload, return reserved unknown bits (~owner_notification_mask) to existing invalid-notification handling.",
+    "Actual SDK Linux posts zero via eSetBits; assert notification_invalid, no turn/wake/STOP/display, no further poll, exactly one close, no rearm on later work. Retain actual finite wait and STOP tests."
+  ],
+  "baseline": {
+    "revision": 579,
+    "image_bytes": 661616,
+    "static_dram_bytes": 23748,
+    "iram_text_bytes": 35362,
+    "app_main_frame_bytes": 432,
+    "owner_advance_frame_bytes": 208
+  },
+  "tests": "Exact automatic native ON/OFF, SDK Linux selected boot including THERMION_SDK_SELECTED_EMPTY_NOTIFICATION PASS, target link and resource comparison. No redundant manual dispatch.",
+  "limitations": [
+    "A zero notification coalesced with nonzero bits cannot be separately observed by the bitset API. Existing trusted producers only post defined nonzero bits. No new external producer, physical runtime, product or independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

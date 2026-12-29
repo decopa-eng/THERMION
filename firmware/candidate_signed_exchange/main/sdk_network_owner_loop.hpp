@@ -26,7 +26,9 @@ template<class Root> class SdkNetworkOwnerLoop final {
     [[nodiscard]] static std::uint32_t take(TickType_t ticks) noexcept {
         std::uint32_t bits{};
         if(xTaskNotifyWait(0,UINT32_MAX,&bits,ticks)!=pdTRUE)return 0;
-        return bits;
+        // A delivered empty notification is malformed, not a timeout.
+        // Forward only reserved/unknown bits to the existing retirement path.
+        return bits?bits:~owner_notification_mask;
     }
 public:
     SdkNetworkOwnerLoop(Root& root,TaskHandle_t task,candidate::NetworkTick active,
