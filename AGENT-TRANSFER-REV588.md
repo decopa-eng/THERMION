@@ -240,22 +240,16 @@ Relevant current CI workflow files include `.github/workflows/software-signed-ex
 - Do not fabricate actual printer authentication/session, Wi-Fi radio operation, provider readiness or physical tests. The external transport remains not admitted.
 - No paid runner, paid service, external producer, flash, upload, release or physical action.
 
-## 11. Transfer quality assurance — three review rounds plus final pass
+## 10. Transfer quality assurance — three review rounds plus final pass
 
-The handover was reviewed in three consecutive same-agent technical passes, followed by a final read-back. These are documented self-reviews, **not** an independent third-party audit.
+Three consecutive same-agent review rounds and one final read-back are required for this handover. These are technical self-reviews, not independent third-party audits.
 
-| Pass | Review scope | Findings and disposition |
+| Pass | Review scope | Finding and correction |
 |---|---|---|
-| 1 — Completeness and discoverability | Project inventory, fixed task/stage/module counts, current phase, INT-344 A/B/C, Rev588 source/receipt/CI/BIN/ELF identity, open issue/branch/PR snapshot, canonical links and workstreams | Confirmed the core takeover baseline and exact Rev588 evidence. Found that the separate Windows USB Flasher workstream was not explicit in the first draft; added its repository path, build workflows, licensing and physical-flash caveat. |
-| 2 — Role, governance and safety | THM-POL-001/002, source exposure, clean-room language, same-agent review, historical WF-02 issue, P0/SAF/AC and physical/product/release authority | Clarified that the incoming full-repository developer is owner-authorized and source-exposed, not an independently staffed clean-room implementer or independent reviewer. Preserved all five unverified physical gates and all negative operation/product/release permissions. |
-| 3 — Cross-document and reproducibility consistency | Cross-read live execution index, Rev588 verified receipt, AGENTS, AGENT-HANDOVER, README, backlog/state pointers; checked tested source commit separately from later record/document commits | Found stale README wording that said no target firmware had been built and presented the old separate-staffing gate as current. Corrected both; clarified that Rev588 is a non-actuating target link only and not device execution or product acceptance. Explicitly excluded the Windows USB Flasher from THERMION scope by owner direction. |
-| Final pass — repository read-back | Live main HEAD, new transfer file, machine-readable snapshot, README, AGENTS, handover pointers, current index/evidence identities and final docs CI | Confirmed all transfer paths and key identities match the live repository snapshot. Documentation consistency workflow passed: run 52570177289, job 162659898245. |
-
-### Final snapshot identity
-- Repo HEAD after the transfer/readme commits and before this audit-only update: `b654905ba59887691a8cbd3bb18e0409a56f405c`.
-- Firmware source/test identity remains Rev588 commit `0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368`; documentation commits do not change the tested firmware.
-- Documentation consistency: pass, run 52570177289 / job 162659898245.
-- The new agent must still re-fetch the live `main` head before making changes. This recorded snapshot is never a substitute for that check.
+| 1 — Scope | Complete project workstreams, repository files, current tasks and deliverables | Windows USB Flasher removed from THERMION scope and deliverables; unrelated existing files left untouched. |
+| 2 — Authority | Successor autonomy, sole accountability, decision rights and continuity | Incoming agent made sole accountable end-to-end project agent; no second agent, previous-agent approval or routine owner confirmation required for ordinary work. |
+| 3 — Boundaries | THM-POL-001/002, source exposure, independent-review truth, physical/product/release safety | Clarified source-exposed original-development role; preserved no-copy rule, truthful self-review and separately gated physical/flash/product/release actions. |
+| Final pass — Cross-document | Transfer, authority addendum, machine-readable record, AGENTS, handover, README, live index and CI | Confirm each file states the same role, authority, exclusions and limits; verify links, JSON validity, exact current HEAD and documentation CI before declaring completion. |
 
 ## 11. First assignment after takeover
 

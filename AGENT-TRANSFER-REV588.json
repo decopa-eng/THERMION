@@ -137,6 +137,8 @@
     "THM_POL_002": "Software-first order; feasible host/native and non-actuating target work first; physical work last and separately authorized."
   },
   "canonical_entrypoints": [
+    "OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.md",
+    "OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.json",
     "AGENTS.md",
     "CURRENT-PROJECT.json",
     "PROJECT-STATE.md",
@@ -193,13 +195,13 @@
       },
       {
         "round": 3,
-        "scope": "Policy/safety/cross-document",
-        "result": "PENDING_FINAL_REVIEW",
-        "finding": "Align authority addendum, transfer, AGENTS, handover, README and live index; preserve independent acceptance truth and physical safety gates."
+        "scope": "Policy, safety and cross-document consistency",
+        "result": "PASS_WITH_FINAL_READBACK",
+        "finding": "Authority addendum, transfer, AGENTS, handover, README, live index and role-policy records aligned; USB Flasher excluded from scope; genuine independent review truth and physical/flash/product/release restrictions preserved."
       }
     ],
     "final_readback": {
-      "status": "PENDING"
+      "status": "PENDING_FINAL_GITHUB_READBACK_AND_DOCS_CI"
     },
     "independent_audit": false
   },
