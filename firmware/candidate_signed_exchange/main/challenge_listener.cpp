@@ -346,27 +346,49 @@ void LocalIssuedRuntime::stop() noexcept {
     if(busy_||retired_)return;
     Busy busy(busy_);shutdown();
 }
+bool PlatformIssuedRuntime::observe(std::optional<NetworkTick> now,std::optional<NetworkTick> deadline) noexcept {
+    if(!deadline||!platform_within_deadline(now,last_,*deadline)){runtime_.stop();return false;}
+    last_=*now;return true;
+}
 bool PlatformIssuedRuntime::open_until(NetworkTick expiry) noexcept {
+    if(runtime_.busy_||runtime_.started_||runtime_.retired_)return false;
     const auto now=platform_monotonic_tick();
-    return runtime_.open(expiry,now,now);
+    return observe(now,expiry)&&runtime_.open(expiry,now,now)&&
+        observe(platform_monotonic_tick(),expiry);
 }
 bool PlatformIssuedRuntime::begin_for(ApiOperation operation,std::uint64_t mode_generation,
     NetworkTick duration,bool local_approval) noexcept {
-    if(!runtime_.running()||runtime_.active()||!local_approval)return false;
+    if(runtime_.busy_||!runtime_.running()||runtime_.active()||!local_approval)return false;
+    const auto lifetime=runtime_.server_cleanup_deadline();
     const auto now=platform_monotonic_tick();
-    if(!now){runtime_.stop();return false;}
+    if(!observe(now,lifetime))return false;
     const auto deadline=platform_deadline(now,duration);
     if(!deadline)return false;
-    return runtime_.begin(operation,mode_generation,*deadline,now,*deadline,now,local_approval);
+    const bool begun=runtime_.begin(operation,mode_generation,*deadline,now,*deadline,now,local_approval);
+    if(!runtime_.running())return false;
+    // On a clean pre-admission refusal only the listener lifetime applies.
+    // On acceptance preserve the original (not a renewed) operation budget.
+    return observe(platform_monotonic_tick(),begun?deadline:lifetime)&&begun;
 }
 ChallengeTcpResult PlatformIssuedRuntime::step() noexcept {
+    if(runtime_.busy_||!runtime_.running()||!runtime_.active())return {};
+    const auto deadline=runtime_.server_cleanup_deadline();
     const auto now=platform_monotonic_tick();
-    if(!now){runtime_.stop();return {};}
-    return runtime_.step(now,now);
+    if(!observe(now,deadline))return {};
+    const auto result=runtime_.step(now,now);
+    // A verified reply consumes the exchange slot. Use the deadline captured
+    // BEFORE stepping, not the longer idle listener lifetime. A callback can
+    // return its valid original receipt after the operation has expired.
+    // Refusal retires both endpoints and suppresses the claim; it does not
+    // undo an already delivered logical STOP or revoke the shared grant.
+    if(runtime_.running()&&!observe(platform_monotonic_tick(),deadline))return {};
+    return result;
 }
 bool PlatformIssuedRuntime::poll_idle() noexcept {
+    if(runtime_.busy_||!runtime_.running()||runtime_.active())return false;
+    const auto lifetime=runtime_.server_cleanup_deadline();
     const auto now=platform_monotonic_tick();
-    if(!now){runtime_.stop();return false;}
-    return runtime_.poll_idle(now,now);
+    return observe(now,lifetime)&&runtime_.poll_idle(now,now)&&
+        observe(platform_monotonic_tick(),lifetime);
 }
 }

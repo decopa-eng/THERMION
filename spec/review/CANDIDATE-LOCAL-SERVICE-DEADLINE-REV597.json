@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "revision": 597,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-10",
+    "WF-12",
+    "WF-15",
+    "WF-11"
+  ],
+  "input_commit": "860b68712197d4d0403b691a037ef8bf600d1f18",
+  "input_content_tree": "234859b2a0ab45369b57be75f3df63ab3e2ccb3d",
+  "branch": "integration/rev597-local-service-deadline",
+  "previous_verified": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596-VERIFIED.json",
+  "previous_verified_commit": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
+  "scope": "LOCAL_SIGNED_SERVICE_PLATFORM_COMPLETION_DEADLINE",
+  "takeover": {
+    "date_utc": "2026-12-29T19:52:43Z",
+    "role": "SINGLE_ACCOUNTABLE_END_TO_END_THERMION_PROJECT_AGENT",
+    "source_exposure": "Repository governance, current/historical state, original THERMION implementation and verification records examined; no reference firmware source copied or adapted. General-purpose licensed libsodium release used only as dependency. Technical self-review, not independent review.",
+    "live_main": "860b68712197d4d0403b691a037ef8bf600d1f18",
+    "rev588_source": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+    "rev588_tree": "5091219f8cc2104769376f9034de9fce80277e9b",
+    "rev588_push_runs": [
+      52543124029,
+      52543123747,
+      52543123847,
+      52543123911,
+      52543123770,
+      52543123863
+    ],
+    "rev596_source": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
+    "rev596_tree": "371d56235ee0f46170095acbe5583ccd9c41b975",
+    "rev596_push_runs": [
+      52598569783,
+      52598569777,
+      52598569649,
+      52598569702,
+      52598569704,
+      52598569650
+    ],
+    "github_observation": "Both exact source commits and all six push workflow conclusions for each confirmed through GitHub API; native and SDK job IDs checked. Rev588 is 31 commits behind main, no divergence. Rev596 source -> main is one record-only commit (three canonical state files and verified receipt). Live branches and open work checked; no open PRs, issue #2 remains blocked. No previous agent approval or separate agent."
+  },
+  "defect": "PlatformIssuedRuntime reused its entry timestamp through the nested local signed service lifecycle. A valid original network status receipt can return after listener expiry or the operation deadline; open/begin/idle/pending success and even a verified claim could escape after expiry. The final claim consumes the exchange slot and loses the shorter operation cutoff.",
+  "design": "Retain the latest platform sample as a separate monotonic floor (bounded one NetworkTick storage), reject missing, regressed or expired samples before and after admitted turns, capture active cleanup deadline before step consumes the slot, retire both private service endpoints with existing stop on failure; no extra authority/provider observations, retry, shared grant invalidation or reset of prior logical STOP. Raw explicit-clock qualification contracts unchanged.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/challenge_listener.hpp",
+    "firmware/candidate_signed_exchange/main/challenge_listener.cpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23, existing warning/error flags, sanitizer OFF",
+    "dependency": "Official libsodium 1.0.22-RELEASE tag commit 77e1ce5d6dee871c49ef211222ba18ef0c486bda, locally built static; not exact hosted tarball/toolchain identity",
+    "native": "4777/4777",
+    "exit_code": 0,
+    "native_new_checks": 40,
+    "native_log_sha256": "c96b4e59cd3cf3ef1db53fea4c2db9113f8d8aa2476b03d1a8d3010d3608433c",
+    "differential_old_wrapper": {
+      "result": "846/856",
+      "exit_code": 1,
+      "expected_failures": 10,
+      "scope": "Only peer_provision_tests entry in temporary harness, Rev596 challenge_listener.cpp compiled against candidate header and other candidate objects for ABI compatibility; all ten new late-outcome assertions fail, timely controls pass. Initial narrowed harness compile refused unused functions; harness-only Wno-unused-function fixed this; no repository flag changes.",
+      "log_sha256": "78725738c3b313da71289b441ae3e29a962216538298c2d4ef90c0089a343911",
+      "stdout_marker": "THERMION_PEER_REGRESSION_CHECKS 846/856"
+    },
+    "provision_package_tool": "PASS",
+    "clock_scope": "Actual CLOCK_MONOTONIC; delay 510000 us against 500000 us budget; no separate missing/regressed clock injection or physical timing claim.",
+    "native_stdout_marker": "THERMION_SIGNED_EXCHANGE_CHECKS 4777/4777",
+    "logs_archived": false,
+    "documentation_consistency": {
+      "passed": true,
+      "errors": 0,
+      "negative_cases_rejected": 40,
+      "documents_checked": 15,
+      "links": 1395
+    }
+  },
+  "tests_planned": [
+    "Exact hosted native ON/OFF: 5 boundary types x timely/late with valid original network receipt, 40 additional checks/profile; no late success/claim or live endpoints, shared network and grant retained, no implicit restart.",
+    "Existing applicable exact SDK Linux and ESP32-C3 isolated/selected link, matched Rev596 resource evidence, record consistency. No target runtime, physical or external operations."
+  ],
+  "baseline": {
+    "source_commit": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
+    "main_head": "860b68712197d4d0403b691a037ef8bf600d1f18",
+    "native_checks_per_profile": 4737,
+    "sdk_linux_cases": 9,
+    "selected_image_bytes": 662608,
+    "selected_image_sha256": "f8e9a21e3fd62206ffae0102964a602980e80e21b28bcd4582594015405fece8"
+  },
+  "review": "Owner-authorized original development with repository source exposure; technical self-review not independent.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

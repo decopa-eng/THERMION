@@ -155,9 +155,12 @@ public:
 // Local SDK entry point with a single boot-local monotonic microsecond
 // domain. External provision, network and mode owners must be initialized
 // in that same epoch. No public raw tick injection, remote clock mapping
-// or implicit lifetime extension. Storage is exactly the contained runtime.
+// or implicit lifetime extension. Capture a fresh clock after each admitted
+// turn; preserve the operation deadline even after its slot is consumed.
 class PlatformIssuedRuntime final {
     LocalIssuedRuntime runtime_;
+    candidate::NetworkTick last_{}; // latest real platform observation, including post-work samples
+    [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>,std::optional<candidate::NetworkTick> deadline) noexcept;
 public:
     PlatformIssuedRuntime(PeerProvisionOwner& issuer,candidate::NetworkStatusPort network,
         candidate::ApiStatusPort status,thm::MockModes& modes,candidate::NetworkTick ttl,
@@ -181,5 +184,5 @@ public:
     }
     void stop() noexcept{runtime_.stop();}
 };
-static_assert(sizeof(PlatformIssuedRuntime)==sizeof(LocalIssuedRuntime));
+static_assert(sizeof(PlatformIssuedRuntime)<=sizeof(LocalIssuedRuntime)+sizeof(candidate::NetworkTick));
 }

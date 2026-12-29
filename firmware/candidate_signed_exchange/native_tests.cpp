@@ -2153,6 +2153,91 @@ void peer_provision_tests(){
                   "separate producer task signals each queued transition to serialized reader");
         }
     }
+    // A local signed service uses one real monotonic epoch. A provider
+    // returning its valid ORIGINAL tick after a slow callback must not
+    // allow a late admission, pending turn or verified claim to escape.
+    // Each pair has a timely control and an actual elapsed-time witness.
+    for(unsigned phase=0;phase<5;++phase)for(unsigned late=0;late<2;++late){
+        constexpr NetworkTick budget=500000;
+        const auto now=platform_monotonic_tick();
+        const auto grant_expiry=platform_deadline(now,10000000);
+        if(!now||!grant_expiry)std::abort();
+        auto grant=record;grant.credential.expiry=*grant_expiry;
+        PeerProvisionOwner issuer(root,scope);
+        NetworkStatusOwner wifi(10000000);thm::MockModes modes(7);
+        ApiModeStatusOwner status(modes,10000000);
+        struct CompletionProbe {
+            NetworkStatusOwner& network;
+            ApiModeStatusOwner& status;
+            unsigned reads{},status_reads{};
+            bool armed{},expired{},valid_receipt{};
+        } probe{wifi,status};
+        NetworkStatusPort network_port{&probe,[](void* p,std::optional<NetworkTick> tick) noexcept {
+            auto& x=*static_cast<CompletionProbe*>(p);++x.reads;
+            const bool delay=std::exchange(x.armed,false);
+            if(delay&&tick){
+                std::this_thread::sleep_for(std::chrono::microseconds(510000));
+                const auto after=platform_monotonic_tick();
+                x.expired=after&&*after>=*tick+500000;
+            }
+            const auto receipt=x.network.current(tick);
+            if(delay)x.valid_receipt=addressed_identity(receipt,tick)==NetworkIdentity{1,1};
+            return receipt;
+        }};
+        ApiStatusPort status_port{&probe,[](void* p,std::optional<NetworkTick> tick) noexcept {
+            auto& x=*static_cast<CompletionProbe*>(p);++x.status_reads;
+            return x.status.port().current(tick);
+        }};
+        thm::ModeEvidence ev{*now,7,true,true};(void)modes.observe(ev);
+        check(issuer.install(grant,sign_record(scope,grant),0,now,true)&&
+              wifi.submit({id,1,*now,LinkPhase::addressed},now)&&status.capture(ev),
+              "signed service completion deadline fixture");
+        PlatformIssuedRuntime runtime(issuer,network_port,status_port,modes,10000000,seed,server_seed);
+        auto cutoff=platform_deadline(platform_monotonic_tick(),(phase==0||phase==2)?budget:5000000);
+        if(!cutoff)std::abort();
+        bool accepted=false;
+        ChallengeTcpResult result{};
+        if(phase==0){
+            probe.armed=late!=0;accepted=runtime.open_until(*cutoff);
+        }else{
+            if(!runtime.open_until(*cutoff))std::abort();
+            if(phase==1){
+                probe.armed=late!=0;accepted=runtime.begin_for(ApiOperation::status,0,budget,true);
+            }else if(phase==2){
+                probe.armed=late!=0;accepted=runtime.poll_idle();
+            }else{
+                if(!runtime.begin_for(ApiOperation::status,0,budget,true))std::abort();
+                cutoff=runtime.cleanup_deadline();if(!cutoff)std::abort();
+                if(phase==4){
+                    // Wait for the server's actual status dispatch and
+                    // signed send, then consume the reply data before
+                    // the final EOF/verification owner turn.
+                    for(unsigned i=0;i<200&&!probe.status_reads;++i){
+                        if(runtime.step().progress!=ChallengeTcpProgress::pending)std::abort();
+                        if(!probe.status_reads)usleep(1000);
+                    }
+                    if(!probe.status_reads||runtime.step().progress!=ChallengeTcpProgress::pending)
+                        std::abort();
+                }
+                probe.armed=late!=0;
+                result=runtime.step();
+                accepted=result.progress==(phase==3?ChallengeTcpProgress::pending:ChallengeTcpProgress::verified)
+                    &&(result.claim.has_value()==(phase==4));
+            }
+        }
+        const auto after=platform_monotonic_tick();
+        // Acceptance in the control is exact (including a verified claim
+        // for EOF); no claim or active listener survives an elapsed budget.
+        check(accepted==!late&&(!late||(probe.expired&&probe.valid_receipt&&after&&
+              (phase==1||*after>=*cutoff)&&result.progress==ChallengeTcpProgress::refused&&!result.claim)),
+              "signed service refuses late platform completion with valid original receipt");
+        check(runtime.running()==!late&&runtime.active()==(!late&&(phase==1||phase==3))&&
+              (late?(!runtime.cleanup_deadline()&&!runtime.open_until(*grant_expiry)&&
+                     !runtime.begin_for(ApiOperation::status,0,budget,true)&&!runtime.step().claim):
+                    runtime.cleanup_deadline().has_value())&&issuer.current()==grant&&
+              addressed_identity(wifi.current(after),after)==id,
+              "late service completion retires endpoints without revoking grant or shared network");
+    }
     {
         // A trusted issuance fixes intent, not just the operation number.
         // Sign deliberately different but structurally valid requests using
