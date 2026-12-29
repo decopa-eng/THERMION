@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev596 final provider-publication deadline on direct frames and owned HTTP EOF completion; preserve timely advisory access and shared network, SDK Linux and matched ESP32-C3 resource links. No real credentials, external printer, physical operation, flash or release.",
+    "priority": "WF-15 / INT-344-B (linked WF-10, WF-11, WF-12): review remaining concrete SDK/local service and owner lifecycle integration gap against verified Rev596; prioritize demonstrated software defect, relevant exact CI and matched resources. No external credentials, real printer, physical operation, flash or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev596 final provider-publication deadline on direct frames and owned HTTP EOF completion; preserve timely advisory access and shared network, SDK Linux and matched ESP32-C3 resource links. No real credentials, external printer, physical operation, flash or release.",
+    "next": "WF-15 / INT-344-B (linked WF-10, WF-11, WF-12): review remaining concrete SDK/local service and owner lifecycle integration gap against verified Rev596; prioritize demonstrated software defect, relevant exact CI and matched resources. No external credentials, real printer, physical operation, flash or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 596,
       "candidate_receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596.json",
-      "latest_verified_revision": 595,
-      "latest_verified_commit": "fbb44483fdd6a2fb87380342b6cf686038b529cb",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-HTTP-ADMISSION-CLOCK-REV595-VERIFIED.json",
+      "latest_verified_revision": 596,
+      "latest_verified_commit": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev596 final provider-publication deadline on direct frames and owned HTTP EOF completion; preserve timely advisory access and shared network, SDK Linux and matched ESP32-C3 resource links. No real credentials, external printer, physical operation, flash or release.",
+      "next_executable_action": "WF-15 / INT-344-B (linked WF-10, WF-11, WF-12): review remaining concrete SDK/local service and owner lifecycle integration gap against verified Rev596; prioritize demonstrated software defect, relevant exact CI and matched resources. No external credentials, real printer, physical operation, flash or release.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4725,
+        "native_checks_per_profile": 4737,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 595,
-        "sdk_linux_evidence_commit": "fbb44483fdd6a2fb87380342b6cf686038b529cb",
+        "sdk_linux_evidence_revision": 596,
+        "sdk_linux_evidence_commit": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-HTTP-ADMISSION-CLOCK-REV595-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85481,19 +85481,19 @@
       },
       "candidate_input_commit": "a5fc7be35cfed8aebedf086aa53ceabf8e5322a3",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 596,
-        "receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596.json",
+        "receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 595,
-          "commit": "fbb44483fdd6a2fb87380342b6cf686038b529cb",
-          "receipt": "spec/review/CANDIDATE-PRINTER-HTTP-ADMISSION-CLOCK-REV595-VERIFIED.json",
-          "image_bytes": 662560,
-          "image_sha256": "8056375fd6260f4b590c51ae2984d40679fa017bab47a59b8ac3b20faa4dd689",
-          "elf_bytes": 13991344,
-          "elf_sha256": "07997b5cf439ced6f506cf48bc3f9d82fc7130598197f5d623097287d8a99ad8",
+          "revision": 596,
+          "commit": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
+          "receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596-VERIFIED.json",
+          "image_bytes": 662608,
+          "image_sha256": "f8e9a21e3fd62206ffae0102964a602980e80e21b28bcd4582594015405fece8",
+          "elf_bytes": 13991604,
+          "elf_sha256": "39a972e7c6880a0371503fe04c4e64983e8279cffab36100d9c4e5166fd97282",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,10 +85510,10 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 662560,
+            "image_bytes": 662608,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 386016,
+            "remaining_app_bytes": 385968,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
@@ -85522,7 +85522,7 @@
           "quarantine_manifest": {
             "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "4c0fadf561bf51484a87bce52d14c2a005122de70b0c7ea51f240f4b15d82036"
+            "sha256": "72a4b55b9f9d2ea108edde3745957399702578f82347dc0a369832d980eaa0bf"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85707,10 +85707,14 @@
         "kernel_pending_poll_forced": false
       },
       "printer_publication_deadline": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 596,
-        "receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596.json",
-        "scope": "PASSIVE_PRINTER_FINAL_PROVIDER_PUBLICATION_DEADLINE"
+        "receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596-VERIFIED.json",
+        "scope": "PASSIVE_PRINTER_FINAL_PROVIDER_PUBLICATION_DEADLINE",
+        "tested_commit": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
+        "native_new_checks_per_profile": 12,
+        "actual_notification_deadline_exceeded": true,
+        "missing_or_regressed_clock_separately_injected": false
       }
     },
     "historical_integration_through_rev360": {
