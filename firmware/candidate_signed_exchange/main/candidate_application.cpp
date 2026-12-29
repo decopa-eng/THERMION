@@ -570,9 +570,8 @@ WifiConnectionState CandidateApplication::wifi_connection_state() noexcept {
 }
 std::optional<NetworkTick> CandidateNetworkTurn::next_wake(
     std::optional<NetworkTick> now,NetworkTick active_interval,NetworkTick monitor_interval) const noexcept {
-    if((wifi!=WifiConnectionState::testing&&wifi!=WifiConnectionState::admitted)||
-       !now||!active_interval||active_interval>monitor_interval)return {};
-    bool pending=wifi==WifiConnectionState::admitted&&
+    if(!requires_wake()||!now||!active_interval||active_interval>monitor_interval)return {};
+    bool pending=wifi!=WifiConnectionState::testing&&
         (service_active||printer_http==PrinterHttpProgress::pending);
 #ifdef ESP_PLATFORM
     pending=pending||(wifi==WifiConnectionState::admitted&&periodic==PeriodicPrinterProgress::pending);
@@ -602,7 +601,10 @@ CandidateNetworkTurn CandidateApplication::poll_network_turn() noexcept {
         if(wifi_setup_deadline_)result.cleanup_deadline=wifi_setup_deadline_;
         return result;
     }
-    if(result.wifi!=WifiConnectionState::admitted)return result;
+    // The passive, unconfigured loopback fixture can already own an
+    // explicitly started service or printer exchange. Drive only those
+    // existing resources; this turn never grants a Wi-Fi admission.
+    if(result.wifi!=WifiConnectionState::admitted&&result.wifi!=WifiConnectionState::unconfigured)return result;
     auto retired=[]() noexcept {
         CandidateNetworkTurn value{};value.wifi=WifiConnectionState::retired;return value;
     };

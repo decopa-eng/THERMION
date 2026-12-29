@@ -97,6 +97,14 @@ struct CandidateNetworkTurn {
     std::optional<PeriodicPrinterProgress> periodic{};
     std::optional<candidate::NetworkTick> next_periodic_tick{};
 #endif
+    // An unconfigured root has no Wi-Fi admission. Only an already-owned
+    // passive fixture transport requires monitoring there; an empty selected
+    // root remains idle. Do not infer external-provider availability.
+    [[nodiscard]] bool requires_wake() const noexcept {
+        return wifi==WifiConnectionState::testing||wifi==WifiConnectionState::admitted||
+            (wifi==WifiConnectionState::unconfigured&&
+             (service_running||service_active||printer_http==PrinterHttpProgress::pending));
+    }
     // Advisory absolute next owner wake, in the platform monotonic epoch.
     // Caller supplies a fresh tick and both positive cadences (active <=
     // monitor). No I/O, scheduling, lease or authorization. Monitor also

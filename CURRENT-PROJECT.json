@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Continue INT-344-B with concrete remaining provider lifecycle gaps and exact non-actuating integration. No repeated station clock variants without new evidence; preserve security, authority and resource boundaries. No physical operation, external producer, flash, upload or release.",
+    "priority": "Verify exact Rev589 owned passive-fixture scheduling and STOP/cleanup regressions; native ON/OFF (expected 4633 checks/profile), SDK Linux and isolated/selected target link, resource comparison against Rev588. Then review remaining configured provider lifecycle and selected local/web paths. No external producer, physical operation, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 588,
+    "revision": 589,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Continue INT-344-B with concrete remaining provider lifecycle gaps and exact non-actuating integration. No repeated station clock variants without new evidence; preserve security, authority and resource boundaries. No physical operation, external producer, flash, upload or release.",
+    "next": "Verify exact Rev589 owned passive-fixture scheduling and STOP/cleanup regressions; native ON/OFF (expected 4633 checks/profile), SDK Linux and isolated/selected target link, resource comparison against Rev588. Then review remaining configured provider lifecycle and selected local/web paths. No external producer, physical operation, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 588,
-      "candidate_receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588.json",
+      "candidate_revision": 589,
+      "candidate_receipt": "spec/review/CANDIDATE-PASSIVE-OWNER-WAKE-REV589.json",
       "latest_verified_revision": 588,
       "latest_verified_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
       "latest_verified_receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Continue INT-344-B with concrete remaining provider lifecycle gaps and exact non-actuating integration. No repeated station clock variants without new evidence; preserve security, authority and resource boundaries. No physical operation, external producer, flash, upload or release.",
+      "next_executable_action": "Verify exact Rev589 owned passive-fixture scheduling and STOP/cleanup regressions; native ON/OFF (expected 4633 checks/profile), SDK Linux and isolated/selected target link, resource comparison against Rev588. Then review remaining configured provider lifecycle and selected local/web paths. No external producer, physical operation, flash, upload or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4618,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,11 +85479,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "158f6785e8280e4cd3f7849459ecbd255fa4d413",
+      "candidate_input_commit": "4e2be9c5fdfc0e8750276a29746fad50d5b371b2",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 588,
-        "receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588.json",
+        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "revision": 589,
+        "receipt": "spec/review/CANDIDATE-PASSIVE-OWNER-WAKE-REV589.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {

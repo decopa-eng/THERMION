@@ -136,8 +136,7 @@ public:
         wake_=turn.next_wake(after,active_,monitor_);
         // No representable wake for a live lane is a scheduling fault,
         // not permission to leave resources alive indefinitely.
-        if(!wake_&&(turn.wifi==WifiConnectionState::testing||
-                   turn.wifi==WifiConnectionState::admitted))return clock_failed();
+        if(!wake_&&turn.requires_wake())return clock_failed();
         return {NetworkLoopState::serviced,turn,wake_};
     }
 };
