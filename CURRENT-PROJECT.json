@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev588 monotonic station trial observations and one-shot cleanup; native ON/OFF 4618 checks/profile, SDK Linux regression, isolated/selected target link and resource delta vs Rev587. No external producer, physical operation, flash, upload or release.",
+    "priority": "Continue INT-344-B with concrete remaining provider lifecycle gaps and exact non-actuating integration. No repeated station clock variants without new evidence; preserve security, authority and resource boundaries. No physical operation, external producer, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85379,29 +85379,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev588 monotonic station trial observations and one-shot cleanup; native ON/OFF 4618 checks/profile, SDK Linux regression, isolated/selected target link and resource delta vs Rev587. No external producer, physical operation, flash, upload or release.",
+    "next": "Continue INT-344-B with concrete remaining provider lifecycle gaps and exact non-actuating integration. No repeated station clock variants without new evidence; preserve security, authority and resource boundaries. No physical operation, external producer, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 588,
       "candidate_receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588.json",
-      "latest_verified_revision": 587,
-      "latest_verified_commit": "ddd90cd0b16f461e4fe2e34d62183870e6e885fc",
-      "latest_verified_receipt": "spec/review/CANDIDATE-STATION-EVENT-ADMISSION-REV587-VERIFIED.json",
+      "latest_verified_revision": 588,
+      "latest_verified_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+      "latest_verified_receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev588 monotonic station trial observations and one-shot cleanup; native ON/OFF 4618 checks/profile, SDK Linux regression, isolated/selected target link and resource delta vs Rev587. No external producer, physical operation, flash, upload or release.",
+      "next_executable_action": "Continue INT-344-B with concrete remaining provider lifecycle gaps and exact non-actuating integration. No repeated station clock variants without new evidence; preserve security, authority and resource boundaries. No physical operation, external producer, flash, upload or release.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4594,
+        "native_checks_per_profile": 4618,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 587,
-        "sdk_linux_evidence_commit": "ddd90cd0b16f461e4fe2e34d62183870e6e885fc",
+        "sdk_linux_evidence_revision": 588,
+        "sdk_linux_evidence_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85414,7 +85414,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-STATION-EVENT-ADMISSION-REV587-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85465,8 +85465,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,19 +85477,19 @@
       },
       "candidate_input_commit": "158f6785e8280e4cd3f7849459ecbd255fa4d413",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 588,
         "receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 587,
-          "commit": "ddd90cd0b16f461e4fe2e34d62183870e6e885fc",
-          "receipt": "spec/review/CANDIDATE-STATION-EVENT-ADMISSION-REV587-VERIFIED.json",
+          "revision": 588,
+          "commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+          "receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588-VERIFIED.json",
           "image_bytes": 662336,
-          "image_sha256": "90b7eedd5aeefcded91f24efbc2987f8ca6bfd308a92c5f8d647862b540718b7",
-          "elf_bytes": 13986300,
-          "elf_sha256": "0aab37fd96166e032b2ecc20388ac36f2e9ee5798d465d601c5509be58211b74",
+          "image_sha256": "6755d452764ddaed834f93770e03f710b8b64ea6e3e1f9968cb8e98bd73dcb49",
+          "elf_bytes": 13987116,
+          "elf_sha256": "e9aa1f78b72cebdf353923cb8df1b370f2c0a1590fad5e865968f931b158c5dc",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85516,9 +85516,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16343,
+            "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "a38039acadd4b1a6d0d42481a41f2a6f196d498321946c450c2091a99397e429"
+            "sha256": "16a5b250506dd47799da3540d0f1b4c18e94d2cb8df5250b7987a59759e84efb"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85587,7 +85587,6 @@
           },
           "matched_frames": {
             "scope": "MATCHED_GCC_PER_FUNCTION_FRAME_EVIDENCE_ONLY",
-            "baseline_revision": 573,
             "app_main_bytes": 432,
             "network_dispatch_bytes": 208,
             "owner_advance_bytes": 208,
@@ -85636,7 +85635,8 @@
         "dispatch_provider_stack": "VERIFIED_REV573_GCC_PER_FUNCTION_FRAMES_AND_SDK_LINUX",
         "steady_state_handler": "VERIFIED_REV582_NATIVE_SDK_LINUX_AND_TARGET_LINK"
       },
-      "station_event_admission": "REV587_NATIVE_VERIFIED_TARGET_LINK_ONLY"
+      "station_event_admission": "REV587_NATIVE_VERIFIED_TARGET_LINK_ONLY",
+      "station_trial_observation": "REV588_MONOTONIC_BEFORE_AFTER_WITNESS_NATIVE_VERIFIED_TARGET_LINK_ONLY"
     },
     "historical_integration_through_rev360": {
       "candidate_target_integration": {
