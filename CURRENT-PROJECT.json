@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10 / WF-11 / WF-15 / INT-344-B: client pre-send deadline cut: actual local platform entropy authority fixture reproduced 219 late signed request bytes on the unchanged client path after a delayed valid lease receipt. Narrow prepared correction shares the existing monotonic transport guard before signing and before client send; verify source from live Rev604, record the actual before/after evidence, and run exact native/SDK/target CI before promotion. No hard TCPIP dispatcher, cleanup or physical STOP latency guarantee; target web/external provider remains unavailable.",
+    "priority": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev605 hosted native ON/OFF 4879/4879 per profile, both actual native signed request/response cutoff markers and existing runtime regressions. Verify actual SDK Linux TLS 9/9 and web 12/12, selected/isolated ESP32-C3 link and resource delta, plus record checks. Keep Rev604 verified until exact CI. Continue by reviewing actual local preview request admission / ownership integration without widening target lwIP or external transport authority; do not invent physical or hard SDK dispatch/cleanup latency evidence.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 604,
+    "revision": 605,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10 / WF-11 / WF-15 / INT-344-B: client pre-send deadline cut: actual local platform entropy authority fixture reproduced 219 late signed request bytes on the unchanged client path after a delayed valid lease receipt. Narrow prepared correction shares the existing monotonic transport guard before signing and before client send; verify source from live Rev604, record the actual before/after evidence, and run exact native/SDK/target CI before promotion. No hard TCPIP dispatcher, cleanup or physical STOP latency guarantee; target web/external provider remains unavailable.",
+    "next": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev605 hosted native ON/OFF 4879/4879 per profile, both actual native signed request/response cutoff markers and existing runtime regressions. Verify actual SDK Linux TLS 9/9 and web 12/12, selected/isolated ESP32-C3 link and resource delta, plus record checks. Keep Rev604 verified until exact CI. Continue by reviewing actual local preview request admission / ownership integration without widening target lwIP or external transport authority; do not invent physical or hard SDK dispatch/cleanup latency evidence.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 604,
-      "candidate_receipt": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604.json",
+      "candidate_revision": 605,
+      "candidate_receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605.json",
       "latest_verified_revision": 604,
       "latest_verified_commit": "86d3f6c65b13414d76a4d494ef02b8e6ddfe2a61",
       "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10 / WF-11 / WF-15 / INT-344-B: client pre-send deadline cut: actual local platform entropy authority fixture reproduced 219 late signed request bytes on the unchanged client path after a delayed valid lease receipt. Narrow prepared correction shares the existing monotonic transport guard before signing and before client send; verify source from live Rev604, record the actual before/after evidence, and run exact native/SDK/target CI before promotion. No hard TCPIP dispatcher, cleanup or physical STOP latency guarantee; target web/external provider remains unavailable.",
+      "next_executable_action": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev605 hosted native ON/OFF 4879/4879 per profile, both actual native signed request/response cutoff markers and existing runtime regressions. Verify actual SDK Linux TLS 9/9 and web 12/12, selected/isolated ESP32-C3 link and resource delta, plus record checks. Keep Rev604 verified until exact CI. Continue by reviewing actual local preview request admission / ownership integration without widening target lwIP or external transport authority; do not invent physical or hard SDK dispatch/cleanup latency evidence.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4875,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "86d3f6c65b13414d76a4d494ef02b8e6ddfe2a61",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,7 +85479,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "dda2481ba33a3c8b0173650d52697a768d6049c3",
+      "candidate_input_commit": "1bf7ff07c8f8a7de48c1c164ea72792ba11fb9a8",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 604,
@@ -85846,6 +85846,19 @@
         "hosted_native_on_off": "4875/4875 each",
         "native_new_checks_per_profile": 5,
         "late_wire_bytes": 0
+      },
+      "signed_client_wire_cutoff": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 605,
+        "receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605.json",
+        "scope": "PLATFORM_MONOTONIC_SIGNED_LOCAL_CLIENT_PRE_SEND_DEADLINE",
+        "local_old": "3/4",
+        "local_fixed": "4/4",
+        "local_combined_sanitized": "9/9",
+        "old_late_wire_bytes": 219,
+        "fixed_late_wire_bytes": 0,
+        "expected_native_new_checks_per_profile": 4,
+        "physical_operation_authorized": false
       }
     },
     "historical_integration_through_rev360": {

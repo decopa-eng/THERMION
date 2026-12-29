@@ -26,14 +26,14 @@ CredentialPort ChallengeListener::scoped_credentials() const noexcept {
     }};
 }
 ChallengeListener::ChallengeListener(NetworkStatusPort n,CredentialPort c,ApiStatusPort s,
-    thm::MockModes& m,NetworkTick ttl,AuthKey seed,ChallengeServerClock clock) noexcept:
+    thm::MockModes& m,NetworkTick ttl,AuthKey seed,ChallengeClock clock) noexcept:
     network_(n),credentials_(c),bound_(c.current()),server_(n,scoped_credentials(),s,m,ttl,seed),transport_(server_,clock){
     // The listener's own copy survives its first credential callback.
     // The signer independently erases its copy; erase ours on every path.
     sodium_memzero(seed.data(),seed.size());
 }
 ChallengeListener::ChallengeListener(NetworkStatusPort n,PeerProvisionOwner& owner,ApiStatusPort s,
-    thm::MockModes& m,NetworkTick ttl,AuthKey seed,ChallengeServerClock clock) noexcept:
+    thm::MockModes& m,NetworkTick ttl,AuthKey seed,ChallengeClock clock) noexcept:
     ChallengeListener(n,owner.checked_port(),s,m,ttl,seed,clock){
     provision_=&owner;
     sodium_memzero(seed.data(),seed.size());
@@ -259,7 +259,7 @@ bool LocalIssuedService::begin(ApiOperation operation,std::uint64_t mode_generat
     // a later endpoint refuses. Use one server-domain expiry/deadline.
     auto issued=issuer->issue_bound_request(operation,mode_generation,server_deadline,server_now,local_approval);
     if(!issued)return false;
-    exchange_.emplace(client_,listener_);
+    exchange_.emplace(client_,listener_,clock_mode_);
     if(!exchange_->begin(*issued,server_deadline,server_now,client_deadline,client_now)){
         exchange_.reset();return false;
     }
@@ -281,9 +281,9 @@ void LocalIssuedService::cancel(std::optional<NetworkTick> client_now) noexcept 
 }
 LocalIssuedRuntime::LocalIssuedRuntime(PeerProvisionOwner& issuer,NetworkStatusPort network,
     ApiStatusPort status,thm::MockModes& modes,NetworkTick ttl,AuthKey client_seed,
-    AuthKey server_seed,EntropyAuthorityPort authority,ChallengeServerClock clock) noexcept:
+    AuthKey server_seed,EntropyAuthorityPort authority,ChallengeClock clock) noexcept:
     entropy_(authority),client_(issuer,client_seed,entropy_.port()),
-    listener_(network,issuer,status,modes,ttl,server_seed,clock),service_(client_,listener_){
+    listener_(network,issuer,status,modes,ttl,server_seed,clock),service_(client_,listener_,clock){
     // Both input snapshots existed before any provider callback.
     sodium_memzero(client_seed.data(),client_seed.size());
     sodium_memzero(server_seed.data(),server_seed.size());

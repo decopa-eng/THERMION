@@ -1341,6 +1341,36 @@ void client_lifecycle(){
      check(clock.begin(req(),110,104).has_value()&&!clock.cancel(103),"clock regression");
      ++t.operation;check(!clock.begin(req(),110,105),"clock regression permanent");}
 }
+void challenge_client_cutoff_tests(){
+    using namespace thm::qualification;
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};constexpr SessionToken token{L::http,id,1,1};
+    for(bool late:{false,true}){
+        auto now=platform_monotonic_tick();auto deadline=platform_deadline(now,500000);
+        auto expiry=platform_deadline(now,5000000); if(!now||!deadline||!expiry)std::abort();
+        ApiCredentialOwner store;if(!store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true))std::abort();
+        struct Lease{NetworkTick deadline;bool late;unsigned reads{};bool elapsed{};} lease{*deadline,late};
+        EntropyAuthorityPort authority{&lease,[](void const* p) noexcept -> std::uint64_t{
+            auto& x=*const_cast<Lease*>(static_cast<Lease const*>(p));++x.reads;
+            if(x.late&&x.reads==2){auto now=platform_monotonic_tick();if(now&&*now<x.deadline)
+                std::this_thread::sleep_for(std::chrono::microseconds(x.deadline-*now+10000));}
+            auto after=platform_monotonic_tick();x.elapsed=after&&*after>=x.deadline;return 1;
+        }};
+        PlatformEntropy entropy(authority);
+        ChallengeClient client(store.port(),pin,seed,entropy.port());ChallengeTcp tcp(client,ChallengeClock::platform);
+        TcpPair pair;int fd=pair.client;pair.client=-1;now=platform_monotonic_tick();
+        if(!now||*now>=*deadline)std::abort();
+        bool accepted=tcp.begin_client(OwnedStream(fd),{token,ApiOperation::status,0,*deadline},*deadline,now);
+        std::array<std::uint8_t,260> bytes{};std::size_t used=0;bool eof=false;
+        timeval timeout{1,0};if(setsockopt(pair.server,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout)))std::abort();
+        while(used<bytes.size()){const auto k=recv(pair.server,bytes.data()+used,bytes.size()-used,0);
+            if(k<=0){eof=k==0;break;}used+=static_cast<std::size_t>(k);}
+        check(lease.reads==2&&lease.elapsed==late,"actual platform entropy lease remained current across read");
+        check(eof&&accepted==!late&&(late?used==0:used>0),"client refuses late signed wire send");
+        std::printf("THERMION_CLIENT_CUTOFF late=%d accepted=%d bytes=%zu eof=%d expired=%d lease_reads=%u\n",late,accepted,used,eof,lease.elapsed,lease.reads);
+        tcp.cancel(platform_monotonic_tick());
+    }
+}
 void challenge_server_cutoff_tests(){
     using namespace thm::qualification;
     using T=ChallengeTcpProgress;
@@ -1374,7 +1404,7 @@ void challenge_server_cutoff_tests(){
         ChallengeEntropyPort source{&entropy,[](void* p,ChallengeEntropy& out) noexcept{out=*static_cast<ChallengeEntropy*>(p);return true;}};
         ChallengeClient client(store.port(),pin,seed,source);
         SignedReplyServer server(wifi.port(),store.port(),delayed,modes,5000000,server_seed);
-        ChallengeTcp tcp(server,ChallengeServerClock::platform);
+        ChallengeTcp tcp(server,ChallengeClock::platform);
         TcpPair pair;
         const auto now=platform_monotonic_tick();
         if(!now||*now>=*deadline||!tcp.begin_server(pair.release(),t,*deadline,now))std::abort();
@@ -7536,4 +7566,4 @@ int main(){
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
-peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

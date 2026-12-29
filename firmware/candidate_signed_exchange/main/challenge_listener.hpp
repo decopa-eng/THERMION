@@ -37,10 +37,10 @@ public:
     // Explicit raw qualification fixture; not trusted provisioning.
     ChallengeListener(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
         thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed,
-        ChallengeServerClock=ChallengeServerClock::supplied) noexcept;
+        ChallengeClock=ChallengeClock::supplied) noexcept;
     ChallengeListener(candidate::NetworkStatusPort,PeerProvisionOwner&,candidate::ApiStatusPort,
         thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed,
-        ChallengeServerClock=ChallengeServerClock::supplied) noexcept;
+        ChallengeClock=ChallengeClock::supplied) noexcept;
     ~ChallengeListener();
     ChallengeListener(ChallengeListener const&)=delete;
     ChallengeListener& operator=(ChallengeListener const&)=delete;
@@ -75,8 +75,8 @@ class LocalIssuedExchange final {
     bool busy_{};
     void fail(std::optional<candidate::NetworkTick> client_now) noexcept;
 public:
-    LocalIssuedExchange(ChallengeClient& client,ChallengeListener& listener) noexcept:
-        listener_(listener),client_(client){}
+    LocalIssuedExchange(ChallengeClient& client,ChallengeListener& listener,ChallengeClock clock=ChallengeClock::supplied) noexcept:
+        listener_(listener),client_(client,clock){}
     ~LocalIssuedExchange();
     LocalIssuedExchange(LocalIssuedExchange const&)=delete;
     LocalIssuedExchange& operator=(LocalIssuedExchange const&)=delete;
@@ -98,9 +98,10 @@ class LocalIssuedService final {
     ChallengeListener& listener_;
     std::optional<LocalIssuedExchange> exchange_{};
     bool busy_{};
+    const ChallengeClock clock_mode_{ChallengeClock::supplied};
 public:
-    LocalIssuedService(ChallengeClient& client,ChallengeListener& listener) noexcept:
-        client_(client),listener_(listener){}
+    LocalIssuedService(ChallengeClient& client,ChallengeListener& listener,ChallengeClock clock=ChallengeClock::supplied) noexcept:
+        client_(client),listener_(listener),clock_mode_(clock){}
     LocalIssuedService(LocalIssuedService const&)=delete;
     LocalIssuedService& operator=(LocalIssuedService const&)=delete;
     [[nodiscard]] bool begin(candidate::ApiOperation,std::uint64_t mode_generation,
@@ -135,7 +136,7 @@ class LocalIssuedRuntime final {
 public:
     LocalIssuedRuntime(PeerProvisionOwner&,candidate::NetworkStatusPort,candidate::ApiStatusPort,
         thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey client_seed,
-        candidate::AuthKey server_seed,EntropyAuthorityPort={},ChallengeServerClock=ChallengeServerClock::supplied) noexcept;
+        candidate::AuthKey server_seed,EntropyAuthorityPort={},ChallengeClock=ChallengeClock::supplied) noexcept;
     LocalIssuedRuntime(LocalIssuedRuntime const&)=delete;
     LocalIssuedRuntime& operator=(LocalIssuedRuntime const&)=delete;
     [[nodiscard]] bool open(candidate::NetworkTick expiry,std::optional<candidate::NetworkTick> server_now,
@@ -168,7 +169,7 @@ public:
         candidate::ApiStatusPort status,thm::MockModes& modes,candidate::NetworkTick ttl,
         candidate::AuthKey const& client_seed,candidate::AuthKey const& server_seed,
         EntropyAuthorityPort authority={}) noexcept:
-        runtime_(issuer,network,status,modes,ttl,client_seed,server_seed,authority,ChallengeServerClock::platform){}
+        runtime_(issuer,network,status,modes,ttl,client_seed,server_seed,authority,ChallengeClock::platform){}
     PlatformIssuedRuntime(PlatformIssuedRuntime const&)=delete;
     PlatformIssuedRuntime& operator=(PlatformIssuedRuntime const&)=delete;
     // Absolute expiry is in the local signed credential's time domain.

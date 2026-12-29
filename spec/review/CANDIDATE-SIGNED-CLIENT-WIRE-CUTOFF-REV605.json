@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "revision": 605,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "1bf7ff07c8f8a7de48c1c164ea72792ba11fb9a8",
+  "input_content_tree": "90c9ce83ba9cab8fb92b3c8ff57ec1e1ddafa2ae",
+  "branch": "integration/rev605-signed-client-wire-cutoff",
+  "previous_verified": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604-VERIFIED.json",
+  "previous_verified_commit": "86d3f6c65b13414d76a4d494ef02b8e6ddfe2a61",
+  "scope": "PLATFORM_MONOTONIC_SIGNED_LOCAL_CLIENT_PRE_SEND_DEADLINE",
+  "takeover": {
+    "main_head_verified": "1bf7ff07c8f8a7de48c1c164ea72792ba11fb9a8",
+    "main_tree": "90c9ce83ba9cab8fb92b3c8ff57ec1e1ddafa2ae",
+    "prior_source_exact_ci": "6/6 workflows, 8/8 jobs, 4875/4875 each native profile; actual SDK Linux TLS 9/9 and web 12/12",
+    "record_branch_ci": "4/4 successful at exact verified record",
+    "main_promotion_ci": "Automatically triggered; separate from already verified exact source; may still be running at candidate preparation."
+  },
+  "defect": {
+    "old_path": "ChallengeTcp::begin_client used one supplied tick before descriptor qualification and ChallengeClient::begin; entropy lease and crypto could consume deadline before send_once. Platform outer-turn cutoff cannot retract bytes.",
+    "differential": "Actual native TCP and actual PlatformEntropy/getrandom with delayed but valid generation on post-read lease callback. Timely 219 B; delayed valid lease and expired deadline still sent 219 B, accepted=true. 3/4 checks, expected cutoff refusal failed. Raw-client caller supplied actual monotonic ticks; no external endpoints."
+  },
+  "design": {
+    "clock": "Generalize existing Rev604 server-only clock policy to both transport roles, retaining default supplied raw fixture semantics. PlatformIssuedRuntime threads the actual clock mode through existing LocalIssuedService/exchange; no provider, ownership, network task or new retry.",
+    "cutoff": "After descriptor qualification before client reserve/sign, and immediately after signing before new send; invalid/regressed clock closes and retires, expired clock closes and preserves the exact operation reservation consumption. Server pre-recv, pre-ingress and pre-send check maintained. Upper platform post-turn cutoff remains.",
+    "invariants": "No rollback of logical STOP, no deadline renewal, no client request replay, no external authority or hard bound on individual SDK send/close. Actual raw supplied tick semantics remain default."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/main/challenge_tcp.hpp",
+    "firmware/candidate_signed_exchange/main/challenge_tcp.cpp",
+    "firmware/candidate_signed_exchange/main/challenge_listener.hpp",
+    "firmware/candidate_signed_exchange/main/challenge_listener.cpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "requirements_scope_note": "Scoped partial timing/ownership/outcome distinction; no full safety, independent or target runtime acceptance.",
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 with strict workflow warnings; original narrowed source units, actual POSIX TCP and real getrandom, pinned libsodium 1.0.22 from Rev604 dependency build",
+    "baseline": {
+      "checks": "3/4",
+      "exit_code": 1,
+      "log_sha256": "a8289adb15ef60e02a1c8f84bd2488e2e81927be3aeef3645ec76928f83785ea",
+      "timely_wire_bytes": 219,
+      "late_wire_bytes": 219,
+      "late_lease_valid": true,
+      "late_elapsed": true,
+      "peer_eof": true
+    },
+    "fixed": {
+      "checks": "4/4",
+      "log_sha256": "57a0a388c2fae9ec71fe4abf62e7e811b3bc93233788e7ff2eef9f43dad554dc",
+      "timely_wire_bytes": 219,
+      "late_wire_bytes": 0,
+      "late_refused": true,
+      "peer_eof": true
+    },
+    "final_sanitized": {
+      "checks": "9/9 combined client and existing server",
+      "asan_ubsan": "PASS",
+      "lsan": "disabled locally; hosted default expected",
+      "log_sha256": "56e14cff24824d927f341092394b7abd1c00b6614d278697b6ba3635e72ba28e"
+    },
+    "native_full_tu_and_listener_syntax": "PASS after qualifying namespace on added fixture; initial missing namespace syntax error, no executable ran in that check",
+    "local_prepared_commit": "2c118d3c7d6c597732cc637da570e2ed8196fbc4",
+    "source_rebased_unchanged": "Code tree under firmware/candidate_signed_exchange checked identical after applying to exact verified Rev604 record",
+    "expected_native_checks_per_profile": 4879
+  },
+  "baseline": {
+    "native_checks_per_profile": 4875,
+    "selected_image_bytes": 663728,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": 12
+  },
+  "tests_planned": [
+    "Exact native ON/OFF 4879 per profile; real loopback client 219 B vs zero, existing server 218 B vs zero, existing platform completion guards",
+    "Actual SDK Linux existing runtime and web preview markers, not new SDK wire cutoff witness",
+    "ESP32-C3 isolated and selected link/image/resource evidence; compare source inventory and size",
+    "Static record checks"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "scope": "Observed real delayed but constant entropy lease, actual send and peer EOF; checked client ownership and cancel/expiry, raw and platform clock routing. No reference implementation copied or adapted; existing pinned dependency only."
+  },
+  "limitations": [
+    "Actual new cutoff test is isolated native ChallengeTcp client mode with actual platform entropy, not full target runtime or new SDK Linux fixture. Full hosted regression pending.",
+    "Missing/regressed clock not separately injected; no individual send/close wall bound, physical STOP latency, device run, external provider, independent/product/release acceptance."
+  ],
+  "next_executable_action": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev605 hosted native ON/OFF 4879/4879 per profile, both actual native signed request/response cutoff markers and existing runtime regressions. Verify actual SDK Linux TLS 9/9 and web 12/12, selected/isolated ESP32-C3 link and resource delta, plus record checks. Keep Rev604 verified until exact CI. Continue by reviewing actual local preview request admission / ownership integration without widening target lwIP or external transport authority; do not invent physical or hard SDK dispatch/cleanup latency evidence.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}
