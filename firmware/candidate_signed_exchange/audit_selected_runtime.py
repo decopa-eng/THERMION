@@ -25,10 +25,12 @@ def audit_image_identity(data, elf_sha256):
     # injection at absolute image offset 0xb0. Match the exact local ELF.
     first = image.segments[0]
     desc = first.data[:256]
-    if (first.file_offs != 24 or not 0x3c000000 <= first.addr < 0x3c800000
-            or len(desc) != 256 or desc[:4] != bytes.fromhex("3254cdab")
-            or desc[48:80].split(b"\\0", 1)[0] != b"thm_selected_runtime"):
-        raise ValueError("selected application descriptor")
+    if first.file_offs != 24 or not 0x3c000000 <= first.addr < 0x3c800000:
+        raise ValueError("selected application descriptor location")
+    if len(desc) != 256 or desc[:4] != bytes.fromhex("3254cdab"):
+        raise ValueError("selected application descriptor header")
+    if desc[48:80].split(bytes([0]), 1)[0] != b"thm_selected_runtime":
+        raise ValueError("selected application descriptor project name")
     if desc[144:176].hex() != elf_sha256:
         raise ValueError("selected image ELF identity")
     return {
@@ -56,7 +58,7 @@ def check_image_refusals(data, elf_sha256, prefix_bytes):
     cases = (
         ("selected image checksum", bad_checksum + hashlib.sha256(bad_checksum).digest(), elf_sha256),
         ("selected image validation digest", data[:-1] + bytes([data[-1] ^ 1]), elf_sha256),
-        ("selected image trailing bytes", data + b"\\x00", elf_sha256),
+        ("selected image trailing bytes", data + bytes([0]), elf_sha256),
         ("selected image ELF identity", data, wrong_elf),
     )
     for expected, candidate, identity in cases:

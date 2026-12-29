@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "revision": 564,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-15",
+    "WF-20"
+  ],
+  "input_commit": "f2d7c985f1bb70e89e91497f427a08daee5ed671",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-BOOT-STACK-DIAGNOSTIC-REV562-VERIFIED.json",
+  "supersedes_failed_candidate": "spec/review/CANDIDATE-SELECTED-IMAGE-INTEGRITY-REV563.json",
+  "failure": {
+    "tested_commit": "f2d7c985f1bb70e89e91497f427a08daee5ed671",
+    "run_id": 52482639858,
+    "job_id": 162360801487,
+    "conclusion": "failure",
+    "message": "ValueError: selected application descriptor",
+    "native_checks_per_profile": 4517,
+    "other_workflows_success": 4,
+    "partition_fit_tests": "3/3",
+    "source_finding": "Both Python byte literals contained two literal backslashes, so the project-name split did not recognize the NUL terminator and the trailing-data mutation was four bytes instead of one. This is a confirmed source defect; the exact build must prove the corrected descriptor checks."
+  },
+  "change": "Replace both ambiguous escaped literals with bytes([0]); split descriptor location, header and project-name errors for actionable diagnostics. All prior integrity checks remain mandatory. No runtime or dependency changes.",
+  "tests": "Existing exact CI target build and audit, including four actual-image refusal cases. No separate redundant Linux execution. Preserve actual Rev563 failure, do not mark verified.",
+  "limitations": [
+    "Rev564 not verified until exact CI completes. No authenticity, physical device compatibility, release or write authorization."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
