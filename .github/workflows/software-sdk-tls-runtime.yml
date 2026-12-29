@@ -37,6 +37,7 @@ on:
       - 'firmware/web_ui/include/web_response.hpp'
       - 'firmware/web_ui/assets/index.html'
       - 'firmware/web_ui/pack_asset.py'
+      - 'firmware/web_ui/asset_build.cmake'
       - 'firmware/software_candidate/components/thm_wifi/network_status_owner.cpp'
       - 'firmware/software_candidate/components/thm_wifi/wifi_setup_owner.cpp'
       - 'firmware/software_candidate/components/thm_http/http_api_wire.cpp'
@@ -163,6 +164,7 @@ on:
       - 'firmware/web_ui/include/web_response.hpp'
       - 'firmware/web_ui/assets/index.html'
       - 'firmware/web_ui/pack_asset.py'
+      - 'firmware/web_ui/asset_build.cmake'
       - 'firmware/software_candidate/components/thm_wifi/network_status_owner.cpp'
       - 'firmware/software_candidate/components/thm_wifi/wifi_setup_owner.cpp'
       - 'firmware/software_candidate/components/thm_http/http_api_wire.cpp'
@@ -272,7 +274,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware" "$RUNNER_TEMP/tls-runtime/tools/offline"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host firmware/network_mock "$RUNNER_TEMP/tls-runtime/firmware/"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/web_ui"
-          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,include,assets,pack_asset.py} "$RUNNER_TEMP/tls-runtime/firmware/web_ui/"
+          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,include,assets,pack_asset.py,asset_build.cmake} "$RUNNER_TEMP/tls-runtime/firmware/web_ui/"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components"
           cp -a firmware/target_mock/components/thm_board firmware/target_mock/components/thm_hal "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components/"
           cp tools/offline/{printer_advisory_model,bounded_json_syntax}.hpp "$RUNNER_TEMP/tls-runtime/tools/offline/"
@@ -286,8 +288,11 @@ jobs:
             git config --global --add safe.directory "$IDF_PATH"
             test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
             (cd /work/libsodium-1.0.22 && ./configure --disable-shared --enable-static --prefix=/work/sodium-install && make -j2 && make install)
-            python3 ../../web_ui/pack_asset.py --source ../../web_ui/assets/index.html --output ../../web_ui/generated/web_asset_data.hpp
+            test ! -e build/generated/thermion_web/web_asset_data.hpp
+            test ! -e ../../web_ui/generated/web_asset_data.hpp
             idf.py -B build -DIDF_TARGET=linux build
+            test -s build/generated/thermion_web/web_asset_data.hpp
+            test ! -e ../../web_ui/generated/web_asset_data.hpp
             grep -qx "CONFIG_MBEDTLS_HAVE_TIME_DATE=y" sdkconfig
             grep -qx "CONFIG_ESP_TLS_USING_MBEDTLS=y" sdkconfig
             python3 run_runtime.py build/thm_tls_linux.elf

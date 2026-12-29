@@ -1,5 +1,5 @@
 """Separate selected-runtime image evidence; no target execution or flash."""
-import hashlib,json,os,pathlib,re,shlex,subprocess,sys
+import hashlib,json,os,pathlib,re,shlex,subprocess,sys,tempfile
 from stack_evidence import stack_for_command
 from selected_image_fit import audit_image_fit
 from esptool import __version__ as esptool_version
@@ -157,9 +157,16 @@ image_refusals=check_image_refusals(binary.read_bytes(),digest(elf),
 # not just a generated header or a successful compilation.
 web=root.parent/"web_ui"
 sys.path.insert(0,str(web))
-from pack_asset import encode
+from pack_asset import encode,generate
 raw=(web/"assets/index.html").read_bytes()
 gzip=encode(raw)
+generated=build/"generated/thermion_web/web_asset_data.hpp"
+# Verify the actual build-owned header, not an unrelated stale source-tree
+# file. Recreate into a temporary directory without mutating build outputs.
+with tempfile.TemporaryDirectory() as tmp:
+    reference=pathlib.Path(tmp)/"web_asset_data.hpp"
+    generate(web/"assets/index.html",reference)
+    assert generated.read_bytes()==reference.read_bytes(),"generated web header mismatch"
 image=LoadFirmwareImage("esp32c3",binary.read_bytes())
 assert sum(segment.data.count(gzip) for segment in image.segments)==1
 assert sum(segment.data.count(gzip) for segment in image.segments
@@ -170,7 +177,9 @@ web_evidence={"scope":"STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY",
               "raw_sha256":hashlib.sha256(raw).hexdigest(),
               "gzip_sha256":hashlib.sha256(gzip).hexdigest(),
               "packer_sha256":digest(web/"pack_asset.py"),
-              "generated_header_sha256":digest(web/"generated/web_asset_data.hpp"),
+              "generated_header_sha256":digest(generated),
+              "generated_header_path":generated.relative_to(build).as_posix(),
+              "asset_build_sha256":digest(web/"asset_build.cmake"),
               "header_sha256":{p:digest(web/"include"/p) for p in ("web_asset.hpp","web_response.hpp")},
               "network_transport_admitted":False,"runtime_executed":False}
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)

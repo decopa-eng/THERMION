@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "revision": 568,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "9732cce46b6da630d0e0a0712e702b297d3e2954",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-STATIC-WEB-PREVIEW-REV567-VERIFIED.json",
+  "change": "Fix manual generated-header prerequisite and source-tree output coupling. Shared CMake dependency rule uses ESP-IDF Python, build-specific path, exact HTML/packer/rule dependencies and explicit ordering. Clean SDK jobs no longer manually generate; OFF excludes the rule. Image audit binds and compares the build-owned header and rule hash. Original asset and runtime sources unchanged.",
+  "local_graph_smoke": {
+    "scope": "STANDALONE_CMAKE_NINJA_GRAPH_WITH_TEST_DOUBLE_PACKER_AND_IDF_PROPERTY_SHIM_NOT_SDK",
+    "rule_blob": "04cde0f4bd1351f695cfaecc0983f8a0ba5d58c0",
+    "passed": 9,
+    "total": 9,
+    "scenarios": [
+      "fresh build",
+      "no source-tree output",
+      "unchanged build no generation",
+      "HTML change regenerates",
+      "missing header regenerates",
+      "separate build trees",
+      "fixture OFF excludes generation",
+      "packer dependency",
+      "rule dependency"
+    ],
+    "harness_note": "First seven completed before grep -q caused SIGPIPE in build-output pipe; corrected output capture completed the remaining two. No production code change required."
+  },
+  "tests": "Existing native ON/OFF, SDK Linux and isolated target CI; actual SDK clean generation and image/manifest audit; documentation consistency. No extra repeated native or target workflow dispatch.",
+  "limitations": [
+    "Local graph smoke is not actual ESP-IDF execution. Exact CI pending. Static preview only; actual backend, live device data and physical/release/product/independent acceptance remain open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

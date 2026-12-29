@@ -73,7 +73,7 @@ idf_component_register(SRCS "runtime.cpp"
     "${FW}/host/components/thm_config/mock_fault_journal.cpp"
     "${FW}/candidate_sodium/main/sodium_verifier.cpp"
     PRIV_INCLUDE_DIRS "${CAND}" "${SODIUM}/include"
-    "${FW}/web_ui/include" "${FW}/web_ui/generated"
+    "${FW}/web_ui/include"
     "${FW}/target_mock/components/thm_board/include"
     "${FW}/target_mock/components/thm_hal/include"
     "${FW}/network_mock/components/thm_wifi/include"
@@ -109,3 +109,5 @@ idf_component_register(SRCS "runtime.cpp"
     PRIV_REQUIRES esp-tls mbedtls nvs_flash)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)
 target_link_libraries(${COMPONENT_LIB} PRIVATE "${SODIUM}/lib/libsodium.a")
+include("${FW}/web_ui/asset_build.cmake")
+thm_attach_web_asset(${COMPONENT_LIB} "${FW}/web_ui")

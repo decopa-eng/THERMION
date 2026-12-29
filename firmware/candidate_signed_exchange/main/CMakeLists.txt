@@ -6,7 +6,7 @@ if(THERMION_SELECTED_RUNTIME)
         "${FW}/web_ui/web_asset.cpp" "${FW}/web_ui/web_response.cpp")
     set(ENTRY_INCLUDES "${FW}/target_mock/components/thm_board/include"
         "${FW}/target_mock/components/thm_hal/include"
-        "${FW}/web_ui/include" "${FW}/web_ui/generated")
+        "${FW}/web_ui/include")
 else()
     set(ENTRY_SOURCES "entry.cpp" "candidate_update_fixture.cpp" "${FW}/candidate_signed_target/main/fixture.cpp")
 endif()
@@ -92,3 +92,7 @@ idf_component_register(SRCS ${ENTRY_SOURCES} "signed_http_exchange.cpp" "owned_l
     "${FW}/candidate_sodium/main"
     PRIV_REQUIRES esp-tls lwip freertos heap esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash app_update esp_partition spi_flash efuse mbedtls espressif__libsodium)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)
+if(THERMION_SELECTED_RUNTIME)
+    include("${FW}/web_ui/asset_build.cmake")
+    thm_attach_web_asset(${COMPONENT_LIB} "${FW}/web_ui")
+endif()
