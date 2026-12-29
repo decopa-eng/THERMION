@@ -59,6 +59,7 @@
 #include <cstdlib>
 #include <barrier>
 #include <thread>
+#include <chrono>
 #include <fstream>
 using namespace thm::candidate;
 #ifdef THERMION_TEST_NVS
@@ -6895,6 +6896,84 @@ void application_printer_tests(){
         app.close();
         check(!app.printer_view().network&&!app.select_printer(wifi.port(),config,serial,profile)&&
               !app.begin_printer(id,3,1000000)&&!send(token,test.body),"closed application denies printer input");
+    }
+    // A complete provider notification can return its original valid
+    // network receipt even after the operation's absolute deadline.
+    // Cover the common submit gate directly and via the owned HTTP EOF path.
+    for(unsigned http=0;http<2;++http)for(unsigned late=0;late<2;++late){
+        constexpr NetworkTick duration=500000;
+        constexpr NetworkIdentity id{1,1};
+        NetworkStatusOwner wifi(10000000);
+        struct CompletionProbe {
+            NetworkStatusOwner* network;
+            unsigned reads{},delay_at{};
+            bool expired{};
+        } probe{&wifi};
+        NetworkStatusPort borrowed{&probe,[](void* p,std::optional<NetworkTick> tick) noexcept {
+            auto& x=*static_cast<CompletionProbe*>(p);
+            if(++x.reads==x.delay_at&&tick){
+                // Delay only the final nested notification observation.
+                // Return the original receipt, not a synthetic network loss.
+                std::this_thread::sleep_for(std::chrono::microseconds(510000));
+                const auto after=platform_monotonic_tick();
+                x.expired=after&&*after>=*tick+500000;
+            }
+            return x.network->current(tick);
+        }};
+        CandidatePrinter printer;
+        const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,10000000,0,0};
+        const auto tick=platform_monotonic_tick();if(!tick)std::abort();
+        check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&printer.select(borrowed,config)&&
+              printer.begin(id,1,5000000),"provider completion deadline fixture");
+        constexpr std::string_view body=R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
+        const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
+            "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
+        const SessionToken token{L::http,id,1,1};
+        bool delivered=false;
+        int fd=-1;
+        std::optional<TcpPair> pair;
+        const unsigned completion_reads=http?11U:9U;
+        if(http){
+            pair.emplace();fd=pair->client;pair->client=-1;
+            if(!printer.begin_http(OwnedStream(fd),token,duration))std::abort();
+            std::array<char,192> request{};std::size_t used{};
+            for(unsigned i=0;i<100;++i){
+                if(printer.step_http()!=PrinterHttpProgress::pending)std::abort();
+                if(pair->readable(pair->server)){
+                    const auto count=recv(pair->server,request.data()+used,request.size()-used,MSG_DONTWAIT);
+                    if(count>0)used+=static_cast<std::size_t>(count);
+                }
+                if(std::string_view(request.data(),used).ends_with("\r\n\r\n"))break;
+            }
+            if(!std::string_view(request.data(),used).ends_with("\r\n\r\n")||
+               send(pair->server,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||
+               shutdown(pair->server,SHUT_WR)!=0)std::abort();
+            // Drain data, then exercise the actual EOF/parse/take/notify turn.
+            for(unsigned i=0;i<100;++i){
+                if(!pair->readable(fd))std::abort();
+                char c{};
+                const auto peek=recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT);
+                if(peek==0)break;
+                if(peek<0||printer.step_http()!=PrinterHttpProgress::pending)std::abort();
+            }
+            char c{};
+            if(recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT)!=0)std::abort();
+            probe.reads=0;probe.delay_at=late?completion_reads:0;
+            delivered=printer.step_http()==PrinterHttpProgress::delivered;
+        }else{
+            probe.reads=0;probe.delay_at=late?completion_reads:0;
+            delivered=printer.submit(token,{reinterpret_cast<const std::uint8_t*>(frame.data()),frame.size()},duration);
+        }
+        check(delivered==!late&&probe.reads==completion_reads&&(!late||probe.expired)&&
+              (!http||closed_fd(fd)),
+              "completed notification must still fit the operation budget");
+        const auto report=printer.view();
+        const auto after=platform_monotonic_tick();
+        check(after&&addressed_identity(wifi.current(after),after)==id&&
+              (late?(!report.network&&!printer.begin(id,2,1000000)):
+                  (report.network==id&&report.observation.progress_permille&&
+                   report.observation.progress_permille->value==500&&report.revisions.activity==1)),
+              "late publication retires only its provider; timely publication remains available");
     }
     // Fail only the fourth borrowed-network observation (the nested
     // fragment check, after start and the outer fragment check succeeded).

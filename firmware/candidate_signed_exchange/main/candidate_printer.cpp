@@ -78,7 +78,12 @@ bool CandidatePrinter::submit_at(SessionToken token,std::span<std::uint8_t const
     // Destroy only the selected provider after its visitor returns. Do not
     // signal a missing clock through the shared borrowed network owner:
     // that could retire unrelated users of the same network status.
-    if(retire)close();
+    // The provider's start/fragment/ingest/notify callbacks all use the
+    // original receipt tick. They may consume the budget before returning.
+    // A serialized caller must never observe successful late publication.
+    if(retire||(accepted&&!platform_within_deadline(platform_monotonic_tick(),now,expiry))){
+        close();return false;
+    }
     if(accepted)last_operation_=token.operation;
     return accepted;
 }
