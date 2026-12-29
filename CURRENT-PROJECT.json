@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev592 consumed-first-start preflight, credential-resolution refusals and non-actuating isolated/selected ESP32-C3 links; compare resources with Rev591 and preserve all prior SDK Linux and record evidence. No live radio, real credentials, provider admission, flash or physical operation. Then review remaining concrete SDK/local-web lifecycle gaps.",
+    "priority": "WF-10/WF-15/INT-344-B: review only demonstrated remaining SDK/provider lifecycle gaps and exact selected integration; WF-11/WF-12 retain current provider and live HTTP backend admission barriers. Keep all physical, credential, release and external producer gates closed. Rev592 verification complete; no new workstream started in this checkpoint.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev592 consumed-first-start preflight, credential-resolution refusals and non-actuating isolated/selected ESP32-C3 links; compare resources with Rev591 and preserve all prior SDK Linux and record evidence. No live radio, real credentials, provider admission, flash or physical operation. Then review remaining concrete SDK/local-web lifecycle gaps.",
+    "next": "WF-10/WF-15/INT-344-B: review only demonstrated remaining SDK/provider lifecycle gaps and exact selected integration; WF-11/WF-12 retain current provider and live HTTP backend admission barriers. Keep all physical, credential, release and external producer gates closed. Rev592 verification complete; no new workstream started in this checkpoint.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 592,
       "candidate_receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592.json",
-      "latest_verified_revision": 591,
-      "latest_verified_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591-VERIFIED.json",
+      "latest_verified_revision": 592,
+      "latest_verified_commit": "3b73d472748b76b72d353c0e0144334cf47df206",
+      "latest_verified_receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev592 consumed-first-start preflight, credential-resolution refusals and non-actuating isolated/selected ESP32-C3 links; compare resources with Rev591 and preserve all prior SDK Linux and record evidence. No live radio, real credentials, provider admission, flash or physical operation. Then review remaining concrete SDK/local-web lifecycle gaps.",
+      "next_executable_action": "WF-10/WF-15/INT-344-B: review only demonstrated remaining SDK/provider lifecycle gaps and exact selected integration; WF-11/WF-12 retain current provider and live HTTP backend admission barriers. Keep all physical, credential, release and external producer gates closed. Rev592 verification complete; no new workstream started in this checkpoint.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4637,
+        "native_checks_per_profile": 4649,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 591,
-        "sdk_linux_evidence_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
+        "sdk_linux_evidence_revision": 592,
+        "sdk_linux_evidence_commit": "3b73d472748b76b72d353c0e0144334cf47df206",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "3b73d472748b76b72d353c0e0144334cf47df206",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85481,19 +85481,19 @@
       },
       "candidate_input_commit": "22513556d2bfdd6eee5d32995c76bf539f770dd2",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 592,
         "receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 591,
-          "commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
-          "receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591-VERIFIED.json",
+          "revision": 592,
+          "commit": "3b73d472748b76b72d353c0e0144334cf47df206",
+          "receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592-VERIFIED.json",
           "image_bytes": 662384,
-          "image_sha256": "4b95a9e93b458cbb1ac04c15ba41a6ccfb04c3502789c065114832e275a883b1",
-          "elf_bytes": 13988020,
-          "elf_sha256": "2639c269ceca1b565d468df3d687073550ed08dadce10d803415246d195d3715",
+          "image_sha256": "18e46ceba8ac927aba0f62e916633e486ed44e29ef877f25ffb09c41535053db",
+          "elf_bytes": 13988512,
+          "elf_sha256": "01ba49fb815b51b899c637c1062e27aadcb8cfa81ba16d0be1fec0b92220a2d9",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16343,
+            "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "e9687f1156dea99cdb309d16eef80ae107994a8ee4c14181023c78dd9518b97b"
+            "sha256": "f20f5ab040831c340b0f0c47110b048f947c59671ace2d7ffddb42384e121552"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85668,10 +85668,15 @@
         "sdk_marker": "THERMION_SDK_SELECTED_REPORT_SCOPE PASS"
       },
       "station_trial_preflight": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 592,
-        "receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592.json",
-        "scope": "ATTACHED_CONSUMED_FIRST_START_BEFORE_LOCAL_CREDENTIAL_RESOLUTION"
+        "receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592-VERIFIED.json",
+        "scope": "ATTACHED_CONSUMED_FIRST_START_BEFORE_LOCAL_CREDENTIAL_RESOLUTION",
+        "tested_commit": "3b73d472748b76b72d353c0e0144334cf47df206",
+        "native_new_checks_per_profile": 12,
+        "native_dispositions": 6,
+        "sdk_adapter": "TARGET_LINK_ONLY",
+        "actual_sdk_registry_detach_executed": false
       }
     },
     "historical_integration_through_rev360": {
