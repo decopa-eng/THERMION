@@ -179,7 +179,7 @@ web_evidence={"scope":"STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY",
               "packer_sha256":digest(web/"pack_asset.py"),
               "generated_header_sha256":digest(generated),
               "generated_header_path":generated.relative_to(build).as_posix(),
-              "asset_build_sha256":digest(web/"asset_build.cmake"),
+              "asset_build_sha256":digest(root/"main/asset_build.cmake"),
               "header_sha256":{p:digest(web/"include"/p) for p in ("web_asset.hpp","web_response.hpp")},
               "network_transport_admitted":False,"runtime_executed":False}
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)

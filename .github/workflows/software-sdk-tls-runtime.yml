@@ -37,7 +37,7 @@ on:
       - 'firmware/web_ui/include/web_response.hpp'
       - 'firmware/web_ui/assets/index.html'
       - 'firmware/web_ui/pack_asset.py'
-      - 'firmware/web_ui/asset_build.cmake'
+      - 'firmware/candidate_signed_exchange/main/asset_build.cmake'
       - 'firmware/software_candidate/components/thm_wifi/network_status_owner.cpp'
       - 'firmware/software_candidate/components/thm_wifi/wifi_setup_owner.cpp'
       - 'firmware/software_candidate/components/thm_http/http_api_wire.cpp'
@@ -164,7 +164,7 @@ on:
       - 'firmware/web_ui/include/web_response.hpp'
       - 'firmware/web_ui/assets/index.html'
       - 'firmware/web_ui/pack_asset.py'
-      - 'firmware/web_ui/asset_build.cmake'
+      - 'firmware/candidate_signed_exchange/main/asset_build.cmake'
       - 'firmware/software_candidate/components/thm_wifi/network_status_owner.cpp'
       - 'firmware/software_candidate/components/thm_wifi/wifi_setup_owner.cpp'
       - 'firmware/software_candidate/components/thm_http/http_api_wire.cpp'
@@ -274,7 +274,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware" "$RUNNER_TEMP/tls-runtime/tools/offline"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host firmware/network_mock "$RUNNER_TEMP/tls-runtime/firmware/"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/web_ui"
-          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,include,assets,pack_asset.py,asset_build.cmake} "$RUNNER_TEMP/tls-runtime/firmware/web_ui/"
+          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,include,assets,pack_asset.py} "$RUNNER_TEMP/tls-runtime/firmware/web_ui/"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components"
           cp -a firmware/target_mock/components/thm_board firmware/target_mock/components/thm_hal "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components/"
           cp tools/offline/{printer_advisory_model,bounded_json_syntax}.hpp "$RUNNER_TEMP/tls-runtime/tools/offline/"

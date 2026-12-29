@@ -109,5 +109,5 @@ idf_component_register(SRCS "runtime.cpp"
     PRIV_REQUIRES esp-tls mbedtls nvs_flash)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)
 target_link_libraries(${COMPONENT_LIB} PRIVATE "${SODIUM}/lib/libsodium.a")
-include("${FW}/web_ui/asset_build.cmake")
+include("${CAND}/asset_build.cmake")
 thm_attach_web_asset(${COMPONENT_LIB} "${FW}/web_ui")

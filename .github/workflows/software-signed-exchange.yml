@@ -9,7 +9,6 @@ on:
       - 'firmware/web_ui/include/web_response.hpp'
       - 'firmware/web_ui/assets/index.html'
       - 'firmware/web_ui/pack_asset.py'
-      - 'firmware/web_ui/asset_build.cmake'
       - 'firmware/candidate_signed_exchange/**'
       - 'firmware/update_mock/inspect_partition_table.py'
       - 'firmware/sdk_wifi_probe/sdk_wifi_boot_preparation.*'
@@ -46,7 +45,6 @@ on:
       - 'firmware/web_ui/include/web_response.hpp'
       - 'firmware/web_ui/assets/index.html'
       - 'firmware/web_ui/pack_asset.py'
-      - 'firmware/web_ui/asset_build.cmake'
       - 'firmware/candidate_signed_exchange/**'
       - 'firmware/update_mock/inspect_partition_table.py'
       - 'firmware/sdk_wifi_probe/sdk_wifi_boot_preparation.*'
@@ -145,7 +143,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host "$RUNNER_TEMP/sodium-target/firmware/"
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware/web_ui"
-          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,include,assets,pack_asset.py,asset_build.cmake} "$RUNNER_TEMP/sodium-target/firmware/web_ui/"
+          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,include,assets,pack_asset.py} "$RUNNER_TEMP/sodium-target/firmware/web_ui/"
           # Reuse the previously qualified read-only partition inspector.
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware/update_mock"
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware/target_mock/components"

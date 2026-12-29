@@ -93,6 +93,6 @@ idf_component_register(SRCS ${ENTRY_SOURCES} "signed_http_exchange.cpp" "owned_l
     PRIV_REQUIRES esp-tls lwip freertos heap esp_hw_support esp_timer esp_event esp_netif esp_wifi nvs_flash app_update esp_partition spi_flash efuse mbedtls espressif__libsodium)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror -fstack-usage)
 if(THERMION_SELECTED_RUNTIME)
-    include("${FW}/web_ui/asset_build.cmake")
+    include("${CMAKE_CURRENT_LIST_DIR}/asset_build.cmake")
     thm_attach_web_asset(${COMPONENT_LIB} "${FW}/web_ui")
 endif()
