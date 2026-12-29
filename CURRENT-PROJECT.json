@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev579 rollback with automatic applicable CI, including native ON/OFF, SDK Linux, selected target and combined/mock symbol and resource guards. Require restoration of Rev576 source blobs and resource bounds; do not weaken guards. Then prioritize qualified non-actuating integration over speculative raw HTTP parsing. No external listener, physical operation, flash, upload or release.",
+    "priority": "Continue INT-344-B scoped non-actuating selected runtime integration; prioritize concrete existing provider/lifecycle gaps and measured resource benefit, not speculative raw HTTP parsing. Preserve typed static preview and existing guards. No external listener, physical operation, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85379,29 +85379,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev579 rollback with automatic applicable CI, including native ON/OFF, SDK Linux, selected target and combined/mock symbol and resource guards. Require restoration of Rev576 source blobs and resource bounds; do not weaken guards. Then prioritize qualified non-actuating integration over speculative raw HTTP parsing. No external listener, physical operation, flash, upload or release.",
+    "next": "Continue INT-344-B scoped non-actuating selected runtime integration; prioritize concrete existing provider/lifecycle gaps and measured resource benefit, not speculative raw HTTP parsing. Preserve typed static preview and existing guards. No external listener, physical operation, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 579,
       "candidate_receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-ROLLBACK-REV579.json",
-      "latest_verified_revision": 576,
-      "latest_verified_commit": "6fe314c20ddb0f213a9426eacfc4bcc86b3882ab",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-DISPOSITION-REV576-VERIFIED.json",
+      "latest_verified_revision": 579,
+      "latest_verified_commit": "4031a039a1349092b02b056e24aeaf561686cfa7",
+      "latest_verified_receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-ROLLBACK-REV579-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev579 rollback with automatic applicable CI, including native ON/OFF, SDK Linux, selected target and combined/mock symbol and resource guards. Require restoration of Rev576 source blobs and resource bounds; do not weaken guards. Then prioritize qualified non-actuating integration over speculative raw HTTP parsing. No external listener, physical operation, flash, upload or release.",
+      "next_executable_action": "Continue INT-344-B scoped non-actuating selected runtime integration; prioritize concrete existing provider/lifecycle gaps and measured resource benefit, not speculative raw HTTP parsing. Preserve typed static preview and existing guards. No external listener, physical operation, flash, upload or release.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 12,
         "native_checks_per_profile": 4565,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 576,
-        "sdk_linux_evidence_commit": "6fe314c20ddb0f213a9426eacfc4bcc86b3882ab",
+        "sdk_linux_evidence_revision": 579,
+        "sdk_linux_evidence_commit": "4031a039a1349092b02b056e24aeaf561686cfa7",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85414,7 +85414,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-DISPOSITION-REV576-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-ROLLBACK-REV579-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85465,8 +85465,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "4031a039a1349092b02b056e24aeaf561686cfa7",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,19 +85477,19 @@
       },
       "candidate_input_commit": "06b4922314235b7dc033c20c1681e22820a7d53e",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 579,
         "receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-ROLLBACK-REV579.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 576,
-          "commit": "6fe314c20ddb0f213a9426eacfc4bcc86b3882ab",
-          "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-DISPOSITION-REV576-VERIFIED.json",
+          "revision": 579,
+          "commit": "4031a039a1349092b02b056e24aeaf561686cfa7",
+          "receipt": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-ROLLBACK-REV579-VERIFIED.json",
           "image_bytes": 661616,
-          "image_sha256": "3fe030616676df6a4a93064f8ec7074ed2bdf525b5eebb964f63784f016650b4",
+          "image_sha256": "c7e47a81dbc16f957c3e8f7c4ba84ac6cc90a68742428b1c8ea6f3b139b98823",
           "elf_bytes": 13982100,
-          "elf_sha256": "3b32ecd837bbd26f2cce6296c65a6b267359618e7a61b6f414d913e2f0176447",
+          "elf_sha256": "0acfb768dd8ca4af90d833a340e5e8b0fc43794a1a1a6759da37acab8095422f",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85516,9 +85516,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16343,
+            "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "824e316b7906babea1dc65286116ba18e3915651717a3e1843afe7276cce26e8"
+            "sha256": "701ed8217ce68a7c37a851779a5017df72182ec670d195d2c0f9f44a06861b53"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85604,7 +85604,7 @@
             "physical_acceptance": false
           }
         },
-        "generated_partition_fit": "VERIFIED_REV576_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV579_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
@@ -85614,15 +85614,15 @@
         "thermal_startup_stack": "VERIFIED_REV570_COMPILER_FRAMES_ONLY",
         "reset_reason_report": "VERIFIED_REV570_LINK_ONLY",
         "main_task_stack_report": "VERIFIED_REV570_LINK_ONLY",
-        "image_identity": "VERIFIED_REV576_BUILD_ONLY",
-        "quarantine_manifest": "VERIFIED_REV576_BUILD_ONLY",
+        "image_identity": "VERIFIED_REV579_BUILD_ONLY",
+        "quarantine_manifest": "VERIFIED_REV579_BUILD_ONLY",
         "notification_validation": "NATIVE_AND_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
         "static_web_preview": "NATIVE_AND_SDK_LINUX_VERIFIED_EXACT_DROM_ASSET_TARGET_LINK_ONLY",
         "asset_build": "RELOCATED_RULE_ACTUAL_SDK_LINUX_AND_ESP32C3_GENERATION_VERIFIED",
         "construction_stack": "VERIFIED_REV570_GCC_PER_FUNCTION_FRAMES_ONLY",
         "owner_advance_stack": "VERIFIED_REV572_GCC_PER_FUNCTION_FRAMES_AND_SDK_LINUX_ADAPTER",
         "dispatch_provider_stack": "VERIFIED_REV573_GCC_PER_FUNCTION_FRAMES_AND_SDK_LINUX",
-        "steady_state_handler": "VERIFIED_REV576_NATIVE_SDK_LINUX_AND_TARGET_LINK"
+        "steady_state_handler": "VERIFIED_REV579_NATIVE_SDK_LINUX_AND_TARGET_LINK"
       }
     },
     "historical_integration_through_rev360": {
