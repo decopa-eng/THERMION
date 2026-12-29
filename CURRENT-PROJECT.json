@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev591 native and SDK concrete selected-report scope regressions, both target links and record checks; compare resources with Rev590. Only then proceed to the next documented concrete selected/local web or SDK lifecycle gap. Keep external web backend and all physical/credential/release gates closed.",
+    "priority": "WF-10/WF-15/INT-344-B: correct concrete SdkStationTrialWitness::prepare preflight (station_trial_driver.cpp) against attached and consumed first-start evidence rather than registered handle alone. Failed detach can retain a non-null registered handle while attached is false; current prepare may admit credential resolution before arm_trial refuses. Review exact lifecycle contracts and relevant native refusal plus target-link evidence; no real radio, credentials, device operation or external admission. WF-12 live HTTP backend remains blocked on actual closure/drain, context origin, bounded I/O and admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev591 native and SDK concrete selected-report scope regressions, both target links and record checks; compare resources with Rev590. Only then proceed to the next documented concrete selected/local web or SDK lifecycle gap. Keep external web backend and all physical/credential/release gates closed.",
+    "next": "WF-10/WF-15/INT-344-B: correct concrete SdkStationTrialWitness::prepare preflight (station_trial_driver.cpp) against attached and consumed first-start evidence rather than registered handle alone. Failed detach can retain a non-null registered handle while attached is false; current prepare may admit credential resolution before arm_trial refuses. Review exact lifecycle contracts and relevant native refusal plus target-link evidence; no real radio, credentials, device operation or external admission. WF-12 live HTTP backend remains blocked on actual closure/drain, context origin, bounded I/O and admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 591,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591.json",
-      "latest_verified_revision": 590,
-      "latest_verified_commit": "43f8032b372066b2409ac410c9850010a93721c4",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PERIODIC-COMPLETION-REFUSAL-REV590-VERIFIED.json",
+      "latest_verified_revision": 591,
+      "latest_verified_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev591 native and SDK concrete selected-report scope regressions, both target links and record checks; compare resources with Rev590. Only then proceed to the next documented concrete selected/local web or SDK lifecycle gap. Keep external web backend and all physical/credential/release gates closed.",
+      "next_executable_action": "WF-10/WF-15/INT-344-B: correct concrete SdkStationTrialWitness::prepare preflight (station_trial_driver.cpp) against attached and consumed first-start evidence rather than registered handle alone. Failed detach can retain a non-null registered handle while attached is false; current prepare may admit credential resolution before arm_trial refuses. Review exact lifecycle contracts and relevant native refusal plus target-link evidence; no real radio, credentials, device operation or external admission. WF-12 live HTTP backend remains blocked on actual closure/drain, context origin, bounded I/O and admission.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4635,
+        "native_checks_per_profile": 4637,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 590,
-        "sdk_linux_evidence_commit": "43f8032b372066b2409ac410c9850010a93721c4",
+        "sdk_linux_evidence_revision": 591,
+        "sdk_linux_evidence_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PERIODIC-COMPLETION-REFUSAL-REV590-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85481,19 +85481,19 @@
       },
       "candidate_input_commit": "2c71fe8500994369de2986f55fc1f45df6518016",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 591,
         "receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 590,
-          "commit": "43f8032b372066b2409ac410c9850010a93721c4",
-          "receipt": "spec/review/CANDIDATE-PERIODIC-COMPLETION-REFUSAL-REV590-VERIFIED.json",
-          "image_bytes": 662416,
-          "image_sha256": "85e3b2859aea34fa8270ee318741f7ab163203406efd9e61412e7380f49de481",
-          "elf_bytes": 13988256,
-          "elf_sha256": "d6f334dbf6cee249107ed278cc625213867f5e185bcb80721fcd1aae713056d4",
+          "revision": 591,
+          "commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
+          "receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591-VERIFIED.json",
+          "image_bytes": 662384,
+          "image_sha256": "4b95a9e93b458cbb1ac04c15ba41a6ccfb04c3502789c065114832e275a883b1",
+          "elf_bytes": 13988020,
+          "elf_sha256": "2639c269ceca1b565d468df3d687073550ed08dadce10d803415246d195d3715",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,19 +85510,19 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 662416,
+            "image_bytes": 662384,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 386160,
+            "remaining_app_bytes": 386192,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16344,
+            "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "87092bbe30b0cc9b532ba03fb21764b101aedcabf6af0de6c0cc0f6ce1f3672d"
+            "sha256": "e9687f1156dea99cdb309d16eef80ae107994a8ee4c14181023c78dd9518b97b"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85659,10 +85659,13 @@
         "cases": "2/2"
       },
       "selected_report_scope": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 591,
-        "receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591.json",
-        "scope": "CONCRETE_LOCAL_STDIO_ONLY_NO_HTTP_TRANSPORT"
+        "receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591-VERIFIED.json",
+        "scope": "CONCRETE_LOCAL_STDIO_ONLY_NO_HTTP_TRANSPORT",
+        "tested_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
+        "native_new_checks_per_profile": 2,
+        "sdk_marker": "THERMION_SDK_SELECTED_REPORT_SCOPE PASS"
       }
     },
     "historical_integration_through_rev360": {
