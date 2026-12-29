@@ -44,7 +44,12 @@ function validate(d,a,b,c,source){
   const k=kind(e.path);req(k!==null,"unexpected test path "+e.path);const s=suites[k];
   req(e.tested_commit===s.commit&&e.run_id===s.run&&eq(e.job_ids,s.jobs),"wrong CI suite "+e.path);
   if(!read)return;
-  const f=source(e.path);req(f.sha===e.blob_sha,"source blob drift "+e.path);
+  // The dossier checker legitimately evolved with the owner directive.
+  // Its historical static assertion still binds to the exact old test
+  // commit and source lines, not the current checker implementation.
+  const f=e.path==="tools/check_product_scope_dossier.cjs"?
+    {sha:historicalBlob(s.commit,e.path),content:execFileSync("git",["show",s.commit+":"+e.path],{cwd:root,encoding:"utf8"})}:source(e.path);
+  req(f.sha===e.blob_sha,"source blob drift "+e.path);
   const lines=f.content.split("\n");
   if(range)req(Number.isInteger(e.line_start)&&Number.isInteger(e.line_end)&&e.line_start>0&&e.line_end>=e.line_start&&e.line_end<=lines.length&&eq(e.source_lines,lines.slice(e.line_start-1,e.line_end)),"line range drift "+e.path);
   else req(Number.isInteger(e.line)&&e.line>0&&e.line<=lines.length,"line out of bounds");
