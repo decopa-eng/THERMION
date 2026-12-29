@@ -5499,7 +5499,7 @@ void application_wifi_setup_tests(){
     {
         // Exercise the actual shared startup, local request and presentation boundaries.
         using B=SelectedBootStatus;
-        for(unsigned fault=0;fault<8;++fault){
+        for(unsigned fault=0;fault<9;++fault){
             SelectedRuntimeRoot selected;
             NetworkOwnerLoop loop(selected,1000,5000);
             std::uint32_t bits=0;unsigned posts=0,turns=0,reports=0;
@@ -5522,12 +5522,15 @@ void application_wifi_setup_tests(){
                 auto event=loop.dispatch_notifications(pending);
                 if(fault==6&&turns==3&&event.display)
                     event.display->wifi=WifiConnectionState::admitted;
+                // Invalidate the thermal witness after the display result
+                // was produced, while logical STOP and owner remain valid.
+                if(fault==8&&turns==3)(void)selected.local_stop();
                 return event;
             },present);
             constexpr std::array expected{B::ready,B::stop_post_failed,B::stop_not_observed,
                 B::display_post_failed,B::initial_turn_invalid,B::presentation_invalid,
-                B::presentation_invalid,B::presentation_sink_failed};
-            constexpr std::array<unsigned,8> counts{3,0,1,1,2,3,3,3};
+                B::presentation_invalid,B::presentation_sink_failed,B::thermal_denial_invalid};
+            constexpr std::array<unsigned,9> counts{3,0,1,1,2,3,3,3,3};
             check(status==expected[fault]&&turns==counts[fault]&&selected.inhibited()&&
                   reports==((fault==0||fault==7)?1U:0U),
                   "selected startup bounded and fails closed at each boundary");

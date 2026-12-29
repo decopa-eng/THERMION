@@ -186,6 +186,10 @@ template<class Post,class Next,class Present>
     }
     {
         const auto event=next();
+        // A subsequent STOP can invalidate the evaluated denial without
+        // making an otherwise empty display event invalid. Recheck the
+        // startup-only witness at the last boundary before publication.
+        if(!root.thermal_denial_observed())return refuse(B::thermal_denial_invalid);
         switch(selected_runtime_present(root,event,present)){
         case SelectedPresentationStatus::presented:break;
         case SelectedPresentationStatus::invalid_event:return refuse(B::presentation_invalid);

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "revision": 559,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-13",
+    "WF-15",
+    "WF-19"
+  ],
+  "input_commit": "7cb0b77343a3e4f796685bf732dabfe50e40ad91",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-THERMAL-STACK-REV558-VERIFIED.json",
+  "change": "Use a single serialized mode snapshot in observe_safety and refresh; reuse the captured mode generation in the private thermal identity construction without changing the gate's independent current context read. No public contract changes or persistent workspace. Recheck actual evaluated thermal denial immediately before the first startup presentation: a STOP after the display result was captured clears the thermal witness and must refuse startup, retire owner, and suppress the report. Ordinary later STOP/display behavior unchanged.",
+  "tests": "Extend existing native startup boundary matrix with one real logical STOP after display dispatch; require thermal_denial_invalid, no sink call, and closed owner. Existing native ON/OFF, SDK Linux selected startup/thermal denial, selected and isolated ESP32-C3 link, existing named stack evidence, and documentation checks. Runtime inputs changed: no SDK Linux carry. Compare exact named frames, sections and image with Rev558; no stack saving asserted before measurements.",
+  "limitations": [
+    "Source-level elimination of redundant mode reads is not a measured stack or CPU saving. Thermal witness invalidation test is a serialized callback mutation, not physical STOP evidence. No new provider, task, periodic operation, configuration, physical or product admission."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

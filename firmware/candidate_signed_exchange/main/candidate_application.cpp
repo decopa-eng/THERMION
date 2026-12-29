@@ -25,7 +25,7 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
     }},{this,[](void const* p) noexcept -> std::optional<thm::MockGateContext>{
         auto const& self=*static_cast<CandidateApplication const*>(p);
         if(!self.cycle_tick_)return {};
-        return thm::MockGateContext{self.identity(),self.cycle_tick_,self.decision_,thm::MockEvidence::unknown};
+        return thm::MockGateContext{self.identity(self.modes_.view().generation),self.cycle_tick_,self.decision_,thm::MockEvidence::unknown};
     }}),regulation_({numeric,config.sensor,config.generation}),
     heater_({config.generation,config.sensor.epoch}),fan_({config.generation,config.sensor.epoch}),
     diagnostics_({this,[](void const* p) noexcept {
@@ -46,16 +46,16 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig config,
 #endif
 {}
 CandidateApplication::~CandidateApplication(){close();}
-thm::MockGateIdentity CandidateApplication::identity() const noexcept {
-    const auto generation=modes_.view().generation;
+thm::MockGateIdentity CandidateApplication::identity(std::uint64_t generation) const noexcept {
     return {config_,generation,epoch_,generation};
 }
 void CandidateApplication::observe_safety(std::optional<thm::Tick> now) noexcept {
     cycle_tick_=now;
     // This application deliberately has no physical source or qualified
     // protection evidence. No caller can substitute a ready mode port.
+    const auto mode=modes_.view();
     decision_=safety_.evaluate({now,sensor_.snapshot(now),config_,
-        modes_.view().generation,modes_.view().stop_asserted(),
+        mode.generation,mode.stop_asserted(),
         thm::MockEvidence::unknown,thm::MockEvidence::unknown,thm::MockEvidence::unknown,
         thm::MockEvidence::unknown,thm::MockEvidence::unknown,thm::MockEvidence::unknown});
 }
@@ -63,7 +63,8 @@ bool CandidateApplication::refresh() noexcept {
     const auto now=platform_monotonic_tick();
     observe_safety(now);
     const bool captured=status_.capture({now,config_,false,!decision_.inhibited()});
-    if(!captured||!now||!modes_.view().stop_asserted()||modes_.view().ready){
+    const auto mode=modes_.view();
+    if(!captured||!now||!mode.stop_asserted()||mode.ready){
         stop_raw();return false;
     }
     if(!evaluate_thermal_denial(now)){stop_raw();return false;}
@@ -77,7 +78,7 @@ bool CandidateApplication::evaluate_thermal_denial(std::optional<thm::Tick> now)
     thermal_.gate=gate_.observe();
     thermal_.regulation=regulation_.evaluate({now,config_,mode,sensor_.control_snapshot(now),
         0,false,thermal_.gate});
-    const thm::ThermalMockContext context{now,now,identity(),mode,decision_,thermal_.gate,
+    const thm::ThermalMockContext context{now,now,identity(mode.generation),mode,decision_,thermal_.gate,
         thm::MockEvidence::unknown,thm::MockEvidence::unknown};
     thermal_.heater=heater_.evaluate(context);
     thermal_.fan=fan_.evaluate(context,{},now);

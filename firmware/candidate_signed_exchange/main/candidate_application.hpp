@@ -207,7 +207,7 @@ class CandidateApplication final {
     [[nodiscard]] candidate::WifiSetupResult stored_wifi_raw(std::uint64_t,
         std::optional<candidate::WifiProfileRecord>,candidate::NetworkTick,bool) noexcept;
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
-    [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
+    [[nodiscard]] thm::MockGateIdentity identity(std::uint64_t generation) const noexcept;
     bool busy_{},closed_{};
     // Same denial-chain implementation for normal mock refresh and the
     // selected unconfigured startup. Only the selected composition may
