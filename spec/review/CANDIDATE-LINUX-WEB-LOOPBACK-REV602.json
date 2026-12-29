@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "revision": 602,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15",
+    "WF-13"
+  ],
+  "input_commit": "f1bfd1de39b23de44a4dca34c9b9dd04607c0a17",
+  "input_content_tree": "75bfda6cb3b809421d0082f98d56460983bc3f14",
+  "branch": "integration/rev602-linux-web-loopback",
+  "previous_verified": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json",
+  "previous_verified_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
+  "date_utc": "2026-12-29T21:34:39Z",
+  "scope": "SELECTED_STATIC_PREVIEW_ISOLATED_SDK_LINUX_OWNED_TCP_LOOPBACK_RESPONSE",
+  "defect": "Selected runtime previously planned static preview metadata but never executed response transport. Existing HTTPD backend remains unqualified due generation origin, deferred close/drain and nonblocking bounds. A bounded software-only POSIX loopback response owner can exercise the existing contracts without claiming that HTTPD or target network is admitted.",
+  "design": "SDK Linux-only one-shot owner consumes an exclusively owned connected IPv4 TCP loopback descriptor, checks both endpoints and TCP protocol, binds immutable nonzero trusted connection/request generations, admits only already-classified successful static GET/HEAD plan, uses existing WebPreviewProvider, WebPreviewTransport, WebPreviewLifecycle and wire encoder. Fresh selected-root approval and real monotonic samples before/after I/O and around admission callback; ordered subtraction enforces original lifetime and idle budgets, progress only after post-send guard. MSG_DONTWAIT|MSG_NOSIGNAL one shot; EAGAIN/EWOULDBLOCK only definite zero-byte backpressure, partial/uncertain header terminal; one checked close after invalidating owner fd, no asynchronous work, reused-fd lookup or retry. Separate execution mode preserves selected boot and target scope. Require named stack report for CandidatePrinter::view in necessary target audit.",
+  "changes": [
+    ".github/workflows/software-sdk-tls-runtime.yml",
+    "firmware/candidate_signed_exchange/audit_link.py",
+    "firmware/candidate_signed_exchange/tls_linux/main/CMakeLists.txt",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "firmware/web_ui/SDK-HTTP-PROVIDER-MAPPING.md"
+  ],
+  "requirements": [
+    "THM-NR-12-02",
+    "THM-NR-12-03"
+  ],
+  "prior_main_ci": {
+    "commit": "f1bfd1de39b23de44a4dca34c9b9dd04607c0a17",
+    "branch": "main",
+    "run_ids": [
+      52616132924,
+      52616132890,
+      52616132867,
+      52616132949,
+      52616132897,
+      52616132893
+    ],
+    "all_success": true,
+    "first_attempt": true,
+    "total": 6,
+    "record_branch_runs_excluded": [
+      52616004235,
+      52616004101,
+      52616004187,
+      52616004130
+    ]
+  },
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 host, workflow warning/error flags; real POSIX loopback; no SDK or target claim",
+    "scope": "New adapter, checks and five reused web units compiled; unchanged Rev600 native objects and Rev601 printer object reused; existing native test harness NVS doubles linked with narrowed main, no real NVS use. Wno-unused-function only temporary harness.",
+    "initial_link_error": {
+      "reason": "Narrow initial test main lacked existing native NVS test symbol definitions; no executable ran. Corrected by reusing native harness definitions.",
+      "exit_code": 1,
+      "log_sha256": "ecf2f98a46626363509721e13fc38fa324085a35d43f8b57b6c04b1cc32a7dde"
+    },
+    "first_fixed": "9/9",
+    "final_checks": "9/9",
+    "exit_code": 0,
+    "log_sha256": "04e679cd124c4d2cf23188248d23e2f084302d323a6c2352e7e17d52d73de1c2",
+    "stack_parser_tests": "8/8",
+    "python_syntax": "PASS",
+    "cases": [
+      "GET exact fixed header, gzip body, peer EOF, foreign actions ignored, descriptor reuse and destruction untouched",
+      "HEAD exact representation length, no body, EOF, foreign and reused descriptor refusal",
+      "initial admission refusal sends zero bytes and closes",
+      "AF_UNIX non-TCP rejection before approval and zero bytes",
+      "actual idle expiry before first send",
+      "actual late post-send approval cutoff: header may reach peer, no successful publication credit",
+      "post-send approval denial: header may reach peer, no credit",
+      "destructor after header closes and EOF",
+      "actual selected root retirement after header prevents body, EOF"
+    ],
+    "expected_native_checks_per_profile": 4870
+  },
+  "baseline": {
+    "source_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
+    "selected_image_bytes": 663536,
+    "selected_static_dram_bytes": 23756,
+    "selected_app_headroom_bytes": 385040,
+    "isolated_view_frame_top_five_cutoff_bytes": 224,
+    "application_object_bytes": 7592
+  },
+  "tests_planned": [
+    "Exact hosted SDK Linux dedicated THERMION_SDK_WEB_LOOPBACK 9/9 PASS plus existing 9/9 TLS and selected boot regressions.",
+    "Exact required native ON/OFF 4870/profile (no native test denominator change), isolated/selected ESP32-C3 link and named view frame; no new target code or external network admission.",
+    "Documentation, neutral specification, development workflow and review preparation consistency."
+  ],
+  "limitations": [
+    "Already-classified synthetic trusted local request/approval; no server request parser, HTTPD provider, authenticated external peer, radio or product admission. Sole ownership/no descriptor aliases and serialized non-reentrant callbacks are required.",
+    "Real peer EOF and exact local wire bytes witnessed in tests; checked local descriptor close alone not peer delivery. No forced partial positive write, actual EAGAIN injection or close-failure injection. Prior conservative mappings retained.",
+    "No physical target runtime, actual device heap/CPU/stack high-water, or independent acceptance."
+  ],
+  "review": "Owner-authorized original THERMION development; repository source-exposed; technical self-review only. No external firmware implementation or USB Flasher change.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

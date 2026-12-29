@@ -33,6 +33,12 @@ on:
       - 'firmware/candidate_signed_target/main/sodium_signature_grant.cpp'
       - 'firmware/web_ui/web_asset.cpp'
       - 'firmware/web_ui/web_response.cpp'
+      - 'firmware/web_ui/web_wire.cpp'
+      - 'firmware/web_ui/web_transfer.cpp'
+      - 'firmware/web_ui/web_lifecycle.cpp'
+      - 'firmware/web_ui/web_provider.cpp'
+      - 'firmware/web_ui/web_transport.cpp'
+      - 'firmware/web_ui/include/web_*.hpp'
       - 'firmware/web_ui/include/web_asset.hpp'
       - 'firmware/web_ui/include/web_response.hpp'
       - 'firmware/web_ui/assets/index.html'
@@ -160,6 +166,12 @@ on:
       - 'firmware/candidate_signed_target/main/sodium_signature_grant.cpp'
       - 'firmware/web_ui/web_asset.cpp'
       - 'firmware/web_ui/web_response.cpp'
+      - 'firmware/web_ui/web_wire.cpp'
+      - 'firmware/web_ui/web_transfer.cpp'
+      - 'firmware/web_ui/web_lifecycle.cpp'
+      - 'firmware/web_ui/web_provider.cpp'
+      - 'firmware/web_ui/web_transport.cpp'
+      - 'firmware/web_ui/include/web_*.hpp'
       - 'firmware/web_ui/include/web_asset.hpp'
       - 'firmware/web_ui/include/web_response.hpp'
       - 'firmware/web_ui/assets/index.html'
@@ -274,7 +286,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware" "$RUNNER_TEMP/tls-runtime/tools/offline"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host firmware/network_mock "$RUNNER_TEMP/tls-runtime/firmware/"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/web_ui"
-          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,include,assets,pack_asset.py} "$RUNNER_TEMP/tls-runtime/firmware/web_ui/"
+          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,web_wire.cpp,web_transfer.cpp,web_lifecycle.cpp,web_provider.cpp,web_transport.cpp,include,assets,pack_asset.py} "$RUNNER_TEMP/tls-runtime/firmware/web_ui/"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components"
           cp -a firmware/target_mock/components/thm_board firmware/target_mock/components/thm_hal "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components/"
           cp tools/offline/{printer_advisory_model,bounded_json_syntax}.hpp "$RUNNER_TEMP/tls-runtime/tools/offline/"

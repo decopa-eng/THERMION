@@ -93,3 +93,20 @@ Session revision 3 adds stable opaque borrowed context storage, pending attachme
 ## Rev87 boundary disposition
 
 Host context model retained. Actual backend remains blocked: no authenticated origin and closure/drain witness, nonblocking timing or live admission. No more synthetic layering without concrete new evidence. Resource integration proceeds separately in `firmware/combined_mock` without SDK network calls.
+
+## Rev602 isolated POSIX loopback qualification candidate
+
+The separate SDK Linux executable now has an original one-shot owner for an
+already-classified admitted preview response, not an HTTP request server.
+It transfers exclusive ownership of a connected IPv4 TCP loopback descriptor
+and binds one immutable generation/request scope; the existing wire, provider,
+transport and lifecycle components issue bounded nonblocking sends. The owner
+samples the real monotonic clock around live selected-root approval and refuses
+late or revoked acceptance; it relinquishes the descriptor before one checked
+POSIX close, never queues or retries close. The fixture checks actual GET/HEAD
+wire bytes, peer EOF and cleanup, including retired-root and stale descriptor
+reuse paths. Local host evidence and exact SDK Linux CI are recorded separately.
+This is neither an ESP-IDF HTTP-server backend nor selected ESP32-C3 network
+admission. Request parsing, external peer/credential policy, target socket
+semantics, actual HTTPD context origin/close/drain and physical acceptance remain
+unqualified. No new target source or listener is admitted by this path.

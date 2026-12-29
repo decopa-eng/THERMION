@@ -40,7 +40,8 @@ for c in json.loads((root/"build/compile_commands.json").read_text()):
     assert len(compiler)==1
     compilers.add(str(pathlib.Path(shutil.which(compiler[0]) or compiler[0]).resolve()))
     found[rel]=digest(p)
-    stack[rel]=stack_for_command(c,args,(root/"build").resolve())
+    selectors=("CandidatePrinter::view()",) if rel=="candidate_signed_exchange/main/candidate_printer.cpp" else ()
+    stack[rel]=stack_for_command(c,args,(root/"build").resolve(),required_functions=selectors)
     if rel=="candidate_signed_exchange/main/entry.cpp":
         layout_object=object_path(c,args,(root/"build").resolve())
 assert set(found)==expected and set(stack)==expected and external and sdk_count

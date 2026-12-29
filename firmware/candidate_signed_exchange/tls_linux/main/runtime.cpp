@@ -3,6 +3,7 @@
 #include "network_owner_loop.hpp"
 #include "sdk_network_owner_loop.hpp"
 #include "selected_runtime.hpp"
+#include "linux_web_preview_checks.hpp"
 #include "nvs_printer_trust.hpp"
 #include "nvs_flash.h"
 #include "mbedtls/x509.h"
@@ -194,6 +195,13 @@ extern "C" void app_main(){
     auto* ca_path=std::getenv("THM_TLS_CA");
     auto* port_text=std::getenv("THM_TLS_PORT");
     auto* mode=std::getenv("THM_TLS_CASE");
+    // Separate real IPv4 loopback fixture; no request listener on external addresses.
+    if(mode&&std::strcmp(mode,"preview_loopback")==0){
+        const auto checks=linux_web_preview_checks();
+        if(checks!=9)fail("selected loopback web preview");
+        std::puts("THERMION_SDK_WEB_LOOPBACK 9/9 PASS");
+        std::fflush(stdout);std::exit(0);
+    }
     // No CA, socket, NVS or radio initialization for this profile test.
     if(mode&&std::strcmp(mode,"selected_boot")==0){
         static SelectedRuntimeRoot selected;
