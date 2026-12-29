@@ -79,5 +79,8 @@
   "release_authorized": false,
   "artifact_uploaded": false,
   "write_authorized": false,
-  "ota_admitted": false
+  "ota_admitted": false,
+  "interim_failure": "spec/review/DASHBOARD-OWNER-DEADLINE-REV598-INTERIM-FAILURE.json",
+  "interim_failed_commit": "41dee696954880f80dbf767f5d818d19bbb4fbd2",
+  "sdk_fixture_correction": "Use bounded actual FreeRTOS vTaskDelay and a fresh monotonic sample until due, with independent failure diagnostics. Initial POSIX usleep path did not establish a valid overrun; never weaken the deadline or result assertions."
 }

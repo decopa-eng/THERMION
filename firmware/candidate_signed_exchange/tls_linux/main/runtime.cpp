@@ -386,9 +386,14 @@ extern "C" void app_main(){
                 ++displays;entered=platform_monotonic_tick();
                 // This is an isolated Linux test callback, not an SDK
                 // provider implementation or an actual device delay.
-                if(entered&&deadline&&*entered<*deadline)
-                    ::usleep(static_cast<useconds_t>(*deadline-*entered+1000));
-                finished=platform_monotonic_tick();
+                // The Linux scheduler can interrupt POSIX usleep. Yield
+                // using the real SDK task API, then check the actual clock;
+                // bound the attempts even if the host timing is abnormal.
+                finished=entered;
+                for(unsigned attempt=0;attempt<4&&finished&&deadline&&*finished<*deadline;++attempt){
+                    vTaskDelay(pdMS_TO_TICKS(550));
+                    finished=platform_monotonic_tick();
+                }
                 if(post_stop)posted=signal_owner_stop(task);
                 CandidateLocalDisplay display{};display.wifi=WifiConnectionState::retired;return display;
             }
@@ -404,8 +409,9 @@ extern "C" void app_main(){
                scheduled.network.wake!=late.deadline||scheduled.display||scheduled.stop||late.polls!=1||late.displays)
                 fail("SDK dashboard due scheduled");
             const auto result=late_loop.advance();
-            if(!late.entered||!late.finished||*late.entered>=*late.deadline||*late.finished<*late.deadline||
-               late.displays!=1||late.closes||result.display||result.network.wake)
+            if(!late.entered||!late.finished||*late.entered>=*late.deadline||*late.finished<*late.deadline)
+                fail("SDK overdue dashboard witness did not cross deadline");
+            if(late.displays!=1||late.closes||result.display||result.network.wake)
                 fail("SDK overdue dashboard refused");
             if(post_stop){
                 if(!late.posted||!result.stop||*result.stop!=thm::LocalStopStatus::delivered_mock||
