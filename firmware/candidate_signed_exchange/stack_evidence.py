@@ -15,7 +15,7 @@ def object_path(command, args, build):
     return obj
 
 
-def parse_stack_usage(content):
+def parse_stack_usage(content, required_functions=(), optional_functions=()):
     frames = []
     for line in content.splitlines():
         if not line.strip():
@@ -32,20 +32,34 @@ def parse_stack_usage(content):
     if not frames:
         raise ValueError("empty stack report")
     frames.sort(key=lambda f: (-f["bytes"], f["function"], f["kind"]))
-    return {"functions": len(frames),
-            "dynamic_unbounded": sum(f["kind"] == "dynamic" for f in frames),
-            "dynamic_bounded": sum(f["kind"] == "dynamic,bounded" for f in frames),
-            "largest_frames": frames[:5]}
+    summary = {"functions": len(frames),
+               "dynamic_unbounded": sum(f["kind"] == "dynamic" for f in frames),
+               "dynamic_bounded": sum(f["kind"] == "dynamic,bounded" for f in frames),
+               "largest_frames": frames[:5]}
+    # GCC can emit multiple records for clones/templates/lambdas. Preserve
+    # every match, including records outside the top five. Absence of an
+    # optional match is not a zero-byte frame or proof of inlining.
+    if required_functions or optional_functions:
+        names = (*required_functions, *optional_functions)
+        if any(not name for name in names) or len(set(names)) != len(names):
+            raise ValueError("invalid function selectors")
+        matched = {name: [f for f in frames if name in f["function"]]
+                   for name in names}
+        for name in required_functions:
+            if not matched[name]:
+                raise ValueError(f"missing required stack record: {name}")
+        summary["matched_function_records"] = matched
+    return summary
 
 
-def stack_for_command(command, args, build):
+def stack_for_command(command, args, build, required_functions=(), optional_functions=()):
     if "-fstack-usage" not in args:
         raise ValueError("missing stack compiler instrumentation")
     obj = object_path(command, args, build)
     report = obj.with_suffix(".su")
     if not report.is_file():
         raise ValueError(f"missing stack evidence: {report}")
-    return parse_stack_usage(report.read_text(encoding="utf-8"))
+    return parse_stack_usage(report.read_text(encoding="utf-8"), required_functions, optional_functions)
 
 
 RESOURCE_SECTIONS = (".flash.text", ".flash.rodata", ".dram0.data", ".dram0.bss", ".iram0.text")

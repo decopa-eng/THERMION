@@ -15,6 +15,22 @@ class StackEvidenceTests(unittest.TestCase):
         self.assertEqual(summary["dynamic_bounded"], 1)
         self.assertEqual([x["bytes"] for x in summary["largest_frames"]], [128, 32, 16])
 
+    def test_named_records_beyond_top_five(self):
+        data = "".join(f"file.cpp:{i}:1:large_{i}()\t128\tstatic\n" for i in range(6))
+        data += "file.cpp:7:1:Root::evaluate()\t32\tstatic\n"
+        data += "file.cpp:8:1:Root::evaluate() [clone]\t16\tstatic\n"
+        result = parse_stack_usage(data, ("Root::evaluate(",), ("Root::inlined(",))
+        matches = result["matched_function_records"]
+        self.assertEqual([f["bytes"] for f in matches["Root::evaluate("]], [32, 16])
+        self.assertEqual(matches["Root::inlined("], [])
+        self.assertNotIn(matches["Root::evaluate("][0], result["largest_frames"])
+        with self.assertRaises(ValueError):
+            parse_stack_usage(data, ("Root::missing(",))
+        with self.assertRaises(ValueError):
+            parse_stack_usage(data, ("Root::evaluate(",), ("Root::evaluate(",))
+        with self.assertRaises(ValueError):
+            parse_stack_usage(data, ("",))
+
     def test_bad_records_fail_closed(self):
         for data in ("", "bad", "f()\t-1\tstatic", "f()\t1\tunknown"):
             with self.subTest(data=data), self.assertRaises(ValueError):

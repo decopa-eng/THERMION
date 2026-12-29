@@ -74,6 +74,11 @@ function validateCurrentExecution(m, files, load, phaseIds) {
       "firmware/candidate_signed_exchange/audit_selected_runtime.py",
       "firmware/candidate_signed_exchange/selected_image_fit.py",
       "firmware/candidate_signed_exchange/test_selected_image_fit.py",
+      // Build evidence parsers and this documentation-only lineage guard.
+      // Never allow application code or SDK Linux workflow inputs here.
+      "firmware/candidate_signed_exchange/stack_evidence.py",
+      "firmware/candidate_signed_exchange/test_stack_evidence.py",
+      "tools/check_current_execution.cjs",
       "CURRENT-PROJECT.json","PROJECT-STATE.md","DEVELOPMENT-BACKLOG.md"]);
    eq(Array.isArray(paths)&&paths.length>0&&new Set(paths).size===paths.length&&
       paths.every(p=>permitted.has(p)||/^spec\/review\/CANDIDATE-.*-REV\d+(-VERIFIED)?\.json$/.test(p)),
