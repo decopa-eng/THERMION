@@ -46,6 +46,11 @@ std::optional<NetworkTick> PrinterHttpExchange::fresh_tick() noexcept {
 #endif
     return platform_monotonic_tick();
 }
+bool PrinterHttpExchange::refresh_clock() noexcept {
+    const auto fresh=fresh_tick();
+    if(!platform_within_deadline(fresh,last_,deadline_))return false;
+    last_=*fresh;return true;
+}
 bool PrinterHttpExchange::live(std::optional<NetworkTick> now) noexcept {
     if(!now||*now<last_||*now>=deadline_)return false;
     if(addressed_identity(network_.current(now),now)!=payload_.token.network)return false;
@@ -106,12 +111,13 @@ bool PrinterHttpExchange::begin_path(OwnedStream&& incoming,std::string_view pat
         cancel();return false;
     }
     if(local_port){
-        const auto fresh=fresh_tick();
-        if(!platform_within_deadline(fresh,last_,deadline_)){cancel();return false;}
+        if(!refresh_clock()){cancel();return false;}
         auto& connector=transport_.emplace<LoopbackConnector>();
-        if(!connector.begin(local_port,deadline_,fresh)){cancel();return false;}
-        last_=*fresh;
+        if(!connector.begin(local_port,deadline_,last_)){cancel();return false;}
     }
+    // Endpoint inspection, request construction and socket setup belong to
+    // the original budget too. Never report a late admitted exchange.
+    if(!refresh_clock()){cancel();return false;}
     return true;
 }
 PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) noexcept {
@@ -121,15 +127,13 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
     if(complete_)return P::delivered;
     if(auto* connector=std::get_if<LoopbackConnector>(&transport_)){
         const auto result=connector->step(last_);
+        if(result==LoopbackConnectProgress::refused||!refresh_clock()){cancel();return P::refused;}
         if(result==LoopbackConnectProgress::pending)return P::pending;
         if(result!=LoopbackConnectProgress::connected){cancel();return P::refused;}
-        const auto fresh=fresh_tick();
-        if(!platform_within_deadline(fresh,last_,deadline_)){cancel();return P::refused;}
-        auto connected=connector->take(fresh);
+        auto connected=connector->take(last_);
         if(!connected){cancel();return P::refused;}
         // take relinquishes the descriptor before destroying the connector.
         transport_.emplace<OwnedStream>(static_cast<OwnedStream&&>(*connected));
-        last_=*fresh;
         // Next step rechecks the live network before any HTTP bytes.
         return P::pending;
     }
@@ -137,11 +141,6 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
     if(!stream||!stream->valid()){cancel();return P::refused;}
     // Sample again after bounded socket work, not only after the borrowed
     // network provider. Preserve the syscall's retry decision before sampling.
-    const auto after_io=[this]() noexcept {
-        const auto fresh=fresh_tick();
-        if(!platform_within_deadline(fresh,last_,deadline_))return false;
-        last_=*fresh;return true;
-    };
     if(sent_<length_){
 #if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
         constexpr int flags=MSG_DONTWAIT;
@@ -150,7 +149,7 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
 #endif
         const auto n=send(stream->fd_,request_.data()+sent_,length_-sent_,flags);
         const bool retry=n<0&&pending_error();
-        if(!after_io()){cancel();return P::refused;}
+        if(!refresh_clock()){cancel();return P::refused;}
         if(retry)return P::pending;
         if(n<=0||static_cast<std::size_t>(n)>length_-sent_){cancel();return P::refused;}
         sent_+=static_cast<std::size_t>(n);
@@ -172,7 +171,7 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
     }
     // EOF parsing is part of the same budget. A late or unavailable clock
     // must clear the response before delivered can be observed.
-    if(!after_io()){cancel();return P::refused;}
+    if(!refresh_clock()){cancel();return P::refused;}
     if(retry)return P::pending;
     if(n>0){payload_.size+=static_cast<std::size_t>(n);return P::pending;}
     complete_=true;return P::delivered;

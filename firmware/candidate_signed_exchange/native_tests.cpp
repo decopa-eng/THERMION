@@ -6585,6 +6585,72 @@ void application_printer_http_tests(){
                   "post-I/O expiry regression or loss retires socket and result");
         }
     }
+    // A valid pre-setup clock is insufficient to admit a transferred stream
+    // or a newly connecting socket. The last sample is after all setup.
+    for(unsigned local=0;local<2;++local)for(unsigned kind=0;kind<4;++kind){
+        struct AdmissionClock {
+            std::optional<NetworkTick> post{};
+            unsigned calls{},networks{},limit{};
+        } clock;
+        clock.limit=local?3U:2U;
+        clock.post=kind==0?std::optional<NetworkTick>{14}:
+            kind==1?std::optional<NetworkTick>{20}:
+            kind==2?std::optional<NetworkTick>{11}:std::nullopt;
+        NetworkStatusPort network{&clock,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
+            ++static_cast<AdmissionClock*>(p)->networks;
+            if(!now)return {};
+            return NetworkStatus{LinkPhase::addressed,{1,1},*now,*now};
+        }};
+        PrinterHttpExchange exchange(network,&clock,[](void* p) noexcept -> std::optional<NetworkTick>{
+            auto& c=*static_cast<AdmissionClock*>(p);
+            ++c.calls;
+            if(c.calls<c.limit)return static_cast<NetworkTick>(11+c.calls);
+            return c.post;
+        });
+        const SessionToken token{L::http,{1,1},1,1};
+        // No external peer; either transfer an existing pair or admit one
+        // nonblocking local connection. The listener itself is RAII-owned.
+        std::optional<TcpPair> pair;
+        std::optional<OwnedStream> listener_owner,peer_owner;
+        int peer=-1,fd=-1;
+        bool begun=false;
+        if(local){
+            const int listener=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
+            listener_owner.emplace(listener);
+            sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+            socklen_t len=sizeof(addr);
+            if(listener<0||bind(listener,reinterpret_cast<sockaddr*>(&addr),len)||listen(listener,1)||
+               getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len))std::abort();
+            begun=exchange.begin_local(ntohs(addr.sin_port),ReadOnlyQuery::prusalink_status,token,20,10);
+            pollfd ready{listener,POLLIN,0};
+            if(poll(&ready,1,500)<=0)std::abort();
+            peer=accept(listener,nullptr,nullptr);
+            if(peer<0)std::abort();
+            peer_owner.emplace(peer);
+        }else{
+            pair.emplace();
+            fd=pair->client;pair->client=-1;peer=pair->server;
+            begun=exchange.begin(OwnedStream(fd),ReadOnlyQuery::prusalink_status,token,20,10);
+        }
+        check(begun==(kind==0)&&clock.calls==clock.limit&&clock.networks==1,
+              "HTTP admission requires a fresh post-setup clock without another provider callback");
+        if(kind==0){
+            const bool progressing=local?exchange.step(14)==P::pending:!closed_fd(fd);
+            char c{};
+            const auto count=recv(peer,&c,1,MSG_DONTWAIT);
+            const bool no_bytes=count<0&&(errno==EAGAIN||errno==EWOULDBLOCK);
+            check(progressing&&no_bytes&&!exchange.take(14),
+                  "valid admission preserves owner and connector turn emits no HTTP bytes");
+            exchange.cancel();
+        }else{
+            check(!exchange.take(14)&&exchange.step(14)==P::refused&&clock.networks==1&&
+                  (local||closed_fd(fd)),
+                  "post-setup clock fault retires admission and cannot retry or publish");
+        }
+        pollfd closed{peer,POLLIN,0};char c{};
+        check(poll(&closed,1,500)>0&&recv(peer,&c,1,MSG_DONTWAIT)==0,
+              "admission refusal or cancellation closes the owned peer without HTTP data");
+    }
     for(unsigned kind=0;kind<3;++kind){
         const bool lose_link=kind==1,snapmaker=kind==2;
         NetworkStatusOwner wifi(10000000);

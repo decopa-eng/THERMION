@@ -30,6 +30,7 @@ class PrinterHttpExchange final {
     std::optional<candidate::NetworkTick> (*test_clock_)(void*) noexcept{};
 #endif
     [[nodiscard]] std::optional<candidate::NetworkTick> fresh_tick() noexcept;
+    [[nodiscard]] bool refresh_clock() noexcept;
     [[nodiscard]] bool live(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool begin_path(OwnedStream&&,std::string_view,candidate::SessionToken,
         candidate::NetworkTick,std::optional<candidate::NetworkTick>,std::uint16_t local_port=0) noexcept;

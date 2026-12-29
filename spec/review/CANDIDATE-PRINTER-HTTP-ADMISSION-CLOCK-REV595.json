@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "revision": 595,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-11",
+    "WF-15",
+    "WF-10",
+    "WF-12"
+  ],
+  "input_commit": "c36b8930d8ce4e569c404e91682fb7998637aef0",
+  "input_content_tree": "f88b5dc285605b2ccc99c186c95dd802859550d5",
+  "branch": "integration/rev595-printer-http-admission-clock",
+  "previous_verified": "spec/review/CANDIDATE-PRINTER-HTTP-POST-IO-CLOCK-REV594-VERIFIED.json",
+  "previous_verified_commit": "9eaa7ac23dde322db457051326c745aeddd2afff",
+  "scope": "BOUNDED_LOOPBACK_HTTP_POST_SETUP_ADMISSION_AND_CONNECTOR_PROGRESS_CLOCK",
+  "defect": "PrinterHttpExchange::begin_path could return successful admission after endpoint inspection/request construction or socket connect setup consumed the remaining budget or clock regressed/became unavailable. A pending LoopbackConnector::step also returned without a fresh time check. Later step/take gates already refused stale work; the admission/progress contract did not immediately retire it. Synthetic loopback only.",
+  "design": "Reuse a private monotonic refresh gate after setup for transferred and explicit local connector admission, before local connect and after non-refused connector polling (including pending), and retain Rev594 post-send/recv/EOF gates. Cancel on clock loss, regression or deadline; no extra borrowed network callback, identity/protocol/endpoint or ownership expansion.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/printer_http_exchange.cpp",
+    "firmware/candidate_signed_exchange/main/printer_http_exchange.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "tests_planned": [
+    "Native deterministic fault clock after transferred-stream setup and local connect setup: valid, expiry, regression, unavailable post-setup sample; 24 added checks per profile for admission, no additional network callback, retirement/no retry/publication, local connection turn with no HTTP send and peer closure. Kernel pending poll branch not forced separately; shared refresh gate and normal connector tests retained.",
+    "Existing exact push CI only: native ON/OFF, SDK Linux, ESP32-C3 isolated/selected links and record checks. Compare Rev594 matched resource evidence and changed step/begin compiler frames."
+  ],
+  "baseline": {
+    "source_commit": "9eaa7ac23dde322db457051326c745aeddd2afff",
+    "main_head": "c36b8930d8ce4e569c404e91682fb7998637aef0",
+    "native_checks_per_profile": 4701,
+    "sdk_linux_cases": 9,
+    "selected_image_bytes": 662624,
+    "selected_image_sha256": "048ebddc18b5c871fa77fef7928a6cf0f8c66a54ba6fddfcee5281f6246c723a"
+  },
+  "review": "Owner-authorized original development with repository source exposure; technical self-review not independent.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}
