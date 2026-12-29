@@ -21,6 +21,39 @@ public:
         return mode.stop_asserted()&&!mode.ready&&!root_.running()&&!root_.active();
     }
 };
+// Only trusted local task-context callers may submit these requests.
+// No raw network work bit, thermal intent or physical input admission.
+enum class SelectedLocalRequest : std::uint8_t { stop, presentation };
+template<class Post>
+[[nodiscard]] bool selected_local_request(SelectedLocalRequest request,Post&& post) noexcept {
+    switch(request){
+    case SelectedLocalRequest::stop:return post(owner_stop_bit);
+    case SelectedLocalRequest::presentation:return post(owner_display_bit);
+    }
+    return false;
+}
+// Constant, credential-free diagnostic disposition; no measured
+// temperature, physical output or actual network state is inferred.
+inline constexpr char selected_runtime_boot_report[]=
+    "THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED board=unqualified "
+    "sensor=unavailable heater=unobserved fan=unobserved wifi=unconfigured "
+    "display=disabled physical_acceptance=not_verified";
+// Disabled display is exactly the empty projection; unavailable Wi-Fi
+// in this projection is distinct from the unconfigured network turn.
+[[nodiscard]] inline bool selected_disabled_display_ok(CandidateLocalDisplay const& d) noexcept {
+    const auto& h=d.history;
+    return !d.enabled&&d.wifi==WifiConnectionState::unavailable&&
+        !d.printer.provider&&!d.printer.activity&&!d.printer.progress_permille&&
+        h.status==thm::LocalDisplayStatus::unavailable&&!h.session&&!h.retained&&
+        !h.evicted&&!h.rejected&&!h.loss_known&&!h.counters_saturated&&!h.latest&&
+        !h.capture_age&&!h.snapshot_evaluated_at;
+}
+// The diagnostic console sink is separate from the disabled physical
+// display. Never publish a valid-looking report for a contradictory view.
+template<class Present>
+[[nodiscard]] bool selected_runtime_present(CandidateLocalDisplay const& d,Present&& present) noexcept {
+    return selected_disabled_display_ok(d)&&present(selected_runtime_boot_report);
+}
 // Scope check for the selected profile only, not a product safety
 // interlock. No unknown provider may be presented as a working one.
 [[nodiscard]] inline bool selected_runtime_event_ok(NetworkOwnerEventResult const& event) noexcept {
@@ -28,8 +61,7 @@ public:
     if(event.stop)return *event.stop==thm::LocalStopStatus::delivered_mock&&
         event.network.state==NetworkLoopState::invalid&&!event.display&&!event.network.turn;
     if(event.display)return event.network.state==NetworkLoopState::waiting&&!event.network.turn&&
-        !event.display->enabled&&!event.display->printer.provider&&!event.display->printer.activity&&
-        !event.display->printer.progress_permille;
+        selected_disabled_display_ok(*event.display);
     if(event.network.state==NetworkLoopState::waiting)return !event.network.turn;
     if(event.network.state!=NetworkLoopState::serviced||!event.network.turn)return false;
     const auto& turn=*event.network.turn;
@@ -42,24 +74,25 @@ public:
 }
 enum class SelectedBootStatus : std::uint8_t {
     ready, stop_post_failed, stop_not_observed, display_post_failed,
-    initial_turn_invalid, presentation_invalid
+    initial_turn_invalid, presentation_invalid, presentation_sink_failed
 };
 // The actual firmware and host/SDK qualification call the same bounded
 // startup sequence. Post must accept only local STOP/display bits; Next
 // must be a nonblocking notification dispatch, not an indefinite wait.
-// Exactly three dispatches on success. No automatic restart or retry.
-template<class Post,class Next>
+// Exactly three dispatches and one diagnostic sink call on success.
+// Sink failure retires the root; no automatic restart or retry.
+template<class Post,class Next,class Present>
 [[nodiscard]] SelectedBootStatus selected_runtime_boot(SelectedRuntimeRoot& root,
-    Post&& post,Next&& next) noexcept {
+    Post&& post,Next&& next,Present&& present) noexcept {
     using B=SelectedBootStatus;
     auto refuse=[&](B reason) noexcept {root.close();return reason;};
-    if(!post(owner_stop_bit))return refuse(B::stop_post_failed);
+    if(!selected_local_request(SelectedLocalRequest::stop,post))return refuse(B::stop_post_failed);
     {
         const auto event=next();
         if(!event.stop||!selected_runtime_event_ok(event)||!root.inhibited())
             return refuse(B::stop_not_observed);
     }
-    if(!post(owner_display_bit))return refuse(B::display_post_failed);
+    if(!selected_local_request(SelectedLocalRequest::presentation,post))return refuse(B::display_post_failed);
     {
         const auto event=next();
         if(!event.network.turn||!selected_runtime_event_ok(event)||!root.inhibited())
@@ -69,14 +102,10 @@ template<class Post,class Next>
         const auto event=next();
         if(!event.display||!selected_runtime_event_ok(event)||!root.inhibited())
             return refuse(B::presentation_invalid);
+        if(!selected_runtime_present(*event.display,present))
+            return refuse(B::presentation_sink_failed);
     }
     return B::ready;
 }
-// Constant, credential-free diagnostic disposition; no measured
-// temperature, physical output or actual network state is inferred.
-inline constexpr char selected_runtime_boot_report[]=
-    "THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED board=unqualified "
-    "sensor=unavailable heater=unobserved fan=unobserved wifi=unconfigured "
-    "display=disabled physical_acceptance=not_verified";
 }
 #endif

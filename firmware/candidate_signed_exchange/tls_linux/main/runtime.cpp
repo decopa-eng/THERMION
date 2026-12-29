@@ -148,12 +148,11 @@ extern "C" void app_main(){
         },[&]() noexcept {
             const auto pending=bits;bits=0;
             return loop.dispatch_notifications(pending);
-        });
+        },[](char const* report) noexcept {return std::puts(report)>=0;});
         const auto idle=loop.dispatch_notifications(0);
         if(boot!=SelectedBootStatus::ready||!selected.inhibited()||
            idle.network.state!=NetworkLoopState::waiting||!selected_runtime_event_ok(idle))
             fail("selected runtime boot");
-        std::puts(selected_runtime_boot_report);
         selected.close();
         std::puts("THERMION_SDK_SELECTED_BOOT PASS");
         std::fflush(stdout);std::exit(0);

@@ -5497,35 +5497,89 @@ void application_wifi_setup_tests(){
     };
     const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
     {
-        // The exact target startup sequencer, not a second reconstruction.
+        // Exercise the actual shared startup, local request and presentation boundaries.
         using B=SelectedBootStatus;
-        for(unsigned fault=0;fault<6;++fault){
+        for(unsigned fault=0;fault<8;++fault){
             SelectedRuntimeRoot selected;
             NetworkOwnerLoop loop(selected,1000,5000);
-            std::uint32_t bits=0;unsigned posts=0,turns=0;
-            const auto status=selected_runtime_boot(selected,[&](std::uint32_t value) noexcept {
+            std::uint32_t bits=0;unsigned posts=0,turns=0,reports=0;
+            auto post=[&](std::uint32_t value) noexcept {
                 ++posts;
                 if((fault==1&&posts==1)||(fault==3&&posts==2))return false;
                 bits|=value;return true;
-            },[&]() noexcept {
+            };
+            auto present=[&](char const* report) noexcept {
+                ++reports;
+                return fault!=7&&std::string_view{report}==selected_runtime_boot_report;
+            };
+            const auto status=selected_runtime_boot(selected,post,[&]() noexcept {
                 ++turns;
                 const auto pending=bits;bits=0;
                 if((fault==2&&turns==1)||(fault==4&&turns==2)||(fault==5&&turns==3))
                     return NetworkOwnerEventResult{};
-                return loop.dispatch_notifications(pending);
-            });
+                auto event=loop.dispatch_notifications(pending);
+                if(fault==6&&turns==3&&event.display)
+                    event.display->wifi=WifiConnectionState::admitted;
+                return event;
+            },present);
             constexpr std::array expected{B::ready,B::stop_post_failed,B::stop_not_observed,
-                B::display_post_failed,B::initial_turn_invalid,B::presentation_invalid};
-            constexpr std::array<unsigned,6> counts{3,0,1,1,2,3};
-            check(status==expected[fault]&&turns==counts[fault]&&selected.inhibited(),
+                B::display_post_failed,B::initial_turn_invalid,B::presentation_invalid,
+                B::presentation_invalid,B::presentation_sink_failed};
+            constexpr std::array<unsigned,8> counts{3,0,1,1,2,3,3,3};
+            check(status==expected[fault]&&turns==counts[fault]&&selected.inhibited()&&
+                  reports==((fault==0||fault==7)?1U:0U),
                   "selected startup bounded and fails closed at each boundary");
             if(!fault){
                 const auto idle=loop.dispatch_notifications(0);
                 check(idle.network.state==NetworkLoopState::waiting&&selected_runtime_event_ok(idle),
                       "selected startup leaves no polling wake or stale result");
+                const auto previous_posts=posts;
+                check(!selected_local_request(static_cast<SelectedLocalRequest>(255),post)&&
+                      posts==previous_posts&&bits==0,"unknown local request cannot post any bit");
+                check(selected_local_request(SelectedLocalRequest::presentation,post)&&bits==owner_display_bit,
+                      "typed presentation posts only local display");
+                const auto display=loop.dispatch_notifications(bits);bits=0;
+                check(display.display&&selected_runtime_event_ok(display)&&
+                      selected_runtime_present(*display.display,present)&&reports==2,
+                      "explicit local presentation emits one validated report");
+                check(selected_local_request(SelectedLocalRequest::stop,post)&&bits==owner_stop_bit,
+                      "typed STOP posts only local stop");
+                const auto stop=loop.dispatch_notifications(bits);bits=0;
+                check(stop.stop&&selected_runtime_event_ok(stop)&&reports==2,
+                      "local STOP never emits a presentation");
             }else check(selected.poll_network_turn().wifi==WifiConnectionState::closed,
                         "failed startup retires root");
             selected.close();
+        }
+        // Every field of a disabled projection must be empty, even a
+        // zero-valued optional. Contradictory views cannot reach the sink.
+        unsigned calls=0;
+        auto sink=[&](char const*) noexcept {++calls;return true;};
+        check(selected_runtime_present({},sink)&&calls==1,"empty disabled projection can report");
+        for(unsigned field=0;field<15;++field){
+            CandidateLocalDisplay d{};
+            switch(field){
+            case 0:d.enabled=true;break;
+            case 1:d.wifi=WifiConnectionState::unconfigured;break;
+            case 2:d.printer.provider.emplace();break;
+            case 3:d.printer.activity.emplace();break;
+            case 4:d.printer.progress_permille=0;break;
+            case 5:d.history.status=thm::LocalDisplayStatus::historical;break;
+            case 6:d.history.session=0;break;
+            case 7:d.history.retained=1;break;
+            case 8:d.history.evicted=1;break;
+            case 9:d.history.rejected=1;break;
+            case 10:d.history.loss_known=true;break;
+            case 11:d.history.counters_saturated=true;break;
+            case 12:d.history.latest.emplace();break;
+            case 13:d.history.capture_age=0;break;
+            case 14:d.history.snapshot_evaluated_at=0;break;
+            }
+            NetworkOwnerEventResult event{};
+            event.network.state=NetworkLoopState::waiting;
+            event.display=d;
+            check(!selected_runtime_event_ok(event)&&!selected_runtime_present(d,sink)&&calls==1,
+                  "contradictory disabled projection never reaches sink");
         }
     }
     {

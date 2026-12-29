@@ -35,21 +35,22 @@ extern "C" void app_main(){
     const auto task=xTaskGetCurrentTaskHandle();
     SdkNetworkOwnerLoop loop(root,task,1000,5000);
     auto refuse=[&]() noexcept {root.close();std::puts("THERMION_SELECTED_RUNTIME REFUSED");};
+    auto present=[](char const* report) noexcept {return std::puts(report)>=0;};
     const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
         if(bits==owner_stop_bit)return signal_owner_stop(task);
         if(bits==owner_display_bit)return signal_owner_display(task);
         return false;
-    },[&]() noexcept {return loop.try_advance();});
+    },[&]() noexcept {return loop.try_advance();},present);
     if(boot!=SelectedBootStatus::ready){
         // The shared startup sequence has already retired the root.
         std::printf("THERMION_SELECTED_RUNTIME REFUSED boot=%u\n",static_cast<unsigned>(boot));
         return;
     }
-    std::puts(selected_runtime_boot_report);
     report_boot_heap();
     for(;;){
         const auto event=loop.advance();
         if(!selected_runtime_event_ok(event)||!root.inhibited()){refuse();return;}
+        if(event.display&&!selected_runtime_present(*event.display,present)){refuse();return;}
     }
 }
 #endif
