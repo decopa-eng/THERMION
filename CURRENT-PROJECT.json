@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Verify Rev560 selective rollback with exact native and SDK Linux runtime, named thermal stack frame restoration and target image/section deltas; preserve Rev559 startup STOP regression. Then prioritize missing non-actuating selected integration over speculative micro-optimization.",
+    "priority": "Verify Rev561 selected boot raw SDK reset-reason report link, exact CI and resource deltas versus Rev560. No target execution or underlying reset-cause inference; preserve selected inhibited scope and prioritize actual non-actuating integration.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85332,7 +85332,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 560,
+    "revision": 561,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85378,29 +85378,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify Rev560 selective rollback with exact native and SDK Linux runtime, named thermal stack frame restoration and target image/section deltas; preserve Rev559 startup STOP regression. Then prioritize missing non-actuating selected integration over speculative micro-optimization.",
+    "next": "Verify Rev561 selected boot raw SDK reset-reason report link, exact CI and resource deltas versus Rev560. No target execution or underlying reset-cause inference; preserve selected inhibited scope and prioritize actual non-actuating integration.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 560,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-RESOURCE-ROLLBACK-REV560.json",
-      "latest_verified_revision": 559,
-      "latest_verified_commit": "fbe25dba1e0f8ff2548ff4df63c72f366728e3fb",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-COHERENCE-REV559-VERIFIED.json",
+      "candidate_revision": 561,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-RESET-DIAGNOSTIC-REV561.json",
+      "latest_verified_revision": 560,
+      "latest_verified_commit": "a5c8200ac9f3eefbdada41091961781cca677cd3",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-RESOURCE-ROLLBACK-REV560-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Verify Rev560 selective rollback with exact native and SDK Linux runtime, named thermal stack frame restoration and target image/section deltas; preserve Rev559 startup STOP regression. Then prioritize missing non-actuating selected integration over speculative micro-optimization.",
+      "next_executable_action": "Verify Rev561 selected boot raw SDK reset-reason report link, exact CI and resource deltas versus Rev560. No target execution or underlying reset-cause inference; preserve selected inhibited scope and prioritize actual non-actuating integration.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4517,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 559,
-        "sdk_linux_evidence_commit": "fbe25dba1e0f8ff2548ff4df63c72f366728e3fb",
-        "sdk_linux_status": "EXACT_REV559_EXECUTED",
+        "sdk_linux_evidence_revision": 560,
+        "sdk_linux_evidence_commit": "a5c8200ac9f3eefbdada41091961781cca677cd3",
+        "sdk_linux_status": "EXACT_REV560_EXECUTED",
         "isolated_target_units": 84
       },
       "int_344": {
@@ -85412,7 +85412,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-COHERENCE-REV559-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-RESOURCE-ROLLBACK-REV560-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85473,21 +85473,21 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "fbe25dba1e0f8ff2548ff4df63c72f366728e3fb",
+      "candidate_input_commit": "a5c8200ac9f3eefbdada41091961781cca677cd3",
       "selected_runtime": {
         "status": "CANDIDATE_PENDING_EXACT_CI",
-        "revision": 560,
-        "receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-RESOURCE-ROLLBACK-REV560.json",
+        "revision": 561,
+        "receipt": "spec/review/CANDIDATE-SELECTED-RESET-DIAGNOSTIC-REV561.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 559,
-          "commit": "fbe25dba1e0f8ff2548ff4df63c72f366728e3fb",
-          "receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-COHERENCE-REV559-VERIFIED.json",
-          "image_bytes": 658768,
-          "image_sha256": "824622fe13600a9d62feea9d648e5e709154f076489ecf9c280070a210a0c93a",
-          "elf_bytes": 13923564,
-          "elf_sha256": "d291362e9ce6fb74aea48d5f0fadac7b9c0668e82cb992ece2e55519f47c99e2",
+          "revision": 560,
+          "commit": "a5c8200ac9f3eefbdada41091961781cca677cd3",
+          "receipt": "spec/review/CANDIDATE-SELECTED-THERMAL-RESOURCE-ROLLBACK-REV560-VERIFIED.json",
+          "image_bytes": 658704,
+          "image_sha256": "e7a1b856c4c2b5d2f1cddfa4c1ec0b64502be6beef0be6c96fc534ddbe330568",
+          "elf_bytes": 13923284,
+          "elf_sha256": "36722b88b00f386523fe8e759f4435deb74b461a5e04fb9ce5dd6d343e0fc2af",
           "first_party_units": 85,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85504,24 +85504,25 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 658768,
+            "image_bytes": 658704,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 389808,
+            "remaining_app_bytes": 389872,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           }
         },
-        "generated_partition_fit": "VERIFIED_REV559_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV560_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "STALE_DISPLAY_AFTER_RETIREMENT_REFUSED_NATIVE_AND_SDK_LINUX",
         "thermal_denial": "ACTUAL_MOCK_CHAIN_NATIVE_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "thermal_startup_stack": "PENDING_EXACT_CI"
+        "thermal_startup_stack": "VERIFIED_REV560_COMPILER_FRAMES_ONLY",
+        "reset_reason_report": "PENDING_EXACT_CI"
       }
     },
     "historical_integration_through_rev360": {

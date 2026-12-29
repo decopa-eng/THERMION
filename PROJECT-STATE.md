@@ -1,5 +1,9 @@
 # THERMION — Current project state and continuity ledger
 
+Rev560 verified (2026-12-29, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-THERMAL-RESOURCE-ROLLBACK-REV560-VERIFIED.json), exact a5c8200ac9f3eefbdada41091961781cca677cd3, six workflows successful; native 9034/9034, simulated update 68/68 per profile, SDK Linux 9/9 plus five selected markers, target fit 3/3. Rev558 thermal frames restored (496/352 B), startup STOP regression retained; selected BIN 658704 B (-64 B vs Rev559, +32 B vs Rev558), remaining 389872 B. Static RAM/IRAM/rodata unchanged; no physical/product admission.
+
+Rev561 candidate (2026-12-29, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-RESET-DIAGNOSTIC-REV561.json), real SDK reset-cause value reported once after inhibited startup, no new task, polling, writes, or output authority. Selected link evidence requires report and SDK symbols. DIA-08 scoped work, no target execution, root-cause inference or product closure. Exact CI pending.
+
 Rev559 verified (2026-12-29, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-THERMAL-COHERENCE-REV559-VERIFIED.json), exact fbe25dba1e0f8ff2548ff4df63c72f366728e3fb, six workflows successful; native 9034/9034, SDK Linux 9/9 plus five selected markers, target fit 3/3. Startup STOP invalidation regression passed. Mode snapshot experiment regressed GCC frames (496 to 512 B; 352 to 384 B); selected BIN +96 B, flash text +88 B, static RAM unchanged. No measured CPU gain; retain safety guard, reject resource experiment.
 
 Rev560 candidate (2026-12-29, Ajan 00): [Receipt](spec/review/CANDIDATE-SELECTED-THERMAL-RESOURCE-ROLLBACK-REV560.json), exact Rev558 candidate_application source/header restored; Rev559 startup witness recheck and native fault-8 regression retained byte-for-byte. Target frame restoration and exact native/SDK CI pending. No new tests beyond required existing regressions, no physical/product admission.

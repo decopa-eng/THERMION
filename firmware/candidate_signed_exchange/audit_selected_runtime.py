@@ -83,7 +83,7 @@ for name in ("app_main","CandidateApplication::local_stop(","CandidateApplicatio
              "thm::MockRegulationBoundary::evaluate(", "thm::MockHeater::evaluate(", "thm::MockFan::evaluate(",
              "thm::MockBoard::observe() const",
              "thm::MockHal::raw(","thm::MockHal::local_input() const", "thm::MockHal::feedback() const",
-             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap(","report_boot_heap()"):
+             "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap(","report_boot_heap()", "report_boot_reset()", "esp_reset_reason"):
     assert name in symbols,name
 for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update_fixture()",
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",
@@ -105,6 +105,8 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "resource_sampler_header_sha256":digest(root.parent/"sdk_wifi_probe/sdk_resource_sample.hpp"),
     "resource_sampler_stack":sampler_stack,
     "entry_stack":entry_stack,"section_bytes":sections,
+    "reset_reason_report":{"scope":"SDK_RAW_RESET_REASON_LINK_ONLY",
+                           "runtime_executed":False,"fault_cause_verified":False},
     "thermal_startup_stack":{
         "scope":"SELECTED_BUILD_PER_FUNCTION_GCC_FRAME_RECORDS_ONLY",
         "units":thermal_stack,"unit_count":len(thermal_stack),

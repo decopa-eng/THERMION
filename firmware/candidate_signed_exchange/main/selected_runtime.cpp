@@ -3,7 +3,14 @@
 #include "sdk_resource_sample.hpp"
 #include <cstdio>
 #ifdef ESP_PLATFORM
+#include "esp_system.h"
 namespace {
+// One raw SDK reset-cause observation; not a verified prior fault, boot
+// attestation, electrical diagnosis, or permission to resume operation.
+[[gnu::noinline]] void report_boot_reset() noexcept {
+    std::printf("THERMION_SELECTED_RESET scope=raw_sdk_observation reason=%u\n",
+                static_cast<unsigned>(esp_reset_reason()));
+}
 // One diagnostic sample after logical STOP and before the idle wait.
 // No active control deadline, network, periodic measurement, heap-minimum
 // reset or new task. The SDK traversal budget is checked after return;
@@ -47,6 +54,7 @@ extern "C" void app_main(){
         std::printf("THERMION_SELECTED_RUNTIME REFUSED boot=%u\n",static_cast<unsigned>(boot));
         return;
     }
+    report_boot_reset();
     report_boot_heap();
     for(;;){
         const auto event=loop.advance();
