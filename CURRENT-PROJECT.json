@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Verify Rev554 exact native, SDK Linux and isolated selected target board/HAL integration, source/header hashes, link scope and image fit; continue qualified local presentation without physical provider admission.",
+    "priority": "Consolidate selected local presentation gate and unavailable-provider disposition into one shared checked path; test contradictory provider evidence without introducing a physical provider or redundant periodic work.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85378,28 +85378,28 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify Rev554 exact native, SDK Linux and isolated selected target board/HAL integration, source/header hashes, link scope and image fit; continue qualified local presentation without physical provider admission.",
+    "next": "Consolidate selected local presentation gate and unavailable-provider disposition into one shared checked path; test contradictory provider evidence without introducing a physical provider or redundant periodic work.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 554,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-BOARD-HAL-REV554.json",
-      "latest_verified_revision": 553,
-      "latest_verified_commit": "3eb222ae55fea338af8bf81c1e656331e460b96a",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-INPUT-LOSS-REV553-VERIFIED.json",
+      "latest_verified_revision": 554,
+      "latest_verified_commit": "2b09043ba98c411730e3a0900ff13b2b40f50e0d",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BOARD-HAL-REV554-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Verify Rev554 exact native, SDK Linux and isolated selected target board/HAL integration, source/header hashes, link scope and image fit; continue qualified local presentation without physical provider admission.",
+      "next_executable_action": "Consolidate selected local presentation gate and unavailable-provider disposition into one shared checked path; test contradictory provider evidence without introducing a physical provider or redundant periodic work.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4497,
+        "native_checks_per_profile": 4500,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 553,
-        "sdk_linux_evidence_commit": "3eb222ae55fea338af8bf81c1e656331e460b96a",
+        "sdk_linux_evidence_revision": 554,
+        "sdk_linux_evidence_commit": "2b09043ba98c411730e3a0900ff13b2b40f50e0d",
         "sdk_linux_status": "EXACT_EXECUTED",
         "isolated_target_units": 84
       },
@@ -85412,7 +85412,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-INPUT-LOSS-REV553-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BOARD-HAL-REV554-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85463,8 +85463,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "2b09043ba98c411730e3a0900ff13b2b40f50e0d",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85475,20 +85475,20 @@
       },
       "candidate_input_commit": "12d708df7acf5303f7a1a6cedc7715624f974749",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 554,
         "receipt": "spec/review/CANDIDATE-SELECTED-BOARD-HAL-REV554.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 553,
-          "commit": "3eb222ae55fea338af8bf81c1e656331e460b96a",
-          "receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-INPUT-LOSS-REV553-VERIFIED.json",
-          "image_bytes": 657632,
-          "image_sha256": "a1290c9bee00775b8e75e131d1b3150c7114067718e3f78d7891a3bc2f9790a0",
-          "elf_bytes": 13882876,
-          "elf_sha256": "28789e9599f8746d831be92393601821eee11f2ff7f9ac40d3cf6ceac8295bbc",
-          "first_party_units": 83,
+          "revision": 554,
+          "commit": "2b09043ba98c411730e3a0900ff13b2b40f50e0d",
+          "receipt": "spec/review/CANDIDATE-SELECTED-BOARD-HAL-REV554-VERIFIED.json",
+          "image_bytes": 657936,
+          "image_sha256": "02c7a76db9f3d64b662d59f9765ad9ed56a711d5fabe6bded4f61d1522551210",
+          "elf_bytes": 13915588,
+          "elf_sha256": "b450b0fca9a4afc5d49edbcab245199bf35ae43108a303058ca2ad9e3e13207f",
+          "first_party_units": 85,
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85504,21 +85504,21 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 657632,
+            "image_bytes": 657936,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 390944,
+            "remaining_app_bytes": 390640,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           }
         },
-        "generated_partition_fit": "VERIFIED_REV553_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV554_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
-        "board_hal": "PENDING_EXACT_CI"
+        "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY"
       }
     },
     "historical_integration_through_rev360": {
