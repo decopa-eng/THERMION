@@ -91,6 +91,7 @@ bool StationEventQueue::enqueue_checked(StationEvent event,std::optional<Network
     Guard guard(*this);
     if(lost_)return false;
     if(!now||event==StationEvent::stream_lost||
+       static_cast<unsigned>(event)>static_cast<unsigned>(StationEvent::started)||
        (last_enqueued_&&*now<*last_enqueued_)||(last_read_&&*now<*last_read_)){
         retire_locked();return false;
     }
@@ -151,7 +152,16 @@ std::optional<NetworkStatus> StationEventQueue::current(std::optional<NetworkTic
             tail_=(tail_+1U)%slots;
         }
         --remaining;
-        (void)events_.consume(entry.event,entry.tick);
+        if(!events_.consume(entry.event,entry.tick)){
+            // The attributed first-connect lane requires every consumed
+            // transition to agree with the network owner. A rejected
+            // late IP (e.g. expired association) must retire the attempt,
+            // not merely leave an unpublished trial receipt.
+            // The unbound observation lane still allows a later fresh
+            // association after an ordinary orphan IP observation.
+            Guard guard(*this);
+            if(trial_){retire_locked();return {};}
+        }
     }
     {
         Guard guard(*this);

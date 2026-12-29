@@ -113,7 +113,7 @@ class StationEventQueue final {
     [[nodiscard]] std::optional<candidate::NetworkStatus> current(std::optional<candidate::NetworkTick>) noexcept;
 public:
     explicit StationEventQueue(candidate::NetworkTick maximum_age,StationOwnerWake wake={}) noexcept:
-        events_(maximum_age),lost_(!wake.valid()),wake_(wake){}
+        events_(maximum_age),lost_(!maximum_age||!wake.valid()),wake_(wake){}
     [[nodiscard]] bool wake_valid() const noexcept{return wake_.valid();}
     StationEventQueue(StationEventQueue const&)=delete;
     StationEventQueue& operator=(StationEventQueue const&)=delete;

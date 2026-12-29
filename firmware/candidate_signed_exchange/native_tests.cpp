@@ -2078,6 +2078,45 @@ void peer_provision_tests(){
             check(filled&&!overflow.enqueue(StationEvent::disconnected,1)&&
                   !overflow.port().current(1)&&!overflow.enqueue(StationEvent::associated,2)&&wakes==12,
                   "full queue lost disconnect retires authority and wakes owner even on refusal");
+            // Unknown event values are loss, not ordinary queue entries.
+            // A malformed producer must never leave a fresh-start witness.
+            for(const bool addressed:{false,true}){
+                unsigned invalid_wakes=0;
+                StationEventQueue malformed(20,{&invalid_wakes,[](void* p) noexcept {
+                    ++*static_cast<unsigned*>(p);
+                }});
+                if(addressed){
+                    check(malformed.enqueue(StationEvent::associated,0)&&
+                          malformed.enqueue(StationEvent::ipv4_ready,0)&&
+                          addressed_identity(malformed.port().current(0),0)==id,
+                          "malformed event fixture initially addressed");
+                }
+                const auto count=invalid_wakes;
+                check(!malformed.enqueue(static_cast<StationEvent>(255),1)&&
+                      invalid_wakes==count+1&&!malformed.port().current(1)&&
+                      malformed.start_evidence()==StationStartEvidence::unavailable&&
+                      !malformed.first_start()&&!malformed.arm_trial(trial_request,ssid,2)&&
+                      !malformed.enqueue(StationEvent::associated,2)&&!malformed.trial_evidence(),
+                      "unknown event retires fresh or addressed queue and notifies owner");
+            }
+            {
+                StationEventQueue expired_association(2);
+                check(expired_association.arm_trial(trial_request,ssid,1)&&
+                      expired_association.enqueue_association(ssid,2)&&
+                      expired_association.enqueue(StationEvent::ipv4_ready,5),
+                      "attributed IP fixture within attempt but after association freshness");
+                check(!expired_association.port().current(5)&&
+                      !expired_association.trial_evidence()&&
+                      !expired_association.enqueue(StationEvent::started,6)&&
+                      !expired_association.port().current(6)&&
+                      !expired_association.arm_trial(trial_request,ssid,6),
+                      "rejected consumed trial transition permanently retires attempt");
+            }
+            StationEventQueue zero_age(0);
+            check(zero_age.start_evidence()==StationStartEvidence::unavailable&&
+                  !zero_age.enqueue(StationEvent::started,0)&&!zero_age.first_start()&&
+                  !zero_age.arm_trial(trial_request,ssid,1)&&!zero_age.port().current(1),
+                  "zero freshness budget cannot produce a startup or trial witness");
             StationEventQueue incomplete_wake(20,{&wakes,nullptr});
             check(!incomplete_wake.wake_valid()&&!incomplete_wake.enqueue(StationEvent::associated,0)&&
                   !incomplete_wake.port().current(0)&&wakes==12,
