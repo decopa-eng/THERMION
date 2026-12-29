@@ -5849,6 +5849,20 @@ void application_wifi_setup_tests(){
               !retired_idle.network.turn&&!retired_idle.network.wake&&!retired_idle.display&&!retired_idle.stop&&
               retiring.polls==2&&retiring.displays==1&&!retiring.stops&&!retiring.closes,
               "retirement forces one fresh turn and leaves no stale display or wake");
+        // A live turn without a representable next wake is terminal.
+        // In particular, a provisional network result must not escape
+        // the named result on this failure path.
+        RetiringDisplayRoot overflow;
+        constexpr auto max_interval=std::numeric_limits<NetworkTick>::max();
+        NetworkOwnerLoop overflow_loop(overflow,max_interval,max_interval);
+        const auto overflow_event=overflow_loop.dispatch_notifications(owner_work_bit|owner_display_bit);
+        const auto overflow_again=overflow_loop.dispatch_notifications(owner_display_bit);
+        check(overflow_event.network.state==NetworkLoopState::clock_failed&&
+              !overflow_event.network.turn&&!overflow_event.network.wake&&!overflow_event.stop&&!overflow_event.display&&
+              overflow_again.network.state==NetworkLoopState::clock_failed&&
+              !overflow_again.network.turn&&!overflow_again.network.wake&&!overflow_again.stop&&!overflow_again.display&&
+              overflow.polls==1&&overflow.closes==1&&!overflow.displays&&!overflow.stops,
+              "unrepresentable live wake erases provisional turn and pending display before terminal cleanup");
     }
     {
         static_assert(owner_finite_tick_cap(0)==0);

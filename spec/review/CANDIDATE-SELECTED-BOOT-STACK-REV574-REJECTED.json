@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "revision": 574,
+  "status": "REJECTED_RESOURCE_REGRESSION_DESPITE_PASSING_CI",
+  "policy": "THM-POL-002",
+  "tested_commit": "6aaedead137ec5b371f888fd17e1f50b94710f74",
+  "candidate_receipt": "spec/review/CANDIDATE-SELECTED-BOOT-STACK-REV574.json",
+  "baseline_verified_receipt": "spec/review/CANDIDATE-OWNER-DISPATCH-PROVIDER-STACK-REV573-VERIFIED.json",
+  "workflows": [
+    {
+      "id": 52506759435,
+      "name": "Development workflow consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52506759396,
+      "name": "Neutral specification consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52506759470,
+      "name": "Documentation consistency",
+      "conclusion": "success"
+    },
+    {
+      "id": 52506759463,
+      "name": "Independent review preparation",
+      "conclusion": "success"
+    },
+    {
+      "id": 52506759456,
+      "name": "Software isolated signed HTTP exchange",
+      "conclusion": "success"
+    }
+  ],
+  "native": {
+    "job_ids": [
+      162442177201,
+      162442177263
+    ],
+    "checks_per_profile": 4557,
+    "sim_update_per_profile": 68,
+    "stack_parser_per_profile": 8,
+    "first_party_warning_markers": 0
+  },
+  "target": {
+    "job_id": 162442176882,
+    "exact_checkout_verified": true,
+    "first_party_units": 84,
+    "selected_units": 87,
+    "elf_sha256": "77638d516a911d64f83969b4ea74815d480edd60ff85db2a34023e44ddee3832",
+    "elf_bytes": 13985656,
+    "bin_sha256": "0025e08ec34c713daf21bd73d4edb16e5867dc82bdb6678e8f7deba709628180",
+    "bin_bytes": 661792,
+    "section_bytes": {
+      ".comment": 47,
+      ".debug_abbrev": 501775,
+      ".debug_aranges": 57160,
+      ".debug_frame": 196788,
+      ".debug_info": 5590998,
+      ".debug_line": 2488210,
+      ".debug_line_str": 8144,
+      ".debug_loc": 2006879,
+      ".debug_loclists": 133004,
+      ".debug_ranges": 204848,
+      ".debug_rnglists": 14666,
+      ".debug_str": 1240109,
+      ".dram0.bss": 15848,
+      ".dram0.data": 7900,
+      ".dram0.dummy": 35840,
+      ".dram0.heap_start": 8,
+      ".flash.appdesc": 256,
+      ".flash.init_array": 260,
+      ".flash.rodata": 128344,
+      ".flash.tbss": 36,
+      ".flash.tdata": 16,
+      ".flash.text": 489504,
+      ".flash_rodata_dummy": 524288,
+      ".iram0.bss": 0,
+      ".iram0.data": 0,
+      ".iram0.end": 0,
+      ".iram0.text": 35362,
+      ".iram0.text_end": 478,
+      ".noinit": 0,
+      ".noload": 4,
+      ".riscv.attributes": 81,
+      ".rtc.force_fast": 0,
+      ".rtc.force_slow": 36,
+      ".rtc.text": 0,
+      ".rtc_noinit": 0,
+      ".rtc_reserved": 24
+    },
+    "entry_stack": {
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "functions": 22,
+      "largest_frames": [
+        {
+          "bytes": 432,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:76:17:void app_main()",
+          "kind": "static"
+        },
+        {
+          "bytes": 384,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:198:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot(SelectedRuntimeRoot&, Post&&, Next&&, Present&&) [with Post = {anonymous}::boot_selected(thm::qualification::SelectedRuntimeRoot&, SelectedOwnerLoop&, TaskHandle_t)::<lambda(uint32_t)>; Next = {anonymous}::boot_selected(thm::qualification::SelectedRuntimeRoot&, SelectedOwnerLoop&, TaskHandle_t)::<lambda()>; Present = {anonymous}::boot_selected(thm::qualification::SelectedRuntimeRoot&, SelectedOwnerLoop&, TaskHandle_t)::<lambda(const char*)>]",
+          "kind": "static"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:117:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:45:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 176,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:73:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "matched_function_records": {
+        "NetworkOwnerLoop<Root>::dispatch(bool)": [
+          {
+            "bytes": 208,
+            "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:117:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+          {
+            "bytes": 176,
+            "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:73:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "SdkNetworkOwnerLoop<Root>::advance()": [
+          {
+            "bytes": 208,
+            "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:45:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+        "SelectedRuntimeRoot::providers_unavailable()": [
+          {
+            "bytes": 112,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:47:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+            "kind": "static"
+          }
+        ],
+        "boot_selected(": [
+          {
+            "bytes": 384,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:198:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot(SelectedRuntimeRoot&, Post&&, Next&&, Present&&) [with Post = {anonymous}::boot_selected(thm::qualification::SelectedRuntimeRoot&, SelectedOwnerLoop&, TaskHandle_t)::<lambda(uint32_t)>; Next = {anonymous}::boot_selected(thm::qualification::SelectedRuntimeRoot&, SelectedOwnerLoop&, TaskHandle_t)::<lambda()>; Present = {anonymous}::boot_selected(thm::qualification::SelectedRuntimeRoot&, SelectedOwnerLoop&, TaskHandle_t)::<lambda(const char*)>]",
+            "kind": "static"
+          },
+          {
+            "bytes": 32,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:60:48:thm::qualification::SelectedBootStatus {anonymous}::boot_selected(thm::qualification::SelectedRuntimeRoot&, SelectedOwnerLoop&, TaskHandle_t)",
+            "kind": "static"
+          },
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:111:39:thm::qualification::SelectedInputStatus thm::qualification::SelectedLocalInputStream::notify_loss(Post&&) [with Post = {anonymous}::boot_selected(thm::qualification::SelectedRuntimeRoot&, SelectedOwnerLoop&, TaskHandle_t)::<lambda(uint32_t)>&]",
+            "kind": "static"
+          }
+        ],
+        "present_selected(": [
+          {
+            "bytes": 32,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:51:20:bool {anonymous}::present_selected(const thm::qualification::SelectedRuntimeRoot&, const char*)",
+            "kind": "static"
+          }
+        ],
+        "report_boot_heap()": [
+          {
+            "bytes": 64,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:33:24:void {anonymous}::report_boot_heap()",
+            "kind": "static"
+          }
+        ],
+        "report_boot_reset()": [
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:10:24:void {anonymous}::report_boot_reset()",
+            "kind": "static"
+          }
+        ],
+        "report_boot_stack()": [
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:17:24:void {anonymous}::report_boot_stack()",
+            "kind": "static"
+          }
+        ],
+        "void app_main()": [
+          {
+            "bytes": 432,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:76:17:void app_main()",
+            "kind": "static"
+          }
+        ]
+      }
+    },
+    "generated_partition_fit": {
+      "app_slot": {
+        "flags": 0,
+        "kind": 0,
+        "label": "factory",
+        "offset": 65536,
+        "size": 1048576,
+        "subtype": 0
+      },
+      "authenticated": false,
+      "configured_flash_bytes": 2097152,
+      "configured_table_offset": 32768,
+      "device_geometry_verified": false,
+      "image_bytes": 661792,
+      "ota_admitted": false,
+      "partition_count": 3,
+      "remaining_app_bytes": 386784,
+      "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
+      "table_bytes": 3072,
+      "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "write_authorized": false
+    },
+    "image_identity_refusals": {
+      "passed": 4,
+      "scope": "IN_MEMORY_GENERATED_IMAGE_MUTATIONS_ONLY",
+      "total": 4
+    },
+    "quarantine_manifest": {
+      "bytes": 16344,
+      "path": "selected-quarantine-manifest.json",
+      "sha256": "2809c38140e6648c61a8050a72f0d4637a977aabb80d9c0c366c87e0ba50e28c"
+    }
+  },
+  "comparison": {
+    "app_main_before_bytes": 432,
+    "app_main_after_bytes": 432,
+    "boot_adapter_frame_bytes": 32,
+    "boot_template_frame_bytes": 384,
+    "matched_frame_sum_arithmetic_only_bytes": 848,
+    "not_call_chain_bound": true,
+    "bin_growth_bytes": 176,
+    "flash_text_growth_bytes": 172,
+    "static_dram_delta_bytes": 0,
+    "iram_delta_bytes": 0
+  },
+  "decision": "No persistent frame reduction. Additional boot frames and image growth without demonstrated benefit; restore exact Rev573 selected entry. Preserve Rev574 audit evidence, do not promote as latest verified. Direct frame sum is arithmetic only, not proof of peak or simultaneous frame lifetime.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

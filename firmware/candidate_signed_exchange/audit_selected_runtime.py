@@ -131,10 +131,10 @@ for c in json.loads((build/"compile_commands.json").read_text()):
     assert any(pathlib.Path(x).name=="riscv32-esp-elf-g++" for x in args[:3])
     found[rel]=digest(p)
     if rel==entry:entry_stack=stack_for_command(c,args,build,
-        ("void app_main()", "report_boot_reset()", "report_boot_heap()", "report_boot_stack()", "boot_selected("),
+        ("void app_main()", "report_boot_reset()", "report_boot_heap()", "report_boot_stack()"),
         ("SelectedRuntimeRoot::SelectedRuntimeRoot()", "SdkNetworkOwnerLoop<Root>::advance()",
          "NetworkOwnerLoop<Root>::dispatch_notifications(", "SelectedRuntimeRoot::providers_unavailable()",
-         "NetworkOwnerLoop<Root>::dispatch(bool)", "present_selected("))
+         "NetworkOwnerLoop<Root>::dispatch(bool)"))
     if rel==sampler:sampler_stack=stack_for_command(c,args,build)
     if rel in thermal_units:
         thermal_stack[rel]=stack_for_command(c,args,build,*thermal_units[rel])
