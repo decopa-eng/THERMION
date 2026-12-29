@@ -1,0 +1,1061 @@
+{
+  "schema_version": 1,
+  "revision": 573,
+  "status": "VERIFIED_SCOPED_OWNER_DISPATCH_PROVIDER_STACK_AND_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "tested_commit": "1dc6198418df08cea5cd3cfea4e039445d2c145a",
+  "candidate_receipt": "spec/review/CANDIDATE-OWNER-DISPATCH-PROVIDER-STACK-REV573.json",
+  "conclusion": "success",
+  "linux_runtime": {
+    "run_id": 52504897977,
+    "job_id": 162435890638,
+    "exact_checkout_verified": true,
+    "tested_commit": "1dc6198418df08cea5cd3cfea4e039445d2c145a",
+    "checks": "9/9",
+    "additional_selected_boot": "PASS",
+    "additional_selected_input_loss": "PASS",
+    "additional_selected_board_unavailable": "PASS",
+    "additional_selected_owner_retired": "PASS",
+    "additional_selected_thermal_denial": "PASS",
+    "additional_selected_notification_invalid": "PASS",
+    "additional_selected_static_web_preview": "PASS",
+    "automatic_asset_generation": "PASS",
+    "markers": [
+      "THERMION_SDK_SELECTED_BOOT PASS",
+      "THERMION_SDK_SELECTED_INPUT_LOSS PASS",
+      "THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS",
+      "THERMION_SDK_SELECTED_OWNER_RETIRED PASS",
+      "THERMION_SDK_SELECTED_THERMAL_DENIAL PASS",
+      "THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS",
+      "THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS",
+      "THERMION_SDK_SELECTED_OWNER_ADAPTER PASS"
+    ],
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "upstream_libtool_warning_markers": 8,
+    "additional_selected_owner_adapter": "PASS"
+  },
+  "native": {
+    "run_id": 52504897939,
+    "jobs": [
+      {
+        "id": 162435890562,
+        "sanitizers": "OFF",
+        "checks": 4557,
+        "passed": 4557,
+        "upstream_libtool_warning_markers": 8,
+        "stack_parser_tests": "8/8"
+      },
+      {
+        "id": 162435891233,
+        "sanitizers": "ON",
+        "checks": 4557,
+        "passed": 4557,
+        "upstream_libtool_warning_markers": 8,
+        "stack_parser_tests": "8/8"
+      }
+    ],
+    "combined_checks": 9114,
+    "delta_per_profile": 3,
+    "exact_checkout_verified": true,
+    "first_party_warning_markers": 0,
+    "sanitizer_error_markers": 0,
+    "simulated_update_checks_per_profile": "68/68"
+  },
+  "target": {
+    "job_id": 162435890747,
+    "exact_checkout_verified": true,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "first_party_units": 84,
+    "elf_bytes": 19725872,
+    "elf_sha256": "71d6cad42ed625f6020af040cf65112badc6914e15aaa4b8f296ba50ecacbce9",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_version": "1.0.22~1",
+    "section_bytes": {
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".flash.rodata": 170380,
+      ".flash.text": 981386,
+      ".iram0.text": 65440
+    },
+    "section_delta_vs_rev572": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": -166,
+      ".iram0.text": 0
+    },
+    "first_party_warning_markers": 0,
+    "runtime_executed": false
+  },
+  "selected_runtime": {
+    "artifact_uploaded": false,
+    "board_provider_headers": {
+      "target_mock/components/thm_board/include/thm/mock_board.hpp": "3a3ba2efd886b554aa5c83906b59f0f4daff51bc97a826136354b9cec669436c",
+      "target_mock/components/thm_hal/include/thm/mock_hal.hpp": "f021b199a144a971146c725fe1028c4721f0c3f9b5436e253dc8e85d919c3ec2"
+    },
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "elf_bytes": 13981456,
+    "elf_sha256": "0ec8034d568a35f9924ff9068c5f1b07cd46016e18e6a82a27f0907d0b801e37",
+    "entry_stack": {
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "functions": 20,
+      "largest_frames": [
+        {
+          "bytes": 432,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:53:17:void app_main()",
+          "kind": "static"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:117:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 208,
+          "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:45:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 176,
+          "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:73:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        },
+        {
+          "bytes": 112,
+          "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:47:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+          "kind": "static"
+        }
+      ],
+      "matched_function_records": {
+        "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+          {
+            "bytes": 176,
+            "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:73:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "SdkNetworkOwnerLoop<Root>::advance()": [
+          {
+            "bytes": 208,
+            "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:45:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          }
+        ],
+        "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+        "SelectedRuntimeRoot::providers_unavailable()": [
+          {
+            "bytes": 112,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:47:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+            "kind": "static"
+          }
+        ],
+        "report_boot_heap()": [
+          {
+            "bytes": 64,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:33:24:void {anonymous}::report_boot_heap()",
+            "kind": "static"
+          }
+        ],
+        "report_boot_reset()": [
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:10:24:void {anonymous}::report_boot_reset()",
+            "kind": "static"
+          }
+        ],
+        "report_boot_stack()": [
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:17:24:void {anonymous}::report_boot_stack()",
+            "kind": "static"
+          }
+        ],
+        "void app_main()": [
+          {
+            "bytes": 432,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:53:17:void app_main()",
+            "kind": "static"
+          }
+        ]
+      },
+      "app_main_bytes": 432,
+      "app_main_delta_bytes": 0,
+      "max_reported_entry_unit_frame_bytes": 432,
+      "call_chain_bound": false
+    },
+    "first_party": {
+      "candidate_signed_exchange/main/blob_checkpoint.cpp": "beac4f577a2042b4af2d9c015ad3d3403af32d1637c8a1438c121526161c856c",
+      "candidate_signed_exchange/main/boot_confirmation.cpp": "927121cdca303c030d23c815012d26cbdfdb51a8efa1573c9a3f2bae117f8a4f",
+      "candidate_signed_exchange/main/candidate_application.cpp": "946686c5b6f221d523b88aacf226689ff614958d66c4af709001dbe9872410ab",
+      "candidate_signed_exchange/main/candidate_printer.cpp": "df513a1f3d70502acc38c34a102f8b07e4ba81b25d87caf60e2f226b638c05a0",
+      "candidate_signed_exchange/main/challenge_client.cpp": "2cfa29d6561b63671c897a6288091320f55f03b337b49c14f7c70bb6f69bfce9",
+      "candidate_signed_exchange/main/challenge_listener.cpp": "be415fcc5553f9b1309d6424b29f598c3ee84b29a67d8edd5278f1b9fcae0a6e",
+      "candidate_signed_exchange/main/challenge_tcp.cpp": "2e4d2645b714de03e8d078779a92acbd6d98a6c4705b88a929f9f88658287726",
+      "candidate_signed_exchange/main/challenge_wire.cpp": "f164a720b29a5d8786b49472182448f9abe44ffa0f4d57d53f4ca5c440bad37a",
+      "candidate_signed_exchange/main/durable_local_service.cpp": "067cc72a9c691cb7bfc6703425956ed20d09023e67f3c19abdecd10337f5e2c3",
+      "candidate_signed_exchange/main/leased_ota_stager.cpp": "00486d66b56ac4d2ca0768521636520ab9f8f92a54f0a588db18bb49e91b7f95",
+      "candidate_signed_exchange/main/local_stream.cpp": "8b7a3283711b5e62ab5ea686747132e72a4f775dd72d0af0bede3152abca0e83",
+      "candidate_signed_exchange/main/loopback_listener.cpp": "fa83e6506c17c321dd4def1ba9a39506585119486b9ed88d7a5063a3dea55ab7",
+      "candidate_signed_exchange/main/nvs_boot_runtime.cpp": "136b35f959691f5d404ea433d2b1000c1fd78414264d2c4b7aa50caeda8d215b",
+      "candidate_signed_exchange/main/nvs_installed_manifest.cpp": "969f68cd1ff308697a99b625b9fbd9b93991cd3cc0d3c7ae1cffb9b7297fa0ca",
+      "candidate_signed_exchange/main/nvs_local_storage.cpp": "3d0215a42fe9a824d879f6c4e3a38e0580dd6db5ba862968620025bac69e5a4b",
+      "candidate_signed_exchange/main/nvs_ota_selection_journal.cpp": "32f1e94ba9026e3d5d2b302a901483a45009880c2af08600e36062cc3f5f1a14",
+      "candidate_signed_exchange/main/nvs_wifi_profile.cpp": "5aaaf49a6bac6b814ef3e749460d806b81aec1e5bab431cd007d3763e388370d",
+      "candidate_signed_exchange/main/owned_loopback_exchange.cpp": "2060ec96fdefcbf6ae7a30cc818fdcef6109383c10545d14d6c29be663d2e254",
+      "candidate_signed_exchange/main/peer_provision.cpp": "f9d58765b7f429f516f118168efdc98b38a013fcaf4715931a20b0654de70266",
+      "candidate_signed_exchange/main/platform_clock.cpp": "8596d37499fd83b45ce04e7a2b949082540fbad6000dfc859ff6e5a6aaee69f3",
+      "candidate_signed_exchange/main/platform_entropy.cpp": "db1632c19a8f006d8a8e3ec034cfcb26559adb2d154368b28f334f0b3057b44c",
+      "candidate_signed_exchange/main/printer_http_exchange.cpp": "5a62e78f0ec92dbaaa4d828df1e5c834d118db9c2af6cf8bfd26270abb0a95a4",
+      "candidate_signed_exchange/main/sdk_boot_observation.cpp": "4c3566828e163e76cdcb92137eccca6fdf4401403ca8bd4a2bdd527d90f6ef8f",
+      "candidate_signed_exchange/main/sdk_local_tls.cpp": "3696447fb852bcaffb6e06f9df2555ef5d01a59232814dca364b1f7cf778bb01",
+      "candidate_signed_exchange/main/sdk_ota_stager.cpp": "247b5455f33af5794238ce5d3ffa63e90cbd98a82a74f4e12d7c89075b7a8fb3",
+      "candidate_signed_exchange/main/sdk_station_application.cpp": "63e123939e5142b4fda1fbb51dbdc6abe9b0b3fc31a061309137aa53c97ef49c",
+      "candidate_signed_exchange/main/selected_runtime.cpp": "15c1d33cdbb38d72854939bb9bbc3dc18b32551d46b42cca7dadce331ff512e1",
+      "candidate_signed_exchange/main/signed_http_exchange.cpp": "b0ef89f6c818f410b6ccf0ac8e987d81bea964aea2439c57581a473c01d3884d",
+      "candidate_signed_exchange/main/signed_reply_server.cpp": "66d334429dc27cb17466381703bf8cf3c2c3b8612d42c3fedcd473e9cf280dd5",
+      "candidate_signed_exchange/main/signed_reply_verifier.cpp": "e8bd114d7295f9c1c509f57701467beea3c082422b7a27daa073dc343ebb942f",
+      "candidate_signed_exchange/main/sodium_image_verifier.cpp": "8403a333d77b00e7552eb560ecfbb55ec825e763b76dc8a8ca8b75638016be5b",
+      "candidate_signed_exchange/main/station_lifecycle.cpp": "fd474046c3ecb1fff4402b90f44d6263cee5ef3aa75b46540ce979832174b6f1",
+      "candidate_signed_exchange/main/station_network_events.cpp": "01f6ef57acd242f50c75b05c6242242c88b5b6fddc751082875cf24afa08c6cf",
+      "candidate_signed_exchange/main/station_trial_driver.cpp": "22f832961e64160630e8329f4e9b7943235f844d5f58446b70aa6b25192efd75",
+      "candidate_signed_exchange/main/unverified_http_reply.cpp": "94ca6a74143631ca6bf5b8620ffea2e90c1673fe1a11172ddc0426f82ec1e2f9",
+      "candidate_signed_target/main/sodium_signature_grant.cpp": "fc39a0f30aebe92345b9fbe7e37ca2fe9ce3024f9133fbcba4a2f31ea6e5beed",
+      "candidate_sodium/main/sodium_verifier.cpp": "7a0a2a810179f14009228a74d23927b7167e84dc33d15d8a2eaa78395fae47a0",
+      "host/components/thm_config/mock_config.cpp": "dd448cf2c6c5ceace61f1c907a87b506e56099f228c4d42754706d67ecf8871a",
+      "host/components/thm_config/mock_fault_journal.cpp": "5f3288843d3a4229e3422022b4e070f7bc3bd6d6d3aacf457560db1f2205a8f6",
+      "host/components/thm_diagnostics/mock_diagnostics.cpp": "e28415f3a23462a06968efc193ce093e6e73030ecc6286d4b4846eb88c3f7dac",
+      "host/components/thm_fan/mock_fan.cpp": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e",
+      "host/components/thm_heater/mock_heater.cpp": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815",
+      "host/components/thm_local_ui/mock_local_ui.cpp": "bd0984c3cb9218ec36dc02d59121a0dbfa2039b700b494c9594a9cd0ed9fbbb1",
+      "host/components/thm_modes/mock_modes.cpp": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc",
+      "host/components/thm_output_gate/mock_output_gate.cpp": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9",
+      "host/components/thm_regulation/mock_regulation.cpp": "c45bdd8c8d4aa3fa2d33356c4aad92f4dea160ccaee800e5df5039acfe2ed293",
+      "host/components/thm_safety/mock_safety.cpp": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9",
+      "host/components/thm_sensor/mock_sensor.cpp": "a3c25d0b4176ca0c908f8154136cc0ad327acd731bf5090709c4ff0108e309e9",
+      "sdk_wifi_probe/sdk_resource_sample.cpp": "dab519a3dcca09d882c827681b807fde461e132f5a4508c9ea70768c17b78f25",
+      "sdk_wifi_probe/sdk_wifi_boot_preparation.cpp": "5ad6002614c26c0142c3422f1f72a685e8e8899c46e74373b41d528babf8bd76",
+      "sdk_wifi_probe/sdk_wifi_drain_probe.cpp": "ef2d16a4696c9ac59f75f7ab65ed50d8f46660d3eca130e604a2d9517031292b",
+      "sdk_wifi_probe/sdk_wifi_start_probe.cpp": "ff7143fa4899f93f73ab49975141656cc0648bfa5bb9462c3718144588f785d0",
+      "sdk_wifi_probe/sdk_wifi_stop_probe.cpp": "fe2c3497b2ece886aacd24d6e821679b3b20c636477329edb9e2e08817bd0bc6",
+      "software_candidate/components/thm_api/api_wire_input.cpp": "0483906e3a8140980766ac5cbc718801c22314dd486e79dfcd9d9d4aeb8a7053",
+      "software_candidate/components/thm_api/native_api_ingress.cpp": "b85151c936ba67f47854202a12295ea37e1a05e7c4f9fcfaeac55196ebb1564c",
+      "software_candidate/components/thm_api/signed_api_ingress.cpp": "badcc12619a86611819682c575b595ecbdb1f3f80027607890bf7eb98bf61bf2",
+      "software_candidate/components/thm_api/signed_http_socket_owner.cpp": "c06ee810c9e0ef37759216074001a5b578453779d2dbb1b1c69493090ac0da29",
+      "software_candidate/components/thm_config/maintenance_config_owner.cpp": "e9692acd0debb4e62c925e39e0868054c307637f62e38ad5f20beee7af124408",
+      "software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp": "23bf3ca9a76930d0297ca87fb6bdf4df7d5e2dc94c26ae0ce05fc6f6ebbe1014",
+      "software_candidate/components/thm_http/api_eof_socket_ingress.cpp": "02b6a57e3e7fdad461e4ac27edfcfbfe410ebed0a569d2c3e77da167d98c956c",
+      "software_candidate/components/thm_http/http_api_wire.cpp": "5c2004b8507cd65882ce7f4a94db24eca51fe28dfc2d31fac7a67e22e8e0f15f",
+      "software_candidate/components/thm_http/http_response_reader.cpp": "fae920556c6169764a2f1f6575a24e71035fc8dfa284906ba1221b53cc818b64",
+      "software_candidate/components/thm_modes/maintenance_intent_owner.cpp": "f95e2ecab69293bbd7cfd2683d8d8c5b16b1120e7458ac5499dd8534d0b4d8f8",
+      "software_candidate/components/thm_modes/remote_stop_owner.cpp": "ae506476ec62a19b81fdedb27e62b92d75b92bde3687ec11361525f24207b8ba",
+      "software_candidate/components/thm_mqtt/mqtt_api_wire.cpp": "33352c18e0c06930e98496a108c5de2046a9752d72734284c8b7a2cfa8f16ba7",
+      "software_candidate/components/thm_mqtt/mqtt_message_reader.cpp": "a8848a28745ebe6a52ea2a5f59812850e13cb9f03e87e0563104f8ea1b9fa2e0",
+      "software_candidate/components/thm_platform/boot_evidence_owner.cpp": "038bda29d3beb9dd2bc6f35001ecc3432c216cdf2244a01ff66ba32c24fab41b",
+      "software_candidate/components/thm_printer_bambu/bambu_report_observation.cpp": "b08e30fa7890919e1550f2ce68a651eb4c3bd867bc3b7c68b087194e0969bea9",
+      "software_candidate/components/thm_printer_klipper/moonraker_observation.cpp": "4b8dd2ccc301c343a964baeb9534279d5baf0bbf1a4d7d2e4f7f67731b96b867",
+      "software_candidate/components/thm_printer_prusa/prusalink_observation.cpp": "8555251573097027343d16ec7167fc898b730df3b3bce5c1978f38facf4f6594",
+      "software_candidate/components/thm_printer_snapmaker/snapmaker_status_observation.cpp": "ed4a70d348bae6a91a51784f96c6ea3dfc33f7ebc5845e05685158f2d7f52943",
+      "software_candidate/components/thm_printer_snapmaker/snapmaker_status_request.cpp": "c5eddff3a1b24463b481a32658f8a6ea72a4da8720563d0b0a41549c4a4de7a5",
+      "software_candidate/components/thm_safety/maintenance_admission_owner.cpp": "fe3c39718bf282d7040546fa20e42d4dd4ee758bece6d4e02a4a231871ae9fa7",
+      "software_candidate/components/thm_storage/flash_completion_witness.cpp": "22a596728f090b97b97994f71770bec0222dcec603c66a1af6048c2af54c8375",
+      "software_candidate/components/thm_storage/flash_lease_owner.cpp": "200ed8beb3d1273240add68fc1bd2b57f5a84f6c94c1c11ecb62c0eaf1af69b0",
+      "software_candidate/components/thm_update/configured_update_owner.cpp": "d559de3a032f32303b0bdc674370334740dfd8a243d109b737db4d9b65e615ed",
+      "software_candidate/components/thm_update/maintenance_session.cpp": "d5e684443a0e18eaceea9821d800215c46f65580a1058ba580d69002228f94ee",
+      "software_candidate/components/thm_update/update_lease_session.cpp": "de7cb0cb1d2a4f7f2c2287d04af8fae2bc48c9f85a8164786f636c8549b3f599",
+      "software_candidate/components/thm_update/update_request_owner.cpp": "48901a74cf8664f4937ab9a823bf22f22dd47539fff588d00b9306983f1259d0",
+      "software_candidate/components/thm_web_ui/web_ui_proof.cpp": "6e0a02cb639fa0410b662af60c9f254ef235c68c4628114ee26a9aebe3ab5ed5",
+      "software_candidate/components/thm_websocket/websocket_api_wire.cpp": "06a066f5bc4cdbb4c91763c34c2828257f7533d4c47cc904d8ae488868a90d2e",
+      "software_candidate/components/thm_wifi/network_status_owner.cpp": "1e645aea27b3fb1e37a1aae97235ca08dc1960c059c8f779a361ccccd547760b",
+      "software_candidate/components/thm_wifi/wifi_setup_owner.cpp": "00fa23a3103d55b9725aa179c98ad23ba9a85549cef569f9c0e0f265422be280",
+      "target_mock/components/thm_board/mock_board.cpp": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f",
+      "target_mock/components/thm_hal/mock_hal.cpp": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d",
+      "web_ui/web_asset.cpp": "3abd28062ed2babad3fc98058b512f9726b78acb5f8befe886fc9d7f16e2d237",
+      "web_ui/web_response.cpp": "4be452121a2481a59f21157dd9682e6cb0811fc0a6c9ff41e8930372743169d4"
+    },
+    "first_party_units": 87,
+    "fixture_elf_sha256": "71d6cad42ed625f6020af040cf65112badc6914e15aaa4b8f296ba50ecacbce9",
+    "generated_partition_fit": {
+      "app_slot": {
+        "flags": 0,
+        "kind": 0,
+        "label": "factory",
+        "offset": 65536,
+        "size": 1048576,
+        "subtype": 0
+      },
+      "authenticated": false,
+      "configured_flash_bytes": 2097152,
+      "configured_table_offset": 32768,
+      "device_geometry_verified": false,
+      "image_bytes": 661616,
+      "ota_admitted": false,
+      "partition_count": 3,
+      "remaining_app_bytes": 386960,
+      "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
+      "table_bytes": 3072,
+      "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "write_authorized": false
+    },
+    "image_bytes": 661616,
+    "image_identity": {
+      "authenticated": false,
+      "checksum": 214,
+      "checksum_matches": true,
+      "chip_id": 5,
+      "device_compatibility_verified": false,
+      "elf_identity_matches": true,
+      "embedded_elf_sha256": "0ec8034d568a35f9924ff9068c5f1b07cd46016e18e6a82a27f0907d0b801e37",
+      "entrypoint": 1077413424,
+      "esptool_version": "5.6.0",
+      "image_sha256": "d404959aaf9a5c89943a5533381a040ff233613ecfedb36816275099404923ee",
+      "product_acceptance": false,
+      "project_name": "thm_selected_runtime",
+      "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
+      "segment_count": 6,
+      "trailing_bytes": 0,
+      "validated_prefix_bytes": 661584,
+      "validation_digest_matches": true,
+      "validation_sha256": "75b45b0c103e8f229cbf66e22911d419d1ed84f7b95c28e47d426f98d94d841f",
+      "write_authorized": false
+    },
+    "image_identity_refusals": {
+      "passed": 4,
+      "scope": "IN_MEMORY_GENERATED_IMAGE_MUTATIONS_ONLY",
+      "total": 4
+    },
+    "image_sha256": "d404959aaf9a5c89943a5533381a040ff233613ecfedb36816275099404923ee",
+    "main_task_stack_report": {
+      "configured_bytes": 3584,
+      "full_runtime_bound": false,
+      "runtime_executed": false,
+      "runtime_high_water_measured": false,
+      "scope": "SDK_MAIN_TASK_MINIMUM_FREE_BYTES_LINK_ONLY"
+    },
+    "physical_operation_authorized": false,
+    "product_acceptance": false,
+    "quarantine_manifest": {
+      "bytes": 16344,
+      "path": "selected-quarantine-manifest.json",
+      "sha256": "97f2a9c37e6cc190aff9fc086fb7a3d22a81ce4ec12903bc4c10f62d7649b63e"
+    },
+    "reset_reason_report": {
+      "fault_cause_verified": false,
+      "runtime_executed": false,
+      "scope": "SDK_RAW_RESET_REASON_LINK_ONLY",
+      "startup_paths": [
+        "ready",
+        "refused"
+      ]
+    },
+    "resource_sampler_header_sha256": "b4601b5eaad00d1fedd3dbbffe7be68b5d96592139a3fdb800f1826eb4bf2c34",
+    "resource_sampler_stack": {
+      "dynamic_bounded": 0,
+      "dynamic_unbounded": 0,
+      "functions": 6,
+      "largest_frames": [
+        {
+          "bytes": 128,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:34:16:thm::HeapPairStatus thm::{anonymous}::pair_at(thm::HeapPairSample&, uint64_t, int64_t)",
+          "kind": "static"
+        },
+        {
+          "bytes": 64,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:6:16:thm::ResourceSample thm::{anonymous}::sample_heap_at(uint32_t, uint64_t, int64_t)",
+          "kind": "static"
+        },
+        {
+          "bytes": 32,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:27:16:thm::ResourceSample thm::sample_internal_heap(uint64_t)",
+          "kind": "static"
+        },
+        {
+          "bytes": 32,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:30:16:thm::ResourceSample thm::sample_internal_dma_heap(uint64_t)",
+          "kind": "static"
+        },
+        {
+          "bytes": 32,
+          "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:74:16:thm::HeapPairStatus thm::sample_internal_heap_pair_since(HeapPairSample&, uint64_t, uint64_t)",
+          "kind": "static"
+        }
+      ]
+    },
+    "runtime_executed": false,
+    "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
+    "sdkconfig_sha256": "f769b05eb7cdc2f7a1d9a2b70c9f6af477f4724f6a45cc0eaceb577fa32c0fee",
+    "section_bytes": {
+      ".dram0.bss": 15848,
+      ".dram0.data": 7900,
+      ".flash.rodata": 128344,
+      ".flash.text": 489332,
+      ".iram0.text": 35362
+    },
+    "selected_only_source_units": [
+      "candidate_signed_exchange/main/selected_runtime.cpp",
+      "sdk_wifi_probe/sdk_resource_sample.cpp",
+      "target_mock/components/thm_board/mock_board.cpp",
+      "target_mock/components/thm_hal/mock_hal.cpp",
+      "web_ui/web_asset.cpp",
+      "web_ui/web_response.cpp"
+    ],
+    "shared_source_units": 81,
+    "static_web_preview": {
+      "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
+      "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
+      "generated_header_sha256": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
+      "gzip_bytes": 1224,
+      "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+      "header_sha256": {
+        "web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
+        "web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd"
+      },
+      "network_transport_admitted": false,
+      "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
+      "raw_bytes": 2527,
+      "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+      "runtime_executed": false,
+      "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
+    },
+    "thermal_startup_stack": {
+      "call_chain_bound": false,
+      "configured_main_task_stack_bytes": 3584,
+      "dynamic_unbounded_in_observed_units": 0,
+      "runtime_high_water_measured": false,
+      "scope": "SELECTED_BUILD_PER_FUNCTION_GCC_FRAME_RECORDS_ONLY",
+      "unit_count": 8,
+      "units": {
+        "candidate_signed_exchange/main/candidate_application.cpp": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 112,
+          "largest_frames": [
+            {
+              "bytes": 560,
+              "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:745:17:thm::candidate::WifiSetupResult thm::qualification::CandidateApplication::stored_wifi_raw(uint64_t, std::optional<thm::candidate::WifiProfileRecord>, thm::candidate::NetworkTick, bool)",
+              "kind": "static"
+            },
+            {
+              "bytes": 544,
+              "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:141:19:0()",
+              "kind": "static"
+            },
+            {
+              "bytes": 496,
+              "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:73:6:bool thm::qualification::CandidateApplication::evaluate_thermal_denial(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 480,
+              "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:16:1:thm::qualification::CandidateApplication::CandidateApplication(const thm::MockSafetyConfig&, const thm::NumericMockConfig&, thm::candidate::NetworkTick, uint64_t, const thm::qualification::CandidateLocalStorage&, const thm::candidate::ImageTrustPolicy&, const thm::qualification::CandidateWifiSetup&, const thm::qualification::OtaTargetInspectionPort&)",
+              "kind": "static"
+            },
+            {
+              "bytes": 480,
+              "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:362:6:bool thm::qualification::CandidateApplication::start_periodic_printer(thm::qualification::NvsPrinterTrustAuthority&, thm::qualification::LanTlsEndpoint, std::string_view, std::span<const unsigned char>, thm::qualification::TlsWallTimePort, thm::candidate::SessionToken, thm::candidate::NetworkTick, thm::candidate::NetworkTick, unsigned int, bool)",
+              "kind": "static"
+            }
+          ],
+          "matched_function_records": {
+            "CandidateApplication::evaluate_thermal_denial(": [
+              {
+                "bytes": 496,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:73:6:bool thm::qualification::CandidateApplication::evaluate_thermal_denial(std::optional<long long unsigned int>)",
+                "kind": "static"
+              }
+            ],
+            "CandidateApplication::observe_safety(": [
+              {
+                "bytes": 352,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:54:6:void thm::qualification::CandidateApplication::observe_safety(std::optional<long long unsigned int>)",
+                "kind": "static"
+              }
+            ],
+            "CandidateApplication::observe_unconfigured_thermal(": [
+              {
+                "bytes": 96,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:116:6:bool thm::qualification::CandidateApplication::observe_unconfigured_thermal()",
+                "kind": "static"
+              }
+            ],
+            "CandidateApplication::unconfigured_thermal_denial_observed(": [
+              {
+                "bytes": 64,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:92:6:bool thm::qualification::CandidateApplication::unconfigured_thermal_denial_observed() const",
+                "kind": "static"
+              }
+            ]
+          }
+        },
+        "candidate_signed_exchange/main/platform_clock.cpp": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 1,
+          "largest_frames": [
+            {
+              "bytes": 16,
+              "function": "/work/firmware/candidate_signed_exchange/main/platform_clock.cpp:12:28:std::optional<long long unsigned int> thm::qualification::platform_monotonic_tick()",
+              "kind": "static"
+            }
+          ],
+          "matched_function_records": {
+            "platform_monotonic_tick(": [
+              {
+                "bytes": 16,
+                "function": "/work/firmware/candidate_signed_exchange/main/platform_clock.cpp:12:28:std::optional<long long unsigned int> thm::qualification::platform_monotonic_tick()",
+                "kind": "static"
+              }
+            ]
+          }
+        },
+        "host/components/thm_fan/mock_fan.cpp": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 1,
+          "largest_frames": [
+            {
+              "bytes": 16,
+              "function": "/work/firmware/host/components/thm_fan/mock_fan.cpp:3:15:thm::FanIntentView thm::MockFan::evaluate(const thm::ThermalMockContext&, const thm::ProtectiveCoolingAssessment&, std::optional<long long unsigned int>) const",
+              "kind": "static"
+            }
+          ],
+          "matched_function_records": {
+            "MockFan::evaluate(": [
+              {
+                "bytes": 16,
+                "function": "/work/firmware/host/components/thm_fan/mock_fan.cpp:3:15:thm::FanIntentView thm::MockFan::evaluate(const thm::ThermalMockContext&, const thm::ProtectiveCoolingAssessment&, std::optional<long long unsigned int>) const",
+                "kind": "static"
+              }
+            ]
+          }
+        },
+        "host/components/thm_heater/mock_heater.cpp": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 1,
+          "largest_frames": [
+            {
+              "bytes": 16,
+              "function": "/work/firmware/host/components/thm_heater/mock_heater.cpp:3:18:thm::HeaterIntentView thm::MockHeater::evaluate(const thm::ThermalMockContext&) const",
+              "kind": "static"
+            }
+          ],
+          "matched_function_records": {
+            "MockHeater::evaluate(": [
+              {
+                "bytes": 16,
+                "function": "/work/firmware/host/components/thm_heater/mock_heater.cpp:3:18:thm::HeaterIntentView thm::MockHeater::evaluate(const thm::ThermalMockContext&) const",
+                "kind": "static"
+              }
+            ]
+          }
+        },
+        "host/components/thm_output_gate/mock_output_gate.cpp": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 6,
+          "largest_frames": [
+            {
+              "bytes": 192,
+              "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:31:16:thm::MockGateResult thm::MockOutputGate::evaluate(const thm::MockGateRequest*)",
+              "kind": "static"
+            },
+            {
+              "bytes": 16,
+              "function": "/work/firmware/host/components/thm_contracts/include/thm/contracts.hpp:14:39:std::optional<long long unsigned int> thm::ClockPort::now() const",
+              "kind": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "/work/firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp:11:20:constexpr bool thm::MockGateIdentity::operator==(const thm::MockGateIdentity&) const",
+              "kind": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:16:6:void thm::MockOutputGate::retire_current_authority()",
+              "kind": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:25:16:thm::MockGateResult thm::MockOutputGate::submit(const thm::MockGateRequest&)",
+              "kind": "static"
+            }
+          ],
+          "matched_function_records": {
+            "MockOutputGate::evaluate(": [
+              {
+                "bytes": 192,
+                "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:31:16:thm::MockGateResult thm::MockOutputGate::evaluate(const thm::MockGateRequest*)",
+                "kind": "static"
+              }
+            ],
+            "MockOutputGate::observe(": [
+              {
+                "bytes": 0,
+                "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:28:16:thm::MockGateResult thm::MockOutputGate::observe()",
+                "kind": "static"
+              }
+            ]
+          }
+        },
+        "host/components/thm_regulation/mock_regulation.cpp": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 7,
+          "largest_frames": [
+            {
+              "bytes": 144,
+              "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:73:23:thm::NumericBoundaryResult thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)",
+              "kind": "static"
+            },
+            {
+              "bytes": 96,
+              "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:77:17:thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)::<lambda(B)>",
+              "kind": "static"
+            },
+            {
+              "bytes": 64,
+              "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:68:1:thm::MockRegulationBoundary::MockRegulationBoundary(thm::NumericSnapshotConfig)",
+              "kind": "static"
+            },
+            {
+              "bytes": 48,
+              "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:12:1:thm::MockRegulation::MockRegulation(thm::NumericMockConfig)",
+              "kind": "static"
+            },
+            {
+              "bytes": 48,
+              "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:20:19:thm::NumericMockResult thm::MockRegulation::evaluate(const thm::NumericMockInput&)",
+              "kind": "static"
+            }
+          ],
+          "matched_function_records": {
+            "MockRegulation::evaluate(": [
+              {
+                "bytes": 48,
+                "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:20:19:thm::NumericMockResult thm::MockRegulation::evaluate(const thm::NumericMockInput&)",
+                "kind": "static"
+              }
+            ],
+            "MockRegulationBoundary::evaluate(": [
+              {
+                "bytes": 144,
+                "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:73:23:thm::NumericBoundaryResult thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)",
+                "kind": "static"
+              },
+              {
+                "bytes": 96,
+                "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:77:17:thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)::<lambda(B)>",
+                "kind": "static"
+              }
+            ]
+          }
+        },
+        "host/components/thm_safety/mock_safety.cpp": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 5,
+          "largest_frames": [
+            {
+              "bytes": 112,
+              "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:32:1:thm::MockSafety::MockSafety(thm::MockSafetyConfig, uint64_t, thm::FaultRestoreView)",
+              "kind": "static"
+            },
+            {
+              "bytes": 64,
+              "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:115:17:thm::MockAcknowledge thm::MockSafety::acknowledge(const thm::MockSafetyInput&, uint64_t)",
+              "kind": "static"
+            },
+            {
+              "bytes": 48,
+              "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:45:20:thm::MockSafetyDecision thm::MockSafety::evaluate(const thm::MockSafetyInput&)",
+              "kind": "static"
+            },
+            {
+              "bytes": 32,
+              "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:26:1:thm::MockSafety::MockSafety(thm::MockSafetyConfig)",
+              "kind": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "/work/firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp:24:20:constexpr bool thm::SensorEpoch::operator==(const thm::SensorEpoch&) const",
+              "kind": "static"
+            }
+          ],
+          "matched_function_records": {
+            "MockSafety::evaluate(": [
+              {
+                "bytes": 48,
+                "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:45:20:thm::MockSafetyDecision thm::MockSafety::evaluate(const thm::MockSafetyInput&)",
+                "kind": "static"
+              }
+            ]
+          }
+        },
+        "host/components/thm_sensor/mock_sensor.cpp": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 9,
+          "largest_frames": [
+            {
+              "bytes": 112,
+              "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:37:14:thm::SampleStatus thm::MockSensor::submit(const thm::MockObservation&, std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 80,
+              "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:126:21:thm::MockControlSnapshot thm::MockSensor::control_snapshot(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 48,
+              "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:116:14:thm::MockSnapshot thm::MockSensor::snapshot(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 48,
+              "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:92:16:thm::SnapshotStatus thm::MockSensor::evaluate_pair(std::optional<long long unsigned int>, thm::SnapshotContext&, std::array<thm::SampleStatus, 2>&)",
+              "kind": "static"
+            },
+            {
+              "bytes": 32,
+              "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:23:1:thm::MockSensor::MockSensor(thm::MockSensorConfig)",
+              "kind": "static"
+            }
+          ],
+          "matched_function_records": {
+            "MockSensor::control_snapshot(": [
+              {
+                "bytes": 80,
+                "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:126:21:thm::MockControlSnapshot thm::MockSensor::control_snapshot(std::optional<long long unsigned int>)",
+                "kind": "static"
+              }
+            ],
+            "MockSensor::snapshot(": [
+              {
+                "bytes": 48,
+                "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:116:14:thm::MockSnapshot thm::MockSensor::snapshot(std::optional<long long unsigned int>)",
+                "kind": "static"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "section_delta_vs_rev572": {
+      ".dram0.bss": 0,
+      ".dram0.data": 0,
+      ".flash.rodata": 0,
+      ".flash.text": -170,
+      ".iram0.text": 0
+    },
+    "image_delta_bytes": -176,
+    "dispatch_provider_stack": {
+      "scope": "MATCHED_GCC_PER_FUNCTION_FRAME_EVIDENCE_ONLY",
+      "baseline_revision": 572,
+      "dispatch_notifications_before_bytes": 304,
+      "dispatch_notifications_after_bytes": 176,
+      "providers_unavailable_before_bytes": 288,
+      "providers_unavailable_after_bytes": 112,
+      "owner_advance_before_bytes": 208,
+      "owner_advance_after_bytes": 208,
+      "app_main_before_bytes": 432,
+      "app_main_after_bytes": 432,
+      "entry_unit_max_before_bytes": 432,
+      "entry_unit_max_after_bytes": 432,
+      "call_chain_bound": false,
+      "runtime_executed": false
+    }
+  },
+  "quarantine_manifest": {
+    "file": {
+      "bytes": 16344,
+      "path": "selected-quarantine-manifest.json",
+      "sha256": "97f2a9c37e6cc190aff9fc086fb7a3d22a81ce4ec12903bc4c10f62d7649b63e"
+    },
+    "manifest": {
+      "app_payload": {
+        "bytes": 661616,
+        "path": "thm_selected_runtime.bin",
+        "sha256": "d404959aaf9a5c89943a5533381a040ff233613ecfedb36816275099404923ee"
+      },
+      "archive_created": false,
+      "artifact_uploaded": false,
+      "authenticated": false,
+      "companion_evidence": {
+        "linked_elf": {
+          "bytes": 13981456,
+          "path": "thm_selected_runtime.elf",
+          "sha256": "0ec8034d568a35f9924ff9068c5f1b07cd46016e18e6a82a27f0907d0b801e37"
+        },
+        "partition_table": {
+          "bytes": 3072,
+          "path": "partition_table/partition-table.bin",
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+        }
+      },
+      "dependency_evidence": {
+        "complete_sbom": false,
+        "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+        "file_count": 733,
+        "license_file_sha256": {
+          "LICENSE": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683",
+          "libsodium/LICENSE": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683"
+        },
+        "license_review_complete": false,
+        "name": "espressif/libsodium",
+        "scope": "RESOLVED_COMPONENT_TREE_AND_LICENSE_FILE_OBSERVATIONS_ONLY",
+        "tree_sha256": "4fd7b3e98dfb72d4c91dd1e4fdc3bcce698176a1e7392ba6f0862ac4e6cf94c2",
+        "version": "1.0.22~1"
+      },
+      "device_compatibility_verified": false,
+      "generated_partition_fit": {
+        "app_slot": {
+          "flags": 0,
+          "kind": 0,
+          "label": "factory",
+          "offset": 65536,
+          "size": 1048576,
+          "subtype": 0
+        },
+        "authenticated": false,
+        "configured_flash_bytes": 2097152,
+        "configured_table_offset": 32768,
+        "device_geometry_verified": false,
+        "image_bytes": 661616,
+        "ota_admitted": false,
+        "partition_count": 3,
+        "remaining_app_bytes": 386960,
+        "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
+        "table_bytes": 3072,
+        "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "write_authorized": false
+      },
+      "image_identity": {
+        "authenticated": false,
+        "checksum": 214,
+        "checksum_matches": true,
+        "chip_id": 5,
+        "device_compatibility_verified": false,
+        "elf_identity_matches": true,
+        "embedded_elf_sha256": "0ec8034d568a35f9924ff9068c5f1b07cd46016e18e6a82a27f0907d0b801e37",
+        "entrypoint": 1077413424,
+        "esptool_version": "5.6.0",
+        "image_sha256": "d404959aaf9a5c89943a5533381a040ff233613ecfedb36816275099404923ee",
+        "product_acceptance": false,
+        "project_name": "thm_selected_runtime",
+        "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
+        "segment_count": 6,
+        "trailing_bytes": 0,
+        "validated_prefix_bytes": 661584,
+        "validation_digest_matches": true,
+        "validation_sha256": "75b45b0c103e8f229cbf66e22911d419d1ed84f7b95c28e47d426f98d94d841f",
+        "write_authorized": false
+      },
+      "inputs": {
+        "compile_commands_sha256": "5c051e191a1511e2b2fbc1a4ba022a415d58500ccec70f15c76cade10557c777",
+        "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+        "first_party_source_sha256": {
+          "candidate_signed_exchange/main/blob_checkpoint.cpp": "beac4f577a2042b4af2d9c015ad3d3403af32d1637c8a1438c121526161c856c",
+          "candidate_signed_exchange/main/boot_confirmation.cpp": "927121cdca303c030d23c815012d26cbdfdb51a8efa1573c9a3f2bae117f8a4f",
+          "candidate_signed_exchange/main/candidate_application.cpp": "946686c5b6f221d523b88aacf226689ff614958d66c4af709001dbe9872410ab",
+          "candidate_signed_exchange/main/candidate_printer.cpp": "df513a1f3d70502acc38c34a102f8b07e4ba81b25d87caf60e2f226b638c05a0",
+          "candidate_signed_exchange/main/challenge_client.cpp": "2cfa29d6561b63671c897a6288091320f55f03b337b49c14f7c70bb6f69bfce9",
+          "candidate_signed_exchange/main/challenge_listener.cpp": "be415fcc5553f9b1309d6424b29f598c3ee84b29a67d8edd5278f1b9fcae0a6e",
+          "candidate_signed_exchange/main/challenge_tcp.cpp": "2e4d2645b714de03e8d078779a92acbd6d98a6c4705b88a929f9f88658287726",
+          "candidate_signed_exchange/main/challenge_wire.cpp": "f164a720b29a5d8786b49472182448f9abe44ffa0f4d57d53f4ca5c440bad37a",
+          "candidate_signed_exchange/main/durable_local_service.cpp": "067cc72a9c691cb7bfc6703425956ed20d09023e67f3c19abdecd10337f5e2c3",
+          "candidate_signed_exchange/main/leased_ota_stager.cpp": "00486d66b56ac4d2ca0768521636520ab9f8f92a54f0a588db18bb49e91b7f95",
+          "candidate_signed_exchange/main/local_stream.cpp": "8b7a3283711b5e62ab5ea686747132e72a4f775dd72d0af0bede3152abca0e83",
+          "candidate_signed_exchange/main/loopback_listener.cpp": "fa83e6506c17c321dd4def1ba9a39506585119486b9ed88d7a5063a3dea55ab7",
+          "candidate_signed_exchange/main/nvs_boot_runtime.cpp": "136b35f959691f5d404ea433d2b1000c1fd78414264d2c4b7aa50caeda8d215b",
+          "candidate_signed_exchange/main/nvs_installed_manifest.cpp": "969f68cd1ff308697a99b625b9fbd9b93991cd3cc0d3c7ae1cffb9b7297fa0ca",
+          "candidate_signed_exchange/main/nvs_local_storage.cpp": "3d0215a42fe9a824d879f6c4e3a38e0580dd6db5ba862968620025bac69e5a4b",
+          "candidate_signed_exchange/main/nvs_ota_selection_journal.cpp": "32f1e94ba9026e3d5d2b302a901483a45009880c2af08600e36062cc3f5f1a14",
+          "candidate_signed_exchange/main/nvs_wifi_profile.cpp": "5aaaf49a6bac6b814ef3e749460d806b81aec1e5bab431cd007d3763e388370d",
+          "candidate_signed_exchange/main/owned_loopback_exchange.cpp": "2060ec96fdefcbf6ae7a30cc818fdcef6109383c10545d14d6c29be663d2e254",
+          "candidate_signed_exchange/main/peer_provision.cpp": "f9d58765b7f429f516f118168efdc98b38a013fcaf4715931a20b0654de70266",
+          "candidate_signed_exchange/main/platform_clock.cpp": "8596d37499fd83b45ce04e7a2b949082540fbad6000dfc859ff6e5a6aaee69f3",
+          "candidate_signed_exchange/main/platform_entropy.cpp": "db1632c19a8f006d8a8e3ec034cfcb26559adb2d154368b28f334f0b3057b44c",
+          "candidate_signed_exchange/main/printer_http_exchange.cpp": "5a62e78f0ec92dbaaa4d828df1e5c834d118db9c2af6cf8bfd26270abb0a95a4",
+          "candidate_signed_exchange/main/sdk_boot_observation.cpp": "4c3566828e163e76cdcb92137eccca6fdf4401403ca8bd4a2bdd527d90f6ef8f",
+          "candidate_signed_exchange/main/sdk_local_tls.cpp": "3696447fb852bcaffb6e06f9df2555ef5d01a59232814dca364b1f7cf778bb01",
+          "candidate_signed_exchange/main/sdk_ota_stager.cpp": "247b5455f33af5794238ce5d3ffa63e90cbd98a82a74f4e12d7c89075b7a8fb3",
+          "candidate_signed_exchange/main/sdk_station_application.cpp": "63e123939e5142b4fda1fbb51dbdc6abe9b0b3fc31a061309137aa53c97ef49c",
+          "candidate_signed_exchange/main/selected_runtime.cpp": "15c1d33cdbb38d72854939bb9bbc3dc18b32551d46b42cca7dadce331ff512e1",
+          "candidate_signed_exchange/main/signed_http_exchange.cpp": "b0ef89f6c818f410b6ccf0ac8e987d81bea964aea2439c57581a473c01d3884d",
+          "candidate_signed_exchange/main/signed_reply_server.cpp": "66d334429dc27cb17466381703bf8cf3c2c3b8612d42c3fedcd473e9cf280dd5",
+          "candidate_signed_exchange/main/signed_reply_verifier.cpp": "e8bd114d7295f9c1c509f57701467beea3c082422b7a27daa073dc343ebb942f",
+          "candidate_signed_exchange/main/sodium_image_verifier.cpp": "8403a333d77b00e7552eb560ecfbb55ec825e763b76dc8a8ca8b75638016be5b",
+          "candidate_signed_exchange/main/station_lifecycle.cpp": "fd474046c3ecb1fff4402b90f44d6263cee5ef3aa75b46540ce979832174b6f1",
+          "candidate_signed_exchange/main/station_network_events.cpp": "01f6ef57acd242f50c75b05c6242242c88b5b6fddc751082875cf24afa08c6cf",
+          "candidate_signed_exchange/main/station_trial_driver.cpp": "22f832961e64160630e8329f4e9b7943235f844d5f58446b70aa6b25192efd75",
+          "candidate_signed_exchange/main/unverified_http_reply.cpp": "94ca6a74143631ca6bf5b8620ffea2e90c1673fe1a11172ddc0426f82ec1e2f9",
+          "candidate_signed_target/main/sodium_signature_grant.cpp": "fc39a0f30aebe92345b9fbe7e37ca2fe9ce3024f9133fbcba4a2f31ea6e5beed",
+          "candidate_sodium/main/sodium_verifier.cpp": "7a0a2a810179f14009228a74d23927b7167e84dc33d15d8a2eaa78395fae47a0",
+          "host/components/thm_config/mock_config.cpp": "dd448cf2c6c5ceace61f1c907a87b506e56099f228c4d42754706d67ecf8871a",
+          "host/components/thm_config/mock_fault_journal.cpp": "5f3288843d3a4229e3422022b4e070f7bc3bd6d6d3aacf457560db1f2205a8f6",
+          "host/components/thm_diagnostics/mock_diagnostics.cpp": "e28415f3a23462a06968efc193ce093e6e73030ecc6286d4b4846eb88c3f7dac",
+          "host/components/thm_fan/mock_fan.cpp": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e",
+          "host/components/thm_heater/mock_heater.cpp": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815",
+          "host/components/thm_local_ui/mock_local_ui.cpp": "bd0984c3cb9218ec36dc02d59121a0dbfa2039b700b494c9594a9cd0ed9fbbb1",
+          "host/components/thm_modes/mock_modes.cpp": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc",
+          "host/components/thm_output_gate/mock_output_gate.cpp": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9",
+          "host/components/thm_regulation/mock_regulation.cpp": "c45bdd8c8d4aa3fa2d33356c4aad92f4dea160ccaee800e5df5039acfe2ed293",
+          "host/components/thm_safety/mock_safety.cpp": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9",
+          "host/components/thm_sensor/mock_sensor.cpp": "a3c25d0b4176ca0c908f8154136cc0ad327acd731bf5090709c4ff0108e309e9",
+          "sdk_wifi_probe/sdk_resource_sample.cpp": "dab519a3dcca09d882c827681b807fde461e132f5a4508c9ea70768c17b78f25",
+          "sdk_wifi_probe/sdk_wifi_boot_preparation.cpp": "5ad6002614c26c0142c3422f1f72a685e8e8899c46e74373b41d528babf8bd76",
+          "sdk_wifi_probe/sdk_wifi_drain_probe.cpp": "ef2d16a4696c9ac59f75f7ab65ed50d8f46660d3eca130e604a2d9517031292b",
+          "sdk_wifi_probe/sdk_wifi_start_probe.cpp": "ff7143fa4899f93f73ab49975141656cc0648bfa5bb9462c3718144588f785d0",
+          "sdk_wifi_probe/sdk_wifi_stop_probe.cpp": "fe2c3497b2ece886aacd24d6e821679b3b20c636477329edb9e2e08817bd0bc6",
+          "software_candidate/components/thm_api/api_wire_input.cpp": "0483906e3a8140980766ac5cbc718801c22314dd486e79dfcd9d9d4aeb8a7053",
+          "software_candidate/components/thm_api/native_api_ingress.cpp": "b85151c936ba67f47854202a12295ea37e1a05e7c4f9fcfaeac55196ebb1564c",
+          "software_candidate/components/thm_api/signed_api_ingress.cpp": "badcc12619a86611819682c575b595ecbdb1f3f80027607890bf7eb98bf61bf2",
+          "software_candidate/components/thm_api/signed_http_socket_owner.cpp": "c06ee810c9e0ef37759216074001a5b578453779d2dbb1b1c69493090ac0da29",
+          "software_candidate/components/thm_config/maintenance_config_owner.cpp": "e9692acd0debb4e62c925e39e0868054c307637f62e38ad5f20beee7af124408",
+          "software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp": "23bf3ca9a76930d0297ca87fb6bdf4df7d5e2dc94c26ae0ce05fc6f6ebbe1014",
+          "software_candidate/components/thm_http/api_eof_socket_ingress.cpp": "02b6a57e3e7fdad461e4ac27edfcfbfe410ebed0a569d2c3e77da167d98c956c",
+          "software_candidate/components/thm_http/http_api_wire.cpp": "5c2004b8507cd65882ce7f4a94db24eca51fe28dfc2d31fac7a67e22e8e0f15f",
+          "software_candidate/components/thm_http/http_response_reader.cpp": "fae920556c6169764a2f1f6575a24e71035fc8dfa284906ba1221b53cc818b64",
+          "software_candidate/components/thm_modes/maintenance_intent_owner.cpp": "f95e2ecab69293bbd7cfd2683d8d8c5b16b1120e7458ac5499dd8534d0b4d8f8",
+          "software_candidate/components/thm_modes/remote_stop_owner.cpp": "ae506476ec62a19b81fdedb27e62b92d75b92bde3687ec11361525f24207b8ba",
+          "software_candidate/components/thm_mqtt/mqtt_api_wire.cpp": "33352c18e0c06930e98496a108c5de2046a9752d72734284c8b7a2cfa8f16ba7",
+          "software_candidate/components/thm_mqtt/mqtt_message_reader.cpp": "a8848a28745ebe6a52ea2a5f59812850e13cb9f03e87e0563104f8ea1b9fa2e0",
+          "software_candidate/components/thm_platform/boot_evidence_owner.cpp": "038bda29d3beb9dd2bc6f35001ecc3432c216cdf2244a01ff66ba32c24fab41b",
+          "software_candidate/components/thm_printer_bambu/bambu_report_observation.cpp": "b08e30fa7890919e1550f2ce68a651eb4c3bd867bc3b7c68b087194e0969bea9",
+          "software_candidate/components/thm_printer_klipper/moonraker_observation.cpp": "4b8dd2ccc301c343a964baeb9534279d5baf0bbf1a4d7d2e4f7f67731b96b867",
+          "software_candidate/components/thm_printer_prusa/prusalink_observation.cpp": "8555251573097027343d16ec7167fc898b730df3b3bce5c1978f38facf4f6594",
+          "software_candidate/components/thm_printer_snapmaker/snapmaker_status_observation.cpp": "ed4a70d348bae6a91a51784f96c6ea3dfc33f7ebc5845e05685158f2d7f52943",
+          "software_candidate/components/thm_printer_snapmaker/snapmaker_status_request.cpp": "c5eddff3a1b24463b481a32658f8a6ea72a4da8720563d0b0a41549c4a4de7a5",
+          "software_candidate/components/thm_safety/maintenance_admission_owner.cpp": "fe3c39718bf282d7040546fa20e42d4dd4ee758bece6d4e02a4a231871ae9fa7",
+          "software_candidate/components/thm_storage/flash_completion_witness.cpp": "22a596728f090b97b97994f71770bec0222dcec603c66a1af6048c2af54c8375",
+          "software_candidate/components/thm_storage/flash_lease_owner.cpp": "200ed8beb3d1273240add68fc1bd2b57f5a84f6c94c1c11ecb62c0eaf1af69b0",
+          "software_candidate/components/thm_update/configured_update_owner.cpp": "d559de3a032f32303b0bdc674370334740dfd8a243d109b737db4d9b65e615ed",
+          "software_candidate/components/thm_update/maintenance_session.cpp": "d5e684443a0e18eaceea9821d800215c46f65580a1058ba580d69002228f94ee",
+          "software_candidate/components/thm_update/update_lease_session.cpp": "de7cb0cb1d2a4f7f2c2287d04af8fae2bc48c9f85a8164786f636c8549b3f599",
+          "software_candidate/components/thm_update/update_request_owner.cpp": "48901a74cf8664f4937ab9a823bf22f22dd47539fff588d00b9306983f1259d0",
+          "software_candidate/components/thm_web_ui/web_ui_proof.cpp": "6e0a02cb639fa0410b662af60c9f254ef235c68c4628114ee26a9aebe3ab5ed5",
+          "software_candidate/components/thm_websocket/websocket_api_wire.cpp": "06a066f5bc4cdbb4c91763c34c2828257f7533d4c47cc904d8ae488868a90d2e",
+          "software_candidate/components/thm_wifi/network_status_owner.cpp": "1e645aea27b3fb1e37a1aae97235ca08dc1960c059c8f779a361ccccd547760b",
+          "software_candidate/components/thm_wifi/wifi_setup_owner.cpp": "00fa23a3103d55b9725aa179c98ad23ba9a85549cef569f9c0e0f265422be280",
+          "target_mock/components/thm_board/mock_board.cpp": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f",
+          "target_mock/components/thm_hal/mock_hal.cpp": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d",
+          "web_ui/web_asset.cpp": "3abd28062ed2babad3fc98058b512f9726b78acb5f8befe886fc9d7f16e2d237",
+          "web_ui/web_response.cpp": "4be452121a2481a59f21157dd9682e6cb0811fc0a6c9ff41e8930372743169d4"
+        },
+        "sdkconfig_sha256": "f769b05eb7cdc2f7a1d9a2b70c9f6af477f4724f6a45cc0eaceb577fa32c0fee",
+        "static_web_preview": {
+          "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
+          "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
+          "generated_header_sha256": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
+          "gzip_bytes": 1224,
+          "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+          "header_sha256": {
+            "web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
+            "web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd"
+          },
+          "network_transport_admitted": false,
+          "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
+          "raw_bytes": 2527,
+          "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+          "runtime_executed": false,
+          "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
+        }
+      },
+      "ota_admitted": false,
+      "product_acceptance": false,
+      "profile": "SELECTED_NON_ACTUATING_RUNTIME",
+      "release_authorized": false,
+      "runtime_executed": false,
+      "schema_version": 1,
+      "scope": "QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+      "sdk": {
+        "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+        "compiler_version": "15.2.0",
+        "container": "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+        "language": "gnu++23",
+        "libc": "picolibc",
+        "optimization": "size",
+        "target": "esp32c3"
+      },
+      "source_commit": "1dc6198418df08cea5cd3cfea4e039445d2c145a",
+      "write_authorized": false
+    }
+  },
+  "fit_tests": {
+    "job_id": 162435890747,
+    "tests": 3,
+    "passed": 3
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52504898055,
+      52504898036,
+      52504897999,
+      52504897850,
+      52504897977,
+      52504897939
+    ],
+    "runs": [
+      {
+        "id": 52504898055,
+        "name": "Independent review preparation",
+        "conclusion": "success"
+      },
+      {
+        "id": 52504898036,
+        "name": "Documentation consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52504897999,
+        "name": "Development workflow consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52504897850,
+        "name": "Neutral specification consistency",
+        "conclusion": "success"
+      },
+      {
+        "id": 52504897977,
+        "name": "Software actual SDK TLS runtime",
+        "conclusion": "success"
+      },
+      {
+        "id": 52504897939,
+        "name": "Software isolated signed HTTP exchange",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "dispatch_provider_stack": {
+    "scope": "MATCHED_GCC_PER_FUNCTION_FRAME_EVIDENCE_ONLY",
+    "baseline_revision": 572,
+    "dispatch_notifications_before_bytes": 304,
+    "dispatch_notifications_after_bytes": 176,
+    "providers_unavailable_before_bytes": 288,
+    "providers_unavailable_after_bytes": 112,
+    "owner_advance_before_bytes": 208,
+    "owner_advance_after_bytes": 208,
+    "app_main_before_bytes": 432,
+    "app_main_after_bytes": 432,
+    "entry_unit_max_before_bytes": 432,
+    "entry_unit_max_after_bytes": 432,
+    "call_chain_bound": false,
+    "runtime_executed": false
+  },
+  "review": "Exact six workflows and four primary logs verified. Both matched frames improved (dispatch 304 to 176 B, provider check 288 to 112 B), owner advance and app_main unchanged; image -176 B, text -170 B, tracked DRAM/IRAM unchanged. Same SDK/config/asset/dependency identity, manifest links verified. Retain both optimizations; three new checks pass per native profile. No redundant dispatch.",
+  "limitations": [
+    "Same-agent review is not independent acceptance. Target link and GCC per-function frames only, no actual runtime stack peak, heap or CPU measurement. External HTTP backend, actual physical operation, product/release acceptance remain open."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
