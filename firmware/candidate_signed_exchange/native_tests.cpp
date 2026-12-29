@@ -5741,6 +5741,37 @@ void application_wifi_setup_tests(){
               clock_loop.dispatch_notifications(owner_input_loss_bit).network.state==NetworkLoopState::input_lost&&
               clock_witness.closes==1&&!clock_witness.polls&&!clock_witness.stops&&!clock_witness.displays,
               "input loss after clock failure does not repeat root cleanup");
+        // Unknown bits on the reserved notification slot are terminal,
+        // even when coalesced with recognized work or STOP. Test both a
+        // low unused bit and the highest bit; zero is a normal timeout.
+        for(std::uint32_t unexpected:{16U,0x80000000U}){
+            for(std::uint32_t known:{0U,owner_work_bit,owner_stop_bit,
+                owner_display_bit,owner_work_bit|owner_stop_bit|owner_display_bit,
+                owner_input_loss_bit|owner_stop_bit|owner_work_bit|owner_display_bit}){
+                LossRoot malformed;
+                NetworkOwnerLoop invalid_bits(malformed,2,1);
+                const auto event=invalid_bits.dispatch_notifications(unexpected|known);
+                const auto expected=(known&owner_input_loss_bit)?
+                    NetworkLoopState::input_lost:NetworkLoopState::notification_invalid;
+                check(event.network.state==expected&&!event.network.turn&&!event.network.wake&&
+                      !event.stop&&!event.display&&malformed.closes==1&&
+                      !malformed.polls&&!malformed.stops&&!malformed.displays,
+                      "invalid reserved notification refuses coalesced work and closes once");
+                check(invalid_bits.dispatch_notifications(owner_stop_bit|owner_display_bit).network.state==expected&&
+                      invalid_bits.dispatch(true).state==expected&&
+                      invalid_bits.wait_clock_failed().state==expected&&!invalid_bits.observe_wait_clock(0)&&
+                      invalid_bits.local_stop()==thm::LocalStopStatus::unavailable&&malformed.closes==1,
+                      "invalid reserved notification is terminal across all owner entry points");
+            }
+        }
+        check(clock_loop.dispatch_notifications(16U).network.state==NetworkLoopState::input_lost&&
+              clock_witness.closes==1,"malformed notification cannot change prior terminal loss");
+        LossRoot clock_first;
+        NetworkOwnerLoop faulted(clock_first,1,2);
+        check(faulted.wait_clock_failed().state==NetworkLoopState::clock_failed&&
+              faulted.dispatch_notifications(16U|owner_stop_bit).network.state==NetworkLoopState::clock_failed&&
+              clock_first.closes==1&&!clock_first.stops&&!clock_first.polls&&!clock_first.displays,
+              "malformed notification after clock fault does not repeat cleanup");
     }
     {
         check(owner_wait_ticks(10,10,100,65534)==0&&owner_wait_ticks(10,9,100,65534)==0&&

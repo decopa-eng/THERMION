@@ -10,7 +10,7 @@ namespace thm::qualification {
 // before a network turn whenever STOP is requested. Wake this loop on
 // new work or external events. An unconsumed result
 // must be handled in the same owner turn; it is never cached here.
-enum class NetworkLoopState : std::uint8_t { invalid, waiting, serviced, clock_failed, input_lost };
+enum class NetworkLoopState : std::uint8_t { invalid, waiting, serviced, clock_failed, input_lost, notification_invalid };
 struct NetworkLoopResult {
     NetworkLoopState state{NetworkLoopState::invalid};
     std::optional<CandidateNetworkTurn> turn{};
@@ -25,7 +25,7 @@ template<class Root> class NetworkOwnerLoop final {
     Root& root_;
     const candidate::NetworkTick active_,monitor_;
     std::optional<candidate::NetworkTick> last_{},wake_{};
-    bool initialized_{},busy_{},failed_{},display_pending_{},input_lost_{};
+    bool initialized_{},busy_{},failed_{},display_pending_{},input_lost_{},notification_invalid_{};
     [[nodiscard]] NetworkLoopResult clock_failed() noexcept {
         failed_=true;display_pending_=false;wake_.reset();root_.close();
         return {NetworkLoopState::clock_failed,{},{}};
@@ -40,7 +40,7 @@ public:
     // from before STOP. Caller must dispatch again before sleeping.
     // Only the serialized owner can invoke this; no callback reentry.
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept {
-        if(busy_||input_lost_)return thm::LocalStopStatus::unavailable;
+        if(busy_||input_lost_||notification_invalid_)return thm::LocalStopStatus::unavailable;
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
         initialized_=false;display_pending_=false;wake_.reset();
         return root_.local_stop();
@@ -50,6 +50,7 @@ public:
     [[nodiscard]] NetworkLoopResult wait_clock_failed() noexcept {
         if(busy_)return {};
         if(input_lost_)return {NetworkLoopState::input_lost,{},{}};
+        if(notification_invalid_)return {NetworkLoopState::notification_invalid,{},{}};
         if(failed_)return {NetworkLoopState::clock_failed,{},{}};
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
         return clock_failed();
@@ -57,7 +58,7 @@ public:
     // Observe the additional clock sample used to compute a wait. A
     // regression between dispatch and wait is terminal too.
     [[nodiscard]] bool observe_wait_clock(std::optional<candidate::NetworkTick> now) noexcept {
-        if(busy_||failed_||input_lost_)return false;
+        if(busy_||failed_||input_lost_||notification_invalid_)return false;
         if(!now||(last_&&*now<*last_)){(void)wait_clock_failed();return false;}
         last_=now;return true;
     }
@@ -72,11 +73,24 @@ public:
     [[nodiscard]] NetworkOwnerEventResult dispatch_notifications(std::uint32_t bits) noexcept {
         if(busy_)return {};
         if(input_lost_)return {{NetworkLoopState::input_lost,{},{}},{},{}};
+        if(notification_invalid_)return {{NetworkLoopState::notification_invalid,{},{}},{},{}};
         if(bits&owner_input_loss_bit){
             struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
             input_lost_=true;initialized_=false;display_pending_=false;wake_.reset();
             if(!failed_)root_.close();
             return {{NetworkLoopState::input_lost,{},{}},{},{}};
+        }
+        // The reserved slot is a typed local protocol. Unknown bits are
+        // not a timeout or permission to drive known coalesced work.
+        // Retire with logical STOP via close(), without a false STOP
+        // receipt. Explicit input loss retains priority; a prior clock
+        // fault has already closed the root and must not close it again.
+        if(bits&~owner_notification_mask){
+            if(failed_)return {{NetworkLoopState::clock_failed,{},{}},{},{}};
+            struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
+            notification_invalid_=true;initialized_=false;display_pending_=false;wake_.reset();
+            root_.close();
+            return {{NetworkLoopState::notification_invalid,{},{}},{},{}};
         }
         if(bits&owner_stop_bit)return {{},local_stop(),{}};
         if(bits&owner_display_bit)display_pending_=true;
@@ -98,6 +112,7 @@ public:
     [[nodiscard]] NetworkLoopResult dispatch(bool signaled=false) noexcept {
         if(busy_)return {};
         if(input_lost_)return {NetworkLoopState::input_lost,{},{}};
+        if(notification_invalid_)return {NetworkLoopState::notification_invalid,{},{}};
         if(!active_||active_>monitor_)return {};
         if(failed_)return {NetworkLoopState::clock_failed,{},{}};
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);

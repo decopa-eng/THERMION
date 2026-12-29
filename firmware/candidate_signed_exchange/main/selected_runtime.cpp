@@ -75,13 +75,15 @@ extern "C" void app_main(){
     report_boot_stack();
     for(;;){
         const auto event=loop.advance();
-        if(event.network.state==NetworkLoopState::input_lost){
+        if(event.network.state==NetworkLoopState::input_lost||
+           event.network.state==NetworkLoopState::notification_invalid){
             // The serialized owner already closed the root. No report or
             // automatic rearm; this is not physical STOP evidence.
             if(event.network.turn||event.network.wake||event.stop||event.display||root.owner_available()||!root.inhibited()){
                 refuse();return;
             }
-            std::puts("THERMION_SELECTED_RUNTIME INPUT_LOST");
+            std::puts(event.network.state==NetworkLoopState::input_lost?
+                "THERMION_SELECTED_RUNTIME INPUT_LOST":"THERMION_SELECTED_RUNTIME NOTIFICATION_INVALID");
             return;
         }
         if(event.display){

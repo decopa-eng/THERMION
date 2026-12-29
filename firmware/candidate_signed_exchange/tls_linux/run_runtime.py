@@ -152,6 +152,8 @@ def main():
         raise RuntimeError("selected board provider disposition missing")
     if "THERMION_SDK_SELECTED_OWNER_RETIRED PASS" not in proc.stdout:
         raise RuntimeError("selected owner retirement disposition missing")
+    if "THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS" not in proc.stdout:
+        raise RuntimeError("selected malformed notification retirement missing")
     if "THERMION_SDK_SELECTED_THERMAL_DENIAL PASS" not in proc.stdout:
         raise RuntimeError("selected thermal denial disposition missing")
     if "board=unqualified sensor=unavailable heater=unobserved fan=unobserved" not in proc.stdout:

@@ -178,6 +178,21 @@ extern "C" void app_main(){
         if(selected.owner_available()||selected.thermal_denial_observed()||
            selected_runtime_present(selected,prior_display,sink)!=SelectedPresentationStatus::invalid_event||reports!=1)
             fail("selected retired presentation");
+        // Independent selected root: verify malformed reserved bits do
+        // not publish a coalesced presentation or a false STOP receipt.
+        static SelectedRuntimeRoot malformed;
+        NetworkOwnerLoop malformed_loop(malformed,1000,5000);
+        if(malformed_loop.dispatch().state!=NetworkLoopState::serviced)
+            fail("selected malformed notification initial turn");
+        const auto invalid=malformed_loop.dispatch_notifications(
+            16U|owner_work_bit|owner_stop_bit|owner_display_bit);
+        if(invalid.network.state!=NetworkLoopState::notification_invalid||
+           invalid.network.turn||invalid.network.wake||invalid.stop||invalid.display||
+           malformed.owner_available()||!malformed.inhibited()||
+           malformed_loop.dispatch_notifications(owner_display_bit).network.state!=NetworkLoopState::notification_invalid||
+           malformed.poll_network_turn().wifi!=WifiConnectionState::closed)
+            fail("selected malformed notification retirement");
+        std::puts("THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS");
         std::puts("THERMION_SDK_SELECTED_OWNER_RETIRED PASS");
         std::puts("THERMION_SDK_SELECTED_INPUT_LOSS PASS");
         std::puts("THERMION_SDK_SELECTED_BOOT PASS");

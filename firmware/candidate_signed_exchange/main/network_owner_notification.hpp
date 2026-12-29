@@ -11,6 +11,8 @@ inline constexpr std::uint32_t owner_display_bit=4U;
 // Trusted local input stream loss, distinct from ordinary STOP. It retires
 // the owner and dominates all coalesced work; never a network peer event.
 inline constexpr std::uint32_t owner_input_loss_bit=8U;
+inline constexpr std::uint32_t owner_notification_mask=owner_work_bit|owner_stop_bit|
+    owner_display_bit|owner_input_loss_bit;
 // Finite waits round up to avoid spinning for a sub-tick remainder.
 // Saturate BEFORE arithmetic can overflow and never use the indefinite
 // RTOS sentinel for a finite deadline. A deadline is not a guarantee of
