@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev584 real SDK Linux stdout failure and sticky stream refusal, unchanged successful publication, native checks, selected target link and resource delta vs Rev583. No external producer, physical operation, flash, upload or release.",
+    "priority": "Continue INT-344-B scoped non-actuating selected integration; prioritize remaining provider/resource instrumentation integration, avoid further repetitive publication cases without material gaps. Preserve verified lifecycle and measured resource bounds. No external producer, physical operation, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85379,29 +85379,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev584 real SDK Linux stdout failure and sticky stream refusal, unchanged successful publication, native checks, selected target link and resource delta vs Rev583. No external producer, physical operation, flash, upload or release.",
+    "next": "Continue INT-344-B scoped non-actuating selected integration; prioritize remaining provider/resource instrumentation integration, avoid further repetitive publication cases without material gaps. Preserve verified lifecycle and measured resource bounds. No external producer, physical operation, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 584,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-PUBLICATION-FAILURE-REV584.json",
-      "latest_verified_revision": 583,
-      "latest_verified_commit": "e1edbb59be441e745a0c271e71d3797f9b79d4f9",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-SHARED-PUBLICATION-REV583-VERIFIED.json",
+      "latest_verified_revision": 584,
+      "latest_verified_commit": "2a53f2c4e120f30b3706f442ecfcca27cc1208f5",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PUBLICATION-FAILURE-REV584-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev584 real SDK Linux stdout failure and sticky stream refusal, unchanged successful publication, native checks, selected target link and resource delta vs Rev583. No external producer, physical operation, flash, upload or release.",
+      "next_executable_action": "Continue INT-344-B scoped non-actuating selected integration; prioritize remaining provider/resource instrumentation integration, avoid further repetitive publication cases without material gaps. Preserve verified lifecycle and measured resource bounds. No external producer, physical operation, flash, upload or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4588,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 583,
-        "sdk_linux_evidence_commit": "e1edbb59be441e745a0c271e71d3797f9b79d4f9",
+        "sdk_linux_evidence_revision": 584,
+        "sdk_linux_evidence_commit": "2a53f2c4e120f30b3706f442ecfcca27cc1208f5",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85414,7 +85414,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-SHARED-PUBLICATION-REV583-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PUBLICATION-FAILURE-REV584-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85465,8 +85465,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "2a53f2c4e120f30b3706f442ecfcca27cc1208f5",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,19 +85477,19 @@
       },
       "candidate_input_commit": "b0a9625fa6955e42ceaf7cb15c0eb745949f18e1",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 584,
         "receipt": "spec/review/CANDIDATE-SELECTED-PUBLICATION-FAILURE-REV584.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 583,
-          "commit": "e1edbb59be441e745a0c271e71d3797f9b79d4f9",
-          "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-PUBLICATION-REV583-VERIFIED.json",
-          "image_bytes": 661696,
-          "image_sha256": "cb943582054e23f897cc0b3bd0a1ebe30df73361454efb65b8c82827e2a62db3",
-          "elf_bytes": 13983208,
-          "elf_sha256": "ffbd895caa02d8ee0df20897a6d3d584b25afb517b12ddf3537fa0c9f2836461",
+          "revision": 584,
+          "commit": "2a53f2c4e120f30b3706f442ecfcca27cc1208f5",
+          "receipt": "spec/review/CANDIDATE-SELECTED-PUBLICATION-FAILURE-REV584-VERIFIED.json",
+          "image_bytes": 661824,
+          "image_sha256": "cd2fa0b7862adba4744b509e4fe857417346ad46fd40d82ad7cdde0810f346c5",
+          "elf_bytes": 13985348,
+          "elf_sha256": "fbfbcc815dd3eb9095715dbde254690e6c029f29a44ebe79767848f8500c2ad1",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85506,19 +85506,19 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 661696,
+            "image_bytes": 661824,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 386880,
+            "remaining_app_bytes": 386752,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16344,
+            "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "9f1f64d97433c1150f7e65089f70436a589320c15b9fb894e311a23fbd5b733d"
+            "sha256": "d2825f212aabaf898bb48b0e6d1c7e9084779e1e71579be631c09754ac666110"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85604,9 +85604,9 @@
             "physical_acceptance": false
           }
         },
-        "generated_partition_fit": "VERIFIED_REV583_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV584_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
-        "local_presentation": "REV583_SHARED_ACTUAL_SDK_LINUX_PUBLICATION_2_OF_2_TARGET_LINK_ONLY",
+        "local_presentation": "REV584_SHARED_ACTUAL_SDK_LINUX_PUBLICATION_AND_REAL_STREAM_FAILURE_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "REV581_TERMINAL_CLOCK_FAILURE_NATIVE_VERIFIED_SDK_REGRESSION_TARGET_LINK_ONLY",
@@ -85614,8 +85614,8 @@
         "thermal_startup_stack": "VERIFIED_REV570_COMPILER_FRAMES_ONLY",
         "reset_reason_report": "VERIFIED_REV570_LINK_ONLY",
         "main_task_stack_report": "VERIFIED_REV570_LINK_ONLY",
-        "image_identity": "VERIFIED_REV583_BUILD_ONLY",
-        "quarantine_manifest": "VERIFIED_REV583_BUILD_ONLY",
+        "image_identity": "VERIFIED_REV584_BUILD_ONLY",
+        "quarantine_manifest": "VERIFIED_REV584_BUILD_ONLY",
         "notification_validation": "REV580_EMPTY_NOTIFICATION_ACTUAL_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
         "static_web_preview": "NATIVE_AND_SDK_LINUX_VERIFIED_EXACT_DROM_ASSET_TARGET_LINK_ONLY",
         "asset_build": "RELOCATED_RULE_ACTUAL_SDK_LINUX_AND_ESP32C3_GENERATION_VERIFIED",
