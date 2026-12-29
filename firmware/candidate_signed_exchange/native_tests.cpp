@@ -7021,6 +7021,111 @@ void application_printer_http_tests(){
               "STOP, link change or overlength refuses and closes stream");
     }
 }
+void passive_printer_field_age_tests(){
+    using namespace thm::qualification;
+    using P=pa::PrinterProvider;using A=pa::PrinterActivity;
+    constexpr NetworkTick age=250000,session_budget=5000000,http_budget=1000000;
+    constexpr NetworkIdentity id{1,1};
+    constexpr std::string_view known=R"({"printer":{"state":"PRINTING"},"job":{"progress":0}})";
+    constexpr std::string_view unknown=R"({"printer":{"state":"BUSY"}})";
+    // The native result carries original field timestamps; the local
+    // dashboard consumes only value/unknown. Exercise both surfaces, with
+    // a still-live session and, on the dashboard path, an owned HTTP stream.
+    for(unsigned kind=0;kind<3;++kind)for(bool late:{false,true}){
+        const bool dashboard=kind==2,explicit_unknown=kind==1;
+        NetworkStatusOwner wifi(10000000);
+        struct Probe {
+            NetworkStatusOwner* source;
+            unsigned reads{};
+            bool armed{},delay{};
+            std::optional<NetworkTick> entered{},finished{};
+            std::optional<NetworkStatus> receipt{};
+        } probe{&wifi};
+        NetworkStatusPort borrowed{&probe,[](void* p,std::optional<NetworkTick> tick) noexcept {
+            auto& x=*static_cast<Probe*>(p);++x.reads;
+            const auto report=x.source->current(tick);
+            if(x.armed){
+                x.armed=false;x.entered=tick;x.receipt=report;
+                if(x.delay)std::this_thread::sleep_for(std::chrono::microseconds(age+10000));
+                x.finished=platform_monotonic_tick();
+            }
+            return report;
+        }};
+        thm::MockConfigRecord preference{thm::mock_config_schema,1,{true,1}};
+        const CandidateLocalStorage local{{&preference,[](void* p) noexcept -> thm::ConfigRead {
+            return {thm::ConfigReadStatus::record,*static_cast<thm::MockConfigRecord*>(p)};
+        },[](void*,thm::MockConfigRecord const&,thm::MockConfigRecord const&) noexcept {
+            return thm::ConfigCommit::not_committed;
+        }},{},0};
+        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,local);
+        const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,age,0,0};
+        const auto started=platform_monotonic_tick();if(!started)std::abort();
+        check(wifi.submit({id,1,*started,LinkPhase::addressed},started)&&app.select_printer(borrowed,config)&&
+              app.begin_printer(id,1,session_budget),"passive field age selected session");
+        auto submit=[&](std::uint64_t op,std::string_view body){
+            const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
+                "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
+            return app.submit_printer({L::http,id,1,op},
+                {reinterpret_cast<const std::uint8_t*>(frame.data()),frame.size()},http_budget);
+        };
+        check(submit(1,explicit_unknown?unknown:known),"passive field age parsed report");
+        const auto original=app.printer_view();
+        if(!original.observation.activity||!original.observation.progress_permille)std::abort();
+        const auto observed=original.observation.activity->observed_at;
+        check(original.observation.progress_permille->observed_at==observed&&
+              original.revisions.activity==1&&original.revisions.progress==1&&
+              (explicit_unknown?(!original.observation.activity->value&&!original.observation.progress_permille->value):
+                (original.observation.activity->value==A::printing&&original.observation.progress_permille->value==0)),
+              "initial field evidence distinguishes unknown and zero");
+        std::optional<TcpPair> pair;int fd=-1;
+        std::optional<NetworkTick> http_started;
+        if(dashboard){
+            pair.emplace();fd=pair->client;pair->client=-1;
+            http_started=platform_monotonic_tick();
+            check(app.begin_printer_http(OwnedStream(fd),{L::http,id,1,2},http_budget)&&!closed_fd(fd),
+                  "field age dashboard owns live transport");
+        }
+        const auto reads=probe.reads;probe.armed=true;probe.delay=late;
+        if(dashboard){
+            const auto display=app.local_dashboard();
+            check(display.enabled&&display.wifi==WifiConnectionState::unconfigured&&display.printer.provider==P::prusa&&
+                  (late?(!display.printer.activity&&!display.printer.progress_permille):
+                        (display.printer.activity==A::printing&&display.printer.progress_permille==0)),
+                  "dashboard must not publish stale fields even without timestamps");
+        }else{
+            const auto report=app.printer_view();
+            check(report.network==id&&report.lane==L::http&&report.observation.identity==original.observation.identity&&
+                  report.observation.evaluated_at==probe.entered&&!report.observation.chamber_milli_c&&
+                  !report.revisions.chamber,
+                  "field age preserves session, entry evaluation and unsupported chamber");
+            check(late?(!report.observation.activity&&!report.observation.progress_permille&&
+                        !report.revisions.activity&&!report.revisions.progress):
+                       (report.observation.activity&&report.observation.progress_permille&&
+                        report.observation.activity->observed_at==observed&&report.observation.progress_permille->observed_at==observed&&
+                        report.observation.activity->value==original.observation.activity->value&&
+                        report.observation.progress_permille->value==original.observation.progress_permille->value&&
+                        report.revisions.activity==1&&report.revisions.progress==1),
+                  "only expired fields and their revisions disappear; timely unknown/zero and timestamps remain");
+        }
+        check(probe.entered&&probe.finished&&probe.receipt&&addressed_identity(probe.receipt,probe.entered)==id&&
+              *probe.entered>=observed&&*probe.entered-observed<=age&&
+              (late?*probe.finished-observed>age:*probe.finished-observed<=age)&&
+              *probe.finished<*started+session_budget&&(!dashboard||(http_started&&*probe.finished<*http_started+http_budget))&&
+              probe.reads==reads+1,"actual field cutoff only, one valid borrowed receipt and live transport budgets");
+        if(dashboard){
+            char byte{};const auto count=recv(pair->server,&byte,1,MSG_DONTWAIT);
+            check(!closed_fd(fd)&&count<0&&(errno==EAGAIN||errno==EWOULDBLOCK),
+                  "field age alone retains owned HTTP without sending or retiring it");
+        }else{
+            check(submit(2,known),"same live session accepts genuinely newer observation after field age check");
+            const auto next=app.printer_view();
+            check(next.observation.activity&&next.observation.progress_permille&&
+                  next.observation.activity->value==A::printing&&next.observation.progress_permille->value==0&&
+                  next.observation.activity->observed_at>observed&&next.revisions.activity==2&&next.revisions.progress==2,
+                  "genuine newer report restores known fields without implicit session restart");
+        }
+    }
+}
 void application_printer_tests(){
     using namespace thm::qualification;
     using P=pa::PrinterProvider;using A=pa::PrinterActivity;
@@ -7364,6 +7469,6 @@ void station_trial_preflight_tests(){
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
+passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-11 / WF-12 / WF-15 / INT-344-B: inspect passive printer advisory field freshness at publication after a valid but slow borrowed provider read while the session/HTTP cutoff remains live (local dashboard omits evaluated_at). Demonstrate whether configured maximum age elapses before a displayed field/result returns; if demonstrated, recheck original field timestamps against declared age without fabricating refreshed observations, extra network reads or unnecessary provider retirement. Preserve explicit unknown, existing session and selected preview. No real peers, credentials, physical operation, flash or release.",
+    "priority": "WF-11 / WF-12 / WF-15 / INT-344-B: publish the exact Rev600 candidate branch with a non-force expected-head update once GitHub write capability is available; collect six applicable exact CI workflows, native ON/OFF (4870 expected each), SDK Linux regression and isolated/selected ESP32-C3 links, compare matched resources with Rev599, then promote only verified evidence. Local ASan/UBSan passed with leak detection disabled because the executor rejected LSan; hosted LSan remains required. Preserve all external peer, physical, product, independent and release gates.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 599,
+    "revision": 600,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-11 / WF-12 / WF-15 / INT-344-B: inspect passive printer advisory field freshness at publication after a valid but slow borrowed provider read while the session/HTTP cutoff remains live (local dashboard omits evaluated_at). Demonstrate whether configured maximum age elapses before a displayed field/result returns; if demonstrated, recheck original field timestamps against declared age without fabricating refreshed observations, extra network reads or unnecessary provider retirement. Preserve explicit unknown, existing session and selected preview. No real peers, credentials, physical operation, flash or release.",
+    "next": "WF-11 / WF-12 / WF-15 / INT-344-B: publish the exact Rev600 candidate branch with a non-force expected-head update once GitHub write capability is available; collect six applicable exact CI workflows, native ON/OFF (4870 expected each), SDK Linux regression and isolated/selected ESP32-C3 links, compare matched resources with Rev599, then promote only verified evidence. Local ASan/UBSan passed with leak detection disabled because the executor rejected LSan; hosted LSan remains required. Preserve all external peer, physical, product, independent and release gates.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 599,
-      "candidate_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599.json",
+      "candidate_revision": 600,
+      "candidate_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600.json",
       "latest_verified_revision": 599,
       "latest_verified_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
       "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-11 / WF-12 / WF-15 / INT-344-B: inspect passive printer advisory field freshness at publication after a valid but slow borrowed provider read while the session/HTTP cutoff remains live (local dashboard omits evaluated_at). Demonstrate whether configured maximum age elapses before a displayed field/result returns; if demonstrated, recheck original field timestamps against declared age without fabricating refreshed observations, extra network reads or unnecessary provider retirement. Preserve explicit unknown, existing session and selected preview. No real peers, credentials, physical operation, flash or release.",
+      "next_executable_action": "WF-11 / WF-12 / WF-15 / INT-344-B: publish the exact Rev600 candidate branch with a non-force expected-head update once GitHub write capability is available; collect six applicable exact CI workflows, native ON/OFF (4870 expected each), SDK Linux regression and isolated/selected ESP32-C3 links, compare matched resources with Rev599, then promote only verified evidence. Local ASan/UBSan passed with leak detection disabled because the executor rejected LSan; hosted LSan remains required. Preserve all external peer, physical, product, independent and release gates.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4824,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,7 +85479,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "16013b71072e7bc5665d471a7021501320546e52",
+      "candidate_input_commit": "12869545cf24da9ef491020742c637418ce578e7",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 599,
@@ -85758,6 +85758,18 @@
         "native_new_checks_per_profile": 28,
         "actual_deadline_exceeded": true,
         "missing_or_regressed_clock_separately_injected": false
+      },
+      "printer_passive_field_freshness": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 600,
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600.json",
+        "scope": "PASSIVE_PRINTER_FIELD_FRESHNESS_AT_PUBLICATION_WITH_LIVE_SESSION",
+        "focused_local_old": "43/46",
+        "focused_local_fixed": "46/46",
+        "native_local_off": "4870/4870",
+        "native_local_asan_ubsan": "4870/4870 (LSan disabled locally after executor refusal)",
+        "expected_native_new_checks_per_profile": 46,
+        "github_write_pending": true
       }
     },
     "historical_integration_through_rev360": {

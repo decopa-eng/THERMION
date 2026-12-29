@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "revision": 600,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-11",
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "12869545cf24da9ef491020742c637418ce578e7",
+  "input_content_tree": "1176a05fc6ddcc112b4c45108bf96530fb8b333f",
+  "branch": "integration/rev600-passive-field-freshness",
+  "previous_verified": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
+  "previous_verified_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
+  "scope": "PASSIVE_PRINTER_FIELD_FRESHNESS_AT_PUBLICATION_WITH_LIVE_SESSION",
+  "date_utc": "2026-12-29T20:53:10Z",
+  "takeover": {
+    "role": "SINGLE_ACCOUNTABLE_END_TO_END_THERMION_PROJECT_AGENT",
+    "source_exposure": "OWNER_AUTHORIZED_ORIGINAL_DEVELOPMENT_SOURCE_EXPOSED (THERMION repository, not an independent/unexposed lane)",
+    "transfer_snapshot_head": "66a10a6d96b9f6b2abe68d7caf081bde0a922c09",
+    "transfer_snapshot_is_main_ancestor": true,
+    "live_main_head": "12869545cf24da9ef491020742c637418ce578e7",
+    "verified_lineage": {
+      "588": {
+        "receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588-VERIFIED.json",
+        "source_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+        "source_tree": "5091219f8cc2104769376f9034de9fce80277e9b",
+        "exact_source_workflow_runs": [
+          52543123747,
+          52543123847,
+          52543123911,
+          52543123770,
+          52543123863,
+          52543124029
+        ],
+        "exact_successful_job_ids": [
+          162565785178,
+          162565785116,
+          162565785186,
+          162565785057,
+          162565785760,
+          162565785274,
+          162565785552,
+          162565785894
+        ],
+        "source_is_main_ancestor": true
+      },
+      "596": {
+        "receipt": "spec/review/CANDIDATE-PRINTER-PUBLICATION-DEADLINE-REV596-VERIFIED.json",
+        "source_commit": "1bd2a264d6eb34c725f93a2c6c848ed48ff19fb8",
+        "source_tree": "371d56235ee0f46170095acbe5583ccd9c41b975",
+        "exact_source_workflow_runs": [
+          52598569783,
+          52598569777,
+          52598569649,
+          52598569702,
+          52598569704,
+          52598569650
+        ],
+        "exact_successful_job_ids": [
+          162758234239,
+          162758234461,
+          162758234125,
+          162758234027,
+          162758234313,
+          162758234063,
+          162758234416,
+          162758234429
+        ],
+        "source_is_main_ancestor": true
+      },
+      "599": {
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
+        "source_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
+        "source_tree": "d916ed9c03fddcea0e8f33239bde9a3e258dc507",
+        "exact_source_workflow_runs": [
+          52608231264,
+          52608231315,
+          52608231836,
+          52608231579,
+          52608231454,
+          52608231352
+        ],
+        "exact_successful_job_ids": [
+          162791416911,
+          162791417309,
+          162791418658,
+          162791417815,
+          162791417843,
+          162791417441,
+          162791418039,
+          162791418052
+        ],
+        "source_is_main_ancestor": true
+      }
+    },
+    "github_api_checked_exact_runs": 18,
+    "github_api_checked_exact_jobs": 24,
+    "github_api_open_pull_requests": [],
+    "github_api_open_issues": [
+      2
+    ],
+    "research_branch_preserved": "df012677d85f197abd1a390b8fa25b73a2169388",
+    "latest_source_to_main_changed_paths": [
+      "CURRENT-PROJECT.json",
+      "DEVELOPMENT-BACKLOG.md",
+      "PROJECT-STATE.md",
+      "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json"
+    ],
+    "write_access": "NOT_AVAILABLE_IN_CURRENT_EXECUTOR; connected GitHub app confirmed, but no GitHub write tool exposed and authenticated git push dry-run refused; branch is local until actual publication succeeds."
+  },
+  "defect": "Rev599 samples the clock after borrowed network read, but only checks session and HTTP expiry. A still-live session may return a formerly fresh advisory whose per-field maximum age has elapsed during a valid delayed read; local dashboard drops the time metadata and displayed the stale known state/zero.",
+  "design": "Read the existing immutable maximum_age from the selected provider via four read-only inline accessors; no duplicated configuration or new persistent state. After existing Rev599 deadline/clock gates, project the returned copy per field using original observed_at, ordered subtraction and inclusive model age limit. Clear only expired patches and associated revision; retain actual entry evaluated_at, valid explicit unknown/zero and original timestamps, session identity and pending transport. No second network read, artificial timestamp refresh, retry or retirement for field age alone.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/candidate_printer.cpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp",
+    "firmware/software_candidate/components/thm_printer_bambu/include/thm/bambu_report_observation.hpp",
+    "firmware/software_candidate/components/thm_printer_klipper/include/thm/moonraker_observation.hpp",
+    "firmware/software_candidate/components/thm_printer_prusa/include/thm/prusalink_observation.hpp",
+    "firmware/software_candidate/components/thm_printer_snapmaker/include/thm/snapmaker_status_observation.hpp"
+  ],
+  "requirements": [
+    "THM-NR-12-02",
+    "THM-NR-12-03"
+  ],
+  "prior_main_ci": {
+    "commit": "12869545cf24da9ef491020742c637418ce578e7",
+    "run_ids": [
+      52609382964,
+      52609383223,
+      52609382967,
+      52609383155,
+      52609382955,
+      52609383055
+    ],
+    "all_success": true,
+    "branch": "main",
+    "scope": "LIVE_RUN_METADATA_EXACT_HEAD; no new execution claimed"
+  },
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 and hosted warning/error flags; local host, not exact hosted runner",
+    "dependency": "Official general-purpose libsodium 1.0.22-RELEASE tag 77e1ce5d6dee871c49ef211222ba18ef0c486bda, locally built static library (not hosted release archive).",
+    "focused_entry": "passive_printer_field_age_tests",
+    "focused_scope": "80 native workflow source units compiled, temporary narrowed test main with -Wno-unused-function (first harness include-path compile error corrected before execution); same tests and actual CLOCK_MONOTONIC on old and fixed implementations.",
+    "old_code": "43/46",
+    "old_exit_code": 1,
+    "old_log": {
+      "sha256": "3e437d5430151e7afea34514e8fde1756dec1342d9fcfb2a81ccfdae55a07caf",
+      "lines": [
+        "FAIL only expired fields and their revisions disappear; timely unknown/zero and timestamps remain",
+        "FAIL only expired fields and their revisions disappear; timely unknown/zero and timestamps remain",
+        "FAIL dashboard must not publish stale fields even without timestamps",
+        "THERMION_FOCUSED_FIELD_AGE_CHECKS 43/46"
+      ]
+    },
+    "fixed_code": "46/46",
+    "fixed_exit_code": 0,
+    "fixed_log": {
+      "sha256": "fdcc803731bd30034bcfbd502b3f840156434f815cb304131c0ceb311da1fd7e",
+      "lines": [
+        "THERMION_FOCUSED_FIELD_AGE_CHECKS 46/46"
+      ]
+    },
+    "native_off": {
+      "checks": "4870/4870",
+      "exit_code": 0,
+      "log": {
+        "sha256": "f168ece9916282b50d684ca03a0768f1fe7c427b4705b4c568b27a9613fc239b",
+        "lines": [
+          "THERMION_PROVISION_OWNER_BYTES 344 previous_layout 384\\nTHERMION_CLIENT_OWNER_BYTES 656 previous_layout 664",
+          "THERMION_SIGNED_INGRESS_BYTES 648 previous_layout 960",
+          "THERMION_SIGNED_SERVER_BYTES 984 previous_layout 1256 compact_layout 1120",
+          "THERMION_SIGNED_EXCHANGE_CHECKS 4870/4870"
+        ]
+      }
+    },
+    "native_on": {
+      "checks": "4870/4870",
+      "exit_code": 0,
+      "asan": true,
+      "ubsan": true,
+      "lsan": false,
+      "log": {
+        "sha256": "f168ece9916282b50d684ca03a0768f1fe7c427b4705b4c568b27a9613fc239b",
+        "lines": [
+          "THERMION_PROVISION_OWNER_BYTES 344 previous_layout 384\\nTHERMION_CLIENT_OWNER_BYTES 656 previous_layout 664",
+          "THERMION_SIGNED_INGRESS_BYTES 648 previous_layout 960",
+          "THERMION_SIGNED_SERVER_BYTES 984 previous_layout 1256 compact_layout 1120",
+          "THERMION_SIGNED_EXCHANGE_CHECKS 4870/4870"
+        ]
+      },
+      "initial_environment_failure": {
+        "exit_code": 1,
+        "log": {
+          "sha256": "bf60887b8d54d2dc35ab887db1c4d0f6ed4a4b1fc25cac756bb2dee1882979ac",
+          "lines": [
+            "==257==LeakSanitizer has encountered a fatal error.",
+            "==257==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1",
+            "==257==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+          ]
+        },
+        "remedy": "Rerun same ASan/UBSan executable with ASAN_OPTIONS=halt_on_error=1:detect_leaks=0; hosted leak detection not waived."
+      }
+    },
+    "provision_package_tool": "PASS",
+    "policy_identity_check": "PASS",
+    "expected_native_new_checks_per_profile": 46,
+    "timing_scope": "250000 us inclusive field age, 260000 us delayed original valid receipt, 5000000 us session and 1000000 us owned HTTP budgets. Known zero and explicit unknown, raw result and composed local dashboard, original timestamps/revisions, no extra read and no ownership loss. Synthetic PrusaLink data only; no physical timing, field compatibility, separate exact-age equality or other provider-specific delay injection.",
+    "record_checks": {
+      "documentation": {
+        "passed": true,
+        "sha256": "9ea14cc1e2d9d598d97e4943e4afc0a6be11ae403b1f61a295ed1080f52b9526",
+        "negative_cases_rejected": 40,
+        "document_links": 1409
+      },
+      "development_workflow": {
+        "passed": true,
+        "sha256": "67b86bad437b18da1e1dac30c9e4f55c5eaa27a63fa84c2bcb07360c41b36fc5"
+      },
+      "neutral_specification": {
+        "passed": true,
+        "sha256": "0dbbfc5bc3acd932b9c5b8d3245b886762dacea7bbe32578c7be216cc925457a"
+      },
+      "review_preparation": {
+        "passed": true,
+        "sha256": "a802b5ff1603fc56fd6e27658d10f72fe7c37b5d725119b15f89635e2c707046"
+      }
+    }
+  },
+  "tests_planned": [
+    "Exact hosted native ON/OFF (4870 expected checks/profile) including default ASan/UBSan/LSan, preserved existing tests.",
+    "Existing exact SDK Linux regression and isolated/selected non-actuating ESP32-C3 links; compare actual target image, resource sections, matched frames and app-slot fit against Rev599.",
+    "Exact documentation, neutral specification, workflow and review preparation consistency; no independent acceptance."
+  ],
+  "baseline": {
+    "source_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
+    "main_head": "12869545cf24da9ef491020742c637418ce578e7",
+    "native_checks_per_profile": 4824,
+    "sdk_linux_cases": 9,
+    "selected_image_bytes": 663296,
+    "selected_image_sha256": "76b4034b8fe205dc87fb117fdec258ceffec78e7bbb80bf017e08260dd6cf0a3"
+  },
+  "review": "Owner-authorized original THERMION integration; repository source exposure honestly classified; same-agent technical self-review only. No reference firmware implementation copied or adapted, no external peer or USB Flasher changes.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

@@ -36,6 +36,7 @@ public:
     [[nodiscard]] SessionResult fragment(SessionToken,std::size_t,std::span<std::uint8_t const>,bool,std::optional<NetworkTick>) noexcept;
     [[nodiscard]] bool ingest(SessionToken,std::optional<NetworkTick>) noexcept;
     [[nodiscard]] SessionResult notify(SessionToken,bool,std::optional<NetworkTick>) noexcept;
+    [[nodiscard]] NetworkTick maximum_age() const noexcept{return config_.maximum_age;}
     [[nodiscard]] NativeAdvisory view(std::optional<NetworkTick>) noexcept;
     [[nodiscard]] AdvisoryPort port() & noexcept;
     AdvisoryPort port() &&=delete;

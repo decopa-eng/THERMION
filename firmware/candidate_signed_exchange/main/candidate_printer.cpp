@@ -12,6 +12,13 @@ struct SensitiveStatusTarget {
     std::optional<SnapmakerStatusRequest> request;
     ~SensitiveStatusTarget(){if(request)sodium_memzero(request->bytes.data(),request->bytes.size());}
 };
+template<class T> void expire_field(pa::AdvisoryPatch<T>& field,std::uint64_t& revision,
+    NetworkTick now,NetworkTick maximum_age) noexcept {
+    // Match the model's inclusive age bound, with ordered subtraction.
+    if(field&&(field->observed_at>now||now-field->observed_at>maximum_age)){
+        field.reset();revision=0;
+    }
+}
 }
 bool CandidatePrinter::select(NetworkStatusPort network,pa::AdvisoryConfig config,
     std::string_view serial,SnapmakerProfile profile) noexcept {
@@ -91,9 +98,13 @@ NativeAdvisory CandidatePrinter::view() noexcept {
     if(closed_)return {};
     const auto now=platform_monotonic_tick();
     if(!now){close();return {};}
-    const auto result=std::visit([&](auto& owner) noexcept -> NativeAdvisory {
+    NetworkTick maximum_age{};
+    auto result=std::visit([&](auto& owner) noexcept -> NativeAdvisory {
         if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return {};
-        else return owner.view(now);
+        else {
+            maximum_age=owner.maximum_age();
+            return owner.view(now);
+        }
     },owner_);
     // A passive display read can be the first observer of session loss.
     // Its borrowed network callback may also cross a previously admitted
@@ -108,6 +119,13 @@ NativeAdvisory CandidatePrinter::view() noexcept {
     }
     // A session already expired at entry, with no owned transport, still
     // follows the provider's ordinary explicit higher-ID renewal contract.
+    // A live session does not extend field freshness. Filter the copied
+    // publication using its original observations, not a second provider
+    // read or a refreshed timestamp. Keep the actual entry evaluation tick
+    // and session identity; stale fields alone never retire the transport.
+    expire_field(result.observation.activity,result.revisions.activity,*after,maximum_age);
+    expire_field(result.observation.progress_permille,result.revisions.progress,*after,maximum_age);
+    expire_field(result.observation.chamber_milli_c,result.revisions.chamber,*after,maximum_age);
     return result;
 }
 bool CandidatePrinter::begin_http(OwnedStream&& stream,SessionToken token,NetworkTick duration,
