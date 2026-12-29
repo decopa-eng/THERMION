@@ -225,6 +225,12 @@ extern "C" void app_main(){
            denied.status()!=403||!denied.chunk(0,512).empty())
             fail("selected static web preview");
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
+        // Direct calls to the actual shared stdio sink, not a fake callback.
+        // A foreign report or null pointer must be refused before any output.
+        if(selected_runtime_publish(selected,"THERMION incorrect diagnostic report")||
+           selected_runtime_publish(selected,nullptr)||!selected.owner_available()||!selected.inhibited())
+            fail("selected concrete report scope");
+        std::puts("THERMION_SDK_SELECTED_REPORT_SCOPE PASS");
         std::puts("THERMION_SDK_SELECTED_THERMAL_DENIAL PASS");
         std::puts("THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS");
         if(!signal_owner_display(task))fail("selected SDK display post");

@@ -5661,6 +5661,10 @@ void application_wifi_setup_tests(){
             if(!fault){
                 check(selected.thermal_denial_observed(),
                       "selected boot executes actual unconfigured thermal denial chain");
+                check(!selected_runtime_publish(selected,"THERMION incorrect diagnostic report"),
+                      "concrete selected sink refuses foreign report before stdout");
+                check(!selected_runtime_publish(selected,nullptr)&&selected.owner_available()&&selected.inhibited(),
+                      "concrete selected sink refuses null report without changing owner");
                 using thm::WebMethod;
                 const auto get=selected.local_web_preview(true,WebMethod::get,true,"gzip");
                 const auto head=selected.local_web_preview(true,WebMethod::head,false,{});

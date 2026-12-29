@@ -80,6 +80,12 @@ public:
        plan.content_encoding()!="gzip"||plan.cache_control()!="no-store")return {};
     return plan.content_length();
 }
+// Constant, credential-free diagnostic disposition; no measured
+// temperature, physical output or actual network state is inferred.
+inline constexpr char selected_runtime_boot_report[]=
+    "THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED board=unqualified "
+    "sensor=unavailable heater=unobserved fan=unobserved wifi=unconfigured "
+    "display=disabled physical_acceptance=not_verified";
 // Actual selected diagnostic sink shared by target and SDK Linux.
 // No network transport, physical display or delivery acknowledgement.
 // A buffered or previously latched stream error must not masquerade as
@@ -87,9 +93,14 @@ public:
 // Only used in the inhibited local owner, never a control deadline.
 [[nodiscard]] inline bool selected_runtime_publish(SelectedRuntimeRoot const& root,
     char const* report) noexcept {
+    // Only the exact internally owned report token may reach stdout.
+    // Do not dereference, copy, compare contents of, or emit caller-supplied text.
+    // This pointer identity is a local sink contract, not admission;
+    // the fresh root/preview checks below remain mandatory.
+    if(report!=selected_runtime_boot_report)return false;
     const auto bytes=selected_web_preview_size(root);
     if(!bytes||std::ferror(stdout))return false;
-    return std::puts(report)>=0&&
+    return std::puts(selected_runtime_boot_report)>=0&&
         std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0&&
         std::fflush(stdout)==0&&!std::ferror(stdout);
 }
@@ -148,12 +159,6 @@ public:
         return selected_local_request(SelectedLocalRequest::stop,post);
     }
 };
-// Constant, credential-free diagnostic disposition; no measured
-// temperature, physical output or actual network state is inferred.
-inline constexpr char selected_runtime_boot_report[]=
-    "THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED board=unqualified "
-    "sensor=unavailable heater=unobserved fan=unobserved wifi=unconfigured "
-    "display=disabled physical_acceptance=not_verified";
 // Disabled display is exactly the empty projection; unavailable Wi-Fi
 // in this projection is distinct from the unconfigured network turn.
 [[nodiscard]] inline bool selected_disabled_display_ok(CandidateLocalDisplay const& d) noexcept {
