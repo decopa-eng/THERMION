@@ -41,14 +41,6 @@ public:
         return thm::plan_web_preview({admitted?thm::WebAdmission::admitted:thm::WebAdmission::denied,
             method,thm::WebRoute::preview,encoding_present,encoding});
     }
-    // Same local admission for the complete bounded offline wire fixture.
-    // No peer input, listener or transport authority is admitted.
-    [[nodiscard]] thm::WebPreviewPlan local_web_preview_wire(bool local_approval,
-        bool complete,std::string_view message) const noexcept {
-        const auto admitted=local_approval&&owner_available()&&inhibited()&&providers_unavailable();
-        return thm::plan_web_preview_wire(admitted?thm::WebAdmission::admitted:thm::WebAdmission::denied,
-            complete,message);
-    }
     // Reuse the qualified unavailable-provider implementations. This is
     // a negative admission check, not board detection or electrical proof.
     // No raw input is forwarded, even if an inconsistent provider appears.
@@ -82,7 +74,7 @@ public:
 // Actual selected presentation reports metadata only, not HTTP availability.
 [[nodiscard]] inline std::optional<std::size_t> selected_web_preview_size(
     SelectedRuntimeRoot const& root) noexcept {
-    const auto plan=root.local_web_preview_wire(true,true,"HEAD / HTTP/1.1\r\nHost: thermion.local\r\n\r\n");
+    const auto plan=root.local_web_preview(true,thm::WebMethod::head,false,{});
     if(plan.status()!=200||plan.send_body()||!plan.content_length()||
        plan.content_encoding()!="gzip"||plan.cache_control()!="no-store")return {};
     return plan.content_length();

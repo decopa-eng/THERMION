@@ -172,14 +172,6 @@ extern "C" void app_main(){
            head.content_length()!=preview.content_length()||!head.chunk(0,512).empty()||
            denied.status()!=403||!denied.chunk(0,512).empty())
             fail("selected static web preview");
-        const auto wire=selected.local_web_preview_wire(true,true,
-            "GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n");
-        const auto incomplete=selected.local_web_preview_wire(true,false,
-            "HEAD / HTTP/1.1\r\nHost: thermion.local\r\n\r\n");
-        if(wire.status()!=200||!wire.send_body()||wire.content_length()!=preview.content_length()||
-           wire.chunk(0,512).data()!=preview.chunk(0,512).data()||
-           incomplete.status()!=400||incomplete.content_length())
-            fail("selected offline preview wire");
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
         std::puts("THERMION_SDK_SELECTED_THERMAL_DENIAL PASS");
         std::puts("THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS");
@@ -224,8 +216,7 @@ extern "C" void app_main(){
            malformed.poll_network_turn().wifi!=WifiConnectionState::closed)
             fail("selected malformed notification retirement");
         if(malformed.local_web_preview(true,thm::WebMethod::get,false,{}).status()!=403||
-           selected_web_preview_size(malformed)||
-           malformed.local_web_preview_wire(true,true,"GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()!=403)
+           selected_web_preview_size(malformed))
             fail("selected retired web preview");
         // Isolated finite wait witness: a synthetic admitted turn supplies
         // a real monotonic deadline. No network, task creation or new lane.

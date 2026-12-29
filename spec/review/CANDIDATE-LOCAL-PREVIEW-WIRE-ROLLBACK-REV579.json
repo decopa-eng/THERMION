@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "revision": 579,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "06b4922314235b7dc033c20c1681e22820a7d53e",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-OWNER-DISPOSITION-REV576-VERIFIED.json",
+  "rejected_predecessor": "spec/review/CANDIDATE-LOCAL-PREVIEW-WIRE-SCAN-REV578-REJECTED.json",
+  "restore_source_commit": "6fe314c20ddb0f213a9426eacfc4bcc86b3882ab",
+  "restored_blobs": [
+    {
+      "path": "firmware/candidate_signed_exchange/main/selected_runtime.hpp",
+      "sha": "5e1f2b16b64211cc3d9617e449059d386dc4efed"
+    },
+    {
+      "path": "firmware/candidate_signed_exchange/native_tests.cpp",
+      "sha": "eabd387b42de2b613b34161a026e9e03d2a88075"
+    },
+    {
+      "path": "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+      "sha": "6403d42caf89aa5e7c8d5278f70b138ad66afbe7"
+    },
+    {
+      "path": "firmware/web_ui/include/web_response.hpp",
+      "sha": "69a7f3349e08159127df50e56bcbf39f2f82dafb"
+    },
+    {
+      "path": "firmware/web_ui/web_response.cpp",
+      "sha": "c90b2383bb8167d265d18fd84a57f00aa8842d41"
+    }
+  ],
+  "changes": [
+    "Restore exact five firmware source/header/test blobs from Rev576; retain all previously verified typed local preview and owner handling. Withdraw only speculative raw wire classification and its associated tests.",
+    "Preserve historical Rev577/578 receipts and all existing dependency and resource guards."
+  ],
+  "tests": "Use automatic applicable push CI; no duplicate dispatch. Require exact restored blobs, native ON/OFF, SDK Linux, selected target and all triggered combined/mock dependency and resource checks. Compare selected image and module frame metrics with Rev576.",
+  "limitations": [
+    "No new external transport capability. Rev576 remains latest verified until exact Rev579 CI is reviewed."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
