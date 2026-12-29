@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "Verify exact Rev585 selected target pair heap diagnostic link and resource delta vs Rev584, including report_boot_heap and pair sampler frames. Retain prior exact SDK Linux evidence only after unchanged explicit source manifest/diff check; no redundant SDK run. No physical operation, flash, upload or release.",
+    "priority": "Continue INT-344-B scoped software integration, prioritize feasible provider/resource evidence and matched optimization. Retain bounded boot heap pair and honest unavailable-provider state. No external producer, physical operation, flash, upload or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85379,30 +85379,30 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify exact Rev585 selected target pair heap diagnostic link and resource delta vs Rev584, including report_boot_heap and pair sampler frames. Retain prior exact SDK Linux evidence only after unchanged explicit source manifest/diff check; no redundant SDK run. No physical operation, flash, upload or release.",
+    "next": "Continue INT-344-B scoped software integration, prioritize feasible provider/resource evidence and matched optimization. Retain bounded boot heap pair and honest unavailable-provider state. No external producer, physical operation, flash, upload or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 585,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-PAIR-REV585.json",
-      "latest_verified_revision": 584,
-      "latest_verified_commit": "2a53f2c4e120f30b3706f442ecfcca27cc1208f5",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PUBLICATION-FAILURE-REV584-VERIFIED.json",
+      "latest_verified_revision": 585,
+      "latest_verified_commit": "f3d2be0a46880f34b46feb2469e1107036cbf885",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-PAIR-REV585-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "Verify exact Rev585 selected target pair heap diagnostic link and resource delta vs Rev584, including report_boot_heap and pair sampler frames. Retain prior exact SDK Linux evidence only after unchanged explicit source manifest/diff check; no redundant SDK run. No physical operation, flash, upload or release.",
+      "next_executable_action": "Continue INT-344-B scoped software integration, prioritize feasible provider/resource evidence and matched optimization. Retain bounded boot heap pair and honest unavailable-provider state. No external producer, physical operation, flash, upload or release.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 5,
         "native_checks_per_profile": 4588,
         "sdk_linux_cases": 9,
         "sdk_linux_evidence_revision": 584,
         "sdk_linux_evidence_commit": "2a53f2c4e120f30b3706f442ecfcca27cc1208f5",
-        "sdk_linux_status": "VERIFIED_EXACT_CI",
+        "sdk_linux_status": "VERIFIED_CARRIED_UNCHANGED_INPUTS",
         "isolated_target_units": 84
       },
       "int_344": {
@@ -85414,7 +85414,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PUBLICATION-FAILURE-REV584-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-PAIR-REV585-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85465,8 +85465,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "f3d2be0a46880f34b46feb2469e1107036cbf885",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,19 +85477,19 @@
       },
       "candidate_input_commit": "556f9e1fcbc1b655e21cdb6e53399e4be7c23e07",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 585,
         "receipt": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-PAIR-REV585.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 584,
-          "commit": "2a53f2c4e120f30b3706f442ecfcca27cc1208f5",
-          "receipt": "spec/review/CANDIDATE-SELECTED-PUBLICATION-FAILURE-REV584-VERIFIED.json",
-          "image_bytes": 661824,
-          "image_sha256": "cd2fa0b7862adba4744b509e4fe857417346ad46fd40d82ad7cdde0810f346c5",
-          "elf_bytes": 13985348,
-          "elf_sha256": "fbfbcc815dd3eb9095715dbde254690e6c029f29a44ebe79767848f8500c2ad1",
+          "revision": 585,
+          "commit": "f3d2be0a46880f34b46feb2469e1107036cbf885",
+          "receipt": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-PAIR-REV585-VERIFIED.json",
+          "image_bytes": 662432,
+          "image_sha256": "7dee1d3005f8f7c05488687cf093cec6470c2b0559b9dee94aad24aecb15d4e3",
+          "elf_bytes": 13985668,
+          "elf_sha256": "bac40c2359e12a674630ae834d20cd13ded4d9efaed74339dc8285c858abdda5",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85506,10 +85506,10 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 661824,
+            "image_bytes": 662432,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 386752,
+            "remaining_app_bytes": 386144,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
@@ -85518,7 +85518,7 @@
           "quarantine_manifest": {
             "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "d2825f212aabaf898bb48b0e6d1c7e9084779e1e71579be631c09754ac666110"
+            "sha256": "b1b4a384ed36fcd1ffbdee4e117e20d99f4358ecfb46e68314329692f6230406"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85602,10 +85602,20 @@
             "prior_terminal_checks_retained": true,
             "linux_clock_failure_injection": "PASS",
             "physical_acceptance": false
+          },
+          "boot_heap_report": {
+            "scope": "SDK_SEQUENTIAL_INTERNAL_8BIT_AND_DMA_SUBSET_LINK_ONLY",
+            "pair_budget_us": 10000,
+            "overlapping_pools": true,
+            "atomic_snapshot": false,
+            "hard_latency_bound": false,
+            "runtime_executed": false,
+            "heap_measured": false,
+            "report_frame_bytes": 128
           }
         },
-        "generated_partition_fit": "VERIFIED_REV584_BUILD_ONLY",
-        "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
+        "generated_partition_fit": "VERIFIED_REV585_BUILD_ONLY",
+        "boot_heap_report": "VERIFIED_REV585_PAIRED_HEAP_LINK_ONLY",
         "local_presentation": "REV584_SHARED_ACTUAL_SDK_LINUX_PUBLICATION_AND_REAL_STREAM_FAILURE_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
@@ -85614,8 +85624,8 @@
         "thermal_startup_stack": "VERIFIED_REV570_COMPILER_FRAMES_ONLY",
         "reset_reason_report": "VERIFIED_REV570_LINK_ONLY",
         "main_task_stack_report": "VERIFIED_REV570_LINK_ONLY",
-        "image_identity": "VERIFIED_REV584_BUILD_ONLY",
-        "quarantine_manifest": "VERIFIED_REV584_BUILD_ONLY",
+        "image_identity": "VERIFIED_REV585_BUILD_ONLY",
+        "quarantine_manifest": "VERIFIED_REV585_BUILD_ONLY",
         "notification_validation": "REV580_EMPTY_NOTIFICATION_ACTUAL_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
         "static_web_preview": "NATIVE_AND_SDK_LINUX_VERIFIED_EXACT_DROM_ASSET_TARGET_LINK_ONLY",
         "asset_build": "RELOCATED_RULE_ACTUAL_SDK_LINUX_AND_ESP32C3_GENERATION_VERIFIED",
