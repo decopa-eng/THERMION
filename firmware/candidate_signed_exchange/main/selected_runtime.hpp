@@ -2,6 +2,7 @@
 #include "network_owner_loop.hpp"
 #include "thm/mock_board.hpp"
 #include "thm/mock_hal.hpp"
+#include "web_response.hpp"
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 // First selected runtime profile: deliberately no board configuration,
@@ -20,6 +21,15 @@ public:
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept{return root_.local_stop();}
     [[nodiscard]] CandidateLocalDisplay local_dashboard() noexcept{return root_.local_dashboard();}
     void close() noexcept{root_.close();}
+    // Trusted serialized local caller only. The existing static preview
+    // contains no device data, credentials or controls. This plan cannot
+    // confer network admission, open a socket or start a transfer.
+    [[nodiscard]] thm::WebPreviewPlan local_web_preview(bool local_approval,
+        thm::WebMethod method,bool encoding_present,std::string_view encoding) const noexcept {
+        const auto admitted=local_approval&&owner_available()&&inhibited()&&providers_unavailable();
+        return thm::plan_web_preview({admitted?thm::WebAdmission::admitted:thm::WebAdmission::denied,
+            method,thm::WebRoute::preview,encoding_present,encoding});
+    }
     // Reuse the qualified unavailable-provider implementations. This is
     // a negative admission check, not board detection or electrical proof.
     // No raw input is forwarded, even if an inconsistent provider appears.
@@ -44,6 +54,14 @@ public:
         return mode.stop_asserted()&&!mode.ready&&!root_.running()&&!root_.active();
     }
 };
+// Actual selected presentation reports metadata only, not HTTP availability.
+[[nodiscard]] inline std::optional<std::size_t> selected_web_preview_size(
+    SelectedRuntimeRoot const& root) noexcept {
+    const auto plan=root.local_web_preview(true,thm::WebMethod::head,false,{});
+    if(plan.status()!=200||plan.send_body()||!plan.content_length()||
+       plan.content_encoding()!="gzip"||plan.cache_control()!="no-store")return {};
+    return plan.content_length();
+}
 // Only trusted local task-context callers may submit these requests.
 // No raw network work bit, thermal intent or physical input admission.
 enum class SelectedLocalRequest : std::uint8_t { stop, presentation, input_loss };

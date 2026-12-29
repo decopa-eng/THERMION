@@ -148,12 +148,26 @@ extern "C" void app_main(){
         },[&]() noexcept {
             const auto pending=bits;bits=0;
             return loop.dispatch_notifications(pending);
-        },[](char const* report) noexcept {return std::puts(report)>=0;});
+        },[&](char const* report) noexcept {
+            const auto size=selected_web_preview_size(selected);
+            if(!size)return false;
+            return std::puts(report)>=0&&
+                std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*size)>=0;
+        });
         const auto idle=loop.dispatch_notifications(0);
         if(boot!=SelectedBootStatus::ready||!selected.inhibited()||
            idle.network.state!=NetworkLoopState::waiting||!selected_runtime_event_ok(idle))
             fail("selected runtime boot");
         if(!selected.providers_unavailable())fail("selected unavailable board providers");
+        const auto preview=selected.local_web_preview(true,thm::WebMethod::get,true,"gzip");
+        const auto head=selected.local_web_preview(true,thm::WebMethod::head,false,{});
+        const auto denied=selected.local_web_preview(false,thm::WebMethod::get,false,{});
+        if(preview.status()!=200||!preview.send_body()||preview.content_length()<2||
+           preview.chunk(0,512).size()<2||preview.chunk(0,512)[0]!=0x1f||
+           preview.chunk(0,512)[1]!=0x8b||head.status()!=200||head.send_body()||
+           head.content_length()!=preview.content_length()||!head.chunk(0,512).empty()||
+           denied.status()!=403||!denied.chunk(0,512).empty())
+            fail("selected static web preview");
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
         std::puts("THERMION_SDK_SELECTED_THERMAL_DENIAL PASS");
         std::puts("THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS");
@@ -192,6 +206,10 @@ extern "C" void app_main(){
            malformed_loop.dispatch_notifications(owner_display_bit).network.state!=NetworkLoopState::notification_invalid||
            malformed.poll_network_turn().wifi!=WifiConnectionState::closed)
             fail("selected malformed notification retirement");
+        if(malformed.local_web_preview(true,thm::WebMethod::get,false,{}).status()!=403||
+           selected_web_preview_size(malformed))
+            fail("selected retired web preview");
+        std::puts("THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS");
         std::puts("THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS");
         std::puts("THERMION_SDK_SELECTED_OWNER_RETIRED PASS");
         std::puts("THERMION_SDK_SELECTED_INPUT_LOSS PASS");

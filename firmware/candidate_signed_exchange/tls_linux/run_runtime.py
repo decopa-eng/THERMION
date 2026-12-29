@@ -152,6 +152,10 @@ def main():
         raise RuntimeError("selected board provider disposition missing")
     if "THERMION_SDK_SELECTED_OWNER_RETIRED PASS" not in proc.stdout:
         raise RuntimeError("selected owner retirement disposition missing")
+    if "THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS" not in proc.stdout:
+        raise RuntimeError("selected static local web preview missing")
+    if "THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=" not in proc.stdout:
+        raise RuntimeError("selected web transport disposition missing")
     if "THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS" not in proc.stdout:
         raise RuntimeError("selected malformed notification retirement missing")
     if "THERMION_SDK_SELECTED_THERMAL_DENIAL PASS" not in proc.stdout:

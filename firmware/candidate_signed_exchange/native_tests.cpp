@@ -5537,6 +5537,40 @@ void application_wifi_setup_tests(){
             if(!fault){
                 check(selected.thermal_denial_observed(),
                       "selected boot executes actual unconfigured thermal denial chain");
+                using thm::WebMethod;
+                const auto get=selected.local_web_preview(true,WebMethod::get,true,"gzip");
+                const auto head=selected.local_web_preview(true,WebMethod::head,false,{});
+                check(get.status()==200&&get.send_body()&&get.content_length()>0&&
+                      get.content_encoding()=="gzip"&&get.cache_control()=="no-store"&&
+                      get.content_type()=="text/html; charset=utf-8"&&
+                      get.vary()=="Accept-Encoding"&&selected_web_preview_size(selected)==get.content_length(),
+                      "selected root offers original static local preview metadata only");
+                check(head.status()==200&&!head.send_body()&&head.content_length()==get.content_length()&&
+                      head.chunk(0,512).empty(),"selected local HEAD does not expose body");
+                std::size_t offset=0;
+                while(offset<get.content_length()){
+                    const auto chunk=get.chunk(offset,1024);
+                    const auto remaining=get.content_length()-offset;
+                    const auto expected=remaining<512?remaining:512;
+                    if(chunk.size()!=expected)break;
+                    if(!offset)check(chunk.size()>=2&&chunk[0]==0x1f&&chunk[1]==0x8b,
+                                     "selected local preview begins with gzip");
+                    offset+=chunk.size();
+                }
+                check(offset==get.content_length()&&get.chunk(offset,1).empty(),
+                      "selected local preview exact bounded asset chunks");
+                for(const auto& refused:{selected.local_web_preview(false,WebMethod::get,false,{}),
+                    selected.local_web_preview(true,WebMethod::get,true,"identity"),
+                    selected.local_web_preview(true,WebMethod::get,true,"gzip;q=2"),
+                    selected.local_web_preview(true,WebMethod::unsupported,false,{})}){
+                    check(refused.status()!=200&&!refused.send_body()&&!refused.content_length()&&
+                          refused.chunk(0,512).empty(),"selected rejected preview exposes no body");
+                }
+                check(selected.local_web_preview(false,WebMethod::get,false,{}).status()==403&&
+                      selected.local_web_preview(true,WebMethod::get,true,"identity").status()==406&&
+                      selected.local_web_preview(true,WebMethod::get,true,"gzip;q=2").status()==400&&
+                      selected.local_web_preview(true,WebMethod::unsupported,false,{}).status()==405,
+                      "selected preview preserves exact existing response policy");
                 const auto idle=loop.dispatch_notifications(0);
                 check(idle.network.state==NetworkLoopState::waiting&&selected_runtime_event_ok(idle),
                       "selected startup leaves no polling wake or stale result");
@@ -5559,8 +5593,13 @@ void application_wifi_setup_tests(){
             }else check(selected.poll_network_turn().wifi==WifiConnectionState::closed,
                         "failed startup retires root");
             selected.close();
-            if(!fault)check(!selected.thermal_denial_observed()&&!selected.initialize_thermal_denial(),
-                            "retired owner cannot publish or evaluate thermal denial");
+            if(!fault){
+                check(!selected.thermal_denial_observed()&&!selected.initialize_thermal_denial(),
+                      "retired owner cannot publish or evaluate thermal denial");
+                const auto retired=selected.local_web_preview(true,thm::WebMethod::get,false,{});
+                check(retired.status()==403&&!retired.content_length()&&retired.chunk(0,512).empty()&&
+                      !selected_web_preview_size(selected),"retired owner refuses new local preview");
+            }
         }
         // Every field of a disabled projection must be empty, even a
         // zero-valued optional. Contradictory views cannot reach the sink.

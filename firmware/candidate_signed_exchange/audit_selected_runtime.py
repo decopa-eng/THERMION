@@ -93,6 +93,8 @@ expected[sampler]=digest(root.parent/sampler)
 board_units=("target_mock/components/thm_board/mock_board.cpp",
              "target_mock/components/thm_hal/mock_hal.cpp")
 for path in board_units:expected[path]=digest(root.parent/path)
+web_units=("web_ui/web_asset.cpp","web_ui/web_response.cpp")
+for path in web_units:expected[path]=digest(root.parent/path)
 # Selected startup now reaches these existing thermal units. Match
 # explicitly retained function names, not merely each unit's top frame.
 thermal_units={
@@ -150,19 +152,42 @@ fit=audit_image_fit(config,(build/"partition_table/partition-table.bin").read_by
 image_identity=audit_image_identity(binary.read_bytes(),digest(elf))
 image_refusals=check_image_refusals(binary.read_bytes(),digest(elf),
                                   image_identity["validated_prefix_bytes"])
+# Recompute the build-time asset in the same pinned SDK environment.
+# Verify one exact compressed representation in the generated app DROM,
+# not just a generated header or a successful compilation.
+web=root.parent/"web_ui"
+sys.path.insert(0,str(web))
+from pack_asset import encode
+raw=(web/"assets/index.html").read_bytes()
+gzip=encode(raw)
+image=LoadFirmwareImage("esp32c3",binary.read_bytes())
+assert sum(segment.data.count(gzip) for segment in image.segments)==1
+assert sum(segment.data.count(gzip) for segment in image.segments
+           if 0x3c000000<=segment.addr<0x3c800000)==1
+assert all(raw not in segment.data for segment in image.segments)
+web_evidence={"scope":"STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY",
+              "raw_bytes":len(raw),"gzip_bytes":len(gzip),
+              "raw_sha256":hashlib.sha256(raw).hexdigest(),
+              "gzip_sha256":hashlib.sha256(gzip).hexdigest(),
+              "packer_sha256":digest(web/"pack_asset.py"),
+              "generated_header_sha256":digest(web/"generated/web_asset_data.hpp"),
+              "header_sha256":{p:digest(web/"include"/p) for p in ("web_asset.hpp","web_response.hpp")},
+              "network_transport_admitted":False,"runtime_executed":False}
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)
 for name in ("app_main","CandidateApplication::local_stop(","CandidateApplication::local_dashboard(",
              "CandidateApplication::poll_network_turn(","CandidateApplication::observe_unconfigured_thermal(",
              "thm::MockSensor::snapshot(", "thm::MockSensor::control_snapshot(",
              "thm::MockSafety::evaluate(", "thm::MockOutputGate::observe(",
              "thm::MockRegulationBoundary::evaluate(", "thm::MockHeater::evaluate(", "thm::MockFan::evaluate(",
+             "thm::plan_web_preview(", "thm::web_asset_representation()",
              "thm::MockBoard::observe() const",
              "thm::MockHal::raw(","thm::MockHal::local_input() const", "thm::MockHal::feedback() const",
              "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap(","report_boot_heap()", "report_boot_reset()", "esp_reset_reason", "report_boot_stack()", "uxTaskGetStackHighWaterMark"):
     assert name in symbols,name
 for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update_fixture()",
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",
-             "CandidateApplication::begin_lan_printer_tls(","SdkOtaStager::stage("):
+             "CandidateApplication::begin_lan_printer_tls(","SdkOtaStager::stage(",
+             "httpd_start","thm::WebPreviewTransport::","thm::WebPreviewProvider::"):
     assert name not in symbols,name
 sections={}
 for line in subprocess.check_output(["riscv32-esp-elf-size","-A",str(elf)],text=True).splitlines():
@@ -207,7 +232,7 @@ manifest={
     "inputs":{"sdkconfig_sha256":digest(root/"sdkconfig"),
               "compile_commands_sha256":digest(build/"compile_commands.json"),
               "dependency_lock_sha256":digest(root/"dependencies.lock"),
-              "first_party_source_sha256":found},
+              "first_party_source_sha256":found,"static_web_preview":web_evidence},
     "dependency_evidence":{"name":"espressif/libsodium","version":fixture["component_version"],
         "component_hash":fixture["component_hash"],"tree_sha256":tree_hash,
         "file_count":len(inventory),"license_file_sha256":licenses,
@@ -234,6 +259,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
         "target_mock/components/thm_board/include/thm/mock_board.hpp",
         "target_mock/components/thm_hal/include/thm/mock_hal.hpp")},
     "resource_sampler_header_sha256":digest(root.parent/"sdk_wifi_probe/sdk_resource_sample.hpp"),
+    "static_web_preview":web_evidence,
     "resource_sampler_stack":sampler_stack,
     "entry_stack":entry_stack,"section_bytes":sections,
     "reset_reason_report":{"scope":"SDK_RAW_RESET_REASON_LINK_ONLY",

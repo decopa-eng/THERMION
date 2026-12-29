@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "revision": 567,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-12",
+    "WF-15"
+  ],
+  "related_product_tasks": [
+    "THM-WP-UI-03",
+    "THM-WP-UI-04",
+    "THM-WP-UI-17",
+    "THM-WP-UI-18",
+    "THM-WP-LOC-06"
+  ],
+  "input_commit": "6aba8f9d5663c55741f5403ab420ffd01f346c0d",
+  "previous_verified": "spec/review/CANDIDATE-OWNER-NOTIFICATION-VALIDATION-REV566-VERIFIED.json",
+  "change": "Compose unchanged original static browser preview asset and response planner into selected runtime, with explicit trusted local approval, live inhibited owner and unavailable-provider scope. Local HEAD metadata reports real gzip length and unavailable network transport; local GET offers bounded immutable static bytes only. No new socket, network admission, provider/session, data/control or physical authority. Reuse deterministic packer and stage inputs in existing native/SDK Linux/target workflows; selected-only two source units and DROM exact compressed asset identity audit; bind asset/header/packer hashes into existing quarantine manifest.",
+  "tests": "Focused native GET/HEAD/rejection/retirement and 512-byte bounded chunk checks; existing SDK Linux selected boot process exercises local plan and actual terminal owner refusal. Exact selected target link requires single compressed original asset in DROM, no raw identity body, expected symbols and no HTTP server/preview transport/provider symbols; existing native ON/OFF, TLS, resource/fit/identity and documentation checks. No repeat of independent web module test suite because sources unchanged. No physical test.",
+  "limitations": [
+    "Static asset is historical diagnostic preview, not live device UI or complete browser acceptance. Returned immutable plan is not a live authorization lease; its static bytes contain no sensitive or live device information. Caller must recheck owner before a new plan; actual transport lifecycle, backend admission, identity and authenticated closure/drain remain open. Exact CI pending; no physical execution, deployment, upload, product or independent acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
