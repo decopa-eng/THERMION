@@ -249,7 +249,7 @@ Three consecutive same-agent review rounds and one final read-back are required 
 | 1 — Scope | Complete project workstreams, repository files, current tasks and deliverables | Windows USB Flasher removed from THERMION scope and deliverables; unrelated existing files left untouched. |
 | 2 — Authority | Successor autonomy, sole accountability, decision rights and continuity | Incoming agent made sole accountable end-to-end project agent; no second agent, previous-agent approval or routine owner confirmation required for ordinary work. |
 | 3 — Boundaries | THM-POL-001/002, source exposure, independent-review truth, physical/product/release safety | Clarified source-exposed original-development role; preserved no-copy rule, truthful self-review and separately gated physical/flash/product/release actions. |
-| Final pass — Cross-document | Transfer, authority addendum, machine-readable record, AGENTS, handover, README, live index and CI | Confirm each file states the same role, authority, exclusions and limits; verify links, JSON validity, exact current HEAD and documentation CI before declaring completion. |
+| Final pass — cross-document read-back | Re-read live main HEAD, transfer Markdown/JSON, owner directive, CURRENT-PROJECT, AGENTS, AGENT-HANDOVER and README; verify excluded scope, solo authority, source-exposure honesty, independent-review truth and physical/flash/product/release boundaries | All identities and authority fields match. Documentation CI run 52575918164 / job 162679926657 passed; checker reported passed=true, errors=[], 40/40 negative cases rejected, 1,357 document links and 15 documents checked. |
 
 ## 11. First assignment after takeover
 

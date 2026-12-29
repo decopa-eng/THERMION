@@ -196,12 +196,20 @@
       {
         "round": 3,
         "scope": "Policy, safety and cross-document consistency",
-        "result": "PASS_WITH_FINAL_READBACK",
+        "result": "PASS",
         "finding": "Authority addendum, transfer, AGENTS, handover, README, live index and role-policy records aligned; USB Flasher excluded from scope; genuine independent review truth and physical/flash/product/release restrictions preserved."
       }
     ],
     "final_readback": {
-      "status": "PENDING_FINAL_GITHUB_READBACK_AND_DOCS_CI"
+      "status": "PASS",
+      "tested_commit": "97cdc983d6542746809a5f59b8f6b4bdad757a36",
+      "docs_consistency_run_id": 52575918164,
+      "docs_consistency_job_id": 162679926657,
+      "conclusion": "success",
+      "negative_cases_rejected": 40,
+      "document_links_checked": 1357,
+      "documents_checked": 15,
+      "checks": "transfer/index/authority/exclusions/physical gates/flash gates/independent-review truth cross-read and exact-source identities matched"
     },
     "independent_audit": false
   },
