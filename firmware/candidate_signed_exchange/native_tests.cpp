@@ -5811,6 +5811,44 @@ void application_wifi_setup_tests(){
               faulted.dispatch_notifications(16U|owner_stop_bit).network.state==NetworkLoopState::clock_failed&&
               clock_first.closes==1&&!clock_first.stops&&!clock_first.polls&&!clock_first.displays,
               "malformed notification after clock fault does not repeat cleanup");
+        // A display can observe retirement during a waiting turn. Its
+        // receipt must discard the prior wake and force a fresh dispatch,
+        // never combine a network claim with the display observation.
+        struct RetiringDisplayRoot {
+            unsigned polls{},displays{},stops{},closes{};
+            bool retired{};
+            CandidateNetworkTurn poll_network_turn() noexcept {
+                ++polls;CandidateNetworkTurn turn{};
+                turn.wifi=retired?WifiConnectionState::retired:WifiConnectionState::admitted;
+                return turn;
+            }
+            thm::LocalStopStatus local_stop() noexcept {++stops;return thm::LocalStopStatus::delivered_mock;}
+            CandidateLocalDisplay local_dashboard() noexcept {
+                ++displays;retired=true;CandidateLocalDisplay display{};
+                display.wifi=WifiConnectionState::retired;return display;
+            }
+            void close() noexcept {++closes;}
+        } retiring;
+        NetworkOwnerLoop retiring_loop(retiring,1000000000,2000000000);
+        const auto pending=retiring_loop.dispatch_notifications(owner_work_bit|owner_display_bit);
+        check(pending.network.state==NetworkLoopState::serviced&&pending.network.turn&&
+              pending.network.wake&&!pending.display&&!pending.stop&&
+              retiring.polls==1&&!retiring.displays,
+              "coalesced work defers presentation without losing it");
+        const auto retired_display=retiring_loop.dispatch_notifications(0);
+        check(retired_display.network.state==NetworkLoopState::waiting&&!retired_display.network.turn&&
+              !retired_display.network.wake&&!retired_display.stop&&retired_display.display&&
+              retired_display.display->wifi==WifiConnectionState::retired&&
+              retiring.polls==1&&retiring.displays==1,
+              "retiring display discards the previously scheduled wake");
+        const auto retired_turn=retiring_loop.dispatch_notifications(0);
+        const auto retired_idle=retiring_loop.dispatch_notifications(0);
+        check(retired_turn.network.state==NetworkLoopState::serviced&&retired_turn.network.turn&&
+              retired_turn.network.turn->wifi==WifiConnectionState::retired&&!retired_turn.network.wake&&
+              !retired_turn.display&&!retired_turn.stop&&retired_idle.network.state==NetworkLoopState::waiting&&
+              !retired_idle.network.turn&&!retired_idle.network.wake&&!retired_idle.display&&!retired_idle.stop&&
+              retiring.polls==2&&retiring.displays==1&&!retiring.stops&&!retiring.closes,
+              "retirement forces one fresh turn and leaves no stale display or wake");
     }
     {
         static_assert(owner_finite_tick_cap(0)==0);

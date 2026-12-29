@@ -71,14 +71,18 @@ public:
     // with a later dashboard read (that read can itself observe loss).
     // No display cache, extra polling cadence or provider start.
     [[nodiscard]] NetworkOwnerEventResult dispatch_notifications(std::uint32_t bits) noexcept {
-        if(busy_)return {};
-        if(input_lost_)return {{NetworkLoopState::input_lost,{},{}},{},{}};
-        if(notification_invalid_)return {{NetworkLoopState::notification_invalid,{},{}},{},{}};
+        // One named event result on every path, eligible for NRVO.
+        // Keep terminal, STOP and display results mutually exclusive.
+        NetworkOwnerEventResult result{};
+        if(busy_)return result;
+        if(input_lost_){result.network.state=NetworkLoopState::input_lost;return result;}
+        if(notification_invalid_){result.network.state=NetworkLoopState::notification_invalid;return result;}
         if(bits&owner_input_loss_bit){
-            struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
+            struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
             input_lost_=true;initialized_=false;display_pending_=false;wake_.reset();
             if(!failed_)root_.close();
-            return {{NetworkLoopState::input_lost,{},{}},{},{}};
+            result.network.state=NetworkLoopState::input_lost;
+            return result;
         }
         // The reserved slot is a typed local protocol. Unknown bits are
         // not a timeout or permission to drive known coalesced work.
@@ -86,25 +90,26 @@ public:
         // receipt. Explicit input loss retains priority; a prior clock
         // fault has already closed the root and must not close it again.
         if(bits&~owner_notification_mask){
-            if(failed_)return {{NetworkLoopState::clock_failed,{},{}},{},{}};
-            struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
+            if(failed_){result.network.state=NetworkLoopState::clock_failed;return result;}
+            struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
             notification_invalid_=true;initialized_=false;display_pending_=false;wake_.reset();
             root_.close();
-            return {{NetworkLoopState::notification_invalid,{},{}},{},{}};
+            result.network.state=NetworkLoopState::notification_invalid;
+            return result;
         }
-        if(bits&owner_stop_bit)return {{},local_stop(),{}};
+        if(bits&owner_stop_bit){result.stop=local_stop();return result;}
         if(bits&owner_display_bit)display_pending_=true;
-        auto result=dispatch((bits&owner_work_bit)!=0);
-        if(result.state==NetworkLoopState::clock_failed||result.state==NetworkLoopState::invalid)
+        result.network=dispatch((bits&owner_work_bit)!=0);
+        if(result.network.state==NetworkLoopState::clock_failed||result.network.state==NetworkLoopState::invalid)
             display_pending_=false;
-        if(result.state!=NetworkLoopState::waiting||!display_pending_)return {result,{},{}};
+        if(result.network.state!=NetworkLoopState::waiting||!display_pending_)return result;
         display_pending_=false;
-        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
-        const auto display=root_.local_dashboard();
-        if(display.wifi==WifiConnectionState::retired||display.wifi==WifiConnectionState::closed){
-            initialized_=false;wake_.reset();result.wake.reset();
+        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
+        result.display=root_.local_dashboard();
+        if(result.display->wifi==WifiConnectionState::retired||result.display->wifi==WifiConnectionState::closed){
+            initialized_=false;wake_.reset();result.network.wake.reset();
         }
-        return {result,{},display};
+        return result;
     }
     // signaled bypasses the wake only for an explicit owner event/new work.
     // Early timer dispatch is cheap: no root/provider read. Missing or

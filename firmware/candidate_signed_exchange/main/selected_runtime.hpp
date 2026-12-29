@@ -45,12 +45,18 @@ public:
     // a negative admission check, not board detection or electrical proof.
     // No raw input is forwarded, even if an inconsistent provider appears.
     [[nodiscard]] bool providers_unavailable() const noexcept {
-        const auto board=board_.observe();
-        return board.disposition==thm::BoardDisposition::unqualified&&
-            !board.qualified_revision&&!board.resources_admitted&&
-            !hal_.raw(thm::SensorRole::chamber)&&!hal_.raw(thm::SensorRole::element)&&
-            !hal_.local_input()&&!hal_.input_available()&&!hal_.indicator_available()&&
-            hal_.feedback()==thm::MockEvidence::unknown;
+        {
+            const auto board=board_.observe();
+            if(board.disposition!=thm::BoardDisposition::unqualified||
+               board.qualified_revision||board.resources_admitted)return false;
+        }
+        // Separate full expressions so large observation temporaries
+        // need not remain live across subsequent negative probes.
+        if(hal_.raw(thm::SensorRole::chamber))return false;
+        if(hal_.raw(thm::SensorRole::element))return false;
+        if(hal_.local_input())return false;
+        if(hal_.input_available()||hal_.indicator_available())return false;
+        return hal_.feedback()==thm::MockEvidence::unknown;
     }
     [[nodiscard]] bool initialize_thermal_denial() noexcept {
         return owner_available()&&inhibited()&&root_.observe_unconfigured_thermal();
