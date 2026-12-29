@@ -155,6 +155,11 @@ extern "C" void app_main(){
             fail("selected runtime boot");
         if(!selected.providers_unavailable())fail("selected unavailable board providers");
         std::puts("THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS");
+        const auto prior_display=loop.dispatch_notifications(owner_display_bit);
+        unsigned reports=0;
+        auto sink=[&](char const*) noexcept {++reports;return true;};
+        if(selected_runtime_present(selected,prior_display,sink)!=SelectedPresentationStatus::presented||reports!=1)
+            fail("selected live presentation");
         // Same portable owner used by the selected ESP32 entry. The
         // Linux fixture uses a local bit witness, not hardware input.
         SelectedLocalInputStream input(1);
@@ -168,6 +173,10 @@ extern "C" void app_main(){
            loop.dispatch_notifications(owner_display_bit).network.state!=NetworkLoopState::input_lost||
            selected.poll_network_turn().wifi!=WifiConnectionState::closed)
             fail("selected input loss dispatch");
+        if(selected.owner_available()||
+           selected_runtime_present(selected,prior_display,sink)!=SelectedPresentationStatus::invalid_event||reports!=1)
+            fail("selected retired presentation");
+        std::puts("THERMION_SDK_SELECTED_OWNER_RETIRED PASS");
         std::puts("THERMION_SDK_SELECTED_INPUT_LOSS PASS");
         std::puts("THERMION_SDK_SELECTED_BOOT PASS");
         std::fflush(stdout);std::exit(0);

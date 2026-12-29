@@ -236,8 +236,10 @@ public:
     [[nodiscard]] thm::MockSafetyDecision safety() const noexcept{return decision_;}
     // Diagnostic results only. No permit or physical actuator state.
     [[nodiscard]] CandidateThermalView thermal() const noexcept{return thermal_;}
-    [[nodiscard]] bool running() const noexcept{return !busy_&&!closed_&&service_.running();}
-    [[nodiscard]] bool active() const noexcept{return !busy_&&!closed_&&service_.active();}
+    // Serialized owner observation only; not a permit or a thread-safe lock.
+    [[nodiscard]] bool owner_available() const noexcept{return !busy_&&!closed_;}
+    [[nodiscard]] bool running() const noexcept{return owner_available()&&service_.running();}
+    [[nodiscard]] bool active() const noexcept{return owner_available()&&service_.active();}
     // Explicit synthetic local STOP; no heat/fan intent port is admitted.
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept;
     [[nodiscard]] thm::LocalDisplay local_display() noexcept;

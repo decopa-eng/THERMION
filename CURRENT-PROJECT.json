@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Fix selected runtime lifecycle gap: distinguish live serialized owner from inhibited retired owner; refuse stale presentation and restart after retirement, retain non-actuating scope.",
+    "priority": "Verify Rev556 exact native, SDK Linux retired-owner presentation refusal, isolated target link and image evidence. Continue original non-actuating integration with no unqualified physical provider admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85332,7 +85332,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 555,
+    "revision": 556,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85378,13 +85378,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Fix selected runtime lifecycle gap: distinguish live serialized owner from inhibited retired owner; refuse stale presentation and restart after retirement, retain non-actuating scope.",
+    "next": "Verify Rev556 exact native, SDK Linux retired-owner presentation refusal, isolated target link and image evidence. Continue original non-actuating integration with no unqualified physical provider admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 555,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-PRESENTATION-GATE-REV555.json",
+      "candidate_revision": 556,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-LIFECYCLE-REV556.json",
       "latest_verified_revision": 555,
       "latest_verified_commit": "d68f949fc4939257fb82b4948a5dc023eeb6583f",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PRESENTATION-GATE-REV555-VERIFIED.json",
@@ -85393,7 +85393,7 @@
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Fix selected runtime lifecycle gap: distinguish live serialized owner from inhibited retired owner; refuse stale presentation and restart after retirement, retain non-actuating scope.",
+      "next_executable_action": "Verify Rev556 exact native, SDK Linux retired-owner presentation refusal, isolated target link and image evidence. Continue original non-actuating integration with no unqualified physical provider admission.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4506,
@@ -85463,8 +85463,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "d68f949fc4939257fb82b4948a5dc023eeb6583f",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85473,11 +85473,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "a59e98974e4710c7133399e4cee343089fcaea73",
+      "candidate_input_commit": "1571aec1af15d2aab0fe98cb0030013121466ae8",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 555,
-        "receipt": "spec/review/CANDIDATE-SELECTED-PRESENTATION-GATE-REV555.json",
+        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "revision": 556,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-LIFECYCLE-REV556.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -85516,10 +85516,10 @@
         },
         "generated_partition_fit": "VERIFIED_REV555_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
-        "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
+        "local_presentation": "PENDING_EXACT_CI",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
-        "owner_lifecycle": "OPEN_RETIRED_PRESENTATION_GAP"
+        "owner_lifecycle": "PENDING_EXACT_CI"
       }
     },
     "historical_integration_through_rev360": {

@@ -31,6 +31,7 @@ public:
             !hal_.local_input()&&!hal_.input_available()&&!hal_.indicator_available()&&
             hal_.feedback()==thm::MockEvidence::unknown;
     }
+    [[nodiscard]] bool owner_available() const noexcept{return root_.owner_available();}
     [[nodiscard]] bool inhibited() const noexcept {
         const auto mode=root_.mode();
         return mode.stop_asserted()&&!mode.ready&&!root_.running()&&!root_.active();
@@ -128,7 +129,7 @@ inline constexpr char selected_runtime_boot_report[]=
 // One checked publication path for startup and subsequent local events.
 // Root is the serialized owner; a test witness can exercise contradictory
 // observations without adding an injectable physical provider. No report
-// for a non-display turn, non-inhibited owner, or contradictory provider.
+// for a non-display turn, retired/busy/non-inhibited owner, or contradictory provider.
 // Caller retires the root on every non-presented result.
 enum class SelectedPresentationStatus : std::uint8_t {
     presented, invalid_event, provider_scope_invalid, sink_failed
@@ -137,7 +138,7 @@ template<class Root,class Present>
 [[nodiscard]] SelectedPresentationStatus selected_runtime_present(Root const& root,
     NetworkOwnerEventResult const& event,Present&& present) noexcept {
     using P=SelectedPresentationStatus;
-    if(!event.display||!selected_runtime_event_ok(event)||!root.inhibited())
+    if(!event.display||!selected_runtime_event_ok(event)||!root.owner_available()||!root.inhibited())
         return P::invalid_event;
     if(!root.providers_unavailable())return P::provider_scope_invalid;
     return present(selected_runtime_boot_report)?P::presented:P::sink_failed;
@@ -156,18 +157,21 @@ template<class Post,class Next,class Present>
     Post&& post,Next&& next,Present&& present) noexcept {
     using B=SelectedBootStatus;
     auto refuse=[&](B reason) noexcept {root.close();return reason;};
+    // A retired or busy root must never post startup work. Logical STOP
+    // remains an inhibition observation, not proof that an owner is live.
+    if(!root.owner_available())return B::stop_not_observed;
     SelectedLocalInputStream input(1);
     if(!input.stop(post))return refuse(B::stop_post_failed);
     {
         const auto event=next();
-        if(!event.stop||!selected_runtime_event_ok(event)||!root.inhibited())
+        if(!event.stop||!selected_runtime_event_ok(event)||!root.owner_available()||!root.inhibited())
             return refuse(B::stop_not_observed);
     }
     if(input.presentation(1,1,post)!=SelectedInputStatus::posted)
         return refuse(B::display_post_failed);
     {
         const auto event=next();
-        if(!event.network.turn||!selected_runtime_event_ok(event)||!root.inhibited())
+        if(!event.network.turn||!selected_runtime_event_ok(event)||!root.owner_available()||!root.inhibited())
             return refuse(B::initial_turn_invalid);
     }
     {

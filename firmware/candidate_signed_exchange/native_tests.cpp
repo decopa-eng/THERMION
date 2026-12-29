@@ -5557,8 +5557,9 @@ void application_wifi_setup_tests(){
         auto sink=[&](char const*) noexcept {++calls;return true;};
         using P=SelectedPresentationStatus;
         struct PresentationWitness {
-            bool inhibited_state{true},unavailable{true};
+            bool inhibited_state{true},unavailable{true},live{true};
             mutable unsigned provider_reads{};
+            bool owner_available() const noexcept{return live;}
             bool inhibited() const noexcept{return inhibited_state;}
             bool providers_unavailable() const noexcept{++provider_reads;return unavailable;}
         } witness;
@@ -5601,6 +5602,11 @@ void application_wifi_setup_tests(){
         check(selected_runtime_present(witness,valid,sink)==P::invalid_event&&
               calls==1&&witness.provider_reads==2,
               "non-inhibited owner cannot read provider or publish");
+        witness.inhibited_state=true;witness.live=false;
+        check(selected_runtime_present(witness,valid,sink)==P::invalid_event&&
+              calls==1&&witness.provider_reads==2,
+              "retired inhibited owner cannot read provider or publish");
+        witness.live=true;
         witness.inhibited_state=true;witness.unavailable=true;
         auto no_display=valid;no_display.display.reset();
         check(selected_runtime_present(witness,no_display,sink)==P::invalid_event&&
@@ -5627,9 +5633,24 @@ void application_wifi_setup_tests(){
         check(provider_root.local_stop()==thm::LocalStopStatus::delivered_mock&&
               provider_root.inhibited()&&provider_root.providers_unavailable(),
               "logical STOP does not create any provider capability");
+        NetworkOwnerLoop provider_loop(provider_root,1000,5000);
+        check(provider_loop.dispatch().state==NetworkLoopState::serviced,
+              "live selected owner produces initial turn");
+        const auto stale=provider_loop.dispatch_notifications(owner_display_bit);
+        unsigned reports=0,posts=0,turns=0;
+        auto sink=[&](char const*) noexcept {++reports;return true;};
+        check(stale.display&&provider_root.owner_available()&&
+              selected_runtime_present(provider_root,stale,sink)==SelectedPresentationStatus::presented&&reports==1,
+              "live selected owner can publish its disabled projection");
         provider_root.close();
-        check(provider_root.providers_unavailable()&&provider_root.inhibited(),
-              "retirement never grants provider capability");
+        check(provider_root.providers_unavailable()&&provider_root.inhibited()&&!provider_root.owner_available(),
+              "retirement never grants provider capability or live owner");
+        check(selected_runtime_present(provider_root,stale,sink)==SelectedPresentationStatus::invalid_event&&reports==1,
+              "previously valid display event cannot publish after actual root retirement");
+        const auto boot=selected_runtime_boot(provider_root,[&](std::uint32_t) noexcept {++posts;return true;},
+            [&]() noexcept {++turns;return stale;},sink);
+        check(boot==SelectedBootStatus::stop_not_observed&&!posts&&!turns&&reports==1,
+              "closed selected owner cannot restart or post startup work");
     }
     {
         // Trusted, sequenced presentation producer; no real GPIO or task.
