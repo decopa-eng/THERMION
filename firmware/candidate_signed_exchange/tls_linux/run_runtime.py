@@ -156,8 +156,18 @@ def main():
         raise RuntimeError("selected SDK owner adapter evidence missing")
     if "THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS" not in proc.stdout:
         raise RuntimeError("selected static local web preview missing")
-    if "THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=" not in proc.stdout:
-        raise RuntimeError("selected web transport disposition missing")
+    lines=proc.stdout.splitlines()
+    reports=[line for line in lines if line.startswith("THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED ")]
+    previews=[line for line in lines if line.startswith("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=")]
+    if len(reports)!=2 or reports[0]!=reports[1] or len(previews)!=2 or previews[0]!=previews[1]:
+        raise RuntimeError("selected startup/steady publication differs or terminal path published")
+    if not previews[0].rsplit("=",1)[1].isdigit() or int(previews[0].rsplit("=",1)[1])<=0:
+        raise RuntimeError("selected preview size invalid")
+    for marker in ("THERMION_SDK_SELECTED_EMPTY_NOTIFICATION PASS",
+                   "THERMION_SDK_SELECTED_CLOCK_FAILED PASS"):
+        if marker not in lines:
+            raise RuntimeError("missing selected terminal evidence: "+marker)
+    print("THERMION_SDK_SELECTED_PUBLICATION 2/2")
     if "THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS" not in proc.stdout:
         raise RuntimeError("selected malformed notification retirement missing")
     if "THERMION_SDK_SELECTED_THERMAL_DENIAL PASS" not in proc.stdout:

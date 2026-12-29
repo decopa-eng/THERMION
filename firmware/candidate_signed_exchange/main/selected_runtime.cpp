@@ -57,10 +57,7 @@ extern "C" void app_main(){
     const auto task=xTaskGetCurrentTaskHandle();
     SdkNetworkOwnerLoop loop(root,task,1000,5000);
     auto present=[&](char const* report) noexcept {
-        const auto bytes=selected_web_preview_size(root);
-        if(!bytes)return false;
-        return std::puts(report)>=0&&
-            std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0;
+        return selected_runtime_publish(root,report);
     };
     const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
         if(bits==owner_stop_bit)return signal_owner_stop(task);

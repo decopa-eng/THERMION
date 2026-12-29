@@ -153,10 +153,7 @@ extern "C" void app_main(){
         };
         const auto boot=selected_runtime_boot(selected,post,
             [&]() noexcept {return loop.try_advance();},[&](char const* report) noexcept {
-            const auto size=selected_web_preview_size(selected);
-            if(!size)return false;
-            return std::puts(report)>=0&&
-                std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*size)>=0;
+            return selected_runtime_publish(selected,report);
         });
         const auto idle=loop.try_advance();
         if(boot!=SelectedBootStatus::ready||!selected.inhibited()||
@@ -178,7 +175,9 @@ extern "C" void app_main(){
         if(!signal_owner_display(task))fail("selected SDK display post");
         const auto prior_display=loop.advance();
         unsigned reports=0;
-        auto sink=[&](char const*) noexcept {++reports;return true;};
+        auto sink=[&](char const* report) noexcept {
+            ++reports;return selected_runtime_publish(selected,report);
+        };
         if(selected_runtime_handle_event(selected,prior_display,sink)!=SelectedOwnerDisposition::keep_running||reports!=1)
             fail("selected live presentation");
         // Actual FreeRTOS task notifications in the SDK Linux profile;
@@ -230,7 +229,8 @@ extern "C" void app_main(){
         if(selected_runtime_handle_event(clock_fault,clock_event,sink)!=SelectedOwnerDisposition::clock_failed||
            clock_fault.owner_available()||!clock_fault.inhibited()||reports!=1||
            clock_fault.poll_network_turn().wifi!=WifiConnectionState::closed||
-           selected_web_preview_size(clock_fault))
+           selected_web_preview_size(clock_fault)||
+           selected_runtime_publish(clock_fault,selected_runtime_boot_report))
             fail("selected clock fault disposition");
         std::puts("THERMION_SDK_SELECTED_CLOCK_FAILED PASS");
         // Isolated finite wait witness: a synthetic admitted turn supplies

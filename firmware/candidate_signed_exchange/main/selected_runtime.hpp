@@ -3,6 +3,7 @@
 #include "thm/mock_board.hpp"
 #include "thm/mock_hal.hpp"
 #include "web_response.hpp"
+#include <cstdio>
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 // First selected runtime profile: deliberately no board configuration,
@@ -78,6 +79,18 @@ public:
     if(plan.status()!=200||plan.send_body()||!plan.content_length()||
        plan.content_encoding()!="gzip"||plan.cache_control()!="no-store")return {};
     return plan.content_length();
+}
+// Actual selected diagnostic sink shared by target and SDK Linux.
+// No network transport, physical display or delivery acknowledgement.
+// A buffered stream error must not masquerade as successful publication.
+// Only used in the inhibited local owner, never a control deadline.
+[[nodiscard]] inline bool selected_runtime_publish(SelectedRuntimeRoot const& root,
+    char const* report) noexcept {
+    const auto bytes=selected_web_preview_size(root);
+    if(!bytes)return false;
+    return std::puts(report)>=0&&
+        std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0&&
+        std::fflush(stdout)==0;
 }
 // Only trusted local task-context callers may submit these requests.
 // No raw network work bit, thermal intent or physical input admission.
