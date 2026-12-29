@@ -7243,8 +7243,9 @@ void application_printer_tests(){
               addressed_identity(probe.receipt,probe.entered)==id&&*probe.entered<*lower+budget&&
               (late?*probe.finished>=*upper+budget:*probe.finished<*lower+budget)&&probe.reads==reads+1,
               "passive view used one valid original witness within or crossing exact deadline bounds");
-        check(late?(!view.network&&!view.lane&&!view.observation.identity&&!view.observation.activity&&
-                    !view.observation.progress_permille&&!view.revisions.activity&&!view.revisions.progress):
+        check(late?(!view.network&&!view.lane&&!view.observation.identity&&!view.observation.evaluated_at&&
+                    !view.observation.activity&&!view.observation.progress_permille&&!view.observation.chamber_milli_c&&
+                    !view.revisions.activity&&!view.revisions.progress&&!view.revisions.chamber):
                    (view.network==id&&view.lane==L::http&&view.observation.identity&&
                     view.observation.activity&&view.observation.activity->value==A::printing&&
                     view.observation.progress_permille&&view.observation.progress_permille->value==500&&
@@ -7257,8 +7258,11 @@ void application_printer_tests(){
         }
         if(late){
             const auto before=probe.reads;
-            check(!printer.view().network&&printer.step_http()==PrinterHttpProgress::refused&&
-                  !printer.begin(id,2,1000000)&&probe.reads==before,
+            const auto closed=printer.view();
+            check(!closed.network&&!closed.lane&&!closed.observation.identity&&!closed.observation.evaluated_at&&
+                  !closed.observation.activity&&!closed.observation.progress_permille&&!closed.observation.chamber_milli_c&&
+                  !closed.revisions.activity&&!closed.revisions.progress&&!closed.revisions.chamber&&
+                  printer.step_http()==PrinterHttpProgress::refused&&!printer.begin(id,2,1000000)&&probe.reads==before,
                   "late passive view terminally retires only selected provider without retries or reads");
         }
         const auto after=platform_monotonic_tick();

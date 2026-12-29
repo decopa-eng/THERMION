@@ -95,17 +95,20 @@ bool CandidatePrinter::submit_at(SessionToken token,std::span<std::uint8_t const
     return accepted;
 }
 NativeAdvisory CandidatePrinter::view() noexcept {
-    if(closed_)return {};
-    const auto now=platform_monotonic_tick();
-    if(!now){close();return {};}
+    // Return the same named snapshot on every path so the compiler can
+    // construct it directly in caller storage instead of copying a large
+    // per-call aggregate. A closed owner still does not sample the clock.
+    const auto now=closed_?std::nullopt:platform_monotonic_tick();
+    if(!now&&!closed_)close();
     NetworkTick maximum_age{};
-    auto result=std::visit([&](auto& owner) noexcept -> NativeAdvisory {
+    auto result=now?std::visit([&](auto& owner) noexcept -> NativeAdvisory {
         if constexpr(std::is_same_v<std::remove_cvref_t<decltype(owner)>,std::monostate>)return {};
         else {
             maximum_age=owner.maximum_age();
             return owner.view(now);
         }
-    },owner_);
+    },owner_):NativeAdvisory{};
+    if(!now)return result;
     // A passive display read can be the first observer of session loss.
     // Its borrowed network callback may also cross a previously admitted
     // session or HTTP cutoff while still returning a valid entry receipt.
@@ -115,7 +118,9 @@ NativeAdvisory CandidatePrinter::view() noexcept {
     if(!after||*after<*now||
        (session_&&*now<session_deadline_&&*after>=session_deadline_)||
        (http_pending()&&(result.network!=session_network_||*after>=http_deadline_))){
-        close();return {};
+        close();
+        result={};
+        return result;
     }
     // A session already expired at entry, with no owned transport, still
     // follows the provider's ordinary explicit higher-ID renewal contract.

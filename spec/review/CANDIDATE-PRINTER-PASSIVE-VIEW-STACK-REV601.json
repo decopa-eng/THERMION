@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "revision": 601,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-13",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "5bf63f3dc3f8de4f94c86994f9cc20bf3bc0d486",
+  "input_content_tree": "b2046d257ef647961ed4428b31834459674c6afe",
+  "branch": "integration/rev601-passive-view-stack",
+  "previous_verified": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json",
+  "previous_verified_commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
+  "date_utc": "2026-12-29T21:12:19Z",
+  "scope": "PASSIVE_PRINTER_VIEW_SINGLE_RETURN_SNAPSHOT_STORAGE",
+  "defect": "Rev600 correctness fix increased isolated ESP32-C3 CandidatePrinter::view compiler frame from 256 to 352 B and selected image by 480 B. Mixed direct empty and named result returns may prevent named return value optimization and create a large extra aggregate.",
+  "design": "Construct one named NativeAdvisory snapshot, return the same object on all paths, and explicitly reset it after terminal close. Closed state still skips clock and provider, missing entry clock closes before provider, only one provider read and one post-read clock sample on a live call, same session/HTTP and field age cutoffs, same original timestamps, unknown/zero, and same terminal clear semantics. No new persistent state, provider contract, authorization, or extra I/O. Compiler optimization is an opportunity, not a C++ guarantee.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/candidate_printer.cpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "requirements": [
+    "THM-NR-12-02",
+    "THM-NR-12-03"
+  ],
+  "prior_main_ci": {
+    "commit": "5bf63f3dc3f8de4f94c86994f9cc20bf3bc0d486",
+    "branch": "main",
+    "run_ids": [
+      52613805696,
+      52613805858,
+      52613805465,
+      52613805499,
+      52613805704,
+      52613805566,
+      52613805550,
+      52613805976,
+      52613805693,
+      52613805910,
+      52613805501,
+      52613805514,
+      52613805620,
+      52613805634,
+      52613805549,
+      52613805583,
+      52613805545,
+      52613806044,
+      52613805977,
+      52613805820,
+      52613805580,
+      52613805557,
+      52613805945,
+      52613805663,
+      52613805727,
+      52613805597,
+      52613805787,
+      52613805897,
+      52613805695,
+      52613805707,
+      52613805713,
+      52613806039,
+      52613805680,
+      52613805675,
+      52613805959,
+      52613805515
+    ],
+    "all_success": true,
+    "first_attempt": true,
+    "total": 36,
+    "record_branch_runs_excluded": [
+      52613679731,
+      52613679652,
+      52613679641,
+      52613679648
+    ]
+  },
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 x86_64 host; matched -Os -fstack-usage -ffunction-sections -fdata-sections, warning flags; no ESP target claim",
+    "host_candidate_printer_view_frame_before": 368,
+    "host_candidate_printer_view_frame_after": 64,
+    "host_candidate_printer_view_text_before": 866,
+    "host_candidate_printer_view_text_after": 549,
+    "host_translation_unit_text_before": 6487,
+    "host_translation_unit_text_after": 6146,
+    "host_object_data_bytes_before": 72,
+    "host_object_data_bytes_after": 72,
+    "alternatives": [
+      "Changing only terminal return to named result: 352 B host compiler frame, text 6701 B TU; wrapping terminal/valid branches and one final return: 368 B host frame, text 6649 B TU. Selected unified result construction: 64 B frame, text 6146 B TU."
+    ],
+    "focused_scope": "Existing passive_printer_field_age_tests and application_printer_tests including all four provider success, identity, STOP, late session/HTTP cutoff, owned socket, field freshness, unknown/zero and renewal. Strengthened two existing assertion sites for complete terminal and subsequent closed snapshot including evaluated_at, chamber and all revisions. No denominator change. Recompiled modified source and test main, reused exact Rev600 unchanged native objects and original official generic libsodium built locally. Wno-unused-function only for temporary narrowed harness.",
+    "focused_checks": "117/117",
+    "exit_code": 0,
+    "log_sha256": "f53547df939f5d5f1c8c2f74006e9b454bef029fbba3e165a9b6a969b1ff675d",
+    "expected_native_checks_per_profile": 4870
+  },
+  "baseline": {
+    "source_commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
+    "selected_image_bytes": 663776,
+    "selected_static_dram_bytes": 23756,
+    "selected_app_headroom_bytes": 384800,
+    "isolated_view_frame_bytes": 352,
+    "application_object_bytes": 7592
+  },
+  "tests_planned": [
+    "Hosted exact native ON/OFF 4870 each (strengthened assertions, zero count increase), existing SDK Linux, isolated/selected ESP32-C3 link and matched resources; retain only demonstrated optimization with unchanged required behavior.",
+    "Documentation, neutral specification, development workflow and review preparation checks."
+  ],
+  "review": "Owner-authorized original THERMION development; repository source-exposed; technical self-review only. No external firmware implementation or USB Flasher change.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}
