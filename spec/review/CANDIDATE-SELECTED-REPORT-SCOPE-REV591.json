@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "revision": 591,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15",
+    "WF-10",
+    "WF-11"
+  ],
+  "input_commit": "2c71fe8500994369de2986f55fc1f45df6518016",
+  "input_content_tree": "51bade65ca72b61960f4fe6cc6be3da12d7ae857",
+  "branch": "integration/rev591-selected-report-scope",
+  "previous_verified": "spec/review/CANDIDATE-PERIODIC-COMPLETION-REFUSAL-REV590-VERIFIED.json",
+  "previous_verified_commit": "43f8032b372066b2409ac410c9850010a93721c4",
+  "scope": "SELECTED_RUNTIME_SHARED_LOCAL_DIAGNOSTIC_STDIO_REPORT_SCOPE_ONLY",
+  "defect": "Concrete selected_runtime_publish previously accepted arbitrary caller-provided char pointer passed to puts although actual selected profile emits one fixed unavailable-provider report. On a live inhibited owner with valid preview metadata, foreign text could be credited as success; null could be dereferenced. Trusted local only; no external exploit or physical admission claim.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/selected_runtime.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "design": "Require exact address of the immutable owned report token (not contents, untrusted pointer dereference or copied text); emit only the canonical array. Keep live root, preview and sticky stdio error checks. No new transport, state, buffer or authority.",
+  "tests_planned": [
+    "Native two additional concrete sink refusals on booted root (foreign and null; live inhibited owner unchanged).",
+    "Actual SDK Linux selected boot checks both invalid invocations and Python runner requires new report-scope marker, no foreign output, existing two identical publications and failure/retirement tests.",
+    "Isolated and selected ESP32-C3 link and resource comparison; all applicable record checks."
+  ],
+  "baseline": {
+    "source_commit": "43f8032b372066b2409ac410c9850010a93721c4",
+    "main_head": "2c71fe8500994369de2986f55fc1f45df6518016",
+    "native_checks_per_profile": 4635,
+    "sdk_linux_cases": 9,
+    "selected_image_bytes": 662416,
+    "selected_image_sha256": "85e3b2859aea34fa8270ee318741f7ab163203406efd9e61412e7380f49de481"
+  },
+  "review": "Owner-authorized original development with repository source exposure; technical self-review not independent.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

@@ -157,6 +157,8 @@ def main():
         raise RuntimeError("selected SDK owner adapter evidence missing")
     if "THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS" not in proc.stdout:
         raise RuntimeError("selected static local web preview missing")
+    if "THERMION_SDK_SELECTED_REPORT_SCOPE PASS" not in proc.stdout or "THERMION incorrect diagnostic report" in proc.stdout:
+        raise RuntimeError("selected report scope refusal missing or foreign output emitted")
     lines=proc.stdout.splitlines()
     reports=[line for line in lines if line.startswith("THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED ")]
     previews=[line for line in lines if line.startswith("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=")]
