@@ -81,7 +81,7 @@ class StationTrialDriver final {
     const StationTrialWitness witness_;
     std::optional<candidate::WifiSetupRequest> active_{};
     std::optional<candidate::WifiTrialEvidence> observed_{};
-    candidate::NetworkTick started_at_{};
+    candidate::NetworkTick started_at_{},last_tick_{};
     bool attempted_{},arm_attempted_{},radio_attempted_{},started_{},busy_{};
 #ifdef THERMION_TEST_NVS
     void* test_clock_context_{};

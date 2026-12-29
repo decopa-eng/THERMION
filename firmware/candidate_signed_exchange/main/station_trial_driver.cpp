@@ -110,13 +110,25 @@ bool StationTrialDriver::stage(WifiSetupRequest const& request) noexcept {
     if(!radio_.start(radio_.context,secret,*armed,request.expiry))return false;
     const auto after=tick();
     if(!platform_within_deadline(after,*armed,request.expiry))return false;
-    started_=true;return true;
+    last_tick_=*after;started_=true;return true;
 }
 std::optional<WifiTrialEvidence> StationTrialDriver::evidence() noexcept {
     if(!active_||!started_)return {};
+    // Keep the original radio/arm floor for historical event attribution,
+    // and a separate monotonic floor for successive owner observations.
+    // Clock failure or expiry consumes the attempt; retain active_ and
+    // cleanup flags so the owner can still abort exactly once.
+    const auto before=tick();
+    if(!platform_within_deadline(before,last_tick_,active_->expiry)){
+        started_=false;return {};
+    }
     const auto trial=witness_.observe(witness_.context);
     const auto now=tick();
-    if(!trial||!now||*now>=active_->expiry||trial->request!=active_||
+    if(!platform_within_deadline(now,*before,active_->expiry)){
+        started_=false;return {};
+    }
+    last_tick_=*now;
+    if(!trial||trial->request!=active_||
        !trial->network.link||!trial->network.address||
        trial->observed_at<started_at_||trial->observed_at>*now)return {};
     return trial;

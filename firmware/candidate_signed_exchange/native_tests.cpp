@@ -4726,7 +4726,7 @@ void station_trial_driver_tests(){
         unsigned preparations{},resolves{},starts{},disconnects{},drains{},arms{};
         bool allowed{true},valid{true},started{true},drained{true},arm_ok{true};
         std::optional<NetworkTick> clock{10};
-        unsigned arm_fault{};
+        unsigned arm_fault{},observe_fault{},observations{};
         NetworkTick radio_floor{},radio_deadline{};
         StationCredentialSource credentials() noexcept {
             return {this,[](void* p,std::uint64_t id,StationCredentials& c) noexcept {
@@ -4748,7 +4748,13 @@ void station_trial_driver_tests(){
         StationTrialWitness witness() noexcept {
             return {this,[](void* p,WifiSetupRequest const&) noexcept {
                 auto& f=*static_cast<Fixture*>(p);++f.preparations;return f.allowed;
-            },[](void* p) noexcept{return static_cast<Fixture*>(p)->trial;},
+            },[](void* p) noexcept{
+                auto& f=*static_cast<Fixture*>(p);++f.observations;
+                if(f.observe_fault==1)f.clock=11;
+                if(f.observe_fault==2)f.clock.reset();
+                if(f.observe_fault==3)f.clock=20;
+                return f.trial;
+            },
             [](void* p,WifiSetupRequest const&) noexcept {
                 auto& f=*static_cast<Fixture*>(p);++f.drains;return f.drained;
             },[](void* p,WifiSetupRequest const&,std::span<std::uint8_t const> ssid,NetworkTick) noexcept {
@@ -4812,6 +4818,40 @@ void station_trial_driver_tests(){
         check(port.abort(port.context,r)==(kind!=4)&&f.drains==1&&
               f.disconnects==(kind==0?1U:0U)&&!port.abort(port.context,r)&&!port.stage(port.context,r),
               "partially armed collector fenced once without spurious disconnect or retry");
+    }
+    // Time failure before or during a witness callback is terminal.
+    // A historical event remains valid after a later owner tick, but
+    // restoring the clock cannot revive a faulted or expired attempt.
+    for(unsigned kind=0;kind<6;++kind){
+        Fixture f;
+        StationTrialDriver driver(f.credentials(),f.radio(),f.witness(),&f,
+            [](void* p) noexcept{return static_cast<Fixture*>(p)->clock;});
+        const auto port=driver.port();const WifiSetupRequest r{1,1,20,20};
+        check(port.stage(port.context,r),"station observation clock fixture");
+        f.trial=WifiTrialEvidence{r,{2,1},11};
+        f.clock=12;
+        const auto historical=port.observe(port.context);
+        check(historical&&historical->request==r&&historical->network==NetworkIdentity{2,1}&&
+              historical->observed_at==11&&f.observations==1,
+              "historical event remains valid at newer monotonic owner tick");
+        f.clock=13;
+        if(kind<3){
+            if(kind==0)f.clock=11;
+            if(kind==1)f.clock.reset();
+            if(kind==2)f.clock=20;
+            check(!port.observe(port.context)&&f.observations==1,
+                  "invalid pre-witness clock prevents callback");
+        }else{
+            f.observe_fault=kind-2;
+            check(!port.finish(port.context,r)&&f.observations==2,
+                  "invalid post-witness clock prevents finish");
+        }
+        f.clock=14;f.observe_fault=0;
+        const auto reads=f.observations;
+        check(!port.observe(port.context)&&!port.finish(port.context,r)&&
+              f.observations==reads&&port.abort(port.context,r)&&
+              f.disconnects==1&&f.drains==1&&!port.abort(port.context,r)&&!port.stage(port.context,r),
+              "clock recovery cannot revive attempt; one exact cleanup retained");
     }
     {
         Fixture f;StationTrialDriver driver(f.credentials(),f.radio(),f.witness());
