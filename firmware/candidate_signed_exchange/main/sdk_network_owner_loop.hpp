@@ -43,21 +43,28 @@ public:
     // A producer arriving between the check and wait sets persistent
     // bits; xTaskNotifyWait clears on exit, not entry.
     [[nodiscard]] NetworkOwnerEventResult advance() noexcept {
-        if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};
+        // Keep one named return object across all paths (eligible for
+        // NRVO). try_advance already checks the task and returns invalid
+        // on mismatch; an invalid result never enters the wait branch.
         auto result=try_advance();
         if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
         TickType_t timeout=portMAX_DELAY;
         if(result.network.wake){
             const auto now=platform_monotonic_tick();
-            if(!loop_.observe_wait_clock(now))return {loop_.wait_clock_failed(),{},{}};
-            if(!now)return {loop_.wait_clock_failed(),{},{}};
+            if(!loop_.observe_wait_clock(now)||!now){
+                // Waiting had neither STOP nor display. Replace only the
+                // network result; no prior wake or turn may escape.
+                result.network=loop_.wait_clock_failed();
+                return result;
+            }
             static_assert(sizeof(TickType_t)<=sizeof(std::uint32_t));
             constexpr auto cap=static_cast<std::uint32_t>(portMAX_DELAY)-1U;
             static_assert(cap>0&&configTICK_RATE_HZ>0);
             timeout=static_cast<TickType_t>(owner_wait_ticks(*now,*result.network.wake,
                 static_cast<std::uint32_t>(configTICK_RATE_HZ),cap));
         }
-        return loop_.dispatch_notifications(take(timeout));
+        result=loop_.dispatch_notifications(take(timeout));
+        return result;
     }
 };
 }

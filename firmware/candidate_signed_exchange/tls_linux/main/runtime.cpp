@@ -1,6 +1,7 @@
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
+#include "sdk_network_owner_loop.hpp"
 #include "selected_runtime.hpp"
 #include "nvs_printer_trust.hpp"
 #include "nvs_flash.h"
@@ -141,20 +142,23 @@ extern "C" void app_main(){
     // No CA, socket, NVS or radio initialization for this profile test.
     if(mode&&std::strcmp(mode,"selected_boot")==0){
         static SelectedRuntimeRoot selected;
-        NetworkOwnerLoop loop(selected,1000,5000);
-        std::uint32_t bits=0;
-        const auto boot=selected_runtime_boot(selected,[&](std::uint32_t value) noexcept {
-            bits|=value;return true;
-        },[&]() noexcept {
-            const auto pending=bits;bits=0;
-            return loop.dispatch_notifications(pending);
-        },[&](char const* report) noexcept {
+        const auto task=xTaskGetCurrentTaskHandle();
+        if(!task)fail("selected SDK task");
+        SdkNetworkOwnerLoop loop(selected,task,1000,5000);
+        SdkNetworkOwnerLoop wrong_task(selected,nullptr,1000,5000);
+        if(wrong_task.advance().network.state!=NetworkLoopState::invalid)
+            fail("selected SDK invalid task");
+        auto post=[&](std::uint32_t value) noexcept {
+            return xTaskNotify(task,value,eSetBits)==pdPASS;
+        };
+        const auto boot=selected_runtime_boot(selected,post,
+            [&]() noexcept {return loop.try_advance();},[&](char const* report) noexcept {
             const auto size=selected_web_preview_size(selected);
             if(!size)return false;
             return std::puts(report)>=0&&
                 std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*size)>=0;
         });
-        const auto idle=loop.dispatch_notifications(0);
+        const auto idle=loop.try_advance();
         if(boot!=SelectedBootStatus::ready||!selected.inhibited()||
            idle.network.state!=NetworkLoopState::waiting||!selected_runtime_event_ok(idle))
             fail("selected runtime boot");
@@ -171,22 +175,23 @@ extern "C" void app_main(){
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
         std::puts("THERMION_SDK_SELECTED_THERMAL_DENIAL PASS");
         std::puts("THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS");
-        const auto prior_display=loop.dispatch_notifications(owner_display_bit);
+        if(!signal_owner_display(task))fail("selected SDK display post");
+        const auto prior_display=loop.advance();
         unsigned reports=0;
         auto sink=[&](char const*) noexcept {++reports;return true;};
         if(selected_runtime_present(selected,prior_display,sink)!=SelectedPresentationStatus::presented||reports!=1)
             fail("selected live presentation");
-        // Same portable owner used by the selected ESP32 entry. The
-        // Linux fixture uses a local bit witness, not hardware input.
+        // Actual FreeRTOS task notifications in the SDK Linux profile;
+        // still no hardware input or physical STOP claim.
         SelectedLocalInputStream input(1);
-        auto post=[&](std::uint32_t value) noexcept {bits|=value;return true;};
         if(input.presentation(1,1,post)!=SelectedInputStatus::posted||
            input.presentation(1,3,post)!=SelectedInputStatus::loss_posted)
             fail("selected input loss post");
-        const auto loss=loop.dispatch_notifications(bits|owner_stop_bit|owner_work_bit);
+        if(!post(owner_stop_bit|owner_work_bit))fail("selected SDK coalesced post");
+        const auto loss=loop.advance();
         if(loss.network.state!=NetworkLoopState::input_lost||loss.network.turn||
            loss.network.wake||loss.stop||loss.display||!selected.inhibited()||
-           loop.dispatch_notifications(owner_display_bit).network.state!=NetworkLoopState::input_lost||
+           !signal_owner_display(task)||loop.advance().network.state!=NetworkLoopState::input_lost||
            selected.poll_network_turn().wifi!=WifiConnectionState::closed)
             fail("selected input loss dispatch");
         if(selected.owner_available()||selected.thermal_denial_observed()||
@@ -195,20 +200,50 @@ extern "C" void app_main(){
         // Independent selected root: verify malformed reserved bits do
         // not publish a coalesced presentation or a false STOP receipt.
         static SelectedRuntimeRoot malformed;
-        NetworkOwnerLoop malformed_loop(malformed,1000,5000);
-        if(malformed_loop.dispatch().state!=NetworkLoopState::serviced)
+        SdkNetworkOwnerLoop malformed_loop(malformed,task,1000,5000);
+        if(malformed_loop.try_advance().network.state!=NetworkLoopState::serviced)
             fail("selected malformed notification initial turn");
-        const auto invalid=malformed_loop.dispatch_notifications(
-            16U|owner_work_bit|owner_stop_bit|owner_display_bit);
+        if(!post(16U|owner_work_bit|owner_stop_bit|owner_display_bit))
+            fail("selected malformed SDK post");
+        const auto invalid=malformed_loop.advance();
         if(invalid.network.state!=NetworkLoopState::notification_invalid||
            invalid.network.turn||invalid.network.wake||invalid.stop||invalid.display||
            malformed.owner_available()||!malformed.inhibited()||
-           malformed_loop.dispatch_notifications(owner_display_bit).network.state!=NetworkLoopState::notification_invalid||
+           !signal_owner_display(task)||
+           malformed_loop.advance().network.state!=NetworkLoopState::notification_invalid||
            malformed.poll_network_turn().wifi!=WifiConnectionState::closed)
             fail("selected malformed notification retirement");
         if(malformed.local_web_preview(true,thm::WebMethod::get,false,{}).status()!=403||
            selected_web_preview_size(malformed))
             fail("selected retired web preview");
+        // Isolated finite wait witness: a synthetic admitted turn supplies
+        // a real monotonic deadline. No network, task creation or new lane.
+        // A sub-tick early wake is valid; never expose a prior serviced turn.
+        struct WaitWitness {
+            unsigned polls{},stops{},closes{};
+            CandidateNetworkTurn poll_network_turn() noexcept {
+                ++polls;CandidateNetworkTurn turn{};turn.wifi=WifiConnectionState::admitted;return turn;
+            }
+            thm::LocalStopStatus local_stop() noexcept {++stops;return thm::LocalStopStatus::delivered_mock;}
+            CandidateLocalDisplay local_dashboard() noexcept {return {};}
+            void close() noexcept {++closes;}
+        } witness;
+        SdkNetworkOwnerLoop finite(witness,task,100000,100000);
+        const auto initial=finite.try_advance();
+        if(initial.network.state!=NetworkLoopState::serviced||!initial.network.wake||
+           !initial.network.turn||witness.polls!=1)fail("SDK finite wait initial");
+        const auto waited=finite.advance();
+        if(waited.stop||waited.display||!waited.network.wake||witness.closes||
+           (waited.network.state==NetworkLoopState::waiting?
+            (waited.network.turn.has_value()||witness.polls!=1):
+            (waited.network.state!=NetworkLoopState::serviced||!waited.network.turn||witness.polls!=2)))
+            fail("SDK finite wait disposition");
+        if(!post(owner_stop_bit|owner_display_bit|owner_work_bit))fail("SDK finite STOP post");
+        const auto stopped=finite.advance();
+        if(!stopped.stop||*stopped.stop!=thm::LocalStopStatus::delivered_mock||
+           stopped.display||stopped.network.turn||stopped.network.wake||witness.stops!=1)
+            fail("SDK finite STOP priority");
+        std::puts("THERMION_SDK_SELECTED_OWNER_ADAPTER PASS");
         std::puts("THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS");
         std::puts("THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS");
         std::puts("THERMION_SDK_SELECTED_OWNER_RETIRED PASS");
