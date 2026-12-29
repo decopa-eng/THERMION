@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Verify Rev564 exact CI after correcting Python NUL byte literals; require selected descriptor location, header, project name, embedded ELF identity, checksum and SHA256 and all four refusal cases. Preserve Rev563 failure and Rev562 latest verified until exact pass.",
+    "priority": "Prepare selected app-only quarantine package manifest from exact build artifacts with source, SDK, dependency, partition and image identity bindings; first inspect existing release packaging and license evidence. No artifact upload, device write, OTA or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85378,22 +85378,22 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify Rev564 exact CI after correcting Python NUL byte literals; require selected descriptor location, header, project name, embedded ELF identity, checksum and SHA256 and all four refusal cases. Preserve Rev563 failure and Rev562 latest verified until exact pass.",
+    "next": "Prepare selected app-only quarantine package manifest from exact build artifacts with source, SDK, dependency, partition and image identity bindings; first inspect existing release packaging and license evidence. No artifact upload, device write, OTA or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 564,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-IMAGE-INTEGRITY-FIX-REV564.json",
-      "latest_verified_revision": 562,
-      "latest_verified_commit": "4ca44aa21ac85088526fc3f8352a4cbb08bd59ff",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BOOT-STACK-DIAGNOSTIC-REV562-VERIFIED.json",
+      "latest_verified_revision": 564,
+      "latest_verified_commit": "524190934f98732b08e865b4578648c75c74b552",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-IMAGE-INTEGRITY-FIX-REV564-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Verify Rev564 exact CI after correcting Python NUL byte literals; require selected descriptor location, header, project name, embedded ELF identity, checksum and SHA256 and all four refusal cases. Preserve Rev563 failure and Rev562 latest verified until exact pass.",
+      "next_executable_action": "Prepare selected app-only quarantine package manifest from exact build artifacts with source, SDK, dependency, partition and image identity bindings; first inspect existing release packaging and license evidence. No artifact upload, device write, OTA or release.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 4517,
@@ -85412,7 +85412,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BOOT-STACK-DIAGNOSTIC-REV562-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-IMAGE-INTEGRITY-FIX-REV564-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85463,8 +85463,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "524190934f98732b08e865b4578648c75c74b552",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85475,19 +85475,19 @@
       },
       "candidate_input_commit": "f2d7c985f1bb70e89e91497f427a08daee5ed671",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 564,
         "receipt": "spec/review/CANDIDATE-SELECTED-IMAGE-INTEGRITY-FIX-REV564.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 562,
-          "commit": "4ca44aa21ac85088526fc3f8352a4cbb08bd59ff",
-          "receipt": "spec/review/CANDIDATE-SELECTED-BOOT-STACK-DIAGNOSTIC-REV562-VERIFIED.json",
+          "revision": 564,
+          "commit": "524190934f98732b08e865b4578648c75c74b552",
+          "receipt": "spec/review/CANDIDATE-SELECTED-IMAGE-INTEGRITY-FIX-REV564-VERIFIED.json",
           "image_bytes": 659024,
-          "image_sha256": "06dd6c95d73035ce14a305d1dd46bcbfc386a026e9d38952c7bd182bfec91c5a",
+          "image_sha256": "e98f134b87498299b719970372fd2140a04d705c3e6c5514cb73ac513db723e7",
           "elf_bytes": 13928476,
-          "elf_sha256": "6f0fb5ed7b3693501d5116871dca025db70813787417e4ccaf51bad2a7028cca",
+          "elf_sha256": "0855a050d364a3d56448eda174a7aff5332629ca36b141e17cd77f06b1e1e0d2",
           "first_party_units": 85,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85514,17 +85514,17 @@
             "write_authorized": false
           }
         },
-        "generated_partition_fit": "VERIFIED_REV562_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV564_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "STALE_DISPLAY_AFTER_RETIREMENT_REFUSED_NATIVE_AND_SDK_LINUX",
         "thermal_denial": "ACTUAL_MOCK_CHAIN_NATIVE_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "thermal_startup_stack": "VERIFIED_REV562_COMPILER_FRAMES_ONLY",
-        "reset_reason_report": "VERIFIED_REV562_LINK_ONLY",
-        "main_task_stack_report": "VERIFIED_REV562_LINK_ONLY",
-        "image_identity": "PENDING_EXACT_CI_AFTER_REV563_FAILURE"
+        "thermal_startup_stack": "VERIFIED_REV564_COMPILER_FRAMES_ONLY",
+        "reset_reason_report": "VERIFIED_REV564_LINK_ONLY",
+        "main_task_stack_report": "VERIFIED_REV564_LINK_ONLY",
+        "image_identity": "VERIFIED_REV564_BUILD_ONLY"
       }
     },
     "historical_integration_through_rev360": {
