@@ -2,6 +2,7 @@
 "use strict";
 // Draft selection dossier, not product or physical admission.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),assert=require("node:assert/strict");
+const {execFileSync}=require("node:child_process");
 const SOURCE="5dbf724754119f6319fd4c1aefba7fe9a8c43da0",PINS={
   "spec/neutral/BEHAVIORAL-SPECIFICATION.json": "01ae56d235b3c8a1e372375cc26d1439da7c3ad3",
   "spec/review/DECISIONS.json": "692718c7921cf82e24e045fcd643fbddcadf8923",
@@ -347,8 +348,30 @@ function main(){
  const root=path.join(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p)),json=p=>JSON.parse(read(p));
  const input={};
  for(const [p,expected] of Object.entries(PINS)){
-  const raw=read(p),actual=crypto.createHash("sha1").update(Buffer.from("blob "+raw.length+"\0")).update(raw).digest("hex");
+  // The role policy has a later, explicitly owner-authorized additive
+  // directive. Preserve the dossier's historical identity and inspect
+  // both trees: no general live-pin exception or acceptance promotion.
+  const raw=p==="DEVELOPMENT-ROLE-POLICY.json"?
+    execFileSync("git",["show",SOURCE+":"+p],{cwd:root}):read(p);
+  const actual=crypto.createHash("sha1").update(Buffer.from("blob "+raw.length+"\0")).update(raw).digest("hex");
   req(actual===expected,"pinned source drift "+p);
+  if(p==="DEVELOPMENT-ROLE-POLICY.json"){
+   const historic=JSON.parse(raw),live=JSON.parse(read(p));
+   const overlay={
+    owner_directive_addendum:"OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.json",
+    successor_authority:"SINGLE_ACCOUNTABLE_END_TO_END_THERMION_PROJECT_AGENT",
+    second_agent_required_for_ordinary_work:false,previous_agent_approval_required:false,
+    routine_owner_confirmation_required:false,firmware_flash_authorized:false,
+    product_acceptance:false,release_authorized:false
+   };
+   assert.deepEqual(live,{...historic,...overlay},"role policy live overlay drift");
+   const directive=json(overlay.owner_directive_addendum);
+   req(directive.successor_role===overlay.successor_authority&&directive.self_sufficient===true&&
+      directive.physical_operation_authorized===false&&directive.firmware_flash_authorized===false&&
+      directive.product_acceptance===false&&directive.release_authorized===false&&
+      directive.reference_implementation_copy_or_adaptation===false&&
+      directive.independent_certification_may_be_self_asserted===false,"sole-agent directive scope");
+  }
   if(p.endsWith(".json"))input[p]=JSON.parse(raw);
  }
  const {projectSelection}=require("./check_modular_selection.cjs"),{buildReport}=require("./check_product_preflight.cjs");

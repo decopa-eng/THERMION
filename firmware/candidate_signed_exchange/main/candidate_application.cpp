@@ -354,10 +354,10 @@ void CandidateApplication::retire_printer_schedule(bool complete) noexcept {
         return;
     }
     if(run.authority)run.authority->revoke();
-    run={};run.state=S::retired;complete=false;
+    run={};run.state=S::retired;
     // A normally completed run leaves the last advisory subject to the
     // existing freshness/session limits. STOP and failure clear it.
-    if(!complete)printer_.close();
+    printer_.close();
 }
 bool CandidateApplication::start_periodic_printer(NvsPrinterTrustAuthority& authority,LanTlsEndpoint endpoint,
     std::string_view name,std::span<unsigned char const> ca,TlsWallTimePort wall,SessionToken token,
@@ -457,11 +457,13 @@ PeriodicPrinterProgress CandidateApplication::poll_periodic_printer() noexcept {
     // advance the operation watermark. Schedule from completion, not
     // historical due time; missed intervals never cause catch-up bursts.
     if(--run.remaining==0||run.token.operation==std::numeric_limits<std::uint64_t>::max()){
-        retire_printer_schedule(true);return P::delivered;
+        retire_printer_schedule(true);
+        return run.state==S::complete?P::delivered:P::refused;
     }
     const auto due=platform_deadline(fresh,run.interval);
     if(!due||*due>=run.deadline||run.deadline-*due<=1000000){
-        retire_printer_schedule(true);return P::delivered;
+        retire_printer_schedule(true);
+        return run.state==S::complete?P::delivered:P::refused;
     }
     ++run.token.operation;run.due=*due;run.state=S::waiting;
     return P::delivered;
@@ -570,9 +572,8 @@ WifiConnectionState CandidateApplication::wifi_connection_state() noexcept {
 }
 std::optional<NetworkTick> CandidateNetworkTurn::next_wake(
     std::optional<NetworkTick> now,NetworkTick active_interval,NetworkTick monitor_interval) const noexcept {
-    if((wifi!=WifiConnectionState::testing&&wifi!=WifiConnectionState::admitted)||
-       !now||!active_interval||active_interval>monitor_interval)return {};
-    bool pending=wifi==WifiConnectionState::admitted&&
+    if(!requires_wake()||!now||!active_interval||active_interval>monitor_interval)return {};
+    bool pending=wifi!=WifiConnectionState::testing&&
         (service_active||printer_http==PrinterHttpProgress::pending);
 #ifdef ESP_PLATFORM
     pending=pending||(wifi==WifiConnectionState::admitted&&periodic==PeriodicPrinterProgress::pending);
@@ -602,7 +603,10 @@ CandidateNetworkTurn CandidateApplication::poll_network_turn() noexcept {
         if(wifi_setup_deadline_)result.cleanup_deadline=wifi_setup_deadline_;
         return result;
     }
-    if(result.wifi!=WifiConnectionState::admitted)return result;
+    // The passive, unconfigured loopback fixture can already own an
+    // explicitly started service or printer exchange. Drive only those
+    // existing resources; this turn never grants a Wi-Fi admission.
+    if(result.wifi!=WifiConnectionState::admitted&&result.wifi!=WifiConnectionState::unconfigured)return result;
     auto retired=[]() noexcept {
         CandidateNetworkTurn value{};value.wifi=WifiConnectionState::retired;return value;
     };

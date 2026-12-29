@@ -38,7 +38,7 @@ def execute(binary, directory, mode):
         listener.bind((address, 0))
         listener.listen(1)
         listener.settimeout(4)
-        expected_connections = 3 if mode=="moon" else 1
+        expected_connections = 5 if mode=="moon" else 1
         completed = []
         def server_one(index):
             try:
@@ -118,7 +118,8 @@ def execute(binary, directory, mode):
                                  "THERMION_TLS_REPEATED_STATUS PASS" not in proc.stdout or
                                  "THERMION_TLS_APPROVED_SESSION_RESTART PASS" not in proc.stdout or
                                  "THERMION_TLS_WAITING_GATE_LOSS PASS" not in proc.stdout or
-                                 "THERMION_TLS_COMPLETED_GATE_LOSS PASS" not in proc.stdout):
+                                 "THERMION_TLS_COMPLETED_GATE_LOSS PASS" not in proc.stdout or
+                                 "THERMION_TLS_PERIODIC_COMPLETION_REFUSAL 2/2 PASS" not in proc.stdout):
                 raise RuntimeError("missing periodic root lifecycle evidence")
             if mode in ("moon","revoked"):
                 expected_marker = ("THERMION_TLS_NVS_ROOT_ADVISORY PASS" if mode=="moon"

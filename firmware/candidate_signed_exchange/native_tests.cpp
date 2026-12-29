@@ -3152,8 +3152,9 @@ void peer_provision_tests(){
             // at the first serialized root observation, even if its own
             // transport was not polled. Exercise idle and pending service,
             // and loss first observed by either active transport itself.
-            for(unsigned path=0;path<6;++path){
-                const bool pending=path!=0;
+            for(unsigned path=0;path<8;++path){
+                const bool passive=path>=6;
+                const bool pending=path!=0&&path!=6;
                 disk=NvsTestStore{encode_checkpoint(initial)};
                 anchor.saved=checkpoint_anchor(initial);
                 struct Link {
@@ -3183,7 +3184,8 @@ void peer_provision_tests(){
                         return NetworkStatus{LinkPhase::addressed,{1,1},*now,*now};
                     }},10000000};
                 CandidateApplication service({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},
-                                             10000000,1,{}, {},wifi);
+                                             10000000,1,{}, {},passive?CandidateWifiSetup{}:wifi);
+                if(passive)link.available=true;
                 const auto expiry=platform_deadline(platform_monotonic_tick(),10000000);
                 if(!expiry)std::abort();
                 auto clocked=record;clocked.credential.expiry=*expiry;
@@ -3192,13 +3194,56 @@ void peer_provision_tests(){
                 ProvisionPackageBytes package{};
                 std::copy(transcript.begin(),transcript.end(),package.begin());
                 std::copy(signature.begin(),signature.end(),package.begin()+transcript.size());
-                check(service.begin_wifi_setup(1,1,20,5000000,true)==WifiSetupResult::testing&&
-                      service.confirm_wifi_setup(1,true)==WifiSetupResult::committed&&
+                check((passive||(service.begin_wifi_setup(1,1,20,5000000,true)==WifiSetupResult::testing&&
+                      service.confirm_wifi_setup(1,true)==WifiSetupResult::committed))&&
                       service.open_existing("thm_trust","peer",root,scope,trusted)&&
                       service.install_package(package,0,true)&&
                       service.start(wifi.network,1000000,*expiry,seed,server_seed)&&
                       (!pending||service.begin_for(ApiOperation::status,0,1000000,true)),
                       "shared Wi-Fi signed runtime fixture");
+                if(passive){
+                    // No committed Wi-Fi profile: issue only explicit
+                    // existing loopback fixture work, never a station or LAN grant.
+                    NetworkOwnerLoop loop(service,10000,20000);
+                    if(!pending){
+                        const auto turn=loop.dispatch();
+                        check(turn.turn&&turn.turn->wifi==WifiConnectionState::unconfigured&&
+                              turn.turn->service_running&&!turn.turn->service_active&&
+                              turn.turn->cleanup_deadline==expiry&&turn.wake&&
+                              turn.turn->next_wake(*expiry-1,10,100)==expiry&&
+                              !service.wifi_network_port().context,
+                              "unconfigured idle fixture service still has a bounded wake");
+                    }else{
+                        const pa::AdvisoryConfig cfg{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
+                        TcpPair pair;const int fd=pair.client;pair.client=-1;
+                        OwnedStream stream(fd);
+                        check(service.select_printer(wifi.network,cfg)&&
+                              service.begin_printer({1,1},1,5000000)&&
+                              service.begin_printer_http(std::move(stream),{L::http,{1,1},1,1},1000000),
+                              "explicit passive fixture owns printer stream");
+                        const auto turn=loop.dispatch(true);
+                        check(turn.turn&&turn.turn->wifi==WifiConnectionState::unconfigured&&
+                              turn.turn->signed_exchange&&turn.turn->printer_http==PrinterHttpProgress::pending&&
+                              turn.turn->service_running&&turn.turn->service_active&&turn.wake&&
+                              turn.turn->cleanup_deadline&&*turn.turn->cleanup_deadline<*expiry&&
+                              turn.turn->next_wake(100,10,100)==110&&!closed_fd(fd)&&
+                              !service.wifi_network_port().context,
+                              "scheduled passive fixture drives both owned consumers without Wi-Fi admission");
+                        const auto stopped=loop.dispatch_notifications(owner_stop_bit|owner_work_bit|owner_display_bit);
+                        check(stopped.stop==thm::LocalStopStatus::delivered_mock&&!stopped.network.turn&&
+                              !stopped.network.wake&&!stopped.display&&closed_fd(fd)&&!service.running()&&!service.active(),
+                              "STOP closes unconfigured passive fixture transports before work");
+                    }
+                    if(!pending)service.stop();
+                    const auto stopped=loop.dispatch(true);
+                    check(stopped.turn&&stopped.turn->wifi==WifiConnectionState::unconfigured&&
+                          !stopped.turn->requires_wake()&&!stopped.wake&&
+                          !service.wifi_network_port().context,
+                          "empty unconfigured root has no polling cadence");
+                    service.close();
+                    check(disk.live==0,"passive fixture closes durable handles");
+                    continue;
+                }
                 if(path==0){
                     const auto idle=service.poll_network_turn();
                     check(idle.wifi==WifiConnectionState::admitted&&idle.service_running&&!idle.service_active&&
@@ -6057,6 +6102,18 @@ void application_wifi_setup_tests(){
         hint.cleanup_deadline.reset();
         hint.wifi=WifiConnectionState::testing;
         check(hint.next_wake(100,10,100)==200,"setup monitoring cadence cannot be accelerated by stale progress");
+        hint={};hint.wifi=WifiConnectionState::unconfigured;
+        check(!hint.requires_wake()&&!hint.next_wake(100,10,100),
+              "empty unconfigured root never wakes periodically");
+        hint.service_running=true;
+        check(hint.requires_wake()&&hint.next_wake(100,10,100)==200,
+              "unconfigured owned idle service uses monitor cadence");
+        hint.service_running=false;hint.printer_http=PrinterHttpProgress::pending;hint.cleanup_deadline=105;
+        check(hint.requires_wake()&&hint.next_wake(100,10,100)==105&&hint.next_wake(106,10,100)==106,
+              "unconfigured owned printer clamps to its exact deadline");
+        hint.wifi=WifiConnectionState::retired;
+        check(!hint.requires_wake()&&!hint.next_wake(100,10,100),
+              "retired Wi-Fi cannot revive a stale owned transport hint");
     }
     {
         Fixture f;auto ports=f.ports();
@@ -6608,6 +6665,11 @@ void application_printer_http_tests(){
         OwnedStream stream(fd);
         check(app.begin_printer_http(std::move(stream),token,1000000)&&app.step_printer_http()==P::pending,"pending HTTP fixture");
         if(kind==0){
+            NetworkOwnerLoop loop(app,10000,20000);
+            const auto turn=loop.dispatch(true);
+            check(turn.turn&&turn.turn->wifi==WifiConnectionState::unconfigured&&turn.turn->printer_http==P::pending&&
+                  !turn.turn->service_running&&turn.turn->cleanup_deadline&&turn.wake&&!closed_fd(fd),
+                  "unconfigured printer-only fixture is scheduled without admitting Wi-Fi");
             check(app.local_stop()==thm::LocalStopStatus::delivered_mock,"STOP during pending HTTP");
         }else if(kind==1){
             const auto now=platform_monotonic_tick();if(!now)std::abort();

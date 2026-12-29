@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "revision": 590,
+  "status": "FAILED_SDK_LINUX_TEST_HARNESS_STACK",
+  "tested_commit": "16231f34324c244953cd5de3d81c3d3cf448aef2",
+  "tested_tree": "2c509f25b2e130e09f84f9f55ee93a94bf7669c2",
+  "run_id": 52581181580,
+  "job_id": 162698216707,
+  "checkout_verified": true,
+  "observed": [
+    "SDK Linux linked successfully",
+    "Selected startup emitted thermal denial, board unavailable, publication failure and clock failure PASS",
+    "Actual SDK reported main task stack overflow before the new cases; no regression pass claimed",
+    "Native ON/OFF 4635/4635, simulated update 68/68 per profile, 8/8 parser tests; four record workflows success on initial source."
+  ],
+  "root_cause_assessment": "The new large automatic CandidateApplication object expanded app_main frame even in selected_boot; move qualification fixture to a noinline helper with explicitly reset test-only static storage. Causal correction to be verified by exact CI; not a target stack measurement.",
+  "corrective_paths": [
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp"
+  ],
+  "product_stack_limit_changed": false,
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false
+}
