@@ -6511,6 +6511,80 @@ void application_printer_http_tests(){
                   "expiry regression or missing post-provider clock refuses before sending bytes");
         }
     }
+    // Exercise the second clock sample of a single bounded send, would-block
+    // receive, data receive or parsed EOF, while the pre-I/O sample is valid.
+    for(unsigned phase=0;phase<4;++phase)for(unsigned kind=0;kind<4;++kind){
+        struct Samples {
+            std::optional<NetworkTick> post{};
+            unsigned clocks{},networks{};
+            bool inject{};
+        } samples;
+        NetworkStatusPort network{&samples,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
+            ++static_cast<Samples*>(p)->networks;
+            if(!now)return {};
+            return NetworkStatus{LinkPhase::addressed,{1,1},*now,*now};
+        }};
+        PrinterHttpExchange exchange(network,&samples,[](void* p) noexcept -> std::optional<NetworkTick>{
+            auto& s=*static_cast<Samples*>(p);
+            ++s.clocks;
+            if(!s.inject)return 10;
+            return s.clocks==1?std::optional<NetworkTick>{12}:s.post;
+        });
+        TcpPair pair;const int fd=pair.client;pair.client=-1;
+        OwnedStream stream(fd);
+        check(exchange.begin(std::move(stream),ReadOnlyQuery::prusalink_status,
+              {L::http,{1,1},1,1},20,10),"HTTP post-I/O clock fixture");
+        if(phase){
+            std::array<char,192> request{};std::size_t used{};
+            for(unsigned i=0;i<100;++i){
+                if(exchange.step(10)!=P::pending)std::abort();
+                if(pair.readable(pair.server)){
+                    auto len=recv(pair.server,request.data()+used,request.size()-used,MSG_DONTWAIT);
+                    if(len>0)used+=static_cast<std::size_t>(len);
+                }
+                if(std::string_view(request.data(),used).ends_with("\r\n\r\n"))break;
+            }
+            if(!std::string_view(request.data(),used).ends_with("\r\n\r\n"))std::abort();
+        }
+        if(phase>=2){
+            constexpr std::string_view frame="HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Type: application/json\r\n\r\n{}";
+            if(send(pair.server,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||
+               !pair.readable(fd))std::abort();
+            if(phase==3){
+                if(shutdown(pair.server,SHUT_WR)!=0)std::abort();
+                // Drain every data segment before the deliberately faulty EOF turn.
+                for(unsigned i=0;i<100;++i){
+                    if(!pair.readable(fd))std::abort();
+                    char c{};
+                    const auto peek=recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT);
+                    if(peek==0)break;
+                    if(peek<0||exchange.step(10)!=P::pending)std::abort();
+                }
+                char c{};
+                if(recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT)!=0)std::abort();
+            }
+        }
+        const auto reads=samples.networks;
+        samples.clocks=0;samples.inject=true;
+        samples.post=kind==0?std::optional<NetworkTick>{13}:
+            kind==1?std::optional<NetworkTick>{20}:
+            kind==2?std::optional<NetworkTick>{11}:std::nullopt;
+        const auto result=exchange.step(11);
+        check(samples.clocks==2&&samples.networks==reads+1,
+              "HTTP I/O samples post-work clock without a second network callback");
+        if(kind==0){
+            check(result==(phase==3?P::delivered:P::pending)&&closed_fd(fd)==(phase==3),
+                  "fresh post-I/O clock preserves progress and ownership");
+            const auto payload=exchange.take(13);
+            check(payload.has_value()==(phase==3)&&(!payload||
+                  std::string_view(reinterpret_cast<const char*>(payload->bytes.data()),payload->size)==
+                  "HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Type: application/json\r\n\r\n{}"),
+                  "only valid parsed EOF exposes its bounded body");
+        }else{
+            check(result==P::refused&&closed_fd(fd)&&!exchange.take(13)&&exchange.step(13)==P::refused,
+                  "post-I/O expiry regression or loss retires socket and result");
+        }
+    }
     for(unsigned kind=0;kind<3;++kind){
         const bool lose_link=kind==1,snapmaker=kind==2;
         NetworkStatusOwner wifi(10000000);

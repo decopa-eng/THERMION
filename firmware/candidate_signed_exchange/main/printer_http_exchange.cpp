@@ -135,6 +135,13 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
     }
     auto* stream=std::get_if<OwnedStream>(&transport_);
     if(!stream||!stream->valid()){cancel();return P::refused;}
+    // Sample again after bounded socket work, not only after the borrowed
+    // network provider. Preserve the syscall's retry decision before sampling.
+    const auto after_io=[this]() noexcept {
+        const auto fresh=fresh_tick();
+        if(!platform_within_deadline(fresh,last_,deadline_))return false;
+        last_=*fresh;return true;
+    };
     if(sent_<length_){
 #if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
         constexpr int flags=MSG_DONTWAIT;
@@ -142,7 +149,9 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
         constexpr int flags=MSG_DONTWAIT|MSG_NOSIGNAL;
 #endif
         const auto n=send(stream->fd_,request_.data()+sent_,length_-sent_,flags);
-        if(n<0&&pending_error())return P::pending;
+        const bool retry=n<0&&pending_error();
+        if(!after_io()){cancel();return P::refused;}
+        if(retry)return P::pending;
         if(n<=0||static_cast<std::size_t>(n)>length_-sent_){cancel();return P::refused;}
         sent_+=static_cast<std::size_t>(n);
         if(sent_==length_)sodium_memzero(request_.data(),request_.size());
@@ -153,11 +162,19 @@ PrinterHttpProgress PrinterHttpExchange::step(std::optional<NetworkTick> now) no
     auto* dst=payload_.size==payload_.bytes.size()?&extra:payload_.bytes.data()+payload_.size;
     const auto capacity=payload_.size==payload_.bytes.size()?std::size_t{1}:payload_.bytes.size()-payload_.size;
     const auto n=recv(stream->fd_,dst,capacity,MSG_DONTWAIT);
-    if(n<0&&pending_error())return P::pending;
-    if(n<0||static_cast<std::size_t>(n)>payload_.bytes.size()-payload_.size){cancel();return P::refused;}
+    const bool retry=n<0&&pending_error();
+    if(!retry&&(n<0||static_cast<std::size_t>(n)>payload_.bytes.size()-payload_.size)){
+        cancel();return P::refused;
+    }
+    if(n==0){
+        transport_.emplace<std::monostate>();
+        if(!parse_http_response(payload_)){cancel();return P::refused;}
+    }
+    // EOF parsing is part of the same budget. A late or unavailable clock
+    // must clear the response before delivered can be observed.
+    if(!after_io()){cancel();return P::refused;}
+    if(retry)return P::pending;
     if(n>0){payload_.size+=static_cast<std::size_t>(n);return P::pending;}
-    transport_.emplace<std::monostate>();
-    if(!parse_http_response(payload_)){cancel();return P::refused;}
     complete_=true;return P::delivered;
 }
 std::optional<SessionPayload> PrinterHttpExchange::take(std::optional<NetworkTick> now) noexcept {
