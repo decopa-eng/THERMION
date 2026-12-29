@@ -154,6 +154,8 @@ extern "C" void app_main(){
            idle.network.state!=NetworkLoopState::waiting||!selected_runtime_event_ok(idle))
             fail("selected runtime boot");
         if(!selected.providers_unavailable())fail("selected unavailable board providers");
+        if(!selected.thermal_denial_observed())fail("selected thermal denial");
+        std::puts("THERMION_SDK_SELECTED_THERMAL_DENIAL PASS");
         std::puts("THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS");
         const auto prior_display=loop.dispatch_notifications(owner_display_bit);
         unsigned reports=0;
@@ -173,7 +175,7 @@ extern "C" void app_main(){
            loop.dispatch_notifications(owner_display_bit).network.state!=NetworkLoopState::input_lost||
            selected.poll_network_turn().wifi!=WifiConnectionState::closed)
             fail("selected input loss dispatch");
-        if(selected.owner_available()||
+        if(selected.owner_available()||selected.thermal_denial_observed()||
            selected_runtime_present(selected,prior_display,sink)!=SelectedPresentationStatus::invalid_event||reports!=1)
             fail("selected retired presentation");
         std::puts("THERMION_SDK_SELECTED_OWNER_RETIRED PASS");

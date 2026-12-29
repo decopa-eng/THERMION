@@ -31,6 +31,13 @@ public:
             !hal_.local_input()&&!hal_.input_available()&&!hal_.indicator_available()&&
             hal_.feedback()==thm::MockEvidence::unknown;
     }
+    [[nodiscard]] bool initialize_thermal_denial() noexcept {
+        return owner_available()&&inhibited()&&root_.observe_unconfigured_thermal();
+    }
+    // Actual diagnostic denial, distinct from a default-initialized view.
+    [[nodiscard]] bool thermal_denial_observed() const noexcept {
+        return owner_available()&&root_.unconfigured_thermal_denial_observed();
+    }
     [[nodiscard]] bool owner_available() const noexcept{return root_.owner_available();}
     [[nodiscard]] bool inhibited() const noexcept {
         const auto mode=root_.mode();
@@ -145,7 +152,7 @@ template<class Root,class Present>
 }
 enum class SelectedBootStatus : std::uint8_t {
     ready, stop_post_failed, stop_not_observed, display_post_failed,
-    initial_turn_invalid, presentation_invalid, presentation_sink_failed, provider_scope_invalid
+    initial_turn_invalid, presentation_invalid, presentation_sink_failed, provider_scope_invalid, thermal_denial_invalid
 };
 // The actual firmware and host/SDK qualification call the same bounded
 // startup sequence. Post must accept local STOP/display/loss bits; Next
@@ -167,6 +174,9 @@ template<class Post,class Next,class Present>
         if(!event.stop||!selected_runtime_event_ok(event)||!root.owner_available()||!root.inhibited())
             return refuse(B::stop_not_observed);
     }
+    // STOP was observed; now evaluate the existing sensor/safety/gate/
+    // regulation/heater/fan denial chain once, without an API or timer.
+    if(!root.initialize_thermal_denial())return refuse(B::thermal_denial_invalid);
     if(input.presentation(1,1,post)!=SelectedInputStatus::posted)
         return refuse(B::display_post_failed);
     {

@@ -5512,6 +5512,8 @@ void application_wifi_setup_tests(){
                 ++reports;
                 return fault!=7&&std::string_view{report}==selected_runtime_boot_report;
             };
+            if(!fault)check(!selected.thermal_denial_observed(),
+                            "default thermal view is not an evaluated denial");
             const auto status=selected_runtime_boot(selected,post,[&]() noexcept {
                 ++turns;
                 const auto pending=bits;bits=0;
@@ -5530,6 +5532,8 @@ void application_wifi_setup_tests(){
                   reports==((fault==0||fault==7)?1U:0U),
                   "selected startup bounded and fails closed at each boundary");
             if(!fault){
+                check(selected.thermal_denial_observed(),
+                      "selected boot executes actual unconfigured thermal denial chain");
                 const auto idle=loop.dispatch_notifications(0);
                 check(idle.network.state==NetworkLoopState::waiting&&selected_runtime_event_ok(idle),
                       "selected startup leaves no polling wake or stale result");
@@ -5547,9 +5551,13 @@ void application_wifi_setup_tests(){
                 const auto stop=loop.dispatch_notifications(bits);bits=0;
                 check(stop.stop&&selected_runtime_event_ok(stop)&&reports==2,
                       "local STOP never emits a presentation");
+                check(!selected.thermal_denial_observed(),
+                      "local STOP clears prior thermal evaluation");
             }else check(selected.poll_network_turn().wifi==WifiConnectionState::closed,
                         "failed startup retires root");
             selected.close();
+            if(!fault)check(!selected.thermal_denial_observed()&&!selected.initialize_thermal_denial(),
+                            "retired owner cannot publish or evaluate thermal denial");
         }
         // Every field of a disabled projection must be empty, even a
         // zero-valued optional. Contradictory views cannot reach the sink.

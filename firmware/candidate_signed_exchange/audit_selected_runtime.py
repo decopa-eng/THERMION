@@ -52,7 +52,11 @@ assert elf.is_file() and binary.is_file() and binary.stat().st_size>0
 fit=audit_image_fit(config,(build/"partition_table/partition-table.bin").read_bytes(),binary.stat().st_size)
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)
 for name in ("app_main","CandidateApplication::local_stop(","CandidateApplication::local_dashboard(",
-             "CandidateApplication::poll_network_turn(","thm::MockBoard::observe() const",
+             "CandidateApplication::poll_network_turn(","CandidateApplication::observe_unconfigured_thermal(",
+             "thm::MockSensor::snapshot(", "thm::MockSensor::control_snapshot(",
+             "thm::MockSafety::evaluate(", "thm::MockOutputGate::observe(",
+             "thm::MockRegulationBoundary::evaluate(", "thm::MockHeater::evaluate(", "thm::MockFan::evaluate(",
+             "thm::MockBoard::observe() const",
              "thm::MockHal::raw(","thm::MockHal::local_input() const", "thm::MockHal::feedback() const",
              "thm::MockHal::input_available() const","thm::MockHal::indicator_available() const","NotifyWait","thm::sample_internal_heap(","report_boot_heap()"):
     assert name in symbols,name

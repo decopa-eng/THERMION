@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "revision": 557,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "4880b73eca301d076873934b5d0b1ec2483ff499",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-OWNER-LIFECYCLE-REV556-VERIFIED.json",
+  "change": "Selected startup now executes the existing non-actuating sensor/safety/output-gate/regulation/heater/fan denial chain after logical STOP, before display request. Separate common safety observation and thermal denial from normal API refresh; preserve existing API status capture order and refusal behavior. Selected private composition path has zero config/epoch, no configured network, terminal stopped mode, no active service, no API status capture, no sensor submission, no invented timing/calibration or positive authority. Require actual evaluated safety faults, invalid gate/regulation/heater context and unknown protective cooling/feedback, not default zero output. Clear captured gate tick after boot evaluation. STOP and retirement clear diagnostic thermal view; no periodic thermal loop. Audit requires linked thermal module symbols.",
+  "tests": "Existing native ON/OFF plus four focused checks/profile; shared SDK Linux startup requires thermal denial PASS and retirement clears view; selected target link/fit with required thermal symbols; existing document guards. No added workflow or repeated historical tests.",
+  "limitations": [
+    "Single software denial observation, not physical protection, actuator state, verified sensor readings, deadline, or continuous control-loop evaluation. No physical operation or target execution. Selected root deliberately unconfigured; normal API refresh retains status capture. Diagnostic observation not a permit or a lease. Technical self-review only."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

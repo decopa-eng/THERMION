@@ -50,8 +50,7 @@ thm::MockGateIdentity CandidateApplication::identity() const noexcept {
     const auto generation=modes_.view().generation;
     return {config_,generation,epoch_,generation};
 }
-bool CandidateApplication::refresh() noexcept {
-    const auto now=platform_monotonic_tick();
+void CandidateApplication::observe_safety(std::optional<thm::Tick> now) noexcept {
     cycle_tick_=now;
     // This application deliberately has no physical source or qualified
     // protection evidence. No caller can substitute a ready mode port.
@@ -59,10 +58,18 @@ bool CandidateApplication::refresh() noexcept {
         modes_.view().generation,modes_.view().stop_asserted(),
         thm::MockEvidence::unknown,thm::MockEvidence::unknown,thm::MockEvidence::unknown,
         thm::MockEvidence::unknown,thm::MockEvidence::unknown,thm::MockEvidence::unknown});
+}
+bool CandidateApplication::refresh() noexcept {
+    const auto now=platform_monotonic_tick();
+    observe_safety(now);
     const bool captured=status_.capture({now,config_,false,!decision_.inhibited()});
     if(!captured||!now||!modes_.view().stop_asserted()||modes_.view().ready){
         stop_raw();return false;
     }
+    if(!evaluate_thermal_denial(now)){stop_raw();return false;}
+    return true;
+}
+bool CandidateApplication::evaluate_thermal_denial(std::optional<thm::Tick> now) noexcept {
     // No application input can supply a permit, physical reference or
     // protective cooling assessment. Evaluate the real existing denial
     // chain at this captured tick, with the current local mode identity.
@@ -77,9 +84,47 @@ bool CandidateApplication::refresh() noexcept {
     if(!thermal_.gate.inhibited()||thermal_.gate.applied()||
        thermal_.regulation.numeric.bounded_coordinate!=0||thermal_.regulation.numeric.integral!=0||
        thermal_.heater.applied()||thermal_.fan.applied()){
-        stop_raw();return false;
+        return false;
     }
     return true;
+}
+bool CandidateApplication::unconfigured_thermal_denial_observed() const noexcept {
+    using namespace thm;
+    constexpr auto required=fault_bit(MockFault::config)|fault_bit(MockFault::snapshot)|
+        fault_bit(MockFault::deadline)|fault_bit(MockFault::cooling)|fault_bit(MockFault::protection)|
+        fault_bit(MockFault::contradiction)|fault_bit(MockFault::restore)|fault_bit(MockFault::maintenance);
+    const auto mode=modes_.view();
+    return !config_&&epoch_==SensorEpoch{}&&!wifi_configured_&&
+        mode.terminal&&mode.stop_asserted()&&!mode.ready&&!mode.expires_at&&
+        decision_.stop_asserted&&decision_.inhibited()&&decision_.incident!=0&&
+        (decision_.current&required)==required&&
+        (decision_.latched&decision_.current)==decision_.current&&
+        !(decision_.current&fault_bit(MockFault::clock))&&
+        thermal_.gate.reason==MockGateReason::context_invalid&&
+        thermal_.gate.inhibited()&&!thermal_.gate.applied()&&
+        thermal_.regulation.status==NumericBoundaryStatus::invalid_config&&
+        thermal_.regulation.numeric.status==NumericStatus::invalid_config&&
+        !thermal_.regulation.numeric.bounded_coordinate&&!thermal_.regulation.numeric.integral&&
+        thermal_.heater.disposition==IntentDisposition::invalid_context&&
+        !thermal_.heater.observed_intent&&!thermal_.heater.applied()&&
+        thermal_.fan.user==IntentDisposition::invalid_context&&
+        thermal_.fan.protective==CoolingDisposition::assessment_required&&
+        thermal_.fan.observed_need==CoolingNeed::unknown&&
+        !thermal_.fan.observed_rotation()&&!thermal_.fan.observed_airflow()&&!thermal_.fan.applied();
+}
+bool CandidateApplication::observe_unconfigured_thermal() noexcept {
+    if(!owner_available()||config_||epoch_!=thm::SensorEpoch{}||wifi_configured_||
+       service_.running()||service_.active())return false;
+    const auto mode=modes_.view();
+    if(!mode.terminal||!mode.stop_asserted()||mode.ready||mode.expires_at)return false;
+    Busy busy(busy_);
+    // No API status capture: this selected root has a zero status age
+    // and no API admission. Never invent a configuration or fresh sample.
+    const auto now=platform_monotonic_tick();
+    observe_safety(now);
+    const bool ok=now&&evaluate_thermal_denial(now)&&unconfigured_thermal_denial_observed();
+    cycle_tick_.reset(); // no retained gate clock/lease from boot
+    return ok;
 }
 void CandidateApplication::record_diagnostic(thm::DiagnosticSignal signal) noexcept {
     diagnostic_tick_=platform_monotonic_tick();

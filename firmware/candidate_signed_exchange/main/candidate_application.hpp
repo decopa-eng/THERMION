@@ -209,6 +209,14 @@ class CandidateApplication final {
     void record_diagnostic(thm::DiagnosticSignal signal) noexcept;
     [[nodiscard]] thm::MockGateIdentity identity() const noexcept;
     bool busy_{},closed_{};
+    // Same denial-chain implementation for normal mock refresh and the
+    // selected unconfigured startup. Only the selected composition may
+    // bypass the disabled API status capture; no new public authority.
+    friend class SelectedRuntimeRoot;
+    void observe_safety(std::optional<thm::Tick>) noexcept;
+    [[nodiscard]] bool evaluate_thermal_denial(std::optional<thm::Tick>) noexcept;
+    [[nodiscard]] bool observe_unconfigured_thermal() noexcept;
+    [[nodiscard]] bool unconfigured_thermal_denial_observed() const noexcept;
     [[nodiscard]] bool refresh() noexcept;
     [[nodiscard]] std::optional<candidate::VerifiedTransfer> inspect_image_raw(candidate::SignedImageView) noexcept;
     void stop_raw() noexcept;
