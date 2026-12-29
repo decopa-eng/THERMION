@@ -6793,9 +6793,79 @@ void application_printer_tests(){
               "shared network remains usable after terminal printer retirement");
     }
 }
+// Shared preflight gate plus the existing native queue and trial driver.
+// No SDK registry, real credentials or radio operation in this fixture.
+void station_trial_preflight_tests(){
+    using namespace thm::qualification;
+    struct Fixture {
+        StationEventQueue events{100};
+        unsigned prepares{},resolves{},arms{},starts{},disconnects{},drains{};
+        bool allow{true};
+        StationLifecycleWitness lifecycle() noexcept {
+            return {this,[](void* p,WifiSetupRequest const&) noexcept {
+                auto& f=*static_cast<Fixture*>(p);++f.prepares;return f.allow;
+            },[](void* p,WifiSetupRequest const&) noexcept {
+                ++static_cast<Fixture*>(p)->drains;return true;
+            }};
+        }
+        StationCredentialSource credentials() noexcept {
+            return {this,[](void* p,std::uint64_t,StationCredentials& c) noexcept {
+                ++static_cast<Fixture*>(p)->resolves;
+                c.ssid[0]='T';c.ssid_size=1;c.password_size=8;
+                std::fill_n(c.password.begin(),c.password_size,static_cast<std::uint8_t>('x'));
+                return true;
+            }};
+        }
+        StationRadioPort radio() noexcept {
+            return {this,[](void* p,StationCredentials const&,NetworkTick,NetworkTick) noexcept {
+                ++static_cast<Fixture*>(p)->starts;return true;
+            },[](void* p) noexcept {
+                ++static_cast<Fixture*>(p)->disconnects;return true;
+            }};
+        }
+        StationTrialWitness witness() noexcept {
+            return {this,[](void* p,WifiSetupRequest const& r) noexcept {
+                auto& f=*static_cast<Fixture*>(p);
+                return f.lifecycle().prepare_trial(f.events.first_start(),r);
+            },[](void*) noexcept{return std::optional<WifiTrialEvidence>{};},
+            [](void* p,WifiSetupRequest const& r) noexcept {
+                auto& f=*static_cast<Fixture*>(p);
+                return f.lifecycle().quiescent(p,r);
+            },[](void* p,WifiSetupRequest const& r,std::span<std::uint8_t const> ssid,NetworkTick now) noexcept {
+                auto& f=*static_cast<Fixture*>(p);++f.arms;
+                return f.events.arm_trial(r,ssid,now);
+            }};
+        }
+    };
+    for(unsigned kind=0;kind<6;++kind){
+        Fixture f;bool setup=true;
+        // No start; queued but unconsumed; consumed zero-tick start;
+        // retired stream; subsequent activity; lifecycle provider refusal.
+        if(kind!=0)setup=f.events.enqueue(StationEvent::started,0);
+        if(kind>=2)(void)f.events.port().current(0);
+        if(kind==3)setup=setup&&!f.events.enqueue(StationEvent::stream_lost,{});
+        if(kind==4){
+            setup=setup&&f.events.enqueue(StationEvent::disconnected,1);
+            (void)f.events.port().current(1);
+        }
+        f.allow=kind!=5;
+        StationTrialDriver driver(f.credentials(),f.radio(),f.witness(),&f,
+            [](void*) noexcept{return std::optional<NetworkTick>{10};});
+        const auto port=driver.port();const WifiSetupRequest r{1,1,20,20};
+        const bool admitted=kind==2;
+        check(setup&&port.stage(port.context,r)==admitted&&
+              f.prepares==(admitted?2U:kind==5?1U:0U)&&
+              f.resolves==(admitted?1U:0U)&&f.arms==(admitted?1U:0U)&&
+              f.starts==(admitted?1U:0U),
+              "consumed first-start and lifecycle preflight before credential resolution");
+        check(port.abort(port.context,r)&&f.disconnects==(admitted?1U:0U)&&
+              f.drains==(admitted?1U:0U)&&!port.abort(port.context,r)&&!port.stage(port.context,r),
+              "preflight refusal never disconnects or rearms; successful fixture cleans once");
+    }
+}
 #endif
 int main(){
 #ifdef THERMION_TEST_NVS
-application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
+application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
 peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

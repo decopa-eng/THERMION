@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10/WF-15/INT-344-B: correct concrete SdkStationTrialWitness::prepare preflight (station_trial_driver.cpp) against attached and consumed first-start evidence rather than registered handle alone. Failed detach can retain a non-null registered handle while attached is false; current prepare may admit credential resolution before arm_trial refuses. Review exact lifecycle contracts and relevant native refusal plus target-link evidence; no real radio, credentials, device operation or external admission. WF-12 live HTTP backend remains blocked on actual closure/drain, context origin, bounded I/O and admission.",
+    "priority": "Verify exact Rev592 consumed-first-start preflight, credential-resolution refusals and non-actuating isolated/selected ESP32-C3 links; compare resources with Rev591 and preserve all prior SDK Linux and record evidence. No live radio, real credentials, provider admission, flash or physical operation. Then review remaining concrete SDK/local-web lifecycle gaps.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 591,
+    "revision": 592,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10/WF-15/INT-344-B: correct concrete SdkStationTrialWitness::prepare preflight (station_trial_driver.cpp) against attached and consumed first-start evidence rather than registered handle alone. Failed detach can retain a non-null registered handle while attached is false; current prepare may admit credential resolution before arm_trial refuses. Review exact lifecycle contracts and relevant native refusal plus target-link evidence; no real radio, credentials, device operation or external admission. WF-12 live HTTP backend remains blocked on actual closure/drain, context origin, bounded I/O and admission.",
+    "next": "Verify exact Rev592 consumed-first-start preflight, credential-resolution refusals and non-actuating isolated/selected ESP32-C3 links; compare resources with Rev591 and preserve all prior SDK Linux and record evidence. No live radio, real credentials, provider admission, flash or physical operation. Then review remaining concrete SDK/local-web lifecycle gaps.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 591,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591.json",
+      "candidate_revision": 592,
+      "candidate_receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592.json",
       "latest_verified_revision": 591,
       "latest_verified_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10/WF-15/INT-344-B: correct concrete SdkStationTrialWitness::prepare preflight (station_trial_driver.cpp) against attached and consumed first-start evidence rather than registered handle alone. Failed detach can retain a non-null registered handle while attached is false; current prepare may admit credential resolution before arm_trial refuses. Review exact lifecycle contracts and relevant native refusal plus target-link evidence; no real radio, credentials, device operation or external admission. WF-12 live HTTP backend remains blocked on actual closure/drain, context origin, bounded I/O and admission.",
+      "next_executable_action": "Verify exact Rev592 consumed-first-start preflight, credential-resolution refusals and non-actuating isolated/selected ESP32-C3 links; compare resources with Rev591 and preserve all prior SDK Linux and record evidence. No live radio, real credentials, provider admission, flash or physical operation. Then review remaining concrete SDK/local-web lifecycle gaps.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4637,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,11 +85479,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "2c71fe8500994369de2986f55fc1f45df6518016",
+      "candidate_input_commit": "22513556d2bfdd6eee5d32995c76bf539f770dd2",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 591,
-        "receipt": "spec/review/CANDIDATE-SELECTED-REPORT-SCOPE-REV591.json",
+        "status": "PENDING_EXACT_CI",
+        "revision": 592,
+        "receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -85666,6 +85666,12 @@
         "tested_commit": "a1b3ee33de396505ce2ce089e9dfa42e7983fa80",
         "native_new_checks_per_profile": 2,
         "sdk_marker": "THERMION_SDK_SELECTED_REPORT_SCOPE PASS"
+      },
+      "station_trial_preflight": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 592,
+        "receipt": "spec/review/CANDIDATE-STATION-TRIAL-PREFLIGHT-REV592.json",
+        "scope": "ATTACHED_CONSUMED_FIRST_START_BEFORE_LOCAL_CREDENTIAL_RESOLUTION"
       }
     },
     "historical_integration_through_rev360": {

@@ -196,8 +196,7 @@ StationTrialWitness SdkStationTrialWitness::port() & noexcept {
     return {this,
         [](void* p,WifiSetupRequest const& r) noexcept{
             auto& self=*static_cast<SdkStationTrialWitness*>(p);
-            return self.events_.registered()&&self.lifecycle_.context&&self.lifecycle_.prepare&&
-                self.lifecycle_.quiescent&&self.lifecycle_.prepare(self.lifecycle_.context,r);
+            return self.lifecycle_.prepare_trial(self.events_.first_start(),r);
         },
         [](void* p) noexcept{return static_cast<SdkStationTrialWitness*>(p)->events_.trial_evidence();},
         [](void* p,WifiSetupRequest const& r) noexcept{

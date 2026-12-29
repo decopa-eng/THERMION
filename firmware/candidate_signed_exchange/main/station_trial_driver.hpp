@@ -108,6 +108,20 @@ public:
     [[nodiscard]] WifiTrialDriver port() & noexcept;
     WifiTrialDriver port() &&=delete;
 };
+// Borrowed, independently established lifecycle evidence; neither an
+// SDK status query nor queue silence proves old producers drained.
+struct StationLifecycleWitness {
+    void* context{};
+    bool (*prepare)(void*,candidate::WifiSetupRequest const&) noexcept{};
+    bool (*quiescent)(void*,candidate::WifiSetupRequest const&) noexcept{};
+    // A registered handle is not attached, consumed first-start evidence.
+    // The optional is obtained from the same collector without advancing
+    // its clock; its zero tick is valid. Deny before invoking the provider.
+    [[nodiscard]] bool prepare_trial(std::optional<candidate::NetworkTick> first_start,
+        candidate::WifiSetupRequest const& request) const noexcept {
+        return first_start.has_value()&&context&&prepare&&quiescent&&prepare(context,request);
+    }
+};
 #ifdef ESP_PLATFORM
 #include "sdkconfig.h"
 #endif
@@ -117,13 +131,6 @@ public:
 // constructing this port does not initialize/start/connect the SDK.
 [[nodiscard]] StationRadioPort sdk_station_radio() noexcept;
 class SdkStationEvents;
-// Borrowed, independently established lifecycle evidence; neither an
-// SDK status query nor queue silence proves old producers drained.
-struct StationLifecycleWitness {
-    void* context{};
-    bool (*prepare)(void*,candidate::WifiSetupRequest const&) noexcept{};
-    bool (*quiescent)(void*,candidate::WifiSetupRequest const&) noexcept{};
-};
 class SdkStationTrialWitness final {
     SdkStationEvents& events_;
     const StationLifecycleWitness lifecycle_;
