@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-11 / WF-15 / INT-344-B (linked WF-12): verify exact Rev599 passive printer view deadline candidate native ON/OFF, existing SDK Linux regression, isolated/selected ESP32-C3 link and matched resource/record evidence. Scope session and pending transport cutoff, not field age re-evaluation; no physical/external operation, flash or release.",
+    "priority": "WF-11 / WF-12 / WF-15 / INT-344-B: inspect passive printer advisory field freshness at publication after a valid but slow borrowed provider read while the session/HTTP cutoff remains live (local dashboard omits evaluated_at). Demonstrate whether configured maximum age elapses before a displayed field/result returns; if demonstrated, recheck original field timestamps against declared age without fabricating refreshed observations, extra network reads or unnecessary provider retirement. Preserve explicit unknown, existing session and selected preview. No real peers, credentials, physical operation, flash or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-11 / WF-15 / INT-344-B (linked WF-12): verify exact Rev599 passive printer view deadline candidate native ON/OFF, existing SDK Linux regression, isolated/selected ESP32-C3 link and matched resource/record evidence. Scope session and pending transport cutoff, not field age re-evaluation; no physical/external operation, flash or release.",
+    "next": "WF-11 / WF-12 / WF-15 / INT-344-B: inspect passive printer advisory field freshness at publication after a valid but slow borrowed provider read while the session/HTTP cutoff remains live (local dashboard omits evaluated_at). Demonstrate whether configured maximum age elapses before a displayed field/result returns; if demonstrated, recheck original field timestamps against declared age without fabricating refreshed observations, extra network reads or unnecessary provider retirement. Preserve explicit unknown, existing session and selected preview. No real peers, credentials, physical operation, flash or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 599,
       "candidate_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599.json",
-      "latest_verified_revision": 598,
-      "latest_verified_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
-      "latest_verified_receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
+      "latest_verified_revision": 599,
+      "latest_verified_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-11 / WF-15 / INT-344-B (linked WF-12): verify exact Rev599 passive printer view deadline candidate native ON/OFF, existing SDK Linux regression, isolated/selected ESP32-C3 link and matched resource/record evidence. Scope session and pending transport cutoff, not field age re-evaluation; no physical/external operation, flash or release.",
+      "next_executable_action": "WF-11 / WF-12 / WF-15 / INT-344-B: inspect passive printer advisory field freshness at publication after a valid but slow borrowed provider read while the session/HTTP cutoff remains live (local dashboard omits evaluated_at). Demonstrate whether configured maximum age elapses before a displayed field/result returns; if demonstrated, recheck original field timestamps against declared age without fabricating refreshed observations, extra network reads or unnecessary provider retirement. Preserve explicit unknown, existing session and selected preview. No real peers, credentials, physical operation, flash or release.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4796,
+        "native_checks_per_profile": 4824,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 598,
-        "sdk_linux_evidence_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
+        "sdk_linux_evidence_revision": 599,
+        "sdk_linux_evidence_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "16013b71072e7bc5665d471a7021501320546e52",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 598,
-        "receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
+        "revision": 599,
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 598,
-          "commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
-          "receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
-          "image_bytes": 663232,
-          "image_sha256": "18a4e4efcdd481225f7f149852c0921b93b3deb952004970512114a87aeaddd5",
-          "elf_bytes": 14001860,
-          "elf_sha256": "eaec395cf6e01060e36a234ebba875a9439c7003ff40f4613f4e6ab1d5c795ec",
+          "revision": 599,
+          "commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
+          "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
+          "image_bytes": 663296,
+          "image_sha256": "76b4034b8fe205dc87fb117fdec258ceffec78e7bbb80bf017e08260dd6cf0a3",
+          "elf_bytes": 14002152,
+          "elf_sha256": "b729385085ec83825a06ffbf8b3bda3682e4f7d31a2ccee56aac2f951b397441",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,19 +85510,19 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 663232,
+            "image_bytes": 663296,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 385344,
+            "remaining_app_bytes": 385280,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16344,
+            "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "989c51a12f7dbd66a8bd8a8defdd7df4cc260a3518868ca00d66bc225c8d21d8"
+            "sha256": "86317d638ed42b3b31e02d4d99fb12efb2a5b0da001874e6530c2b04893dcb97"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85747,13 +85747,17 @@
         "missing_or_regressed_clock_separately_injected": false
       },
       "printer_passive_view_deadline": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 599,
-        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599.json",
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-DEADLINE-REV599-VERIFIED.json",
         "scope": "PASSIVE_PRINTER_VIEW_SESSION_AND_OWNED_HTTP_COMPLETION_CUTOFF",
         "focused_local_old": "66/71",
         "focused_local_fixed": "71/71",
-        "expected_native_new_checks_per_profile": 28
+        "expected_native_new_checks_per_profile": 28,
+        "tested_commit": "cae55ee3cbd0672b1123dc20900fb51c88a3a27a",
+        "native_new_checks_per_profile": 28,
+        "actual_deadline_exceeded": true,
+        "missing_or_regressed_clock_separately_injected": false
       }
     },
     "historical_integration_through_rev360": {
