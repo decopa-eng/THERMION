@@ -1,3 +1,7 @@
+> **Historical record notice (2026-12-29):** This file is Ajan 00's historical research/continuity log, not the current complete software-project takeover. For a new agent taking over all THERMION work, start with [AGENT-TRANSFER-REV588.md](AGENT-TRANSFER-REV588.md), [AGENT-TRANSFER-REV588.json](AGENT-TRANSFER-REV588.json), [AGENTS.md](AGENTS.md), and the live [CURRENT-PROJECT.json](CURRENT-PROJECT.json). Do not treat older stage proposals, role notes or next-action statements in this file as the live execution pointer. Historical research and evidence remain preserved.
+
+---
+
 # THERMION — Ajan 00 continuity / handover
 
 Owner assigned identity Ajan 00 on 24/12/2026. This project identity is retained across new chat windows. Read current main HEAD, this file, research/README.md, research/open-issues.md and spec/requirements.md before continuing. Do not assume the previous chat's HEAD is current; other legitimate research commits may have arrived.

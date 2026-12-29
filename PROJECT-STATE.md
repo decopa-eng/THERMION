@@ -1,5 +1,10 @@
 # THERMION — Current project state and continuity ledger
 
+## New-agent transfer pointer (2026-12-29)
+
+Use [AGENT-TRANSFER-REV588.md](AGENT-TRANSFER-REV588.md) and [machine-readable snapshot](AGENT-TRANSFER-REV588.json) for the complete takeover. Snapshot source/test baseline: Rev588 / `0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368`; repo HEAD when prepared: `66a10a6d96b9f6b2abe68d7caf081bde0a922c09`. This pointer does not override a newer live `CURRENT-PROJECT.json` or branch HEAD. Role: owner-authorized original development with source exposure under THM-POL-001; no independence, physical, product or release authority is inferred.
+
+
 Rev588 evidence lineage correction: canonical SDK Linux receipt now binds tested_commit to the exact source candidate commit 0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368, not the later verification-record commit. Native and target proof also bind to that exact candidate. Firmware and candidate-source tree remain unchanged; rerun documentation and execution-index record checks only.
 
 Rev588 verification-record schema correction (2026-12-29, Ajan 00): the initial receipt nested exact Native/SDK/target evidence under noncanonical keys, while check_current_execution requires top-level native.jobs with ON/OFF profiles, linux_runtime and target. Added canonical aliases with exact workflow/job IDs, check counts, candidate commit and checkout evidence; restored candidate_commit binding to the tested source commit 0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368 (not the later record-only commit). Firmware tree and six successful tested workflows unchanged. Only record consistency gates re-run.

@@ -1,5 +1,10 @@
 # THERMION — Master development backlog
 
+## Transfer pointer (2026-12-29)
+
+Incoming agents must start at [AGENT-TRANSFER-REV588.md](AGENT-TRANSFER-REV588.md), reconcile [CURRENT-PROJECT.json](CURRENT-PROJECT.json), then execute the live next action. The transfer snapshot records Rev588 and its exact tested commit; it is not permission to close product tasks or physical gates.
+
+
 Rev588 evidence lineage correction: canonical SDK Linux receipt now binds tested_commit to the exact source candidate commit 0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368, not the later verification-record commit. Native and target proof also bind to that exact candidate. Firmware and candidate-source tree remain unchanged; rerun documentation and execution-index record checks only.
 
 Rev588 verification-record schema correction (2026-12-29, Ajan 00): the initial receipt nested exact Native/SDK/target evidence under noncanonical keys, while check_current_execution requires top-level native.jobs with ON/OFF profiles, linux_runtime and target. Added canonical aliases with exact workflow/job IDs, check counts, candidate commit and checkout evidence; restored candidate_commit binding to the tested source commit 0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368 (not the later record-only commit). Firmware tree and six successful tested workflows unchanged. Only record consistency gates re-run.

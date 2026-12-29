@@ -1,5 +1,8 @@
 # THERMION
 
+**New-agent takeover:** [Complete Rev588 agent transfer](AGENT-TRANSFER-REV588.md) · [Machine-readable handoff snapshot](AGENT-TRANSFER-REV588.json). Always reconcile live `main` and `CURRENT-PROJECT.json`; do not rely on stale historical handover text.
+
+
 **Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. WF-04 was the historical starting stage. THM-POL-002 governs active software-first execution; use [the live execution index](CURRENT-PROJECT.json) (`active_software_first.current_execution`) and `next` for current readiness. No product or physical acceptance.
 
 **Precision Thermal Intelligence**

@@ -1,3 +1,9 @@
+## Current complete agent transfer — 2026-12-29 (Rev588)
+
+The authoritative current takeover guide is [AGENT-TRANSFER-REV588.md](AGENT-TRANSFER-REV588.md), with its machine-readable snapshot [AGENT-TRANSFER-REV588.json](AGENT-TRANSFER-REV588.json). It is a full-repository, agent-neutral handoff; prior Ajan 00 and historical research notes remain preserved historical records. Start from the live main HEAD, then read the transfer, [AGENTS.md](AGENTS.md), [CURRENT-PROJECT.json](CURRENT-PROJECT.json), [PROJECT-STATE.md](PROJECT-STATE.md) and [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md). The live execution pointer is `active_software_first.current_execution`; snapshot last verified firmware is Rev588, source commit `0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368`. Incoming full-repository developer role is owner-authorized original development with source exposure under THM-POL-001, not independent clean-room implementation or independent review. No physical operation, flash, external producer admission, product acceptance or release is authorized. See the transfer package for exact CI/job/artifact identities, open tasks, limitations and first executable task.
+
+---
+
 # THERMION — Agent handover and execution directive
 
 **Current owner policy (25 December 2026):** [THM-POL-001](DEVELOPMENT-ROLE-POLICY.md) supersedes the separate-agent staffing gate for original software development. The same agent may switch functional roles; same-agent review is not independent review. Historical clean-room records remain unapproved. WF-04 was the historical starting stage. THM-POL-002 governs active software-first execution; use [the live execution index](CURRENT-PROJECT.json) (`active_software_first.current_execution`) and `next` for current readiness. No product or physical acceptance.

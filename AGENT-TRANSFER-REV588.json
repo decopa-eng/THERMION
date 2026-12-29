@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "document_id": "THERMION-AGENT-TRANSFER-REV588",
+  "status": "CURRENT_TAKEOVER_SNAPSHOT",
+  "snapshot_date": "2026-12-29",
+  "repository": "decopa-eng/THERMION",
+  "branch": "main",
+  "snapshot_head": "66a10a6d96b9f6b2abe68d7caf081bde0a922c09",
+  "prior_agent_identity": "Ajan 00",
+  "successor_role": {
+    "authorization": "OWNER_AUTHORIZED_ORIGINAL_DEVELOPMENT_ROLE_SWITCHING",
+    "policy": "THM-POL-001",
+    "execution_policy": "THM-POL-002",
+    "source_exposure": "SOURCE_EXPOSED_ON_REPOSITORY_READ",
+    "independent_clean_room": false,
+    "independent_review": false,
+    "exclusive_agent": false
+  },
+  "current": {
+    "latest_verified_revision": 588,
+    "latest_verified_source_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+    "latest_verified_receipt": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588-VERIFIED.json",
+    "execution_index": "CURRENT-PROJECT.json#active_software_first.current_execution",
+    "primary_phase": "WF-15",
+    "parallel_phases": [
+      "WF-10",
+      "WF-11",
+      "WF-12"
+    ],
+    "next_task": "INT-344-B",
+    "next_action": "Continue concrete remaining provider lifecycle gaps and exact non-actuating integration; preserve security, authority and resource boundaries; no repeated station clock variants absent a new finding.",
+    "product_acceptance": false,
+    "physical_operation_authorized": false,
+    "full_product_admission": false,
+    "independent_acceptance": false,
+    "release_authorized": false
+  },
+  "fixed_inventory": {
+    "master_revision": "10",
+    "architecture_revision": "02.4",
+    "workflow_revision": "04",
+    "backlog_revision": "01",
+    "evidence_contract_revision": "03",
+    "task_application_revision": "03",
+    "content_index_revision": "01",
+    "tasks": 342,
+    "packages": 27,
+    "modules": 33,
+    "runtime_binding_records": 62,
+    "workflow_stages": 24,
+    "dependency_edges": 43,
+    "acceptance_domains": 25,
+    "safety_requirements": 14,
+    "source_packages": 98,
+    "optimization_evidence_completed": 8,
+    "optimization_evidence_total": 16,
+    "formally_closed_product_tasks": 0,
+    "physical_gates_unverified": 5,
+    "historical_independent_decisions_pending": 249
+  },
+  "verified_rev588": {
+    "source_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368",
+    "native_on": {
+      "checks": 4618,
+      "passed": 4618,
+      "job_id": 162565785894
+    },
+    "native_off": {
+      "checks": 4618,
+      "passed": 4618,
+      "job_id": 162565785552
+    },
+    "combined_native_checks": 9236,
+    "sdk_linux": {
+      "checks": "9/9",
+      "job_id": 162565785178,
+      "run_id": 52543123747,
+      "exact_source_commit": "0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368"
+    },
+    "isolated_target": {
+      "job_id": 162565785274,
+      "first_party_units": 84,
+      "fit_tests": "3/3",
+      "runtime_executed": false
+    },
+    "selected_units": 87,
+    "applicable_workflows": 6,
+    "docs_record_checks": {
+      "count": 4,
+      "success": 4,
+      "run_ids": [
+        52566813513,
+        52566813582,
+        52566813472,
+        52566813614
+      ]
+    },
+    "selected_bin_bytes": 662336,
+    "selected_bin_sha256": "6755d452764ddaed834f93770e03f710b8b64ea6e3e1f9968cb8e98bd73dcb49",
+    "selected_elf_bytes": 13987116,
+    "selected_elf_sha256": "e9aa1f78b72cebdf353923cb8df1b370f2c0a1590fad5e865968f931b158c5dc",
+    "selected_manifest": "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588-VERIFIED.json",
+    "app_slot_bytes": 1048576,
+    "generated_remaining_app_bytes": 386240,
+    "image_authenticated": false,
+    "device_geometry_verified": false,
+    "firmware_written": false,
+    "artifact_uploaded": false,
+    "runtime_executed": false,
+    "ota_admitted": false
+  },
+  "int344": {
+    "A": "VERIFIED_SCOPED_ISOLATED_TARGET_LINK_ONLY",
+    "B": "IN_PROGRESS_NON_ACTUATING_SDK_RUNTIME_TRANSPORT_SELECTED_INTEGRATION",
+    "C_query_builder": "VERIFIED_SCOPED",
+    "C_local_transport": "VERIFIED_SCOPED_SYNTHETIC_TOKEN_LOOPBACK_ONLY",
+    "C_external_transport": "OPEN_NOT_ADMITTED",
+    "C_field_acceptance": "DEFERRED_NOT_VERIFIED"
+  },
+  "open_github_issue": {
+    "number": 2,
+    "title": "WF-05/15/16: Qualified product inputs and exact-scope admission (blocked)",
+    "url": "https://github.com/decopa-eng/THERMION/issues/2"
+  },
+  "historical_issue_1": {
+    "number": 1,
+    "state": "closed_superseded_for_active_software_staffing_only",
+    "independent_review_still_not_proven": true
+  },
+  "branches_at_snapshot": [
+    "main",
+    "research/agent03-biqu"
+  ],
+  "open_pull_requests_at_snapshot": 0,
+  "policies": {
+    "THM_POL_001": "Original software development authorized with source exposure; no copying/adaptation of reference implementation; same-agent review is not independent.",
+    "THM_POL_002": "Software-first order; feasible host/native and non-actuating target work first; physical work last and separately authorized."
+  },
+  "canonical_entrypoints": [
+    "AGENTS.md",
+    "CURRENT-PROJECT.json",
+    "PROJECT-STATE.md",
+    "DEVELOPMENT-BACKLOG.md",
+    "DEVELOPMENT-WORKFLOW.md",
+    "DEVELOPMENT-WORKFLOW.json",
+    "WORKFLOW-EVIDENCE.md",
+    "spec/requirements.md",
+    "spec/MODULAR-ARCHITECTURE.md",
+    "spec/MODULE-GRAPH.json",
+    "spec/MODULE-PORTS.md",
+    "spec/neutral/BEHAVIORAL-SPECIFICATION.md",
+    "spec/neutral/RISK-REGISTER.md",
+    "spec/neutral/VERIFICATION-PLAN.md",
+    "spec/review/README.md",
+    "spec/review/DECISIONS.json",
+    "research/README.md",
+    "research/CONSOLIDATED-RESEARCH.md",
+    "spec/RESEARCH-CONTENT-INDEX.md",
+    "spec/RESEARCH-APPLICATION.md",
+    "spec/research-index/EXCEPTIONS.json",
+    "PRODUCT-PREFLIGHT.md",
+    "PRODUCT-SCOPE-DOSSIER.md",
+    "OPTIMIZATION-INTAKE.md",
+    "spec/review/WF05-EVIDENCE-INTAKE.md",
+    "spec/review/CANDIDATE-STATION-TRIAL-CLOCK-REV588-VERIFIED.json"
+  ],
+  "first_assignment": "INT-344-B: inspect a concrete current provider lifecycle gap across WF-10/WF-11/WF-12 and selected WF-15 composition, then implement one bounded non-actuating fix and exact targeted evidence.",
+  "prohibited_without_new_authority": [
+    "physical operation",
+    "heater/fan/actuator operation",
+    "flashing",
+    "OTA",
+    "eFuse",
+    "external producer or real printer peer admission",
+    "artifact publication/release",
+    "claim of product or independent acceptance"
+  ],
+  "source_truth_rule": "This is a snapshot; live main and CURRENT-PROJECT.json control after rechecking."
+}
