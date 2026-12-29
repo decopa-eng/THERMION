@@ -218,6 +218,21 @@ extern "C" void app_main(){
         if(malformed.local_web_preview(true,thm::WebMethod::get,false,{}).status()!=403||
            selected_web_preview_size(malformed))
             fail("selected retired web preview");
+        // Exercise the actual root and shared target disposition on SDK
+        // Linux. Inject the cooperative wait-clock failure, not a physical
+        // clock fault or an SDK timer replacement.
+        static SelectedRuntimeRoot clock_fault;
+        NetworkOwnerLoop clock_loop(clock_fault,1000,5000);
+        if(clock_loop.dispatch().state!=NetworkLoopState::serviced||
+           clock_loop.observe_wait_clock(std::nullopt))
+            fail("selected clock fault setup");
+        const auto clock_event=clock_loop.dispatch_notifications(owner_stop_bit|owner_work_bit|owner_display_bit);
+        if(selected_runtime_handle_event(clock_fault,clock_event,sink)!=SelectedOwnerDisposition::clock_failed||
+           clock_fault.owner_available()||!clock_fault.inhibited()||reports!=1||
+           clock_fault.poll_network_turn().wifi!=WifiConnectionState::closed||
+           selected_web_preview_size(clock_fault))
+            fail("selected clock fault disposition");
+        std::puts("THERMION_SDK_SELECTED_CLOCK_FAILED PASS");
         // Isolated finite wait witness: a synthetic admitted turn supplies
         // a real monotonic deadline. No network, task creation or new lane.
         // A sub-tick early wake is valid; never expose a prior serviced turn.

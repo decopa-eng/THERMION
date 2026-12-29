@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "revision": 582,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "f6421528794296bd5074cdc3491a0086a6127a4f",
+  "previous_verified": "spec/review/CANDIDATE-CLOCK-TERMINAL-OWNER-REV581-VERIFIED.json",
+  "previous_verification_record_workflows": {
+    "commit": "f6421528794296bd5074cdc3491a0086a6127a4f",
+    "success": 4,
+    "total": 4,
+    "ids": [
+      52524146106,
+      52524146252,
+      52524146081,
+      52524146162
+    ]
+  },
+  "finding": "Selected runtime handler treated clock_failed as generic refused and invoked idempotent close again instead of preserving actual terminal cause and the existing one-close contract.",
+  "changes": [
+    "Append clock_failed disposition without renumbering existing values; use shared terminal shape and owner retirement/inhibition checks.",
+    "Emit distinct CLOCK_FAILED diagnostic and return from target app_main; no restart.",
+    "Extend native terminal witness with clock failure and contradictory live/not-inhibited/turn/STOP/display cases; SDK Linux actual selected root with cooperative missing-clock input and post-fault coalesced notification verifies closed root and denied preview."
+  ],
+  "tests": {
+    "new_native_checks_per_profile": 7,
+    "expected_native_checks_per_profile": 4588,
+    "required_sdk_marker": "THERMION_SDK_SELECTED_CLOCK_FAILED PASS",
+    "scope": "Exact applicable automatic native ON/OFF, SDK Linux and selected target link; compare resources, no duplicate dispatch."
+  },
+  "baseline": {
+    "revision": 581,
+    "image_bytes": 661632,
+    "static_dram_bytes": 23748,
+    "iram_text_bytes": 35362,
+    "app_main_frame_bytes": 432,
+    "owner_advance_frame_bytes": 208
+  },
+  "limitations": [
+    "Injected cooperative missing-clock observation in SDK Linux, not an actual SDK clock malfunction or hardware fault injection. Target diagnostic link only; no external producer or physical operation."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}

@@ -5686,16 +5686,35 @@ void application_wifi_setup_tests(){
             void close() noexcept{++closes;live=false;stopped=true;}
         };
         using D=SelectedOwnerDisposition;
-        for(const auto terminal:{NetworkLoopState::input_lost,NetworkLoopState::notification_invalid}){
+        for(const auto terminal:{NetworkLoopState::input_lost,NetworkLoopState::notification_invalid,
+            NetworkLoopState::clock_failed}){
             OwnerWitness owner;owner.live=false;
             NetworkOwnerEventResult event{};event.network.state=terminal;
             auto report=[&](char const*) noexcept {++owner.reports;return true;};
-            const auto expected=terminal==NetworkLoopState::input_lost?D::input_lost:D::notification_invalid;
+            const auto expected=terminal==NetworkLoopState::clock_failed?D::clock_failed:
+                (terminal==NetworkLoopState::input_lost?D::input_lost:D::notification_invalid);
             check(selected_runtime_handle_event(owner,event,report)==expected&&!owner.closes&&!owner.reports,
                   "valid terminal event requires no additional close or report");
             event.network.wake=0;
             check(selected_runtime_handle_event(owner,event,report)==D::refused&&owner.closes==1&&!owner.reports,
                   "terminal event with stale wake is refused");
+        }
+        // A clock fault cannot claim retirement if the owner is still
+        // live or inhibition was not established, or carry work receipts.
+        for(unsigned contradiction=0;contradiction<5;++contradiction){
+            OwnerWitness owner;owner.live=false;
+            NetworkOwnerEventResult event{};event.network.state=NetworkLoopState::clock_failed;
+            switch(contradiction){
+            case 0:owner.live=true;break;
+            case 1:owner.stopped=false;break;
+            case 2:event.network.turn.emplace();break;
+            case 3:event.stop=thm::LocalStopStatus::delivered_mock;break;
+            case 4:event.display.emplace();break;
+            }
+            auto sink=[&](char const*) noexcept {++owner.reports;return true;};
+            check(selected_runtime_handle_event(owner,event,sink)==D::refused&&
+                  owner.closes==1&&!owner.reports&&!owner.live&&owner.stopped,
+                  "contradictory clock fault receipt must refuse and retire");
         }
         OwnerWitness live;
         auto report=[&](char const*) noexcept {++live.reports;return false;};

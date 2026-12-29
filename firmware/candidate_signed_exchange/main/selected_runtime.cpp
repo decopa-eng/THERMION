@@ -85,6 +85,8 @@ extern "C" void app_main(){
             std::puts("THERMION_SELECTED_RUNTIME INPUT_LOST");return;
         case SelectedOwnerDisposition::notification_invalid:
             std::puts("THERMION_SELECTED_RUNTIME NOTIFICATION_INVALID");return;
+        case SelectedOwnerDisposition::clock_failed:
+            std::puts("THERMION_SELECTED_RUNTIME CLOCK_FAILED");return;
         case SelectedOwnerDisposition::refused:
             std::puts("THERMION_SELECTED_RUNTIME REFUSED");return;
         }

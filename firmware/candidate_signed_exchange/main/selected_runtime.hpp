@@ -189,16 +189,18 @@ template<class Root,class Present>
 // executable SDK qualification. A terminal event is accepted only when
 // retirement has already occurred; contradictory results close the root.
 // No report or automatic rearm on terminal events or refusal.
-enum class SelectedOwnerDisposition : std::uint8_t { keep_running, input_lost, notification_invalid, refused };
+enum class SelectedOwnerDisposition : std::uint8_t { keep_running, input_lost, notification_invalid, refused, clock_failed };
 template<class Root,class Present>
 [[nodiscard]] SelectedOwnerDisposition selected_runtime_handle_event(Root& root,
     NetworkOwnerEventResult const& event,Present&& present) noexcept {
     using D=SelectedOwnerDisposition;
     const auto refuse=[&]() noexcept {root.close();return D::refused;};
     if(event.network.state==NetworkLoopState::input_lost||
-       event.network.state==NetworkLoopState::notification_invalid){
+       event.network.state==NetworkLoopState::notification_invalid||
+       event.network.state==NetworkLoopState::clock_failed){
         if(event.network.turn||event.network.wake||event.stop||event.display||
            root.owner_available()||!root.inhibited())return refuse();
+        if(event.network.state==NetworkLoopState::clock_failed)return D::clock_failed;
         return event.network.state==NetworkLoopState::input_lost?D::input_lost:D::notification_invalid;
     }
     if(event.display){
