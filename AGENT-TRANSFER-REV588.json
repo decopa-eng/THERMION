@@ -175,5 +175,49 @@
     "artifact publication/release",
     "claim of product or independent acceptance"
   ],
-  "source_truth_rule": "This is a snapshot; live main and CURRENT-PROJECT.json control after rechecking."
+  "source_truth_rule": "This is a snapshot; live main and CURRENT-PROJECT.json control after rechecking.",
+  "other_workstreams": {
+    "windows_usb_flasher": {
+      "path": "tools/thermion_usb_flasher/README.md",
+      "workflows": [
+        ".github/workflows/thermion-usb-flasher-windows.yml",
+        ".github/workflows/usb-flasher-windows.yml"
+      ],
+      "scope": "Windows 10/11 Qt GUI, serial discovery, esptool packaging, multi-image offset validation",
+      "licensing": "GPL-2.0-or-later combined distributable as documented by tool README",
+      "physical_flash_validation": "NOT_VERIFIED",
+      "flash_authority": false
+    },
+    "research": "Preserved source/analyst records, agent01/02/03/98 artifacts and research/agent03-biqu branch; do not drop, overwrite or merge without scope review."
+  },
+  "quality_assurance": {
+    "review_class": "THREE_CONSECUTIVE_SAME_AGENT_REVIEWS_PLUS_FINAL_READBACK_NOT_INDEPENDENT",
+    "rounds": [
+      {
+        "round": 1,
+        "scope": "Completeness/discoverability",
+        "result": "PASS_WITH_FIX",
+        "finding": "Added separately maintained Windows USB Flasher workstream to explicit transfer scope."
+      },
+      {
+        "round": 2,
+        "scope": "Role/governance/safety",
+        "result": "PASS",
+        "finding": "Source-exposed owner-authorized original-development role; no independent review, physical, product or release authority."
+      },
+      {
+        "round": 3,
+        "scope": "Cross-document/reproducibility",
+        "result": "PASS_WITH_FIX",
+        "finding": "Corrected stale README target-build and staffing wording; explicit USB Flasher boundary."
+      }
+    ],
+    "final_readback": {
+      "status": "PENDING_AUDIT_ONLY_COMMIT",
+      "docs_consistency_run_id": 52570177289,
+      "docs_consistency_job_id": 162659898245,
+      "conclusion": "success"
+    },
+    "independent_audit": false
+  }
 }
