@@ -1,5 +1,10 @@
 # THERMION — Master development backlog
 
+## Owner directive — sole-agent end-to-end THERMION project authority (2026-12-29)
+
+The successor is the single accountable end-to-end project agent. It may autonomously plan, decide, implement, integrate, test, manage GitHub/CI, optimize, maintain records and prepare all in-scope deliverables without another agent, previous-agent sign-off or repeated confirmation for routine decisions. Complete all feasible software work end-to-end. THERMION USB Flasher is outside scope. Physical operation, firmware flashing, product acceptance, release and genuine independent certification remain separately gated. See [authority directive](OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.md) and [complete transfer](AGENT-TRANSFER-REV588.md).
+
+
 ## Transfer pointer (2026-12-29)
 
 Incoming agents must start at [AGENT-TRANSFER-REV588.md](AGENT-TRANSFER-REV588.md), reconcile [CURRENT-PROJECT.json](CURRENT-PROJECT.json), then execute the live next action. The transfer snapshot records Rev588 and its exact tested commit; it is not permission to close product tasks or physical gates.

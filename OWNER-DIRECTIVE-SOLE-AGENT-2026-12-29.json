@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29",
+  "date": "2026-12-29",
+  "project": "THERMION",
+  "status": "ACTIVE_OWNER_AUTHORIZED",
+  "successor_role": "SINGLE_ACCOUNTABLE_END_TO_END_THERMION_PROJECT_AGENT",
+  "self_sufficient": true,
+  "ordinary_project_decisions_autonomous": true,
+  "second_agent_required_for_ordinary_work": false,
+  "previous_agent_approval_required": false,
+  "routine_owner_confirmation_required": false,
+  "authorized_scope": [
+    "project strategy and prioritization",
+    "requirements and architecture",
+    "original firmware/software implementation",
+    "integration and refactoring",
+    "host/native/sanitizer/static tests",
+    "SDK and non-actuating target builds",
+    "CI and free runners",
+    "resource optimization",
+    "repository, branches, commits and issues",
+    "evidence and receipt maintenance",
+    "documentation and handover",
+    "software delivery preparation"
+  ],
+  "policies": [
+    "THM-POL-001",
+    "THM-POL-002"
+  ],
+  "source_exposure": "MUST_BE_RECORDED_HONESTLY",
+  "same_agent_review": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+  "reference_implementation_copy_or_adaptation": false,
+  "physical_operation_authorized": false,
+  "firmware_flash_authorized": false,
+  "product_acceptance": false,
+  "release_authorized": false,
+  "independent_certification_may_be_self_asserted": false,
+  "excluded_workstreams": [
+    "THERMION USB Flasher / Windows USB Flasher"
+  ],
+  "excluded_workstream_action": "Do not develop, maintain, test, package, publish, release or include it in THERMION deliverables; existing repository files remain untouched.",
+  "continuity": "Every incoming successor receives the same project-operating authority; no named-agent or prior-agent dependency."
+}

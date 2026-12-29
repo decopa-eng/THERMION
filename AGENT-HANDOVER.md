@@ -1,5 +1,8 @@
 ## Current complete agent transfer — 2026-12-29 (Rev588)
 
+**Owner's sole-agent authority update:** Successor has full project-operating responsibility and completes ordinary work without another agent or previous-agent approval. Physical operation, flashing, product acceptance, release and independent certification are not self-authorized. THERMION USB Flasher is outside scope. See [authority directive](OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.md).
+
+
 The authoritative current takeover guide is [AGENT-TRANSFER-REV588.md](AGENT-TRANSFER-REV588.md), with its machine-readable snapshot [AGENT-TRANSFER-REV588.json](AGENT-TRANSFER-REV588.json). It is a full-repository, agent-neutral handoff; prior Ajan 00 and historical research notes remain preserved historical records. Start from the live main HEAD, then read the transfer, [AGENTS.md](AGENTS.md), [CURRENT-PROJECT.json](CURRENT-PROJECT.json), [PROJECT-STATE.md](PROJECT-STATE.md) and [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md). The live execution pointer is `active_software_first.current_execution`; snapshot last verified firmware is Rev588, source commit `0acb3a999b883420c7e1e6c6c7c3be9ca5bf9368`. Incoming full-repository developer role is owner-authorized original development with source exposure under THM-POL-001, not independent clean-room implementation or independent review. No physical operation, flash, external producer admission, product acceptance or release is authorized. See the transfer package for exact CI/job/artifact identities, open tasks, limitations and first executable task.
 
 ---

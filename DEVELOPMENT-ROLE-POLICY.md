@@ -61,3 +61,8 @@ Original contracts-only host local intent and passive diagnostic projection, sep
 ## WF-04 target mock unavailable-provider link
 
 Original non-actuating target mock composition and three explicit unavailable providers under staged development. No physical pin assignment, SDK peripheral driver calls, actual storage or flash/run authority. [Scope](firmware/target_mock/README.md).
+
+
+## Owner directive — sole-agent project authority (2026-12-29)
+
+The incoming successor is the single accountable end-to-end THERMION agent with autonomous authority over all ordinary in-scope project work. No second agent, previous-agent sign-off or repeated routine owner confirmation is required. See [OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.md](OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.md) and [machine-readable record](OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.json). This does not authorize physical operation, flashing, product acceptance or release, and does not permit self-assertion of independent certification. THERMION USB Flasher is excluded.

@@ -30,21 +30,18 @@ Historical note: bounded desk research was completed. The Rev588 selected profil
 
 See `research/` for evidence and `spec/` for independent requirements as these are added.
 
-## Windows USB firmware flasher
-
-A standalone Windows x64 desktop utility is available at [tools/thermion_usb_flasher](tools/thermion_usb_flasher/README.md). It uses Qt (no Tkinter/Python runtime required), discovers USB serial ports, supports multiple BIN images with explicit offsets, checks alignment/overlap, and does not expose a full-chip erase action. The Windows EXE is built and smoke-tested by the free `windows-latest` GitHub Actions job: [latest validated build](https://github.com/decopa-eng/THERMION/actions/runs/51658859112). Physical ESP32-C3 USB/flash validation remains separate.
-
 ## Development continuity (start here)
 
 - [AGENTS.md](AGENTS.md) — instructions for any incoming agent, including unannounced takeover.
 - [PROJECT-STATE.md](PROJECT-STATE.md) — current state, blockers, evidence and next actions.
 - [DEVELOPMENT-BACKLOG.md](DEVELOPMENT-BACKLOG.md) — 342 enumerated development and acceptance entries across 27 packages.
 
-The owner may assign or replace agents without notice; no permanent single-agent exclusivity. THM-POL-001 permits same-agent development; provenance and physical safety requirements remain in force.
+The successor is the sole accountable end-to-end project agent with autonomy over ordinary software, repository, CI, integration and delivery-preparation work. No other agent or previous-agent approval is required. Physical operation, flashing, product acceptance and release remain gated. See [sole-agent authority directive](OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.md).
 
 ## Portable takeover and modular firmware
 
-- [AGENT-HANDOVER.md](AGENT-HANDOVER.md) — standalone handover directive for any agent.
+- [AGENT-TRANSFER-REV588.md](AGENT-TRANSFER-REV588.md) — complete sole-agent takeover and current baseline.
+- [AGENT-HANDOVER.md](AGENT-HANDOVER.md) — historical handover directive, subordinate to current transfer.
 - [Modular architecture contract](spec/MODULAR-ARCHITECTURE.md) — owner-mandated component isolation, explicit contracts and regression rules; not yet implemented.
 - [Unified research master Rev10](research/CONSOLIDATED-RESEARCH.md) — authorized analyst/reviewer catalogue, including complete pinned research inventory and added thematic coverage. Not an approved implementation input.
 

@@ -176,50 +176,70 @@
     "claim of product or independent acceptance"
   ],
   "source_truth_rule": "This is a snapshot; live main and CURRENT-PROJECT.json control after rechecking.",
-  "other_workstreams": {
-    "windows_usb_flasher": {
-      "path": "tools/thermion_usb_flasher/README.md",
-      "workflows": [
-        ".github/workflows/thermion-usb-flasher-windows.yml",
-        ".github/workflows/usb-flasher-windows.yml"
-      ],
-      "scope": "Windows 10/11 Qt GUI, serial discovery, esptool packaging, multi-image offset validation",
-      "licensing": "GPL-2.0-or-later combined distributable as documented by tool README",
-      "physical_flash_validation": "NOT_VERIFIED",
-      "flash_authority": false
-    },
-    "research": "Preserved source/analyst records, agent01/02/03/98 artifacts and research/agent03-biqu branch; do not drop, overwrite or merge without scope review."
-  },
   "quality_assurance": {
     "review_class": "THREE_CONSECUTIVE_SAME_AGENT_REVIEWS_PLUS_FINAL_READBACK_NOT_INDEPENDENT",
     "rounds": [
       {
         "round": 1,
-        "scope": "Completeness/discoverability",
+        "scope": "Scope completeness",
         "result": "PASS_WITH_FIX",
-        "finding": "Added separately maintained Windows USB Flasher workstream to explicit transfer scope."
+        "finding": "Excluded Windows USB Flasher from THERMION work and deliverables; left existing files untouched."
       },
       {
         "round": 2,
-        "scope": "Role/governance/safety",
-        "result": "PASS",
-        "finding": "Source-exposed owner-authorized original-development role; no independent review, physical, product or release authority."
+        "scope": "Successor autonomy",
+        "result": "PASS_WITH_FIX",
+        "finding": "Made successor sole accountable end-to-end agent; no second agent, prior-agent approval or routine confirmation is required."
       },
       {
         "round": 3,
-        "scope": "Cross-document/reproducibility",
-        "result": "PASS_WITH_FIX",
-        "finding": "Corrected stale README target-build and staffing wording; explicit USB Flasher boundary."
+        "scope": "Policy/safety/cross-document",
+        "result": "PENDING_FINAL_REVIEW",
+        "finding": "Align authority addendum, transfer, AGENTS, handover, README and live index; preserve independent acceptance truth and physical safety gates."
       }
     ],
     "final_readback": {
-      "status": "PASS",
-      "tested_commit": "1b852d2a7123f350ec1f18b7f337f6c5f1ba86d6",
-      "docs_consistency_run_id": 52570734073,
-      "docs_consistency_job_id": 162661832513,
-      "conclusion": "success",
-      "scope": "Final committed handover markdown, machine-readable snapshot, current index, role/safety authority, README alignment and historical handover pointers reread. Docs checker reported passed=true, errors=[]; 40 negative mutations rejected."
+      "status": "PENDING"
     },
     "independent_audit": false
-  }
+  },
+  "successor_authority": {
+    "accountability": "SINGLE_ACCOUNTABLE_END_TO_END_THERMION_PROJECT_AGENT",
+    "self_sufficient": true,
+    "authority_scope": [
+      "strategy and priorities",
+      "requirements and architecture",
+      "all original in-scope firmware/software development",
+      "integration and refactoring",
+      "test planning/execution",
+      "CI and free-runner management",
+      "resource optimization",
+      "repository/branches/commits/issues",
+      "evidence and documentation",
+      "final software delivery preparation"
+    ],
+    "routine_decisions_without_owner_confirmation": true,
+    "ordinary_project_work_without_second_agent": true,
+    "previous_agent_approval_required": false,
+    "second_agent_required_for_coding_QA_integration_documentation": false,
+    "same_agent_review": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "independent_acceptance_may_be_self_asserted": false,
+    "physical_operation_authorized": false,
+    "firmware_flash_authorized": false,
+    "product_acceptance": false,
+    "release_authorized": false,
+    "boundary": "Complete all feasible software/non-actuating work autonomously; do not wait for another agent. Genuine independent certification and physical safety gates remain separate."
+  },
+  "project_exclusions": [
+    {
+      "name": "THERMION USB Flasher / Windows USB Flasher",
+      "status": "OUT_OF_SCOPE_BY_OWNER",
+      "development": false,
+      "testing": false,
+      "maintenance": false,
+      "packaging": false,
+      "release": false,
+      "existing_files": "Untouched; not included in THERMION deliverables."
+    }
+  ]
 }

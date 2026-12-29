@@ -16,9 +16,19 @@ Take over the whole THERMION repository and its ongoing work: original firmware 
 
 THERMION is original firmware/software for the BIGTREETECH / BIQU Panda Breath chamber-heater and filter ecosystem. The design target is ESP32-C3/RISC-V, ESP-IDF 6.1.1 and GNU C++23. The repository contains a modular architecture and 342 fixed work items across 24 workflow phases. It is not a completed or accepted product.
 
-The repository—not a previous chat, the former agent, or a narrative status message—is the durable source of truth. The owner may transfer work at any time. No former agent approval or exclusive ownership applies.
+The repository—not a previous chat, the former agent, or a narrative status message—is the durable source of truth. The owner may transfer work at any time. No former-agent approval, second-agent dependency or exclusive ownership applies.
 
-## 2. Incoming agent role and source-exposure rule — read first
+## 2. Incoming agent role, source exposure and full project authority — read first
+
+## Owner directive — sole-agent end-to-end project authority (2026-12-29)
+
+The incoming agent is the **single accountable end-to-end THERMION project agent**. It has full authority to plan, decide, prioritize, implement, refactor, integrate, test, manage the repository and CI, optimize, maintain requirements/evidence/documentation, and prepare all in-scope software deliverables. Routine engineering decisions require no repeated owner confirmation. No second agent, previous-agent approval or separate coding/QA/integration/documentation agent is required.
+
+The successor must be self-sufficient: discover remaining work, select the highest-value task, carry it through implementation and verification, fix failures, update canonical records and continue until all feasible in-scope work is complete. Same-agent reviews are permitted and must be labelled as technical self-review, never independent review.
+
+This authority does not waive genuine safety, legal, security, licensing or independent-certification requirements. The agent must not self-assert third-party acceptance. Physical device operation, heater/fan/actuator energization, firmware flashing, eFuse writes, live external-printer/peer admission, product acceptance and release remain subject to their existing explicit authorization and safety gates. Complete all unrelated software work without waiting on those gates.
+
+**Explicit exclusion:** THERMION USB Flasher / Windows USB Flasher is outside THERMION scope by owner direction. Do not develop, test, maintain, package, publish, release or include it in THERMION deliverables. Existing repository files remain untouched.
 
 The owner authorizes original software development under **THM-POL-001** and software-first execution under **THM-POL-002**. For this full-repository takeover, the incoming agent is to act as an **owner-authorized original software developer / integrator with source exposure** once it reads the repository and historical research. Record that exposure honestly.
 
@@ -230,15 +240,6 @@ Relevant current CI workflow files include `.github/workflows/software-signed-ex
 - Do not fabricate actual printer authentication/session, Wi-Fi radio operation, provider readiness or physical tests. The external transport remains not admitted.
 - No paid runner, paid service, external producer, flash, upload, release or physical action.
 
-## 10. Other THERMION workstream retained in this repository — Windows USB Flasher
-
-The repository also contains a separate Windows desktop utility under `tools/thermion_usb_flasher/` with its own README, requirements, source, tests and Windows GitHub Actions workflows. It is part of the project handover and must not be silently dropped:
-- It is a Qt-based Windows 10/11 USB serial GUI; the documented bundle includes esptool and has a GPL-2.0-or-later distributable licensing notice.
-- It supports explicit multi-BIN offsets and validates file existence, size, 4 KiB alignment and overlap; the address is not prefilled. It has no full-chip erase action and asks for explicit write confirmation.
-- Read `tools/thermion_usb_flasher/README.md`, inspect the actual implementation/tests and review `.github/workflows/thermion-usb-flasher-windows.yml` and `.github/workflows/usb-flasher-windows.yml` before changing or claiming status.
-- README's older “latest validated build” link is historical evidence; check live workflow runs and artifacts before treating it as current. A successful desktop build/smoke test is not physical ESP32-C3 USB/flash validation.
-- This utility's existence does not authorize flashing the Rev588 selected image, guessing offsets, erasing, writing eFuses, or performing a device operation. Exact image/partition identity and separate owner authorization are mandatory.
-
 ## 11. Transfer quality assurance — three review rounds plus final pass
 
 The handover was reviewed in three consecutive same-agent technical passes, followed by a final read-back. These are documented self-reviews, **not** an independent third-party audit.
@@ -247,7 +248,7 @@ The handover was reviewed in three consecutive same-agent technical passes, foll
 |---|---|---|
 | 1 — Completeness and discoverability | Project inventory, fixed task/stage/module counts, current phase, INT-344 A/B/C, Rev588 source/receipt/CI/BIN/ELF identity, open issue/branch/PR snapshot, canonical links and workstreams | Confirmed the core takeover baseline and exact Rev588 evidence. Found that the separate Windows USB Flasher workstream was not explicit in the first draft; added its repository path, build workflows, licensing and physical-flash caveat. |
 | 2 — Role, governance and safety | THM-POL-001/002, source exposure, clean-room language, same-agent review, historical WF-02 issue, P0/SAF/AC and physical/product/release authority | Clarified that the incoming full-repository developer is owner-authorized and source-exposed, not an independently staffed clean-room implementer or independent reviewer. Preserved all five unverified physical gates and all negative operation/product/release permissions. |
-| 3 — Cross-document and reproducibility consistency | Cross-read live execution index, Rev588 verified receipt, AGENTS, AGENT-HANDOVER, README, backlog/state pointers; checked tested source commit separately from later record/document commits | Found stale README wording that said no target firmware had been built and presented the old separate-staffing gate as current. Corrected both; clarified that Rev588 is a non-actuating target link only and not device execution or product acceptance. Added the USB Flasher scope to the current transfer. |
+| 3 — Cross-document and reproducibility consistency | Cross-read live execution index, Rev588 verified receipt, AGENTS, AGENT-HANDOVER, README, backlog/state pointers; checked tested source commit separately from later record/document commits | Found stale README wording that said no target firmware had been built and presented the old separate-staffing gate as current. Corrected both; clarified that Rev588 is a non-actuating target link only and not device execution or product acceptance. Explicitly excluded the Windows USB Flasher from THERMION scope by owner direction. |
 | Final pass — repository read-back | Live main HEAD, new transfer file, machine-readable snapshot, README, AGENTS, handover pointers, current index/evidence identities and final docs CI | Confirmed all transfer paths and key identities match the live repository snapshot. Documentation consistency workflow passed: run 52570177289, job 162659898245. |
 
 ### Final snapshot identity
@@ -256,8 +257,8 @@ The handover was reviewed in three consecutive same-agent technical passes, foll
 - Documentation consistency: pass, run 52570177289 / job 162659898245.
 - The new agent must still re-fetch the live `main` head before making changes. This recorded snapshot is never a substitute for that check.
 
-## 12. First assignment after takeover
+## 11. First assignment after takeover
 
-Start at **INT-344-B / WF-15**, with WF-10/WF-11/WF-12 as active dependencies. Review the current network/provider lifecycle and the precise remaining open ports against live source and the contract graph. Identify one concrete, externally observable software gap that can be closed without introducing a real external producer or physical action. Implement the bounded fix, its minimal targeted regression, exact integration evidence and durable record update. Do not restart the project from scratch or repeat already-verified Rev588 cases.
+Start at **INT-344-B / WF-15**, with WF-10/WF-11/WF-12 as active dependencies. Review the current network/provider lifecycle and the precise remaining open ports against live source and the contract graph. Identify the highest-value concrete gap and complete all feasible work end-to-end without another agent. Implement bounded fixes, targeted regressions, exact integration evidence and durable record updates; defer only genuinely gated physical/product items. Do not restart the project from scratch or repeat already-verified Rev588 cases.
 
 **Definition of a good handover:** the next agent can verify the snapshot, understand exactly what is authorized, identify the current next task, find source and evidence, and resume without access to the prior conversation—while preserving every unverified physical/product/release boundary.

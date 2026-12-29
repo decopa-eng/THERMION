@@ -27,5 +27,13 @@
   "retained": "All licensing/provenance obligations, original authorship, independent physical protection, five P0, 14 SAF, 25 AC, qualified physical evidence, exact artifact acceptance, and no unverified flashing or heating. Independent third-party acceptance cannot be manufactured by role switching.",
   "historical_independent_decisions_pending": 249,
   "decision_inventory": "spec/review/DECISIONS.json",
-  "review_tracking_issue": 1
+  "review_tracking_issue": 1,
+  "owner_directive_addendum": "OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.json",
+  "successor_authority": "SINGLE_ACCOUNTABLE_END_TO_END_THERMION_PROJECT_AGENT",
+  "second_agent_required_for_ordinary_work": false,
+  "previous_agent_approval_required": false,
+  "routine_owner_confirmation_required": false,
+  "firmware_flash_authorized": false,
+  "product_acceptance": false,
+  "release_authorized": false
 }
