@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-13 / WF-11 / WF-15 / INT-344-B: verify Rev601 exact candidate (single return snapshot) native ON/OFF, existing SDK Linux, isolated/selected ESP32-C3 links and matched resources against Rev600. Retain only a demonstrated improvement with complete terminal invalidation and unchanged freshness, timestamps, unknown/zero, ownership and no additional provider reads. No runtime/physical/peer/product/independent/release claim.",
+    "priority": "WF-12 / WF-15 / INT-344-B: inspect the existing static WebPreviewProvider and selected root against actual owned loopback I/O. Implement and execute an isolated SDK Linux fixed-length preview response adapter only if it can prove generation-scoped synchronous nonblocking send, exact pre/post clock/admission, one-shot cleanup and peer EOF without HTTP SDK deferred-close ambiguity. Reuse the existing response/wire/lifecycle contracts; no external server, listener on non-loopback, credentials, radio, peer admission or physical operation. Include named CandidatePrinter::view frame reporting in the next necessary target build (not a standalone repeated link). Record a concrete blocker instead of adding unsupported or synthetic provider layers.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-13 / WF-11 / WF-15 / INT-344-B: verify Rev601 exact candidate (single return snapshot) native ON/OFF, existing SDK Linux, isolated/selected ESP32-C3 links and matched resources against Rev600. Retain only a demonstrated improvement with complete terminal invalidation and unchanged freshness, timestamps, unknown/zero, ownership and no additional provider reads. No runtime/physical/peer/product/independent/release claim.",
+    "next": "WF-12 / WF-15 / INT-344-B: inspect the existing static WebPreviewProvider and selected root against actual owned loopback I/O. Implement and execute an isolated SDK Linux fixed-length preview response adapter only if it can prove generation-scoped synchronous nonblocking send, exact pre/post clock/admission, one-shot cleanup and peer EOF without HTTP SDK deferred-close ambiguity. Reuse the existing response/wire/lifecycle contracts; no external server, listener on non-loopback, credentials, radio, peer admission or physical operation. Include named CandidatePrinter::view frame reporting in the next necessary target build (not a standalone repeated link). Record a concrete blocker instead of adding unsupported or synthetic provider layers.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 601,
       "candidate_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601.json",
-      "latest_verified_revision": 600,
-      "latest_verified_commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json",
+      "latest_verified_revision": 601,
+      "latest_verified_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-13 / WF-11 / WF-15 / INT-344-B: verify Rev601 exact candidate (single return snapshot) native ON/OFF, existing SDK Linux, isolated/selected ESP32-C3 links and matched resources against Rev600. Retain only a demonstrated improvement with complete terminal invalidation and unchanged freshness, timestamps, unknown/zero, ownership and no additional provider reads. No runtime/physical/peer/product/independent/release claim.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: inspect the existing static WebPreviewProvider and selected root against actual owned loopback I/O. Implement and execute an isolated SDK Linux fixed-length preview response adapter only if it can prove generation-scoped synchronous nonblocking send, exact pre/post clock/admission, one-shot cleanup and peer EOF without HTTP SDK deferred-close ambiguity. Reuse the existing response/wire/lifecycle contracts; no external server, listener on non-loopback, credentials, radio, peer admission or physical operation. Include named CandidatePrinter::view frame reporting in the next necessary target build (not a standalone repeated link). Record a concrete blocker instead of adding unsupported or synthetic provider layers.",
       "verified_ci": {
-        "workflows": 36,
+        "workflows": 6,
         "native_checks_per_profile": 4870,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 600,
-        "sdk_linux_evidence_commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
+        "sdk_linux_evidence_revision": 601,
+        "sdk_linux_evidence_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "5bf63f3dc3f8de4f94c86994f9cc20bf3bc0d486",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 600,
-        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json",
+        "revision": 601,
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 600,
-          "commit": "ad6ff96d0107fcb24de848ed5511a644545b5347",
-          "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-FIELD-FRESHNESS-REV600-VERIFIED.json",
-          "image_bytes": 663776,
-          "image_sha256": "876f9f05f4ba993350bcc5b3c773c6b38d66372bb86f1d0e7a0ab6454c89ed96",
-          "elf_bytes": 14007748,
-          "elf_sha256": "167945ffe38018f16a511d3356e4f2e9d153732828f770d4f6a3072859d3dd9f",
+          "revision": 601,
+          "commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
+          "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json",
+          "image_bytes": 663536,
+          "image_sha256": "4b357eaec8f736fa9439a3e403cf730d9015d586e4cc81464a45e841365edcbd",
+          "elf_bytes": 14008200,
+          "elf_sha256": "ea9af7e1637bda17a2edaf36cacbf847d06907717cd4d1e9a5fc6bc444d68f5a",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,19 +85510,19 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 663776,
+            "image_bytes": 663536,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 384800,
+            "remaining_app_bytes": 385040,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16344,
+            "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "698ffb7dc80847d4c18120077b845bbb58d9799ffdd0a59c1ea61f866de5ddd3"
+            "sha256": "103943f736126b77e013320d126ce85a0c436821af90bee183b82b8f3b94e274"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85777,15 +85777,21 @@
         "selected_image_delta_bytes": 480
       },
       "printer_passive_view_stack": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 601,
-        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601.json",
+        "receipt": "spec/review/CANDIDATE-PRINTER-PASSIVE-VIEW-STACK-REV601-VERIFIED.json",
         "scope": "PASSIVE_PRINTER_VIEW_SINGLE_RETURN_SNAPSHOT_STORAGE",
         "host_frame_before_bytes": 368,
         "host_frame_after_bytes": 64,
         "host_focused_checks": "117/117",
         "target_frame_baseline_bytes": 352,
-        "expected_native_new_checks_per_profile": 0
+        "expected_native_new_checks_per_profile": 0,
+        "tested_commit": "478808d7f617b294eabe9afebfb2a8c62a8b670b",
+        "native_new_checks_per_profile": 0,
+        "isolated_view_frame_after_bytes": null,
+        "isolated_view_frame_top_five_cutoff_bytes": 224,
+        "isolated_view_frame_scope": "NOT_AMONG_REPORTED_TOP_FIVE; IF_EMITTED_FRAME_AT_MOST_FIFTH_REPORTED_SIZE; EXACT_NAMED_FRAME_NOT_OBSERVED",
+        "selected_image_delta_bytes": -240
       }
     },
     "historical_integration_through_rev360": {
