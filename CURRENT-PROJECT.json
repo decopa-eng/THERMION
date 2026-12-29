@@ -100,7 +100,7 @@
       "WF-10",
       "WF-11"
     ],
-    "priority": "Verify Rev566 exact native ON/OFF, SDK Linux selected boot and TLS, target fixture and selected image link/resource/identity evidence and documentation consistency. Then continue actual selected runtime and truthful local/web presentation integration; no device write, OTA, artifact upload or release.",
+    "priority": "Continue WF-12/WF-15 selected runtime presentation integration by reusing the existing qualified web preview lifecycle/provider and original assets where compatible. Inspect actual composition, explicit admission and truthful unavailable-provider behavior; do not start a network listener, actuate, flash, upload artifacts or release. Prioritize achievable integration over repeated packaging and diagnostic tests.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85378,29 +85378,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Verify Rev566 exact native ON/OFF, SDK Linux selected boot and TLS, target fixture and selected image link/resource/identity evidence and documentation consistency. Then continue actual selected runtime and truthful local/web presentation integration; no device write, OTA, artifact upload or release.",
+    "next": "Continue WF-12/WF-15 selected runtime presentation integration by reusing the existing qualified web preview lifecycle/provider and original assets where compatible. Inspect actual composition, explicit admission and truthful unavailable-provider behavior; do not start a network listener, actuate, flash, upload artifacts or release. Prioritize achievable integration over repeated packaging and diagnostic tests.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 566,
       "candidate_receipt": "spec/review/CANDIDATE-OWNER-NOTIFICATION-VALIDATION-REV566.json",
-      "latest_verified_revision": 565,
-      "latest_verified_commit": "7aa2ac346c75c47dc1713b7e9e74bc129d55bcef",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-MANIFEST-REV565-VERIFIED.json",
+      "latest_verified_revision": 566,
+      "latest_verified_commit": "4ca01df1261cb23262b23cf3a71bb1fe0ab6ddeb",
+      "latest_verified_receipt": "spec/review/CANDIDATE-OWNER-NOTIFICATION-VALIDATION-REV566-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-15"
       ],
-      "next_executable_action": "Verify Rev566 exact native ON/OFF, SDK Linux selected boot and TLS, target fixture and selected image link/resource/identity evidence and documentation consistency. Then continue actual selected runtime and truthful local/web presentation integration; no device write, OTA, artifact upload or release.",
+      "next_executable_action": "Continue WF-12/WF-15 selected runtime presentation integration by reusing the existing qualified web preview lifecycle/provider and original assets where compatible. Inspect actual composition, explicit admission and truthful unavailable-provider behavior; do not start a network listener, actuate, flash, upload artifacts or release. Prioritize achievable integration over repeated packaging and diagnostic tests.",
       "verified_ci": {
-        "workflows": 5,
-        "native_checks_per_profile": 4517,
+        "workflows": 6,
+        "native_checks_per_profile": 4543,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 560,
-        "sdk_linux_evidence_commit": "a5c8200ac9f3eefbdada41091961781cca677cd3",
-        "sdk_linux_status": "REUSED_UNCHANGED_INPUTS",
+        "sdk_linux_evidence_revision": 566,
+        "sdk_linux_evidence_commit": "4ca01df1261cb23262b23cf3a71bb1fe0ab6ddeb",
+        "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
       "int_344": {
@@ -85412,7 +85412,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-MANIFEST-REV565-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-OWNER-NOTIFICATION-VALIDATION-REV566-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85463,8 +85463,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "4ca01df1261cb23262b23cf3a71bb1fe0ab6ddeb",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85475,19 +85475,19 @@
       },
       "candidate_input_commit": "68b0efc4186ee204382c7894306437c9b3411b1e",
       "selected_runtime": {
-        "status": "CANDIDATE_PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 566,
         "receipt": "spec/review/CANDIDATE-OWNER-NOTIFICATION-VALIDATION-REV566.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 565,
-          "commit": "7aa2ac346c75c47dc1713b7e9e74bc129d55bcef",
-          "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-MANIFEST-REV565-VERIFIED.json",
-          "image_bytes": 659024,
-          "image_sha256": "70cd9e5684e579d84893805166589441432ffa00823bd4bea49b9f4c2644331a",
-          "elf_bytes": 13928476,
-          "elf_sha256": "541460b73dba876a0d5ecf405aa8b42451d1d32dcd0e035e8c786448b49073da",
+          "revision": 566,
+          "commit": "4ca01df1261cb23262b23cf3a71bb1fe0ab6ddeb",
+          "receipt": "spec/review/CANDIDATE-OWNER-NOTIFICATION-VALIDATION-REV566-VERIFIED.json",
+          "image_bytes": 659264,
+          "image_sha256": "ffee81adf1a3564635f9e5f74a2df13283abe0bc0b3dd7960f6bfb3ef8790fbf",
+          "elf_bytes": 13930364,
+          "elf_sha256": "955280196f36c89ac2c106b9cb5b649953cb0cfba96fed94f94f0377e778f31c",
           "first_party_units": 85,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85504,34 +85504,34 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 659024,
+            "image_bytes": 659264,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 389552,
+            "remaining_app_bytes": 389312,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 15155,
+            "bytes": 15156,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "f23d351973d0b9bc05691a9f384724365a7c8d1b8704fd03473c7e9ea5dac9ea"
+            "sha256": "7b9f822cbf9429fcef88d3a060998ea3ae81e9c7ba509f2e06dfc8bff6e23ace"
           }
         },
-        "generated_partition_fit": "VERIFIED_REV565_BUILD_ONLY",
+        "generated_partition_fit": "VERIFIED_REV566_BUILD_ONLY",
         "boot_heap_report": "LINK_VERIFIED_EXECUTION_DEFERRED",
         "local_presentation": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "STALE_DISPLAY_AFTER_RETIREMENT_REFUSED_NATIVE_AND_SDK_LINUX",
         "thermal_denial": "ACTUAL_MOCK_CHAIN_NATIVE_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "thermal_startup_stack": "VERIFIED_REV565_COMPILER_FRAMES_ONLY",
-        "reset_reason_report": "VERIFIED_REV565_LINK_ONLY",
-        "main_task_stack_report": "VERIFIED_REV565_LINK_ONLY",
-        "image_identity": "VERIFIED_REV565_BUILD_ONLY",
-        "quarantine_manifest": "VERIFIED_REV565_BUILD_ONLY",
-        "notification_validation": "PENDING_EXACT_CI"
+        "thermal_startup_stack": "VERIFIED_REV566_COMPILER_FRAMES_ONLY",
+        "reset_reason_report": "VERIFIED_REV566_LINK_ONLY",
+        "main_task_stack_report": "VERIFIED_REV566_LINK_ONLY",
+        "image_identity": "VERIFIED_REV566_BUILD_ONLY",
+        "quarantine_manifest": "VERIFIED_REV566_BUILD_ONLY",
+        "notification_validation": "NATIVE_AND_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY"
       }
     },
     "historical_integration_through_rev360": {
