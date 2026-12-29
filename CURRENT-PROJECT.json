@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10 / WF-11 / WF-15 / INT-344-B: trace the existing signed local service and network-owner STOP/deadline boundary. ChallengeTcp::step uses a pre-recv tick through handle_wire and send_once, while PlatformIssuedRuntime checks time only after the entire turn; determine with an actual delayed provider/loopback differential whether late signed response bytes can be sent after expiry. If reproduced, fix the platform-clock path without changing explicit synthetic tick contracts or promising hard SDK dispatch or physical STOP latency. Preserve already-applied logical STOP, no external/physical/product/release admission. Target web adapter remains blocked on bounded TCPIP dispatch/cleanup and trusted TCP descriptor provenance.",
+    "priority": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev604 hosted native ON/OFF 4875/4875 per profile including real signed server 218-byte timely reply and zero late wire bytes with EOF, existing issued runtime completion guards, actual SDK Linux TLS/selected preview regressions and matched isolated/selected ESP32-C3 target link and resource evidence. Keep Rev603 verified until exact CI; after verification examine client pre-send and remaining owner STOP/deadline boundaries, without claiming hard TCPIP dispatcher, cleanup or physical latency bounds. Target web remains unavailable; no external/physical/product/independent/release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 603,
+    "revision": 604,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10 / WF-11 / WF-15 / INT-344-B: trace the existing signed local service and network-owner STOP/deadline boundary. ChallengeTcp::step uses a pre-recv tick through handle_wire and send_once, while PlatformIssuedRuntime checks time only after the entire turn; determine with an actual delayed provider/loopback differential whether late signed response bytes can be sent after expiry. If reproduced, fix the platform-clock path without changing explicit synthetic tick contracts or promising hard SDK dispatch or physical STOP latency. Preserve already-applied logical STOP, no external/physical/product/release admission. Target web adapter remains blocked on bounded TCPIP dispatch/cleanup and trusted TCP descriptor provenance.",
+    "next": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev604 hosted native ON/OFF 4875/4875 per profile including real signed server 218-byte timely reply and zero late wire bytes with EOF, existing issued runtime completion guards, actual SDK Linux TLS/selected preview regressions and matched isolated/selected ESP32-C3 target link and resource evidence. Keep Rev603 verified until exact CI; after verification examine client pre-send and remaining owner STOP/deadline boundaries, without claiming hard TCPIP dispatcher, cleanup or physical latency bounds. Target web remains unavailable; no external/physical/product/independent/release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
-      "candidate_revision": 603,
-      "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603.json",
+      "candidate_revision": 604,
+      "candidate_receipt": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604.json",
       "latest_verified_revision": 603,
       "latest_verified_commit": "2a112b5985cbe6be3fac89d4e2f5e9779a435a67",
       "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10 / WF-11 / WF-15 / INT-344-B: trace the existing signed local service and network-owner STOP/deadline boundary. ChallengeTcp::step uses a pre-recv tick through handle_wire and send_once, while PlatformIssuedRuntime checks time only after the entire turn; determine with an actual delayed provider/loopback differential whether late signed response bytes can be sent after expiry. If reproduced, fix the platform-clock path without changing explicit synthetic tick contracts or promising hard SDK dispatch or physical STOP latency. Preserve already-applied logical STOP, no external/physical/product/release admission. Target web adapter remains blocked on bounded TCPIP dispatch/cleanup and trusted TCP descriptor provenance.",
+      "next_executable_action": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev604 hosted native ON/OFF 4875/4875 per profile including real signed server 218-byte timely reply and zero late wire bytes with EOF, existing issued runtime completion guards, actual SDK Linux TLS/selected preview regressions and matched isolated/selected ESP32-C3 target link and resource evidence. Keep Rev603 verified until exact CI; after verification examine client pre-send and remaining owner STOP/deadline boundaries, without claiming hard TCPIP dispatcher, cleanup or physical latency bounds. Target web remains unavailable; no external/physical/product/independent/release admission.",
       "verified_ci": {
         "workflows": 12,
         "native_checks_per_profile": 4870,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "2a112b5985cbe6be3fac89d4e2f5e9779a435a67",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,7 +85479,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "656c7c3420a011e3a088a08173f0f747d424bc90",
+      "candidate_input_commit": "dda2481ba33a3c8b0173650d52697a768d6049c3",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 603,
@@ -85829,6 +85829,19 @@
         "sdk_loopback_checks": "12/12",
         "sdk_loopback_run_id": 52623526426,
         "sdk_loopback_job_id": 162843797987
+      },
+      "signed_server_wire_cutoff": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 604,
+        "receipt": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604.json",
+        "scope": "PLATFORM_MONOTONIC_SIGNED_LOCAL_SERVER_PRE_SEND_DEADLINE",
+        "local_old": "4/5",
+        "local_fixed": "5/5",
+        "local_sanitized": "5/5",
+        "old_late_wire_bytes": 218,
+        "fixed_late_wire_bytes": 0,
+        "expected_native_new_checks_per_profile": 5,
+        "physical_operation_authorized": false
       }
     },
     "historical_integration_through_rev360": {

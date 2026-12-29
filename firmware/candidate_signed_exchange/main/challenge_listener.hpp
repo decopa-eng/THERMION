@@ -36,9 +36,11 @@ class ChallengeListener final {
 public:
     // Explicit raw qualification fixture; not trusted provisioning.
     ChallengeListener(candidate::NetworkStatusPort,candidate::CredentialPort,candidate::ApiStatusPort,
-        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed) noexcept;
+        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed,
+        ChallengeServerClock=ChallengeServerClock::supplied) noexcept;
     ChallengeListener(candidate::NetworkStatusPort,PeerProvisionOwner&,candidate::ApiStatusPort,
-        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed) noexcept;
+        thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey seed,
+        ChallengeServerClock=ChallengeServerClock::supplied) noexcept;
     ~ChallengeListener();
     ChallengeListener(ChallengeListener const&)=delete;
     ChallengeListener& operator=(ChallengeListener const&)=delete;
@@ -133,7 +135,7 @@ class LocalIssuedRuntime final {
 public:
     LocalIssuedRuntime(PeerProvisionOwner&,candidate::NetworkStatusPort,candidate::ApiStatusPort,
         thm::MockModes&,candidate::NetworkTick ttl,candidate::AuthKey client_seed,
-        candidate::AuthKey server_seed,EntropyAuthorityPort={}) noexcept;
+        candidate::AuthKey server_seed,EntropyAuthorityPort={},ChallengeServerClock=ChallengeServerClock::supplied) noexcept;
     LocalIssuedRuntime(LocalIssuedRuntime const&)=delete;
     LocalIssuedRuntime& operator=(LocalIssuedRuntime const&)=delete;
     [[nodiscard]] bool open(candidate::NetworkTick expiry,std::optional<candidate::NetworkTick> server_now,
@@ -166,7 +168,7 @@ public:
         candidate::ApiStatusPort status,thm::MockModes& modes,candidate::NetworkTick ttl,
         candidate::AuthKey const& client_seed,candidate::AuthKey const& server_seed,
         EntropyAuthorityPort authority={}) noexcept:
-        runtime_(issuer,network,status,modes,ttl,client_seed,server_seed,authority){}
+        runtime_(issuer,network,status,modes,ttl,client_seed,server_seed,authority,ChallengeServerClock::platform){}
     PlatformIssuedRuntime(PlatformIssuedRuntime const&)=delete;
     PlatformIssuedRuntime& operator=(PlatformIssuedRuntime const&)=delete;
     // Absolute expiry is in the local signed credential's time domain.

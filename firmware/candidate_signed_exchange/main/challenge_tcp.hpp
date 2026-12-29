@@ -4,6 +4,9 @@
 #include "owned_loopback_exchange.hpp"
 namespace thm::qualification {
 enum class ConnectedClientStart : std::uint8_t { pending, started, refused };
+// Raw fixtures may supply independent synthetic epochs. Only the concrete
+// platform runtime uses the boot-local monotonic microsecond clock.
+enum class ChallengeServerClock : std::uint8_t { supplied, platform };
 enum class ChallengeTcpProgress : std::uint8_t { pending, sent, verified, refused, io_failed };
 struct ChallengeTcpResult {
     ChallengeTcpProgress progress{ChallengeTcpProgress::refused};
@@ -25,12 +28,17 @@ class ChallengeTcp final {
     candidate::NetworkTick deadline_{};
     std::optional<candidate::NetworkTick> last_{};
     bool busy_{},retired_{};
+    const ChallengeServerClock server_clock_{ChallengeServerClock::supplied};
     void close_stream(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool clock(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool take(OwnedStream&&) noexcept;
+    // Abort before ingress or a subsequent send if a real callback/socket
+    // boundary consumed the original platform-domain budget.
+    [[nodiscard]] bool refresh_server_tick(std::optional<candidate::NetworkTick>&) noexcept;
 public:
     explicit ChallengeTcp(ChallengeClient& client) noexcept:client_(&client){}
-    explicit ChallengeTcp(SignedReplyServer& server) noexcept:server_(&server){}
+    explicit ChallengeTcp(SignedReplyServer& server,ChallengeServerClock clock=ChallengeServerClock::supplied) noexcept:
+        server_(&server),server_clock_(clock){}
     ~ChallengeTcp();
     ChallengeTcp(ChallengeTcp const&)=delete;
     ChallengeTcp& operator=(ChallengeTcp const&)=delete;

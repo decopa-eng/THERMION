@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "revision": 604,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-10",
+    "WF-11",
+    "WF-15"
+  ],
+  "input_commit": "dda2481ba33a3c8b0173650d52697a768d6049c3",
+  "input_content_tree": "ef2840f64c50d5bef6ac8d735d50266d162ccea9",
+  "branch": "integration/rev604-signed-server-wire-cutoff",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603-VERIFIED.json",
+  "previous_verified_commit": "2a112b5985cbe6be3fac89d4e2f5e9779a435a67",
+  "scope": "PLATFORM_MONOTONIC_SIGNED_LOCAL_SERVER_PRE_SEND_DEADLINE",
+  "takeover": {
+    "main_head_verified": "dda2481ba33a3c8b0173650d52697a768d6049c3",
+    "main_tree": "ef2840f64c50d5bef6ac8d735d50266d162ccea9",
+    "prior_source_receipt": "spec/review/CANDIDATE-LINUX-WEB-IDLE-CUTOFF-REV603-VERIFIED.json",
+    "prior_source_exact_ci": "12/12 workflows, 15/15 jobs",
+    "main_automatic_ci": {
+      "commit": "dda2481ba33a3c8b0173650d52697a768d6049c3",
+      "total": 12,
+      "jobs": 15,
+      "all_success": true,
+      "runs": [
+        {
+          "id": 52624764088,
+          "name": "Independent review preparation",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847945077,
+              "name": "review-preparation",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764294,
+          "name": "Documentation consistency",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847946061,
+              "name": "docs-consistency",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764193,
+          "name": "Neutral specification consistency",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847945592,
+              "name": "neutral-specification",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764207,
+          "name": "WF04 original host foundation",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847946177,
+              "name": "host (ON)",
+              "conclusion": "success"
+            },
+            {
+              "id": 162847946836,
+              "name": "host (OFF)",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764172,
+          "name": "Development workflow consistency",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847945231,
+              "name": "plan-consistency",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764566,
+          "name": "Software actual SDK TLS runtime",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847947155,
+              "name": "linux-sdk",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764102,
+          "name": "WF04 full bounded mock integration link",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847945274,
+              "name": "full-static",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764136,
+          "name": "WF04 WF12 matched combined mock link",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847945473,
+              "name": "isolated-link",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764035,
+          "name": "Software isolated signed HTTP exchange",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847944764,
+              "name": "isolated-link",
+              "conclusion": "success"
+            },
+            {
+              "id": 162847945505,
+              "name": "native (ON)",
+              "conclusion": "success"
+            },
+            {
+              "id": 162847945751,
+              "name": "native (OFF)",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764139,
+          "name": "WF04 bounded mock debug-path mapping experiment",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847945464,
+              "name": "compare",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764034,
+          "name": "WF12 isolated web asset retention link",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847944866,
+              "name": "isolated-link",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 52624764013,
+          "name": "WF04 bounded mock clean-build comparison",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "id": 162847944488,
+              "name": "compare",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "scope": "Automatic main promotion CI metadata from exact commit query; record-branch runs excluded. Source-specific log checkout separately verified at Rev603."
+    }
+  },
+  "defect": {
+    "old_path": "ChallengeTcp::step observed one supplied turn tick before recv, used it through handle_wire and send_once; PlatformIssuedRuntime checks after the whole turn only, so late sent bytes cannot be retracted.",
+    "differential": "Real TCP loopback, actual signed challenge and reply, genuine provider receipt; timely signed response 218 B, late response 218 B and sent result despite observed elapsed budget. Old exact main source with test using former constructor; 4/5 checks, expected cutoff failure."
+  },
+  "design": {
+    "clock": "Explicit supplied versus platform server clock policy; default raw remains unchanged, PlatformIssuedRuntime chooses actual boot-local monotonic clock through LocalIssuedRuntime/ChallengeListener.",
+    "cutoff": "Refresh after live preflight before recv, after EOF before ingress, and after handle_wire immediately before attempting send. Missing/regressed fresh observation closes and retires adapter, expiry closes without initiating stale send. Do not call shared credential owner with new invalid clock. Existing PlatformIssuedRuntime post-turn cutoff still governs completion.",
+    "invariants": "Same original exclusive deadline, no retry, no extra transport or ownership, no new clock for synthetic raw client/server paths; no rollback of already applied logical STOP, no physical authority. Does not establish a bound on the send/close calls themselves."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/main/challenge_tcp.hpp",
+    "firmware/candidate_signed_exchange/main/challenge_tcp.cpp",
+    "firmware/candidate_signed_exchange/main/challenge_listener.hpp",
+    "firmware/candidate_signed_exchange/main/challenge_listener.cpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "requirements_scope_note": "Scoped partial ownership, lifetime and acknowledgment distinction only; full safety, runtime bounds and independent acceptance not established.",
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warning/error flags, narrowed actual original sources using section GC; native host TCP selected fixture only",
+    "dependency": "Existing workflow pinned libsodium 1.0.22 tarball SHA256 51b93737bf62e8549b0e94dce0fba92169e31c8ecc160883460a9bdaa6d2c298 verified before building; local exact pin built. Initial attempt to fetch alternate headers failed SSL, no workaround, not used; no third-party firmware source copied or adapted.",
+    "baseline": {
+      "checks": "4/5",
+      "exit_code": 1,
+      "log_sha256": "360877536115a226f4239fb45b024215e1af6ac507f3b8d2e8ae6d7e1abe4b34",
+      "timely_wire_bytes": 218,
+      "late_wire_bytes": 218,
+      "late_provider_valid": true,
+      "late_elapsed": true,
+      "peer_eof": true
+    },
+    "fixed": {
+      "checks": "5/5",
+      "log_sha256": "a1eba8adf9dda4ab1b4e2720d8c7fa5b3f4b0f00885f6b672121dde2ddf88615",
+      "timely_wire_bytes": 218,
+      "late_wire_bytes": 0,
+      "late_refused": true,
+      "peer_eof": true,
+      "timely_signature_verified": true
+    },
+    "final_sanitized": {
+      "checks": "5/5",
+      "asan_ubsan": "PASS",
+      "lsan": "disabled locally per previous executor ptrace restriction; hosted default expected",
+      "log_sha256": "a1eba8adf9dda4ab1b4e2720d8c7fa5b3f4b0f00885f6b672121dde2ddf88615"
+    },
+    "native_full_tu_and_listener_syntax": "PASS with workflow flags and pinned sodium headers; not execution of full native suite",
+    "initial_local_harness_failures": "Initial missing sodium include and duplicate grant implementation / missing units caused link failure; no executable executed. Corrected uses the same sodium grant and needed original units as hosted workflow. Native syntax first missing tools/offline path corrected.",
+    "expected_native_checks_per_profile": 4875
+  },
+  "baseline": {
+    "native_checks_per_profile": 4870,
+    "selected_image_bytes": 663536,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": 12
+  },
+  "tests_planned": [
+    "Exact native ON/OFF 4875 checks per profile; real loopback peer wire assertions and current platform completion guards",
+    "Actual SDK Linux existing runtime and web preview markers 9/9 and 12/12; not new wire cutoff runtime fixture",
+    "ESP32-C3 isolated and selected separate link/image/resource evidence; compare source inventory and sizes",
+    "Static record checks"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "scope": "Reviewed before/after call boundaries, ownership/socket disposal, clock-domain opt-in and existing platform caller wiring, no source copied from reference firmware. Existing pinned dependency build only."
+  },
+  "limitations": [
+    "New direct test exercises actual native ChallengeTcp platform clock server mode, not full PlatformIssuedRuntime or ESP32-C3 runtime. Hosted existing full platform regressions pending.",
+    "Actual provider crossed deadline; no clock failure/regression injection, no hard send/close latency bound, no target run, no physical or independent acceptance.",
+    "No client-side send change; actual external endpoint, radio and web target admission remain blocked."
+  ],
+  "next_executable_action": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev604 hosted native ON/OFF 4875/4875 per profile including real signed server 218-byte timely reply and zero late wire bytes with EOF, existing issued runtime completion guards, actual SDK Linux TLS/selected preview regressions and matched isolated/selected ESP32-C3 target link and resource evidence. Keep Rev603 verified until exact CI; after verification examine client pre-send and remaining owner STOP/deadline boundaries, without claiming hard TCPIP dispatcher, cleanup or physical latency bounds. Target web remains unavailable; no external/physical/product/independent/release admission.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

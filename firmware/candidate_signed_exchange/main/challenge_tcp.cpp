@@ -1,4 +1,5 @@
 #include "challenge_tcp.hpp"
+#include "platform_clock.hpp"
 #include <cerrno>
 #include <fcntl.h>
 #ifdef ESP_PLATFORM
@@ -39,6 +40,18 @@ bool ChallengeTcp::clock(std::optional<NetworkTick> now) noexcept {
         return false;
     }
     last_=now;return true;
+}
+bool ChallengeTcp::refresh_server_tick(std::optional<NetworkTick>& now) noexcept {
+    if(server_clock_!=ChallengeServerClock::platform)return true;
+    const auto fresh=platform_monotonic_tick();
+    // Do not tick the shared credential owner with an invalid or regressed
+    // clock. Close using the last valid observation; the platform runtime
+    // retires the endpoints on refusal without revoking shared authority.
+    if(!now||!fresh||*fresh<*now){
+        retired_=true;close_stream(now);return false;
+    }
+    if(*fresh>=deadline_){close_stream(now);return false;}
+    now=fresh;last_=fresh;return true;
 }
 bool ChallengeTcp::take(OwnedStream&& incoming) noexcept {
     if(!incoming.valid())return false;
@@ -87,6 +100,7 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     if(!clock(now)||!stream_.valid())return {};
     if(server_&&!server_->tick(now)){close_stream(now);return {};}
     if(*now>=deadline_||(client_&&(!client_->owns_pending(token_)||!client_->awaiting(now)))){close_stream(now);return {};}
+    if(server_&&!refresh_server_tick(now))return {};
     const auto capacity=client_?input_.size():challenged_request_size+1;
     auto n=recv(stream_.fd_,input_.data()+used_,capacity-used_,MSG_DONTWAIT);
     if(n<0){
@@ -104,8 +118,15 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
         stream_.reset();used_=0;token_={};deadline_=0;
         return {claim?ChallengeTcpProgress::verified:ChallengeTcpProgress::refused,claim};
     }
+    // EOF is the dispatch boundary. A socket call can block longer than
+    // expected on the SDK, even with nonblocking buffer semantics.
+    if(!refresh_server_tick(now))return {};
     auto reply=server_->handle_wire(token_,data,true,now);
     if(!reply){close_stream(now);return {};}
+    // A valid response may have been constructed using the original tick
+    // by a slow provider. Do not initiate a new stale send. This is not a
+    // hard bound on send/close, nor a rollback of an already applied STOP.
+    if(!refresh_server_tick(now))return {};
     bool sent=send_once(stream_.fd_,std::span(reply->bytes).first(reply->size));
     close_stream(now);return {sent?ChallengeTcpProgress::sent:ChallengeTcpProgress::io_failed,{}};
 }
