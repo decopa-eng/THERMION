@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify corrected exact Rev598 SDK Linux task-delay witness; initial SDK test failure recorded. Require actual deadline crossing and STOP/cleanup priority plus applicable exact native, target link and matched resource evidence before promotion; no physical/external/release operation.",
+    "priority": "WF-11 / WF-15 / INT-344-B (linked WF-12): inspect CandidatePrinter::view post-provider monotonic observation against the original session/owned HTTP cleanup cutoff. Prove with a valid, delayed synthetic network receipt whether stale advisory or pending transport survives the deadline; if demonstrated, refuse stale result and retire only the affected provider with targeted controls. Preserve selected unconfigured preview, no external printer/credentials, physical operation, flash or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify corrected exact Rev598 SDK Linux task-delay witness; initial SDK test failure recorded. Require actual deadline crossing and STOP/cleanup priority plus applicable exact native, target link and matched resource evidence before promotion; no physical/external/release operation.",
+    "next": "WF-11 / WF-15 / INT-344-B (linked WF-12): inspect CandidatePrinter::view post-provider monotonic observation against the original session/owned HTTP cleanup cutoff. Prove with a valid, delayed synthetic network receipt whether stale advisory or pending transport survives the deadline; if demonstrated, refuse stale result and retire only the affected provider with targeted controls. Preserve selected unconfigured preview, no external printer/credentials, physical operation, flash or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 598,
       "candidate_receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598.json",
-      "latest_verified_revision": 597,
-      "latest_verified_commit": "f0c503c9985a694f70d51f2d316ccd40c18d4a88",
-      "latest_verified_receipt": "spec/review/CANDIDATE-LOCAL-SERVICE-DEADLINE-REV597-VERIFIED.json",
+      "latest_verified_revision": 598,
+      "latest_verified_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
+      "latest_verified_receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify corrected exact Rev598 SDK Linux task-delay witness; initial SDK test failure recorded. Require actual deadline crossing and STOP/cleanup priority plus applicable exact native, target link and matched resource evidence before promotion; no physical/external/release operation.",
+      "next_executable_action": "WF-11 / WF-15 / INT-344-B (linked WF-12): inspect CandidatePrinter::view post-provider monotonic observation against the original session/owned HTTP cleanup cutoff. Prove with a valid, delayed synthetic network receipt whether stale advisory or pending transport survives the deadline; if demonstrated, refuse stale result and retire only the affected provider with targeted controls. Preserve selected unconfigured preview, no external printer/credentials, physical operation, flash or release.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4777,
+        "native_checks_per_profile": 4796,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 597,
-        "sdk_linux_evidence_commit": "f0c503c9985a694f70d51f2d316ccd40c18d4a88",
+        "sdk_linux_evidence_revision": 598,
+        "sdk_linux_evidence_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-LOCAL-SERVICE-DEADLINE-REV597-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "c3ed5b36dad887f142c4752de041e6c133e8d0a7",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 597,
-        "receipt": "spec/review/CANDIDATE-LOCAL-SERVICE-DEADLINE-REV597-VERIFIED.json",
+        "revision": 598,
+        "receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 597,
-          "commit": "f0c503c9985a694f70d51f2d316ccd40c18d4a88",
-          "receipt": "spec/review/CANDIDATE-LOCAL-SERVICE-DEADLINE-REV597-VERIFIED.json",
-          "image_bytes": 663120,
-          "image_sha256": "57d4e9a496fef05a49e8571f4493394e156ecd96466f48508cb424072f24c60f",
-          "elf_bytes": 14000416,
-          "elf_sha256": "1a8ec54f4120f9a4dbec869e6daa840eaa539818a00109fd9e3a9ddb6eb49e4e",
+          "revision": 598,
+          "commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
+          "receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
+          "image_bytes": 663232,
+          "image_sha256": "18a4e4efcdd481225f7f149852c0921b93b3deb952004970512114a87aeaddd5",
+          "elf_bytes": 14001860,
+          "elf_sha256": "eaec395cf6e01060e36a234ebba875a9439c7003ff40f4613f4e6ab1d5c795ec",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,10 +85510,10 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 663120,
+            "image_bytes": 663232,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 385456,
+            "remaining_app_bytes": 385344,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
@@ -85522,7 +85522,7 @@
           "quarantine_manifest": {
             "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "a46c0883f73eb26772dd14828ff14327fc9c9f0898adde9236ff9b7d7d627a64"
+            "sha256": "989c51a12f7dbd66a8bd8a8defdd7df4cc260a3518868ca00d66bc225c8d21d8"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85729,16 +85729,22 @@
         "missing_or_regressed_clock_separately_injected": false
       },
       "dashboard_owner_deadline": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 598,
-        "receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598.json",
+        "receipt": "spec/review/CANDIDATE-DASHBOARD-OWNER-DEADLINE-REV598-VERIFIED.json",
         "scope": "SERIALIZED_OWNER_DASHBOARD_COMPLETION_DEADLINE",
         "focused_local_old": "270/272",
         "focused_local_fixed": "272/272",
         "expected_native_new_checks_per_profile": 19,
         "sdk_linux_new_cases_inside_selected_boot": 2,
         "interim_failure": "spec/review/DASHBOARD-OWNER-DEADLINE-REV598-INTERIM-FAILURE.json",
-        "interim_failed_commit": "41dee696954880f80dbf767f5d818d19bbb4fbd2"
+        "interim_failed_commit": "41dee696954880f80dbf767f5d818d19bbb4fbd2",
+        "tested_commit": "3fa9380d07be1a6fbaad8458e069c4e1425b18fd",
+        "native_new_checks_per_profile": 19,
+        "actual_deadline_exceeded": true,
+        "sdk_linux_cases": "2/2",
+        "sdk_marker": "THERMION_SDK_DASHBOARD_DEADLINE 2/2 PASS",
+        "missing_or_regressed_clock_separately_injected": false
       }
     },
     "historical_integration_through_rev360": {
