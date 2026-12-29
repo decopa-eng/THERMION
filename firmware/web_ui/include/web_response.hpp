@@ -40,4 +40,13 @@ static_assert(sizeof(WebPreviewPlan)<=4,"preview plan must not copy immutable re
 // No socket I/O, authentication, request parsing, command routing or
 // transmission commitment. Rejection plans carry no asset bytes.
 [[nodiscard]] WebPreviewPlan plan_web_preview(WebPreviewRequest const&) noexcept;
+// Separate narrow OFFLINE wire profile, not a general HTTP or browser
+// parser. Caller owns a complete immutable message and trusted admission.
+// Exact HTTP/1.1, origin path, canonical Host, optional single
+// Accept-Encoding field, final CRLF; no body, extra fields or pipelining.
+// "/" is the sole preview route in this fixture. No listener, hostname
+// resolution, authentication, transfer or command authority is created.
+inline constexpr unsigned web_preview_wire_revision=1;
+[[nodiscard]] WebPreviewPlan plan_web_preview_wire(WebAdmission admission,
+    bool complete,std::string_view message) noexcept;
 }

@@ -23,4 +23,50 @@ WebPreviewPlan plan_web_preview(WebPreviewRequest const& req) noexcept {
     default:return WebPreviewPlan{400};
     }
 }
+WebPreviewPlan plan_web_preview_wire(WebAdmission admission,bool complete,
+    std::string_view message) noexcept {
+    // Admission precedes any parsing, including incomplete requests.
+    WebPreviewRequest req{};req.admission=admission;
+    const auto reject=[&]() noexcept {
+        return plan_web_preview({admission,WebMethod::invalid,WebRoute::invalid,false,{}});
+    };
+    if(admission!=WebAdmission::admitted||!complete||message.size()>512)return reject();
+    const auto take_line=[&](std::string_view& line) noexcept {
+        const auto end=message.find("\r\n");
+        if(end==std::string_view::npos)return false;
+        line={message.data(),end};message.remove_prefix(end+2);return true;
+    };
+    std::string_view line{};
+    if(!take_line(line))return reject();
+    constexpr std::string_view version=" HTTP/1.1";
+    const auto space=line.find(' ');
+    if(space==std::string_view::npos||!space||space>16||!line.ends_with(version)||
+       line.size()<=space+1+version.size())return reject();
+    const std::string_view method{line.data(),space};
+    for(char c:method)if(c<'A'||c>'Z')return reject();
+    req.method=method=="GET"?WebMethod::get:method=="HEAD"?WebMethod::head:WebMethod::unsupported;
+    const std::string_view route{line.data()+space+1,line.size()-space-1-version.size()};
+    if(route.empty()||route.front()!='/'||route.size()>128)return reject();
+    // No decoding, normalization, absolute URI, query, fragment or alias.
+    for(char c:route){
+        if((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||
+           c=='/'||c=='-'||c=='_'||c=='.')continue;
+        return reject();
+    }
+    req.route=route=="/"?WebRoute::preview:WebRoute::missing;
+    if(!take_line(line)||line!="Host: thermion.local"||!take_line(line))return reject();
+    if(!line.empty()){
+        constexpr std::string_view field="Accept-Encoding:";
+        if(!line.starts_with(field))return reject();
+        line.remove_prefix(field.size());
+        if(line.size()>256)return reject();
+        for(char c:line)if(c!='\t'&&(c<' '||c>'~'))return reject();
+        req.encoding_present=true;req.accept_encoding=line;
+        if(!take_line(line)||!line.empty())return reject();
+    }
+    // The exact end of the complete request is mandatory, including on
+    // missing/unsupported routes. No Content-Length/Transfer-Encoding.
+    if(!message.empty())return reject();
+    return plan_web_preview(req);
+}
 }

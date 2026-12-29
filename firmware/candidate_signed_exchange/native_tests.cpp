@@ -5571,6 +5571,42 @@ void application_wifi_setup_tests(){
                       selected.local_web_preview(true,WebMethod::get,true,"gzip;q=2").status()==400&&
                       selected.local_web_preview(true,WebMethod::unsupported,false,{}).status()==405,
                       "selected preview preserves exact existing response policy");
+                // Complete, immutable offline wire messages exercise the
+                // same selected admission and response planner; no socket.
+                constexpr std::string_view wire_get="GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n";
+                constexpr std::string_view wire_head="HEAD / HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+                const auto raw_get=selected.local_web_preview_wire(true,true,wire_get);
+                const auto raw_head=selected.local_web_preview_wire(true,true,wire_head);
+                check(raw_get.status()==200&&raw_get.send_body()&&raw_get.content_length()==get.content_length()&&
+                      raw_get.chunk(0,512).data()==get.chunk(0,512).data()&&
+                      raw_head.status()==200&&!raw_head.send_body()&&raw_head.content_length()==get.content_length()&&
+                      raw_head.chunk(0,512).empty(),"offline wire GET and HEAD select exact existing asset");
+                for(const auto bad:std::array<std::string_view,12>{
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\n",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\nx",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\nGET / HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
+                    "GET / HTTP/1.1\r\nHost: foreign\r\n\r\n",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\nHost: thermion.local\r\n\r\n",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\nContent-Length: 0\r\n\r\n",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\nTransfer-Encoding: chunked\r\n\r\n",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\nAccept-Encoding: gzip\r\n\r\n",
+                    "GET /?x HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
+                    "GET /%2f HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
+                    "GET / HTTP/1.0\r\nHost: thermion.local\r\n\r\n",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip;q=2\r\n\r\n"}){
+                    const auto invalid=selected.local_web_preview_wire(true,true,bad);
+                    check(invalid.status()==400&&!invalid.send_body()&&!invalid.content_length()&&invalid.chunk(0,512).empty(),
+                          "malformed or ambiguous wire request exposes no preview bytes");
+                }
+                check(selected.local_web_preview_wire(true,false,wire_get).status()==400&&
+                      selected.local_web_preview_wire(false,false,{}).status()==403&&
+                      selected.local_web_preview_wire(true,true,"POST / HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()==405&&
+                      selected.local_web_preview_wire(true,true,"GET /missing HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()==404&&
+                      selected.local_web_preview_wire(true,true,"GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: identity\r\n\r\n").status()==406,
+                      "offline wire preserves admission, completion, method, route and encoding policy");
+                std::array<char,513> oversized{};
+                check(selected.local_web_preview_wire(true,true,{oversized.data(),oversized.size()}).status()==400,
+                      "offline wire length is bounded before parsing");
                 const auto idle=loop.dispatch_notifications(0);
                 check(idle.network.state==NetworkLoopState::waiting&&selected_runtime_event_ok(idle),
                       "selected startup leaves no polling wake or stale result");
@@ -5598,7 +5634,9 @@ void application_wifi_setup_tests(){
                       "retired owner cannot publish or evaluate thermal denial");
                 const auto retired=selected.local_web_preview(true,thm::WebMethod::get,false,{});
                 check(retired.status()==403&&!retired.content_length()&&retired.chunk(0,512).empty()&&
-                      !selected_web_preview_size(selected),"retired owner refuses new local preview");
+                      !selected_web_preview_size(selected)&&
+                      selected.local_web_preview_wire(true,true,"GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()==403,
+                      "retired owner refuses new local preview");
             }
         }
         // Every field of a disabled projection must be empty, even a

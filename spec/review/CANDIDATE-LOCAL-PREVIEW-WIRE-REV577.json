@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "revision": 577,
+  "status": "CANDIDATE_PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "phases": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "c868c15ed53aa60270497fada2da64bb5f272344",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-OWNER-DISPOSITION-REV576-VERIFIED.json",
+  "baseline": {
+    "revision": 576,
+    "tested_commit": "6fe314c20ddb0f213a9426eacfc4bcc86b3882ab",
+    "image_bytes": 661616,
+    "static_dram_bytes": 23748,
+    "iram_text_bytes": 35362,
+    "app_main_frame_bytes": 432,
+    "network_dispatch_frame_bytes": 208,
+    "notification_dispatch_frame_bytes": 176,
+    "provider_check_frame_bytes": 112
+  },
+  "changes": [
+    "Add a versioned bounded offline wire adapter to the existing original web response module; exact complete immutable HTTP/1.1 message, canonical Host thermion.local, optional single Accept-Encoding, sole preview route /, no body, extra fields, alias decoding, or pipelining. Reuse existing admission, negotiation, response and immutable asset plan. Not a general HTTP parser or hostname/transport admission.",
+    "Selected root exposes only trusted serialized local wire planning; same local approval, live owner, inhibited and unavailable-provider checks as typed planning. The actual selected startup and later presentation metadata now exercise the canonical HEAD message via this shared path. No new task, provider, listener, live device data, command or I/O authority.",
+    "Add fifteen focused native checks per profile for GET/HEAD identity, malformed/ambiguous request refusal, completion/admission/method/route/encoding, and length bound; extend existing retired owner check. Actual SDK Linux selected fixture exercises GET identity, incomplete refusal and retired refusal; retain existing typed tests."
+  ],
+  "design_decision": "A deliberately canonical offline fixture, not a product endpoint. Use / and the existing original canonical thermion.local authority solely as fixture identifiers. Strict field ordering/case and refusal of all other headers are intentional; no claim of normal browser compatibility. Module dependency edges and existing typed planner ABI unchanged. Same-agent review, original implementation from project contracts only.",
+  "tests": "Automatically triggered exact native ON/OFF, SDK Linux and ESP32-C3 target link. Verify static gzip/raw/header content identity (web_response.hpp source hash intentionally changes), same SDK/config/dependency lineage and new code/resource evidence. No duplicate dispatch.",
+  "limitations": [
+    "Candidate only. Resource growth, if any, needs explicit review against functional integration benefit. No transport execution, external browser interoperability, runtime hardware measurement, physical/product/independent/release acceptance."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false
+}
