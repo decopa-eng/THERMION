@@ -44,6 +44,29 @@ namespace {
                 sample.minimum_free_bytes,
                 static_cast<unsigned long long>(sample.ended_us-sample.began_us));
 }
+// Keep the original checked presentation sink common to boot and the
+// long-lived owner loop. It contains no network transport or device data.
+using namespace thm::qualification;
+using SelectedOwnerLoop=SdkNetworkOwnerLoop<SelectedRuntimeRoot>;
+[[nodiscard]] bool present_selected(SelectedRuntimeRoot const& root,char const* report) noexcept {
+    const auto bytes=selected_web_preview_size(root);
+    if(!bytes)return false;
+    return std::puts(report)>=0&&
+        std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0;
+}
+// Keep the one-time startup event temporaries out of the persistent
+// app_main frame. The same serialized root, task and loop survive boot;
+// no extra task, notification slot, cached event or restart is introduced.
+[[nodiscard,gnu::noinline]] SelectedBootStatus boot_selected(SelectedRuntimeRoot& root,
+    SelectedOwnerLoop& loop,TaskHandle_t task) noexcept {
+    return selected_runtime_boot(root,[task](std::uint32_t bits) noexcept {
+        if(bits==owner_stop_bit)return signal_owner_stop(task);
+        if(bits==owner_display_bit)return signal_owner_display(task);
+        if(bits==owner_input_loss_bit)return signal_owner_input_loss(task);
+        return false;
+    },[&loop]() noexcept {return loop.try_advance();},
+        [&root](char const* report) noexcept {return present_selected(root,report);});
+}
 }
 // Separate, explicitly selected non-actuating image. No fixture main,
 // GPIO, station initialization, NVS initialization, key or OTA mutation.
@@ -55,20 +78,10 @@ extern "C" void app_main(){
     // Boot-lifetime storage instead of putting the full root on the task stack.
     static SelectedRuntimeRoot root;
     const auto task=xTaskGetCurrentTaskHandle();
-    SdkNetworkOwnerLoop loop(root,task,1000,5000);
+    SelectedOwnerLoop loop(root,task,1000,5000);
     auto refuse=[&]() noexcept {root.close();std::puts("THERMION_SELECTED_RUNTIME REFUSED");};
-    auto present=[&](char const* report) noexcept {
-        const auto bytes=selected_web_preview_size(root);
-        if(!bytes)return false;
-        return std::puts(report)>=0&&
-            std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0;
-    };
-    const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
-        if(bits==owner_stop_bit)return signal_owner_stop(task);
-        if(bits==owner_display_bit)return signal_owner_display(task);
-        if(bits==owner_input_loss_bit)return signal_owner_input_loss(task);
-        return false;
-    },[&]() noexcept {return loop.try_advance();},present);
+    auto present=[&](char const* report) noexcept {return present_selected(root,report);};
+    const auto boot=boot_selected(root,loop,task);
     if(boot!=SelectedBootStatus::ready){
         // The shared startup sequence has already retired the root.
         std::printf("THERMION_SELECTED_RUNTIME REFUSED boot=%u\n",static_cast<unsigned>(boot));
