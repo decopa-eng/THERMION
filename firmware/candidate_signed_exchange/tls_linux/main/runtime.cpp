@@ -32,6 +32,11 @@ struct RootNetwork {
     std::optional<WifiTrialEvidence> evidence{};
     NetworkIdentity id{1,1};
     bool available{true};
+    // Fault injection only: simulate a conflicting authority completion at
+    // the first borrowed network read after authenticated transport take.
+    // A real provider must not consume the root's completion transition.
+    NvsPrinterTrustAuthority* completion_conflict{};
+    bool conflict_observed{};
     CandidateWifiSetup ports() noexcept {
         return {{this,
             [](void* p) noexcept -> std::optional<WifiProfileRecord>{return static_cast<RootNetwork*>(p)->record;},
@@ -55,6 +60,9 @@ struct RootNetwork {
             {this,[](void* p,std::optional<NetworkTick> now) noexcept -> std::optional<NetworkStatus>{
                 auto& f=*static_cast<RootNetwork*>(p);
                 if(!now||!f.available)return {};
+                if(f.completion_conflict&&f.completion_conflict->complete_run()){
+                    f.conflict_observed=true;f.completion_conflict=nullptr;
+                }
                 return NetworkStatus{LinkPhase::addressed,f.id,*now,*now};
             }},10000000};
     }
@@ -722,6 +730,40 @@ extern "C" void app_main(){
             auto grant=trust.port();
             const LanTlsAdmission request{endpoint,root_token,selected,"thermion.test",digest,*d};
             if(grant.claim(grant.context,request,*n))fail("delivered grant replay");
+            // Two additional authenticated synthetic responses exercise
+            // both normal termination branches: exhausted count and a next
+            // interval that cannot fit before the absolute run deadline.
+            for(unsigned count:{1U,2U}){
+                RootNetwork conflict_network;
+                auto conflict_ports=conflict_network.ports();
+                NvsPrinterTrustAuthority conflict_authority(17,anchor.port());
+                conflict_ports.printer_tls_trust=conflict_authority.port();
+                CandidateApplication conflicted({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},
+                                                10000000,1,{}, {},conflict_ports);
+                if(conflicted.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
+                   conflicted.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
+                   !conflicted.select_printer(conflict_ports.network,cfg)||
+                   !conflicted.start_periodic_printer(conflict_authority,endpoint,"thermion.test",{ca.data(),size},
+                                                      wall,root_token,60000000,5000000,count,true)||
+                   conflicted.poll_periodic_printer()!=R::pending)
+                    fail("periodic completion conflict fixture");
+                conflict_network.completion_conflict=&conflict_authority;
+                auto result=R::pending;
+                for(unsigned i=0;i<2000&&result==R::pending;++i){
+                    result=conflicted.poll_periodic_printer();
+                    if(result==R::pending){timespec pause{0,1000000};(void)nanosleep(&pause,nullptr);}
+                }
+                auto next=root_token;++next.session;
+                if(!conflict_network.conflict_observed||result!=R::refused||
+                   conflicted.next_printer_poll_tick()||conflicted.poll_periodic_printer()!=R::refused||
+                   conflicted.printer_view().network||
+                   conflicted.wifi_connection_state()!=WifiConnectionState::admitted||
+                   conflicted.start_periodic_printer(conflict_authority,endpoint,"thermion.test",{ca.data(),size},
+                                                     wall,next,750000,5000000,1,true)||
+                   conflict_authority.restart(next,2000000,true))
+                    fail("periodic completion conflict not refused and retired");
+            }
+            std::printf("THERMION_TLS_PERIODIC_COMPLETION_REFUSAL 2/2 PASS\n");
             disable_nvs(anchor,profile);
             if(nvs_flash_deinit_partition("thm_local")!=ESP_OK)fail("SDK NVS cleanup");
             std::printf("THERMION_TLS_NVS_ROOT_ADVISORY PASS\n");

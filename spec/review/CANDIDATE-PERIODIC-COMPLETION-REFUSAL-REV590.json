@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "revision": 590,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-15",
+    "WF-10",
+    "WF-11",
+    "WF-12"
+  ],
+  "input_commit": "22d5af53eedfc8e52bfba61b025f638386b6b61f",
+  "input_tree": "0b5eb0b7ccb19b48f3ddbe000ea4c232faab1bd4",
+  "base_main_at_start": "4e2be9c5fdfc0e8750276a29746fad50d5b371b2",
+  "branch": "integration/rev589-passive-owner-wake",
+  "pr": 3,
+  "previous_verified": "spec/review/CANDIDATE-PASSIVE-OWNER-WAKE-REV589-VERIFIED.json",
+  "previous_verified_commit": "406c8bd47b6ef8df702a3476385f418d954fdb3a",
+  "scope": "PERIODIC_PRINTER_FINAL_COMPLETION_DISPOSITION_SYNTHETIC_SDK_ONLY",
+  "defect": "Both delivered termination branches returned delivered unconditionally after retirement even if the authority rejected complete_run and the schedule became retired with advisory cleared. Waiting branch already checked completion state.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/candidate_application.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "tests_planned": [
+    "SDK Linux existing moon case: inject competing completion on first borrowed network read after authenticated take, once for exhausted count and once for next due beyond deadline; require refused, no next tick/advisory or restart, healthy Wi-Fi identity retained; exact 5 server responses and required 2/2 marker.",
+    "Existing native sanitizer ON/OFF, simulated update, stack parser, selected and isolated target link, record checks via CI."
+  ],
+  "test_scope": "Test fixture deliberately consumes the completion transition to exercise defensive failure. No real peer, credentials, production callback behavior change or unsupported reentry claim.",
+  "baseline": {
+    "native_checks_per_profile": 4635,
+    "sdk_linux_cases": 9,
+    "selected_image_bytes": 662400,
+    "selected_image_sha256": "70762325ad3ae7c3612a3c433fa2e1c20e15838cb275e6eb98134213454b2c1f"
+  },
+  "self_review": "Original code with repository source exposure; no reference firmware adaptation. Technical self-review, not independence.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

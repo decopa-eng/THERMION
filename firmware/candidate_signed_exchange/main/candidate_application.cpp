@@ -354,10 +354,10 @@ void CandidateApplication::retire_printer_schedule(bool complete) noexcept {
         return;
     }
     if(run.authority)run.authority->revoke();
-    run={};run.state=S::retired;complete=false;
+    run={};run.state=S::retired;
     // A normally completed run leaves the last advisory subject to the
     // existing freshness/session limits. STOP and failure clear it.
-    if(!complete)printer_.close();
+    printer_.close();
 }
 bool CandidateApplication::start_periodic_printer(NvsPrinterTrustAuthority& authority,LanTlsEndpoint endpoint,
     std::string_view name,std::span<unsigned char const> ca,TlsWallTimePort wall,SessionToken token,
@@ -457,11 +457,13 @@ PeriodicPrinterProgress CandidateApplication::poll_periodic_printer() noexcept {
     // advance the operation watermark. Schedule from completion, not
     // historical due time; missed intervals never cause catch-up bursts.
     if(--run.remaining==0||run.token.operation==std::numeric_limits<std::uint64_t>::max()){
-        retire_printer_schedule(true);return P::delivered;
+        retire_printer_schedule(true);
+        return run.state==S::complete?P::delivered:P::refused;
     }
     const auto due=platform_deadline(fresh,run.interval);
     if(!due||*due>=run.deadline||run.deadline-*due<=1000000){
-        retire_printer_schedule(true);return P::delivered;
+        retire_printer_schedule(true);
+        return run.state==S::complete?P::delivered:P::refused;
     }
     ++run.token.operation;run.due=*due;run.state=S::waiting;
     return P::delivered;
