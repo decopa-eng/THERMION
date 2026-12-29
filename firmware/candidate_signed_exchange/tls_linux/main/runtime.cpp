@@ -16,6 +16,8 @@
 #include <ctime>
 #include <sodium.h>
 #include <arpa/inet.h>
+#include <fcntl.h>
+#include <unistd.h>
 namespace {
 using namespace thm::qualification;
 using namespace thm::candidate;
@@ -180,6 +182,40 @@ extern "C" void app_main(){
         };
         if(selected_runtime_handle_event(selected,prior_display,sink)!=SelectedOwnerDisposition::keep_running||reports!=1)
             fail("selected live presentation");
+        // Real Linux stdio failure, not a synthetic rejecting callback.
+        // Use a distinct inhibited root; the healthy selected root above
+        // remains live to witness a latched stream error after restoration.
+        static SelectedRuntimeRoot sink_fault;
+        NetworkOwnerLoop sink_loop(sink_fault,1000,5000);
+        if(sink_loop.local_stop()!=thm::LocalStopStatus::delivered_mock||
+           sink_loop.dispatch().state!=NetworkLoopState::serviced)
+            fail("selected sink fault setup");
+        const auto fault_display=sink_loop.dispatch_notifications(owner_display_bit);
+        if(!fault_display.display||!selected_runtime_event_ok(fault_display)||
+           !sink_fault.owner_available()||!sink_fault.inhibited()||std::fflush(stdout)!=0)
+            fail("selected sink fault valid presentation");
+        const int fd=::fileno(stdout);
+        const int saved=::dup(fd);
+        const int full=::open("/dev/full",O_WRONLY);
+        if(fd<0||saved<0||full<0||::dup2(full,fd)!=fd||::close(full)!=0)
+            fail("selected sink fault redirection");
+        unsigned failed_reports=0;
+        const auto rejected=selected_runtime_handle_event(sink_fault,fault_display,
+            [&](char const* report) noexcept {
+                ++failed_reports;return selected_runtime_publish(sink_fault,report);
+            });
+        const bool stream_failed=std::ferror(stdout)!=0;
+        // Restore the captured pipe before emitting any test evidence.
+        if(::dup2(saved,fd)!=fd||::close(saved)!=0)
+            fail("selected sink fault restoration");
+        const bool sticky_refused=!selected_runtime_publish(selected,selected_runtime_boot_report);
+        std::clearerr(stdout); // Test harness only; production does not recover.
+        if(rejected!=SelectedOwnerDisposition::refused||failed_reports!=1||!stream_failed||
+           !sticky_refused||sink_fault.owner_available()||!sink_fault.inhibited()||
+           sink_fault.poll_network_turn().wifi!=WifiConnectionState::closed||
+           selected_web_preview_size(sink_fault)||!selected.owner_available()||!selected.inhibited())
+            fail("selected real sink failure retirement");
+        std::puts("THERMION_SDK_SELECTED_PUBLICATION_FAILURE PASS");
         // Actual FreeRTOS task notifications in the SDK Linux profile;
         // still no hardware input or physical STOP claim.
         SelectedLocalInputStream input(1);

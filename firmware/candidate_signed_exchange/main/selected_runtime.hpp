@@ -82,15 +82,16 @@ public:
 }
 // Actual selected diagnostic sink shared by target and SDK Linux.
 // No network transport, physical display or delivery acknowledgement.
-// A buffered stream error must not masquerade as successful publication.
+// A buffered or previously latched stream error must not masquerade as
+// successful publication. Do not clear the stream's error indicator here.
 // Only used in the inhibited local owner, never a control deadline.
 [[nodiscard]] inline bool selected_runtime_publish(SelectedRuntimeRoot const& root,
     char const* report) noexcept {
     const auto bytes=selected_web_preview_size(root);
-    if(!bytes)return false;
+    if(!bytes||std::ferror(stdout))return false;
     return std::puts(report)>=0&&
         std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0&&
-        std::fflush(stdout)==0;
+        std::fflush(stdout)==0&&!std::ferror(stdout);
 }
 // Only trusted local task-context callers may submit these requests.
 // No raw network work bit, thermal intent or physical input admission.
