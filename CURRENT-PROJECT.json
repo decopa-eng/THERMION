@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev605 hosted native ON/OFF 4879/4879 per profile, both actual native signed request/response cutoff markers and existing runtime regressions. Verify actual SDK Linux TLS 9/9 and web 12/12, selected/isolated ESP32-C3 link and resource delta, plus record checks. Keep Rev604 verified until exact CI. Continue by reviewing actual local preview request admission / ownership integration without widening target lwIP or external transport authority; do not invent physical or hard SDK dispatch/cleanup latency evidence.",
+    "priority": "OWNER PAUSE AFTER REV605: no Rev606 work authorized in this session. On explicit resume, WF-12 / WF-15 / INT-344-B: inspect current selected Linux static preview trusted request admission/ownership; prove an actual bounded request intake defect or integration gap before implementing. Target web remains blocked on bounded lwIP TCPIP dispatch/cleanup and trusted TCP descriptor provenance. Preserve no external, physical, independent, product or release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev605 hosted native ON/OFF 4879/4879 per profile, both actual native signed request/response cutoff markers and existing runtime regressions. Verify actual SDK Linux TLS 9/9 and web 12/12, selected/isolated ESP32-C3 link and resource delta, plus record checks. Keep Rev604 verified until exact CI. Continue by reviewing actual local preview request admission / ownership integration without widening target lwIP or external transport authority; do not invent physical or hard SDK dispatch/cleanup latency evidence.",
+    "next": "OWNER PAUSE AFTER REV605: no Rev606 work authorized in this session. On explicit resume, WF-12 / WF-15 / INT-344-B: inspect current selected Linux static preview trusted request admission/ownership; prove an actual bounded request intake defect or integration gap before implementing. Target web remains blocked on bounded lwIP TCPIP dispatch/cleanup and trusted TCP descriptor provenance. Preserve no external, physical, independent, product or release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-29",
       "candidate_revision": 605,
       "candidate_receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605.json",
-      "latest_verified_revision": 604,
-      "latest_verified_commit": "86d3f6c65b13414d76a4d494ef02b8e6ddfe2a61",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604-VERIFIED.json",
+      "latest_verified_revision": 605,
+      "latest_verified_commit": "36cce93afac17daa80fed24d2359a07c22c57148",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10 / WF-11 / WF-15 / INT-344-B: verify exact Rev605 hosted native ON/OFF 4879/4879 per profile, both actual native signed request/response cutoff markers and existing runtime regressions. Verify actual SDK Linux TLS 9/9 and web 12/12, selected/isolated ESP32-C3 link and resource delta, plus record checks. Keep Rev604 verified until exact CI. Continue by reviewing actual local preview request admission / ownership integration without widening target lwIP or external transport authority; do not invent physical or hard SDK dispatch/cleanup latency evidence.",
+      "next_executable_action": "OWNER PAUSE AFTER REV605: no Rev606 work authorized in this session. On explicit resume, WF-12 / WF-15 / INT-344-B: inspect current selected Linux static preview trusted request admission/ownership; prove an actual bounded request intake defect or integration gap before implementing. Target web remains blocked on bounded lwIP TCPIP dispatch/cleanup and trusted TCP descriptor provenance. Preserve no external, physical, independent, product or release admission.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4875,
+        "native_checks_per_profile": 4879,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 604,
-        "sdk_linux_evidence_commit": "86d3f6c65b13414d76a4d494ef02b8e6ddfe2a61",
+        "sdk_linux_evidence_revision": 605,
+        "sdk_linux_evidence_commit": "36cce93afac17daa80fed24d2359a07c22c57148",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "36cce93afac17daa80fed24d2359a07c22c57148",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "1bf7ff07c8f8a7de48c1c164ea72792ba11fb9a8",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 604,
-        "receipt": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604-VERIFIED.json",
+        "revision": 605,
+        "receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 604,
-          "commit": "86d3f6c65b13414d76a4d494ef02b8e6ddfe2a61",
-          "receipt": "spec/review/CANDIDATE-SIGNED-SERVER-WIRE-CUTOFF-REV604-VERIFIED.json",
-          "image_bytes": 663728,
-          "image_sha256": "e97c0cf351238998d8278a7bb17ada8cf0c87712925e38d8e9035e7a662ef2e4",
-          "elf_bytes": 14010696,
-          "elf_sha256": "00491c835b2c504af9c53405366ff4f76cd4395f8027781a73694b2ca979f05f",
+          "revision": 605,
+          "commit": "36cce93afac17daa80fed24d2359a07c22c57148",
+          "receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605-VERIFIED.json",
+          "image_bytes": 663744,
+          "image_sha256": "570a51680a419ade4b092d7739cec41e35f39324b9c93103c30c9e16367481b8",
+          "elf_bytes": 14011624,
+          "elf_sha256": "bf26e054c9c3d7239940783346557ef2c7921acf243d4df65cb0386c92110ef4",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,19 +85510,19 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 663728,
+            "image_bytes": 663744,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 384848,
+            "remaining_app_bytes": 384832,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16344,
+            "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "c2eb6bfb4e8559ed85fb51ff2db9ad0b7a441dde5ca8196b954d29b041a44c37"
+            "sha256": "ea87d75d22c92ceb377867c87cd2470e474c52acb7dc652e22329802ea44afb2"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85848,9 +85848,9 @@
         "late_wire_bytes": 0
       },
       "signed_client_wire_cutoff": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 605,
-        "receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605.json",
+        "receipt": "spec/review/CANDIDATE-SIGNED-CLIENT-WIRE-CUTOFF-REV605-VERIFIED.json",
         "scope": "PLATFORM_MONOTONIC_SIGNED_LOCAL_CLIENT_PRE_SEND_DEADLINE",
         "local_old": "3/4",
         "local_fixed": "4/4",
@@ -85858,7 +85858,16 @@
         "old_late_wire_bytes": 219,
         "fixed_late_wire_bytes": 0,
         "expected_native_new_checks_per_profile": 4,
-        "physical_operation_authorized": false
+        "physical_operation_authorized": false,
+        "tested_commit": "36cce93afac17daa80fed24d2359a07c22c57148",
+        "hosted_native_on_off": "4879/4879 each",
+        "native_new_checks_per_profile": 4,
+        "late_wire_bytes": 0
+      },
+      "owner_pause_after_rev605": {
+        "status": "PAUSED_BY_OWNER",
+        "scope": "No subsequent revision work until owner resumes",
+        "resume_action": "OWNER PAUSE AFTER REV605: no Rev606 work authorized in this session. On explicit resume, WF-12 / WF-15 / INT-344-B: inspect current selected Linux static preview trusted request admission/ownership; prove an actual bounded request intake defect or integration gap before implementing. Target web remains blocked on bounded lwIP TCPIP dispatch/cleanup and trusted TCP descriptor provenance. Preserve no external, physical, independent, product or release admission."
       }
     },
     "historical_integration_through_rev360": {
