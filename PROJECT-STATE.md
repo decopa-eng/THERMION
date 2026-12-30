@@ -1,5 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
+Rev643 corrective source: original candidate 2c49bcbdc64c43edc87885eef8877da522cb1a2f did not trigger the required SDK Linux workflow because shared worker inputs were absent from push/PR paths. No promotion; repair SDK shared dependencies and native web wire/transfer paths, then rerun exact matrix.
+
+
 Rev643 candidate (2026-12-30 UTC, same-agent technical review): [Receipt](spec/review/CANDIDATE-SDK-WEB-WORKER-STATIC-STORAGE-REV643.json), based on live verified main 7feaa7812e26a0b1ec3af0b09879fc8487685585. Rev642 worker target task still performs dynamic task allocation at startup; no exact persistent stack/TCB reservation evidence. Replace ESP32-C3 worker creation with one-shot boot-lifetime static task stack (existing provisional 4096 byte reservation) and TCB, retaining Linux host dynamic fixture contract. Object audit must find only static task creation, exact stack/TCB/domain symbol sizes and no dynamic task creation; selected ELF must not retain worker reservation or registration. No owner handle, join, delete, or reuse. WF-12 / WF-15 / INT-344-B: verify Rev643 target static worker storage, then Rev644 resource and launch admission; continue to Rev645 per owner.
 
 

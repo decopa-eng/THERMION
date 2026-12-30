@@ -86821,7 +86821,16 @@
         "expected_sdk_loopback_checks": 80,
         "expected_sdk_worker_task_checks": 12,
         "physical_operation_authorized": false,
-        "external_network_admitted": false
+        "external_network_admitted": false,
+        "incomplete_attempt": {
+          "source_commit": "2c49bcbdc64c43edc87885eef8877da522cb1a2f",
+          "source_tree": "44a051e1467a9b1be767741ef3d2139c3db22404",
+          "disposition": "NOT_PROMOTED_INCOMPLETE_CI_TRIGGER_COVERAGE",
+          "observed_workflows": 5,
+          "sdk_linux_run_missing": true,
+          "target_workflow_run": 52836634511,
+          "reason": "SDK Linux path filter omitted shared worker files; trigger corrected, exact six-workflow source qualification mandatory."
+        }
       }
     },
     "historical_integration_through_rev360": {

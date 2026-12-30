@@ -28,11 +28,13 @@
   "previous_verified_commit": "db5c9a3495d45c16fc565274012cbbd741450746",
   "owner_instruction": "Owner explicitly assigned uninterrupted Rev643 through Rev645 after verified Rev642; stop only at Rev645.",
   "defect": "Rev642 worker target task still performs dynamic task allocation at startup; no exact persistent stack/TCB reservation evidence.",
-  "design": "Replace ESP32-C3 worker creation with one-shot boot-lifetime static task stack (existing provisional 4096 byte reservation) and TCB, retaining Linux host dynamic fixture contract. Object audit must find only static task creation, exact stack/TCB/domain symbol sizes and no dynamic task creation; selected ELF must not retain worker reservation or registration. No owner handle, join, delete, or reuse.",
+  "design": "Replace ESP32-C3 worker creation with one-shot boot-lifetime static task stack (existing provisional 4096 byte reservation) and TCB, retaining Linux host dynamic fixture contract. Object audit must find only static task creation, exact stack/TCB/domain symbol sizes and no dynamic task creation; selected ELF must not retain worker reservation or registration. No owner handle, join, delete, or reuse. Repair the exact SDK trigger dependencies for shared worker, owner and preview files and native wire/transfer input filters.",
   "changes": [
     "firmware/candidate_signed_exchange/audit_link.py",
     "firmware/candidate_signed_exchange/audit_selected_runtime.py",
-    "firmware/candidate_signed_exchange/main/sdk_web_worker_task.cpp"
+    "firmware/candidate_signed_exchange/main/sdk_web_worker_task.cpp",
+    ".github/workflows/software-sdk-tls-runtime.yml",
+    ".github/workflows/software-signed-exchange.yml"
   ],
   "tests_planned": [
     "Existing native 5258 each; actual Linux SDK TLS 9/9, web 80/80, TCP worker 22/22, task 12/12, async preview 17/17, owner STOP 8/8.",
@@ -117,5 +119,16 @@
       }
     ],
     "exact_checkout_verified": true
-  }
+  },
+  "incomplete_attempts": [
+    {
+      "source_commit": "2c49bcbdc64c43edc87885eef8877da522cb1a2f",
+      "source_tree": "44a051e1467a9b1be767741ef3d2139c3db22404",
+      "disposition": "NOT_PROMOTED_INCOMPLETE_CI_TRIGGER_COVERAGE",
+      "observed_workflows": 5,
+      "sdk_linux_run_missing": true,
+      "target_workflow_run": 52836634511,
+      "reason": "SDK Linux path filter omitted shared worker files; trigger corrected, exact six-workflow source qualification mandatory."
+    }
+  ]
 }
