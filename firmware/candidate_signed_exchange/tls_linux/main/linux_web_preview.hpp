@@ -93,11 +93,6 @@ class LinuxWebPreview final {
     static WebRawWrite send(void*,WebTransferScope,std::span<std::byte const>) noexcept;
     static WebProviderRelease close(void*,WebTransferScope,WebClose) noexcept;
 public:
-    // Preclassified response fixture: same accepted TCP witness, scope and
-    // original acceptance budget as canonical intake. No raw descriptor
-    // or caller-chosen scope can enter this owner.
-    LinuxWebPreview(LinuxPreviewAccepted&&,WebTransferBudget,
-        WebPreviewPlan const&,LinuxPreviewAdmission) noexcept;
     // Serialized local qualification only: consume exactly one canonical
     // EOF-framed request from the transferred TCP owner. The peer must
     // half-close its write side; this is not a general browser listener.
@@ -109,6 +104,8 @@ public:
     LinuxWebPreview(LinuxWebPreview&&)=delete;
     LinuxWebPreview& operator=(LinuxWebPreview&&)=delete;
     [[nodiscard]] bool ready() const noexcept{return fd_>=0&&(intake_||transport_.has_value());}
+    // Read-only phase observation; a response is never bound before EOF intake.
+    [[nodiscard]] bool intake_pending() const noexcept{return ready()&&intake_;}
     [[nodiscard]] WebStep step(WebTransferScope) noexcept;
     void cancel(WebTransferScope) noexcept;
     [[nodiscard]] WebLifecycleEnd end() const noexcept {

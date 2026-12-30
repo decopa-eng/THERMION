@@ -161,12 +161,6 @@ void LinuxWebPreview::retire(WebLifecycleEnd end) noexcept {
         WebCleanup::released:WebCleanup::failed;
 }
 LinuxWebPreview::LinuxWebPreview(LinuxPreviewAccepted&& accepted,WebTransferBudget budget,
-    WebPreviewPlan const& plan,LinuxPreviewAdmission admission) noexcept
-    :fd_(std::exchange(accepted.fd_,-1)),scope_(accepted.scope_),budget_(budget),admission_(admission) {
-    if(plan.status()==200&&initialize(accepted.accepted_at_,accepted.observed_at_))bind(plan);
-    else retire(WebLifecycleEnd::faulted);
-}
-LinuxWebPreview::LinuxWebPreview(LinuxPreviewAccepted&& accepted,WebTransferBudget budget,
     LinuxPreviewAdmission admission) noexcept
     :fd_(std::exchange(accepted.fd_,-1)),scope_(accepted.scope_),budget_(budget),admission_(admission) {
     if(initialize(accepted.accepted_at_,accepted.observed_at_)){intake_=true;unbound_end_=WebLifecycleEnd::none;

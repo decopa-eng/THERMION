@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "revision": 612,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "775ec55cf3d6a2e069aa26932fd90bc403bbbd7b",
+  "input_content_tree": "dcbb477d1e5b88657083ab5d6ed2f4edad959eec",
+  "branch": "integration/rev612-linux-web-canonical-only",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-ACCEPTED-PLAN-PROVENANCE-REV611-VERIFIED.json",
+  "previous_verified_commit": "ac73ac537e24c7d5e0e6e15f4aa68870f6e7a865",
+  "scope": "LINUX_WEB_CANONICAL_REQUEST_ONLY",
+  "owner_instruction": "Owner explicitly resumed after Rev610; complete Rev612 then stop; no subsequent revision work in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "34/34"
+  },
+  "defect": {
+    "old_path": "Rev611 preclassified fixture constructor can still send an admitted response on an actual accepted witness without receiving any peer request.",
+    "observed": "Actual Rev611 narrow real TCP witness with accepted scope and preclassified HEAD plan, no input bytes or EOF: request_bytes=0 eof_sent=0 wire_bytes=172 complete=1; exit 1"
+  },
+  "design": {
+    "ownership": "Remove preclassified constructor, including caller-supplied plan; only accepted witness constructor remains. Every real TCP GET/HEAD response must transition through bounded original canonical EOF intake and classification. Read-only intake_pending observation enables bounded host fixture stepping without sending; migrate transport/cutoff tests to actual canonical peer input and retain relative pre/post-send approval observations. No response on absent input or EOF without request; delayed trailing-byte and overflow refusal retained."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warnings -Werror; actual POSIX TCP and original web modules; narrow selected-root stand-in, not full SDK.",
+    "old_result": "request_bytes=0 eof_sent=0 wire_bytes=172 complete=1; exit 1",
+    "old_log_sha256": "11793d9623833c616d0106498615754fea6d7a3a799e76a75c9a8391f4e8203a",
+    "fixed_checks": "36/36",
+    "fixed_log_sha256": "7bd94694a62a83bac4accf42261a5d4e248f2bfcfcdee18bec7ce545dd631c4d",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 40,
+    "accepted_size_delta": 0,
+    "listener_size_bytes": 8,
+    "preclassified_constructor_absent": true,
+    "no_request_wire_bytes": 0,
+    "empty_eof_wire_bytes": 0,
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": 34
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 36/36, actual selected root/TLS 9/9",
+    "Native exact ON/OFF 4879/4879, target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION source/contracts; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical EOF half-close HTTP, not general browser. No external listener, target network or physical admission. No target runtime RAM/timing claimed.",
+    "Local selected-root stand-in; full exact CI pending."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev612 source CI, SDK Linux web 36/36, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. After verification record owner pause; no Rev613 or subsequent work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}
