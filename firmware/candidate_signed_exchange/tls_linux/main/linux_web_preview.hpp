@@ -1,5 +1,6 @@
 #pragma once
 #include "web_provider.hpp"
+#include "web_preview_request.hpp"
 #include "platform_clock.hpp"
 #include <array>
 #include <limits>
@@ -88,7 +89,7 @@ class LinuxWebPreview final {
     const LinuxPreviewAdmission admission_;
     candidate::NetworkTick start_{},last_{},progress_{};
     // One extra byte detects overflow without an unbounded read or peek.
-    static constexpr std::size_t request_limit=256;
+    static constexpr std::size_t request_limit=web_preview_request_limit;
     std::array<char,request_limit+1> request_{};
     std::size_t request_size_{};
     bool intake_{},admission_denied_{};

@@ -1,0 +1,102 @@
+#pragma once
+#include "web_async_preview.hpp"
+#include <string>
+#include <cstdlib>
+namespace thm::qualification {
+template<class Check> void async_preview_tests(Check check){
+    using S=AsyncPreviewState;using O=WebWorkerOutcome;using Op=WebWorkerOp;
+    WebWorkerChannel c;
+    AsyncWebPreview<WebWorkerChannel> p(c,10,1000,200,100);
+    WebWorkerCommand q{};
+    std::uint64_t now=10;
+    auto step=[&]{p.turn(now++,WebAdmission::admitted);};
+    auto claim=[&](Op op){step();const bool ok=c.claim(q);if(!ok||q.op!=op)std::abort();};
+    auto complete=[&](O result,std::size_t n=0,std::string_view payload={},std::uint64_t scope=0,std::uint16_t port=0){
+        WebWorkerResult r{q.ticket,scope?scope:q.scope,result,port,n,{}};
+        for(std::size_t i=0;i<payload.size();++i)r.bytes[i]=static_cast<std::uint8_t>(payload[i]);
+        if(!c.complete(r))std::abort();
+        step();
+    };
+    claim(Op::open);check(p.observe_boundary(now++,WebAdmission::admitted)&&p.pending(),"priority boundary has no command consumption");step();check(p.pending()&&p.port()==0,"async owner returns while open pending");
+    complete(O::accepted,0,{},0,1234);
+    check(p.state()==S::accepting&&p.port()==1234,"exact open grants private port");
+    claim(Op::accept);complete(O::would_block);check(p.state()==S::accepting,"accept backpressure");
+    claim(Op::accept);complete(O::accepted,0,{},5);check(p.state()==S::reading,"fresh scope accepted");
+    constexpr std::string_view req="GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n";
+    claim(Op::read);complete(O::accepted,req.size(),req);check(p.state()==S::reading,"complete header still requires EOF");
+    claim(Op::read);complete(O::would_block);check(p.state()==S::reading,"no premature HTTP response");
+    claim(Op::read);complete(O::eof);check(p.state()==S::headers,"EOF grants canonical plan");
+    std::string wire;
+    claim(Op::write);wire.append(reinterpret_cast<char*>(q.bytes.data()),7);complete(O::accepted,7);
+    claim(Op::write);check(std::string_view(reinterpret_cast<char*>(q.bytes.data()),q.size).starts_with("1 200"),"exact partial header suffix");
+    // Zero-progress retry must preserve the exact suffix.
+    auto before=q;complete(O::would_block);claim(Op::write);
+    check(q.size==before.size&&q.bytes==before.bytes,"known zero header progress retries same bytes");
+    wire.append(reinterpret_cast<char*>(q.bytes.data()),q.size);complete(O::accepted,q.size);
+    check(p.state()==S::body&&p.acknowledged()==0&&wire.starts_with("HTTP/1.1 200"),"full header before body");
+    std::string body;
+    while(p.state()==S::body){
+        claim(Op::write);auto n=std::min(q.size,std::size_t{127});
+        body.append(reinterpret_cast<char*>(q.bytes.data()),n);complete(O::accepted,n);
+    }
+    auto asset=web_asset_representation().body;
+    check(body.size()==asset.size()&&std::equal(asset.begin(),asset.end(),body.begin(),[](auto a,auto b){return a==static_cast<std::uint8_t>(b);}),"partial writes preserve immutable representation");
+    check(p.acknowledged()==asset.size()&&p.completed()==0,"bytes not release witness");
+    claim(Op::release);complete(O::released);check(p.completed()==1&&p.state()==S::accepting,"exact release counted once");
+    claim(Op::accept);complete(O::accepted,0,{},6);
+    constexpr std::string_view head="HEAD / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n";
+    claim(Op::read);complete(O::accepted,head.size(),head);claim(Op::read);complete(O::eof);
+    claim(Op::write);complete(O::accepted,q.size);
+    check(p.state()==S::releasing&&p.acknowledged()==0,"HEAD sends no body");
+    claim(Op::release);complete(O::released);check(p.completed()==2,"second distinct generation release");
+    claim(Op::accept);complete(O::accepted,0,{},7);
+    claim(Op::read);complete(O::accepted,req.size(),req);
+    claim(Op::read);complete(O::accepted,1,"!");
+    check(p.state()==S::releasing,"trailing byte rejected before response");
+    claim(Op::release);complete(O::released);check(p.completed()==2,"malformed scope not counted");
+    claim(Op::accept);p.turn(now++,WebAdmission::denied);
+    check(p.state()==S::stopped&&p.pending()&&c.stop_state()==WebWorkerStop::requested,"revocation while pending requests STOP without waiting");
+    complete(O::accepted,0,{},8);
+    check(p.state()==S::stopped&&!p.pending()&&p.port()==0&&p.completed()==2,"late accept never becomes active");
+    check(c.acknowledge_stop(true)&&p.cleanup()==WebWorkerStop::released,"resource release distinct from STOP");
+    for(unsigned mode=0;mode<3;++mode){
+        WebWorkerChannel channel;AsyncWebPreview<WebWorkerChannel> other(channel,10,100,9,4);
+        WebWorkerCommand cmd{};
+        const auto do_result=[&](std::uint64_t t,Op op,O outcome,std::uint64_t scope,std::uint16_t port,std::string_view body={}){
+            other.turn(t,WebAdmission::admitted);
+            if(!channel.claim(cmd)||cmd.op!=op)std::abort();
+            WebWorkerResult r{cmd.ticket,scope,outcome,port,body.size(),{}};
+            std::copy(body.begin(),body.end(),r.bytes.begin());
+            if(!channel.complete(r))std::abort();
+            other.turn(t+1,WebAdmission::admitted);
+        };
+        do_result(10,Op::open,O::accepted,0,1234);
+        do_result(12,Op::accept,O::accepted,1,0);
+        if(mode==0){
+            other.turn(16,WebAdmission::admitted); // original accept epoch + idle, not observation + idle
+            check(other.state()==S::stopped&&!other.pending(),"accepted peer cannot renew original idle epoch");
+        }else{
+            other.turn(14,WebAdmission::admitted);
+            if(!channel.claim(cmd)||cmd.op!=Op::read)std::abort();
+            WebWorkerResult r{cmd.ticket,1,O::accepted,0,req.size(),{}};
+            std::copy(req.begin(),req.end(),r.bytes.begin());if(!channel.complete(r))std::abort();
+            other.turn(15,WebAdmission::admitted);
+            if(mode==1)other.turn(16,WebAdmission::admitted);
+            else other.turn(15,WebAdmission::denied);
+            check(other.state()==S::stopped&&!other.pending()&&other.acknowledged()==0,"request bytes cannot refresh idle or override admission");
+        }
+    }
+    for(unsigned mode=0;mode<4;++mode){
+        WebWorkerChannel channel;AsyncWebPreview<WebWorkerChannel> other(channel,10,20,5,4);
+        other.turn(10,WebAdmission::admitted);WebWorkerCommand cmd{};
+        if(!channel.claim(cmd))std::abort();
+        WebWorkerResult result{cmd.ticket,0,O::accepted,1234,0,{}};
+        if(!channel.complete(result))std::abort();
+        std::optional<std::uint64_t> stamp=mode==0?std::nullopt:mode==1?std::optional<std::uint64_t>{9}:mode==2?std::optional<std::uint64_t>{30}:std::optional<std::uint64_t>{11};
+        other.turn(stamp,mode==3?WebAdmission::denied:WebAdmission::admitted);
+        check(other.state()==S::stopped&&other.port()==0&&channel.stop_state()==WebWorkerStop::requested,"missing reversed expired or revoked observation fails closed");
+        other.turn(12,WebAdmission::admitted);
+        check(!other.pending()&&other.state()==S::stopped,"diagnostic drain cannot restart");
+    }
+}
+}

@@ -8437,7 +8437,11 @@ void web_tcp_worker_cutoff_tests(){
     }
     std::printf("THERMION_WEB_TCP_WORKER_DEFERRED_SEND %s\n",failed==prior_failed?"2/2":"FAILED");
 }
+#include "web_async_preview_tests.hpp"
 int main(){
+const auto async_before=n,async_failed=failed;
+thm::qualification::async_preview_tests([](bool ok,char const* message){check(ok,message);});
+std::printf("THERMION_WEB_ASYNC_PREVIEW %u/%u\n",n-async_before-(failed-async_failed),n-async_before);
 web_worker_channel_tests([](bool ok,char const* message){check(ok,message);});
 const auto worker_before=n,worker_failed=failed;
 thm::qualification::web_worker_test::serial([](bool ok,char const* message){check(ok,message);});
