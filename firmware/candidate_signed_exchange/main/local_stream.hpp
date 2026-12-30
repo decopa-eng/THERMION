@@ -26,11 +26,14 @@ public:
 // local deadline. Only a confirmed connected descriptor can transfer out.
 enum class LoopbackConnectProgress : std::uint8_t { pending, connected, refused };
 class LoopbackConnector final {
+    friend class ChallengeTcp;
     OwnedStream stream_{};
     std::optional<candidate::NetworkTick> last_{};
     candidate::NetworkTick deadline_{};
     std::uint16_t port_{};
     bool started_{},connected_{},terminal_{};
+    // Revalidate the original cutoff without another readiness probe.
+    [[nodiscard]] bool observe(std::optional<candidate::NetworkTick>) noexcept;
 public:
     LoopbackConnector() noexcept=default;
     LoopbackConnector(LoopbackConnector const&)=delete;

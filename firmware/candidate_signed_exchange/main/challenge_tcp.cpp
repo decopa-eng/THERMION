@@ -82,6 +82,16 @@ ConnectedClientStart ChallengeTcp::start_connected_client(LoopbackConnector& con
     if(busy_||!client_||stream_.valid())return Start::refused;
     if(!clock(now)||deadline<=*now){connector.cancel();return Start::refused;}
     const auto progress=connector.step(now);
+    if(progress==LoopbackConnectProgress::refused){connector.cancel();return Start::refused;}
+    // A readiness probe can consume either original budget. Observe the
+    // same local epoch without polling again or reserving a request.
+    if(clock_mode_==ChallengeClock::platform){
+        const auto fresh=platform_monotonic_tick();
+        if(!now||!fresh||*fresh<*now){retired_=true;connector.cancel();return Start::refused;}
+        now=fresh;last_=fresh;
+        if(*fresh>=deadline){connector.cancel();return Start::refused;}
+        if(!connector.observe(fresh))return Start::refused;
+    }
     if(progress==LoopbackConnectProgress::pending)return Start::pending;
     if(progress!=LoopbackConnectProgress::connected){connector.cancel();return Start::refused;}
     auto incoming=connector.take(now);
@@ -116,9 +126,9 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     const auto capacity=client_?input_.size():challenged_request_size+1;
     auto n=recv(stream_.fd_,input_.data()+used_,capacity-used_,MSG_DONTWAIT);
     const auto error=errno;
-    // The client must not report pending, accept EOF or verify data
-    // after the receive boundary consumes the original local budget.
-    if(client_&&!refresh_tick(now))return {};
+    // Neither role may report pending or act on a receive result after
+    // the boundary consumes the original local budget. Preserve errno.
+    if(!refresh_tick(now))return {};
     if(n<0){
         if(error==EAGAIN||error==EWOULDBLOCK||error==EINTR)return {ChallengeTcpProgress::pending,{}};
         close_stream(now);return {ChallengeTcpProgress::io_failed,{}};
@@ -137,9 +147,6 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
         close_stream(now);
         return {claim?ChallengeTcpProgress::verified:ChallengeTcpProgress::refused,claim};
     }
-    // EOF is the dispatch boundary. A socket call can block longer than
-    // expected on the SDK, even with nonblocking buffer semantics.
-    if(!refresh_tick(now))return {};
     auto reply=server_->handle_wire(token_,data,true,now);
     if(!reply){close_stream(now);return {};}
     // A valid response may have been constructed using the original tick

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-10",
+    "WF-15"
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development. No reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 631,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "de25f1f5267c31a563133175c3aff2b5b728c06a",
+  "input_content_tree": "1b9d0741ce7ed81c2e20e648934d7e19d8e42ec3",
+  "branch": "integration/rev631-signed-transport-pending-cutoff",
+  "previous_verified": "spec/review/CANDIDATE-SIGNED-LISTENER-ADMISSION-CUTOFF-REV630-VERIFIED.json",
+  "previous_verified_commit": "83c789749a573fcb2375f36ea253f2afc81c5a40",
+  "owner_instruction": "Owner explicitly assigned Rev631 after Rev630 pause; stop at assigned revision.",
+  "defect": {
+    "source_review": "ChallengeTcp::step refreshed the platform tick after recv only on the client path, so server positive data and no-progress (EAGAIN/EWOULDBLOCK/EINTR) returned stale pending; start_connected_client returned pending after the connector readiness probe without checking either original deadline. Actual network result and elapsed local clock differential reproduced all four stale pending/retained descriptor cases.",
+    "negative_control": "Actual local Linux TCP sockets, real recv/poll results and CLOCK_MONOTONIC; native-only scoped GNU ld syscall wrapper delays return of the actual syscall result without faking readiness or errno. Four late cases failed; focused old 60/64 (new 20/24 plus unchanged composed 40/40)."
+  },
+  "design": "Refresh the existing platform clock immediately after recv for both roles, preserving errno and the original cutoff; remove the redundant server EOF refresh. After connector.step, re-observe the same monotonic epoch before pending/transfer and enforce both original operation and connector cutoff, with the private connector observation reusing its original validation without another readiness probe. Late results refuse and release exact private descriptors before signing, request reservation or dispatch; missing/regressed fresh time retires private transport. Preserve supplied-clock paths, shared credentials/network and existing issuer cleanup; no new persistent fields.",
+  "changes": [
+    ".github/workflows/software-signed-exchange.yml",
+    "firmware/candidate_signed_exchange/main/challenge_tcp.cpp",
+    "firmware/candidate_signed_exchange/main/local_stream.cpp",
+    "firmware/candidate_signed_exchange/main/local_stream.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.cpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.hpp"
+  ],
+  "tests_planned": [
+    "Actual Linux TCP positive/empty recv and saturated local connection queue poll pending; timely/late controls, both original deadline orderings, exact syscall result, elapsed clock, descriptor release and no authorization/dispatch or signing. Native-only link wrapping; no artificial return value.",
+    "Exact native ON/OFF 4944/4944 each (+24); simulation 68/68 and stack parser 8/8 retained; actual SDK Linux TLS 9/9 and web 80/80; selected and isolated target links and resource comparison; record consistency."
+  ],
+  "expected_markers": [
+    "THERMION_SERVER_RECV_PENDING_CUTOFF data=0 late=0 actual=1 expired=0 refused=0 released=0 shared=1",
+    "THERMION_SERVER_RECV_PENDING_CUTOFF data=0 late=1 actual=1 expired=1 refused=1 released=1 shared=1",
+    "THERMION_SERVER_RECV_PENDING_CUTOFF data=1 late=0 actual=1 expired=0 refused=0 released=0 shared=1",
+    "THERMION_SERVER_RECV_PENDING_CUTOFF data=1 late=1 actual=1 expired=1 refused=1 released=1 shared=1",
+    "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=0 late=0 actual=1 expired=0 refused=0 released=0 terminal=1",
+    "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=0 late=1 actual=1 expired=1 refused=1 released=1 terminal=1",
+    "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=1 late=0 actual=1 expired=0 refused=0 released=0 terminal=1",
+    "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=1 late=1 actual=1 expired=1 refused=1 released=1 terminal=1"
+  ],
+  "baseline": {
+    "verified_revision": 630,
+    "source_commit": "83c789749a573fcb2375f36ea253f2afc81c5a40",
+    "native_checks_per_profile": 4920,
+    "selected_image_bytes": 663920,
+    "selected_static_dram_bytes": 23756,
+    "sdk_linux_web_cases": "80/80"
+  },
+  "prior_main_ci": {
+    "head": "de25f1f5267c31a563133175c3aff2b5b728c06a",
+    "revision": 630,
+    "success": 6,
+    "total": 6,
+    "run_ids": [
+      52778252939,
+      52778252962,
+      52778252902,
+      52778252903,
+      52778252924,
+      52778252918
+    ],
+    "exact_runtime_and_build_checkout_verified": true,
+    "jobs": [
+      {
+        "id": 163360213648,
+        "name": "neutral-specification",
+        "conclusion": "success",
+        "run_id": 52778252939,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360214035,
+        "name": "docs-consistency",
+        "conclusion": "success",
+        "run_id": 52778252962,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360214083,
+        "name": "review-preparation",
+        "conclusion": "success",
+        "run_id": 52778252902,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360213684,
+        "name": "plan-consistency",
+        "conclusion": "success",
+        "run_id": 52778252903,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360213991,
+        "name": "linux-sdk",
+        "conclusion": "success",
+        "run_id": 52778252924,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360213867,
+        "name": "native (OFF)",
+        "conclusion": "success",
+        "run_id": 52778252918,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360214270,
+        "name": "native (ON)",
+        "conclusion": "success",
+        "run_id": 52778252918,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360214344,
+        "name": "isolated-link",
+        "conclusion": "success",
+        "run_id": 52778252918,
+        "exact_checkout": true
+      }
+    ]
+  },
+  "local_validation": {
+    "status": "PASS_FOCUSED_DIFFERENTIAL",
+    "compiler": "GCC 14.2.0 GNU C++23, existing warning/error flags; sanitizer OFF; function/data sections and GC for narrowed test main; Wno-unused-function for temporary fixture only",
+    "dependency": "Locally built static official libsodium 1.0.22-RELEASE (tag 77e1ce5d6dee871c49ef211222ba18ef0c486bda); not hosted pinned tarball",
+    "entry": "challenge_transport_pending_cutoff_tests + unchanged composed signed service completion test block (40 checks)",
+    "old_checks": "60/64",
+    "old_exit_code": 1,
+    "old_log_sha256": "44c349626ee395de758437d37aafb204e231541a9d625fde0382e52a249891ed",
+    "expected_failures": 4,
+    "fixed_checks": "64/64",
+    "fixed_exit_code": 0,
+    "fixed_log_sha256": "e227a44504a226bc7c26c33e4b9fed4f4bf3ca06f4786132de6baf49fb33e87b",
+    "new_checks_old": "20/24",
+    "new_checks_fixed": "24/24",
+    "composed_retained": "40/40",
+    "logs_archived": false,
+    "policy_identity": "THERMION_SIGNED_POLICY_IDENTICAL; THERMION_IMAGE_POLICY_IDENTICAL"
+  },
+  "limitations": [
+    "Native wrapper delays the return of genuine OS result to the serialized software owner; not a physical SDK timing measurement or a kernel latency measurement. No delayed connected result, send/close boundary or missing/regressed clock injection. No hard timing or whole call chain bound.",
+    "Bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance remain unresolved. No external network, physical, independent/product acceptance, flash or release."
+  ],
+  "next_executable_action": "WF-10 / WF-15 / INT-344-B: exact Rev631 scoped verification; native 4944/4944 each, eight actual transport pending cutoff markers, retained SDK Linux TLS 9/9 and web 80/80, selected/isolated ESP32-C3 link and consistency. Finish assigned Rev631 before further development; no external or target web admission."
+}

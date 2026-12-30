@@ -10,6 +10,7 @@
 #include "challenge_listener.hpp"
 #include "platform_entropy.hpp"
 #include "platform_clock.hpp"
+#include "native_socket_boundary.hpp"
 #include "station_network_events.hpp"
 #include "peer_provision.hpp"
 #include "host_checkpoint_file.hpp"
@@ -1776,6 +1777,98 @@ void challenge_client_connect_cutoff_tests(){
         check(terminal_ok,"timely signed exchange or late unreserved terminal refusal");
         std::printf("THERMION_CLIENT_CONNECT_CUTOFF late=%d started=%d expired=%d queued=%d unreserved=%d terminal_ok=%d\n",
                     late,started,gate.expired,queued,unreserved,terminal_ok);
+    }
+}
+// Native link-wrap keeps the real socket return (including errno), and
+// delays only its delivery to the owner. No fabricated readiness or clock.
+void challenge_transport_pending_cutoff_tests(){
+    using namespace thm::qualification;
+    using namespace thm::qualification::native_test;
+    using T=ChallengeTcpProgress;using C=ConnectedClientStart;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};constexpr SessionToken token{L::http,id,1,1};
+    const auto observed=[](SocketBoundaryProbe const& p){
+        return p.calls==1&&p.before&&p.after&&*p.before<p.deadline&&
+            *p.after>=*p.before&&(*p.after>=p.deadline)==p.late;
+    };
+    for(bool data:{false,true})for(bool late:{false,true}){
+        const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
+            expiry=platform_deadline(start,5000000);
+        if(!start||!deadline||!expiry)std::abort();
+        NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
+        ApiModeStatusOwner status(modes,5000000);
+        thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
+        if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+        struct Counter{ApiModeStatusOwner& status;unsigned calls{};} counted{status};
+        ApiStatusPort status_port{&counted,[](void* p,std::optional<NetworkTick> now) noexcept{
+            auto& x=*static_cast<Counter*>(p);++x.calls;return x.status.port().current(now);
+        }};
+        SignedReplyServer server(wifi.port(),store.port(),status_port,modes,5000000,server_seed);
+        ChallengeTcp tcp(server,ChallengeClock::platform);TcpPair pair;const int fd=pair.server;
+        if(!tcp.begin_server(pair.release(),token,*deadline,platform_monotonic_tick()))std::abort();
+        if(data&&!pair.send_request("G"))std::abort(); // actual positive non-EOF receipt
+        SocketBoundaryProbe probe{SocketBoundary::receive,fd,*deadline,late};
+        ChallengeTcpResult result;
+        const auto entry=platform_monotonic_tick();
+        if(!entry||*entry>=*deadline)std::abort();
+        {SocketBoundaryScope scope(probe);result=tcp.step(entry);}
+        const bool actual=data?probe.result==1:probe.result<0&&(probe.error==EAGAIN||probe.error==EWOULDBLOCK);
+        const bool released=closed_fd(fd);
+        check(observed(probe)&&actual,"actual server recv result and monotonic completion");
+        check(result.progress==(late?T::refused:T::pending)&&!result.claim&&released==late,
+              "server never publishes pending after receive cutoff");
+        tcp.cancel(platform_monotonic_tick());
+        const auto after=platform_monotonic_tick();
+        const bool retained=after&&addressed_identity(wifi.current(after),after)==id&&store.port().current().has_value()&&
+            server.public_key().has_value()&&counted.calls==0;
+        check(closed_fd(fd)&&pair.eof()&&retained,"server exact descriptor release without dispatch or shared retirement");
+        std::printf("THERMION_SERVER_RECV_PENDING_CUTOFF data=%d late=%d actual=%d expired=%d refused=%d released=%d shared=%d\n",
+            data,late,actual,probe.after&&*probe.after>=*deadline,result.progress==T::refused,released,retained);
+    }
+    for(bool connector_first:{false,true})for(bool late:{false,true}){
+        // Linux loopback listen(0) admits one completed connection; retain
+        // it without accept so the next actual nonblocking connect is pending.
+        const int lfd=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);OwnedStream listener(lfd);
+        sockaddr_in address{};address.sin_family=AF_INET;address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+        socklen_t length=sizeof(address);
+        if(lfd<0||bind(lfd,reinterpret_cast<sockaddr*>(&address),length)||
+           listen(lfd,0)||getsockname(lfd,reinterpret_cast<sockaddr*>(&address),&length))std::abort();
+        const int blocker_fd=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);OwnedStream blocker(blocker_fd);
+        if(blocker_fd<0||connect(blocker_fd,reinterpret_cast<sockaddr*>(&address),length))std::abort();
+        const auto start=platform_monotonic_tick(),shorter=platform_deadline(start,1000000),
+            longer=platform_deadline(start,2000000),expiry=platform_deadline(start,5000000);
+        if(!start||!shorter||!longer||!expiry)std::abort();
+        const auto connector_deadline=connector_first?*shorter:*longer;
+        const auto operation_deadline=connector_first?*longer:*shorter;
+        ApiCredentialOwner store;
+        if(!store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true))std::abort();
+        unsigned entropy_reads{};
+        ChallengeEntropyPort entropy{&entropy_reads,[](void* p,ChallengeEntropy& out) noexcept{
+            ++*static_cast<unsigned*>(p);out.fill(0x31);return true;
+        }};
+        ChallengeClient client(store.port(),pin,seed,entropy);ChallengeTcp tcp(client,ChallengeClock::platform);
+        LoopbackConnector connector;
+        if(!connector.begin(ntohs(address.sin_port),connector_deadline,platform_monotonic_tick()))std::abort();
+        SocketBoundaryProbe probe{SocketBoundary::connect_poll,-1,*shorter,late};
+        const auto entry=platform_monotonic_tick();
+        if(!entry||*entry>=*shorter)std::abort();
+        C result;
+        {SocketBoundaryScope scope(probe);result=tcp.start_connected_client(connector,
+            {token,ApiOperation::status,0,operation_deadline},operation_deadline,entry);}
+        const bool actual=probe.result==0&&probe.fd>=0;
+        const bool released=probe.fd>=0&&closed_fd(probe.fd);
+        check(observed(probe)&&actual,"real loopback connect poll pending at shorter cutoff");
+        check(result==(late?C::refused:C::pending)&&released==late&&entropy_reads==0&&
+              !client.awaiting(platform_monotonic_tick()),"connect pending cutoff releases without signing or reservation");
+        connector.cancel();
+        const bool terminal=probe.fd>=0&&closed_fd(probe.fd)&&
+            connector.step(platform_monotonic_tick())==LoopbackConnectProgress::refused&&
+            store.port().current().has_value()&&entropy_reads==0;
+        check(terminal,"exact connector release and terminal no retry");
+        std::printf("THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=%d late=%d actual=%d expired=%d refused=%d released=%d terminal=%d\n",
+            connector_first,late,actual,probe.after&&*probe.after>=*shorter,result==C::refused,released,terminal);
     }
 }
 // A successful borrowed credential read can outlive the original operation
@@ -7895,4 +7988,4 @@ int main(){
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
-peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_listener_admission_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_transport_pending_cutoff_tests();challenge_listener_admission_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

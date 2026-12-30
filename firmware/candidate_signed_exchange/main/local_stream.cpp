@@ -62,11 +62,14 @@ bool LoopbackConnector::begin(std::uint16_t port,NetworkTick deadline,
     if(errno==EINPROGRESS||errno==EWOULDBLOCK||errno==EALREADY)return true;
     cancel();return false;
 }
+bool LoopbackConnector::observe(std::optional<NetworkTick> now) noexcept {
+    if(!started_||terminal_||!stream_.valid())return false;
+    if(!now||!last_||*now<*last_||*now>=deadline_){cancel();return false;}
+    last_=now;return true;
+}
 LoopbackConnectProgress LoopbackConnector::step(std::optional<NetworkTick> now) noexcept {
     using Progress=LoopbackConnectProgress;
-    if(!started_||terminal_||!stream_.valid())return Progress::refused;
-    if(!now||!last_||*now<*last_||*now>=deadline_){cancel();return Progress::refused;}
-    last_=now;
+    if(!observe(now))return Progress::refused;
     if(connected_)return Progress::connected;
     pollfd descriptor{};
     descriptor.fd=stream_.fd_;descriptor.events=POLLOUT;

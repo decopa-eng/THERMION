@@ -1,0 +1,50 @@
+#include "native_socket_boundary.hpp"
+#include <cerrno>
+#include <chrono>
+#include <cstdlib>
+#include <poll.h>
+#include <sys/socket.h>
+#include <thread>
+namespace thm::qualification::native_test {
+namespace {
+thread_local SocketBoundaryProbe* active{};
+void complete(SocketBoundaryProbe& p,int fd,std::ptrdiff_t result,int error) noexcept {
+    ++p.calls;
+    if(p.calls!=1)return;
+    p.fd=fd;p.result=result;p.error=error;
+    p.before=platform_monotonic_tick();
+    // Preserve the actual OS result. Delay only its return to the serialized
+    // owner, modeling scheduling/SDK boundary latency with the real clock.
+    if(p.late&&p.before&&*p.before<p.deadline)
+        std::this_thread::sleep_for(std::chrono::microseconds(p.deadline-*p.before+10000));
+    p.after=platform_monotonic_tick();
+}
+}
+SocketBoundaryScope::SocketBoundaryScope(SocketBoundaryProbe& probe) noexcept {
+    if(active)std::abort();
+    active=&probe;
+}
+SocketBoundaryScope::~SocketBoundaryScope(){active=nullptr;}
+}
+extern "C" ssize_t __real_recv(int,void*,std::size_t,int);
+extern "C" int __real_poll(pollfd*,nfds_t,int);
+extern "C" ssize_t __wrap_recv(int fd,void* buffer,std::size_t size,int flags){
+    using namespace thm::qualification::native_test;
+    const auto result=__real_recv(fd,buffer,size,flags);
+    const int error=errno;
+    if(active&&active->boundary==SocketBoundary::receive&&active->fd==fd&&flags==MSG_DONTWAIT)
+        complete(*active,fd,result,error);
+    errno=error;
+    return result;
+}
+extern "C" int __wrap_poll(pollfd* fds,nfds_t count,int timeout){
+    using namespace thm::qualification::native_test;
+    const auto result=__real_poll(fds,count,timeout);
+    const int error=errno;
+    // One synchronous owner turn on this thread; no global delay or
+    // fabricated readiness. The connection is deliberately queue-blocked.
+    if(active&&active->boundary==SocketBoundary::connect_poll&&count==1&&fds&&timeout==0&&fds[0].events==POLLOUT)
+        complete(*active,fds[0].fd,result,error);
+    errno=error;
+    return result;
+}
