@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Rev634 verified (2026-12-30 UTC, same-agent technical review): [Exact receipt](spec/review/CANDIDATE-SIGNED-LISTENER-ACCEPT-CUTOFF-REV634-VERIFIED.json), source edadae6b74b6301577913540a565242b3bfe7f32, tree 5c80801c5b2c6f20490e3ad8f960524b30a5deff, 6/6 workflows, 8/8 jobs, native 5064/5064 per profile, 8 new real boundary markers; SDK Linux TLS 9/9 and web 80/80; ESP32-C3 isolated and selected links (not execution). Selected BIN 664304 -> 664384 bytes (delta 80), static DRAM 23756 -> 23756 bytes; remaining app 384192 bytes. Preserve actual errno, reject stale pending using the same original reservation cutoff; successful accepted peer burns exact operation then rechecks before another live callback or transport transfer. Late raw result rejects (listener survives while its lifetime is valid); reserved failure retires and drains queue. Fatal accept error always retires. Supplied clock fixtures unchanged. WF-10 / WF-15 / INT-344-B: Rev634 verified; next Rev635 prevent an expired listener lifetime being published or causing subsequent socket setup operations after an elapsed authority or socket boundary. Preserve all no-admission gates.
+
+
 Rev634 candidate (2026-12-30 UTC, same-agent technical review): [Receipt](spec/review/CANDIDATE-SIGNED-LISTENER-ACCEPT-CUTOFF-REV634.json), based on verified Rev633 main `7c59f1040c7e9515ea32b46acd4b59ec0af7e62f`. Guard real accept result against original platform cutoff; accepted late peer burns exact operation then closes without another authority read, empty late result never reports pending; reserved failures retire queue. Eight native actual-accept cases (+40/profile), exact CI pending. No new scope admission. Next: verify exact candidate and resource comparison.
 
 
