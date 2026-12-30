@@ -104,7 +104,10 @@ std::optional<candidate::NetworkTick> LinuxWebPreview::sample() noexcept {
     // Both clock samples surround the live admission callback. Never extend
     // the original lifetime or credit a positive write across a cutoff.
     const auto before=platform_monotonic_tick();
-    if(!within(before,last_)||!admission_.check(admission_.context))return {};
+    if(!within(before,last_))return {};
+    if(!admission_.check(admission_.context)){
+        admission_denied_=true;return {};
+    }
     const auto after=platform_monotonic_tick();
     if(!within(after,*before))return {};
     last_=*after;
@@ -303,8 +306,15 @@ LinuxPreviewServiceObservation LinuxPreviewService::finish_active() noexcept {
     return result;
 }
 LinuxPreviewServiceObservation LinuxPreviewService::finish_checked_active() noexcept {
+    const bool denied=active_->admission_denied_;
     auto result=finish_active();
-    if(result.cleanup!=WebCleanup::released){(void)retire(true);result.step=LinuxPreviewServiceStep::faulted;}
+    if(result.cleanup!=WebCleanup::released){
+        (void)retire(true);result.step=LinuxPreviewServiceStep::faulted;
+    }else if(denied){
+        // An inner admission call can revoke after the service's first
+        // check. Preserve the active receipt but retire the listener too.
+        result.step=retire(false).step;
+    }
     return result;
 }
 LinuxPreviewServiceObservation LinuxPreviewService::retire(bool fault) noexcept {
@@ -347,8 +357,9 @@ LinuxPreviewServiceObservation LinuxPreviewService::advance() noexcept {
     scope_=result.witness->scope();
     active_.emplace(std::move(*result.witness),budget_,admission_);
     if(!active_->ready()){
-        auto outcome=finish_active();
-        (void)retire(true);outcome.step=Step::faulted;
+        const bool denied=active_->admission_denied_;
+        auto outcome=finish_checked_active();
+        if(!denied){(void)retire(true);outcome.step=Step::faulted;}
         return outcome;
     }
     return {Step::accepted,scope_};

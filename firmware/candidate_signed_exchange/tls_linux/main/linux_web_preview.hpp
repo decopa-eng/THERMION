@@ -90,7 +90,7 @@ class LinuxWebPreview final {
     static constexpr std::size_t request_limit=256;
     std::array<char,request_limit+1> request_{};
     std::size_t request_size_{};
-    bool intake_{};
+    bool intake_{},admission_denied_{};
     WebLifecycleEnd unbound_end_{WebLifecycleEnd::faulted};
     WebCleanup unbound_cleanup_{WebCleanup::unbound};
     std::optional<WebPreviewProvider> provider_{};

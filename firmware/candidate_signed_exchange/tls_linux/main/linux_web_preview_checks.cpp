@@ -565,6 +565,29 @@ unsigned service_checks(SelectedRuntimeRoot& root,LinuxPreviewScopeAuthority& au
         std::fprintf(stderr,"THERMION_SDK_WEB_SERVICE_REVOKED active=%u listener_released=1\n",active?1U:0U);
         ++passed;
     }
+    // Revocation can occur after the outer service admission succeeds,
+    // during accepted handoff, pre-recv, or the post-recv observation.
+    // A later positive callback must not reopen the retired listener.
+    for(unsigned phase=0;phase<3;++phase){
+        Approval approval{&root};LinuxPreviewService service(authority,budget,approval.port());
+        LocalPeer peer;WebTransferScope scope{};
+        if(!service.open()||!connect_peer(peer.fd,service.port())||
+           (phase&&!service_accept(service,scope)))return refused(passed,__LINE__);
+        const auto before=authority.high_water();
+        approval.deny_at=approval.reads+(phase==2?3U:2U);
+        const auto stopped=service.advance();
+        const auto reads=approval.reads;
+        approval.allowed=true;approval.deny_at=0;
+        const auto& wire=read_wire(peer.fd);
+        if(stopped.step!=LinuxPreviewServiceStep::stopped||!stopped.scope.connection||
+           (phase&&stopped.scope!=scope)||stopped.cleanup!=WebCleanup::released||
+           service.open()||service.active()||service.listener_cleanup()!=WebCleanup::released||
+           reads==0||authority.high_water()!=before+(phase?0U:1U)||
+           !wire.eof||wire.size||service.advance().step!=LinuxPreviewServiceStep::stopped||
+           approval.reads!=reads)return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_INNER_DENIAL phase=%u stopped=1 released=1 bytes=0\n",phase);
+        ++passed;
+    }
     {
         Approval approval{&root,0,0,0,false};
         LinuxPreviewService denied(authority,budget,approval.port());
@@ -794,7 +817,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     if(intake!=26)return refused(passed,__LINE__);
     const auto services=service_checks(root,authority,header);
     passed+=services;
-    if(services!=6)return refused(passed,__LINE__);
+    if(services!=9)return refused(passed,__LINE__);
     {
         IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};const auto scope=pair.owner->scope();

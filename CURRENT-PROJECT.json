@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "OWNER PAUSE AFTER REV620: Rev620 fully verified within scoped software evidence; no Rev621 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+    "priority": "WF-12 / WF-15 / INT-344-B: exact Rev621 scoped verification in owner-authorized Rev621–624 sequence; SDK Linux web 66/66, TLS 9/9, native/target links and record consistency; no target web admission. Complete Rev624 then pause.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 620,
+    "revision": 621,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "OWNER PAUSE AFTER REV620: Rev620 fully verified within scoped software evidence; no Rev621 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+    "next": "WF-12 / WF-15 / INT-344-B: exact Rev621 scoped verification in owner-authorized Rev621–624 sequence; SDK Linux web 66/66, TLS 9/9, native/target links and record consistency; no target web admission. Complete Rev624 then pause.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
-      "candidate_revision": 620,
-      "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-READY-WAKE-HINT-REV620.json",
+      "candidate_revision": 621,
+      "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-INNER-ADMISSION-RETIREMENT-REV621.json",
       "latest_verified_revision": 620,
       "latest_verified_commit": "05f143677bab693ddfa43096d965ad7820b4a65c",
       "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-READY-WAKE-HINT-REV620-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "OWNER PAUSE AFTER REV620: Rev620 fully verified within scoped software evidence; no Rev621 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: exact Rev621 scoped verification in owner-authorized Rev621–624 sequence; SDK Linux web 66/66, TLS 9/9, native/target links and record consistency; no target web admission. Complete Rev624 then pause.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4879,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "05f143677bab693ddfa43096d965ad7820b4a65c",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,11 +85479,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "79fec7e931d764ce65767d74ecc86bc1b8307319",
+      "candidate_input_commit": "ab900465239562f75f4dd94a56b9fce887459d33",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 620,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-READY-WAKE-HINT-REV620-VERIFIED.json",
+        "status": "PENDING_EXACT_CI",
+        "revision": 621,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-INNER-ADMISSION-RETIREMENT-REV621.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -86237,9 +86237,20 @@
         "preclassified_constructor_absent": true
       },
       "owner_pause_after_rev620": {
-        "status": "PAUSED_BY_OWNER",
+        "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "scope": "Rev620 fully scoped verified; no Rev621 or subsequent development until explicit owner resume",
-        "resume_action": "OWNER PAUSE AFTER REV620: Rev620 fully verified within scoped software evidence; no Rev621 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission."
+        "resume_action": "OWNER PAUSE AFTER REV620: Rev620 fully verified within scoped software evidence; no Rev621 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+        "resumed_revision": 621,
+        "owner_limit_revision": 624
+      },
+      "linux_web_inner_admission_retirement": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 621,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-INNER-ADMISSION-RETIREMENT-REV621.json",
+        "scope": "LINUX_WEB_INNER_ADMISSION_RETIREMENT",
+        "expected_sdk_loopback_checks": 66,
+        "target_adapter_linked": false,
+        "target_network_admitted": false
       }
     },
     "historical_integration_through_rev360": {
