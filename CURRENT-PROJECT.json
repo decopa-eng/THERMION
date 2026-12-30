@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify Rev608 exact SDK Linux web 28/28, existing TLS 9/9, native ON/OFF 4879/4879, ESP32-C3 isolated/selected link and resource comparison, record checks. After exact verification, record owner pause; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+    "priority": "OWNER PAUSE AFTER REV608: Rev608 fully verified within scoped software evidence; no Rev609 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps, with target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify Rev608 exact SDK Linux web 28/28, existing TLS 9/9, native ON/OFF 4879/4879, ESP32-C3 isolated/selected link and resource comparison, record checks. After exact verification, record owner pause; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+    "next": "OWNER PAUSE AFTER REV608: Rev608 fully verified within scoped software evidence; no Rev609 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps, with target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 608,
       "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608.json",
-      "latest_verified_revision": 607,
-      "latest_verified_commit": "50960844100b2f00ca7375c7fba0aad4ca49ab04",
-      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPTED-PROVENANCE-REV607-VERIFIED.json",
+      "latest_verified_revision": 608,
+      "latest_verified_commit": "c612e5761f41b3c4bb5eb547538aec80a744bb1a",
+      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify Rev608 exact SDK Linux web 28/28, existing TLS 9/9, native ON/OFF 4879/4879, ESP32-C3 isolated/selected link and resource comparison, record checks. After exact verification, record owner pause; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+      "next_executable_action": "OWNER PAUSE AFTER REV608: Rev608 fully verified within scoped software evidence; no Rev609 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps, with target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4879,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 607,
-        "sdk_linux_evidence_commit": "50960844100b2f00ca7375c7fba0aad4ca49ab04",
+        "sdk_linux_evidence_revision": 608,
+        "sdk_linux_evidence_commit": "c612e5761f41b3c4bb5eb547538aec80a744bb1a",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPTED-PROVENANCE-REV607-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "c612e5761f41b3c4bb5eb547538aec80a744bb1a",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "1b559f5a7a1db9feab3c34260f336ec4aaf248aa",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 607,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPTED-PROVENANCE-REV607-VERIFIED.json",
+        "revision": 608,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 607,
-          "commit": "50960844100b2f00ca7375c7fba0aad4ca49ab04",
-          "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPTED-PROVENANCE-REV607-VERIFIED.json",
+          "revision": 608,
+          "commit": "c612e5761f41b3c4bb5eb547538aec80a744bb1a",
+          "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json",
           "image_bytes": 663744,
-          "image_sha256": "1a87ed64c33a1b9f1809bf6982f42f3fc1f54a0be998f7567008102646cff004",
+          "image_sha256": "861b2a364767acc5499fcf5865cd94f9aaf0888274435f6d090863f3bb188e88",
           "elf_bytes": 14011624,
-          "elf_sha256": "30191b86532e4a39916a91f16a90ed41ccdf39dc6d3482632dbc96ee10156b84",
+          "elf_sha256": "c550ac637a972b307d440c74b72afbfccede09886a6cfbfd8e69d5672cd5a0dd",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85522,7 +85522,7 @@
           "quarantine_manifest": {
             "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "91b1d0f427eade4ac6a519998f309407502c6e51df196e12b0861d7434576af1"
+            "sha256": "76cb65a689d39bda02df31e7a1472896a1e41072aca8e6f4660c1cf4ea1b69b7"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85904,16 +85904,32 @@
         "sdk_loopback_job_id": 163015496351
       },
       "linux_web_accept_deadline": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 608,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608.json",
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json",
         "scope": "LINUX_WEB_ACCEPT_TO_RESPONSE_MONOTONIC_BUDGET",
         "local_posix_checks": "28/28",
         "expected_sdk_loopback_checks": 28,
         "local_owner_size_bytes": 632,
         "local_accepted_size_bytes": 24,
         "target_adapter_linked": false,
-        "target_network_admitted": false
+        "target_network_admitted": false,
+        "tested_commit": "c612e5761f41b3c4bb5eb547538aec80a744bb1a",
+        "sdk_loopback_checks": "28/28",
+        "sdk_loopback_run_id": 52675916345,
+        "sdk_loopback_job_id": 163018062337,
+        "handoff_markers": [
+          "THERMION_SDK_WEB_ACCEPT_HANDOFF lifetime=1 wire_bytes=0 admission_reads=0 cleanup=2",
+          "THERMION_SDK_WEB_ACCEPT_HANDOFF lifetime=0 wire_bytes=0 admission_reads=0 cleanup=2"
+        ],
+        "late_lifetime_wire_bytes": 0,
+        "late_idle_wire_bytes": 0,
+        "late_admission_reads": 0
+      },
+      "owner_pause_after_rev608": {
+        "status": "PAUSED_BY_OWNER",
+        "scope": "Rev608 fully scoped verified; no Rev609 or subsequent development until explicit owner resume",
+        "resume_action": "OWNER PAUSE AFTER REV608: Rev608 fully verified within scoped software evidence; no Rev609 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps, with target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission."
       }
     },
     "historical_integration_through_rev360": {
