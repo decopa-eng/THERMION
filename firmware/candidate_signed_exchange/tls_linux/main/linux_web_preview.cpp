@@ -123,6 +123,29 @@ WebProviderRelease LinuxWebPreview::close(void* context,WebTransferScope scope,W
     return scope==self.scope_?self.release():WebProviderRelease::failed;
 }
 namespace {
+// Prefix viability for the same canonical grammar. An impossible prefix
+// cannot become valid at EOF, so release it immediately. A complete valid
+// prefix is NOT permission to bind a response: EOF and exact plan still
+// remain mandatory. One scan over at most request_limit bytes per read.
+bool request_prefix_valid(std::string_view wire) noexcept {
+    constexpr std::string_view get="GET / HTTP/1.1\r\nHost: thermion.local\r\n";
+    constexpr std::string_view head="HEAD / HTTP/1.1\r\nHost: thermion.local\r\n";
+    if(get.starts_with(wire)||head.starts_with(wire))return true;
+    if(wire.starts_with(get))wire.remove_prefix(get.size());
+    else if(wire.starts_with(head))wire.remove_prefix(head.size());
+    else return false;
+    constexpr std::string_view empty="\r\n";
+    constexpr std::string_view encoding="Accept-Encoding: ";
+    if(empty.starts_with(wire)||encoding.starts_with(wire))return true;
+    if(!wire.starts_with(encoding))return false;
+    wire.remove_prefix(encoding.size());
+    for(std::size_t n=0;n<wire.size();++n){
+        const auto ch=static_cast<unsigned char>(wire[n]);
+        if(ch=='\r')return std::string_view("\r\n\r\n").starts_with(wire.substr(n));
+        if(ch<0x20||ch>0x7e)return false;
+    }
+    return true;
+}
 // Strict qualification profile, not a general HTTP parser. The entire
 // EOF-framed envelope must match; no extra headers, body or pipelining.
 std::optional<WebPreviewPlan> request_plan(std::string_view wire) noexcept {
@@ -186,7 +209,8 @@ WebStep LinuxWebPreview::receive() noexcept {
     }
     if(got>0){
         request_size_+=static_cast<std::size_t>(got);
-        if(request_size_<=request_limit)return WebStep::progressed;
+        if(request_size_<=request_limit&&request_prefix_valid({request_.data(),request_size_}))
+            return WebStep::progressed;
         retire(WebLifecycleEnd::faulted);return WebStep::terminal;
     }
     const auto plan=request_plan({request_.data(),request_size_});

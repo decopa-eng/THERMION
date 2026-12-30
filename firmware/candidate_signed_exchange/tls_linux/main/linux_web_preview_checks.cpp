@@ -447,6 +447,41 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         if(wire.size||!wire.eof)return refused(passed,__LINE__);
         ++passed;
     }
+    // Invalid prefixes without EOF cannot occupy the only service slot
+    // until the request lifetime. Actual peer remains write-open.
+    for(std::string_view malformed:std::array<std::string_view,4>{
+        "POST ", "GET /wrong", "HEAD / HTTP/1.1\r\nHost: other", 
+        "HEAD / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\n"}){
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
+        if(!response.ready()||!write_request(pair.peer,malformed))return refused(passed,__LINE__);
+        for(unsigned n=0;n<64&&response.ready();++n){
+            const auto step=response.step(scope);
+            if(step==WebStep::blocked&&!wait_us(1000))return refused(passed,__LINE__);
+        }
+        const auto& wire=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::faulted||
+           wire.size||!wire.eof||response.acknowledged())return refused(passed,__LINE__);
+        ++passed;
+    }
+    // A one-byte-at-a-time valid canonical request, including CR/LF
+    // boundaries, remains viable and cannot emit a response before EOF.
+    {
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
+        for(char ch:head_wire){
+            if(!write_request(pair.peer,{&ch,1})||!progressed(response,scope)||
+               !response.intake_pending()||!no_bytes(pair.peer))return refused(passed,__LINE__);
+        }
+        if(::shutdown(pair.peer,SHUT_WR)!=0)return refused(passed,__LINE__);
+        finish_request(response,scope);const auto& wire=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::complete||
+           !wire.eof||wire.text()!=header)return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_PREFIX_REJECT invalid=4 fragmented=1 prior_eof_bytes=0\n");
+        ++passed;
+    }
     return passed;
 }
 
@@ -756,7 +791,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     }
     const auto intake=intake_checks(root,get,header,authority);
     passed+=intake;
-    if(intake!=21)return refused(passed,__LINE__);
+    if(intake!=26)return refused(passed,__LINE__);
     const auto services=service_checks(root,authority,header);
     passed+=services;
     if(services!=6)return refused(passed,__LINE__);

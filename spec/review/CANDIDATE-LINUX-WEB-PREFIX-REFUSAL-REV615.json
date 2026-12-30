@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "revision": 615,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "cbb2065b4d0e2f962dd91b66670f964d29e9cdfc",
+  "input_content_tree": "b5e0cbcb1ca9db55f795813024ebc2fa5b6e3192",
+  "branch": "integration/rev615-linux-web-prefix-refusal",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-SERIAL-SERVICE-OWNER-REV614-VERIFIED.json",
+  "previous_verified_commit": "59caadb2662ab9f9fe0ed0cf590a7c8530c2287f",
+  "scope": "LINUX_WEB_EARLY_IMPOSSIBLE_PREFIX_REFUSAL",
+  "owner_instruction": "Owner explicitly resumed after Rev612; complete Rev616 then stop; no subsequent revision work in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "43/43"
+  },
+  "defect": {
+    "old_path": "Rev614 bounded one-slot service waits until EOF or deadline to classify already impossible request prefixes; a malformed open peer holds the only active slot without any possible valid result.",
+    "observed": "Actual Rev614 narrow service with POST prefix and no EOF: progressed=1 active=1 peer_bytes_ready=0 no_eof_sent=1; exit 1."
+  },
+  "design": {
+    "ownership": "Bounded one-scan canonical prefix viability after each positive read; only viable incomplete or complete canonical prefix keeps intake alive. Impossible method, route, Host, control/line delimiter, extra/trailing bytes retire early. EOF and full existing classification remain mandatory; no change to successful wire or lifetime/idle origin."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warnings -Werror; actual POSIX TCP and original web modules; narrow selected-root stand-in, not full SDK.",
+    "old_result": "progressed=1 active=1 peer_bytes_ready=0 no_eof_sent=1; exit 1",
+    "old_log_sha256": "41fe285ab164a05f9718f4486c7b8de742876ddc342841afbf1bbf1ad1a1d992",
+    "fixed_checks": "48/48",
+    "fixed_log_sha256": "3e999e8e5cc53ce1daae20a6bd8af4dbee6e0d8d14723f0912e18452f663767f",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 40,
+    "accepted_size_delta": 0,
+    "listener_size_bytes": 8,
+    "service_size_bytes": 720,
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": "43/43"
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 48/48, actual selected root/TLS 9/9",
+    "Native exact ON/OFF 4879/4879, target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION source/contracts; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical EOF half-close HTTP, not general browser. No external listener, target network or physical admission. No target runtime RAM/timing claimed.",
+    "Local selected-root stand-in; full exact CI pending."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev615 source CI, SDK Linux web 48/48, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then integrate the service with selected SDK owner event priority and actual STOP/loss dispatch in Rev616. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}
