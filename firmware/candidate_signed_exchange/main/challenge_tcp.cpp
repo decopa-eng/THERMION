@@ -98,7 +98,11 @@ bool ChallengeTcp::begin_server(OwnedStream&& incoming,SessionToken token,Networ
     if(!clock(now)||deadline<=*now||token.lane!=TransportLane::http||
        !token.network.link||!token.network.address||!token.session||!token.operation)return false;
     if(!server_->tick(now)||!take(static_cast<OwnedStream&&>(incoming)))return false;
-    token_=token;deadline_=deadline;return true;
+    token_=token;deadline_=deadline;
+    // The live authority callback and descriptor handoff may have
+    // consumed the operation. Refuse and release before reporting an
+    // active server transport, without dispatching the request.
+    return refresh_tick(now);
 }
 ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     if(busy_)return {};

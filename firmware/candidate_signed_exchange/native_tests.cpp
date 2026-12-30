@@ -1444,6 +1444,85 @@ void challenge_client_reply_cutoff_tests(){
             phase,verified,refused,probe.expired,released);
     }
 }
+// The real authority callback can cross the accepted connection's
+// deadline before handing the descriptor to the platform server.
+void challenge_server_handoff_cutoff_tests(){
+    using namespace thm::qualification;
+    using T=ChallengeTcpProgress;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};
+    constexpr SessionToken t{L::http,id,1,1};
+    for(bool late:{false,true}){
+        const auto start=platform_monotonic_tick();
+        const auto deadline=platform_deadline(start,1000000);
+        const auto expiry=platform_deadline(start,5000000);
+        if(!start||!deadline||!expiry)std::abort();
+        NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
+        ApiModeStatusOwner status(modes,5000000);
+        thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
+        if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+        struct Gate {CredentialPort source;NetworkTick deadline;bool armed{},late,fired{},expired{},valid{};}
+            gate{store.port(),*deadline,false,late};
+        CredentialPort delayed{&gate,[](void const* opaque) noexcept -> std::optional<ApiCredential>{
+            auto& g=*const_cast<Gate*>(static_cast<Gate const*>(opaque));
+            if(g.armed&&!g.fired){
+                g.fired=true;
+                if(g.late){
+                    const auto before=platform_monotonic_tick();
+                    if(before&&*before<g.deadline)
+                        std::this_thread::sleep_for(std::chrono::microseconds(g.deadline-*before+10000));
+                }
+                const auto after=platform_monotonic_tick();g.expired=after&&*after>=g.deadline;
+                const auto current=g.source.current();g.valid=current.has_value();return current;
+            }
+            return g.source.current();
+        }};
+        ChallengeEntropy entropy{};entropy.fill(0x31);
+        ChallengeEntropyPort source{&entropy,[](void* p,ChallengeEntropy& out) noexcept{
+            out=*static_cast<ChallengeEntropy*>(p);return true;
+        }};
+        ChallengeClient client(store.port(),pin,seed,source);
+        SignedReplyServer server(wifi.port(),delayed,status.port(),modes,5000000,server_seed);
+        ChallengeTcp tcp(server,ChallengeClock::platform);
+        TcpPair pair;const int sf=pair.server;
+        auto now=platform_monotonic_tick();
+        if(!now||*now>=*deadline)std::abort();
+        auto request=client.begin({t,ApiOperation::status,0,*deadline},*deadline,now);
+        if(!request)std::abort();
+        gate.armed=true;
+        auto incoming=pair.release();
+        const bool accepted=tcp.begin_server(std::move(incoming),t,*deadline,now);
+        gate.armed=false;
+        const bool released=closed_fd(sf);
+        check(gate.fired&&gate.valid&&gate.expired==late,"server handoff authority valid at return");
+        check(accepted==!late&&!incoming.valid()&&released==late,
+              "expired server handoff refuses and releases before dispatch");
+        bool done{};
+        if(late){
+            done=pair.eof()&&tcp.step(platform_monotonic_tick()).progress==T::refused;
+        }else{
+            if(!pair.send_request({reinterpret_cast<char const*>(request->data()),request->size()})||
+               shutdown(pair.client,SHUT_WR)!=0)std::abort();
+            ChallengeTcpResult result{T::pending,{}};
+            for(unsigned n=0;n<200&&result.progress==T::pending;++n){
+                result=tcp.step(platform_monotonic_tick());
+                if(result.progress==T::pending)usleep(1000);
+            }
+            std::array<std::uint8_t,260> received{};std::size_t used{};bool eof{};
+            while(used<received.size()){
+                const auto n=recv(pair.client,received.data()+used,received.size()-used,0);
+                if(n<=0){eof=n==0;break;}used+=static_cast<std::size_t>(n);
+            }
+            const auto claim=client.finish(std::span(received).first(used),eof,platform_monotonic_tick());
+            done=result.progress==T::sent&&closed_fd(sf)&&claim&&claim->claim().claim==ClaimedReply::status;
+        }
+        check(done,"server handoff terminal disposition and timely signed reply");
+        std::printf("THERMION_SERVER_HANDOFF_CUTOFF late=%d accepted=%d expired=%d immediate_release=%d terminal_ok=%d\n",
+            late,accepted,gate.expired,released,done);
+    }
+}
 void challenge_server_cutoff_tests(){
     using namespace thm::qualification;
     using T=ChallengeTcpProgress;
@@ -7639,4 +7718,4 @@ int main(){
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
-peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
