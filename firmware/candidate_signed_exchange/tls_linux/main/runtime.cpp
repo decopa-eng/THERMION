@@ -233,6 +233,11 @@ extern "C" void app_main(){
         std::printf("THERMION_SDK_WEB_LAUNCH_CASE %s %u/4\n",mode,checks);
         std::fflush(stdout);std::exit(checks==4?0:1);
     }
+    if(mode&&std::strcmp(mode,"worker_deadline")==0){
+        const auto checks=sdk_web_worker_task_checks(false);
+        std::printf("THERMION_SDK_WEB_DEADLINE %u/14\n",checks);
+        std::fflush(stdout);std::exit(checks==14?0:1);
+    }
     if(mode&&std::strcmp(mode,"worker_task")==0){
         const auto checks=sdk_web_worker_task_checks();
         std::printf("THERMION_SDK_WEB_TASK %u/14\n",checks);
@@ -255,7 +260,7 @@ extern "C" void app_main(){
             ++worker_checks;if(!ok){++worker_failed;std::printf("THERMION_WEB_WORKER_FAILURE %s\n",label);}
         });
         std::printf("THERMION_SDK_WEB_TCP_WORKER %u/%u\n",worker_checks-worker_failed,worker_checks);
-        if(worker_checks!=22||worker_failed)fail("worker-owned SDK Linux TCP qualification");
+        if(worker_checks!=23||worker_failed)fail("worker-owned SDK Linux TCP qualification");
         unsigned checks=linux_web_preview_checks(root);
         if(checks!=63)fail("selected low-level loopback web preview");
         // Actual notification owner and web service share a serialized SDK

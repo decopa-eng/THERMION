@@ -33,7 +33,7 @@ extern "C" ssize_t __wrap_send(int fd,void const* data,std::size_t size,int flag
     errno=error;return result;
 }
 namespace thm::qualification {
-unsigned sdk_web_worker_task_checks(){
+unsigned sdk_web_worker_task_checks(bool owner_stop){
     using S=SdkWebWorkerState;using O=WebWorkerOutcome;
     unsigned checks=0;
     const auto check=[&](bool ok,char const* message){
@@ -73,19 +73,24 @@ unsigned sdk_web_worker_task_checks(){
     run(WebWorkerOp::accept);const auto scope=result.result.scope;
     check(result.result.outcome==O::accepted&&scope==1,"worker wake accepts trusted scope");
     gate.store(Gate::armed,std::memory_order_release);
-    const auto begin=now();const auto ticket=task.submit(WebWorkerOp::write,scope,begin,begin+3000000,witness.size(),witness);
+    const auto begin=now(),cutoff=begin+(owner_stop?3000000:1000000);
+    const auto ticket=task.submit(WebWorkerOp::write,scope,begin,cutoff,witness.size(),witness);
     if(!ticket)std::abort();
     wait([&]{return gate.load(std::memory_order_acquire)==Gate::returned;});
     check(actual_send==static_cast<ssize_t>(witness.size())&&task.state()==S::running,
           "real worker send returned but deliberately not published");
-    task.request_stop();
-    check(task.stop_state()==WebWorkerStop::requested&&!task.take(*ticket,now(),result)&&
+    if(owner_stop)task.request_stop();
+    check(task.stop_state()==(owner_stop?WebWorkerStop::requested:WebWorkerStop::running)&&
+          (owner_stop||now()<cutoff)&&!task.take(*ticket,now(),result)&&
           !task.submit(WebWorkerOp::open,0,now(),now()+3000000)&&!task.start(true,now()+3000000),
-          "STOP is nonjoining and domain quarantined while return is delayed");
+          "pending write prevents reuse; owner STOP optional before worker deadline");
     auto owner=xTaskGetCurrentTaskHandle();std::uint32_t bits{};
     check(owner&&xTaskNotify(owner,1,eSetBits)==pdPASS&&xTaskNotifyWait(0,UINT32_MAX,&bits,0)==pdTRUE&&bits==1&&
           gate.load(std::memory_order_acquire)==Gate::returned,
           "actual higher priority owner notification progressed during blocked worker");
+    if(!owner_stop)while(now()<cutoff)vTaskDelay(1);
+    // No owner STOP or take in the deadline case until terminal state is
+    // independently observed. Actual bytes may already have crossed wire.
     gate.store(Gate::resume,std::memory_order_release);
     wait([&]{return task.state()==S::released||task.state()==S::quarantined;});
     check(task.state()==S::released&&task.stop_state()==WebWorkerStop::released&&!task.retirement_stack_free_bytes(),
@@ -101,7 +106,8 @@ unsigned sdk_web_worker_task_checks(){
     (void)close(peer);
     check(!task.start(true,now()+3000000)&&!task.submit(WebWorkerOp::open,0,now(),now()+3000000)&&
           !task.take(*ticket,now(),result),"no restart or reuse after resource acknowledgement");
-    std::puts("THERMION_SDK_WEB_TASK_WITNESS priority=1 wake=1 pending_stop=1 owner_notification=1 diagnostic=1 wire=1 released=1 no_restart=1");
+    if(owner_stop)std::puts("THERMION_SDK_WEB_TASK_WITNESS priority=1 wake=1 pending_stop=1 owner_notification=1 diagnostic=1 wire=1 released=1 no_restart=1");
+    else std::puts("THERMION_SDK_WEB_DEADLINE_WITNESS actual_send=1 owner_stop=0 before_take_terminal=1 diagnostic_only=1 wire=1 released=1 no_restart=1");
     return checks;
 }
 unsigned sdk_web_worker_launch_checks(char const* mode){

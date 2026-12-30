@@ -98,13 +98,17 @@ bool WebWorkerChannel::take(std::uint64_t ticket,
         slot_.store(Slot::idle,std::memory_order_release);
         return true;
     }
-bool WebWorkerChannel::acknowledge_stop(bool released) noexcept {
-        if(stop_state()!=WebWorkerStop::requested)return false;
-        auto const slot=slot_.load(std::memory_order_acquire);
-        if(slot==Slot::queued||slot==Slot::working||slot==Slot::quarantined)return false;
-        stop_.store(released?WebWorkerStop::released:WebWorkerStop::uncertain,
+bool WebWorkerChannel::retire_worker(bool released) noexcept {
+        const auto slot=slot_.load(std::memory_order_acquire);
+        if(slot==Slot::queued||slot==Slot::working||slot==Slot::quarantined||
+           terminal_.load(std::memory_order_relaxed)!=WebWorkerStop::running)return false;
+        terminal_.store(released?WebWorkerStop::released:WebWorkerStop::uncertain,
             std::memory_order_release);
         return true;
+    }
+bool WebWorkerChannel::acknowledge_stop(bool released) noexcept {
+        if(stop_state()!=WebWorkerStop::requested)return false;
+        return retire_worker(released);
     }
 void WebWorkerChannel::request_stop() noexcept {
     if(stop_state()==WebWorkerStop::running)
@@ -112,6 +116,7 @@ void WebWorkerChannel::request_stop() noexcept {
 }
 WebWorkerStop WebWorkerChannel::stop_state() const noexcept {
     if(slot_.load(std::memory_order_acquire)==Slot::quarantined)return WebWorkerStop::uncertain;
-    return stop_.load(std::memory_order_acquire);
+    const auto terminal=terminal_.load(std::memory_order_acquire);
+    return terminal==WebWorkerStop::running?stop_.load(std::memory_order_acquire):terminal;
 }
 }

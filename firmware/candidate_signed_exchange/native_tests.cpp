@@ -8424,11 +8424,20 @@ void web_tcp_worker_cutoff_tests(){
         if(stopped)channel.request_stop();
         check(actual&&pending&&(!stopped||channel.stop_state()==WebWorkerStop::requested),
               "actual worker wire side effect while owner continues and STOP never waits");
+        bool autonomous=true;
+        if(!stopped){
+            const auto terminal_limit=now()+3000000;
+            while(channel.stop_state()==WebWorkerStop::running){
+                if(now()>=terminal_limit)::thm::qualification::test_diagnostic::abort_at();
+                std::this_thread::yield();
+            }
+            autonomous=channel.stop_state()==WebWorkerStop::released&&channel.completion_ready(*ticket);
+        }
         const auto observed=pending?wait(*ticket,start):early;
         const auto limit=now()+3000000;
         while(channel.stop_state()==WebWorkerStop::requested){if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();std::this_thread::yield();}
         delayed.join();
-        check(!observed.current&&observed.result.outcome==WebWorkerOutcome::accepted&&
+        check(autonomous&&!observed.current&&observed.result.outcome==WebWorkerOutcome::accepted&&
               observed.result.size==1&&probe.calls==1&&probe.result==1&&probe.after&&*probe.after>=cutoff,
               "worker-side post-send deadline refuses stale success while retaining accepted bytes");
         check(channel.stop_state()==WebWorkerStop::released&&eof(fd)&&

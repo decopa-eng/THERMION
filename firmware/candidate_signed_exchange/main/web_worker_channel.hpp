@@ -50,13 +50,19 @@ class WebWorkerChannel final {
 #endif
     static_assert(sizeof(Slot)==4&&sizeof(WebWorkerStop)==4);
     std::atomic<Slot> slot_{Slot::idle};
+    // Separate single-writer words: owner STOP can race a worker's
+    // autonomous terminal publication but cannot overwrite it.
     std::atomic<WebWorkerStop> stop_{WebWorkerStop::running};
+    std::atomic<WebWorkerStop> terminal_{WebWorkerStop::running};
     WebWorkerCommand command_{};
     WebWorkerResult result_{};
     std::uint64_t high_water_{};
     // Internal worker-only access. The command and result storage remain
     // exclusively claimed until complete() publishes done; no view escapes.
     [[nodiscard]] bool claim_slot() noexcept;
+    // Worker only, after actual retirement. An exact stale diagnostic
+    // remains available; no owner STOP or consumption is required.
+    [[nodiscard]] bool retire_worker(bool released) noexcept;
 public:
     explicit WebWorkerChannel(std::uint64_t high_water=0) noexcept:high_water_(high_water){}
     WebWorkerChannel(WebWorkerChannel const&)=delete;

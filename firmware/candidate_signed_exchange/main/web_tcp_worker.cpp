@@ -149,6 +149,12 @@ bool WebTcpWorker::turn() noexcept {
         // A rejected working publication has already quarantined its exact
         // command. Retire sockets, never report a released channel or retry.
         if(!channel_.complete(channel_.result_)){retire();return true;}
+        // Clock failure, uncertain I/O or a witnessed STOP already
+        // retired the resource domain inside execute(). Publish terminal
+        // cleanup without requiring an owner to consume the stale result.
+        // The retained result cannot be current: expiry/STOP cleared its
+        // worker_current bit, or the operation outcome is uncertain.
+        if(retired_)return channel_.retire_worker(release_known_);
     }
     // Classify one acquired STOP observation. If STOP arrives after a
     // running sample, return nonterminal and let the next turn retire.

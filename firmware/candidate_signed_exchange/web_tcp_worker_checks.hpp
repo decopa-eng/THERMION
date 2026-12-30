@@ -122,13 +122,18 @@ void serial(Check check){
     const auto start=now();auto id=late.submit(WebWorkerOp::open,0,start,start+1000);
     if(!id)::thm::qualification::test_diagnostic::abort_at();
     while(now()<start+1000)std::this_thread::yield();
-    (void)expired.turn();
+    const bool expiry_terminal=expired.turn();
+    check(expiry_terminal&&late.stop_state()==WebWorkerStop::released&&late.completion_ready(*id)&&
+          !late.submit(WebWorkerOp::open,0,now(),now()+3000000),
+          "expired worker retires before owner consumes or requests STOP");
     // Even a supplied owner sample that looks timely cannot promote an
     // independently late worker observation.
     WebWorkerObservation r{};
     check(late.take(*id,start,r)&&!r.current&&r.result.outcome==WebWorkerOutcome::refused&&r.result.port==0&&
-          late.stop_state()==WebWorkerStop::requested,"expired queued open refused by worker clock");
-    check(expired.turn()&&late.stop_state()==WebWorkerStop::released,"expired worker explicitly retires");
+          late.stop_state()==WebWorkerStop::released,"expired queued open refused by worker clock");
+    late.request_stop();
+    check(expired.turn()&&late.stop_state()==WebWorkerStop::released&&!late.completion_ready(*id)&&
+          !late.acknowledge_stop(false),"owner STOP cannot downgrade autonomous terminal release");
     WebWorkerChannel stopped;WebTcpWorker pending(stopped);
     const auto t=now();id=stopped.submit(WebWorkerOp::open,0,t,t+3000000);
     stopped.request_stop();

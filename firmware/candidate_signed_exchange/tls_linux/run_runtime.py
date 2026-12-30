@@ -146,7 +146,7 @@ def main():
     print(web.stdout,end="")
     print(web.stderr,end="",file=sys.stderr)
     if (web.returncode or "THERMION_SDK_WEB_LOOPBACK 80/80 PASS" not in web.stdout.splitlines()
-            or "THERMION_SDK_WEB_TCP_WORKER 22/22" not in web.stdout.splitlines()):
+            or "THERMION_SDK_WEB_TCP_WORKER 23/23" not in web.stdout.splitlines()):
         raise RuntimeError("selected loopback web preview failed")
     worker=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="worker_task"),
                           timeout=12,capture_output=True,text=True)
@@ -154,6 +154,12 @@ def main():
     print(worker.stderr,end="",file=sys.stderr)
     if worker.returncode or "THERMION_SDK_WEB_TASK 14/14" not in worker.stdout.splitlines():
         raise RuntimeError("actual isolated SDK worker task qualification failed")
+    worker_deadline=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="worker_deadline"),
+                                   timeout=12,capture_output=True,text=True)
+    print(worker_deadline.stdout,end="")
+    print(worker_deadline.stderr,end="",file=sys.stderr)
+    if worker_deadline.returncode or "THERMION_SDK_WEB_DEADLINE 14/14" not in worker_deadline.stdout.splitlines():
+        raise RuntimeError("autonomous worker deadline retirement failed")
     for launch_mode in ("worker_launch_denied","worker_launch_expired","worker_launch_pre_stop","worker_launch_stop"):
         launch=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE=launch_mode),
                               timeout=8,capture_output=True,text=True)
