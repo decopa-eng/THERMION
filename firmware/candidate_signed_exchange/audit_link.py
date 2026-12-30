@@ -74,8 +74,18 @@ for c in json.loads((root/"build/compile_commands.json").read_text()):
         obj=object_path(c,args,(root/"build").resolve())
         undefined=subprocess.check_output(["riscv32-esp-elf-nm","-u",str(obj)],text=True)
         names={line.split()[-1] for line in undefined.splitlines() if line.strip()}
-        assert {"vTaskDelay","vTaskDelete","uxTaskPriorityGet"}<=names and names&{"xTaskCreate","xTaskCreatePinnedToCore"},names
-        print("THERMION_SDK_WEB_TASK_TARGET_OBJECT "+json.dumps({"task_contracts":sorted(n for n in names if "Task" in n),"scope":"COMPILED_OBJECT_ONLY_NO_TARGET_TASK_ADMISSION"}))
+        assert {"vTaskDelay","vTaskDelete","uxTaskPriorityGet"}<=names and names&{"xTaskCreateStatic","xTaskCreateStaticPinnedToCore"},names
+        assert not names&{"xTaskCreate","xTaskCreatePinnedToCore"},names
+        storage=subprocess.check_output(["riscv32-esp-elf-nm","-S","-C","--defined-only",str(obj)],text=True)
+        def reservation(symbol,types=("b","B")):
+            rows=[line.split(maxsplit=3) for line in storage.splitlines() if line.endswith(symbol) and "guard variable for" not in line]
+            assert len(rows)==1 and len(rows[0])==4 and rows[0][2] in types,rows
+            return int(rows[0][1],16)
+        stack_bytes=reservation("target_worker_stack")
+        tcb_bytes=reservation("target_worker_tcb")
+        assert stack_bytes==4096 and tcb_bytes>0
+        domain_bytes=reservation("SdkWebWorkerTask::instance()::domain",("b","B","d","D"))
+        print("THERMION_SDK_WEB_TASK_TARGET_OBJECT "+json.dumps({"task_contracts":sorted(n for n in names if "Task" in n),"static_stack_bytes":stack_bytes,"static_tcb_bytes":tcb_bytes,"static_channel_domain_bytes":domain_bytes,"total_reserved_object_bytes":stack_bytes+tcb_bytes+domain_bytes,"dynamic_task_create":False,"scope":"COMPILED_OBJECT_ONLY_NO_TARGET_TASK_ADMISSION"}))
     if rel=="candidate_signed_exchange/main/entry.cpp":
         layout_object=object_path(c,args,(root/"build").resolve())
 assert set(found)==expected and set(stack)==expected and external and sdk_count
