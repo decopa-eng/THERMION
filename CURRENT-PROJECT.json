@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify exact Rev652 native, SDK Linux and C3 retained link, record source and main confirmation; then stop at the third verified revision.",
+    "priority": "OWNER CHECKPOINT AFTER REV652: three verified firmware revisions 650–652 completed; stop until explicit continuation. Next single Rev653 / WF-12 / WF-13 / WF-15 / INT-344-B: expose a bounded owner-authenticated passive terminal diagnostic snapshot for the isolated SDK preview composition, distinguishing pending/rejected/drained ticket and released/uncertain worker disposition, including worker self-scan minimum untouched stack bytes only when actually available; verify SDK Linux unavailable values and retained C3 link/resource identity, no selected activation, external/physical/product/release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify exact Rev652 native, SDK Linux and C3 retained link, record source and main confirmation; then stop at the third verified revision.",
+    "next": "OWNER CHECKPOINT AFTER REV652: three verified firmware revisions 650–652 completed; stop until explicit continuation. Next single Rev653 / WF-12 / WF-13 / WF-15 / INT-344-B: expose a bounded owner-authenticated passive terminal diagnostic snapshot for the isolated SDK preview composition, distinguishing pending/rejected/drained ticket and released/uncertain worker disposition, including worker self-scan minimum untouched stack bytes only when actually available; verify SDK Linux unavailable values and retained C3 link/resource identity, no selected activation, external/physical/product/release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 652,
       "candidate_receipt": "spec/review/CANDIDATE-WEB-WORKER-AUTONOMOUS-RETIREMENT-REV652.json",
-      "latest_verified_revision": 651,
-      "latest_verified_commit": "a15b2d93a7539db83d7b53deb36b84347380d9b5",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-WEB-EXCLUSIVE-OWNER-REV651-VERIFIED.json",
+      "latest_verified_revision": 652,
+      "latest_verified_commit": "17f22ed77fca1eeac75b2fc56ca2fbd4baf0bf49",
+      "latest_verified_receipt": "spec/review/CANDIDATE-WEB-WORKER-AUTONOMOUS-RETIREMENT-REV652-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev652 native, SDK Linux and C3 retained link, record source and main confirmation; then stop at the third verified revision.",
+      "next_executable_action": "OWNER CHECKPOINT AFTER REV652: three verified firmware revisions 650–652 completed; stop until explicit continuation. Next single Rev653 / WF-12 / WF-13 / WF-15 / INT-344-B: expose a bounded owner-authenticated passive terminal diagnostic snapshot for the isolated SDK preview composition, distinguishing pending/rejected/drained ticket and released/uncertain worker disposition, including worker self-scan minimum untouched stack bytes only when actually available; verify SDK Linux unavailable values and retained C3 link/resource identity, no selected activation, external/physical/product/release admission.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 5294,
+        "native_checks_per_profile": 5295,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 651,
-        "sdk_linux_evidence_commit": "a15b2d93a7539db83d7b53deb36b84347380d9b5",
+        "sdk_linux_evidence_revision": 652,
+        "sdk_linux_evidence_commit": "17f22ed77fca1eeac75b2fc56ca2fbd4baf0bf49",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-WEB-EXCLUSIVE-OWNER-REV651-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-WEB-WORKER-AUTONOMOUS-RETIREMENT-REV652-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "17f22ed77fca1eeac75b2fc56ca2fbd4baf0bf49",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "933d157922ad7e6a44061433cf7de8dec48179c3",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 651,
-        "receipt": "spec/review/CANDIDATE-SDK-WEB-EXCLUSIVE-OWNER-REV651-VERIFIED.json",
+        "revision": 652,
+        "receipt": "spec/review/CANDIDATE-WEB-WORKER-AUTONOMOUS-RETIREMENT-REV652-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 651,
-          "commit": "a15b2d93a7539db83d7b53deb36b84347380d9b5",
-          "receipt": "spec/review/CANDIDATE-SDK-WEB-EXCLUSIVE-OWNER-REV651-VERIFIED.json",
+          "revision": 652,
+          "commit": "17f22ed77fca1eeac75b2fc56ca2fbd4baf0bf49",
+          "receipt": "spec/review/CANDIDATE-WEB-WORKER-AUTONOMOUS-RETIREMENT-REV652-VERIFIED.json",
           "image_bytes": 664576,
-          "image_sha256": "ca984151e359a29f69b9d371a84e2c797c9630fa5c82ba174814d97eb91cec73",
+          "image_sha256": "1b1650f3e1fa907213a6ab6fc78e38a5edc5d34272f90a9b5eae8a0f46e8d050",
           "elf_bytes": 14026288,
-          "elf_sha256": "f1b00012147e0a45f85bfb24392d73223b80215074756dca27764a464e8a2d2e",
+          "elf_sha256": "370503f1361eb3d11da87b997050695214b0a5c50b854f159457923564256ff1",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 17073,
+            "bytes": 17075,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "0c7cc78fb25c53c97873a09380b0a8fb13ea169dfb1ea6596c7d6e8164f61f55"
+            "sha256": "9c0b013d970a2560a8df1ec1dc1366d8d3051ad517a92b55857b93ce210bc237"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -87003,15 +87003,16 @@
         }
       },
       "owner_checkpoint_after_three": {
-        "status": "IN_PROGRESS_EXPLICIT_OWNER_CONTINUATION",
+        "status": "STOP_AT_EXPLICIT_OWNER_CHECKPOINT",
         "input_revision": 649,
         "verification_target": 652,
         "count_failed_or_docs_only": false,
         "completed": [
           650,
-          651
+          651,
+          652
         ],
-        "next_single_revision": 652
+        "next_single_revision": 653
       },
       "sdk_retained_preview_bridge": {
         "revision": 646,
@@ -87168,11 +87169,29 @@
       },
       "web_worker_autonomous_retirement": {
         "revision": 652,
-        "status": "PENDING_EXACT_CI",
-        "receipt": "spec/review/CANDIDATE-WEB-WORKER-AUTONOMOUS-RETIREMENT-REV652.json",
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-WEB-WORKER-AUTONOMOUS-RETIREMENT-REV652-VERIFIED.json",
         "scope": "ISOLATED_LOCAL_NON_ACTUATING_SDK_AND_C3_LINK",
         "physical_operation_authorized": false,
-        "external_network_admitted": false
+        "external_network_admitted": false,
+        "commit": "17f22ed77fca1eeac75b2fc56ca2fbd4baf0bf49",
+        "native_checks_per_profile": 5295,
+        "sdk_linux": "9/9",
+        "retained_target_storage_bytes": {
+          "preview_composition_slot": 1224,
+          "worker_channel_domain": 1160,
+          "worker_stack": 4096,
+          "worker_tcb": 96
+        },
+        "retained_target_section_delta": {
+          ".dram0.bss": 6592,
+          ".dram0.data": 0,
+          ".flash.rodata": 680,
+          ".flash.text": 13100,
+          ".iram0.text": 0
+        },
+        "sdk_worker_deadline_checks": "14/14",
+        "sdk_worker_deadline_witness": "actual_send=1 owner_stop=0 before_take_terminal=1 diagnostic_only=1 wire=1 released=1 no_restart=1"
       }
     },
     "historical_integration_through_rev360": {
