@@ -148,6 +148,12 @@ def main():
     if (web.returncode or "THERMION_SDK_WEB_LOOPBACK 80/80 PASS" not in web.stdout.splitlines()
             or "THERMION_SDK_WEB_TCP_WORKER 22/22" not in web.stdout.splitlines()):
         raise RuntimeError("selected loopback web preview failed")
+    worker=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="worker_task"),
+                          timeout=12,capture_output=True,text=True)
+    print(worker.stdout,end="")
+    print(worker.stderr,end="",file=sys.stderr)
+    if worker.returncode or "THERMION_SDK_WEB_TASK 12/12" not in worker.stdout.splitlines():
+        raise RuntimeError("actual isolated SDK worker task qualification failed")
     # Exact shared selected startup on SDK Linux, without a server or
     # certificate generation for this additional non-network check.
     proc=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="selected_boot"),

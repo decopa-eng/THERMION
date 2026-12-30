@@ -201,7 +201,7 @@ for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",
              "CandidateApplication::begin_lan_printer_tls(","SdkOtaStager::stage(",
              "httpd_start","thm::WebPreviewTransport::","thm::WebPreviewProvider::",
-             "WebTcpWorker::","WebWorkerChannel::"):
+             "WebTcpWorker::","WebWorkerChannel::","SdkWebWorkerTask::"):
     assert name not in symbols,name
 sections={}
 for line in subprocess.check_output(["riscv32-esp-elf-size","-A",str(elf)],text=True).splitlines():
