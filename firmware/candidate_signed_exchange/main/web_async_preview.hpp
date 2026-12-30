@@ -123,6 +123,11 @@ public:
     [[nodiscard]] std::size_t completed() const noexcept {return completed_;}
     [[nodiscard]] std::size_t acknowledged() const noexcept {return sent_;}
     [[nodiscard]] bool pending() const noexcept {return pending_.has_value();}
+    // Pure scheduling hint. It cannot submit, consume or grant admission.
+    [[nodiscard]] std::optional<std::uint64_t> wake_cutoff() const noexcept {
+        if(state_==AsyncPreviewState::stopped)return {};
+        return cutoff();
+    }
     [[nodiscard]] WebWorkerStop cleanup() const noexcept {return port_.stop_state();}
     void stop() noexcept {stop_now();}
     // Boot-only admission before the SDK task has entered. This checks

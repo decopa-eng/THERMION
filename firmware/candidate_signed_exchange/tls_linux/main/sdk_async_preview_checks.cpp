@@ -37,7 +37,7 @@ unsigned sdk_async_preview_checks(bool owner_stop){
     bool allowed=true,retired=false;
     unsigned priority_turns=0;
     auto turn=[&]{
-        auto result=domain.turn(allowed,[&](char const* report) noexcept {
+        auto result=domain.advance([&]() noexcept {return allowed;},[&](char const* report) noexcept {
             return selected_runtime_publish(root,report);
         });
         retired=result==SdkAsyncPreviewTurn::retired;
@@ -46,7 +46,7 @@ unsigned sdk_async_preview_checks(bool owner_stop){
     auto until=[&](auto condition){
         const auto limit=now()+3000000;
         while(!condition()){
-            turn();if(now()>=limit||retired)std::abort();vTaskDelay(1);
+            turn();if(now()>=limit||retired)std::abort();
         }
     };
     until([&]{return preview.port()!=0;});
@@ -87,7 +87,6 @@ unsigned sdk_async_preview_checks(bool owner_stop){
             if(got>0){result.append(bytes,static_cast<std::size_t>(got));if(result.size()>4096)std::abort();}
             else if(errno!=EAGAIN&&errno!=EWOULDBLOCK)std::abort();
             if(now()>=limit||retired)std::abort();
-            vTaskDelay(1);
         }
         return result;
     };
@@ -107,7 +106,7 @@ unsigned sdk_async_preview_checks(bool owner_stop){
     int peer=connect_peer(preview.port());request(peer,get);
     until([&]{return preview.state()==S::reading;});
     const auto hold=now()+50000;
-    while(now()<hold){turn();vTaskDelay(1);}
+    while(now()<hold){turn();}
     char probe{};
     check(recv(peer,&probe,1,MSG_DONTWAIT)<0&&(errno==EAGAIN||errno==EWOULDBLOCK)&&preview.completed()==0,"no pre-EOF response over actual TCP");
     check(shutdown(peer,SHUT_WR)==0,"EOF request witness");
@@ -190,6 +189,65 @@ unsigned sdk_async_preview_startup_checks(bool approved){
     }
     check(!domain.arm(true,now()+3000000)&&!worker.start(true,now()+3000000)&&
           preview.completed()==0&&!worker.retirement_stack_free_bytes(),"one shot, no fake target measurement");
+    return n;
+}
+
+unsigned sdk_async_preview_wake_checks(){
+    using namespace web_worker_test;
+    unsigned n=0;
+    auto check=[&](bool ok,char const* label){
+        if(!ok){std::fprintf(stderr,"THERMION_SDK_ASYNC_WAKE_FAILURE %s\n",label);std::abort();}
+        ++n;
+    };
+    static SelectedRuntimeRoot root,foreign_root;
+    const auto owner=xTaskGetCurrentTaskHandle();
+    static SdkNetworkOwnerLoop loop(root,owner,20000,100000);
+    auto present=[&](char const* report) noexcept {return selected_runtime_publish(root,report);};
+    const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
+        return xTaskNotify(owner,bits,eSetBits)==pdPASS;
+    },[&]() noexcept {return loop.try_advance();},present);
+    check(boot==SelectedBootStatus::ready&&loop.owns_current(root)&&
+          !loop.owns_current(foreign_root),"actual owner and root binding");
+    auto& worker=SdkWebWorkerTask::instance();
+    static SdkAsyncPreviewDomain domain(root,loop,now(),10000000,3000000,2000000);
+    struct ForeignAttempt {
+        SdkAsyncPreviewDomain<SelectedRuntimeRoot>& target;
+        std::atomic<unsigned> result{0};
+    };
+    static ForeignAttempt attempt{domain};
+    const auto foreign=[](void* opaque){
+        auto& a=*static_cast<ForeignAttempt*>(opaque);
+        const bool arm=a.target.arm(true,now()+3000000);
+        const auto turn=a.target.turn(true,[](char const*) noexcept {std::abort();return false;});
+        a.result.store(!arm&&turn==SdkAsyncPreviewTurn::foreign?1U:2U,std::memory_order_release);
+        vTaskDelete(nullptr);
+    };
+    if(xTaskCreate(foreign,"thm-q-foreign",4096,&attempt,tskIDLE_PRIORITY,nullptr)!=pdPASS)std::abort();
+    const auto foreign_limit=now()+3000000;
+    while(!attempt.result.load(std::memory_order_acquire)){
+        if(now()>=foreign_limit)std::abort();
+        vTaskDelay(1);
+    }
+    check(attempt.result.load(std::memory_order_acquire)==1&&worker.state()==SdkWebWorkerState::dormant&&
+          !domain.preview().pending()&&domain.preview().port()==0,"foreign SDK task cannot arm or turn owner");
+    const auto launch=now()+3000000;
+    check(domain.arm(true,launch)&&!domain.preview().pending()&&domain.preview().port()==0,
+          "local startup admitted without opening listener");
+    unsigned reads=0;
+    auto result=domain.advance([&]() noexcept {return ++reads==1;},present);
+    check(reads==2&&result==SdkAsyncPreviewTurn::retired&&
+          domain.preview().state()==AsyncPreviewState::stopped&&
+          !domain.preview().pending()&&domain.preview().port()==0,
+          "approval rechecked across real finite SDK wait before any command");
+    const auto limit=now()+3000000;
+    while(worker.state()!=SdkWebWorkerState::released&&worker.state()!=SdkWebWorkerState::quarantined){
+        if(now()>=limit)std::abort();
+        (void)domain.turn(false,present);vTaskDelay(1);
+    }
+    check(worker.state()==SdkWebWorkerState::released&&domain.preview().cleanup()==WebWorkerStop::released,
+          "worker retires without any listener admission");
+    check(!domain.arm(true,now()+3000000)&&domain.preview().completed()==0,"no rearm or request credit");
+    std::puts("THERMION_SDK_ASYNC_WAKE_WITNESS bound=1 double_local_gate=1 no_listener=1 released=1");
     return n;
 }
 

@@ -170,6 +170,12 @@ def main():
         if startup.returncode or f"THERMION_SDK_ASYNC_STARTUP_CASE {startup_mode} 5/5" not in startup.stdout.splitlines():
             raise RuntimeError("actual async owner startup gate failed: "+startup_mode)
     print("THERMION_SDK_ASYNC_STARTUP_GATES 10/10")
+    async_wake=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_wake"),
+                              timeout=8,capture_output=True,text=True)
+    print(async_wake.stdout,end="")
+    print(async_wake.stderr,end="",file=sys.stderr)
+    if async_wake.returncode or "THERMION_SDK_ASYNC_WAKE 6/6" not in async_wake.stdout.splitlines():
+        raise RuntimeError("actual asynchronous owner finite wake failed")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)
     print(async_preview.stdout,end="")

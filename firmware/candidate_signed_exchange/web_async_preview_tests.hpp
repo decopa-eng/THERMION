@@ -17,11 +17,13 @@ template<class Check> void async_preview_tests(Check check){
         if(!c.complete(r))std::abort();
         step();
     };
+    check(p.wake_cutoff()==1010&&!p.pending(),"initial pure listener cutoff hint");
     claim(Op::open);check(p.observe_boundary(now++,WebAdmission::admitted)&&p.pending(),"priority boundary has no command consumption");step();check(p.pending()&&p.port()==0,"async owner returns while open pending");
     complete(O::accepted,0,{},0,1234);
     check(p.state()==S::accepting&&p.port()==1234,"exact open grants private port");
     claim(Op::accept);complete(O::would_block);check(p.state()==S::accepting,"accept backpressure");
     claim(Op::accept);complete(O::accepted,0,{},5);check(p.state()==S::reading,"fresh scope accepted");
+    check(p.wake_cutoff()==q.submitted+100,"accepted scope retains original idle cutoff");
     constexpr std::string_view req="GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n";
     claim(Op::read);complete(O::accepted,req.size(),req);check(p.state()==S::reading,"complete header still requires EOF");
     claim(Op::read);complete(O::would_block);check(p.state()==S::reading,"no premature HTTP response");
@@ -39,6 +41,7 @@ template<class Check> void async_preview_tests(Check check){
         claim(Op::write);auto n=std::min(q.size,std::size_t{127});
         body.append(reinterpret_cast<char*>(q.bytes.data()),n);complete(O::accepted,n);
     }
+    check(p.wake_cutoff()==std::min(q.submitted+100,std::uint64_t{1010}),"positive body credit uses original command time");
     auto asset=web_asset_representation().body;
     check(body.size()==asset.size()&&std::equal(asset.begin(),asset.end(),body.begin(),[](auto a,auto b){return a==static_cast<std::uint8_t>(b);}),"partial writes preserve immutable representation");
     check(p.acknowledged()==asset.size()&&p.completed()==0,"bytes not release witness");
@@ -55,6 +58,7 @@ template<class Check> void async_preview_tests(Check check){
     check(p.state()==S::releasing,"trailing byte rejected before response");
     claim(Op::release);complete(O::released);check(p.completed()==2,"malformed scope not counted");
     claim(Op::accept);p.turn(now++,WebAdmission::denied);
+    check(!p.wake_cutoff(),"stopped preview cannot supply live wake");
     check(p.state()==S::stopped&&p.pending()&&c.stop_state()==WebWorkerStop::requested,"revocation while pending requests STOP without waiting");
     complete(O::accepted,0,{},8);
     check(p.state()==S::stopped&&!p.pending()&&p.port()==0&&p.completed()==2,"late accept never becomes active");

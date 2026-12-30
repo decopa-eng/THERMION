@@ -35,6 +35,11 @@ public:
         candidate::NetworkTick monitor) noexcept:loop_(root,active,monitor),task_(task){}
     SdkNetworkOwnerLoop(SdkNetworkOwnerLoop const&)=delete;
     SdkNetworkOwnerLoop& operator=(SdkNetworkOwnerLoop const&)=delete;
+    // Compare immutable binding and actual caller task before any root,
+    // worker, or preview access. This is local task identity, not peer auth.
+    [[nodiscard]] bool owns_current(Root const& root) const noexcept {
+        return task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root);
+    }
     // Boot and qualification must not block waiting for a missing event.
     [[nodiscard]] NetworkOwnerEventResult try_advance() noexcept {
         if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};

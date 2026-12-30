@@ -6,10 +6,10 @@
 #include <utility>
 #ifdef ESP_PLATFORM
 namespace thm::qualification {
-enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired };
+enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired, foreign };
 // Isolated SDK qualification composition. Root and the two serialized
-// lanes must outlive this bridge. No task handle, socket, owner wait,
-// or selected entry registration. Owner dispatch wins every turn;
+// lanes must outlive this bridge. No worker task handle, socket, indefinite
+// preview wait, or selected entry registration. Owner dispatch wins every turn;
 // live local-only approval, root inhibition and unavailable providers
 // are rechecked before even consuming a worker result.
 template<class Root> class SdkAsyncPreviewOwner final {
@@ -34,10 +34,10 @@ public:
     SdkAsyncPreviewOwner& operator=(SdkAsyncPreviewOwner const&)=delete;
     // One-shot local boot/qualification startup only: task creation is
     // not an owner-turn latency bound. No descriptor is opened here.
-    // The later turn path observes readiness without waiting or submitting
-    // while launching. The worker and preview must denote the same domain.
+    // The later turn path observes readiness without submitting while
+    // launching; advance uses only a bounded local notification wait. The worker and preview must denote the same domain.
     [[nodiscard]] bool arm(bool local_approval,std::uint64_t cutoff) noexcept {
-        if(armed_||retired_)return false;
+        if(!loop_.owns_current(root_)||armed_||retired_)return false;
         const auto admission=allowed(local_approval)?WebAdmission::admitted:WebAdmission::denied;
         if(!preview_.prepare_launch(platform_monotonic_tick(),cutoff,admission)||
            !worker_.start(true,cutoff)){
@@ -45,13 +45,14 @@ public:
         }
         launch_cutoff_=cutoff;armed_=true;return true;
     }
-    template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local_approval,Present&& present) noexcept {
+private:
+    template<class Present> [[nodiscard]] SdkAsyncPreviewTurn handle(
+        NetworkOwnerEventResult const& event,bool local_approval,Present&& present) noexcept {
         if(retired_){
             // Only drain an exact stale disposition, never restart.
             preview_.turn(platform_monotonic_tick(),WebAdmission::denied);
             return SdkAsyncPreviewTurn::retired;
         }
-        auto event=loop_.try_advance();
         auto result=selected_runtime_handle_event(root_,event,std::forward<Present>(present));
         if(result!=SelectedOwnerDisposition::keep_running||event.stop||!armed_)return retire();
         const auto admission=allowed(local_approval)?WebAdmission::admitted:WebAdmission::denied;
@@ -73,6 +74,39 @@ public:
         preview_.turn(now,admission);
         if(preview_.state()==AsyncPreviewState::stopped)return retire();
         return SdkAsyncPreviewTurn::idle;
+    }
+public:
+    template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local_approval,Present&& present) noexcept {
+        if(!loop_.owns_current(root_))return SdkAsyncPreviewTurn::foreign;
+        if(retired_)return handle({},false,std::forward<Present>(present));
+        return handle(loop_.try_advance(),local_approval,std::forward<Present>(present));
+    }
+    // Trusted serialized local approval callable. Never sleep if a command
+    // can be issued now; while launching or awaiting a result, allow a
+    // finite owner notification wait. Observe approval before AND after the
+    // wait; revocation cannot be mistaken for a valid worker completion.
+    // Not an SDK scheduler/latency bound, no new producer or external grant.
+    template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance(Local&& local,Present&& present) noexcept {
+        if(!loop_.owns_current(root_))return SdkAsyncPreviewTurn::foreign;
+        if(retired_)return handle({},false,std::forward<Present>(present));
+        auto event=loop_.try_advance();
+        const bool before=local();
+        if(!armed_||event.stop||event.display||event.network.state!=NetworkLoopState::waiting||
+           (ready_&&!preview_.pending())||!allowed(before))
+            return handle(event,before,std::forward<Present>(present));
+        const auto now=platform_monotonic_tick();
+        const auto cutoff=preview_.wake_cutoff();
+        if(!now||!cutoff||!preview_.observe_boundary(now,WebAdmission::admitted))
+            return retire();
+        // Single finite poll quantum; clamp in the wide absolute domain.
+        // Never synthesize an owner work bit or extend the existing cutoff.
+        constexpr std::uint64_t quantum=10000;
+        auto upper=std::min(*cutoff,*now+std::min(quantum,UINT64_MAX-*now));
+        if(!ready_)upper=std::min(upper,launch_cutoff_);
+        if(upper<=*now)return handle(event,before,std::forward<Present>(present));
+        event=loop_.advance_until(upper);
+        const bool after=local();
+        return handle(event,before&&after,std::forward<Present>(present));
     }
 };
 // One serialized, boot-lifetime qualification domain. Construct the
@@ -96,6 +130,9 @@ public:
     }
     template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local,Present&& present) noexcept {
         return bridge_.turn(local,std::forward<Present>(present));
+    }
+    template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance(Local&& local,Present&& present) noexcept {
+        return bridge_.advance(std::forward<Local>(local),std::forward<Present>(present));
     }
     [[nodiscard]] Root const& root() const noexcept {return root_;}
     [[nodiscard]] AsyncWebPreview<SdkWebWorkerTask> const& preview() const noexcept {return preview_;}

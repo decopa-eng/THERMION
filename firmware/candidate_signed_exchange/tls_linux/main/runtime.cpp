@@ -203,6 +203,11 @@ extern "C" void app_main(){
         std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/5\n",mode,checks);
         std::fflush(stdout);std::exit(checks==5?0:1);
     }
+    if(mode&&std::strcmp(mode,"async_wake")==0){
+        const auto checks=sdk_async_preview_wake_checks();
+        std::printf("THERMION_SDK_ASYNC_WAKE %u/6\n",checks);
+        std::fflush(stdout);std::exit(checks==6?0:1);
+    }
     if(mode&&std::strcmp(mode,"async_preview")==0){
         const auto checks=sdk_async_preview_checks(false);
         std::printf("THERMION_SDK_ASYNC_PREVIEW %u/17\n",checks);

@@ -32,16 +32,17 @@ extern "C" [[gnu::used,gnu::noinline]] SdkAsyncPreviewTurn thm_async_target_turn
 extern "C" [[gnu::used,gnu::noinline]] bool thm_async_target_domain_arm(
     SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
     bool local,std::uint64_t start,std::uint64_t cutoff) noexcept {
+    if(!loop.owns_current(root))return false;
     auto& slot=target_domain_slot();
     if(slot)return false;
     slot.emplace(root,loop,start,10000000,3000000,2000000);
     return slot->arm(local,cutoff);
 }
 extern "C" [[gnu::used,gnu::noinline]] SdkAsyncPreviewTurn thm_async_target_domain_turn(
-    bool local) noexcept {
+    bool (*local)() noexcept) noexcept {
     auto& slot=target_domain_slot();
-    if(!slot)return SdkAsyncPreviewTurn::retired;
-    return slot->turn(local,[&](char const* report) noexcept {
+    if(!slot||!local)return SdkAsyncPreviewTurn::retired;
+    return slot->advance(local,[&](char const* report) noexcept {
         return selected_runtime_publish(slot->root(),report);
     });
 }

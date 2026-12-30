@@ -33,6 +33,7 @@ template<class Root> class NetworkOwnerLoop final {
 public:
     NetworkOwnerLoop(Root& root,candidate::NetworkTick active,candidate::NetworkTick monitor) noexcept:
         root_(root),active_(active),monitor_(monitor){}
+    [[nodiscard]] bool owns(Root const& root) const noexcept {return &root_==&root;}
     NetworkOwnerLoop(NetworkOwnerLoop const&)=delete;
     NetworkOwnerLoop& operator=(NetworkOwnerLoop const&)=delete;
     // Local STOP has priority over the timer and even invalid cadence or
