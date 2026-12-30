@@ -1,0 +1,1772 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "prior_main_ci": {
+    "head": "de25f1f5267c31a563133175c3aff2b5b728c06a",
+    "revision": 630,
+    "success": 6,
+    "total": 6,
+    "run_ids": [
+      52778252939,
+      52778252962,
+      52778252902,
+      52778252903,
+      52778252924,
+      52778252918
+    ],
+    "exact_runtime_and_build_checkout_verified": true,
+    "jobs": [
+      {
+        "id": 163360213648,
+        "name": "neutral-specification",
+        "conclusion": "success",
+        "run_id": 52778252939,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360214035,
+        "name": "docs-consistency",
+        "conclusion": "success",
+        "run_id": 52778252962,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360214083,
+        "name": "review-preparation",
+        "conclusion": "success",
+        "run_id": 52778252902,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360213684,
+        "name": "plan-consistency",
+        "conclusion": "success",
+        "run_id": 52778252903,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360213991,
+        "name": "linux-sdk",
+        "conclusion": "success",
+        "run_id": 52778252924,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360213867,
+        "name": "native (OFF)",
+        "conclusion": "success",
+        "run_id": 52778252918,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360214270,
+        "name": "native (ON)",
+        "conclusion": "success",
+        "run_id": 52778252918,
+        "exact_checkout": true
+      },
+      {
+        "id": 163360214344,
+        "name": "isolated-link",
+        "conclusion": "success",
+        "run_id": 52778252918,
+        "exact_checkout": true
+      }
+    ]
+  },
+  "local_validation": {
+    "status": "PASS_FOCUSED_DIFFERENTIAL",
+    "compiler": "GCC 14.2.0 GNU C++23, existing warning/error flags; sanitizer OFF; function/data sections and GC for narrowed test main; Wno-unused-function for temporary fixture only",
+    "dependency": "Locally built static official libsodium 1.0.22-RELEASE (tag 77e1ce5d6dee871c49ef211222ba18ef0c486bda); not hosted pinned tarball",
+    "entry": "challenge_transport_pending_cutoff_tests + unchanged composed signed service completion test block (40 checks)",
+    "old_checks": "60/64",
+    "old_exit_code": 1,
+    "old_log_sha256": "44c349626ee395de758437d37aafb204e231541a9d625fde0382e52a249891ed",
+    "expected_failures": 4,
+    "fixed_checks": "64/64",
+    "fixed_exit_code": 0,
+    "fixed_log_sha256": "e227a44504a226bc7c26c33e4b9fed4f4bf3ca06f4786132de6baf49fb33e87b",
+    "new_checks_old": "20/24",
+    "new_checks_fixed": "24/24",
+    "composed_retained": "40/40",
+    "logs_archived": false,
+    "policy_identity": "THERMION_SIGNED_POLICY_IDENTICAL; THERMION_IMAGE_POLICY_IDENTICAL"
+  },
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development. No reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Native wrapper delays the return of genuine OS result to the serialized software owner; not a physical SDK timing measurement or a kernel latency measurement. No delayed connected result, send/close boundary or missing/regressed clock injection. No hard timing or whole call chain bound.",
+    "Bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance remain unresolved. No external network, physical, independent/product acceptance, flash or release."
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 631,
+  "status": "VERIFIED_SCOPED",
+  "tested_commit": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+  "tested_tree": "6b147a30e332668267fbf91db6c25640a131a8c8",
+  "candidate_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-PENDING-CUTOFF-REV631.json",
+  "previous_verified_receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-ADMISSION-CUTOFF-REV630-VERIFIED.json",
+  "verified_baseline_at_candidate_publication": "spec/review/CANDIDATE-SIGNED-LISTENER-ADMISSION-CUTOFF-REV630-VERIFIED.json",
+  "conclusion": "success",
+  "source_publication": {
+    "branch": "integration/rev631-signed-transport-pending-cutoff",
+    "parent": "de25f1f5267c31a563133175c3aff2b5b728c06a",
+    "original_main_input": "de25f1f5267c31a563133175c3aff2b5b728c06a",
+    "remote_tree": "6b147a30e332668267fbf91db6c25640a131a8c8",
+    "non_force_expected_head": true
+  },
+  "defect_source_review": "ChallengeTcp::step refreshed the platform tick after recv only on the client path, so server positive data and no-progress (EAGAIN/EWOULDBLOCK/EINTR) returned stale pending; start_connected_client returned pending after the connector readiness probe without checking either original deadline. Actual network result and elapsed local clock differential reproduced all four stale pending/retained descriptor cases.",
+  "change": "Refresh the existing platform clock immediately after recv for both roles, preserving errno and the original cutoff; remove the redundant server EOF refresh. After connector.step, re-observe the same monotonic epoch before pending/transfer and enforce both original operation and connector cutoff, with the private connector observation reusing its original validation without another readiness probe. Late results refuse and release exact private descriptors before signing, request reservation or dispatch; missing/regressed fresh time retires private transport. Preserve supplied-clock paths, shared credentials/network and existing issuer cleanup; no new persistent fields.",
+  "source_files": [
+    ".github/workflows/software-signed-exchange.yml",
+    "firmware/candidate_signed_exchange/main/challenge_tcp.cpp",
+    "firmware/candidate_signed_exchange/main/local_stream.cpp",
+    "firmware/candidate_signed_exchange/main/local_stream.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.cpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.hpp"
+  ],
+  "native": {
+    "jobs": [
+      {
+        "id": 163395103825,
+        "sanitizers": "ON",
+        "checks": 4944,
+        "passed": 4944,
+        "simulated_update": "68/68",
+        "stack_analysis": "8/8",
+        "observed_wire_markers": [
+          "THERMION_SERVER_CUTOFF late=0 progress=1 bytes=218 eof=1 expired=0 valid=1",
+          "THERMION_SERVER_CUTOFF late=1 progress=3 bytes=0 eof=1 expired=1 valid=1",
+          "THERMION_CLIENT_CUTOFF late=0 accepted=1 bytes=219 eof=1 expired=0 lease_reads=2",
+          "THERMION_CLIENT_CUTOFF late=1 accepted=0 bytes=0 eof=1 expired=1 lease_reads=2",
+          "THERMION_CLIENT_REPLY_CUTOFF phase=0 verified=1 refused=0 expired=0 released=1",
+          "THERMION_CLIENT_REPLY_CUTOFF phase=1 verified=0 refused=1 expired=1 released=1",
+          "THERMION_CLIENT_REPLY_CUTOFF phase=2 verified=0 refused=1 expired=1 released=1",
+          "THERMION_SERVER_HANDOFF_CUTOFF late=0 accepted=1 expired=0 immediate_release=0 terminal_ok=1",
+          "THERMION_SERVER_HANDOFF_CUTOFF late=1 accepted=0 expired=1 immediate_release=1 terminal_ok=1",
+          "THERMION_CLIENT_CONNECT_CUTOFF late=0 started=1 expired=0 queued=1 unreserved=1 terminal_ok=1",
+          "THERMION_CLIENT_CONNECT_CUTOFF late=1 started=0 expired=1 queued=0 unreserved=1 terminal_ok=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=0 late=0 admitted=1 expired=0 witness=1 reads=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=0 late=1 admitted=0 expired=1 witness=1 reads=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=1 late=0 admitted=1 expired=0 witness=1 reads=3",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=1 late=1 admitted=0 expired=1 witness=1 reads=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=2 late=0 admitted=1 expired=0 witness=1 reads=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=2 late=1 admitted=0 expired=1 witness=1 reads=1",
+          "THERMION_SERVER_RECV_PENDING_CUTOFF data=0 late=0 actual=1 expired=0 refused=0 released=0 shared=1",
+          "THERMION_SERVER_RECV_PENDING_CUTOFF data=0 late=1 actual=1 expired=1 refused=1 released=1 shared=1",
+          "THERMION_SERVER_RECV_PENDING_CUTOFF data=1 late=0 actual=1 expired=0 refused=0 released=0 shared=1",
+          "THERMION_SERVER_RECV_PENDING_CUTOFF data=1 late=1 actual=1 expired=1 refused=1 released=1 shared=1",
+          "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=0 late=0 actual=1 expired=0 refused=0 released=0 terminal=1",
+          "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=0 late=1 actual=1 expired=1 refused=1 released=1 terminal=1",
+          "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=1 late=0 actual=1 expired=0 refused=0 released=0 terminal=1",
+          "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=1 late=1 actual=1 expired=1 refused=1 released=1 terminal=1"
+        ]
+      },
+      {
+        "id": 163395103772,
+        "sanitizers": "OFF",
+        "checks": 4944,
+        "passed": 4944,
+        "simulated_update": "68/68",
+        "stack_analysis": "8/8",
+        "observed_wire_markers": [
+          "THERMION_SERVER_CUTOFF late=0 progress=1 bytes=218 eof=1 expired=0 valid=1",
+          "THERMION_SERVER_CUTOFF late=1 progress=3 bytes=0 eof=1 expired=1 valid=1",
+          "THERMION_CLIENT_CUTOFF late=0 accepted=1 bytes=219 eof=1 expired=0 lease_reads=2",
+          "THERMION_CLIENT_CUTOFF late=1 accepted=0 bytes=0 eof=1 expired=1 lease_reads=2",
+          "THERMION_CLIENT_REPLY_CUTOFF phase=0 verified=1 refused=0 expired=0 released=1",
+          "THERMION_CLIENT_REPLY_CUTOFF phase=1 verified=0 refused=1 expired=1 released=1",
+          "THERMION_CLIENT_REPLY_CUTOFF phase=2 verified=0 refused=1 expired=1 released=1",
+          "THERMION_SERVER_HANDOFF_CUTOFF late=0 accepted=1 expired=0 immediate_release=0 terminal_ok=1",
+          "THERMION_SERVER_HANDOFF_CUTOFF late=1 accepted=0 expired=1 immediate_release=1 terminal_ok=1",
+          "THERMION_CLIENT_CONNECT_CUTOFF late=0 started=1 expired=0 queued=1 unreserved=1 terminal_ok=1",
+          "THERMION_CLIENT_CONNECT_CUTOFF late=1 started=0 expired=1 queued=0 unreserved=1 terminal_ok=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=0 late=0 admitted=1 expired=0 witness=1 reads=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=0 late=1 admitted=0 expired=1 witness=1 reads=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=1 late=0 admitted=1 expired=0 witness=1 reads=3",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=1 late=1 admitted=0 expired=1 witness=1 reads=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=2 late=0 admitted=1 expired=0 witness=1 reads=1",
+          "THERMION_LISTENER_ADMISSION_CUTOFF phase=2 late=1 admitted=0 expired=1 witness=1 reads=1",
+          "THERMION_SERVER_RECV_PENDING_CUTOFF data=0 late=0 actual=1 expired=0 refused=0 released=0 shared=1",
+          "THERMION_SERVER_RECV_PENDING_CUTOFF data=0 late=1 actual=1 expired=1 refused=1 released=1 shared=1",
+          "THERMION_SERVER_RECV_PENDING_CUTOFF data=1 late=0 actual=1 expired=0 refused=0 released=0 shared=1",
+          "THERMION_SERVER_RECV_PENDING_CUTOFF data=1 late=1 actual=1 expired=1 refused=1 released=1 shared=1",
+          "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=0 late=0 actual=1 expired=0 refused=0 released=0 terminal=1",
+          "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=0 late=1 actual=1 expired=1 refused=1 released=1 terminal=1",
+          "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=1 late=0 actual=1 expired=0 refused=0 released=0 terminal=1",
+          "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=1 late=1 actual=1 expired=1 refused=1 released=1 terminal=1"
+        ]
+      }
+    ],
+    "combined_checks": 9888,
+    "exact_checkout_verified": true,
+    "exact_checkout_commit": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+    "new_checks_per_profile": 24,
+    "new_regression_markers": [
+      "THERMION_SERVER_RECV_PENDING_CUTOFF data=0 late=0 actual=1 expired=0 refused=0 released=0 shared=1",
+      "THERMION_SERVER_RECV_PENDING_CUTOFF data=0 late=1 actual=1 expired=1 refused=1 released=1 shared=1",
+      "THERMION_SERVER_RECV_PENDING_CUTOFF data=1 late=0 actual=1 expired=0 refused=0 released=0 shared=1",
+      "THERMION_SERVER_RECV_PENDING_CUTOFF data=1 late=1 actual=1 expired=1 refused=1 released=1 shared=1",
+      "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=0 late=0 actual=1 expired=0 refused=0 released=0 terminal=1",
+      "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=0 late=1 actual=1 expired=1 refused=1 released=1 terminal=1",
+      "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=1 late=0 actual=1 expired=0 refused=0 released=0 terminal=1",
+      "THERMION_CONNECT_POLL_PENDING_CUTOFF connector_first=1 late=1 actual=1 expired=1 refused=1 released=1 terminal=1"
+    ],
+    "local_validation": {
+      "status": "PASS_FOCUSED_DIFFERENTIAL",
+      "compiler": "GCC 14.2.0 GNU C++23, existing warning/error flags; sanitizer OFF; function/data sections and GC for narrowed test main; Wno-unused-function for temporary fixture only",
+      "dependency": "Locally built static official libsodium 1.0.22-RELEASE (tag 77e1ce5d6dee871c49ef211222ba18ef0c486bda); not hosted pinned tarball",
+      "entry": "challenge_transport_pending_cutoff_tests + unchanged composed signed service completion test block (40 checks)",
+      "old_checks": "60/64",
+      "old_exit_code": 1,
+      "old_log_sha256": "44c349626ee395de758437d37aafb204e231541a9d625fde0382e52a249891ed",
+      "expected_failures": 4,
+      "fixed_checks": "64/64",
+      "fixed_exit_code": 0,
+      "fixed_log_sha256": "e227a44504a226bc7c26c33e4b9fed4f4bf3ca06f4786132de6baf49fb33e87b",
+      "new_checks_old": "20/24",
+      "new_checks_fixed": "24/24",
+      "composed_retained": "40/40",
+      "logs_archived": false,
+      "policy_identity": "THERMION_SIGNED_POLICY_IDENTICAL; THERMION_IMAGE_POLICY_IDENTICAL"
+    }
+  },
+  "target": {
+    "authentication_admitted": false,
+    "component_files": 733,
+    "component_hash": "d4066b373fc6d4c5196db42aeea7faef4ac7f3080af96c2b74e2476c08b78dc1",
+    "component_tree_sha256": "4fd7b3e98dfb72d4c91dd1e4fdc3bcce698176a1e7392ba6f0862ac4e6cf94c2",
+    "component_version": "1.0.22~1",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "dependency_units": 132,
+    "elf_bytes": 19829144,
+    "elf_sha256": "ac13cdb4276a05128202d98f90ab31fba4868a9b4407ab6cfcbe65f24b70b4e6",
+    "first_party": {
+      "candidate_signed_exchange/main/blob_checkpoint.cpp": "beac4f577a2042b4af2d9c015ad3d3403af32d1637c8a1438c121526161c856c",
+      "candidate_signed_exchange/main/boot_confirmation.cpp": "927121cdca303c030d23c815012d26cbdfdb51a8efa1573c9a3f2bae117f8a4f",
+      "candidate_signed_exchange/main/candidate_application.cpp": "77da30acc46237860c9259913118625d33723507e4c5379c4b44f44a8927431e",
+      "candidate_signed_exchange/main/candidate_printer.cpp": "ac75506845acc00af59ce646d9f5767ca387aa48bf67f6481f93644bc615e324",
+      "candidate_signed_exchange/main/candidate_update_fixture.cpp": "9bf3bc12d8dd0a605667604578f3787bd539e51a8792773a38694972fcc4f83c",
+      "candidate_signed_exchange/main/challenge_client.cpp": "2cfa29d6561b63671c897a6288091320f55f03b337b49c14f7c70bb6f69bfce9",
+      "candidate_signed_exchange/main/challenge_listener.cpp": "3189a08eecaa57c97267b7b50e7011f50b9ee8185e61aaf8c8c3d431ef27254a",
+      "candidate_signed_exchange/main/challenge_tcp.cpp": "351f3e82297e87ac8213a541a81adf938aece9059a2cd1ef003b0b059b307a72",
+      "candidate_signed_exchange/main/challenge_wire.cpp": "f164a720b29a5d8786b49472182448f9abe44ffa0f4d57d53f4ca5c440bad37a",
+      "candidate_signed_exchange/main/durable_local_service.cpp": "067cc72a9c691cb7bfc6703425956ed20d09023e67f3c19abdecd10337f5e2c3",
+      "candidate_signed_exchange/main/entry.cpp": "bf5162e10108d164b22c23aebdf86950723b6ae1330480d35af86812d2a28df6",
+      "candidate_signed_exchange/main/leased_ota_stager.cpp": "00486d66b56ac4d2ca0768521636520ab9f8f92a54f0a588db18bb49e91b7f95",
+      "candidate_signed_exchange/main/local_stream.cpp": "b5d93af4dcf81ee8c98b9d2e7962fbbb35a2e5bd9ceb894597350bf3dc496157",
+      "candidate_signed_exchange/main/loopback_listener.cpp": "fa83e6506c17c321dd4def1ba9a39506585119486b9ed88d7a5063a3dea55ab7",
+      "candidate_signed_exchange/main/nvs_boot_runtime.cpp": "136b35f959691f5d404ea433d2b1000c1fd78414264d2c4b7aa50caeda8d215b",
+      "candidate_signed_exchange/main/nvs_installed_manifest.cpp": "969f68cd1ff308697a99b625b9fbd9b93991cd3cc0d3c7ae1cffb9b7297fa0ca",
+      "candidate_signed_exchange/main/nvs_local_storage.cpp": "3d0215a42fe9a824d879f6c4e3a38e0580dd6db5ba862968620025bac69e5a4b",
+      "candidate_signed_exchange/main/nvs_ota_selection_journal.cpp": "32f1e94ba9026e3d5d2b302a901483a45009880c2af08600e36062cc3f5f1a14",
+      "candidate_signed_exchange/main/nvs_wifi_profile.cpp": "5aaaf49a6bac6b814ef3e749460d806b81aec1e5bab431cd007d3763e388370d",
+      "candidate_signed_exchange/main/owned_loopback_exchange.cpp": "2060ec96fdefcbf6ae7a30cc818fdcef6109383c10545d14d6c29be663d2e254",
+      "candidate_signed_exchange/main/peer_provision.cpp": "f9d58765b7f429f516f118168efdc98b38a013fcaf4715931a20b0654de70266",
+      "candidate_signed_exchange/main/platform_clock.cpp": "8596d37499fd83b45ce04e7a2b949082540fbad6000dfc859ff6e5a6aaee69f3",
+      "candidate_signed_exchange/main/platform_entropy.cpp": "db1632c19a8f006d8a8e3ec034cfcb26559adb2d154368b28f334f0b3057b44c",
+      "candidate_signed_exchange/main/printer_http_exchange.cpp": "4c405772c80d63004212e6106f3b7a830260d66daa74a877d4c8e5665b05aa7f",
+      "candidate_signed_exchange/main/sdk_boot_observation.cpp": "4c3566828e163e76cdcb92137eccca6fdf4401403ca8bd4a2bdd527d90f6ef8f",
+      "candidate_signed_exchange/main/sdk_local_tls.cpp": "3696447fb852bcaffb6e06f9df2555ef5d01a59232814dca364b1f7cf778bb01",
+      "candidate_signed_exchange/main/sdk_ota_stager.cpp": "247b5455f33af5794238ce5d3ffa63e90cbd98a82a74f4e12d7c89075b7a8fb3",
+      "candidate_signed_exchange/main/sdk_station_application.cpp": "63e123939e5142b4fda1fbb51dbdc6abe9b0b3fc31a061309137aa53c97ef49c",
+      "candidate_signed_exchange/main/signed_http_exchange.cpp": "b0ef89f6c818f410b6ccf0ac8e987d81bea964aea2439c57581a473c01d3884d",
+      "candidate_signed_exchange/main/signed_reply_server.cpp": "66d334429dc27cb17466381703bf8cf3c2c3b8612d42c3fedcd473e9cf280dd5",
+      "candidate_signed_exchange/main/signed_reply_verifier.cpp": "e8bd114d7295f9c1c509f57701467beea3c082422b7a27daa073dc343ebb942f",
+      "candidate_signed_exchange/main/sodium_image_verifier.cpp": "8403a333d77b00e7552eb560ecfbb55ec825e763b76dc8a8ca8b75638016be5b",
+      "candidate_signed_exchange/main/station_lifecycle.cpp": "fd474046c3ecb1fff4402b90f44d6263cee5ef3aa75b46540ce979832174b6f1",
+      "candidate_signed_exchange/main/station_network_events.cpp": "8fd7b10b7241dad104bda72ffdffa7ad9ecbca9b97982ff7872cfc35fcb857e4",
+      "candidate_signed_exchange/main/station_trial_driver.cpp": "69b941c3145eff68e6d4514a4283facf005eb12080c07b13ee03bcad74eb6881",
+      "candidate_signed_exchange/main/unverified_http_reply.cpp": "94ca6a74143631ca6bf5b8620ffea2e90c1673fe1a11172ddc0426f82ec1e2f9",
+      "candidate_signed_target/main/fixture.cpp": "a5a11408e8c07e049c86910d6375dc66c3cc7cbfffe7dbc67a903de7a8ebb53f",
+      "candidate_signed_target/main/sodium_signature_grant.cpp": "fc39a0f30aebe92345b9fbe7e37ca2fe9ce3024f9133fbcba4a2f31ea6e5beed",
+      "candidate_sodium/main/sodium_verifier.cpp": "7a0a2a810179f14009228a74d23927b7167e84dc33d15d8a2eaa78395fae47a0",
+      "host/components/thm_config/mock_config.cpp": "dd448cf2c6c5ceace61f1c907a87b506e56099f228c4d42754706d67ecf8871a",
+      "host/components/thm_config/mock_fault_journal.cpp": "5f3288843d3a4229e3422022b4e070f7bc3bd6d6d3aacf457560db1f2205a8f6",
+      "host/components/thm_diagnostics/mock_diagnostics.cpp": "e28415f3a23462a06968efc193ce093e6e73030ecc6286d4b4846eb88c3f7dac",
+      "host/components/thm_fan/mock_fan.cpp": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e",
+      "host/components/thm_heater/mock_heater.cpp": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815",
+      "host/components/thm_local_ui/mock_local_ui.cpp": "bd0984c3cb9218ec36dc02d59121a0dbfa2039b700b494c9594a9cd0ed9fbbb1",
+      "host/components/thm_modes/mock_modes.cpp": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc",
+      "host/components/thm_output_gate/mock_output_gate.cpp": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9",
+      "host/components/thm_regulation/mock_regulation.cpp": "c45bdd8c8d4aa3fa2d33356c4aad92f4dea160ccaee800e5df5039acfe2ed293",
+      "host/components/thm_safety/mock_safety.cpp": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9",
+      "host/components/thm_sensor/mock_sensor.cpp": "a3c25d0b4176ca0c908f8154136cc0ad327acd731bf5090709c4ff0108e309e9",
+      "sdk_wifi_probe/sdk_wifi_boot_preparation.cpp": "5ad6002614c26c0142c3422f1f72a685e8e8899c46e74373b41d528babf8bd76",
+      "sdk_wifi_probe/sdk_wifi_drain_probe.cpp": "ef2d16a4696c9ac59f75f7ab65ed50d8f46660d3eca130e604a2d9517031292b",
+      "sdk_wifi_probe/sdk_wifi_start_probe.cpp": "ff7143fa4899f93f73ab49975141656cc0648bfa5bb9462c3718144588f785d0",
+      "sdk_wifi_probe/sdk_wifi_stop_probe.cpp": "fe2c3497b2ece886aacd24d6e821679b3b20c636477329edb9e2e08817bd0bc6",
+      "software_candidate/components/thm_api/api_wire_input.cpp": "0483906e3a8140980766ac5cbc718801c22314dd486e79dfcd9d9d4aeb8a7053",
+      "software_candidate/components/thm_api/native_api_ingress.cpp": "b85151c936ba67f47854202a12295ea37e1a05e7c4f9fcfaeac55196ebb1564c",
+      "software_candidate/components/thm_api/signed_api_ingress.cpp": "badcc12619a86611819682c575b595ecbdb1f3f80027607890bf7eb98bf61bf2",
+      "software_candidate/components/thm_api/signed_http_socket_owner.cpp": "c06ee810c9e0ef37759216074001a5b578453779d2dbb1b1c69493090ac0da29",
+      "software_candidate/components/thm_config/maintenance_config_owner.cpp": "e9692acd0debb4e62c925e39e0868054c307637f62e38ad5f20beee7af124408",
+      "software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp": "23bf3ca9a76930d0297ca87fb6bdf4df7d5e2dc94c26ae0ce05fc6f6ebbe1014",
+      "software_candidate/components/thm_http/api_eof_socket_ingress.cpp": "02b6a57e3e7fdad461e4ac27edfcfbfe410ebed0a569d2c3e77da167d98c956c",
+      "software_candidate/components/thm_http/http_api_wire.cpp": "5c2004b8507cd65882ce7f4a94db24eca51fe28dfc2d31fac7a67e22e8e0f15f",
+      "software_candidate/components/thm_http/http_response_reader.cpp": "fae920556c6169764a2f1f6575a24e71035fc8dfa284906ba1221b53cc818b64",
+      "software_candidate/components/thm_modes/maintenance_intent_owner.cpp": "f95e2ecab69293bbd7cfd2683d8d8c5b16b1120e7458ac5499dd8534d0b4d8f8",
+      "software_candidate/components/thm_modes/remote_stop_owner.cpp": "ae506476ec62a19b81fdedb27e62b92d75b92bde3687ec11361525f24207b8ba",
+      "software_candidate/components/thm_mqtt/mqtt_api_wire.cpp": "33352c18e0c06930e98496a108c5de2046a9752d72734284c8b7a2cfa8f16ba7",
+      "software_candidate/components/thm_mqtt/mqtt_message_reader.cpp": "a8848a28745ebe6a52ea2a5f59812850e13cb9f03e87e0563104f8ea1b9fa2e0",
+      "software_candidate/components/thm_platform/boot_evidence_owner.cpp": "038bda29d3beb9dd2bc6f35001ecc3432c216cdf2244a01ff66ba32c24fab41b",
+      "software_candidate/components/thm_printer_bambu/bambu_report_observation.cpp": "b08e30fa7890919e1550f2ce68a651eb4c3bd867bc3b7c68b087194e0969bea9",
+      "software_candidate/components/thm_printer_klipper/moonraker_observation.cpp": "4b8dd2ccc301c343a964baeb9534279d5baf0bbf1a4d7d2e4f7f67731b96b867",
+      "software_candidate/components/thm_printer_prusa/prusalink_observation.cpp": "8555251573097027343d16ec7167fc898b730df3b3bce5c1978f38facf4f6594",
+      "software_candidate/components/thm_printer_snapmaker/snapmaker_status_observation.cpp": "ed4a70d348bae6a91a51784f96c6ea3dfc33f7ebc5845e05685158f2d7f52943",
+      "software_candidate/components/thm_printer_snapmaker/snapmaker_status_request.cpp": "c5eddff3a1b24463b481a32658f8a6ea72a4da8720563d0b0a41549c4a4de7a5",
+      "software_candidate/components/thm_safety/maintenance_admission_owner.cpp": "fe3c39718bf282d7040546fa20e42d4dd4ee758bece6d4e02a4a231871ae9fa7",
+      "software_candidate/components/thm_storage/flash_completion_witness.cpp": "22a596728f090b97b97994f71770bec0222dcec603c66a1af6048c2af54c8375",
+      "software_candidate/components/thm_storage/flash_lease_owner.cpp": "200ed8beb3d1273240add68fc1bd2b57f5a84f6c94c1c11ecb62c0eaf1af69b0",
+      "software_candidate/components/thm_update/configured_update_owner.cpp": "d559de3a032f32303b0bdc674370334740dfd8a243d109b737db4d9b65e615ed",
+      "software_candidate/components/thm_update/maintenance_session.cpp": "d5e684443a0e18eaceea9821d800215c46f65580a1058ba580d69002228f94ee",
+      "software_candidate/components/thm_update/update_lease_session.cpp": "de7cb0cb1d2a4f7f2c2287d04af8fae2bc48c9f85a8164786f636c8549b3f599",
+      "software_candidate/components/thm_update/update_request_owner.cpp": "48901a74cf8664f4937ab9a823bf22f22dd47539fff588d00b9306983f1259d0",
+      "software_candidate/components/thm_web_ui/web_ui_proof.cpp": "6e0a02cb639fa0410b662af60c9f254ef235c68c4628114ee26a9aebe3ab5ed5",
+      "software_candidate/components/thm_websocket/websocket_api_wire.cpp": "06a066f5bc4cdbb4c91763c34c2828257f7533d4c47cc904d8ae488868a90d2e",
+      "software_candidate/components/thm_wifi/network_status_owner.cpp": "1e645aea27b3fb1e37a1aae97235ca08dc1960c059c8f779a361ccccd547760b",
+      "software_candidate/components/thm_wifi/wifi_setup_owner.cpp": "00fa23a3103d55b9725aa179c98ad23ba9a85549cef569f9c0e0f265422be280"
+    },
+    "license_hashes": {
+      "LICENSE": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683",
+      "libsodium/LICENSE": "508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683"
+    },
+    "physical_operation_authorized": false,
+    "runtime_executed": false,
+    "scope": "ISOLATED_SIGNED_EXCHANGE_LINK_ONLY",
+    "sdk_units": 710,
+    "section_bytes": {
+      ".comment": 134,
+      ".debug_abbrev": 685769,
+      ".debug_aranges": 74648,
+      ".debug_frame": 264532,
+      ".debug_info": 7972867,
+      ".debug_line": 3279708,
+      ".debug_line_str": 8346,
+      ".debug_loc": 2682003,
+      ".debug_loclists": 133385,
+      ".debug_ranges": 266136,
+      ".debug_rnglists": 14723,
+      ".debug_str": 1631502,
+      ".dram0.bss": 20648,
+      ".dram0.data": 14368,
+      ".dram0.dummy": 65536,
+      ".dram0.heap_start": 8,
+      ".flash.appdesc": 256,
+      ".flash.init_array": 260,
+      ".flash.rodata": 170380,
+      ".flash.rodata_noload": 17369,
+      ".flash.tbss": 36,
+      ".flash.tdata": 16,
+      ".flash.text": 984080,
+      ".flash_rodata_dummy": 1048576,
+      ".iram0.bss": 0,
+      ".iram0.data": 0,
+      ".iram0.end": 0,
+      ".iram0.text": 65440,
+      ".iram0.text_end": 96,
+      ".noinit": 0,
+      ".noload": 4,
+      ".riscv.attributes": 81,
+      ".rtc.force_fast": 0,
+      ".rtc.force_slow": 36,
+      ".rtc.text": 0,
+      ".rtc_noinit": 0,
+      ".rtc_reserved": 24
+    },
+    "shared_header_sha256": {
+      "bounded_json_syntax.hpp": "b41075480d9ce7489c59ea92892557fa4e88b36a5e3b4ec1c78ff52786292954",
+      "printer_advisory_model.hpp": "4ebc3f808ad1f9de93f0df6dd64004c3a844170ef46eb54a90e2e8cdf092ebc4"
+    },
+    "update_simulator_header_sha256": "9e4afa4447554f19e632e52b819e2043d282c5f77eb47d3049c56b38c4a334e5",
+    "job_id": 163395103175,
+    "conclusion": "success",
+    "exact_checkout_verified": true,
+    "exact_checkout_commit": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+    "first_party_units": 84,
+    "selected_runtime": {
+      "artifact_uploaded": false,
+      "board_provider_headers": {
+        "target_mock/components/thm_board/include/thm/mock_board.hpp": "3a3ba2efd886b554aa5c83906b59f0f4daff51bc97a826136354b9cec669436c",
+        "target_mock/components/thm_hal/include/thm/mock_hal.hpp": "f021b199a144a971146c725fe1028c4721f0c3f9b5436e253dc8e85d919c3ec2"
+      },
+      "boot_heap_report": {
+        "atomic_snapshot": false,
+        "hard_latency_bound": false,
+        "heap_measured": false,
+        "overlapping_pools": true,
+        "pair_budget_us": 10000,
+        "runtime_executed": false,
+        "scope": "SDK_SEQUENTIAL_INTERNAL_8BIT_AND_DMA_SUBSET_LINK_ONLY"
+      },
+      "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+      "elf_bytes": 14021584,
+      "elf_sha256": "3b0df21fdb0b8b0d8c18fd751adfb33bdfbfa1b0ff9bfc146fc6f2e8dd4dd6be",
+      "entry_stack": {
+        "dynamic_bounded": 0,
+        "dynamic_unbounded": 0,
+        "functions": 21,
+        "largest_frames": [
+          {
+            "bytes": 432,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:63:17:void app_main()",
+            "kind": "static"
+          },
+          {
+            "bytes": 208,
+            "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:132:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          },
+          {
+            "bytes": 208,
+            "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:47:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          },
+          {
+            "bytes": 176,
+            "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:74:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+            "kind": "static"
+          },
+          {
+            "bytes": 128,
+            "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:46:24:void {anonymous}::report_boot_heap()",
+            "kind": "static"
+          }
+        ],
+        "matched_function_records": {
+          "NetworkOwnerLoop<Root>::dispatch(bool)": [
+            {
+              "bytes": 208,
+              "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:132:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+              "kind": "static"
+            }
+          ],
+          "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+            {
+              "bytes": 176,
+              "function": "/work/firmware/candidate_signed_exchange/main/network_owner_loop.hpp:74:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+              "kind": "static"
+            }
+          ],
+          "SdkNetworkOwnerLoop<Root>::advance()": [
+            {
+              "bytes": 208,
+              "function": "/work/firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp:47:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+              "kind": "static"
+            }
+          ],
+          "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+          "SelectedRuntimeRoot::providers_unavailable()": [
+            {
+              "bytes": 112,
+              "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.hpp:48:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+              "kind": "static"
+            }
+          ],
+          "report_boot_heap()": [
+            {
+              "bytes": 128,
+              "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:46:24:void {anonymous}::report_boot_heap()",
+              "kind": "static"
+            }
+          ],
+          "report_boot_reset()": [
+            {
+              "bytes": 16,
+              "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:10:24:void {anonymous}::report_boot_reset()",
+              "kind": "static"
+            }
+          ],
+          "report_boot_stack()": [
+            {
+              "bytes": 16,
+              "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:17:24:void {anonymous}::report_boot_stack()",
+              "kind": "static"
+            }
+          ],
+          "report_heap_sample(": [
+            {
+              "bytes": 32,
+              "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:32:24:void {anonymous}::report_heap_sample(const char*, const char*, const thm::ResourceSample&, uint64_t)",
+              "kind": "static"
+            }
+          ],
+          "void app_main()": [
+            {
+              "bytes": 432,
+              "function": "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp:63:17:void app_main()",
+              "kind": "static"
+            }
+          ]
+        }
+      },
+      "first_party": {
+        "candidate_signed_exchange/main/blob_checkpoint.cpp": "beac4f577a2042b4af2d9c015ad3d3403af32d1637c8a1438c121526161c856c",
+        "candidate_signed_exchange/main/boot_confirmation.cpp": "927121cdca303c030d23c815012d26cbdfdb51a8efa1573c9a3f2bae117f8a4f",
+        "candidate_signed_exchange/main/candidate_application.cpp": "77da30acc46237860c9259913118625d33723507e4c5379c4b44f44a8927431e",
+        "candidate_signed_exchange/main/candidate_printer.cpp": "ac75506845acc00af59ce646d9f5767ca387aa48bf67f6481f93644bc615e324",
+        "candidate_signed_exchange/main/challenge_client.cpp": "2cfa29d6561b63671c897a6288091320f55f03b337b49c14f7c70bb6f69bfce9",
+        "candidate_signed_exchange/main/challenge_listener.cpp": "3189a08eecaa57c97267b7b50e7011f50b9ee8185e61aaf8c8c3d431ef27254a",
+        "candidate_signed_exchange/main/challenge_tcp.cpp": "351f3e82297e87ac8213a541a81adf938aece9059a2cd1ef003b0b059b307a72",
+        "candidate_signed_exchange/main/challenge_wire.cpp": "f164a720b29a5d8786b49472182448f9abe44ffa0f4d57d53f4ca5c440bad37a",
+        "candidate_signed_exchange/main/durable_local_service.cpp": "067cc72a9c691cb7bfc6703425956ed20d09023e67f3c19abdecd10337f5e2c3",
+        "candidate_signed_exchange/main/leased_ota_stager.cpp": "00486d66b56ac4d2ca0768521636520ab9f8f92a54f0a588db18bb49e91b7f95",
+        "candidate_signed_exchange/main/local_stream.cpp": "b5d93af4dcf81ee8c98b9d2e7962fbbb35a2e5bd9ceb894597350bf3dc496157",
+        "candidate_signed_exchange/main/loopback_listener.cpp": "fa83e6506c17c321dd4def1ba9a39506585119486b9ed88d7a5063a3dea55ab7",
+        "candidate_signed_exchange/main/nvs_boot_runtime.cpp": "136b35f959691f5d404ea433d2b1000c1fd78414264d2c4b7aa50caeda8d215b",
+        "candidate_signed_exchange/main/nvs_installed_manifest.cpp": "969f68cd1ff308697a99b625b9fbd9b93991cd3cc0d3c7ae1cffb9b7297fa0ca",
+        "candidate_signed_exchange/main/nvs_local_storage.cpp": "3d0215a42fe9a824d879f6c4e3a38e0580dd6db5ba862968620025bac69e5a4b",
+        "candidate_signed_exchange/main/nvs_ota_selection_journal.cpp": "32f1e94ba9026e3d5d2b302a901483a45009880c2af08600e36062cc3f5f1a14",
+        "candidate_signed_exchange/main/nvs_wifi_profile.cpp": "5aaaf49a6bac6b814ef3e749460d806b81aec1e5bab431cd007d3763e388370d",
+        "candidate_signed_exchange/main/owned_loopback_exchange.cpp": "2060ec96fdefcbf6ae7a30cc818fdcef6109383c10545d14d6c29be663d2e254",
+        "candidate_signed_exchange/main/peer_provision.cpp": "f9d58765b7f429f516f118168efdc98b38a013fcaf4715931a20b0654de70266",
+        "candidate_signed_exchange/main/platform_clock.cpp": "8596d37499fd83b45ce04e7a2b949082540fbad6000dfc859ff6e5a6aaee69f3",
+        "candidate_signed_exchange/main/platform_entropy.cpp": "db1632c19a8f006d8a8e3ec034cfcb26559adb2d154368b28f334f0b3057b44c",
+        "candidate_signed_exchange/main/printer_http_exchange.cpp": "4c405772c80d63004212e6106f3b7a830260d66daa74a877d4c8e5665b05aa7f",
+        "candidate_signed_exchange/main/sdk_boot_observation.cpp": "4c3566828e163e76cdcb92137eccca6fdf4401403ca8bd4a2bdd527d90f6ef8f",
+        "candidate_signed_exchange/main/sdk_local_tls.cpp": "3696447fb852bcaffb6e06f9df2555ef5d01a59232814dca364b1f7cf778bb01",
+        "candidate_signed_exchange/main/sdk_ota_stager.cpp": "247b5455f33af5794238ce5d3ffa63e90cbd98a82a74f4e12d7c89075b7a8fb3",
+        "candidate_signed_exchange/main/sdk_station_application.cpp": "63e123939e5142b4fda1fbb51dbdc6abe9b0b3fc31a061309137aa53c97ef49c",
+        "candidate_signed_exchange/main/selected_runtime.cpp": "f8272eaf46db80b88f7424a93f406e53e2f22b73a1111dae67c2c2e5aa9ceac4",
+        "candidate_signed_exchange/main/signed_http_exchange.cpp": "b0ef89f6c818f410b6ccf0ac8e987d81bea964aea2439c57581a473c01d3884d",
+        "candidate_signed_exchange/main/signed_reply_server.cpp": "66d334429dc27cb17466381703bf8cf3c2c3b8612d42c3fedcd473e9cf280dd5",
+        "candidate_signed_exchange/main/signed_reply_verifier.cpp": "e8bd114d7295f9c1c509f57701467beea3c082422b7a27daa073dc343ebb942f",
+        "candidate_signed_exchange/main/sodium_image_verifier.cpp": "8403a333d77b00e7552eb560ecfbb55ec825e763b76dc8a8ca8b75638016be5b",
+        "candidate_signed_exchange/main/station_lifecycle.cpp": "fd474046c3ecb1fff4402b90f44d6263cee5ef3aa75b46540ce979832174b6f1",
+        "candidate_signed_exchange/main/station_network_events.cpp": "8fd7b10b7241dad104bda72ffdffa7ad9ecbca9b97982ff7872cfc35fcb857e4",
+        "candidate_signed_exchange/main/station_trial_driver.cpp": "69b941c3145eff68e6d4514a4283facf005eb12080c07b13ee03bcad74eb6881",
+        "candidate_signed_exchange/main/unverified_http_reply.cpp": "94ca6a74143631ca6bf5b8620ffea2e90c1673fe1a11172ddc0426f82ec1e2f9",
+        "candidate_signed_target/main/sodium_signature_grant.cpp": "fc39a0f30aebe92345b9fbe7e37ca2fe9ce3024f9133fbcba4a2f31ea6e5beed",
+        "candidate_sodium/main/sodium_verifier.cpp": "7a0a2a810179f14009228a74d23927b7167e84dc33d15d8a2eaa78395fae47a0",
+        "host/components/thm_config/mock_config.cpp": "dd448cf2c6c5ceace61f1c907a87b506e56099f228c4d42754706d67ecf8871a",
+        "host/components/thm_config/mock_fault_journal.cpp": "5f3288843d3a4229e3422022b4e070f7bc3bd6d6d3aacf457560db1f2205a8f6",
+        "host/components/thm_diagnostics/mock_diagnostics.cpp": "e28415f3a23462a06968efc193ce093e6e73030ecc6286d4b4846eb88c3f7dac",
+        "host/components/thm_fan/mock_fan.cpp": "41180b97f36ae0864057ea5205b29c4c9cfb718c019305b9fa25f9dbc8cc783e",
+        "host/components/thm_heater/mock_heater.cpp": "080324e3f518af809e45cfde4c32b5ac0fd46db910017d9648f755cecf6c5815",
+        "host/components/thm_local_ui/mock_local_ui.cpp": "bd0984c3cb9218ec36dc02d59121a0dbfa2039b700b494c9594a9cd0ed9fbbb1",
+        "host/components/thm_modes/mock_modes.cpp": "a6bd5f31c4fae997cb8064147169f500b5d8db709d41b1ce49bb54fdf45039dc",
+        "host/components/thm_output_gate/mock_output_gate.cpp": "c5d4eceee74c1aa9eb0709f79795206be2d5a971f7c6fd2309803886b89ef9f9",
+        "host/components/thm_regulation/mock_regulation.cpp": "c45bdd8c8d4aa3fa2d33356c4aad92f4dea160ccaee800e5df5039acfe2ed293",
+        "host/components/thm_safety/mock_safety.cpp": "935e053d264f8f616ea401f87f124c7ab057c010fa17f611a488addb42ecf6e9",
+        "host/components/thm_sensor/mock_sensor.cpp": "a3c25d0b4176ca0c908f8154136cc0ad327acd731bf5090709c4ff0108e309e9",
+        "sdk_wifi_probe/sdk_resource_sample.cpp": "dab519a3dcca09d882c827681b807fde461e132f5a4508c9ea70768c17b78f25",
+        "sdk_wifi_probe/sdk_wifi_boot_preparation.cpp": "5ad6002614c26c0142c3422f1f72a685e8e8899c46e74373b41d528babf8bd76",
+        "sdk_wifi_probe/sdk_wifi_drain_probe.cpp": "ef2d16a4696c9ac59f75f7ab65ed50d8f46660d3eca130e604a2d9517031292b",
+        "sdk_wifi_probe/sdk_wifi_start_probe.cpp": "ff7143fa4899f93f73ab49975141656cc0648bfa5bb9462c3718144588f785d0",
+        "sdk_wifi_probe/sdk_wifi_stop_probe.cpp": "fe2c3497b2ece886aacd24d6e821679b3b20c636477329edb9e2e08817bd0bc6",
+        "software_candidate/components/thm_api/api_wire_input.cpp": "0483906e3a8140980766ac5cbc718801c22314dd486e79dfcd9d9d4aeb8a7053",
+        "software_candidate/components/thm_api/native_api_ingress.cpp": "b85151c936ba67f47854202a12295ea37e1a05e7c4f9fcfaeac55196ebb1564c",
+        "software_candidate/components/thm_api/signed_api_ingress.cpp": "badcc12619a86611819682c575b595ecbdb1f3f80027607890bf7eb98bf61bf2",
+        "software_candidate/components/thm_api/signed_http_socket_owner.cpp": "c06ee810c9e0ef37759216074001a5b578453779d2dbb1b1c69493090ac0da29",
+        "software_candidate/components/thm_config/maintenance_config_owner.cpp": "e9692acd0debb4e62c925e39e0868054c307637f62e38ad5f20beee7af124408",
+        "software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp": "23bf3ca9a76930d0297ca87fb6bdf4df7d5e2dc94c26ae0ce05fc6f6ebbe1014",
+        "software_candidate/components/thm_http/api_eof_socket_ingress.cpp": "02b6a57e3e7fdad461e4ac27edfcfbfe410ebed0a569d2c3e77da167d98c956c",
+        "software_candidate/components/thm_http/http_api_wire.cpp": "5c2004b8507cd65882ce7f4a94db24eca51fe28dfc2d31fac7a67e22e8e0f15f",
+        "software_candidate/components/thm_http/http_response_reader.cpp": "fae920556c6169764a2f1f6575a24e71035fc8dfa284906ba1221b53cc818b64",
+        "software_candidate/components/thm_modes/maintenance_intent_owner.cpp": "f95e2ecab69293bbd7cfd2683d8d8c5b16b1120e7458ac5499dd8534d0b4d8f8",
+        "software_candidate/components/thm_modes/remote_stop_owner.cpp": "ae506476ec62a19b81fdedb27e62b92d75b92bde3687ec11361525f24207b8ba",
+        "software_candidate/components/thm_mqtt/mqtt_api_wire.cpp": "33352c18e0c06930e98496a108c5de2046a9752d72734284c8b7a2cfa8f16ba7",
+        "software_candidate/components/thm_mqtt/mqtt_message_reader.cpp": "a8848a28745ebe6a52ea2a5f59812850e13cb9f03e87e0563104f8ea1b9fa2e0",
+        "software_candidate/components/thm_platform/boot_evidence_owner.cpp": "038bda29d3beb9dd2bc6f35001ecc3432c216cdf2244a01ff66ba32c24fab41b",
+        "software_candidate/components/thm_printer_bambu/bambu_report_observation.cpp": "b08e30fa7890919e1550f2ce68a651eb4c3bd867bc3b7c68b087194e0969bea9",
+        "software_candidate/components/thm_printer_klipper/moonraker_observation.cpp": "4b8dd2ccc301c343a964baeb9534279d5baf0bbf1a4d7d2e4f7f67731b96b867",
+        "software_candidate/components/thm_printer_prusa/prusalink_observation.cpp": "8555251573097027343d16ec7167fc898b730df3b3bce5c1978f38facf4f6594",
+        "software_candidate/components/thm_printer_snapmaker/snapmaker_status_observation.cpp": "ed4a70d348bae6a91a51784f96c6ea3dfc33f7ebc5845e05685158f2d7f52943",
+        "software_candidate/components/thm_printer_snapmaker/snapmaker_status_request.cpp": "c5eddff3a1b24463b481a32658f8a6ea72a4da8720563d0b0a41549c4a4de7a5",
+        "software_candidate/components/thm_safety/maintenance_admission_owner.cpp": "fe3c39718bf282d7040546fa20e42d4dd4ee758bece6d4e02a4a231871ae9fa7",
+        "software_candidate/components/thm_storage/flash_completion_witness.cpp": "22a596728f090b97b97994f71770bec0222dcec603c66a1af6048c2af54c8375",
+        "software_candidate/components/thm_storage/flash_lease_owner.cpp": "200ed8beb3d1273240add68fc1bd2b57f5a84f6c94c1c11ecb62c0eaf1af69b0",
+        "software_candidate/components/thm_update/configured_update_owner.cpp": "d559de3a032f32303b0bdc674370334740dfd8a243d109b737db4d9b65e615ed",
+        "software_candidate/components/thm_update/maintenance_session.cpp": "d5e684443a0e18eaceea9821d800215c46f65580a1058ba580d69002228f94ee",
+        "software_candidate/components/thm_update/update_lease_session.cpp": "de7cb0cb1d2a4f7f2c2287d04af8fae2bc48c9f85a8164786f636c8549b3f599",
+        "software_candidate/components/thm_update/update_request_owner.cpp": "48901a74cf8664f4937ab9a823bf22f22dd47539fff588d00b9306983f1259d0",
+        "software_candidate/components/thm_web_ui/web_ui_proof.cpp": "6e0a02cb639fa0410b662af60c9f254ef235c68c4628114ee26a9aebe3ab5ed5",
+        "software_candidate/components/thm_websocket/websocket_api_wire.cpp": "06a066f5bc4cdbb4c91763c34c2828257f7533d4c47cc904d8ae488868a90d2e",
+        "software_candidate/components/thm_wifi/network_status_owner.cpp": "1e645aea27b3fb1e37a1aae97235ca08dc1960c059c8f779a361ccccd547760b",
+        "software_candidate/components/thm_wifi/wifi_setup_owner.cpp": "00fa23a3103d55b9725aa179c98ad23ba9a85549cef569f9c0e0f265422be280",
+        "target_mock/components/thm_board/mock_board.cpp": "0ced32b4c7f2e121849d8794387c82072c0e82cfa0d10c94a16ebde6d79d926f",
+        "target_mock/components/thm_hal/mock_hal.cpp": "c38fdefa7448448f51ccfa174300a7975ea9b92d9d7b1c4eca68ae0e71d8536d",
+        "web_ui/web_asset.cpp": "3abd28062ed2babad3fc98058b512f9726b78acb5f8befe886fc9d7f16e2d237",
+        "web_ui/web_response.cpp": "4be452121a2481a59f21157dd9682e6cb0811fc0a6c9ff41e8930372743169d4"
+      },
+      "first_party_units": 87,
+      "fixture_elf_sha256": "ac13cdb4276a05128202d98f90ab31fba4868a9b4407ab6cfcbe65f24b70b4e6",
+      "generated_partition_fit": {
+        "app_slot": {
+          "flags": 0,
+          "kind": 0,
+          "label": "factory",
+          "offset": 65536,
+          "size": 1048576,
+          "subtype": 0
+        },
+        "authenticated": false,
+        "configured_flash_bytes": 2097152,
+        "configured_table_offset": 32768,
+        "device_geometry_verified": false,
+        "image_bytes": 664112,
+        "ota_admitted": false,
+        "partition_count": 3,
+        "remaining_app_bytes": 384464,
+        "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
+        "table_bytes": 3072,
+        "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+        "write_authorized": false
+      },
+      "image_bytes": 664112,
+      "image_identity": {
+        "authenticated": false,
+        "checksum": 192,
+        "checksum_matches": true,
+        "chip_id": 5,
+        "device_compatibility_verified": false,
+        "elf_identity_matches": true,
+        "embedded_elf_sha256": "3b0df21fdb0b8b0d8c18fd751adfb33bdfbfa1b0ff9bfc146fc6f2e8dd4dd6be",
+        "entrypoint": 1077413424,
+        "esptool_version": "5.6.0",
+        "image_sha256": "f31f2ceab580a0e42ed3ae65d6874263cbfdc8a2a3022e44457fc7d978584bf4",
+        "product_acceptance": false,
+        "project_name": "thm_selected_runtime",
+        "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
+        "segment_count": 6,
+        "trailing_bytes": 0,
+        "validated_prefix_bytes": 664080,
+        "validation_digest_matches": true,
+        "validation_sha256": "9ee9fd106d786125ff4349b08323c10bbc31e08dfada09ef8ef9e3d2efef9cbc",
+        "write_authorized": false
+      },
+      "image_identity_refusals": {
+        "passed": 4,
+        "scope": "IN_MEMORY_GENERATED_IMAGE_MUTATIONS_ONLY",
+        "total": 4
+      },
+      "image_sha256": "f31f2ceab580a0e42ed3ae65d6874263cbfdc8a2a3022e44457fc7d978584bf4",
+      "main_task_stack_report": {
+        "configured_bytes": 3584,
+        "full_runtime_bound": false,
+        "runtime_executed": false,
+        "runtime_high_water_measured": false,
+        "scope": "SDK_MAIN_TASK_MINIMUM_FREE_BYTES_LINK_ONLY"
+      },
+      "physical_operation_authorized": false,
+      "product_acceptance": false,
+      "quarantine_manifest": {
+        "bytes": 16344,
+        "path": "selected-quarantine-manifest.json",
+        "sha256": "86aea75d9b9063b8347d87d1bf7832b0b3dccc2a94c2ea2c33e6b9755eef2316"
+      },
+      "reset_reason_report": {
+        "fault_cause_verified": false,
+        "runtime_executed": false,
+        "scope": "SDK_RAW_RESET_REASON_LINK_ONLY",
+        "startup_paths": [
+          "ready",
+          "refused"
+        ]
+      },
+      "resource_sampler_header_sha256": "b4601b5eaad00d1fedd3dbbffe7be68b5d96592139a3fdb800f1826eb4bf2c34",
+      "resource_sampler_stack": {
+        "dynamic_bounded": 0,
+        "dynamic_unbounded": 0,
+        "functions": 6,
+        "largest_frames": [
+          {
+            "bytes": 128,
+            "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:34:16:thm::HeapPairStatus thm::{anonymous}::pair_at(thm::HeapPairSample&, uint64_t, int64_t)",
+            "kind": "static"
+          },
+          {
+            "bytes": 64,
+            "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:6:16:thm::ResourceSample thm::{anonymous}::sample_heap_at(uint32_t, uint64_t, int64_t)",
+            "kind": "static"
+          },
+          {
+            "bytes": 32,
+            "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:27:16:thm::ResourceSample thm::sample_internal_heap(uint64_t)",
+            "kind": "static"
+          },
+          {
+            "bytes": 32,
+            "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:30:16:thm::ResourceSample thm::sample_internal_dma_heap(uint64_t)",
+            "kind": "static"
+          },
+          {
+            "bytes": 32,
+            "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:74:16:thm::HeapPairStatus thm::sample_internal_heap_pair_since(HeapPairSample&, uint64_t, uint64_t)",
+            "kind": "static"
+          }
+        ]
+      },
+      "runtime_executed": false,
+      "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
+      "sdkconfig_sha256": "f769b05eb7cdc2f7a1d9a2b70c9f6af477f4724f6a45cc0eaceb577fa32c0fee",
+      "section_bytes": {
+        ".comment": 47,
+        ".debug_abbrev": 502750,
+        ".debug_aranges": 57264,
+        ".debug_frame": 197244,
+        ".debug_info": 5606430,
+        ".debug_line": 2494376,
+        ".debug_line_str": 8210,
+        ".debug_loc": 2013036,
+        ".debug_loclists": 133143,
+        ".debug_ranges": 205664,
+        ".debug_rnglists": 14703,
+        ".debug_str": 1241179,
+        ".dram0.bss": 15856,
+        ".dram0.data": 7900,
+        ".dram0.dummy": 35840,
+        ".dram0.heap_start": 0,
+        ".flash.appdesc": 256,
+        ".flash.init_array": 260,
+        ".flash.rodata": 128488,
+        ".flash.tbss": 36,
+        ".flash.tdata": 16,
+        ".flash.text": 491680,
+        ".flash_rodata_dummy": 524288,
+        ".iram0.bss": 0,
+        ".iram0.data": 0,
+        ".iram0.end": 0,
+        ".iram0.text": 35362,
+        ".iram0.text_end": 478,
+        ".noinit": 0,
+        ".noload": 4,
+        ".riscv.attributes": 81,
+        ".rtc.force_fast": 0,
+        ".rtc.force_slow": 36,
+        ".rtc.text": 0,
+        ".rtc_noinit": 0,
+        ".rtc_reserved": 24
+      },
+      "selected_only_source_units": [
+        "candidate_signed_exchange/main/selected_runtime.cpp",
+        "sdk_wifi_probe/sdk_resource_sample.cpp",
+        "target_mock/components/thm_board/mock_board.cpp",
+        "target_mock/components/thm_hal/mock_hal.cpp",
+        "web_ui/web_asset.cpp",
+        "web_ui/web_response.cpp"
+      ],
+      "shared_source_units": 81,
+      "static_web_preview": {
+        "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
+        "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
+        "generated_header_sha256": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
+        "gzip_bytes": 1224,
+        "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+        "header_sha256": {
+          "web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
+          "web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd"
+        },
+        "network_transport_admitted": false,
+        "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
+        "raw_bytes": 2527,
+        "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+        "runtime_executed": false,
+        "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
+      },
+      "thermal_startup_stack": {
+        "call_chain_bound": false,
+        "configured_main_task_stack_bytes": 3584,
+        "dynamic_unbounded_in_observed_units": 0,
+        "runtime_high_water_measured": false,
+        "scope": "SELECTED_BUILD_PER_FUNCTION_GCC_FRAME_RECORDS_ONLY",
+        "unit_count": 8,
+        "units": {
+          "candidate_signed_exchange/main/candidate_application.cpp": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 112,
+            "largest_frames": [
+              {
+                "bytes": 560,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:749:17:thm::candidate::WifiSetupResult thm::qualification::CandidateApplication::stored_wifi_raw(uint64_t, std::optional<thm::candidate::WifiProfileRecord>, thm::candidate::NetworkTick, bool)",
+                "kind": "static"
+              },
+              {
+                "bytes": 544,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:141:19:0()",
+                "kind": "static"
+              },
+              {
+                "bytes": 496,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:73:6:bool thm::qualification::CandidateApplication::evaluate_thermal_denial(std::optional<long long unsigned int>)",
+                "kind": "static"
+              },
+              {
+                "bytes": 480,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:16:1:thm::qualification::CandidateApplication::CandidateApplication(const thm::MockSafetyConfig&, const thm::NumericMockConfig&, thm::candidate::NetworkTick, uint64_t, const thm::qualification::CandidateLocalStorage&, const thm::candidate::ImageTrustPolicy&, const thm::qualification::CandidateWifiSetup&, const thm::qualification::OtaTargetInspectionPort&)",
+                "kind": "static"
+              },
+              {
+                "bytes": 480,
+                "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:362:6:bool thm::qualification::CandidateApplication::start_periodic_printer(thm::qualification::NvsPrinterTrustAuthority&, thm::qualification::LanTlsEndpoint, std::string_view, std::span<const unsigned char>, thm::qualification::TlsWallTimePort, thm::candidate::SessionToken, thm::candidate::NetworkTick, thm::candidate::NetworkTick, unsigned int, bool)",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "CandidateApplication::evaluate_thermal_denial(": [
+                {
+                  "bytes": 496,
+                  "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:73:6:bool thm::qualification::CandidateApplication::evaluate_thermal_denial(std::optional<long long unsigned int>)",
+                  "kind": "static"
+                }
+              ],
+              "CandidateApplication::observe_safety(": [
+                {
+                  "bytes": 352,
+                  "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:54:6:void thm::qualification::CandidateApplication::observe_safety(std::optional<long long unsigned int>)",
+                  "kind": "static"
+                }
+              ],
+              "CandidateApplication::observe_unconfigured_thermal(": [
+                {
+                  "bytes": 96,
+                  "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:116:6:bool thm::qualification::CandidateApplication::observe_unconfigured_thermal()",
+                  "kind": "static"
+                }
+              ],
+              "CandidateApplication::unconfigured_thermal_denial_observed(": [
+                {
+                  "bytes": 64,
+                  "function": "/work/firmware/candidate_signed_exchange/main/candidate_application.cpp:92:6:bool thm::qualification::CandidateApplication::unconfigured_thermal_denial_observed() const",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "candidate_signed_exchange/main/platform_clock.cpp": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 1,
+            "largest_frames": [
+              {
+                "bytes": 16,
+                "function": "/work/firmware/candidate_signed_exchange/main/platform_clock.cpp:12:28:std::optional<long long unsigned int> thm::qualification::platform_monotonic_tick()",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "platform_monotonic_tick(": [
+                {
+                  "bytes": 16,
+                  "function": "/work/firmware/candidate_signed_exchange/main/platform_clock.cpp:12:28:std::optional<long long unsigned int> thm::qualification::platform_monotonic_tick()",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "host/components/thm_fan/mock_fan.cpp": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 1,
+            "largest_frames": [
+              {
+                "bytes": 16,
+                "function": "/work/firmware/host/components/thm_fan/mock_fan.cpp:3:15:thm::FanIntentView thm::MockFan::evaluate(const thm::ThermalMockContext&, const thm::ProtectiveCoolingAssessment&, std::optional<long long unsigned int>) const",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "MockFan::evaluate(": [
+                {
+                  "bytes": 16,
+                  "function": "/work/firmware/host/components/thm_fan/mock_fan.cpp:3:15:thm::FanIntentView thm::MockFan::evaluate(const thm::ThermalMockContext&, const thm::ProtectiveCoolingAssessment&, std::optional<long long unsigned int>) const",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "host/components/thm_heater/mock_heater.cpp": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 1,
+            "largest_frames": [
+              {
+                "bytes": 16,
+                "function": "/work/firmware/host/components/thm_heater/mock_heater.cpp:3:18:thm::HeaterIntentView thm::MockHeater::evaluate(const thm::ThermalMockContext&) const",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "MockHeater::evaluate(": [
+                {
+                  "bytes": 16,
+                  "function": "/work/firmware/host/components/thm_heater/mock_heater.cpp:3:18:thm::HeaterIntentView thm::MockHeater::evaluate(const thm::ThermalMockContext&) const",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "host/components/thm_output_gate/mock_output_gate.cpp": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 6,
+            "largest_frames": [
+              {
+                "bytes": 192,
+                "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:31:16:thm::MockGateResult thm::MockOutputGate::evaluate(const thm::MockGateRequest*)",
+                "kind": "static"
+              },
+              {
+                "bytes": 16,
+                "function": "/work/firmware/host/components/thm_contracts/include/thm/contracts.hpp:14:39:std::optional<long long unsigned int> thm::ClockPort::now() const",
+                "kind": "static"
+              },
+              {
+                "bytes": 0,
+                "function": "/work/firmware/host/components/thm_contracts/include/thm/gate_contracts.hpp:11:20:constexpr bool thm::MockGateIdentity::operator==(const thm::MockGateIdentity&) const",
+                "kind": "static"
+              },
+              {
+                "bytes": 0,
+                "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:16:6:void thm::MockOutputGate::retire_current_authority()",
+                "kind": "static"
+              },
+              {
+                "bytes": 0,
+                "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:25:16:thm::MockGateResult thm::MockOutputGate::submit(const thm::MockGateRequest&)",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "MockOutputGate::evaluate(": [
+                {
+                  "bytes": 192,
+                  "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:31:16:thm::MockGateResult thm::MockOutputGate::evaluate(const thm::MockGateRequest*)",
+                  "kind": "static"
+                }
+              ],
+              "MockOutputGate::observe(": [
+                {
+                  "bytes": 0,
+                  "function": "/work/firmware/host/components/thm_output_gate/mock_output_gate.cpp:28:16:thm::MockGateResult thm::MockOutputGate::observe()",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "host/components/thm_regulation/mock_regulation.cpp": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 7,
+            "largest_frames": [
+              {
+                "bytes": 144,
+                "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:73:23:thm::NumericBoundaryResult thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)",
+                "kind": "static"
+              },
+              {
+                "bytes": 96,
+                "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:77:17:thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)::<lambda(B)>",
+                "kind": "static"
+              },
+              {
+                "bytes": 64,
+                "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:68:1:thm::MockRegulationBoundary::MockRegulationBoundary(thm::NumericSnapshotConfig)",
+                "kind": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:12:1:thm::MockRegulation::MockRegulation(thm::NumericMockConfig)",
+                "kind": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:20:19:thm::NumericMockResult thm::MockRegulation::evaluate(const thm::NumericMockInput&)",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "MockRegulation::evaluate(": [
+                {
+                  "bytes": 48,
+                  "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:20:19:thm::NumericMockResult thm::MockRegulation::evaluate(const thm::NumericMockInput&)",
+                  "kind": "static"
+                }
+              ],
+              "MockRegulationBoundary::evaluate(": [
+                {
+                  "bytes": 144,
+                  "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:73:23:thm::NumericBoundaryResult thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)",
+                  "kind": "static"
+                },
+                {
+                  "bytes": 96,
+                  "function": "/work/firmware/host/components/thm_regulation/mock_regulation.cpp:77:17:thm::MockRegulationBoundary::evaluate(const thm::NumericSnapshotInput&)::<lambda(B)>",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "host/components/thm_safety/mock_safety.cpp": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 5,
+            "largest_frames": [
+              {
+                "bytes": 112,
+                "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:32:1:thm::MockSafety::MockSafety(thm::MockSafetyConfig, uint64_t, thm::FaultRestoreView)",
+                "kind": "static"
+              },
+              {
+                "bytes": 64,
+                "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:115:17:thm::MockAcknowledge thm::MockSafety::acknowledge(const thm::MockSafetyInput&, uint64_t)",
+                "kind": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:45:20:thm::MockSafetyDecision thm::MockSafety::evaluate(const thm::MockSafetyInput&)",
+                "kind": "static"
+              },
+              {
+                "bytes": 32,
+                "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:26:1:thm::MockSafety::MockSafety(thm::MockSafetyConfig)",
+                "kind": "static"
+              },
+              {
+                "bytes": 0,
+                "function": "/work/firmware/host/components/thm_contracts/include/thm/sensor_contracts.hpp:24:20:constexpr bool thm::SensorEpoch::operator==(const thm::SensorEpoch&) const",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "MockSafety::evaluate(": [
+                {
+                  "bytes": 48,
+                  "function": "/work/firmware/host/components/thm_safety/mock_safety.cpp:45:20:thm::MockSafetyDecision thm::MockSafety::evaluate(const thm::MockSafetyInput&)",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "host/components/thm_sensor/mock_sensor.cpp": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 9,
+            "largest_frames": [
+              {
+                "bytes": 112,
+                "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:37:14:thm::SampleStatus thm::MockSensor::submit(const thm::MockObservation&, std::optional<long long unsigned int>)",
+                "kind": "static"
+              },
+              {
+                "bytes": 80,
+                "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:126:21:thm::MockControlSnapshot thm::MockSensor::control_snapshot(std::optional<long long unsigned int>)",
+                "kind": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:116:14:thm::MockSnapshot thm::MockSensor::snapshot(std::optional<long long unsigned int>)",
+                "kind": "static"
+              },
+              {
+                "bytes": 48,
+                "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:92:16:thm::SnapshotStatus thm::MockSensor::evaluate_pair(std::optional<long long unsigned int>, thm::SnapshotContext&, std::array<thm::SampleStatus, 2>&)",
+                "kind": "static"
+              },
+              {
+                "bytes": 32,
+                "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:23:1:thm::MockSensor::MockSensor(thm::MockSensorConfig)",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "MockSensor::control_snapshot(": [
+                {
+                  "bytes": 80,
+                  "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:126:21:thm::MockControlSnapshot thm::MockSensor::control_snapshot(std::optional<long long unsigned int>)",
+                  "kind": "static"
+                }
+              ],
+              "MockSensor::snapshot(": [
+                {
+                  "bytes": 48,
+                  "function": "/work/firmware/host/components/thm_sensor/mock_sensor.cpp:116:14:thm::MockSnapshot thm::MockSensor::snapshot(std::optional<long long unsigned int>)",
+                  "kind": "static"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "quarantine_manifest": {
+      "bytes": 16344,
+      "path": "selected-quarantine-manifest.json",
+      "sha256": "86aea75d9b9063b8347d87d1bf7832b0b3dccc2a94c2ea2c33e6b9755eef2316"
+    },
+    "manifest_source_commit_verified": true,
+    "fit_tests": {
+      "tests": 3,
+      "passed": 3
+    },
+    "isolated_stack_frames_scope": "MATCHED_GCC_PER_FUNCTION_FRAME_EVIDENCE_ONLY",
+    "transport_stack_frames": {
+      "candidate_signed_exchange/main/challenge_tcp.cpp": {
+        "dynamic_bounded": 0,
+        "dynamic_unbounded": 0,
+        "functions": 15,
+        "largest_frames": [
+          {
+            "bytes": 368,
+            "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:117:20:thm::qualification::ChallengeTcpResult thm::qualification::ChallengeTcp::step(std::optional<long long unsigned int>)",
+            "kind": "static"
+          },
+          {
+            "bytes": 336,
+            "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:63:6:bool thm::qualification::ChallengeTcp::begin_client(thm::qualification::OwnedStream&&, thm::candidate::ApiRequest, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+            "kind": "static"
+          },
+          {
+            "bytes": 160,
+            "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:196:20:thm::qualification::ChallengeTcpResult thm::qualification::LocalClientExchange::step(std::optional<long long unsigned int>)",
+            "kind": "static"
+          },
+          {
+            "bytes": 160,
+            "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:79:22:thm::qualification::ConnectedClientStart thm::qualification::ChallengeTcp::start_connected_client(thm::qualification::LoopbackConnector&, thm::candidate::ApiRequest, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+            "kind": "static"
+          },
+          {
+            "bytes": 112,
+            "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:165:6:bool thm::qualification::LocalClientExchange::begin_issued(uint16_t, const thm::qualification::IssuedLocalRequest&, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+            "kind": "static"
+          }
+        ]
+      },
+      "candidate_signed_exchange/main/local_stream.cpp": {
+        "dynamic_bounded": 0,
+        "dynamic_unbounded": 0,
+        "functions": 7,
+        "largest_frames": [
+          {
+            "bytes": 80,
+            "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:70:25:thm::qualification::LoopbackConnectProgress thm::qualification::LoopbackConnector::step(std::optional<long long unsigned int>)",
+            "kind": "static"
+          },
+          {
+            "bytes": 64,
+            "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:19:6:bool thm::qualification::detail::local_stream(int)",
+            "kind": "static"
+          },
+          {
+            "bytes": 64,
+            "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:42:6:bool thm::qualification::LoopbackConnector::begin(uint16_t, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+            "kind": "static"
+          },
+          {
+            "bytes": 32,
+            "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:97:28:std::optional<thm::qualification::OwnedStream> thm::qualification::LoopbackConnector::take(std::optional<long long unsigned int>)",
+            "kind": "static"
+          },
+          {
+            "bytes": 16,
+            "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:65:6:bool thm::qualification::LoopbackConnector::observe(std::optional<long long unsigned int>)",
+            "kind": "static"
+          }
+        ]
+      }
+    },
+    "printer_application_layout": {
+      "application_bytes": 7592,
+      "exchange_bytes": 584,
+      "http_storage_bytes": 872,
+      "http_storage_savings_vs_two_owners_bytes": 576,
+      "previous_transport_bytes": 56,
+      "printer_owner_bytes": 1872,
+      "runtime_executed": false,
+      "scope": "SAME_ABI_OBJECT_STORAGE_ONLY",
+      "tls_owner_bytes": 864,
+      "transport_bytes": 48,
+      "transport_savings_bytes": 8
+    }
+  },
+  "linux_runtime": {
+    "run_id": 52788432463,
+    "job_id": 163395103611,
+    "tested_commit": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+    "exact_checkout_verified": true,
+    "checks": "9/9",
+    "markers": [
+      "THERMION_SDK_SELECTED_REPORT_SCOPE PASS",
+      "THERMION_SDK_SELECTED_THERMAL_DENIAL PASS",
+      "THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS",
+      "THERMION_SDK_SELECTED_PUBLICATION_FAILURE PASS",
+      "THERMION_SDK_SELECTED_CLOCK_FAILED PASS",
+      "THERMION_SDK_DASHBOARD_DEADLINE 2/2 PASS",
+      "THERMION_SDK_SELECTED_EMPTY_NOTIFICATION PASS",
+      "THERMION_SDK_SELECTED_OWNER_ADAPTER PASS",
+      "THERMION_SDK_SELECTED_STATIC_WEB_PREVIEW PASS",
+      "THERMION_SDK_SELECTED_NOTIFICATION_INVALID PASS",
+      "THERMION_SDK_SELECTED_OWNER_RETIRED PASS",
+      "THERMION_SDK_SELECTED_INPUT_LOSS PASS",
+      "THERMION_SDK_SELECTED_BOOT PASS"
+    ],
+    "additional_retained_markers": [
+      "THERMION_SDK_SELECTED_PUBLICATION 2/2",
+      "THERMION_TLS_ROOT_NAME_PREFLIGHT PASS",
+      "THERMION_TLS_PERIODIC_COMPLETION_REFUSAL 2/2 PASS"
+    ],
+    "root_name_preflight_observations": 2,
+    "web_loopback": {
+      "checks": "80/80",
+      "marker": "THERMION_SDK_WEB_LOOPBACK 80/80 PASS",
+      "new_checks": 0,
+      "scope": "RETAINED_EXACT_SDK_LINUX_WEB_LOOPBACK_REGRESSIONS",
+      "actual_selected_root": true,
+      "actual_ipv4_tcp_loopback": true,
+      "target_network_admitted": false,
+      "actual_httpd_backend": false,
+      "observed_markers": [
+        "THERMION_SDK_WEB_EMPTY_HANDOFF lifetime=1 bytes=0 reads=0",
+        "THERMION_SDK_WEB_EMPTY_HANDOFF lifetime=0 bytes=0 reads=0",
+        "THERMION_SDK_WEB_NO_REQUEST eof=0 bytes=0 released=1",
+        "THERMION_SDK_WEB_NO_REQUEST eof=1 bytes=0 released=1",
+        "THERMION_SDK_WEB_ACCEPT_HANDOFF lifetime=1 wire_bytes=0 admission_reads=0 cleanup=2",
+        "THERMION_SDK_WEB_ACCEPT_HANDOFF lifetime=0 wire_bytes=0 admission_reads=0 cleanup=2",
+        "THERMION_SDK_WEB_SCOPE_REUSE distinct=1 stale_ignored=1 live=1",
+        "THERMION_SDK_WEB_ACCEPT_EXHAUSTED exact=1 bytes=0 eof=1",
+        "THERMION_SDK_WEB_LISTENER_RETIRE stale_ignored=1 fresh_accepted=1 scope_delta=1",
+        "THERMION_SDK_WEB_ACCEPT_STATES waiting=1 accepted=1 retired=1 bytes=0",
+        "THERMION_SDK_WEB_NEGOTIATION_REFUSE br no_eof=1 released=1 bytes=0",
+        "THERMION_SDK_WEB_NEGOTIATION_REFUSE gzip;q=0 no_eof=1 released=1 bytes=0",
+        "THERMION_SDK_WEB_NEGOTIATION_REFUSE gzip;q=1.1 no_eof=1 released=1 bytes=0",
+        "THERMION_SDK_WEB_EXACT_CAPACITY complete=0 released=1 exact=1",
+        "THERMION_SDK_WEB_EXACT_CAPACITY complete=1 released=1 exact=1",
+        "THERMION_SDK_WEB_SUFFIX_CAPACITY missing=2 fits=0 released=1 exact=1",
+        "THERMION_SDK_WEB_SUFFIX_CAPACITY missing=2 fits=1 released=1 exact=1",
+        "THERMION_SDK_WEB_SUFFIX_CAPACITY missing=3 fits=0 released=1 exact=1",
+        "THERMION_SDK_WEB_SUFFIX_CAPACITY missing=3 fits=1 released=1 exact=1",
+        "THERMION_SDK_WEB_SUFFIX_CAPACITY missing=4 fits=0 released=1 exact=1",
+        "THERMION_SDK_WEB_SUFFIX_CAPACITY missing=4 fits=1 released=1 exact=1",
+        "THERMION_SDK_WEB_PREFIX_REJECT invalid=4 fragmented=1 prior_eof_bytes=0",
+        "THERMION_SDK_WEB_SERVICE_SERIAL first=1 second=1 distinct=1 busy_no_accept=1",
+        "THERMION_SDK_WEB_SERVICE_STOP active_released=1 listener_released=1 bytes=0",
+        "THERMION_SDK_WEB_SERVICE_REVOKED active=0 listener_released=1",
+        "THERMION_SDK_WEB_SERVICE_REVOKED active=1 listener_released=1",
+        "THERMION_SDK_WEB_INNER_DENIAL phase=0 stopped=1 released=1 bytes=0",
+        "THERMION_SDK_WEB_INNER_DENIAL phase=1 stopped=1 released=1 bytes=0",
+        "THERMION_SDK_WEB_INNER_DENIAL phase=2 stopped=1 released=1 bytes=0",
+        "THERMION_SDK_WEB_SERVICE_EXHAUSTED retired=1 bytes=0",
+        "THERMION_SDK_WEB_EXHAUSTED_BEFORE_OPEN no_listener=1 reads=0",
+        "THERMION_SDK_WEB_LAST_SCOPE complete=1 released=1 idle_retired=1 nowrap=1",
+        "THERMION_SDK_WEB_OWNER_PRIORITY no_accept=1 bytes=0",
+        "THERMION_SDK_WEB_OWNER_PROGRESS complete=1 released=1",
+        "THERMION_SDK_WEB_PRIORITY_DENY active=0 stopped=1 listener_released=1 reads=1",
+        "THERMION_SDK_WEB_PRIORITY_DENY active=1 stopped=1 listener_released=1 reads=1",
+        "THERMION_SDK_WEB_PRIORITY_EXPIRE lifetime=1 response=0 released=1 active=0",
+        "THERMION_SDK_WEB_PRIORITY_EXPIRE lifetime=1 response=1 released=1 active=0",
+        "THERMION_SDK_WEB_PRIORITY_EXPIRE lifetime=0 response=0 released=1 active=0",
+        "THERMION_SDK_WEB_PRIORITY_EXPIRE lifetime=0 response=1 released=1 active=0",
+        "THERMION_SDK_WEB_READY_OUTCOME complete=1 credited=1224",
+        "THERMION_SDK_WEB_READY_COMPLETE priority=1 exact_wire=1 released=1",
+        "THERMION_SDK_WEB_READY_HINT empty_wait=1 queued_prompt=1",
+        "THERMION_SDK_WEB_WAIT_BOUND lifetime=1 finite=1 exact=1 priority=1 released=1 bytes=0",
+        "THERMION_SDK_WEB_READY_HINT empty_wait=1 queued_prompt=1",
+        "THERMION_SDK_WEB_WAIT_BOUND lifetime=0 finite=1 exact=1 priority=1 released=1 bytes=0",
+        "THERMION_SDK_WEB_EXHAUSTED_WAKE priority=0 immediate=1 released=1 last_completed=1",
+        "THERMION_SDK_WEB_EXHAUSTED_WAKE priority=1 immediate=1 released=1 last_completed=1",
+        "THERMION_SDK_WEB_WAIT_INVALID retired=1 no_accept=1",
+        "THERMION_SDK_WEB_OWNER_RETIRE signal=1 listener_released=1 active_released=1 bytes=0",
+        "THERMION_SDK_WEB_OWNER_RETIRE signal=2 listener_released=1 active_released=1 bytes=0",
+        "THERMION_SDK_WEB_OWNER_RETIRE signal=3 listener_released=1 active_released=1 bytes=0",
+        "THERMION_SDK_WEB_LOOPBACK 80/80 PASS"
+      ],
+      "all_rev630_recorded_markers_retained": true
+    },
+    "new_delay_scope": "Native Linux only; actual SDK Linux cases retained, no new SDK syscall delay injected."
+  },
+  "workflows": {
+    "total": 6,
+    "success": 6,
+    "run_ids": [
+      52788432523,
+      52788432527,
+      52788432416,
+      52788432591,
+      52788432463,
+      52788432667
+    ],
+    "runs": [
+      {
+        "id": 52788432523,
+        "name": "Documentation consistency",
+        "run_attempt": 1,
+        "event": "push",
+        "head_branch": "integration/rev631-signed-transport-pending-cutoff",
+        "head_sha": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+        "conclusion": "success"
+      },
+      {
+        "id": 52788432527,
+        "name": "Neutral specification consistency",
+        "run_attempt": 1,
+        "event": "push",
+        "head_branch": "integration/rev631-signed-transport-pending-cutoff",
+        "head_sha": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+        "conclusion": "success"
+      },
+      {
+        "id": 52788432416,
+        "name": "Independent review preparation",
+        "run_attempt": 1,
+        "event": "push",
+        "head_branch": "integration/rev631-signed-transport-pending-cutoff",
+        "head_sha": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+        "conclusion": "success"
+      },
+      {
+        "id": 52788432591,
+        "name": "Development workflow consistency",
+        "run_attempt": 1,
+        "event": "push",
+        "head_branch": "integration/rev631-signed-transport-pending-cutoff",
+        "head_sha": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+        "conclusion": "success"
+      },
+      {
+        "id": 52788432463,
+        "name": "Software actual SDK TLS runtime",
+        "run_attempt": 1,
+        "event": "push",
+        "head_branch": "integration/rev631-signed-transport-pending-cutoff",
+        "head_sha": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+        "conclusion": "success"
+      },
+      {
+        "id": 52788432667,
+        "name": "Software isolated signed HTTP exchange",
+        "run_attempt": 1,
+        "event": "push",
+        "head_branch": "integration/rev631-signed-transport-pending-cutoff",
+        "head_sha": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
+        "conclusion": "success"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 163395103850,
+        "name": "docs-consistency",
+        "conclusion": "success",
+        "run_id": 52788432523,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163395104119,
+        "name": "neutral-specification",
+        "conclusion": "success",
+        "run_id": 52788432527,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163395103083,
+        "name": "review-preparation",
+        "conclusion": "success",
+        "run_id": 52788432416,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163395104151,
+        "name": "plan-consistency",
+        "conclusion": "success",
+        "run_id": 52788432591,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163395103611,
+        "name": "linux-sdk",
+        "conclusion": "success",
+        "run_id": 52788432463,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163395103175,
+        "name": "isolated-link",
+        "conclusion": "success",
+        "run_id": 52788432667,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163395103825,
+        "name": "native (ON)",
+        "conclusion": "success",
+        "run_id": 52788432667,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163395103772,
+        "name": "native (OFF)",
+        "conclusion": "success",
+        "run_id": 52788432667,
+        "exact_checkout_verified": true
+      }
+    ],
+    "exact_checkout_verified": true,
+    "documentation_checks": {
+      "passed": true,
+      "rejected": 40,
+      "total": 40,
+      "links": 1537,
+      "documents": 15
+    }
+  },
+  "comparison": {
+    "baseline_revision": 630,
+    "baseline_source_commit": "83c789749a573fcb2375f36ea253f2afc81c5a40",
+    "baseline_target_job_id": 163356188323,
+    "selected_image_before_bytes": 663920,
+    "selected_image_after_bytes": 664112,
+    "selected_image_delta_bytes": 192,
+    "selected_static_dram_before_bytes": 23756,
+    "selected_static_dram_after_bytes": 23756,
+    "remaining_app_bytes": 384464,
+    "tracked_sections": {
+      ".dram0.bss": {
+        "before_bytes": 15856,
+        "after_bytes": 15856,
+        "delta_bytes": 0
+      },
+      ".dram0.data": {
+        "before_bytes": 7900,
+        "after_bytes": 7900,
+        "delta_bytes": 0
+      },
+      ".dram0.heap_start": {
+        "before_bytes": 0,
+        "after_bytes": 0,
+        "delta_bytes": 0
+      },
+      ".iram0.text": {
+        "before_bytes": 35362,
+        "after_bytes": 35362,
+        "delta_bytes": 0
+      },
+      ".flash.text": {
+        "before_bytes": 491480,
+        "after_bytes": 491680,
+        "delta_bytes": 200
+      },
+      ".flash.rodata": {
+        "before_bytes": 128488,
+        "after_bytes": 128488,
+        "delta_bytes": 0
+      }
+    },
+    "isolated_tracked_sections": {
+      ".dram0.bss": {
+        "before_bytes": 20648,
+        "after_bytes": 20648,
+        "delta_bytes": 0
+      },
+      ".dram0.data": {
+        "before_bytes": 14368,
+        "after_bytes": 14368,
+        "delta_bytes": 0
+      },
+      ".dram0.heap_start": {
+        "before_bytes": 8,
+        "after_bytes": 8,
+        "delta_bytes": 0
+      },
+      ".iram0.text": {
+        "before_bytes": 65440,
+        "after_bytes": 65440,
+        "delta_bytes": 0
+      },
+      ".flash.text": {
+        "before_bytes": 983880,
+        "after_bytes": 984080,
+        "delta_bytes": 200
+      },
+      ".flash.rodata": {
+        "before_bytes": 170380,
+        "after_bytes": 170380,
+        "delta_bytes": 0
+      }
+    },
+    "same_selected_sdkconfig": true,
+    "same_dependency_lock": true,
+    "matched_selected_entry_stack_frames_equal": true,
+    "selected_entry_frames_before": {
+      "NetworkOwnerLoop<Root>::dispatch(bool)": [
+        {
+          "bytes": 208,
+          "kind": "static"
+        }
+      ],
+      "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+        {
+          "bytes": 176,
+          "kind": "static"
+        }
+      ],
+      "SdkNetworkOwnerLoop<Root>::advance()": [
+        {
+          "bytes": 208,
+          "kind": "static"
+        }
+      ],
+      "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+      "SelectedRuntimeRoot::providers_unavailable()": [
+        {
+          "bytes": 112,
+          "kind": "static"
+        }
+      ],
+      "report_boot_heap()": [
+        {
+          "bytes": 128,
+          "kind": "static"
+        }
+      ],
+      "report_boot_reset()": [
+        {
+          "bytes": 16,
+          "kind": "static"
+        }
+      ],
+      "report_boot_stack()": [
+        {
+          "bytes": 16,
+          "kind": "static"
+        }
+      ],
+      "report_heap_sample(": [
+        {
+          "bytes": 32,
+          "kind": "static"
+        }
+      ],
+      "void app_main()": [
+        {
+          "bytes": 432,
+          "kind": "static"
+        }
+      ]
+    },
+    "selected_entry_frames_after": {
+      "NetworkOwnerLoop<Root>::dispatch(bool)": [
+        {
+          "bytes": 208,
+          "kind": "static"
+        }
+      ],
+      "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+        {
+          "bytes": 176,
+          "kind": "static"
+        }
+      ],
+      "SdkNetworkOwnerLoop<Root>::advance()": [
+        {
+          "bytes": 208,
+          "kind": "static"
+        }
+      ],
+      "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+      "SelectedRuntimeRoot::providers_unavailable()": [
+        {
+          "bytes": 112,
+          "kind": "static"
+        }
+      ],
+      "report_boot_heap()": [
+        {
+          "bytes": 128,
+          "kind": "static"
+        }
+      ],
+      "report_boot_reset()": [
+        {
+          "bytes": 16,
+          "kind": "static"
+        }
+      ],
+      "report_boot_stack()": [
+        {
+          "bytes": 16,
+          "kind": "static"
+        }
+      ],
+      "report_heap_sample(": [
+        {
+          "bytes": 32,
+          "kind": "static"
+        }
+      ],
+      "void app_main()": [
+        {
+          "bytes": 432,
+          "kind": "static"
+        }
+      ]
+    },
+    "transport_stack_comparison": {
+      "candidate_signed_exchange/main/challenge_tcp.cpp": {
+        "before": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 15,
+          "largest_frames": [
+            {
+              "bytes": 368,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:107:20:thm::qualification::ChallengeTcpResult thm::qualification::ChallengeTcp::step(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 336,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:63:6:bool thm::qualification::ChallengeTcp::begin_client(thm::qualification::OwnedStream&&, thm::candidate::ApiRequest, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 160,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:189:20:thm::qualification::ChallengeTcpResult thm::qualification::LocalClientExchange::step(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 128,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:79:22:thm::qualification::ConnectedClientStart thm::qualification::ChallengeTcp::start_connected_client(thm::qualification::LoopbackConnector&, thm::candidate::ApiRequest, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 112,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:158:6:bool thm::qualification::LocalClientExchange::begin_issued(uint16_t, const thm::qualification::IssuedLocalRequest&, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+              "kind": "static"
+            }
+          ]
+        },
+        "after": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 15,
+          "largest_frames": [
+            {
+              "bytes": 368,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:117:20:thm::qualification::ChallengeTcpResult thm::qualification::ChallengeTcp::step(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 336,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:63:6:bool thm::qualification::ChallengeTcp::begin_client(thm::qualification::OwnedStream&&, thm::candidate::ApiRequest, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 160,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:196:20:thm::qualification::ChallengeTcpResult thm::qualification::LocalClientExchange::step(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 160,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:79:22:thm::qualification::ConnectedClientStart thm::qualification::ChallengeTcp::start_connected_client(thm::qualification::LoopbackConnector&, thm::candidate::ApiRequest, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 112,
+              "function": "/work/firmware/candidate_signed_exchange/main/challenge_tcp.cpp:165:6:bool thm::qualification::LocalClientExchange::begin_issued(uint16_t, const thm::qualification::IssuedLocalRequest&, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+              "kind": "static"
+            }
+          ]
+        },
+        "max_before_bytes": 368,
+        "max_after_bytes": 368,
+        "dynamic_unbounded_before": 0,
+        "dynamic_unbounded_after": 0
+      },
+      "candidate_signed_exchange/main/local_stream.cpp": {
+        "before": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 6,
+          "largest_frames": [
+            {
+              "bytes": 64,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:19:6:bool thm::qualification::detail::local_stream(int)",
+              "kind": "static"
+            },
+            {
+              "bytes": 64,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:42:6:bool thm::qualification::LoopbackConnector::begin(uint16_t, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 64,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:65:25:thm::qualification::LoopbackConnectProgress thm::qualification::LoopbackConnector::step(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 32,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:94:28:std::optional<thm::qualification::OwnedStream> thm::qualification::LoopbackConnector::take(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 0,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:29:6:void thm::qualification::OwnedStream::reset()",
+              "kind": "static"
+            }
+          ]
+        },
+        "after": {
+          "dynamic_bounded": 0,
+          "dynamic_unbounded": 0,
+          "functions": 7,
+          "largest_frames": [
+            {
+              "bytes": 80,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:70:25:thm::qualification::LoopbackConnectProgress thm::qualification::LoopbackConnector::step(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 64,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:19:6:bool thm::qualification::detail::local_stream(int)",
+              "kind": "static"
+            },
+            {
+              "bytes": 64,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:42:6:bool thm::qualification::LoopbackConnector::begin(uint16_t, thm::candidate::NetworkTick, std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 32,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:97:28:std::optional<thm::qualification::OwnedStream> thm::qualification::LoopbackConnector::take(std::optional<long long unsigned int>)",
+              "kind": "static"
+            },
+            {
+              "bytes": 16,
+              "function": "/work/firmware/candidate_signed_exchange/main/local_stream.cpp:65:6:bool thm::qualification::LoopbackConnector::observe(std::optional<long long unsigned int>)",
+              "kind": "static"
+            }
+          ]
+        },
+        "max_before_bytes": 64,
+        "max_after_bytes": 80,
+        "dynamic_unbounded_before": 0,
+        "dynamic_unbounded_after": 0
+      }
+    },
+    "whole_call_chain_bound": false,
+    "runtime_measured": false,
+    "decision": "Retain scoped correction: confirmed deadline enforcement with no new persistent state; exact matched compiler/link evidence only. No production execution or hard time/stack bound."
+  },
+  "requirements_traceability": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "next_executable_action": "REV631 ASSIGNMENT COMPLETE: Rev631 fully verified within scoped software evidence. Await next explicit owner direction before Rev632. On resume, WF-10 / WF-15 / INT-344-B: review actual post-send/shutdown completion semantics of platform ChallengeTcp against original deadline and irrevocable network side effects; implement only a demonstrated remaining software defect without claiming rollback, hard syscall latency, or physical operation. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance. No external, physical, independent, product or release admission.",
+  "owner_pause": {
+    "status": "AWAITING_NEXT_OWNER_DIRECTION",
+    "date_utc": "2026-12-30",
+    "scope": "Rev631 assigned by owner and completed; do not begin another revision in this assignment.",
+    "resume_action": "REV631 ASSIGNMENT COMPLETE: Rev631 fully verified within scoped software evidence. Await next explicit owner direction before Rev632. On resume, WF-10 / WF-15 / INT-344-B: review actual post-send/shutdown completion semantics of platform ChallengeTcp against original deadline and irrevocable network side effects; implement only a demonstrated remaining software defect without claiming rollback, hard syscall latency, or physical operation. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance. No external, physical, independent, product or release admission."
+  }
+}
