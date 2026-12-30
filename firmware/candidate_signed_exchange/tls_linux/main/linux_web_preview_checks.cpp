@@ -485,6 +485,36 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
             static_cast<int>(encoding.size()),encoding.data());
         ++passed;
     }
+    // The request capacity is fixed. An incomplete header at exact
+    // capacity is impossible; an exact valid header still requires EOF.
+    for(bool complete:{false,true}){
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
+        std::string wire="HEAD / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip";
+        wire.append(256-wire.size()-(complete?4U:0U),' ');
+        if(complete)wire.append("\r\n\r\n");
+        if(wire.size()!=256||!response.ready()||!write_request(pair.peer,wire))
+            return refused(passed,__LINE__);
+        for(unsigned n=0;n<64&&response.ready();++n){
+            const auto step=response.step(scope);
+            if(step==WebStep::blocked){
+                if(complete)break;
+                if(!wait_us(1000))return refused(passed,__LINE__);
+            }
+        }
+        if(complete){
+            if(!response.intake_pending()||!no_bytes(pair.peer)||
+               ::shutdown(pair.peer,SHUT_WR)!=0)return refused(passed,__LINE__);
+            finish_request(response,scope);
+        }
+        const auto& result=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=(complete?WebLifecycleEnd::complete:WebLifecycleEnd::faulted)||
+           !result.eof||result.text()!=(complete?std::string_view(header):std::string_view{})||
+           response.acknowledged())return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_EXACT_CAPACITY complete=%u released=1 exact=1\n",complete?1U:0U);
+        ++passed;
+    }
     // A one-byte-at-a-time valid canonical request, including CR/LF
     // boundaries, remains viable and cannot emit a response before EOF.
     {
@@ -834,7 +864,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     }
     const auto intake=intake_checks(root,get,header,authority);
     passed+=intake;
-    if(intake!=29)return refused(passed,__LINE__);
+    if(intake!=31)return refused(passed,__LINE__);
     const auto services=service_checks(root,authority,header);
     passed+=services;
     if(services!=9)return refused(passed,__LINE__);

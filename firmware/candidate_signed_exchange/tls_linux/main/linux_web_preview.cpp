@@ -232,9 +232,15 @@ WebStep LinuxWebPreview::receive() noexcept {
             if(request_prefix_valid(wire)){
                 // A completed rejected negotiation cannot become viable
                 // with another byte. Still require EOF for a valid plan.
-                if(!wire.ends_with("\r\n\r\n"))return WebStep::progressed;
-                const auto plan=request_plan(wire);
-                if(plan&&plan->status()==200)return WebStep::progressed;
+                if(!wire.ends_with("\r\n\r\n")){
+                    // No legal completion can fit once all request bytes
+                    // are consumed. A complete exact-limit header may
+                    // still wait for EOF and the one-byte overflow probe.
+                    if(request_size_<request_limit)return WebStep::progressed;
+                }else{
+                    const auto plan=request_plan(wire);
+                    if(plan&&plan->status()==200)return WebStep::progressed;
+                }
             }
         }
         retire(WebLifecycleEnd::faulted);return WebStep::terminal;

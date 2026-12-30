@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "revision": 623,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "683217c85630b392ed4b0b23534b7306b862cf1f",
+  "input_content_tree": "decad2b4223a975bc69063ef170567e05005fd44",
+  "branch": "integration/rev623-linux-web-exact-capacity",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-READY-WAKE-HINT-REV620-VERIFIED.json",
+  "previous_verified_commit": "05f143677bab693ddfa43096d965ad7820b4a65c",
+  "prior_candidate_source": "683217c85630b392ed4b0b23534b7306b862cf1f",
+  "scope": "LINUX_WEB_EXACT_CAPACITY_INTAKE",
+  "owner_instruction": "Explicit owner resume after Rev620; finish Rev621 through Rev624, then stop. No Rev625 or later authorized.",
+  "defect": {
+    "source_review": "At exactly 256 bytes, a still-incomplete viable grammar prefix can never fit a terminator within the bound, but remains pending until more data/EOF or timeout.",
+    "negative_control": "Not executed on prior source; identified by exact code review. New regressions pending."
+  },
+  "design": "Retire incomplete exact-capacity prefix immediately. Keep complete accepted exact-capacity header pending until EOF; retain extra-byte overflow probe and no response before EOF.",
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "tests_planned": [
+    "Actual TCP 256-byte incomplete accepted grammar prefix with write-open peer, and exact 256-byte valid gzip HEAD control requiring EOF, expected header and cleanup.",
+    "Exact SDK Linux web 71/71, SDK TLS 9/9; retained markers; native ON/OFF, isolated/selected ESP32-C3 links and record consistency."
+  ],
+  "expected_markers": [
+    "THERMION_SDK_WEB_EXACT_CAPACITY complete=0 released=1 exact=1",
+    "THERMION_SDK_WEB_EXACT_CAPACITY complete=1 released=1 exact=1"
+  ],
+  "baseline": {
+    "verified_revision": 620,
+    "source_commit": "05f143677bab693ddfa43096d965ad7820b4a65c",
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "sdk_linux_web_cases": "63/63",
+    "previous_candidate_web_expected": "69/69"
+  },
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development. No reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "SDK Linux local canonical EOF-framed loopback only; no target web backend, general browser, external network, physical operation or product acceptance.",
+    "Bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance remain unresolved."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: exact Rev623 scoped verification in owner-authorized Rev621–624 sequence; SDK Linux web 71/71, TLS 9/9, native/target links and record consistency; no target web admission. Complete Rev624 then pause.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}
