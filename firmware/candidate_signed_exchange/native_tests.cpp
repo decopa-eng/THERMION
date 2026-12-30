@@ -8369,8 +8369,81 @@ void station_trial_preflight_tests(){
 }
 #endif
 #include "web_worker_channel_tests.hpp"
+#include "web_tcp_worker_checks.hpp"
+void web_tcp_worker_cutoff_tests(){
+    using namespace thm::qualification;
+    using namespace thm::qualification::web_worker_test;
+    using namespace thm::qualification::native_test;
+    const auto prior_failed=failed;
+    for(unsigned stopped=0;stopped<2;++stopped){
+        WebWorkerChannel channel;
+        SocketBoundaryProbe probe{SocketBoundary::worker_transmit,-1,0,true};
+        std::atomic<bool> inject{false},armed{false};
+        // All backend lifetime and calls belong to this worker thread.
+        std::thread delayed([&]{
+            WebTcpWorker worker(channel);
+            for(;;){
+                if(inject.load(std::memory_order_acquire)){
+                    SocketBoundaryScope boundary(probe);
+                    armed.store(true,std::memory_order_release);
+                    if(worker.turn())break;
+                }else if(worker.turn())break;
+                std::this_thread::yield();
+            }
+        });
+        const auto wait=[&](std::uint64_t id,std::uint64_t tick){
+            const auto limit=now()+3000000;
+            for(;;){
+                auto r=channel.take(id,tick);
+                if(r)return *r;
+                if(now()>=limit)std::abort();
+                std::this_thread::yield();
+            }
+        };
+        auto start=now();auto ticket=channel.submit(WebWorkerOp::open,0,start,start+3000000);
+        if(!ticket)std::abort();
+        auto opened=wait(*ticket,start);
+        if(!opened.current||!opened.result.port)std::abort();
+        int fd=connect_peer(opened.result.port);
+        start=now();ticket=channel.submit(WebWorkerOp::accept,0,start,start+3000000);
+        if(!ticket)std::abort();
+        auto accepted=wait(*ticket,start);
+        if(!accepted.current||!accepted.result.scope)std::abort();
+        start=now();const auto cutoff=start+1000000;
+        probe.deadline=cutoff;
+        inject.store(true,std::memory_order_release);
+        while(!armed.load(std::memory_order_acquire)){if(now()>=cutoff)std::abort();std::this_thread::yield();}
+        const std::array<std::uint8_t,1> data{0x42};
+        ticket=channel.submit(WebWorkerOp::write,accepted.result.scope,start,cutoff,1,data);
+        if(!ticket)std::abort();
+        std::uint8_t byte{};
+        const bool actual=readable(fd)&&recv(fd,&byte,1,MSG_DONTWAIT)==1&&byte==data[0];
+        const auto early=channel.take(*ticket,start);
+        const bool pending=!early;
+        if(stopped)channel.request_stop();
+        check(actual&&pending&&(!stopped||channel.stop_state()==WebWorkerStop::requested),
+              "actual worker wire side effect while owner continues and STOP never waits");
+        const auto observed=early?*early:wait(*ticket,start);
+        const auto limit=now()+3000000;
+        while(channel.stop_state()==WebWorkerStop::requested){if(now()>=limit)std::abort();std::this_thread::yield();}
+        delayed.join();
+        check(!observed.current&&observed.result.outcome==WebWorkerOutcome::accepted&&
+              observed.result.size==1&&probe.calls==1&&probe.result==1&&probe.after&&*probe.after>=cutoff,
+              "worker-side post-send deadline refuses stale success while retaining accepted bytes");
+        check(channel.stop_state()==WebWorkerStop::released&&eof(fd)&&
+              !channel.submit(WebWorkerOp::open,0,now(),now()+3000000),
+              "late/STOP worker release confirmed separately, no domain reuse");
+        (void)close(fd);
+    }
+    std::printf("THERMION_WEB_TCP_WORKER_DEFERRED_SEND %s\n",failed==prior_failed?"2/2":"FAILED");
+}
 int main(){
 web_worker_channel_tests([](bool ok,char const* message){check(ok,message);});
+const auto worker_before=n,worker_failed=failed;
+thm::qualification::web_worker_test::serial([](bool ok,char const* message){check(ok,message);});
+thm::qualification::web_worker_test::threaded([](bool ok,char const* message){check(ok,message);});
+web_tcp_worker_cutoff_tests();
+std::printf("THERMION_WEB_TCP_WORKER_NATIVE %u/%u\n",n-worker_before-(failed-worker_failed),n-worker_before);
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif

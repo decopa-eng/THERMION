@@ -65,7 +65,7 @@ bool WebWorkerChannel::complete(WebWorkerResult const& r) noexcept {
 std::optional<WebWorkerObservation> WebWorkerChannel::take(std::uint64_t ticket,
         std::optional<std::uint64_t> now) noexcept {
         if(slot_.load(std::memory_order_acquire)!=Slot::done||ticket!=result_.ticket)return {};
-        WebWorkerObservation o{result_,result_.outcome!=WebWorkerOutcome::uncertain&&
+        WebWorkerObservation o{result_,result_.worker_current&&result_.outcome!=WebWorkerOutcome::uncertain&&
             stop_state()==WebWorkerStop::running&&now&&
             *now>=command_.submitted&&*now<command_.cutoff};
         // A late/missing/reversed clock or ambiguous operation permanently

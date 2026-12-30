@@ -29,6 +29,7 @@ struct WebWorkerResult {
     std::uint16_t port{};
     std::size_t size{};
     std::array<std::uint8_t,web_worker_capacity> bytes{};
+    bool worker_current{true};
 };
 struct WebWorkerObservation {
     WebWorkerResult result{};

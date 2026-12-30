@@ -3,7 +3,7 @@
 #include "platform_clock.hpp"
 #include <cstddef>
 namespace thm::qualification::native_test {
-enum class SocketBoundary : unsigned char { receive, connect_poll, transmit, write_shutdown, descriptor_close, accept_result, socket_create };
+enum class SocketBoundary : unsigned char { receive, connect_poll, transmit, write_shutdown, descriptor_close, accept_result, socket_create, worker_transmit };
 struct SocketBoundaryProbe {
     SocketBoundary boundary;
     int fd; // exact receive descriptor; captured poll descriptor for scoped connect

@@ -4,6 +4,7 @@
 #include "sdk_network_owner_loop.hpp"
 #include "selected_runtime.hpp"
 #include "linux_web_preview_checks.hpp"
+#include "../../web_tcp_worker_checks.hpp"
 #include "nvs_printer_trust.hpp"
 #include "nvs_flash.h"
 #include "mbedtls/x509.h"
@@ -207,6 +208,12 @@ extern "C" void app_main(){
             return selected_runtime_publish(root,report);
         });
         if(boot!=SelectedBootStatus::ready)fail("selected loopback SDK boot");
+        unsigned worker_checks=0,worker_failed=0;
+        thm::qualification::web_worker_test::serial([&](bool ok,char const* label){
+            ++worker_checks;if(!ok){++worker_failed;std::printf("THERMION_WEB_WORKER_FAILURE %s\n",label);}
+        });
+        std::printf("THERMION_SDK_WEB_TCP_WORKER %u/%u\n",worker_checks-worker_failed,worker_checks);
+        if(worker_checks!=20||worker_failed)fail("worker-owned SDK Linux TCP qualification");
         unsigned checks=linux_web_preview_checks(root);
         if(checks!=63)fail("selected low-level loopback web preview");
         // Actual notification owner and web service share a serialized SDK

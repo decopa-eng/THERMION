@@ -55,9 +55,9 @@ extern "C" ssize_t __wrap_send(int fd,void const* buffer,std::size_t size,int fl
     using namespace thm::qualification::native_test;
     const auto result=__real_send(fd,buffer,size,flags);
     const int error=errno;
-    if(active&&active->fd==fd&&(flags&MSG_DONTWAIT)){
+    if(active&&(active->fd==fd||active->boundary==SocketBoundary::worker_transmit)&&(flags&MSG_DONTWAIT)){
         ++active->send_calls;
-        if(active->boundary==SocketBoundary::transmit)complete(*active,fd,result,error);
+        if(active->boundary==SocketBoundary::transmit||active->boundary==SocketBoundary::worker_transmit)complete(*active,fd,result,error);
     }
     errno=error;
     return result;

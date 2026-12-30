@@ -1,0 +1,142 @@
+#pragma once
+// Shared original POSIX/SDK Linux qualification fixture; never target-run.
+#include "web_tcp_worker.hpp"
+#include <arpa/inet.h>
+#include <sys/socket.h>
+#include <poll.h>
+#include <unistd.h>
+#include <cstdlib>
+#include <cstdio>
+#include <chrono>
+#include <thread>
+namespace thm::qualification::web_worker_test {
+inline std::uint64_t now(){
+    auto const t=platform_monotonic_tick();if(!t)std::abort();return *t;
+}
+inline int connect_peer(std::uint16_t port){
+    int fd=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
+    sockaddr_in a{};a.sin_family=AF_INET;a.sin_addr.s_addr=htonl(INADDR_LOOPBACK);a.sin_port=htons(port);
+    if(fd<0||connect(fd,reinterpret_cast<sockaddr*>(&a),sizeof(a))!=0)std::abort();
+    return fd;
+}
+inline bool readable(int fd,int ms=1000){
+    pollfd p{fd,POLLIN,0};return poll(&p,1,ms)==1;
+}
+inline bool eof(int fd){
+    char c{};return readable(fd)&&recv(fd,&c,1,MSG_DONTWAIT)==0;
+}
+template<class Check,class Pump>
+void exchange(WebWorkerChannel& channel,Check check,Pump pump){
+    using O=WebWorkerOutcome;
+    const auto run=[&](WebWorkerOp op,std::uint64_t scope=0,std::size_t size=0,
+                       std::span<std::uint8_t const> data={}) {
+        const auto start=now(),cutoff=start+3000000;
+        auto ticket=channel.submit(op,scope,start,cutoff,size,data);
+        if(!ticket)std::abort();
+        for(;;){
+            pump();
+            auto r=channel.take(*ticket,now());
+            if(r){if(!r->current)std::abort();return r->result;}
+            if(now()>=cutoff)std::abort();
+        }
+    };
+    auto r=run(WebWorkerOp::read,1,1);
+    check(r.outcome==O::refused,"unminted peer scope refused");
+    r=run(WebWorkerOp::open);
+    check(r.outcome==O::accepted&&r.port!=0&&r.scope==0,"private loopback TCP listener created");
+    const auto port=r.port;
+    if(!port)std::abort();
+    check(run(WebWorkerOp::open).outcome==O::refused,"listener cannot be reopened");
+    check(run(WebWorkerOp::accept).outcome==O::would_block,"empty real accept classified");
+    int a=connect_peer(port);
+    r=run(WebWorkerOp::accept);
+    const auto first=r.scope;
+    check(r.outcome==O::accepted&&first==1,"accepted exact first TCP lineage");
+    if(!first)std::abort();
+    check(run(WebWorkerOp::accept).outcome==O::refused,"sole peer owner not overwritten");
+    check(run(WebWorkerOp::read,first,32).outcome==O::would_block,"empty real read classified");
+    const std::array<std::uint8_t,4> data{21,42,63,84};
+    check(run(WebWorkerOp::write,first+1,data.size(),data).outcome==O::refused&&
+          !readable(a,0),"unminted write cannot reach wire");
+    if(send(a,data.data(),data.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(data.size()))std::abort();
+    // Small loopback payload is available; still allow actual TCP fragmentation.
+    std::array<std::uint8_t,4> observed{};std::size_t count{};
+    for(unsigned i=0;i<64&&count<data.size();++i){
+        r=run(WebWorkerOp::read,first,data.size()-count);
+        if(r.outcome==O::accepted){for(std::size_t j=0;j<r.size;++j)observed[count+j]=r.bytes[j];count+=r.size;}
+        else if(r.outcome!=O::would_block)std::abort();
+        else std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    check(count==data.size()&&observed==data,"actual accepted read bytes");
+    r=run(WebWorkerOp::write,first,data.size(),data);
+    std::array<std::uint8_t,4> wire{};std::size_t read{};
+    while(read<r.size&&readable(a)){
+        auto got=recv(a,wire.data()+read,r.size-read,MSG_DONTWAIT);
+        if(got<=0)break;
+        read+=static_cast<std::size_t>(got);
+    }
+    check(r.outcome==O::accepted&&r.size==data.size()&&read==data.size()&&wire==data,
+          "actual accepted local send and observed peer bytes");
+    if(shutdown(a,SHUT_WR)!=0)std::abort();
+    for(unsigned i=0;i<64;++i){
+        r=run(WebWorkerOp::read,first,1);
+        if(r.outcome!=O::would_block)break;
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    check(r.outcome==O::eof,"peer half-close is EOF, not would-block");
+    r=run(WebWorkerOp::release,first);
+    check(r.outcome==O::released&&eof(a),"exact descriptor release and separate EOF witness");
+    (void)close(a);
+    int b=connect_peer(port);
+    r=run(WebWorkerOp::accept);
+    check(r.outcome==O::accepted&&r.scope==first+1,"fresh peer cannot reuse prior scope");
+    const auto second=r.scope;if(!second)std::abort();
+    check(run(WebWorkerOp::release,first).outcome==O::refused,"stale release cannot close fresh peer");
+    r=run(WebWorkerOp::write,second,1,std::span(data).first(1));
+    std::uint8_t v{};
+    check(r.outcome==O::accepted&&r.size==1&&readable(b)&&recv(b,&v,1,MSG_DONTWAIT)==1&&v==data[0],
+          "fresh exact scope remains live after stale release");
+    channel.request_stop();
+    const auto limit=now()+3000000;
+    while(channel.stop_state()==WebWorkerStop::requested){pump();if(now()>=limit)std::abort();}
+    check(channel.stop_state()==WebWorkerStop::released&&eof(b)&&
+          !channel.submit(WebWorkerOp::open,0,now(),now()+3000000),
+          "STOP releases private listener and peer, no rearm");
+    (void)close(b);
+}
+template<class Check>
+void serial(Check check){
+    WebWorkerChannel channel;WebTcpWorker worker(channel);
+    exchange(channel,check,[&](){(void)worker.turn();});
+    // Actual queued work is not dispatched after its original budget.
+    WebWorkerChannel late;WebTcpWorker expired(late);
+    const auto start=now();auto id=late.submit(WebWorkerOp::open,0,start,start+1000);
+    if(!id)std::abort();
+    while(now()<start+1000)std::this_thread::yield();
+    (void)expired.turn();
+    // Even a supplied owner sample that looks timely cannot promote an
+    // independently late worker observation.
+    const auto r=late.take(*id,start);
+    check(r&&!r->current&&r->result.outcome==WebWorkerOutcome::refused&&r->result.port==0&&
+          late.stop_state()==WebWorkerStop::requested,"expired queued open refused by worker clock");
+    check(expired.turn()&&late.stop_state()==WebWorkerStop::released,"expired worker explicitly retires");
+    WebWorkerChannel stopped;WebTcpWorker pending(stopped);
+    const auto t=now();id=stopped.submit(WebWorkerOp::open,0,t,t+3000000);
+    stopped.request_stop();
+    check(id&&stopped.stop_state()==WebWorkerStop::requested&&!stopped.take(*id,t),
+          "owner STOP does not wait for queued worker");
+    const auto terminal=pending.turn();auto refused=stopped.take(*id,now());
+    check(terminal&&refused&&!refused->current&&refused->result.port==0&&
+          stopped.stop_state()==WebWorkerStop::released,"queued open refused and worker cleanup confirmed");
+}
+template<class Check>
+void threaded(Check check){
+    WebWorkerChannel channel;
+    std::thread worker([&]{
+        WebTcpWorker backend(channel);
+        while(!backend.turn())std::this_thread::yield();
+    });
+    exchange(channel,check,[]{std::this_thread::yield();});
+    worker.join(); // test only, after exact stop acknowledgement
+}
+}
