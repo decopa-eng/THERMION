@@ -200,8 +200,8 @@ extern "C" void app_main(){
     auto* mode=std::getenv("THM_TLS_CASE");
     if(mode&&std::strcmp(mode,"async_preview")==0){
         const auto checks=sdk_async_preview_checks(false);
-        std::printf("THERMION_SDK_ASYNC_PREVIEW %u/16\n",checks);
-        std::fflush(stdout);std::exit(checks==16?0:1);
+        std::printf("THERMION_SDK_ASYNC_PREVIEW %u/17\n",checks);
+        std::fflush(stdout);std::exit(checks==17?0:1);
     }
     if(mode&&std::strcmp(mode,"async_owner_stop")==0){
         const auto checks=sdk_async_preview_checks(true);

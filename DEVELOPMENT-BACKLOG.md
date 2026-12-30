@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Rev642 exact CI corrective candidate: source ccc987a22d444cf263ac60954368a5c41891cd87 SDK Linux job 163549281438 failed the exact denominator (all 17 behavioral checks passed; 16 expected). Record and correct count to 17, retain every assertion and require exact rerun plus separate owner STOP 8/8. No promotion of failed source.
+
+
 Rev642 candidate (2026-12-30 UTC, same-agent technical review): [Receipt](spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642.json), based on live verified main ad08365984a57b99558b6f1ac642a5a4b0848461. Rev641 provides bounded ticketed composition but has not been connected to actual SDK Linux worker task and selected-root priority owner lane. Isolated reusable SDK owner bridge dispatches actual owner notifications first, evaluates live root inhibition/local approval, observes cutoff/revocation on priority turns without consuming worker work, and advances one asynchronous preview turn only when idle. On owner STOP/input loss/retirement permanently stops preview; drains only late diagnostic result without resource join. Actual SDK Linux fixtures with separate one-shot domains qualify genuine IPv4 loopback GET/HEAD canonical bytes and EOF, invalid trailing input, pending-read owner priority and approval withdrawal, plus separate actual local STOP pending-read notification, diagnostic drain and confirmed worker retirement. No selected target scheduling or external network admission. WF-12 / WF-15 / INT-344-B: finish exact Rev642 SDK async owner qualification, record results, fast-forward verified source/evidence to main, and stop at explicit owner limit after main CI.
 
 

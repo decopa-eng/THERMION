@@ -86784,7 +86784,20 @@
         "expected_sdk_loopback_checks": 80,
         "expected_sdk_worker_task_checks": 12,
         "physical_operation_authorized": false,
-        "external_network_admitted": false
+        "external_network_admitted": false,
+        "expected_sdk_async_preview_checks": 17,
+        "expected_sdk_async_owner_stop_checks": 8,
+        "failed_candidate": {
+          "source_commit": "ccc987a22d444cf263ac60954368a5c41891cd87",
+          "source_tree": "8923699d8f13096e95fcd353aafab7bd9a52b210",
+          "run_id": 52833609694,
+          "job_id": 163549281438,
+          "conclusion": "failure",
+          "actual_marker": "THERMION_SDK_ASYNC_PREVIEW 17/16",
+          "witness": "THERMION_SDK_ASYNC_PREVIEW_WITNESS canonical_get=1 canonical_head=1 eof=1 trailing_refused=1 owner_priority=1 revoked=1 released=1",
+          "cause": "Fixture count increased by one additional pending-read assertion; runtime and runner still expected 16. All 17 checks and witness passed, but exact count guard deliberately failed. Owner STOP subprocess not reached.",
+          "correction": "Correct expected count in runtime and runner to 17; no suppression or change to assertions; require new exact source CI including separate 8/8 owner STOP."
+        }
       }
     },
     "historical_integration_through_rev360": {

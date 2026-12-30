@@ -158,7 +158,7 @@ def main():
                                  timeout=14,capture_output=True,text=True)
     print(async_preview.stdout,end="")
     print(async_preview.stderr,end="",file=sys.stderr)
-    if async_preview.returncode or "THERMION_SDK_ASYNC_PREVIEW 16/16" not in async_preview.stdout.splitlines():
+    if async_preview.returncode or "THERMION_SDK_ASYNC_PREVIEW 17/17" not in async_preview.stdout.splitlines():
         raise RuntimeError("actual asynchronous preview qualification failed")
     async_stop=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_owner_stop"),
                               timeout=8,capture_output=True,text=True)

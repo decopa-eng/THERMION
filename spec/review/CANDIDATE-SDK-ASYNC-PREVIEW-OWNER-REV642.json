@@ -39,7 +39,7 @@
     "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
   ],
   "tests_planned": [
-    "Existing native 5258/5258 each including asynchronous 32/32 and actual concurrent channel 256/256; existing SDK Linux TLS 9/9, web loopback 80/80, TCP worker 22/22, task 12/12; new actual SDK async preview 16/16 and separate owner STOP 8/8.",
+    "Existing native 5258/5258 each including asynchronous 32/32 and actual concurrent channel 256/256; existing SDK Linux TLS 9/9, web loopback 80/80, TCP worker 22/22, task 12/12; new actual SDK async preview 17/17 and separate owner STOP 8/8.",
     "ESP32-C3 compile/link existing isolated/selected 87/90 source units, actual async bridge qualified only SDK Linux; selected task symbols absent and exact partition/section comparison."
   ],
   "limitations": [
@@ -63,5 +63,18 @@
       52833247931
     ],
     "main_post_promotion": "automatic main CI newly queued"
-  }
+  },
+  "failed_attempts": [
+    {
+      "source_commit": "ccc987a22d444cf263ac60954368a5c41891cd87",
+      "source_tree": "8923699d8f13096e95fcd353aafab7bd9a52b210",
+      "run_id": 52833609694,
+      "job_id": 163549281438,
+      "conclusion": "failure",
+      "actual_marker": "THERMION_SDK_ASYNC_PREVIEW 17/16",
+      "witness": "THERMION_SDK_ASYNC_PREVIEW_WITNESS canonical_get=1 canonical_head=1 eof=1 trailing_refused=1 owner_priority=1 revoked=1 released=1",
+      "cause": "Fixture count increased by one additional pending-read assertion; runtime and runner still expected 16. All 17 checks and witness passed, but exact count guard deliberately failed. Owner STOP subprocess not reached.",
+      "correction": "Correct expected count in runtime and runner to 17; no suppression or change to assertions; require new exact source CI including separate 8/8 owner STOP."
+    }
+  ]
 }
