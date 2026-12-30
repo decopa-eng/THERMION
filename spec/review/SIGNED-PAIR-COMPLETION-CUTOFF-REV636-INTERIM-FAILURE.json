@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "revision": 636,
+  "task": "INT-344-B",
+  "status": "FAILED_SUPERSEDED_FIXTURE",
+  "tested_commit": "5a17b6e5754e18b330ae3487f8540ca4103974d9",
+  "tested_tree": "bf152687c91553e4335811148cad12081d45ac61",
+  "run_id": 52800675262,
+  "jobs": [
+    {
+      "job_id": 163437053876,
+      "name": "native (OFF)",
+      "conclusion": "failure",
+      "checks": "5142/5150",
+      "failed_assertion": "read-only STATUS has no mode side effect",
+      "failure_count": 8,
+      "wire_markers": [
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=0 late=0 valid=1 expired=0 refused=0 claim=0 listener=1 terminal=1",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=0 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=1 late=0 valid=1 expired=0 refused=0 claim=0 listener=1 terminal=1",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=1 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=0 late=0 valid=1 expired=0 refused=0 claim=1 listener=1 terminal=1",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=0 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=1 late=0 valid=1 expired=0 refused=0 claim=1 listener=1 terminal=1",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=1 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0"
+      ]
+    },
+    {
+      "job_id": 163437054101,
+      "name": "native (ON)",
+      "conclusion": "failure",
+      "checks": "5142/5150",
+      "failed_assertion": "read-only STATUS has no mode side effect",
+      "failure_count": 8,
+      "wire_markers": [
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=0 late=0 valid=1 expired=0 refused=0 claim=0 listener=1 terminal=1",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=0 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=1 late=0 valid=1 expired=0 refused=0 claim=0 listener=1 terminal=1",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=1 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=0 late=0 valid=1 expired=0 refused=0 claim=1 listener=1 terminal=1",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=0 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=1 late=0 valid=1 expired=0 refused=0 claim=1 listener=1 terminal=1",
+        "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=1 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0"
+      ]
+    }
+  ],
+  "source_review": "MockModes starts with STOP already asserted after readiness observation unless an explicit mock intent is admitted; the test's unconditional not-STOP assumption was wrong in all eight cases. Actual cutoff/claim/pending/retained-authority assertions and eight wire markers passed. Correct only fixture by explicitly admitting mock fan intent before capture and require unchanged generation plus non-STOP. No physical outputs; no test removed, denominator unchanged; no production source changes in correction.",
+  "failed_candidate_receipt": {
+    "schema_version": 1,
+    "policy": "THM-POL-002",
+    "task": "INT-344-B",
+    "revision": 636,
+    "status": "PENDING_EXACT_CI",
+    "input_commit": "5a17b6e5754e18b330ae3487f8540ca4103974d9",
+    "input_content_tree": "bf152687c91553e4335811148cad12081d45ac61",
+    "branch": "integration/rev636-signed-pair-completion-cutoff",
+    "previous_verified": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635-VERIFIED.json",
+    "previous_verified_commit": "14b113ac60fec912d7bc63a7f935358344953230",
+    "owner_instruction": "Complete assigned Rev633–636 inclusive and stop after Rev636.",
+    "defect": "LocalIssuedExchange::step can return a pending or verified client result after the final server sent_current live provider call crosses either original endpoint deadline; the outer PlatformIssuedRuntime guards its one-domain wrapper but direct platform-mode composition has distinct client and server budgets.",
+    "design": "Recheck server's own original cutoff after live authority callback and client's original cutoff after server revalidation, before publishing pending or verified composition. Never compare synthetic supplied domains, reissue, retry, or roll back mock effects. Failure retires owned exchange endpoints without revoking shared grant/network.",
+    "changes": [
+      "firmware/candidate_signed_exchange/main/challenge_listener.cpp",
+      "firmware/candidate_signed_exchange/main/challenge_tcp.hpp",
+      "firmware/candidate_signed_exchange/main/challenge_tcp.cpp",
+      "firmware/candidate_signed_exchange/native_tests.cpp"
+    ],
+    "tests_planned": [
+      "Eight actual loopback paired STATUS cases: pending response or final verified reply, client or server budget first, timely/late valid borrowed authority. Seven assertions/case including existing independent provisioning transcript: +56, expected 5150 each profile. Verify actual receipt, no stale claim/pending, exact terminal disposition and no replay, retained shared grant/network.",
+      "Actual SDK Linux TLS 9/9, web 80/80, selected and isolated ESP32-C3 links, matched sections and docs."
+    ],
+    "review": {
+      "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+      "source_exposure": "Owner-authorized original repository source-exposed development. No reference firmware implementation copied or adapted."
+    },
+    "limitations": [
+      "Native real monotonic time with controlled valid callback return; no bound on actual target syscall/dispatch/release, target web, external, physical, product, independent or release acceptance.",
+      "Raw supplied clock domains remain distinct; this is a platform-mode completion disposition check, not remote clock mapping. Target lwIP TCPIP dispatch/release and trusted TCP descriptor provenance remain open."
+    ],
+    "requirements": [
+      "THM-NR-18-01",
+      "THM-NR-18-02",
+      "THM-NR-18-04",
+      "THM-NR-19-01"
+    ],
+    "physical_operation_authorized": false,
+    "product_acceptance": false,
+    "independent_acceptance": false,
+    "release_authorized": false,
+    "artifact_uploaded": false,
+    "write_authorized": false,
+    "ota_admitted": false,
+    "next_executable_action": "WF-10 / WF-15 / INT-344-B: verify corrected Rev636 exact candidate. First native ON/OFF 5142/5150 each due to fixture initial STOP assumption; preserve all eight failures and all original assertions in new exact CI. Rev637 not started or authorized.",
+    "original_main_input": "05e76f777c1ce1191740a8fa02d6949b83dab383",
+    "interim_failure_receipt": "spec/review/SIGNED-PAIR-COMPLETION-CUTOFF-REV636-INTERIM-FAILURE.json",
+    "correction": "MockModes starts with STOP already asserted after readiness observation unless an explicit mock intent is admitted; the test's unconditional not-STOP assumption was wrong in all eight cases. Actual cutoff/claim/pending/retained-authority assertions and eight wire markers passed. Correct only fixture by explicitly admitting mock fan intent before capture and require unchanged generation plus non-STOP. No physical outputs; no test removed, denominator unchanged; no production source changes in correction."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false
+}

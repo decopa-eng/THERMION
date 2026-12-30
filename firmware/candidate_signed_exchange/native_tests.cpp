@@ -3093,9 +3093,12 @@ void peer_provision_tests(){
         ApiStatusPort status_port{&gate,[](void* p,std::optional<NetworkTick> tick) noexcept{
             auto& g=*static_cast<Gate*>(p);++g.status_reads;return g.status.port().current(tick);
         }};
-        thm::ModeEvidence ev{*now,7,true,true};(void)modes.observe(ev);
+        thm::ModeEvidence ev{*now,7,true,true};const auto ready=modes.observe(ev);
         if(!issuer.install(grant,sign_record(scope,grant),0,now,true)||
-           !wifi.submit({id,1,*now,LinkPhase::addressed},now)||!status.capture(ev))std::abort();
+           !wifi.submit({id,1,*now,LinkPhase::addressed},now)||
+           modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,*long_deadline},ev)!=thm::ModeResult::admitted_mock||
+           !status.capture(ev))std::abort();
+        const auto mode_generation=modes.view().generation;
         PlatformEntropy entropy;
         ChallengeClient client(issuer,seed,entropy.port());
         ChallengeListener listener(network,issuer,status_port,modes,5000000,server_seed,ChallengeClock::platform);
@@ -3126,7 +3129,8 @@ void peer_provision_tests(){
         check(issuer.current()==grant&&addressed_identity(wifi.current(after),after)==id&&
               !listener.reserve_issued(*issued,server_deadline,after),
               "late paired completion retains grant and network; no token replay");
-        check(!modes.view().stop_asserted(),"read-only STATUS has no mode side effect");
+        check(!modes.view().stop_asserted()&&modes.view().generation==mode_generation,
+              "read-only STATUS preserves explicitly admitted mock intent and generation");
         std::printf("THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=%d client_first=%d late=%d valid=%d expired=%d refused=%d claim=%d listener=%d terminal=%d\n",
                     final_reply,client_first,late,gate.valid,gate.expired,result.progress==ChallengeTcpProgress::refused,result.claim.has_value(),listener.port()!=0,terminal.progress==ChallengeTcpProgress::verified);
         listener.stop();

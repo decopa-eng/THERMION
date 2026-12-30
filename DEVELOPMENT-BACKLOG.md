@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Rev636 interim failure and correction (2026-12-30 UTC): [Failure receipt](spec/review/SIGNED-PAIR-COMPLETION-CUTOFF-REV636-INTERIM-FAILURE.json), exact source 5a17b6e5754e18b330ae3487f8540ca4103974d9; native OFF/ON 5142/5150 each, eight identical fixture failures per profile, actual paired completion markers retained. Initialize explicit non-actuating mock intent before STATUS and assert both unchanged intent/STOP and generation, rather than falsely assume readiness clears STOP. No production change or test-count change in correction. Exact corrected CI pending; no Rev637 authorization.
+
+
 Rev636 candidate (2026-12-30 UTC, same-agent technical review): [Receipt](spec/review/CANDIDATE-SIGNED-PAIR-COMPLETION-CUTOFF-REV636.json), based on verified Rev635 main 05e76f777c1ce1191740a8fa02d6949b83dab383. LocalIssuedExchange::step can return a pending or verified client result after the final server sent_current live provider call crosses either original endpoint deadline; the outer PlatformIssuedRuntime guards its one-domain wrapper but direct platform-mode composition has distinct client and server budgets. Recheck server's own original cutoff after live authority callback and client's original cutoff after server revalidation, before publishing pending or verified composition. Never compare synthetic supplied domains, reissue, retry, or roll back mock effects. Failure retires owned exchange endpoints without revoking shared grant/network. 8 native boundary scenarios (+56 checks/profile), exact CI pending. No new scope admission. Next: exact candidate verification and resource comparison.
 
 

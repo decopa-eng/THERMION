@@ -4,8 +4,8 @@
   "task": "INT-344-B",
   "revision": 636,
   "status": "PENDING_EXACT_CI",
-  "input_commit": "05e76f777c1ce1191740a8fa02d6949b83dab383",
-  "input_content_tree": "af96c56c8d7deeeb8ee8d8b57ab9b1bfb65f1459",
+  "input_commit": "5a17b6e5754e18b330ae3487f8540ca4103974d9",
+  "input_content_tree": "bf152687c91553e4335811148cad12081d45ac61",
   "branch": "integration/rev636-signed-pair-completion-cutoff",
   "previous_verified": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635-VERIFIED.json",
   "previous_verified_commit": "14b113ac60fec912d7bc63a7f935358344953230",
@@ -43,5 +43,8 @@
   "artifact_uploaded": false,
   "write_authorized": false,
   "ota_admitted": false,
-  "next_executable_action": "WF-10 / WF-15 / INT-344-B: exact Rev636 CI and resource comparison; finish assigned revision and pause, no Rev637 or subsequent implementation authorized."
+  "next_executable_action": "WF-10 / WF-15 / INT-344-B: verify corrected Rev636 exact candidate. First native ON/OFF 5142/5150 each due to fixture initial STOP assumption; preserve all eight failures and all original assertions in new exact CI. Rev637 not started or authorized.",
+  "original_main_input": "05e76f777c1ce1191740a8fa02d6949b83dab383",
+  "interim_failure_receipt": "spec/review/SIGNED-PAIR-COMPLETION-CUTOFF-REV636-INTERIM-FAILURE.json",
+  "correction": "MockModes starts with STOP already asserted after readiness observation unless an explicit mock intent is admitted; the test's unconditional not-STOP assumption was wrong in all eight cases. Actual cutoff/claim/pending/retained-authority assertions and eight wire markers passed. Correct only fixture by explicitly admitting mock fan intent before capture and require unchanged generation plus non-STOP. No physical outputs; no test removed, denominator unchanged; no production source changes in correction."
 }
