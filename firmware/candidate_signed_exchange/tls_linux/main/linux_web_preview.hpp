@@ -17,7 +17,9 @@ struct LinuxPreviewAdmission {
 class LinuxPreviewAccepted final {
     friend class LinuxWebPreview;
     int fd_{-1};
-    explicit LinuxPreviewAccepted(int fd) noexcept:fd_(fd){}
+    candidate::NetworkTick accepted_at_{},observed_at_{};
+    explicit LinuxPreviewAccepted(int fd,candidate::NetworkTick accepted_at) noexcept
+        :fd_(fd),accepted_at_(accepted_at){}
 public:
     ~LinuxPreviewAccepted() noexcept;
     LinuxPreviewAccepted(LinuxPreviewAccepted const&)=delete;
@@ -45,7 +47,8 @@ class LinuxWebPreview final {
     [[nodiscard]] std::optional<candidate::NetworkTick> sample() noexcept;
     [[nodiscard]] bool within(std::optional<candidate::NetworkTick>,candidate::NetworkTick) const noexcept;
     [[nodiscard]] WebProviderRelease release() noexcept;
-    [[nodiscard]] bool initialize() noexcept;
+    [[nodiscard]] bool initialize(std::optional<candidate::NetworkTick> origin={},
+        std::optional<candidate::NetworkTick> floor={}) noexcept;
     void bind(WebPreviewPlan const&) noexcept;
     void retire(WebLifecycleEnd) noexcept;
     [[nodiscard]] WebStep receive() noexcept;

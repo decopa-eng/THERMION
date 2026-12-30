@@ -314,6 +314,26 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         if(!terminal_clean(response)||result.size||!result.eof)return refused(passed,__LINE__);
         ++passed;
     }
+    // Actual accepted descriptor age is part of the original connection
+    // lifetime and idle budget, even before the response owner is created.
+    // No queued request may renew either budget at ownership transfer.
+    for(bool lifetime:{true,false}){
+        IntakePair pair;if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const WebTransferScope scope{lifetime?90U:91U,1};
+        if(!write_request(pair.peer,head_wire)||::shutdown(pair.peer,SHUT_WR)!=0||
+           !wait_us(150000))return refused(passed,__LINE__);
+        LinuxWebPreview response(std::move(*pair.owner),scope,
+            lifetime?WebTransferBudget{100000,1000000}:WebTransferBudget{1000000,100000},
+            approval.port());
+        finish_request(response,scope);
+        const auto& result=read_wire(pair.peer);
+        std::fprintf(stderr,"THERMION_SDK_WEB_ACCEPT_HANDOFF lifetime=%u wire_bytes=%zu admission_reads=%u cleanup=%u\n",
+            lifetime?1U:0U,result.size,approval.reads,static_cast<unsigned>(response.cleanup()));
+        if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::faulted||
+           pair.owner->valid()||approval.reads||result.size||response.acknowledged()||
+           response.step(scope)!=WebStep::ignored)return refused(passed,__LINE__);
+        ++passed;
+    }
     return passed;
 }
 
@@ -476,7 +496,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     }
     const auto intake=intake_checks(root,get,header);
     passed+=intake;
-    if(intake!=14)return refused(passed,__LINE__);
+    if(intake!=16)return refused(passed,__LINE__);
     {
         Pair pair;if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};const WebTransferScope scope{9,1};

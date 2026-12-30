@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: Rev608 preserve accepted TCP handoff monotonic lifetime/idle origin; exact SDK Linux 28/28 and full CI required. Stop after Rev608 verification by explicit owner instruction; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+    "priority": "WF-12 / WF-15 / INT-344-B: verify Rev608 exact SDK Linux web 28/28, existing TLS 9/9, native ON/OFF 4879/4879, ESP32-C3 isolated/selected link and resource comparison, record checks. After exact verification, record owner pause; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 607,
+    "revision": 608,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: Rev608 preserve accepted TCP handoff monotonic lifetime/idle origin; exact SDK Linux 28/28 and full CI required. Stop after Rev608 verification by explicit owner instruction; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+    "next": "WF-12 / WF-15 / INT-344-B: verify Rev608 exact SDK Linux web 28/28, existing TLS 9/9, native ON/OFF 4879/4879, ESP32-C3 isolated/selected link and resource comparison, record checks. After exact verification, record owner pause; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
-      "candidate_revision": 607,
-      "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPTED-PROVENANCE-REV607.json",
+      "candidate_revision": 608,
+      "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608.json",
       "latest_verified_revision": 607,
       "latest_verified_commit": "50960844100b2f00ca7375c7fba0aad4ca49ab04",
       "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPTED-PROVENANCE-REV607-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: Rev608 preserve accepted TCP handoff monotonic lifetime/idle origin; exact SDK Linux 28/28 and full CI required. Stop after Rev608 verification by explicit owner instruction; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify Rev608 exact SDK Linux web 28/28, existing TLS 9/9, native ON/OFF 4879/4879, ESP32-C3 isolated/selected link and resource comparison, record checks. After exact verification, record owner pause; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4879,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "50960844100b2f00ca7375c7fba0aad4ca49ab04",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,7 +85479,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "a40ca686ccfda90902f2ba8a187c7b13979c6ea0",
+      "candidate_input_commit": "1b559f5a7a1db9feab3c34260f336ec4aaf248aa",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 607,
@@ -85902,6 +85902,18 @@
         "sdk_loopback_checks": "26/26",
         "sdk_loopback_run_id": 52675128286,
         "sdk_loopback_job_id": 163015496351
+      },
+      "linux_web_accept_deadline": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 608,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608.json",
+        "scope": "LINUX_WEB_ACCEPT_TO_RESPONSE_MONOTONIC_BUDGET",
+        "local_posix_checks": "28/28",
+        "expected_sdk_loopback_checks": 28,
+        "local_owner_size_bytes": 632,
+        "local_accepted_size_bytes": 24,
+        "target_adapter_linked": false,
+        "target_network_admitted": false
       }
     },
     "historical_integration_through_rev360": {

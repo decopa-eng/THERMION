@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "revision": 608,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "1b559f5a7a1db9feab3c34260f336ec4aaf248aa",
+  "input_content_tree": "57cd6ca7bb6d184577d3fb12b3c16dd329db7848",
+  "branch": "integration/rev608-linux-web-accept-deadline",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-ACCEPTED-PROVENANCE-REV607-VERIFIED.json",
+  "previous_verified_commit": "50960844100b2f00ca7375c7fba0aad4ca49ab04",
+  "scope": "LINUX_WEB_ACCEPT_TO_RESPONSE_MONOTONIC_BUDGET",
+  "owner_instruction": "Complete Rev608 then stop; no further revision authorized in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "26/26"
+  },
+  "defect": {
+    "old_path": "Rev607 move-only accepted descriptor has no acceptance time; response owner initializes lifetime/idle at construction, permitting a stale accepted descriptor to gain a new budget.",
+    "observed": "Actual prior Rev607 implementation with final Rev608 regression: delayed accepted witness 150 ms vs 100 ms lifetime, wire_bytes=172, admission_reads=8, cleanup=2; focused expanded suite 25/28 exit 1 at first delayed-handoff assertion. Final correction lifetime and idle each wire_bytes=0, admission_reads=0, cleanup=2; 28/28."
+  },
+  "design": {
+    "ownership": "Carry actual monotonic origin from immediately before accept4, check fresh post-accept endpoint qualification clock; private move-only witness carries origin and post-accept observed clock floor. Initialize response's original lifetime and idle from accepted origin, rather than construction; refuse missing/regressed clock or expired budget before admission callback or any receive/send.",
+    "admission": "No target provider, general HTTP, external service, credential or changed raw preclassified response seam. Still trusted serialized local caller generation responsibility."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23, strict warnings with -Werror; actual POSIX TCP and original web modules, narrow selected-root stand-in; not full SDK.",
+    "old_result": "25/28; first delayed handoff emitted 172 B, 8 admission reads; exit 1",
+    "old_log_sha256": "c5852ad8d43b4809902364aee14f00c22a8eabc1272e6702362fb82bdc2d9faf",
+    "fixed_checks": "28/28",
+    "fixed_log_sha256": "54b504c607a50741d4bd907973385150625577895be2a91902777f0aab28f67b",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 24,
+    "accepted_size_delta": 20,
+    "late_lifetime_wire_bytes": 0,
+    "late_idle_wire_bytes": 0,
+    "late_admission_reads": 0,
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": 26
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 28/28, actual selected root and TLS 9/9",
+    "Native exact ON/OFF 4879/4879 and target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION code/contracts; no third-party firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical HTTP half-close, no general browser, external provider or target network admission. Target dispatch/release remains blocked. Linux object size only; target runtime not measured.",
+    "Local selected-root stand-in tests; full exact CI pending."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify Rev608 exact SDK Linux web 28/28, existing TLS 9/9, native ON/OFF 4879/4879, ESP32-C3 isolated/selected link and resource comparison, record checks. After exact verification, record owner pause; no Rev609 work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

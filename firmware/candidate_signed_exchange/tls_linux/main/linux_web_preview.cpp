@@ -13,7 +13,7 @@ LinuxPreviewAccepted::~LinuxPreviewAccepted() noexcept {
     if(fd>=0)(void)::close(fd);
 }
 LinuxPreviewAccepted::LinuxPreviewAccepted(LinuxPreviewAccepted&& other) noexcept
-    :fd_(std::exchange(other.fd_,-1)){}
+    :fd_(std::exchange(other.fd_,-1)),accepted_at_(other.accepted_at_),observed_at_(other.observed_at_){}
 std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listener) noexcept {
     sockaddr_in addr{};socklen_t address_length=sizeof(addr);
     int protocol{},accepting{};socklen_t plen=sizeof(protocol),alen=sizeof(accepting);
@@ -29,10 +29,17 @@ std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listen
        ::getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&address_length)!=0||
        address_length!=sizeof(addr)||addr.sin_family!=AF_INET||!addr.sin_port||
        ntohl(addr.sin_addr.s_addr)!=INADDR_LOOPBACK)return {};
+    // Count the entire accepted descriptor transition, including the
+    // accept and endpoint check. The witness cannot renew this epoch.
+    const auto before=platform_monotonic_tick();
+    if(!before)return {};
     const auto fd=::accept4(listener,nullptr,nullptr,SOCK_NONBLOCK|SOCK_CLOEXEC);
     if(fd<0)return {};
-    LinuxPreviewAccepted accepted(fd);
+    LinuxPreviewAccepted accepted(fd,*before);
     if(!detail::local_stream(fd))return {};
+    const auto after=platform_monotonic_tick();
+    if(!after||*after<*before)return {};
+    accepted.observed_at_=*after;
     return std::optional<LinuxPreviewAccepted>(std::move(accepted));
 }
 bool LinuxWebPreview::within(std::optional<candidate::NetworkTick> tick,
@@ -98,14 +105,17 @@ std::optional<WebPreviewPlan> request_plan(std::string_view wire) noexcept {
     return plan_web_preview({WebAdmission::admitted,method,WebRoute::preview,true,wire});
 }
 }
-bool LinuxWebPreview::initialize() noexcept {
+bool LinuxWebPreview::initialize(std::optional<candidate::NetworkTick> origin,
+    std::optional<candidate::NetworkTick> floor) noexcept {
     const auto now=platform_monotonic_tick();
     int protocol{};socklen_t length=sizeof(protocol);
     if(!now||!scope_.connection||!scope_.request||!budget_.lifetime||!budget_.idle||
        fd_<0||!detail::local_stream(fd_)||
        ::getsockopt(fd_,SOL_SOCKET,SO_PROTOCOL,&protocol,&length)!=0||
        length!=sizeof(protocol)||protocol!=IPPROTO_TCP)return false;
-    start_=last_=progress_=*now;
+    const auto start=origin.value_or(*now);
+    if(*now<start||(floor&&*now<*floor))return false;
+    start_=progress_=start;last_=*now;
     return sample().has_value();
 }
 void LinuxWebPreview::bind(WebPreviewPlan const& plan) noexcept {
@@ -128,7 +138,7 @@ LinuxWebPreview::LinuxWebPreview(int& fd,WebTransferScope scope,WebTransferBudge
 LinuxWebPreview::LinuxWebPreview(LinuxPreviewAccepted&& accepted,WebTransferScope scope,WebTransferBudget budget,
     LinuxPreviewAdmission admission) noexcept
     :fd_(std::exchange(accepted.fd_,-1)),scope_(scope),budget_(budget),admission_(admission) {
-    if(initialize()){intake_=true;unbound_end_=WebLifecycleEnd::none;
+    if(initialize(accepted.accepted_at_,accepted.observed_at_)){intake_=true;unbound_end_=WebLifecycleEnd::none;
         unbound_cleanup_=WebCleanup::pending;}
     else retire(WebLifecycleEnd::faulted);
 }
