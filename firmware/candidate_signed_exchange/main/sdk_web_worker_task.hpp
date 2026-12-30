@@ -11,6 +11,9 @@ enum class SdkWebWorkerState : std::uint32_t {
 class SdkWebWorkerTask final {
     WebWorkerChannel channel_{};
     std::atomic<SdkWebWorkerState> state_{SdkWebWorkerState::dormant};
+    // Published before the launching state; worker reads after acquire.
+    std::uint64_t launch_begin_{},launch_cutoff_{};
+    std::atomic<std::uint32_t> retirement_free_{UINT32_MAX};
     SdkWebWorkerTask() noexcept=default;
     static void entry(void*) noexcept;
     [[nodiscard]] bool live() const noexcept;
@@ -20,7 +23,12 @@ public:
     // No selected-runtime registration. Intentional boot-lifetime storage;
     // no restart even after a confirmed resource disposition.
     [[nodiscard]] static SdkWebWorkerTask& instance() noexcept;
-    [[nodiscard]] bool start() noexcept;
+    // Qualification-only local grant; not physical or external admission.
+    // An invalid/missing/expired startup observation consumes the one shot.
+    [[nodiscard]] bool start(bool local_qualification_approved,std::uint64_t cutoff) noexcept;
+    // Only a target worker may publish its own retirement scan. The owner
+    // never accesses a task handle/stack; Linux returns unavailable.
+    [[nodiscard]] std::optional<std::uint32_t> retirement_stack_free_bytes() const noexcept;
     [[nodiscard]] SdkWebWorkerState state() const noexcept;
     [[nodiscard]] std::optional<std::uint64_t> submit(WebWorkerOp op,std::uint64_t scope,
         std::uint64_t now,std::uint64_t cutoff,std::size_t count=0,

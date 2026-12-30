@@ -31,7 +31,15 @@ unsigned sdk_async_preview_checks(bool owner_stop){
     check(boot==SelectedBootStatus::ready&&root.thermal_denial_observed()&&
         root.local_web_preview(true,WebMethod::head,false,{}).status()==200,"selected root supplies negative physical and local preview gate");
     auto& worker=SdkWebWorkerTask::instance();
-    check(worker.start(),"distinct SDK worker started");
+    check(worker.start(true,now()+3000000),"distinct SDK worker started");
+    // Test fixture waits for actual task readiness; no owner implementation
+    // enqueues or blocks on a worker before it has entered.
+    const auto launch_limit=now()+3000000;
+    while(worker.state()==SdkWebWorkerState::launching){
+        if(now()>=launch_limit)std::abort();
+        vTaskDelay(1);
+    }
+    if(worker.state()!=SdkWebWorkerState::running)std::abort();
     static AsyncWebPreview<SdkWebWorkerTask> preview(worker,now(),10000000,3000000,2000000);
     SdkAsyncPreviewOwner bridge(root,loop,preview);
     bool allowed=true,retired=false;
@@ -69,7 +77,7 @@ unsigned sdk_async_preview_checks(bool owner_stop){
         check(preview.cleanup()==WebWorkerStop::released&&!preview.pending()&&eof(peer),
               "retired bridge drains diagnostic only and worker releases peer");
         (void)close(peer);
-        check(!worker.start()&&preview.completed()==0,"STOP cannot restart or credit request");
+        check(!worker.start(true,now()+3000000)&&preview.completed()==0,"STOP cannot restart or credit request");
         std::puts("THERMION_SDK_ASYNC_OWNER_STOP_WITNESS priority=1 pending=1 diagnostic_only=1 released=1 no_restart=1");
         return n;
     }
@@ -145,7 +153,7 @@ unsigned sdk_async_preview_checks(bool owner_stop){
     }
     check(preview.cleanup()==WebWorkerStop::released&&eof(peer),"worker-owned peer and listener retirement");
     (void)close(peer);
-    check(!worker.start()&&preview.completed()==2,"domain not reusable after stop");
+    check(!worker.start(true,now()+3000000)&&preview.completed()==2,"domain not reusable after stop");
     std::puts("THERMION_SDK_ASYNC_PREVIEW_WITNESS canonical_get=1 canonical_head=1 eof=1 trailing_refused=1 owner_priority=1 revoked=1 released=1");
     return n;
 }

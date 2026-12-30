@@ -208,6 +208,11 @@ extern "C" void app_main(){
         std::printf("THERMION_SDK_ASYNC_OWNER_STOP %u/8\n",checks);
         std::fflush(stdout);std::exit(checks==8?0:1);
     }
+    if(mode&&std::strncmp(mode,"worker_launch_",14)==0){
+        const auto checks=sdk_web_worker_launch_checks(mode);
+        std::printf("THERMION_SDK_WEB_LAUNCH_CASE %s %u/4\n",mode,checks);
+        std::fflush(stdout);std::exit(checks==4?0:1);
+    }
     if(mode&&std::strcmp(mode,"worker_task")==0){
         const auto checks=sdk_web_worker_task_checks();
         std::printf("THERMION_SDK_WEB_TASK %u/12\n",checks);

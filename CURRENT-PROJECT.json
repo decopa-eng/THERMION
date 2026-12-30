@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: Rev644 establish fail-closed worker resource/start admission contract and diagnostic stack/resource boundaries without target activation.",
+    "priority": "WF-12 / WF-15 / INT-344-B: verify Rev644 launch gates and static resource observation, then Rev645 gated owner bridge and exact C3 specialization compile audit.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 643,
+    "revision": 644,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: Rev644 establish fail-closed worker resource/start admission contract and diagnostic stack/resource boundaries without target activation.",
+    "next": "WF-12 / WF-15 / INT-344-B: verify Rev644 launch gates and static resource observation, then Rev645 gated owner bridge and exact C3 specialization compile audit.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
-      "candidate_revision": 643,
-      "candidate_receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-STATIC-STORAGE-REV643.json",
+      "candidate_revision": 644,
+      "candidate_receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-LAUNCH-GATES-REV644.json",
       "latest_verified_revision": 643,
       "latest_verified_commit": "df453b843f51e60e2f9ee13500faa97a66b1a617",
       "latest_verified_receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-STATIC-STORAGE-REV643-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: Rev644 establish fail-closed worker resource/start admission contract and diagnostic stack/resource boundaries without target activation.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify Rev644 launch gates and static resource observation, then Rev645 gated owner bridge and exact C3 specialization compile audit.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5258,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "df453b843f51e60e2f9ee13500faa97a66b1a617",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,11 +85479,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "7feaa7812e26a0b1ec3af0b09879fc8487685585",
+      "candidate_input_commit": "c1c28a60945f14a08f10caf0784134d71ca9d4c9",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 643,
-        "receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-STATIC-STORAGE-REV643-VERIFIED.json",
+        "status": "PENDING_EXACT_CI",
+        "revision": 644,
+        "receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-LAUNCH-GATES-REV644.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -86851,6 +86851,17 @@
           "dynamic_task_create": false,
           "scope": "COMPILED_OBJECT_ONLY_NO_TARGET_TASK_ADMISSION"
         }
+      },
+      "sdk_web_worker_launch_gates": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 644,
+        "receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-LAUNCH-GATES-REV644.json",
+        "scope": "ISOLATED_SDK_WORKER_LAUNCH_RESOURCE_BOUNDARY",
+        "expected_native_checks_per_profile": 5258,
+        "expected_sdk_loopback_checks": 80,
+        "expected_sdk_worker_task_checks": 12,
+        "physical_operation_authorized": false,
+        "external_network_admitted": false
       }
     },
     "historical_integration_through_rev360": {

@@ -154,6 +154,14 @@ def main():
     print(worker.stderr,end="",file=sys.stderr)
     if worker.returncode or "THERMION_SDK_WEB_TASK 12/12" not in worker.stdout.splitlines():
         raise RuntimeError("actual isolated SDK worker task qualification failed")
+    for launch_mode in ("worker_launch_denied","worker_launch_expired","worker_launch_pre_stop","worker_launch_stop"):
+        launch=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE=launch_mode),
+                              timeout=8,capture_output=True,text=True)
+        print(launch.stdout,end="")
+        print(launch.stderr,end="",file=sys.stderr)
+        if launch.returncode or f"THERMION_SDK_WEB_LAUNCH_CASE {launch_mode} 4/4" not in launch.stdout.splitlines():
+            raise RuntimeError("actual worker launch gate failed: "+launch_mode)
+    print("THERMION_SDK_WEB_LAUNCH_GATES 16/16")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)
     print(async_preview.stdout,end="")

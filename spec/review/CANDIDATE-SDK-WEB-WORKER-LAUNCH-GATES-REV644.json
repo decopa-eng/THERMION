@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development, existing pinned public SDK contract; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 644,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "c1c28a60945f14a08f10caf0784134d71ca9d4c9",
+  "input_content_tree": "af0e5592b288022f36f768aad0f8024f107d3ba6",
+  "branch": "integration/rev644",
+  "previous_verified": "spec/review/CANDIDATE-SDK-WEB-WORKER-STATIC-STORAGE-REV643-VERIFIED.json",
+  "previous_verified_commit": "df453b843f51e60e2f9ee13500faa97a66b1a617",
+  "owner_instruction": "Owner explicitly assigned uninterrupted Rev643 through Rev645 after verified Rev642; stop only at Rev645.",
+  "defect": "Rev643 statically reserves C3 task storage but accepts queued work during unverified launching and exposes misleading running cleanup state on failed start; no worker-owned retirement stack observation contract.",
+  "design": "Explicit one-shot local startup grant and absolute monotonic launch epoch, worker checks fresh clock and actual priority before running; no command until running. Dormant STOP consumes startup, invalid startup quarantines, STOP while launch has no admitted descriptor and worker confirms disposition. Target self-scan minimum untouched stack bytes only after worker resource retirement, no owner task handle; Linux cannot claim target metrics. Actual Linux launch-gate cases denied, expired, pre-STOP, immediate STOP after creation.",
+  "changes": [
+    "firmware/candidate_signed_exchange/audit_link.py",
+    "firmware/candidate_signed_exchange/main/sdk_web_worker_task.cpp",
+    "firmware/candidate_signed_exchange/main/sdk_web_worker_task.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_web_worker_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_web_worker_checks.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "tests_planned": [
+    "Existing native 5258 each; SDK TLS 9/9, web 80/80, TCP worker 22/22, task 12/12, async 17/17 and owner STOP 8/8; new four actual SDK launch cases 4/4 each (16/16).",
+    "ESP32-C3 exact isolated/selected 87/90 units; static storage audit and actual target self-stack-scan API symbol; selected bridge/task not admitted."
+  ],
+  "limitations": [
+    "C3 startup and retirement high-water API compiled, never executed on C3. Linux provides actual task and launch gate witness but no target stack or heap measurement. No physical/external/product/release admission."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify Rev644 launch gates and static resource observation, then Rev645 gated owner bridge and exact C3 specialization compile audit.",
+  "expected_native_checks": 5258,
+  "expected_sdk_worker_task_checks": 12,
+  "expected_isolated_units": 87,
+  "prior_main_ci": {
+    "head": "c1c28a60945f14a08f10caf0784134d71ca9d4c9",
+    "revision": 643,
+    "record_ci": {
+      "runs": [
+        52838404494,
+        52838404644,
+        52838404537,
+        52838404444
+      ],
+      "jobs": [
+        {
+          "id": 163565509531,
+          "run_id": 52838404494,
+          "name": "plan-consistency",
+          "exact_checkout": true,
+          "conclusion": "success"
+        },
+        {
+          "id": 163565508423,
+          "run_id": 52838404644,
+          "name": "review-preparation",
+          "exact_checkout": true,
+          "conclusion": "success"
+        },
+        {
+          "id": 163565508096,
+          "run_id": 52838404537,
+          "name": "docs-consistency",
+          "exact_checkout": true,
+          "conclusion": "success"
+        },
+        {
+          "id": 163565507824,
+          "run_id": 52838404444,
+          "name": "neutral-specification",
+          "exact_checkout": true,
+          "conclusion": "success"
+        }
+      ]
+    },
+    "source_commit": "df453b843f51e60e2f9ee13500faa97a66b1a617",
+    "main_ci_status": "PENDING_EXACT_MAIN_CI"
+  }
+}

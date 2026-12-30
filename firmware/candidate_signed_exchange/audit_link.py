@@ -74,7 +74,7 @@ for c in json.loads((root/"build/compile_commands.json").read_text()):
         obj=object_path(c,args,(root/"build").resolve())
         undefined=subprocess.check_output(["riscv32-esp-elf-nm","-u",str(obj)],text=True)
         names={line.split()[-1] for line in undefined.splitlines() if line.strip()}
-        assert {"vTaskDelay","vTaskDelete","uxTaskPriorityGet"}<=names and names&{"xTaskCreateStatic","xTaskCreateStaticPinnedToCore"},names
+        assert {"vTaskDelay","vTaskDelete","uxTaskPriorityGet","uxTaskGetStackHighWaterMark"}<=names and names&{"xTaskCreateStatic","xTaskCreateStaticPinnedToCore"},names
         assert not names&{"xTaskCreate","xTaskCreatePinnedToCore"},names
         storage=subprocess.check_output(["riscv32-esp-elf-nm","-S","-C","--defined-only",str(obj)],text=True)
         def reservation(symbol,types=("b","B")):

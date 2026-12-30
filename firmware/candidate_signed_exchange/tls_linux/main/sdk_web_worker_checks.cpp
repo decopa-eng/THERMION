@@ -47,7 +47,7 @@ unsigned sdk_web_worker_task_checks(){
     auto& task=SdkWebWorkerTask::instance();
     check(task.state()==S::dormant&&!task.submit(WebWorkerOp::open,0,now(),now()+3000000),
           "dormant domain cannot queue");
-    check(uxTaskPriorityGet(nullptr)>tskIDLE_PRIORITY&&task.start()&&!task.start(),
+    check(uxTaskPriorityGet(nullptr)>tskIDLE_PRIORITY&&task.start(true,now()+3000000)&&!task.start(true,now()+3000000),
           "one-shot lower-priority start");
     wait([&]{return task.state()==S::running;});
     check(task.state()==S::running,"actual distinct low priority task entered");
@@ -71,7 +71,7 @@ unsigned sdk_web_worker_task_checks(){
           "real worker send returned but deliberately not published");
     task.request_stop();
     check(task.stop_state()==WebWorkerStop::requested&&!task.take(*ticket,now(),result)&&
-          !task.submit(WebWorkerOp::open,0,now(),now()+3000000)&&!task.start(),
+          !task.submit(WebWorkerOp::open,0,now(),now()+3000000)&&!task.start(true,now()+3000000),
           "STOP is nonjoining and domain quarantined while return is delayed");
     auto owner=xTaskGetCurrentTaskHandle();std::uint32_t bits{};
     check(owner&&xTaskNotify(owner,1,eSetBits)==pdPASS&&xTaskNotifyWait(0,UINT32_MAX,&bits,0)==pdTRUE&&bits==1&&
@@ -79,7 +79,7 @@ unsigned sdk_web_worker_task_checks(){
           "actual higher priority owner notification progressed during blocked worker");
     gate.store(Gate::resume,std::memory_order_release);
     wait([&]{return task.state()==S::released||task.state()==S::quarantined;});
-    check(task.state()==S::released&&task.stop_state()==WebWorkerStop::released,
+    check(task.state()==S::released&&task.stop_state()==WebWorkerStop::released&&!task.retirement_stack_free_bytes(),
           "worker itself completes exact resource retirement");
     check(task.take(*ticket,now(),result)&&!result.current&&result.result.outcome==O::accepted&&
           result.result.size==witness.size(),"late send diagnostic retained but not admitted");
@@ -90,9 +90,48 @@ unsigned sdk_web_worker_task_checks(){
     }
     check(used==wire.size()&&wire==witness&&eof(peer),"wire bytes and EOF independently observed");
     (void)close(peer);
-    check(!task.start()&&!task.submit(WebWorkerOp::open,0,now(),now()+3000000)&&
+    check(!task.start(true,now()+3000000)&&!task.submit(WebWorkerOp::open,0,now(),now()+3000000)&&
           !task.take(*ticket,now(),result),"no restart or reuse after resource acknowledgement");
     std::puts("THERMION_SDK_WEB_TASK_WITNESS priority=1 wake=1 pending_stop=1 owner_notification=1 diagnostic=1 wire=1 released=1 no_restart=1");
     return checks;
 }
+unsigned sdk_web_worker_launch_checks(char const* mode){
+    using S=SdkWebWorkerState;
+    unsigned checks=0;
+    auto check=[&](bool ok,char const* message){
+        if(!ok){std::fprintf(stderr,"THERMION_SDK_WEB_LAUNCH_FAILURE %s %s\n",mode,message);std::abort();}
+        ++checks;
+    };
+    auto& task=SdkWebWorkerTask::instance();
+    check(task.state()==S::dormant&&task.stop_state()==WebWorkerStop::uncertain,
+          "unstarted task is not an admitted running channel");
+    if(std::strcmp(mode,"worker_launch_stop")==0){
+        check(task.start(true,now()+3000000),"approved finite launch");
+        // The higher-priority owner can immediately stop without giving
+        // the worker a command or waiting for startup.
+        task.request_stop();
+        const auto limit=now()+3000000;
+        while(task.state()!=S::released&&task.state()!=S::quarantined){
+            if(now()>=limit)std::abort();
+            vTaskDelay(1);
+        }
+        check(task.state()==S::released&&task.stop_state()==WebWorkerStop::released,
+              "worker confirms empty resource disposition");
+        check(!task.start(true,now()+3000000)&&!task.submit(WebWorkerOp::open,0,now(),now()+3000000)&&
+              !task.retirement_stack_free_bytes(),"no restart, no command, no fake C3 measurement");
+    }else{
+        bool refused=false;
+        if(std::strcmp(mode,"worker_launch_denied")==0)refused=!task.start(false,now()+3000000);
+        else if(std::strcmp(mode,"worker_launch_expired")==0)refused=!task.start(true,now());
+        else if(std::strcmp(mode,"worker_launch_pre_stop")==0){task.request_stop();refused=!task.start(true,now()+3000000);}
+        else std::abort();
+        check(refused,"invalid launch refused");
+        check(task.state()==S::start_failed&&task.stop_state()==WebWorkerStop::uncertain,
+              "failed startup cannot report running or released");
+        check(!task.start(true,now()+3000000)&&!task.submit(WebWorkerOp::open,0,now(),now()+3000000)&&
+              !task.retirement_stack_free_bytes(),"no reuse or false measurement");
+    }
+    return checks;
+}
+
 }

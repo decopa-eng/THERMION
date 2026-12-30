@@ -28,13 +28,15 @@ bool SdkWebWorkerTask::live() const noexcept {
     const auto s=state();
     return s==SdkWebWorkerState::launching||s==SdkWebWorkerState::running;
 }
-bool SdkWebWorkerTask::start() noexcept {
+bool SdkWebWorkerTask::start(bool approved,std::uint64_t cutoff) noexcept {
     if(state()!=SdkWebWorkerState::dormant)return false;
     // Startup only; not a bounded owner-turn operation.
-    if(uxTaskPriorityGet(nullptr)<=tskIDLE_PRIORITY){
+    const auto now=platform_monotonic_tick();
+    if(!approved||!now||*now>=cutoff||uxTaskPriorityGet(nullptr)<=tskIDLE_PRIORITY){
         state_.store(SdkWebWorkerState::start_failed,std::memory_order_release);
         return false;
     }
+    launch_begin_=*now;launch_cutoff_=cutoff;
     state_.store(SdkWebWorkerState::launching,std::memory_order_release);
     // ESP-IDF C3 uses a byte-count stack depth. Keep the Linux fixture
     // on its separately qualified host task allocation contract.
@@ -53,17 +55,37 @@ bool SdkWebWorkerTask::start() noexcept {
 }
 void SdkWebWorkerTask::entry(void* opaque) noexcept {
     auto& self=*static_cast<SdkWebWorkerTask*>(opaque);
-    if(uxTaskPriorityGet(nullptr)==tskIDLE_PRIORITY){
-        self.state_.store(SdkWebWorkerState::running,std::memory_order_release);
-        {
-            WebTcpWorker worker(self.channel_);
-            // A finite tick wake is not an SDK/TCPIP latency guarantee.
-            // No owner-to-worker handle notification can race deletion.
-            while(!worker.turn())vTaskDelay(1);
+    const auto observed=self.state();
+    const auto now=platform_monotonic_tick();
+    const bool admissible=observed==SdkWebWorkerState::launching&&
+        uxTaskPriorityGet(nullptr)==tskIDLE_PRIORITY&&
+        platform_within_deadline(now,self.launch_begin_,self.launch_cutoff_);
+    if(admissible){
+        if(self.channel_.stop_state()==WebWorkerStop::requested){
+            // No descriptor or command was admitted while launching.
+            const bool released=self.channel_.acknowledge_stop(true);
+            self.state_.store(released?SdkWebWorkerState::released:SdkWebWorkerState::quarantined,
+                std::memory_order_release);
+        }else{
+            self.state_.store(SdkWebWorkerState::running,std::memory_order_release);
+            {
+                WebTcpWorker worker(self.channel_);
+                // A finite tick wake is not an SDK/TCPIP latency guarantee.
+                // No owner-to-worker handle notification can race deletion.
+                while(!worker.turn())vTaskDelay(1);
+            }
+#if !defined(CONFIG_IDF_TARGET_LINUX)
+            // Worker self-scan only, after descriptors are disposed. This
+            // is a minimum untouched-byte observation to this point, not a
+            // complete task/call-chain/SDK bound or a heap observation.
+            const auto free_min=uxTaskGetStackHighWaterMark(nullptr);
+            if(free_min<=worker_stack_bytes)
+                self.retirement_free_.store(static_cast<std::uint32_t>(free_min),std::memory_order_release);
+#endif
+            const auto released=self.channel_.stop_state()==WebWorkerStop::released;
+            self.state_.store(released?SdkWebWorkerState::released:SdkWebWorkerState::quarantined,
+                std::memory_order_release);
         }
-        const auto released=self.channel_.stop_state()==WebWorkerStop::released;
-        self.state_.store(released?SdkWebWorkerState::released:SdkWebWorkerState::quarantined,
-            std::memory_order_release);
     }else self.state_.store(SdkWebWorkerState::quarantined,std::memory_order_release);
     // Resource disposition is NOT a claim that the scheduler has reaped
     // this task or reclaimed its stack/TCB. The channel is never reused.
@@ -71,7 +93,7 @@ void SdkWebWorkerTask::entry(void* opaque) noexcept {
 }
 std::optional<std::uint64_t> SdkWebWorkerTask::submit(WebWorkerOp op,std::uint64_t scope,
     std::uint64_t now,std::uint64_t cutoff,std::size_t count,std::span<std::uint8_t const> data) noexcept {
-    if(!live())return {};
+    if(state()!=SdkWebWorkerState::running)return {};
     return channel_.submit(op,scope,now,cutoff,count,data);
 }
 bool SdkWebWorkerTask::take(std::uint64_t ticket,std::optional<std::uint64_t> now,
@@ -79,10 +101,25 @@ bool SdkWebWorkerTask::take(std::uint64_t ticket,std::optional<std::uint64_t> no
     return channel_.take(ticket,now,out);
 }
 void SdkWebWorkerTask::request_stop() noexcept {
+    // STOP before creation is an irreversible refusal, not a fictitious
+    // worker release. During launch the worker owns final disposition.
+    if(state()==SdkWebWorkerState::dormant){
+        state_.store(SdkWebWorkerState::start_failed,std::memory_order_release);
+        return;
+    }
     if(live())channel_.request_stop();
 }
 WebWorkerStop SdkWebWorkerTask::stop_state() const noexcept {
+    const auto s=state();
+    if(s==SdkWebWorkerState::dormant||s==SdkWebWorkerState::start_failed||
+       s==SdkWebWorkerState::quarantined)return WebWorkerStop::uncertain;
     return channel_.stop_state();
+}
+std::optional<std::uint32_t> SdkWebWorkerTask::retirement_stack_free_bytes() const noexcept {
+    const auto s=state();
+    if(s!=SdkWebWorkerState::released&&s!=SdkWebWorkerState::quarantined)return {};
+    const auto value=retirement_free_.load(std::memory_order_acquire);
+    return value==UINT32_MAX?std::nullopt:std::optional<std::uint32_t>{value};
 }
 }
 #endif
