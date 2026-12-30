@@ -29,6 +29,7 @@ public:
 // Unforgeable move-only witness from one actual nonblocking accept on a
 // owned serialized local IPv4 TCP listener. Never exposes the fd.
 // The witness can only be minted by LinuxPreviewListener.
+struct LinuxPreviewAcceptResult;
 class LinuxPreviewAccepted final {
     friend class LinuxWebPreview;
     friend class LinuxPreviewListener;
@@ -37,7 +38,7 @@ class LinuxPreviewAccepted final {
     WebTransferScope scope_{};
     explicit LinuxPreviewAccepted(int fd,candidate::NetworkTick accepted_at) noexcept
         :fd_(fd),accepted_at_(accepted_at){}
-    [[nodiscard]] static std::optional<LinuxPreviewAccepted> accept_once(int listener, LinuxPreviewScopeAuthority&) noexcept;
+    [[nodiscard]] static LinuxPreviewAcceptResult accept_once(int listener, LinuxPreviewScopeAuthority&) noexcept;
 public:
     ~LinuxPreviewAccepted() noexcept;
     LinuxPreviewAccepted(LinuxPreviewAccepted const&)=delete;
@@ -46,6 +47,14 @@ public:
     LinuxPreviewAccepted& operator=(LinuxPreviewAccepted&&)=delete;
     [[nodiscard]] bool valid() const noexcept{return fd_>=0;}
     [[nodiscard]] WebTransferScope scope() const noexcept{return valid()?scope_:WebTransferScope{};}
+};
+// Distinguish idle transport from an unusable listener or failed acceptance.
+// Only waiting is a retryable no-progress observation. A transferred witness
+// exists exclusively in the accepted result.
+enum class LinuxPreviewAcceptState : std::uint8_t { waiting, accepted, retired, faulted, exhausted };
+struct LinuxPreviewAcceptResult {
+    LinuxPreviewAcceptState state{LinuxPreviewAcceptState::faulted};
+    std::optional<LinuxPreviewAccepted> witness{};
 };
 // Unique serialized listener owner for the local qualification path.
 // No caller-supplied address or descriptor. The public port is only the
@@ -63,7 +72,7 @@ public:
     LinuxPreviewListener& operator=(LinuxPreviewListener&&)=delete;
     [[nodiscard]] bool valid() const noexcept{return fd_>=0&&port_!=0;}
     [[nodiscard]] std::uint16_t port() const noexcept{return valid()?port_:0;}
-    [[nodiscard]] std::optional<LinuxPreviewAccepted> accept_once(LinuxPreviewScopeAuthority&) noexcept;
+    [[nodiscard]] LinuxPreviewAcceptResult accept_once(LinuxPreviewScopeAuthority&) noexcept;
     void close() noexcept;
 };
 class LinuxWebPreview final {

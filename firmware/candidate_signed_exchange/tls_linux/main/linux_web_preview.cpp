@@ -20,7 +20,7 @@ LinuxPreviewAccepted::~LinuxPreviewAccepted() noexcept {
 }
 LinuxPreviewAccepted::LinuxPreviewAccepted(LinuxPreviewAccepted&& other) noexcept
     :fd_(std::exchange(other.fd_,-1)),accepted_at_(other.accepted_at_),observed_at_(other.observed_at_),scope_(other.scope_){}
-std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listener, LinuxPreviewScopeAuthority& authority) noexcept {
+LinuxPreviewAcceptResult LinuxPreviewAccepted::accept_once(int listener, LinuxPreviewScopeAuthority& authority) noexcept {
     sockaddr_in addr{};socklen_t address_length=sizeof(addr);
     int protocol{},accepting{};socklen_t plen=sizeof(protocol),alen=sizeof(accepting);
     const auto flags=::fcntl(listener,F_GETFL);
@@ -34,22 +34,26 @@ std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listen
        plen!=sizeof(protocol)||protocol!=IPPROTO_TCP||
        ::getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&address_length)!=0||
        address_length!=sizeof(addr)||addr.sin_family!=AF_INET||!addr.sin_port||
-       ntohl(addr.sin_addr.s_addr)!=INADDR_LOOPBACK)return {};
+       ntohl(addr.sin_addr.s_addr)!=INADDR_LOOPBACK)return {LinuxPreviewAcceptState::faulted,{}};
     // Count the entire accepted descriptor transition, including the
     // accept and endpoint check. The witness cannot renew this epoch.
     const auto before=platform_monotonic_tick();
-    if(!before)return {};
+    if(!before)return {LinuxPreviewAcceptState::faulted,{}};
     const auto fd=::accept4(listener,nullptr,nullptr,SOCK_NONBLOCK|SOCK_CLOEXEC);
-    if(fd<0)return {};
+    if(fd<0){
+        const auto result=errno;
+        return {result==EAGAIN||result==EWOULDBLOCK||result==EINTR?
+            LinuxPreviewAcceptState::waiting:LinuxPreviewAcceptState::faulted,{}};
+    }
     LinuxPreviewAccepted accepted(fd,*before);
-    if(!detail::local_stream(fd))return {};
+    if(!detail::local_stream(fd))return {LinuxPreviewAcceptState::faulted,{}};
     const auto after=platform_monotonic_tick();
-    if(!after||*after<*before)return {};
+    if(!after||*after<*before)return {LinuxPreviewAcceptState::faulted,{}};
     accepted.observed_at_=*after;
     const auto scope=authority.issue();
-    if(!scope)return {}; // accepted owner closes; never wrap/reuse a generation
+    if(!scope)return {LinuxPreviewAcceptState::exhausted,{}}; // accepted owner closes; never wrap/reuse a generation
     accepted.scope_=*scope;
-    return std::optional<LinuxPreviewAccepted>(std::move(accepted));
+    return {LinuxPreviewAcceptState::accepted,std::optional<LinuxPreviewAccepted>(std::move(accepted))};
 }
 LinuxPreviewListener::LinuxPreviewListener() noexcept {
     fd_=::socket(AF_INET,SOCK_STREAM|SOCK_NONBLOCK|SOCK_CLOEXEC,IPPROTO_TCP);
@@ -70,8 +74,8 @@ void LinuxPreviewListener::close() noexcept {
     const auto fd=std::exchange(fd_,-1);
     if(fd>=0)(void)::close(fd);
 }
-std::optional<LinuxPreviewAccepted> LinuxPreviewListener::accept_once(LinuxPreviewScopeAuthority& authority) noexcept {
-    if(!valid())return {};
+LinuxPreviewAcceptResult LinuxPreviewListener::accept_once(LinuxPreviewScopeAuthority& authority) noexcept {
+    if(!valid())return {LinuxPreviewAcceptState::retired,{}};
     return LinuxPreviewAccepted::accept_once(fd_,authority);
 }
 bool LinuxWebPreview::within(std::optional<candidate::NetworkTick> tick,

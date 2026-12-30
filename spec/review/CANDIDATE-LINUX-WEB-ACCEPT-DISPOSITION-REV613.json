@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "revision": 613,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "b06ee307543891ccae7ed7679a489807ab56672f",
+  "input_content_tree": "ba65689617e01acdc6850ce150f2d4bb1f123e21",
+  "branch": "integration/rev613-linux-web-accept-disposition",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-CANONICAL-ONLY-REV612-VERIFIED.json",
+  "previous_verified_commit": "c3870816d67e7f03fd5b70adef3576914572d534",
+  "scope": "LINUX_WEB_TYPED_ACCEPT_DISPOSITION",
+  "owner_instruction": "Owner explicitly resumed after Rev612; complete Rev616 then stop; no subsequent revision work in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "36/36"
+  },
+  "defect": {
+    "old_path": "Rev612 optional accepted witness conflated ordinary no-progress, retired listener and exhausted scope authority; a caller could not distinguish retryable polling from terminal refusal.",
+    "observed": "Actual Rev612 TCP witness: idle_empty=1 retired_empty=1 exhausted_empty=1 exhausted_peer_eof=1; exit 1."
+  },
+  "design": {
+    "ownership": "Typed accept disposition with exactly one witness only on accepted; bounded one accept, EAGAIN/EWOULDBLOCK/EINTR waiting, retired, faulted and exhausted separate. Qualification failures fail closed; accepted descriptor released on exhaustion. Fixture retries only waiting."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warnings -Werror; actual POSIX TCP and original web modules; narrow selected-root stand-in, not full SDK.",
+    "old_result": "idle_empty=1 retired_empty=1 exhausted_empty=1 exhausted_peer_eof=1; exit 1",
+    "old_log_sha256": "211318b1abca88fab1f114a3f67445e713453956471f7342979702d59c0cd208",
+    "fixed_checks": "37/37",
+    "fixed_log_sha256": "9ac55deaa09497dfe43d17046667326cd7db92c7a5206e1bf5d39ffb173b667c",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 40,
+    "accepted_size_delta": 0,
+    "listener_size_bytes": 8,
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": "36/36"
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 37/37, actual selected root/TLS 9/9",
+    "Native exact ON/OFF 4879/4879, target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION source/contracts; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical EOF half-close HTTP, not general browser. No external listener, target network or physical admission. No target runtime RAM/timing claimed.",
+    "Local selected-root stand-in; full exact CI pending."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev613 source CI, SDK Linux web 37/37, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then integrate a single-slot serialized listener/response owner in Rev614. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

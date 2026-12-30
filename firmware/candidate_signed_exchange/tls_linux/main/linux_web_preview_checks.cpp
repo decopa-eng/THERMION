@@ -51,7 +51,8 @@ std::optional<LinuxPreviewAccepted> accept_peer(LinuxPreviewListener& listener,
     LinuxPreviewScopeAuthority& authority) noexcept {
     for(unsigned n=0;n<64;++n){
         auto accepted=listener.accept_once(authority);
-        if(accepted)return accepted;
+        if(accepted.state==LinuxPreviewAcceptState::accepted)return std::move(accepted.witness);
+        if(accepted.state!=LinuxPreviewAcceptState::waiting||accepted.witness)return {};
         if(!wait_us(1000))break;
     }
     return {};
@@ -286,10 +287,10 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         // calls must not mint a scope or affect another listener.
         LinuxPreviewListener listener;
         const auto before=authority.high_water();
-        if(!listener.valid()||!listener.port()||listener.accept_once(authority)||
+        if(!listener.valid()||!listener.port()||listener.accept_once(authority).state!=LinuxPreviewAcceptState::waiting||
            authority.high_water()!=before)return refused(passed,__LINE__);
         listener.close();listener.close();
-        if(listener.valid()||listener.port()||listener.accept_once(authority)||
+        if(listener.valid()||listener.port()||listener.accept_once(authority).state!=LinuxPreviewAcceptState::retired||
            authority.high_water()!=before)return refused(passed,__LINE__);
         ++passed;
     }
@@ -359,10 +360,18 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         first.owner.reset();
         // One actual queued connection to a fresh listener; failed mint
         // closes accepted descriptor, so the peer immediately sees EOF.
-        IntakePair exhausted(last);
-        if(exhausted.valid()||exhausted.peer<0||last.high_water()!=
+        LinuxPreviewListener listener;LocalPeer exhausted;
+        if(!listener.valid()||!connect_peer(exhausted.fd,listener.port()))return refused(passed,__LINE__);
+        LinuxPreviewAcceptState state=LinuxPreviewAcceptState::waiting;
+        for(unsigned i=0;i<64&&state==LinuxPreviewAcceptState::waiting;++i){
+            auto result=listener.accept_once(last);state=result.state;
+            if(result.witness)return refused(passed,__LINE__);
+            if(state==LinuxPreviewAcceptState::waiting&&!wait_us(1000))return refused(passed,__LINE__);
+        }
+        if(state!=LinuxPreviewAcceptState::exhausted||last.high_water()!=
            std::numeric_limits<std::uint64_t>::max())return refused(passed,__LINE__);
-        const auto& result=read_wire(exhausted.peer);
+        const auto& result=read_wire(exhausted.fd);
+        std::fprintf(stderr,"THERMION_SDK_WEB_ACCEPT_EXHAUSTED exact=1 bytes=%zu eof=%u\n",result.size,result.eof?1U:0U);
         if(result.size||!result.eof)return refused(passed,__LINE__);
         ++passed;
     }
@@ -376,7 +385,7 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         LocalPeer peer;
         if(!fresh.valid()||!connect_peer(peer.fd,fresh.port()))return refused(passed,__LINE__);
         const auto before=authority.high_water();
-        const bool ignored=!stale.accept_once(authority);
+        const bool ignored=stale.accept_once(authority).state==LinuxPreviewAcceptState::retired;
         stale.close();
         auto accepted=accept_peer(fresh,authority);
         std::fprintf(stderr,"THERMION_SDK_WEB_LISTENER_RETIRE stale_ignored=%u fresh_accepted=%u scope_delta=%llu\n",
@@ -417,6 +426,25 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         const auto& result_b=read_wire(second.fd);
         if(!terminal_clean(rb)||rb.end()!=WebLifecycleEnd::complete||
            !result_b.eof||result_b.text()!=header)return refused(passed,__LINE__);
+        ++passed;
+    }
+    {
+        LinuxPreviewListener listener;
+        const auto before=authority.high_water();
+        auto empty=listener.accept_once(authority);
+        if(empty.state!=LinuxPreviewAcceptState::waiting||empty.witness||
+           authority.high_water()!=before)return refused(passed,__LINE__);
+        LocalPeer peer;if(!connect_peer(peer.fd,listener.port()))return refused(passed,__LINE__);
+        auto accepted=accept_peer(listener,authority);
+        if(!accepted||authority.high_water()!=before+1)return refused(passed,__LINE__);
+        auto idle=listener.accept_once(authority);
+        listener.close();auto retired=listener.accept_once(authority);
+        if(idle.state!=LinuxPreviewAcceptState::waiting||idle.witness||
+           retired.state!=LinuxPreviewAcceptState::retired||retired.witness||
+           authority.high_water()!=before+1)return refused(passed,__LINE__);
+        accepted.reset();const auto& wire=read_wire(peer.fd);
+        std::fprintf(stderr,"THERMION_SDK_WEB_ACCEPT_STATES waiting=1 accepted=1 retired=1 bytes=%zu\n",wire.size);
+        if(wire.size||!wire.eof)return refused(passed,__LINE__);
         ++passed;
     }
     return passed;
@@ -628,7 +656,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     }
     const auto intake=intake_checks(root,get,header,authority);
     passed+=intake;
-    if(intake!=20)return refused(passed,__LINE__);
+    if(intake!=21)return refused(passed,__LINE__);
     {
         IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};const auto scope=pair.owner->scope();
