@@ -86983,6 +86983,17 @@
         "status": "STOP_AT_EXPLICIT_OWNER_LIMIT",
         "scope": "software Rev645 only",
         "resume_action": "WF-12 / WF-15 / INT-344-B: retained isolated target bridge link/resource and bounded wake/admission qualification; no selected activation or target device execution without separate authority."
+      },
+      "software_completion_guide": {
+        "path": "SOFTWARE-COMPLETION-GUIDE.md",
+        "scope": "PLANNING_ONLY_NO_FIRMWARE_REVISION_OR_OWNER_RESUME",
+        "baseline_revision": 645,
+        "planning_bundle_range": [
+          12,
+          22
+        ],
+        "review_passes": 3,
+        "independent_acceptance": false
       }
     },
     "historical_integration_through_rev360": {

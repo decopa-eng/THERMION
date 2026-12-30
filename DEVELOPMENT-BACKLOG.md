@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Software completion planning (2026-12-31 Europe/Istanbul; documentation only, baseline Rev645): [Compact execution guide](SOFTWARE-COMPLETION-GUIDE.md) records four remaining software-first work bundles, indicative 12–22 meaningful revisions (not an official denominator), low-token instructions and three technical self-review passes. The explicit Rev645 pause and all acceptance/physical/release gates are unchanged; no firmware work or independent acceptance asserted.
+
+
 Rev645 verified (2026-12-30 UTC, scoped software / same-agent technical self-review): [Verified receipt](spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TARGET-PROBE-REV645-VERIFIED.json); exact source 461a127d56506ffea8deaa28091a90b5702932d7 / tree eb40e89ebe774c4373257380ab970c91608a5d3b; 6/6 workflows, 8/8 jobs; native 5258/5258 each; SDK TLS 9/9, loopback 80/80, TCP worker 22/22, task 12/12; asynchronous native 32/32; SDK asynchronous preview 17/17 and owner STOP 8/8; SDK worker launch gates 16/16; SDK asynchronous startup gates 10/10; isolated/selected 87/93 compiled source units; selected BIN 664576 B, static DRAM 23756 B; no target execution or physical/product/release admission. OWNER PAUSE AFTER REV645: scoped software assignment verified; stop at explicit owner limit. On explicit resume, WF-12 / WF-15 / INT-344-B: qualify retained isolated target bridge link/resource evidence and trusted local startup/wake admission without physical execution; preserve all physical/external/product/release gates.
 
 Prior Rev644 main run 52839562870 native OFF job 163569467619 still in progress at this receipt; Rev644 exact source and record CI independently passed. No synthetic conclusion recorded.
