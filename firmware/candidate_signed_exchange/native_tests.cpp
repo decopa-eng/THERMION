@@ -1689,6 +1689,95 @@ void challenge_tcp_tests(){
      check(c.step(101).progress==T::refused&&closed_fd(cf),"rotation retires waiting client");
      check(s.step(0).progress==T::refused&&closed_fd(sf)&&!server.public_key(),"rotation retires waiting server");}
 }
+// A valid credential preflight can return after the original local
+// operation budget. The real listener must see no stale connection.
+void challenge_client_connect_cutoff_tests(){
+    using namespace thm::qualification;
+    using A=ChallengeAccept;using T=ChallengeTcpProgress;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};
+    constexpr SessionToken t{L::http,id,1,1};
+    for(bool late:{false,true}){
+        const auto start=platform_monotonic_tick();
+        const auto deadline=platform_deadline(start,1000000);
+        const auto expiry=platform_deadline(start,5000000);
+        if(!start||!deadline||!expiry)std::abort();
+        NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
+        ApiModeStatusOwner status(modes,5000000);
+        thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
+        if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))
+            std::abort();
+        struct Gate {CredentialPort source;NetworkTick deadline;bool late,armed{},fired{},expired{},valid{};
+            unsigned entropy_reads{};} gate{store.port(),*deadline,late};
+        CredentialPort delayed{&gate,[](void const* opaque) noexcept -> std::optional<ApiCredential>{
+            auto& g=*const_cast<Gate*>(static_cast<Gate const*>(opaque));
+            if(g.armed&&!g.fired){
+                g.fired=true;
+                if(g.late){
+                    const auto before=platform_monotonic_tick();
+                    if(before&&*before<g.deadline)
+                        std::this_thread::sleep_for(std::chrono::microseconds(g.deadline-*before+10000));
+                }
+                const auto after=platform_monotonic_tick();g.expired=after&&*after>=g.deadline;
+                const auto current=g.source.current();g.valid=current.has_value();return current;
+            }
+            return g.source.current();
+        }};
+        ChallengeEntropyPort entropy{&gate,[](void* opaque,ChallengeEntropy& out) noexcept{
+            auto& g=*static_cast<Gate*>(opaque);++g.entropy_reads;out.fill(0x31);return true;
+        }};
+        ChallengeClient client(delayed,pin,seed,entropy);
+        ChallengeListener listener(wifi.port(),store.port(),status.port(),modes,5000000,server_seed,
+                                   ChallengeClock::platform);
+        LocalClientExchange exchange(client,ChallengeClock::platform);
+        auto now=platform_monotonic_tick();
+        if(!now||*now>=*deadline||!listener.open(*expiry,now)||!listener.port())std::abort();
+        const auto request=ApiRequest{t,ApiOperation::status,0,*deadline};
+        gate.armed=true;
+        const bool started=exchange.begin(listener.port(),request,*deadline,platform_monotonic_tick());
+        gate.armed=false;
+        check(gate.fired&&gate.valid&&gate.expired==late&&started==!late,
+              "valid connect preflight cannot start after cutoff");
+        const bool unreserved=!client.awaiting(platform_monotonic_tick())&&gate.entropy_reads==0;
+        check(unreserved,"preflight cutoff leaves operation and entropy unreserved");
+        auto accepted=A::pending;
+        // On the late path, use the still-live listener's own future
+        // deadline to detect even a queued connection that was closed.
+        for(unsigned j=0;j<20&&accepted==A::pending;++j){
+            accepted=listener.accept_once(t,late?*expiry:*deadline,platform_monotonic_tick());
+            if(accepted==A::pending)usleep(1000);
+        }
+        const bool queued=accepted==A::accepted;
+        check(accepted==(late?A::pending:A::accepted),"real listener sees only timely connection");
+        bool terminal_ok{};
+        if(late){
+            const auto fresh=platform_monotonic_tick();
+            const bool terminal=exchange.step(fresh).progress==T::refused&&
+                !exchange.begin(listener.port(),request,*expiry,fresh)&&gate.entropy_reads==0;
+            // The failed exchange itself cannot retry. A separate local
+            // qualification reservation proves its watermark was untouched.
+            const auto witness=client.begin({t,ApiOperation::status,0,*expiry},*expiry,
+                                           platform_monotonic_tick());
+            terminal_ok=terminal&&witness.has_value()&&gate.entropy_reads==1&&
+                client.cancel(platform_monotonic_tick());
+        }else{
+            ChallengeTcpResult result{T::pending,{}};
+            for(unsigned j=0;j<200&&result.progress==T::pending;++j){
+                result=exchange.step(platform_monotonic_tick());
+                if(result.progress==T::pending){(void)listener.step(platform_monotonic_tick());usleep(1000);}
+            }
+            terminal_ok=result.progress==T::verified&&result.claim&&
+                result.claim->claim().claim==ClaimedReply::status&&gate.entropy_reads==1&&
+                !client.awaiting(platform_monotonic_tick())&&
+                exchange.step(platform_monotonic_tick()).progress==T::refused;
+        }
+        check(terminal_ok,"timely signed exchange or late unreserved terminal refusal");
+        std::printf("THERMION_CLIENT_CONNECT_CUTOFF late=%d started=%d expired=%d queued=%d unreserved=%d terminal_ok=%d\n",
+                    late,started,gate.expired,queued,unreserved,terminal_ok);
+    }
+}
 void challenge_listener_tests(){
     using namespace thm::qualification;
     using A=ChallengeAccept;using T=ChallengeTcpProgress;
@@ -7718,4 +7807,4 @@ int main(){
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
-peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

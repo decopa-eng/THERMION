@@ -171,8 +171,19 @@ bool LocalClientExchange::begin(std::uint16_t port,ApiRequest request,NetworkTic
     // Capture the entire request and deadline before the live credential
     // callback. A refusal opens no socket and consumes no new operation.
     request_=request;deadline_=deadline;
-    if(!port||!tcp_.client_->preflight(request_,deadline_,now)||
-       !connector_.begin(port,deadline_,now)){phase_=Phase::terminal;return false;}
+    const auto refresh=[&]() noexcept {
+        if(tcp_.clock_mode_!=ChallengeClock::platform)return true;
+        const auto fresh=platform_monotonic_tick();
+        if(!now||!platform_within_deadline(fresh,*now,deadline_))return false;
+        now=fresh;return true;
+    };
+    // Authority observation can consume the original budget. Do not
+    // initiate a stale connection, or retain a connector when its SDK
+    // start boundary itself crosses the cutoff. No operation is reserved.
+    if(!port||!tcp_.client_->preflight(request_,deadline_,now)||!refresh()||
+       !connector_.begin(port,deadline_,now)||!refresh()){
+        connector_.cancel();phase_=Phase::terminal;return false;
+    }
     phase_=Phase::connecting;return true;
 }
 ChallengeTcpResult LocalClientExchange::step(std::optional<NetworkTick> now) noexcept {

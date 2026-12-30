@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "revision": 629,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-10",
+    "WF-15"
+  ],
+  "input_commit": "e354a1fbfda79c0a483d7799a4627575548b478c",
+  "input_content_tree": "be95d8b3098a926097e8b94eae980409f29c08d2",
+  "branch": "integration/rev629-signed-client-connect-cutoff",
+  "previous_verified": "spec/review/CANDIDATE-SIGNED-SERVER-HANDOFF-CUTOFF-REV628-VERIFIED.json",
+  "previous_verified_commit": "543c8fe6c938922504b1aa79faa1d6f92b677f59",
+  "owner_instruction": "Explicit owner resume after Rev628; finish Rev629 only, then stop.",
+  "defect": {
+    "source_review": "LocalClientExchange::begin used the old supplied tick across live credential preflight and connector start. A valid but late authority observation could initiate a local TCP connection and report active after the original operation deadline; an outer platform owner can later refuse but cannot undo the stale connection attempt.",
+    "negative_control": "Not executed on prior source; exact source review identified defect. Real regression pending."
+  },
+  "design": "Refresh the local monotonic clock after credential preflight and again after connector start, retaining the original deadline and refusing missing/regressed/expired observations. Never start a stale connection; cancel a connector whose start boundary crosses the cutoff. Preserve the supplied-clock fixture path, immutable request, no reservation/entropy before connection confirmation, and terminal no-retry behavior.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/challenge_tcp.cpp",
+    "firmware/candidate_signed_exchange/main/challenge_tcp.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "tests_planned": [
+    "Actual signed IPv4 loopback, timely preflight and verified response; intentionally delayed valid credential preflight, terminal refusal, no queued connection on still-live listener, no entropy or reservation, operation remains available. Existing supplied-clock and signed transport regressions retained.",
+    "Native ON/OFF 4902/4902; existing simulation and stack checks; retained SDK Linux TLS 9/9, web 80/80; selected and isolated ESP32-C3 links; record consistency."
+  ],
+  "expected_markers": [
+    "THERMION_CLIENT_CONNECT_CUTOFF late=0 started=1 expired=0 queued=1 unreserved=1 terminal_ok=1",
+    "THERMION_CLIENT_CONNECT_CUTOFF late=1 started=0 expired=1 queued=0 unreserved=1 terminal_ok=1"
+  ],
+  "baseline": {
+    "verified_revision": 628,
+    "source_commit": "543c8fe6c938922504b1aa79faa1d6f92b677f59",
+    "native_checks_per_profile": 4894,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "sdk_linux_web_cases": "80/80"
+  },
+  "prior_main_ci": {
+    "head": "e354a1fbfda79c0a483d7799a4627575548b478c",
+    "revision": 628,
+    "success": 6,
+    "total": 6,
+    "run_ids": [
+      52767643397,
+      52767643445,
+      52767643304,
+      52767643315,
+      52767643373,
+      52767643285
+    ],
+    "exact_runtime_and_build_checkout_verified": true
+  },
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development. No reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Actual local signed TCP and non-actuating target links; no external network, physical operation, hard latency bound or product acceptance.",
+    "Bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance remain unresolved."
+  ],
+  "next_executable_action": "WF-10 / WF-15 / INT-344-B: exact Rev629 scoped verification; native 4902/4902 per profile, signed connect cutoff markers, SDK Linux TLS 9/9 and web 80/80, target link and record consistency. Complete Rev629 then pause. No external or target web admission.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

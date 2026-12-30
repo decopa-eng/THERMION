@@ -73,6 +73,8 @@ public:
     LocalClientExchange(LocalClientExchange const&)=delete;
     LocalClientExchange& operator=(LocalClientExchange const&)=delete;
     // Raw qualification entry. Prefer the immutable issuer-bound path.
+    // Platform mode rechecks the original deadline before and after
+    // connection start, including the live credential preflight.
     [[nodiscard]] bool begin(std::uint16_t port,candidate::ApiRequest,candidate::NetworkTick deadline,
         std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool begin_issued(std::uint16_t port,IssuedLocalRequest const&,candidate::NetworkTick deadline,
