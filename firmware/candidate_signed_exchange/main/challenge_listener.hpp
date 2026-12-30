@@ -28,6 +28,7 @@ class ChallengeListener final {
     [[nodiscard]] bool live(std::optional<candidate::NetworkTick>) noexcept;
     void retire() noexcept;
     [[nodiscard]] bool eligible(candidate::SessionToken,candidate::NetworkTick,candidate::NetworkTick) const noexcept;
+    [[nodiscard]] bool admission_current(std::optional<candidate::NetworkTick>,candidate::NetworkTick deadline) noexcept;
     [[nodiscard]] ChallengeAccept accept_snapshot(candidate::SessionToken,candidate::NetworkTick,
         std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] ChallengeTcpResult step_active(std::optional<candidate::NetworkTick>) noexcept;

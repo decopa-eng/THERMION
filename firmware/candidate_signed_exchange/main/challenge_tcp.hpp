@@ -19,6 +19,7 @@ struct ChallengeTcpResult {
 // local ticks. No discovery, TLS, legacy protocol fallback or physical I/O.
 class ChallengeTcp final {
     friend class LocalClientExchange;
+    friend class ChallengeListener; // Share its immutable clock mode, not a second clock policy.
     ChallengeClient* client_{};
     SignedReplyServer* server_{};
     OwnedStream stream_{};

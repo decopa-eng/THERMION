@@ -1778,6 +1778,94 @@ void challenge_client_connect_cutoff_tests(){
                     late,started,gate.expired,queued,unreserved,terminal_ok);
     }
 }
+// A successful borrowed credential read can outlive the original operation
+// deadline before listener admission. Use the actual monotonic clock and a
+// real queued TCP peer; a later explicit raw probe witnesses the watermark.
+void challenge_listener_admission_cutoff_tests(){
+    using namespace thm::qualification;
+    using A=ChallengeAccept;using T=ChallengeTcpProgress;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr NetworkIdentity id{1,1};
+    constexpr SessionToken t{L::http,id,1,1};
+    // 0: reservation, 1: raw accept with a queued TCP peer,
+    // 2: reserved poll with an empty queue.
+    for(unsigned phase:{0U,1U,2U})for(bool late:{false,true}){
+        const auto start=platform_monotonic_tick();
+        const auto deadline=platform_deadline(start,1000000);
+        const auto expiry=platform_deadline(start,5000000);
+        if(!start||!deadline||!expiry)std::abort();
+        NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
+        ApiModeStatusOwner status(modes,5000000);
+        thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
+        if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+        struct Gate {CredentialPort source;NetworkTick deadline;bool late,armed{},fired{},expired{},valid{};
+            unsigned reads{};} gate{store.port(),*deadline,late};
+        CredentialPort delayed{&gate,[](void const* opaque) noexcept -> std::optional<ApiCredential>{
+            auto& g=*const_cast<Gate*>(static_cast<Gate const*>(opaque));
+            if(g.armed){
+                ++g.reads;
+                if(!g.fired){
+                    g.fired=true;
+                    if(g.late){
+                        const auto before=platform_monotonic_tick();
+                        if(before&&*before<g.deadline)
+                            std::this_thread::sleep_for(std::chrono::microseconds(g.deadline-*before+10000));
+                    }
+                    const auto after=platform_monotonic_tick();g.expired=after&&*after>=g.deadline;
+                    const auto current=g.source.current();g.valid=current.has_value();return current;
+                }
+            }
+            return g.source.current();
+        }};
+        ChallengeListener listener(wifi.port(),delayed,status.port(),modes,5000000,server_seed,
+                                   ChallengeClock::platform);
+        auto now=platform_monotonic_tick();
+        if(!now||*now>=*deadline||!listener.open(*expiry,now)||!listener.port())std::abort();
+        if(phase==2&&!listener.reserve(t,*deadline,platform_monotonic_tick()))std::abort();
+        const int fd=phase==1?socket(AF_INET,SOCK_STREAM,IPPROTO_TCP):-1;
+        OwnedStream peer(fd);
+        if(phase==1){
+            sockaddr_in address{};address.sin_family=AF_INET;
+            address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);address.sin_port=htons(listener.port());
+            if(fd<0||connect(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address)))std::abort();
+        }
+        now=platform_monotonic_tick();
+        if(!now||*now>=*deadline)std::abort();
+        gate.armed=true;
+        const bool admitted=phase==0?listener.reserve(t,*deadline,now):
+            phase==1?listener.accept_once(t,*deadline,now)==A::accepted:
+            listener.poll_reserved(now).progress==T::pending;
+        gate.armed=false;
+        check(gate.fired&&gate.valid&&gate.expired==late,"listener cutoff valid authority completion");
+        check(admitted==!late&&(!late||gate.reads==1),"listener admission refuses late authority without another callback");
+        bool witness{};
+        if(phase==0){
+            // A late reservation never obtains the slot. A timely one
+            // remains immutable until explicit cancellation.
+            witness=listener.port()&&listener.reserve(t,*expiry,platform_monotonic_tick())==late;
+        }else if(phase==1){
+            // A late raw accept has not taken the queued peer or consumed
+            // the token. A timely accept owns it, refusing duplicate admission.
+            char byte{};const auto read=recv(fd,&byte,1,MSG_DONTWAIT);
+            const auto error=errno;
+            const bool queued=read<0&&(error==EAGAIN||error==EWOULDBLOCK);
+            const auto result=listener.accept_once(t,*expiry,platform_monotonic_tick());
+            witness=queued&&result==(late?A::accepted:A::rejected);
+        }else{
+            // The issued reservation path is terminal on refusal, draining
+            // its listener, rather than reporting a stale pending result.
+            witness=late?!listener.port()&&listener.poll_reserved(platform_monotonic_tick()).progress==T::refused:
+                listener.port()!=0;
+        }
+        const auto after=platform_monotonic_tick();
+        check(witness&&after&&addressed_identity(wifi.port().current(after),after)==id&&store.port().current().has_value(),
+              "listener admission slot, ownership and shared authority preserved");
+        std::printf("THERMION_LISTENER_ADMISSION_CUTOFF phase=%u late=%d admitted=%d expired=%d witness=%d reads=%u\n",
+                    phase,late,admitted,gate.expired,witness,gate.reads);
+        listener.stop();
+    }
+}
 void challenge_listener_tests(){
     using namespace thm::qualification;
     using A=ChallengeAccept;using T=ChallengeTcpProgress;
@@ -7807,4 +7895,4 @@ int main(){
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
-peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_listener_admission_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

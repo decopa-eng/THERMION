@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "revision": 630,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-10",
+    "WF-15"
+  ],
+  "input_commit": "91629c1fca9d86de9284ff2a63480f3dc9d24101",
+  "input_content_tree": "11256f6c2c8f53a0d81a4f87988fc6ceb743eaaf",
+  "branch": "integration/rev630-signed-listener-admission-cutoff",
+  "previous_verified": "spec/review/CANDIDATE-SIGNED-CLIENT-CONNECT-CUTOFF-REV629-VERIFIED.json",
+  "previous_verified_commit": "d50d8b4cb5c940d0a502e00ef6a56bf7efa0dc3d",
+  "owner_instruction": "Owner explicitly assigned Rev630 after verified Rev629 pause; scoped original software development. Stop at assigned milestone unless further owner direction.",
+  "defect": {
+    "source_review": "ChallengeListener::reserve and accept_snapshot used the caller tick after the live authority callback. A valid late credential receipt can install a stale reservation, consume a queued TCP connection and its watermark before the transport's lower handoff rejects, or report a stale pending reserved poll. The outer runtime may refuse later but cannot undo an already consumed connection.",
+    "negative_control": "Actual CLOCK_MONOTONIC and real loopback queued peer on Rev629 production code with new narrowed regression: 12/18, six expected failures. Late reserve and empty reserved poll admitted; late queued raw accept consumed the peer/token despite refusing final handoff."
+  },
+  "design": "Check the original operation and listener lifetime cutoffs with a fresh local monotonic sample after live authority and eligibility but before reserving or calling accept. No new persistent state, new authority read, retimed receipt or synthetic clock into shared providers. Missing/backward or lifetime-expired fresh clock retires the private listener. Late operation alone leaves an unreserved raw listener intact; the reserved poll's existing terminal path drains its queue. Preserve supplied-clock fixtures and the existing actual-accept watermark burn and subsequent handoff check.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/challenge_listener.cpp",
+    "firmware/candidate_signed_exchange/main/challenge_listener.hpp",
+    "firmware/candidate_signed_exchange/main/challenge_tcp.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "tests_planned": [
+    "Actual native platform clock, 1 s operation/5 s listener budgets and valid callback crossing original cutoff by at least 10 ms; timely/late cases for reservation, real queued IPv4 TCP raw accept and empty reserved poll. Check admission, exact callback count on late path, raw queued-peer and token witness, existing terminal reserved-poll cleanup and shared network/credential preservation.",
+    "Exact native ON/OFF 4920/4920 each (+18); simulation 68/68 and stack parser 8/8 retained; SDK Linux TLS 9/9 and web 80/80 retained; selected and isolated ESP32-C3 target links and resource comparison; record consistency."
+  ],
+  "expected_markers": [
+    "THERMION_LISTENER_ADMISSION_CUTOFF phase=0 late=0 admitted=1 expired=0 witness=1 reads=1",
+    "THERMION_LISTENER_ADMISSION_CUTOFF phase=0 late=1 admitted=0 expired=1 witness=1 reads=1",
+    "THERMION_LISTENER_ADMISSION_CUTOFF phase=1 late=0 admitted=1 expired=0 witness=1 reads=3",
+    "THERMION_LISTENER_ADMISSION_CUTOFF phase=1 late=1 admitted=0 expired=1 witness=1 reads=1",
+    "THERMION_LISTENER_ADMISSION_CUTOFF phase=2 late=0 admitted=1 expired=0 witness=1 reads=1",
+    "THERMION_LISTENER_ADMISSION_CUTOFF phase=2 late=1 admitted=0 expired=1 witness=1 reads=1"
+  ],
+  "baseline": {
+    "verified_revision": 629,
+    "source_commit": "d50d8b4cb5c940d0a502e00ef6a56bf7efa0dc3d",
+    "native_checks_per_profile": 4902,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "sdk_linux_web_cases": "80/80"
+  },
+  "prior_main_ci": {
+    "head": "91629c1fca9d86de9284ff2a63480f3dc9d24101",
+    "revision": 629,
+    "success": 6,
+    "total": 6,
+    "run_ids": [
+      52774184047,
+      52774184070,
+      52774184044,
+      52774184142,
+      52774184075,
+      52774184079
+    ],
+    "exact_runtime_and_build_checkout_verified": true,
+    "jobs": [
+      {
+        "id": 163346347612,
+        "name": "neutral-specification",
+        "conclusion": "success",
+        "run_id": 52774184047
+      },
+      {
+        "id": 163346348434,
+        "name": "review-preparation",
+        "conclusion": "success",
+        "run_id": 52774184070
+      },
+      {
+        "id": 163346347311,
+        "name": "docs-consistency",
+        "conclusion": "success",
+        "run_id": 52774184044
+      },
+      {
+        "id": 163346348039,
+        "name": "plan-consistency",
+        "conclusion": "success",
+        "run_id": 52774184142
+      },
+      {
+        "id": 163346347744,
+        "name": "linux-sdk",
+        "conclusion": "success",
+        "run_id": 52774184075,
+        "exact_checkout": true
+      },
+      {
+        "id": 163346348384,
+        "name": "native (ON)",
+        "conclusion": "success",
+        "run_id": 52774184079,
+        "exact_checkout": true
+      },
+      {
+        "id": 163346348461,
+        "name": "isolated-link",
+        "conclusion": "success",
+        "run_id": 52774184079,
+        "exact_checkout": true
+      },
+      {
+        "id": 163346348536,
+        "name": "native (OFF)",
+        "conclusion": "success",
+        "run_id": 52774184079,
+        "exact_checkout": true
+      }
+    ]
+  },
+  "local_validation": {
+    "status": "PASS_FOCUSED_DIFFERENTIAL",
+    "compiler": "GCC 14.2.0 GNU C++23, existing warning/error flags; sanitizer OFF; function/data sections and GC for narrowed test main; Wno-unused-function for temporary fixture only",
+    "dependency": "Locally built static official libsodium 1.0.22-RELEASE (tag 77e1ce5d6dee871c49ef211222ba18ef0c486bda); not hosted pinned tarball",
+    "entry": "challenge_listener_admission_cutoff_tests",
+    "old_checks": "12/18",
+    "old_exit_code": 1,
+    "old_stdout_sha256": "4765ee1ee4e9f1ff8ebd4b58cfc7c3ef28d494d82ff942d911144427952b96f6",
+    "expected_failures": 6,
+    "fixed_checks": "18/18",
+    "fixed_exit_code": 0,
+    "fixed_stdout_sha256": "c10d025e60006453081b1d58157ebee45043ad2b0927b1910a6488df55523257",
+    "logs_archived": false
+  },
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development. No reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Only controlled native delayed valid credential callback injected. SDK Linux regression retained, no target runtime, no clock fault or delayed accept syscall injected; no hard latency bound or whole call chain.",
+    "Bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance remain unresolved. No external network, physical, product/independent acceptance, flash or release."
+  ],
+  "next_executable_action": "WF-10 / WF-15 / INT-344-B: exact Rev630 scoped verification; native 4920/4920 per profile, listener admission cutoff markers, retained SDK Linux TLS 9/9 and web 80/80, selected/isolated target links and state consistency. Finish assigned Rev630 before further development; no external or target web admission.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

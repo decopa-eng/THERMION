@@ -90,6 +90,17 @@ bool ChallengeListener::eligible(SessionToken t,NetworkTick deadline,NetworkTick
         deadline>now&&deadline<=expiry_&&
         (!provision_||provision_->operation_available(*bound_,t.operation,false));
 }
+bool ChallengeListener::admission_current(std::optional<NetworkTick> now,NetworkTick deadline) noexcept {
+    if(transport_.clock_mode_!=ChallengeClock::platform)return true;
+    const auto fresh=platform_monotonic_tick();
+    // A live authority callback may return its original valid receipt
+    // after the operation cutoff. Recheck before reserving or accepting;
+    // do not retime the receipt or inject a bad tick into shared owners.
+    if(!now||!fresh||*fresh<*now||*fresh>=expiry_){
+        retire();return false;
+    }
+    return *fresh<deadline;
+}
 ChallengeAccept ChallengeListener::accept_once(SessionToken t,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
     if(busy_||reserved_)return ChallengeAccept::rejected;
     Busy busy(busy_);
@@ -98,6 +109,7 @@ ChallengeAccept ChallengeListener::accept_once(SessionToken t,NetworkTick deadli
 ChallengeAccept ChallengeListener::accept_snapshot(SessionToken t,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
     if(!opened_||!live(now))return ChallengeAccept::retired;
     if(!eligible(t,deadline,*now))return ChallengeAccept::rejected;
+    if(!admission_current(now,deadline))return retired_?ChallengeAccept::retired:ChallengeAccept::rejected;
     auto fd=accept(listener_.fd_,nullptr,nullptr);
     if(fd<0){
         if(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR)return ChallengeAccept::pending;
@@ -149,7 +161,7 @@ bool ChallengeListener::reserve_issued(IssuedLocalRequest const& issued,NetworkT
 bool ChallengeListener::reserve(SessionToken token,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
     if(busy_||reserved_||active_)return false;
     Busy busy(busy_);
-    if(!opened_||!live(now)||!eligible(token,deadline,*now))return false;
+    if(!opened_||!live(now)||!eligible(token,deadline,*now)||!admission_current(now,deadline))return false;
     server_.reserved_intent_={};
     reserved_=token;reserved_deadline_=deadline;return true;
 }
