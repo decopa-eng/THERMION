@@ -67,21 +67,32 @@ bool ChallengeListener::open(NetworkTick expiry,std::optional<NetworkTick> now) 
     if(!bound_||!bound_->generation||!bound_->network.link||!bound_->network.address||!bound_->session||
        bound_->lane!=TransportLane::http||!nonzero_auth_bytes(bound_->key)||!nonzero_auth_bytes(bound_->epoch)||
        (!bound_->status&&!bound_->stop)||expiry>bound_->expiry||!live(now)){retire();return false;}
+    if(!admission_current(now,expiry_))return false;
     listener_.fd_=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
     if(!listener_.valid()){retire();return false;}
+    if(!admission_current(now,expiry_))return false;
     auto fd=listener_.fd_;
 #if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
     if(lwip_fcntl(fd,F_SETFL,O_NONBLOCK)<0){retire();return false;}
 #else
     auto flags=fcntl(fd,F_GETFL,0);
-    if(flags<0||fcntl(fd,F_SETFL,flags|O_NONBLOCK)<0){retire();return false;}
+    if(flags<0){retire();return false;}
+    if(!admission_current(now,expiry_))return false;
+    if(fcntl(fd,F_SETFL,flags|O_NONBLOCK)<0){retire();return false;}
 #endif
+    if(!admission_current(now,expiry_))return false;
     sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
     socklen_t len=sizeof(addr);
-    if(bind(fd,reinterpret_cast<sockaddr*>(&addr),len)!=0||listen(fd,1)!=0||
-       getsockname(fd,reinterpret_cast<sockaddr*>(&addr),&len)!=0||len!=sizeof(addr)||
-       addr.sin_family!=AF_INET||ntohl(addr.sin_addr.s_addr)!=INADDR_LOOPBACK||!addr.sin_port||
-       !live(now)){retire();return false;}
+    if(bind(fd,reinterpret_cast<sockaddr*>(&addr),len)!=0){retire();return false;}
+    if(!admission_current(now,expiry_))return false;
+    if(listen(fd,1)!=0){retire();return false;}
+    if(!admission_current(now,expiry_))return false;
+    if(getsockname(fd,reinterpret_cast<sockaddr*>(&addr),&len)!=0||len!=sizeof(addr)||
+       addr.sin_family!=AF_INET||ntohl(addr.sin_addr.s_addr)!=INADDR_LOOPBACK||!addr.sin_port){retire();return false;}
+    if(!admission_current(now,expiry_))return false;
+    if(!live(now)){retire();return false;}
+    // A valid final borrowed receipt cannot publish an already expired port.
+    if(!admission_current(now,expiry_))return false;
     port_=ntohs(addr.sin_port);return true;
 }
 bool ChallengeListener::eligible(SessionToken t,NetworkTick deadline,NetworkTick now) const noexcept {

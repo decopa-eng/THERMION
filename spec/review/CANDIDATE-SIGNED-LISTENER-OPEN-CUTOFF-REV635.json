@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "revision": 635,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "20f7f5174aca615da2f2957634e5404d8ce5b568",
+  "input_content_tree": "2ae3cd7d953384297df69a89d8e61d3dccaca173",
+  "branch": "integration/rev635-signed-listener-open-cutoff",
+  "previous_verified": "spec/review/CANDIDATE-SIGNED-LISTENER-ACCEPT-CUTOFF-REV634-VERIFIED.json",
+  "previous_verified_commit": "edadae6b74b6301577913540a565242b3bfe7f32",
+  "owner_instruction": "Complete assigned Rev633–636 inclusive and stop after Rev636.",
+  "defect": "ChallengeListener::open can start socket setup after a valid but late borrowed authority callback, continue setup after a late syscall, and publish an expired port after final live provider return.",
+  "design": "Recheck the same original listener lifetime before socket allocation and after each successful socket/fcntl/bind/listen/getsockname boundary, and after final provider read; expiry or invalid clock retires exact owned descriptor before port publication. No retries or additional state. Supplied-clock mode stays unchanged.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/challenge_listener.cpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.hpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.cpp",
+    ".github/workflows/software-signed-exchange.yml",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "tests_planned": [
+    "Six native real socket/listener cases: preflight authority, actual socket return and final authority; each timely/late, five assertions per case, 5094/checks per native profile expected. Retain real SDK Linux TLS 9/9, web 80/80, two ESP32-C3 links and document consistency."
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development. No reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Native Linux controlled callback/socket return is not a measured bound on SDK or kernel syscall completion; no new target runtime, target web, external peers, physical, independent, product or release admission."
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "next_executable_action": "WF-10 / WF-15 / INT-344-B: verify the exact Rev635 listener lifetime correction and then proceed to assigned Rev636 only. No new scope admission."
+}

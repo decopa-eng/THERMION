@@ -3,6 +3,7 @@
 #include <chrono>
 #include <cstdlib>
 #include <poll.h>
+#include <netinet/in.h>
 #include <sys/socket.h>
 #include <thread>
 namespace thm::qualification::native_test {
@@ -93,6 +94,18 @@ extern "C" int __wrap_accept(int fd,sockaddr* address,socklen_t* length){
     if(active&&active->boundary==SocketBoundary::accept_result&&
        (active->fd<0||active->fd==fd)&&!address&&!length)
         complete(*active,fd,result,error);
+    errno=error;
+    return result;
+}
+
+extern "C" int __real_socket(int,int,int);
+extern "C" int __wrap_socket(int domain,int type,int protocol){
+    using namespace thm::qualification::native_test;
+    const auto result=__real_socket(domain,type,protocol);
+    const int error=errno;
+    if(active&&active->boundary==SocketBoundary::socket_create&&
+       domain==AF_INET&&type==SOCK_STREAM&&protocol==IPPROTO_TCP)
+        complete(*active,result,result,error);
     errno=error;
     return result;
 }
