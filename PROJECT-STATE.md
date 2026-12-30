@@ -1,5 +1,10 @@
 # THERMION — Current project state and continuity ledger
 
+Rev643 verified (2026-12-30 UTC, scoped software / same-agent technical self-review): [Verified receipt](spec/review/CANDIDATE-SDK-WEB-WORKER-STATIC-STORAGE-REV643-VERIFIED.json); exact source df453b843f51e60e2f9ee13500faa97a66b1a617 / tree 78e7324c1178b1a26b4e20ba56fd55fad1094595; 6/6 workflows, 8/8 jobs; native 5258/5258 each; SDK TLS 9/9, loopback 80/80, TCP worker 22/22, task 12/12; asynchronous native 32/32; SDK asynchronous preview 17/17 and owner STOP 8/8; isolated/selected 87/90 compiled source units; selected BIN 664576 B, static DRAM 23756 B; no target execution or physical/product/release admission. WF-12 / WF-15 / INT-344-B: Rev644 establish fail-closed worker resource/start admission contract and diagnostic stack/resource boundaries without target activation.
+
+Rev643 native OFF first attempt 52837144995/163561238996 aborted (134), no diagnostic; same-source failed-job-only retry requested. Initial failure remains documented; no root cause established, no native source change. Retry attempt 2 job 163563839236 passed 5258/5258 on exact same source.
+
+
 Rev643 corrective source: original candidate 2c49bcbdc64c43edc87885eef8877da522cb1a2f did not trigger the required SDK Linux workflow because shared worker inputs were absent from push/PR paths. No promotion; repair SDK shared dependencies and native web wire/transfer paths, then rerun exact matrix.
 
 
