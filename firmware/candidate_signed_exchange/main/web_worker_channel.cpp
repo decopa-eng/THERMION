@@ -40,31 +40,38 @@ bool WebWorkerChannel::claim(WebWorkerCommand& out) noexcept {
         return true;
     }
 bool WebWorkerChannel::complete(WebWorkerResult const& r) noexcept {
-        if(slot_.load(std::memory_order_relaxed)!=Slot::working||
-           r.ticket!=command_.ticket||r.size>command_.size)return false;
+        if(slot_.load(std::memory_order_relaxed)!=Slot::working)return false;
+        // Publish terminal quarantine independently of the owner STOP word.
+        // A concurrent request_stop cannot overwrite this disposition. The
+        // worker must still dispose of its resources; no release is claimed.
+        const auto reject=[&]() noexcept {
+            slot_.store(Slot::quarantined,std::memory_order_release);
+            return false;
+        };
+        if(r.ticket!=command_.ticket||r.size>command_.size)return reject();
         switch(r.outcome){
             case WebWorkerOutcome::accepted:
                 switch(command_.op){
-                    case WebWorkerOp::open:if(r.scope||!r.port||r.size)return false;break;
-                    case WebWorkerOp::accept:if(!r.scope||r.port||r.size)return false;break;
+                    case WebWorkerOp::open:if(r.scope||!r.port||r.size)return reject();break;
+                    case WebWorkerOp::accept:if(!r.scope||r.port||r.size)return reject();break;
                     case WebWorkerOp::read:case WebWorkerOp::write:
-                        if(r.scope!=command_.scope||r.port||!r.size)return false;
+                        if(r.scope!=command_.scope||r.port||!r.size)return reject();
                         break;
-                    default:return false;
+                    default:return reject();
                 }break;
             case WebWorkerOutcome::released:
-                if(command_.op!=WebWorkerOp::release||r.scope!=command_.scope||r.port||r.size)return false;
+                if(command_.op!=WebWorkerOp::release||r.scope!=command_.scope||r.port||r.size)return reject();
                 break;
             case WebWorkerOutcome::eof:
-                if(command_.op!=WebWorkerOp::read||r.scope!=command_.scope||r.port||r.size)return false;
+                if(command_.op!=WebWorkerOp::read||r.scope!=command_.scope||r.port||r.size)return reject();
                 break;
             case WebWorkerOutcome::would_block:
-                if(command_.op!=WebWorkerOp::accept&&command_.op!=WebWorkerOp::read&&command_.op!=WebWorkerOp::write)return false;
+                if(command_.op!=WebWorkerOp::accept&&command_.op!=WebWorkerOp::read&&command_.op!=WebWorkerOp::write)return reject();
                 [[fallthrough]];
             case WebWorkerOutcome::refused:case WebWorkerOutcome::uncertain:
-                if(r.scope!=command_.scope||r.port||r.size)return false;
+                if(r.scope!=command_.scope||r.port||r.size)return reject();
                 break;
-            default:return false;
+            default:return reject();
         }
         // The private worker produces directly into the already-owned slot.
         // Public copy-based producers still undergo the same validation.
@@ -74,6 +81,9 @@ bool WebWorkerChannel::complete(WebWorkerResult const& r) noexcept {
     }
 bool WebWorkerChannel::completion_ready(std::uint64_t ticket) const noexcept {
     return slot_.load(std::memory_order_acquire)==Slot::done&&ticket==result_.ticket;
+}
+bool WebWorkerChannel::completion_rejected(std::uint64_t ticket) const noexcept {
+    return slot_.load(std::memory_order_acquire)==Slot::quarantined&&ticket==command_.ticket;
 }
 bool WebWorkerChannel::take(std::uint64_t ticket,
         std::optional<std::uint64_t> now,WebWorkerObservation& out) noexcept {
@@ -91,7 +101,7 @@ bool WebWorkerChannel::take(std::uint64_t ticket,
 bool WebWorkerChannel::acknowledge_stop(bool released) noexcept {
         if(stop_state()!=WebWorkerStop::requested)return false;
         auto const slot=slot_.load(std::memory_order_acquire);
-        if(slot==Slot::queued||slot==Slot::working)return false;
+        if(slot==Slot::queued||slot==Slot::working||slot==Slot::quarantined)return false;
         stop_.store(released?WebWorkerStop::released:WebWorkerStop::uncertain,
             std::memory_order_release);
         return true;
@@ -101,6 +111,7 @@ void WebWorkerChannel::request_stop() noexcept {
         stop_.store(WebWorkerStop::requested,std::memory_order_release);
 }
 WebWorkerStop WebWorkerChannel::stop_state() const noexcept {
+    if(slot_.load(std::memory_order_acquire)==Slot::quarantined)return WebWorkerStop::uncertain;
     return stop_.load(std::memory_order_acquire);
 }
 }

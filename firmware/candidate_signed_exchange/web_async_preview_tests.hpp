@@ -113,5 +113,43 @@ template<class Check> void async_preview_tests(Check check){
         other.turn(12,WebAdmission::admitted);
         check(!other.pending()&&!other.completion_ready()&&other.state()==S::stopped,"diagnostic drain cannot restart");
     }
+    for(unsigned mode=0;mode<2;++mode){
+        WebWorkerChannel channel;AsyncWebPreview<WebWorkerChannel> other(channel,10,1000,200,100);
+        WebWorkerCommand cmd{};std::uint64_t tick=10;
+        auto issue=[&](Op op){
+            other.turn(tick++,WebAdmission::admitted);
+            if(!channel.claim(cmd)||cmd.op!=op)::thm::qualification::test_diagnostic::abort_at();
+        };
+        auto publish=[&](O outcome,std::uint64_t scope,std::uint16_t port,std::size_t n,std::string_view data={}){
+            WebWorkerResult r{cmd.ticket,scope,outcome,port,n,{}};
+            std::copy(data.begin(),data.end(),r.bytes.begin());
+            if(!channel.complete(r))::thm::qualification::test_diagnostic::abort_at();
+            other.turn(tick++,WebAdmission::admitted);
+        };
+        issue(Op::open);publish(O::accepted,0,1234,0);
+        issue(Op::accept);publish(O::accepted,1,0,0);
+        issue(Op::read);publish(O::accepted,1,0,req.size(),req);
+        issue(Op::read);publish(O::eof,1,0,0);
+        issue(Op::write);publish(O::accepted,1,0,cmd.size);
+        issue(Op::write);publish(O::accepted,1,0,1);
+        issue(Op::write);
+        if(mode==1)other.stop();
+        WebWorkerResult invalid{cmd.ticket+1,1,O::accepted,0,cmd.size,{}};
+        check(!channel.complete(invalid)&&other.pending()&&other.completion_rejected()&&
+              !other.completion_ready()&&other.acknowledged()==1&&other.completed()==0,
+              "rejected body publication has no current or stale byte credit");
+        if(mode==0){
+            check(!other.observe_boundary(tick++,WebAdmission::admitted)&&
+                  other.state()==S::stopped&&other.pending(),"priority quarantine boundary cannot consume");
+        }
+        other.turn(tick++,WebAdmission::admitted);
+        other.turn(tick++,WebAdmission::admitted);
+        check(!other.pending()&&!other.completion_rejected()&&!other.completion_ready()&&
+              other.state()==S::stopped&&other.port()==0&&other.acknowledged()==1&&
+              other.completed()==0&&other.cleanup()==WebWorkerStop::uncertain&&
+              !channel.submit(Op::open,0,tick,tick+1),
+              "terminal exact rejection drains ticket without admission or resource release");
+    }
+
 }
 }

@@ -127,7 +127,7 @@ public:
                 const auto now=platform_monotonic_tick();
                 // Let the root's owner loop classify missing/reversed time.
                 event=loop_.advance_until(now?finite_poll_upper(*now):0,
-                    [&]() noexcept {return preview_.completion_ready();});
+                    [&]() noexcept {return preview_.completion_ready()||preview_.completion_rejected();});
             }else if(preview_.pending()&&!terminal_diagnostic_attempted_){
                 // Observe the last possible result once, without waiting.
             }else{
@@ -153,7 +153,7 @@ public:
         // Publication is a scheduling hint only. The loop still checks
         // owner priority and the clock; handle() rechecks local admission
         // and the original deadlines before any consume or stale drain.
-        event=loop_.advance_until(upper,[&]() noexcept {return preview_.completion_ready();});
+        event=loop_.advance_until(upper,[&]() noexcept {return preview_.completion_ready()||preview_.completion_rejected();});
         const bool after=local();
         return handle(event,before&&after,std::forward<Present>(present));
     }

@@ -146,6 +146,8 @@ bool WebTcpWorker::turn() noexcept {
         // Exclusive working state: the owner cannot touch either buffer
         // until done and exact take. Do not access these after publication.
         execute(channel_.command_,channel_.result_);
+        // A rejected working publication has already quarantined its exact
+        // command. Retire sockets, never report a released channel or retry.
         if(!channel_.complete(channel_.result_)){retire();return true;}
     }
     // Classify one acquired STOP observation. If STOP arrives after a

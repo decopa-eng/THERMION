@@ -40,7 +40,7 @@ struct WebWorkerObservation {
 class WebTcpWorker;
 class WebWorkerChannel final {
     friend class WebTcpWorker;
-    enum class Slot : std::uint32_t { idle, queued, working, done };
+    enum class Slot : std::uint32_t { idle, queued, working, done, quarantined };
     // C3 lacks a general atomic RMW guarantee. Only aligned 32-bit loads
     // and stores are used; target object audit rejects external atomic or
     // lock helpers. Host families retain the stronger compile-time check.
@@ -72,13 +72,17 @@ public:
     // refused. The worker must check stop_state and its clock before I/O.
     // Caller-owned copy; false leaves out unchanged. No borrowed view.
     [[nodiscard]] bool claim(WebWorkerCommand& out) noexcept;
-    // Worker only. A wrong ticket/shape cannot release the slot. Result
-    // publication is not an owner admission or a socket-release guarantee.
+    // Worker only. Rejected publication of a claimed command irreversibly
+    // quarantines the slot; it cannot be repaired, released or reused.
+    // Publication is not an owner admission or a socket-release guarantee.
     [[nodiscard]] bool complete(WebWorkerResult const& r) noexcept;
     // Owner-only non-consuming scheduling hint. Acquire the published
     // slot before reading its immutable ticket. No clock, authority,
     // outcome, cleanup or payload is observed; true includes stale results.
     [[nodiscard]] bool completion_ready(std::uint64_t ticket) const noexcept;
+    // Exact original ticket only: terminal absence of a published result.
+    // No result bytes, socket release or scheduler retirement is implied.
+    [[nodiscard]] bool completion_rejected(std::uint64_t ticket) const noexcept;
     // Owner only. Only an exact ticket can consume the result. Recheck the
     // original epoch on the owner side, including missing/regressed clocks.
     // False leaves out unchanged; success copies the observation before

@@ -30,13 +30,43 @@ void web_worker_channel_tests(Check check){
     check(c.claim(command)&&command.ticket==1&&command.scope==7&&command.bytes[0]==1&&
           command.size==3&&!c.claim(command),"worker sees owned copy, exactly one claim");
     check(!c.completion_ready(1),"claimed ticket is not yet published");
-    WebWorkerResult r{2,7,WebWorkerOutcome::accepted,0,2,{}};
-    check(!c.complete(r),"wrong completion ticket refused");
-    r.ticket=1;r.size=4;
-    check(!c.complete(r),"oversize result refused");
-    r.size=2;r.scope=8;
-    check(!c.complete(r),"foreign scope refused");
-    r.scope=7;
+    WebWorkerResult r{1,7,WebWorkerOutcome::accepted,0,2,{}};
+    for(unsigned mode=0;mode<5;++mode){
+        WebWorkerChannel rejected;
+        const auto rejected_id=rejected.submit(WebWorkerOp::write,7,10,20,3,payload);
+        if(!rejected_id||!rejected.claim(command))::thm::qualification::test_diagnostic::abort_at();
+        auto invalid=r;
+        if(mode==0)invalid.ticket=2;
+        if(mode==1)invalid.size=4;
+        if(mode==2)invalid.scope=8;
+        if(mode==3)invalid.outcome=WebWorkerOutcome::released;
+        if(mode==4)invalid.port=1;
+        if(mode%2==0)rejected.request_stop();
+        check(!rejected.complete(invalid)&&rejected.stop_state()==WebWorkerStop::uncertain&&
+              rejected.completion_rejected(*rejected_id)&&!rejected.completion_rejected(*rejected_id+1)&&
+              !rejected.completion_ready(*rejected_id),"invalid claimed publication is exact terminal quarantine");
+        WebWorkerObservation untouched{};untouched.result.ticket=99;untouched.current=true;
+        rejected.request_stop();
+        check(!rejected.take(*rejected_id,11,untouched)&&untouched.result.ticket==99&&untouched.current&&
+              !rejected.complete(r)&&!rejected.claim(command)&&!rejected.acknowledge_stop(true)&&
+              !rejected.acknowledge_stop(false)&&!rejected.submit(WebWorkerOp::open,0,11,20)&&
+              rejected.stop_state()==WebWorkerStop::uncertain,"quarantine cannot credit, release, replace or reuse");
+    }
+    // Concurrent STOP must not downgrade a rejected publication to requested.
+    bool quarantine_race=true;
+    for(unsigned i=0;i<64;++i){
+        WebWorkerChannel rejected;
+        auto id=rejected.submit(WebWorkerOp::write,7,10,20,3,payload);
+        if(!id||!rejected.claim(command))::thm::qualification::test_diagnostic::abort_at();
+        auto invalid=r;invalid.ticket=2;
+        std::jthread worker([&]{if(rejected.complete(invalid))::thm::qualification::test_diagnostic::abort_at();});
+        rejected.request_stop();
+        // jthread joins at the end of its scope; explicitly synchronize here.
+        worker.join();
+        quarantine_race=quarantine_race&&rejected.stop_state()==WebWorkerStop::uncertain&&
+            rejected.completion_rejected(*id)&&!rejected.acknowledge_stop(true);
+    }
+    check(quarantine_race,"64 concurrent rejection and STOP trials preserve terminal disposition");
     check(c.complete(r)&&!c.complete(r)&&!c.take(2,11,o),"exact completion once, stale take ignored");
     check(c.completion_ready(1)&&c.completion_ready(1)&&!c.completion_ready(0)&&
           !c.completion_ready(2)&&o.result.ticket==456&&o.current&&

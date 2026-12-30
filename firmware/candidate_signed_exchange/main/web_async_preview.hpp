@@ -128,6 +128,10 @@ public:
     [[nodiscard]] bool completion_ready() const noexcept {
         return pending_&&port_.completion_ready(*pending_);
     }
+    // A separate exact terminal hint, not a published completion.
+    [[nodiscard]] bool completion_rejected() const noexcept {
+        return pending_&&port_.completion_rejected(*pending_);
+    }
     // Pure scheduling hint. It cannot submit, consume or grant admission.
     [[nodiscard]] std::optional<std::uint64_t> wake_cutoff() const noexcept {
         if(state_==AsyncPreviewState::stopped)return {};
@@ -158,7 +162,8 @@ public:
     void turn(std::optional<std::uint64_t> now,WebAdmission admission) noexcept {
         if(state_==AsyncPreviewState::stopped){
             // Drain exact diagnostic only; never consume it as fresh work.
-            if(pending_&&port_.take(*pending_,now,observation_))pending_.reset();
+            if(pending_&&(port_.take(*pending_,now,observation_)||
+                          port_.completion_rejected(*pending_)))pending_.reset();
             return;
         }
         if(!observe_boundary(now,admission))return;

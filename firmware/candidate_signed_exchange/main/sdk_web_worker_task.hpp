@@ -36,6 +36,7 @@ public:
     // Exact publication, including terminal diagnostic results. No task
     // handle or worker state admission is implied.
     [[nodiscard]] bool completion_ready(std::uint64_t ticket) const noexcept;
+    [[nodiscard]] bool completion_rejected(std::uint64_t ticket) const noexcept;
     [[nodiscard]] bool take(std::uint64_t ticket,std::optional<std::uint64_t> now,
         WebWorkerObservation& out) noexcept;
     void request_stop() noexcept;
