@@ -179,7 +179,7 @@ jobs:
           docker run --rm -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
             git config --global --add safe.directory "$IDF_PATH"
             test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
-            idf.py -B build -DIDF_TARGET=esp32c3 -DTHERMION_SELECTED_RUNTIME=OFF reconfigure
+            idf.py -B build -DIDF_TARGET=esp32c3 -DTHERMION_SELECTED_RUNTIME=OFF -DTHERMION_RETAINED_PREVIEW_BRIDGE=OFF reconfigure
           '
           docker run --rm --network none -e THERMION_SOURCE_COMMIT="$source_commit" -e THERMION_SDK_IMAGE="$image" -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
             git config --global --add safe.directory "$IDF_PATH"
@@ -193,11 +193,17 @@ jobs:
             # artifact upload, or target execution.
             test ! -e build/generated/thermion_web/web_asset_data.hpp
             test ! -e ../web_ui/generated/web_asset_data.hpp
-            idf.py -B build -DTHERMION_SELECTED_RUNTIME=ON reconfigure
+            idf.py -B build -DTHERMION_SELECTED_RUNTIME=ON -DTHERMION_RETAINED_PREVIEW_BRIDGE=OFF reconfigure
             idf.py -B build app partition-table
             test -s build/generated/thermion_web/web_asset_data.hpp
             test ! -e ../web_ui/generated/web_asset_data.hpp
             export PYTHONPATH=/work/firmware/update_mock
             python3 test_selected_image_fit.py
-            python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /tmp/thermion-fixture-link.log
+            python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /tmp/thermion-fixture-link.log | tee /tmp/thermion-selected-link.log
+            # Separate, deliberately uncalled qualification ELF. No binary,
+            # execution or upload. The ordinary selected audit above must
+            # reject all bridge/worker symbols before this build.
+            idf.py -B build -DTHERMION_SELECTED_RUNTIME=ON -DTHERMION_RETAINED_PREVIEW_BRIDGE=ON reconfigure
+            ninja -C build thm_retained_preview_bridge.elf
+            python3 audit_retained_preview_bridge.py /work/firmware/candidate_signed_exchange /tmp/thermion-selected-link.log
           '

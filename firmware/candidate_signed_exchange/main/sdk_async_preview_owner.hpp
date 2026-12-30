@@ -75,5 +75,30 @@ public:
         return SdkAsyncPreviewTurn::idle;
     }
 };
+// One serialized, boot-lifetime qualification domain. Construct the
+// preview and the bridge together so neither can accidentally refer to
+// another worker. The root and owner loop must outlive this domain.
+template<class Root> class SdkAsyncPreviewDomain final {
+    Root& root_;
+    SdkWebWorkerTask& worker_=SdkWebWorkerTask::instance();
+    AsyncWebPreview<SdkWebWorkerTask> preview_;
+    SdkAsyncPreviewOwner<Root> bridge_;
+public:
+    SdkAsyncPreviewDomain(Root& root,SdkNetworkOwnerLoop<Root>& loop,
+        std::uint64_t start,std::uint64_t listener_life,std::uint64_t peer_life,
+        std::uint64_t idle) noexcept:
+        root_(root),preview_(worker_,start,listener_life,peer_life,idle),
+        bridge_(root,loop,worker_,preview_){}
+    SdkAsyncPreviewDomain(SdkAsyncPreviewDomain const&)=delete;
+    SdkAsyncPreviewDomain& operator=(SdkAsyncPreviewDomain const&)=delete;
+    [[nodiscard]] bool arm(bool local,std::uint64_t cutoff) noexcept {
+        return bridge_.arm(local,cutoff);
+    }
+    template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local,Present&& present) noexcept {
+        return bridge_.turn(local,std::forward<Present>(present));
+    }
+    [[nodiscard]] Root const& root() const noexcept {return root_;}
+    [[nodiscard]] AsyncWebPreview<SdkWebWorkerTask> const& preview() const noexcept {return preview_;}
+};
 }
 #endif

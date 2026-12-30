@@ -218,7 +218,8 @@ for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update
              "httpd_start","thm::WebPreviewTransport::","thm::WebPreviewProvider::",
              "WebTcpWorker::","WebWorkerChannel::","SdkWebWorkerTask::",
              "AsyncWebPreview<","SdkAsyncPreviewOwner<","target_worker_stack","target_worker_tcb",
-             "target_preview_layout","target_bridge_layout","thm_async_target_arm_probe","thm_async_target_turn_probe"):
+             "target_preview_layout","target_bridge_layout","thm_async_target_arm_probe","thm_async_target_turn_probe",
+             "SdkAsyncPreviewDomain<","target_domain_slot","thm_async_target_domain_arm","thm_async_target_domain_turn"):
     assert name not in symbols,name
 sections={}
 for line in subprocess.check_output(["riscv32-esp-elf-size","-A",str(elf)],text=True).splitlines():

@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Rev646 candidate (2026-12-31 owner local date, same-agent technical self-review): [Receipt](spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646.json); exact input ebcef7a7f2157c63462d33a18e6773b7fb6dacd8. Owner resumed from Rev645 for three verified firmware revisions. Rev645 compiled but discarded C3 bridge. Separate retained integration and actual storage/resource evidence absent; externally passed worker and preview can refer to different domains. Bind the preview, bridge and singleton worker in one lifetime domain; exercise the actual composition on SDK Linux. Link a separately named qualification-only C3 ELF with explicit uncalled bridge arm/turn roots and actual static composition, worker channel, stack and TCB. Match selected source/config/lock and quantify section deltas; ordinary selected image excludes all bridge/worker symbols, no target execution or qualification BIN. Exact CI pending; WF-12 / WF-15 / INT-344-B: verify and promote the isolated retained bridge qualification profile and bound composition on SDK Linux; then qualify a trusted finite owner wake that preserves STOP/priority and revocation.
+
+
 Owner cadence correction (2026-12-31 Europe/Istanbul; planning only): [Software completion guide](SOFTWARE-COMPLETION-GUIDE.md) now specifies three consecutive verified firmware revisions per new takeover, then one per explicit continuation (3 → 1 → 1 …), stopping/reassessing after each checkpoint. A later explicit owner limit controls. No artificial revisions; no Rev646 resume or acceptance change.
 
 

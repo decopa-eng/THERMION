@@ -96,3 +96,12 @@ if(THERMION_SELECTED_RUNTIME)
     include("${CMAKE_CURRENT_LIST_DIR}/asset_build.cmake")
     thm_attach_web_asset(${COMPONENT_LIB} "${FW}/web_ui")
 endif()
+
+# Only the separately named ELF retains these explicit qualification
+# entry points. Ordinary selected/fixture builds still garbage collect
+# all worker and probe code. No application entry calls either function.
+if(THERMION_RETAINED_PREVIEW_BRIDGE)
+    target_link_libraries(${COMPONENT_LIB} INTERFACE
+        "-Wl,--undefined=thm_async_target_domain_arm"
+        "-Wl,--undefined=thm_async_target_domain_turn")
+endif()
