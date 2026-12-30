@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify exact Rev615 source CI, SDK Linux web 48/48, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then integrate the service with selected SDK owner event priority and actual STOP/loss dispatch in Rev616. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+    "priority": "WF-12 / WF-15 / INT-344-B: Then integrate the service with selected SDK owner event priority and actual STOP/loss dispatch in Rev616. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify exact Rev615 source CI, SDK Linux web 48/48, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then integrate the service with selected SDK owner event priority and actual STOP/loss dispatch in Rev616. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+    "next": "WF-12 / WF-15 / INT-344-B: Then integrate the service with selected SDK owner event priority and actual STOP/loss dispatch in Rev616. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 615,
       "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-PREFIX-REFUSAL-REV615.json",
-      "latest_verified_revision": 614,
-      "latest_verified_commit": "59caadb2662ab9f9fe0ed0cf590a7c8530c2287f",
-      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-SERIAL-SERVICE-OWNER-REV614-VERIFIED.json",
+      "latest_verified_revision": 615,
+      "latest_verified_commit": "1b18edb2e63f49d0a483732cb2b293bb555454f3",
+      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-PREFIX-REFUSAL-REV615-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev615 source CI, SDK Linux web 48/48, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then integrate the service with selected SDK owner event priority and actual STOP/loss dispatch in Rev616. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: Then integrate the service with selected SDK owner event priority and actual STOP/loss dispatch in Rev616. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4879,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 614,
-        "sdk_linux_evidence_commit": "59caadb2662ab9f9fe0ed0cf590a7c8530c2287f",
+        "sdk_linux_evidence_revision": 615,
+        "sdk_linux_evidence_commit": "1b18edb2e63f49d0a483732cb2b293bb555454f3",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-SERIAL-SERVICE-OWNER-REV614-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-PREFIX-REFUSAL-REV615-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "1b18edb2e63f49d0a483732cb2b293bb555454f3",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "cbb2065b4d0e2f962dd91b66670f964d29e9cdfc",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 614,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-SERIAL-SERVICE-OWNER-REV614-VERIFIED.json",
+        "revision": 615,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-PREFIX-REFUSAL-REV615-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 614,
-          "commit": "59caadb2662ab9f9fe0ed0cf590a7c8530c2287f",
-          "receipt": "spec/review/CANDIDATE-LINUX-WEB-SERIAL-SERVICE-OWNER-REV614-VERIFIED.json",
+          "revision": 615,
+          "commit": "1b18edb2e63f49d0a483732cb2b293bb555454f3",
+          "receipt": "spec/review/CANDIDATE-LINUX-WEB-PREFIX-REFUSAL-REV615-VERIFIED.json",
           "image_bytes": 663744,
-          "image_sha256": "5ee798aa7a9c528c89994766bd5e9db01ae32941624cac5fc5349b872a0d32b1",
+          "image_sha256": "f8f151cc1c868967f73af78c26ee0103c772732691ab36549cf54778d81906de",
           "elf_bytes": 14011624,
-          "elf_sha256": "c157a5fa708f5ae360c1add3e7c43bec26d4fd52e7d0f3cc94626fca3448a0f1",
+          "elf_sha256": "c27c39b729e24306ab78b6eaafa13ad70944fddbbc1455f0bf76b3ee587e1058",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16344,
+            "bytes": 16343,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "09968cebd699446743df4bb37074c18fbca1b0884aed1aaecad9d4190e0758d9"
+            "sha256": "441aa836af60508bb7c705b7aeaeaac7d029ccb6546cc8ed2682521f66e95fde"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -86076,16 +86076,25 @@
         "preclassified_constructor_absent": true
       },
       "linux_web_prefix_refusal": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 615,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-PREFIX-REFUSAL-REV615.json",
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-PREFIX-REFUSAL-REV615-VERIFIED.json",
         "scope": "LINUX_WEB_EARLY_IMPOSSIBLE_PREFIX_REFUSAL",
         "local_posix_checks": "48/48",
         "expected_sdk_loopback_checks": 48,
         "local_owner_size_bytes": 632,
         "local_accepted_size_bytes": 40,
         "target_adapter_linked": false,
-        "target_network_admitted": false
+        "target_network_admitted": false,
+        "tested_commit": "1b18edb2e63f49d0a483732cb2b293bb555454f3",
+        "sdk_linux_loopback_checks": "48/48",
+        "run_id": 52717468240,
+        "job_id": 163154602067,
+        "new_regression_markers": [
+          "THERMION_SDK_WEB_PREFIX_REJECT invalid=4 fragmented=1 prior_eof_bytes=0"
+        ],
+        "raw_constructor_absent": true,
+        "preclassified_constructor_absent": true
       }
     },
     "historical_integration_through_rev360": {
