@@ -154,6 +154,18 @@ def main():
     print(worker.stderr,end="",file=sys.stderr)
     if worker.returncode or "THERMION_SDK_WEB_TASK 12/12" not in worker.stdout.splitlines():
         raise RuntimeError("actual isolated SDK worker task qualification failed")
+    async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
+                                 timeout=14,capture_output=True,text=True)
+    print(async_preview.stdout,end="")
+    print(async_preview.stderr,end="",file=sys.stderr)
+    if async_preview.returncode or "THERMION_SDK_ASYNC_PREVIEW 16/16" not in async_preview.stdout.splitlines():
+        raise RuntimeError("actual asynchronous preview qualification failed")
+    async_stop=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_owner_stop"),
+                              timeout=8,capture_output=True,text=True)
+    print(async_stop.stdout,end="")
+    print(async_stop.stderr,end="",file=sys.stderr)
+    if async_stop.returncode or "THERMION_SDK_ASYNC_OWNER_STOP 8/8" not in async_stop.stdout.splitlines():
+        raise RuntimeError("actual asynchronous owner STOP qualification failed")
     # Exact shared selected startup on SDK Linux, without a server or
     # certificate generation for this additional non-network check.
     proc=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="selected_boot"),

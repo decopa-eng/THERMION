@@ -5,6 +5,7 @@
 #include "selected_runtime.hpp"
 #include "linux_web_preview_checks.hpp"
 #include "sdk_web_worker_checks.hpp"
+#include "sdk_async_preview_checks.hpp"
 #include "../../web_tcp_worker_checks.hpp"
 #include "nvs_printer_trust.hpp"
 #include "nvs_flash.h"
@@ -197,6 +198,16 @@ extern "C" void app_main(){
     auto* ca_path=std::getenv("THM_TLS_CA");
     auto* port_text=std::getenv("THM_TLS_PORT");
     auto* mode=std::getenv("THM_TLS_CASE");
+    if(mode&&std::strcmp(mode,"async_preview")==0){
+        const auto checks=sdk_async_preview_checks(false);
+        std::printf("THERMION_SDK_ASYNC_PREVIEW %u/16\n",checks);
+        std::fflush(stdout);std::exit(checks==16?0:1);
+    }
+    if(mode&&std::strcmp(mode,"async_owner_stop")==0){
+        const auto checks=sdk_async_preview_checks(true);
+        std::printf("THERMION_SDK_ASYNC_OWNER_STOP %u/8\n",checks);
+        std::fflush(stdout);std::exit(checks==8?0:1);
+    }
     if(mode&&std::strcmp(mode,"worker_task")==0){
         const auto checks=sdk_web_worker_task_checks();
         std::printf("THERMION_SDK_WEB_TASK %u/12\n",checks);
