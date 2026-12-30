@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: finish exact Rev642 SDK async owner qualification, record results, fast-forward verified source/evidence to main, and stop at explicit owner limit after main CI.",
+    "priority": "OWNER PAUSE AFTER REV642: Rev642 verified within scoped software assignment; stop at explicit owner limit. On subsequent explicit owner resume, WF-12 / WF-15 / INT-344-B: qualify target-specific worker storage, stack and heap/task resource constraints and admission boundaries; isolated ESP32-C3 software-only compile/audit first, no physical target runtime or external admission without existing gates.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: finish exact Rev642 SDK async owner qualification, record results, fast-forward verified source/evidence to main, and stop at explicit owner limit after main CI.",
+    "next": "OWNER PAUSE AFTER REV642: Rev642 verified within scoped software assignment; stop at explicit owner limit. On subsequent explicit owner resume, WF-12 / WF-15 / INT-344-B: qualify target-specific worker storage, stack and heap/task resource constraints and admission boundaries; isolated ESP32-C3 software-only compile/audit first, no physical target runtime or external admission without existing gates.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 642,
       "candidate_receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642.json",
-      "latest_verified_revision": 641,
-      "latest_verified_commit": "f7a335f150b5b2a5f61a7cc2a723df639d0042ab",
-      "latest_verified_receipt": "spec/review/CANDIDATE-WEB-ASYNC-PREVIEW-REV641-VERIFIED.json",
+      "latest_verified_revision": 642,
+      "latest_verified_commit": "db5c9a3495d45c16fc565274012cbbd741450746",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: finish exact Rev642 SDK async owner qualification, record results, fast-forward verified source/evidence to main, and stop at explicit owner limit after main CI.",
+      "next_executable_action": "OWNER PAUSE AFTER REV642: Rev642 verified within scoped software assignment; stop at explicit owner limit. On subsequent explicit owner resume, WF-12 / WF-15 / INT-344-B: qualify target-specific worker storage, stack and heap/task resource constraints and admission boundaries; isolated ESP32-C3 software-only compile/audit first, no physical target runtime or external admission without existing gates.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5258,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 641,
-        "sdk_linux_evidence_commit": "f7a335f150b5b2a5f61a7cc2a723df639d0042ab",
+        "sdk_linux_evidence_revision": 642,
+        "sdk_linux_evidence_commit": "db5c9a3495d45c16fc565274012cbbd741450746",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-WEB-ASYNC-PREVIEW-REV641-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "db5c9a3495d45c16fc565274012cbbd741450746",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85481,19 +85481,19 @@
       },
       "candidate_input_commit": "ad08365984a57b99558b6f1ac642a5a4b0848461",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 642,
-        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642.json",
+        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 641,
-          "commit": "f7a335f150b5b2a5f61a7cc2a723df639d0042ab",
-          "receipt": "spec/review/CANDIDATE-WEB-ASYNC-PREVIEW-REV641-VERIFIED.json",
+          "revision": 642,
+          "commit": "db5c9a3495d45c16fc565274012cbbd741450746",
+          "receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642-VERIFIED.json",
           "image_bytes": 664576,
-          "image_sha256": "eb6388863a749c0bcf3318c399d5ad5d06baf62f6ea8c08d3a41cb937f2d8f08",
+          "image_sha256": "4240b0ded0e86cdc06ffe9171dfad787a7ca18b7b9c4f4254cae3d373cbc09d3",
           "elf_bytes": 14026012,
-          "elf_sha256": "c219fa38ae9be12ac9ceb62fa081a078a42e61d752cc437ab6dc7580540bae4f",
+          "elf_sha256": "720aa9ff273c8193cffb29e09c796d6b3508a08bd0b2bde6c5f6b15c127c9076",
           "first_party_units": 90,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85522,7 +85522,7 @@
           "quarantine_manifest": {
             "bytes": 16734,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "0c5b408cda2dd38f3aa9d50de45041ba0a1ea0e6ce5bda3a0cd2dff38114c3b5"
+            "sha256": "8df2e0e060793235af5d0ed87aa41702d5d436a3079e9f50e36156e415dfd327"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -86776,9 +86776,9 @@
         "async_native_checks": "32/32"
       },
       "sdk_async_preview_owner": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 642,
-        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642.json",
+        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642-VERIFIED.json",
         "scope": "ACTUAL_SDK_LINUX_ASYNC_PREVIEW_OWNER_PRIORITY_QUALIFICATION",
         "expected_native_checks_per_profile": 5258,
         "expected_sdk_loopback_checks": 80,
@@ -86797,7 +86797,18 @@
           "witness": "THERMION_SDK_ASYNC_PREVIEW_WITNESS canonical_get=1 canonical_head=1 eof=1 trailing_refused=1 owner_priority=1 revoked=1 released=1",
           "cause": "Fixture count increased by one additional pending-read assertion; runtime and runner still expected 16. All 17 checks and witness passed, but exact count guard deliberately failed. Owner STOP subprocess not reached.",
           "correction": "Correct expected count in runtime and runner to 17; no suppression or change to assertions; require new exact source CI including separate 8/8 owner STOP."
-        }
+        },
+        "commit": "db5c9a3495d45c16fc565274012cbbd741450746",
+        "native_checks_per_profile": 5258,
+        "sdk_linux_task_checks": "12/12",
+        "async_native_checks": "32/32",
+        "sdk_async_preview_checks": "17/17",
+        "sdk_async_owner_stop_checks": "8/8"
+      },
+      "owner_pause_after_rev642": {
+        "status": "STOP_AT_EXPLICIT_OWNER_LIMIT",
+        "scope": "software Rev642 only",
+        "resume_action": "WF-12 / WF-15 / INT-344-B: qualify target-specific worker storage, static resource and scheduling admission constraints, then safely gated target bridge integration; actual hardware runtime remains separately authorized."
       }
     },
     "historical_integration_through_rev360": {

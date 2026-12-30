@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Rev642 verified (2026-12-30 UTC, scoped software / same-agent technical self-review): [Verified receipt](spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-REV642-VERIFIED.json); exact source db5c9a3495d45c16fc565274012cbbd741450746 / tree 36d14df5b77e1d83bd79a5c2be2687671ac000db; 6/6 workflows, 8/8 jobs; native 5258/5258 each; SDK TLS 9/9, loopback 80/80, TCP worker 22/22, task 12/12; asynchronous native 32/32; SDK asynchronous preview 17/17 and owner STOP 8/8; isolated/selected 87/90 compiled source units; selected BIN 664576 B, static DRAM 23756 B; no target execution or physical/product/release admission. OWNER PAUSE AFTER REV642: Rev642 verified within scoped software assignment; stop at explicit owner limit. On subsequent explicit owner resume, WF-12 / WF-15 / INT-344-B: qualify target-specific worker storage, stack and heap/task resource constraints and admission boundaries; isolated ESP32-C3 software-only compile/audit first, no physical target runtime or external admission without existing gates.
+
+
 Rev642 exact CI corrective candidate: source ccc987a22d444cf263ac60954368a5c41891cd87 SDK Linux job 163549281438 failed the exact denominator (all 17 behavioral checks passed; 16 expected). Record and correct count to 17, retain every assertion and require exact rerun plus separate owner STOP 8/8. No promotion of failed source.
 
 
