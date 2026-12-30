@@ -208,7 +208,7 @@ extern "C" void app_main(){
         });
         if(boot!=SelectedBootStatus::ready)fail("selected loopback SDK boot");
         unsigned checks=linux_web_preview_checks(root);
-        if(checks!=51)fail("selected low-level loopback web preview");
+        if(checks!=54)fail("selected low-level loopback web preview");
         // Actual notification owner and web service share a serialized SDK
         // Linux turn. No new task, external socket or target runtime path.
         const auto owner_case=[&](SelectedRuntimeRoot& selected,LinuxPreviewOwnerSignal terminal,
@@ -263,11 +263,11 @@ extern "C" void app_main(){
         checks+=owner_case(owner_stop_root,LinuxPreviewOwnerSignal::stop,true);
         checks+=owner_case(owner_loss_root,LinuxPreviewOwnerSignal::input_loss,false);
         checks+=owner_case(owner_invalid_root,LinuxPreviewOwnerSignal::invalid,false);
-        if(checks!=66){
-            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/66 FAIL\n",checks);
+        if(checks!=69){
+            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/69 FAIL\n",checks);
             fail("selected loopback web owner integration");
         }
-        std::puts("THERMION_SDK_WEB_LOOPBACK 66/66 PASS");
+        std::puts("THERMION_SDK_WEB_LOOPBACK 69/69 PASS");
         std::fflush(stdout);std::exit(0);
     }
     // No CA, socket, NVS or radio initialization for this profile test.

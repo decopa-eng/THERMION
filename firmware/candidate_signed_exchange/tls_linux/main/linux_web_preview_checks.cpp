@@ -465,6 +465,26 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
            wire.size||!wire.eof||response.acknowledged())return refused(passed,__LINE__);
         ++passed;
     }
+    // A syntactically complete but unservable negotiation cannot become
+    // valid by appending bytes. Refuse promptly with the peer write-open.
+    for(std::string_view encoding:std::array<std::string_view,3>{"br","gzip;q=0","gzip;q=1.1"}){
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
+        const auto wire=std::string("GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: ")+
+            std::string(encoding)+"\r\n\r\n";
+        if(!response.ready()||!write_request(pair.peer,wire))return refused(passed,__LINE__);
+        for(unsigned n=0;n<64&&response.ready();++n){
+            const auto step=response.step(scope);
+            if(step==WebStep::blocked&&!wait_us(1000))return refused(passed,__LINE__);
+        }
+        const auto& result=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::faulted||
+           result.size||!result.eof||response.acknowledged())return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_NEGOTIATION_REFUSE %.*s no_eof=1 released=1 bytes=0\n",
+            static_cast<int>(encoding.size()),encoding.data());
+        ++passed;
+    }
     // A one-byte-at-a-time valid canonical request, including CR/LF
     // boundaries, remains viable and cannot emit a response before EOF.
     {
@@ -814,7 +834,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     }
     const auto intake=intake_checks(root,get,header,authority);
     passed+=intake;
-    if(intake!=26)return refused(passed,__LINE__);
+    if(intake!=29)return refused(passed,__LINE__);
     const auto services=service_checks(root,authority,header);
     passed+=services;
     if(services!=9)return refused(passed,__LINE__);

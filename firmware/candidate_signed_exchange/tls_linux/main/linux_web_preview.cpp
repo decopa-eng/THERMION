@@ -227,8 +227,16 @@ WebStep LinuxWebPreview::receive() noexcept {
     }
     if(got>0){
         request_size_+=static_cast<std::size_t>(got);
-        if(request_size_<=request_limit&&request_prefix_valid({request_.data(),request_size_}))
-            return WebStep::progressed;
+        if(request_size_<=request_limit){
+            const std::string_view wire{request_.data(),request_size_};
+            if(request_prefix_valid(wire)){
+                // A completed rejected negotiation cannot become viable
+                // with another byte. Still require EOF for a valid plan.
+                if(!wire.ends_with("\r\n\r\n"))return WebStep::progressed;
+                const auto plan=request_plan(wire);
+                if(plan&&plan->status()==200)return WebStep::progressed;
+            }
+        }
         retire(WebLifecycleEnd::faulted);return WebStep::terminal;
     }
     const auto plan=request_plan({request_.data(),request_size_});
