@@ -145,24 +145,32 @@ namespace {
 // cannot become valid at EOF, so release it immediately. A complete valid
 // prefix is NOT permission to bind a response: EOF and exact plan still
 // remain mandatory. One scan over at most request_limit bytes per read.
-bool request_prefix_valid(std::string_view wire) noexcept {
+bool request_prefix_valid(std::string_view wire,std::size_t remaining) noexcept {
     constexpr std::string_view get="GET / HTTP/1.1\r\nHost: thermion.local\r\n";
     constexpr std::string_view head="HEAD / HTTP/1.1\r\nHost: thermion.local\r\n";
-    if(get.starts_with(wire)||head.starts_with(wire))return true;
+    constexpr std::string_view empty="\r\n";
+    constexpr std::string_view encoding="Accept-Encoding: ";
+    constexpr std::string_view suffix="\r\n\r\n";
+    // A prefix needs room for at least the remaining fixed syntax. This
+    // is a lower bound, not authority to respond or a negotiation result.
+    if(get.starts_with(wire))return remaining>=get.size()-wire.size()+empty.size();
+    if(head.starts_with(wire))return remaining>=head.size()-wire.size()+empty.size();
     if(wire.starts_with(get))wire.remove_prefix(get.size());
     else if(wire.starts_with(head))wire.remove_prefix(head.size());
     else return false;
-    constexpr std::string_view empty="\r\n";
-    constexpr std::string_view encoding="Accept-Encoding: ";
-    if(empty.starts_with(wire)||encoding.starts_with(wire))return true;
+    if(empty.starts_with(wire))return remaining>=empty.size()-wire.size();
+    if(encoding.starts_with(wire))return remaining>=encoding.size()-wire.size()+suffix.size();
     if(!wire.starts_with(encoding))return false;
     wire.remove_prefix(encoding.size());
     for(std::size_t n=0;n<wire.size();++n){
         const auto ch=static_cast<unsigned char>(wire[n]);
-        if(ch=='\r')return std::string_view("\r\n\r\n").starts_with(wire.substr(n));
+        if(ch=='\r'){
+            const auto tail=wire.substr(n);
+            return suffix.starts_with(tail)&&remaining>=suffix.size()-tail.size();
+        }
         if(ch<0x20||ch>0x7e)return false;
     }
-    return true;
+    return remaining>=suffix.size();
 }
 // Strict qualification profile, not a general HTTP parser. The entire
 // EOF-framed envelope must match; no extra headers, body or pipelining.
@@ -229,18 +237,13 @@ WebStep LinuxWebPreview::receive() noexcept {
         request_size_+=static_cast<std::size_t>(got);
         if(request_size_<=request_limit){
             const std::string_view wire{request_.data(),request_size_};
-            if(request_prefix_valid(wire)){
+            if(request_prefix_valid(wire,request_limit-request_size_)){
                 // A completed rejected negotiation cannot become viable
-                // with another byte. Still require EOF for a valid plan.
-                if(!wire.ends_with("\r\n\r\n")){
-                    // No legal completion can fit once all request bytes
-                    // are consumed. A complete exact-limit header may
-                    // still wait for EOF and the one-byte overflow probe.
-                    if(request_size_<request_limit)return WebStep::progressed;
-                }else{
-                    const auto plan=request_plan(wire);
-                    if(plan&&plan->status()==200)return WebStep::progressed;
-                }
+                // with another byte. Still require EOF for a valid plan,
+                // including an exact-limit request and its overflow probe.
+                if(!wire.ends_with("\r\n\r\n"))return WebStep::progressed;
+                const auto plan=request_plan(wire);
+                if(plan&&plan->status()==200)return WebStep::progressed;
             }
         }
         retire(WebLifecycleEnd::faulted);return WebStep::terminal;

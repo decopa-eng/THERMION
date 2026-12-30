@@ -515,6 +515,41 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         std::fprintf(stderr,"THERMION_SDK_WEB_EXACT_CAPACITY complete=%u released=1 exact=1\n",complete?1U:0U);
         ++passed;
     }
+    // An incomplete suffix can already be impossible below exact
+    // capacity. Exercise CR/LF fragments and the immediately adjacent
+    // exact-fit boundary with real write-open peers.
+    for(std::size_t missing:{2U,3U,4U})for(bool fits:{false,true}){
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
+        std::string wire="HEAD / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip";
+        const std::size_t total=fits?256U:257U;
+        wire.append(total-wire.size()-4U,' ');wire.append("\r\n\r\n");
+        const auto prefix=std::string_view(wire).substr(0,total-missing);
+        if(!response.ready()||!write_request(pair.peer,prefix))return refused(passed,__LINE__);
+        if(fits){
+            if(!progressed(response,scope)||!response.intake_pending()||!no_bytes(pair.peer)||
+               !write_request(pair.peer,std::string_view(wire).substr(total-missing))||
+               !progressed(response,scope)||!response.intake_pending()||!no_bytes(pair.peer)||
+               ::shutdown(pair.peer,SHUT_WR)!=0)return refused(passed,__LINE__);
+            finish_request(response,scope);
+        }else{
+            for(unsigned n=0;n<64&&response.ready();++n){
+                const auto step=response.step(scope);
+                if(step==WebStep::blocked&&!wait_us(1000))return refused(passed,__LINE__);
+            }
+            // No EOF was provided and the bound has not elapsed; a
+            // terminal refusal here must follow the prefix decision.
+            if(response.ready())return refused(passed,__LINE__);
+        }
+        const auto& result=read_wire(pair.peer);
+        if(!terminal_clean(response)||response.end()!=(fits?WebLifecycleEnd::complete:WebLifecycleEnd::faulted)||
+           !result.eof||result.text()!=(fits?std::string_view(header):std::string_view{})||
+           response.acknowledged())return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_SUFFIX_CAPACITY missing=%zu fits=%u released=1 exact=1\n",
+            missing,fits?1U:0U);
+        ++passed;
+    }
     // A one-byte-at-a-time valid canonical request, including CR/LF
     // boundaries, remains viable and cannot emit a response before EOF.
     {
@@ -891,7 +926,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     }
     const auto intake=intake_checks(root,get,header,authority);
     passed+=intake;
-    if(intake!=31)return refused(passed,__LINE__);
+    if(intake!=37)return refused(passed,__LINE__);
     const auto services=service_checks(root,authority,header);
     passed+=services;
     if(services!=10)return refused(passed,__LINE__);
