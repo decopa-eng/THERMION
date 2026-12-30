@@ -1,3 +1,4 @@
+#include "fixture_abort.hpp"
 #include "native_socket_boundary.hpp"
 #include <cerrno>
 #include <chrono>
@@ -22,7 +23,7 @@ void complete(SocketBoundaryProbe& p,int fd,std::ptrdiff_t result,int error) noe
 }
 }
 SocketBoundaryScope::SocketBoundaryScope(SocketBoundaryProbe& probe) noexcept {
-    if(active)std::abort();
+    if(active)::thm::qualification::test_diagnostic::abort_at();
     active=&probe;
 }
 SocketBoundaryScope::~SocketBoundaryScope(){active=nullptr;}

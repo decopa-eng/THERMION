@@ -1,3 +1,4 @@
+#include "fixture_abort.hpp"
 #include "signed_http_exchange.hpp"
 #include "owned_loopback_exchange.hpp"
 #include "loopback_listener.hpp"
@@ -186,15 +187,15 @@ esp_err_t nvs_open_from_partition(char const* partition,char const* name,nvs_ope
 void nvs_close(nvs_handle_t handle){
     if(handle==10||handle==11){
         auto& x=*printer_trust_nvs_test_store;
-        if(x.live!=handle)std::abort();
+        if(x.live!=handle)::thm::qualification::test_diagnostic::abort_at();
         x.live=0;x.pending.reset();++x.closes;return;
     }
-    if(handle==9){auto& x=*sealed_wifi_nvs_test_store;if(!x.live)std::abort();
+    if(handle==9){auto& x=*sealed_wifi_nvs_test_store;if(!x.live)::thm::qualification::test_diagnostic::abort_at();
         if(x.writable&&x.close_drift&&x.commits)x.record.back()^=1;
         x.live=x.writable=false;x.pending.reset();++x.closes;return;}
     if(manifest_nvs_test_store){
         auto& x=*manifest_nvs_test_store;
-        if(!handle||handle!=x.live)std::abort();
+        if(!handle||handle!=x.live)::thm::qualification::test_diagnostic::abort_at();
         if(handle==8&&x.manifest_close_drift&&x.b)(*x.b)[0]^=1;
         if(handle==8&&x.manifest_prior_drift&&x.a)(*x.a)[0]^=1;
         if(handle==8&&x.journal_close_drift&&x.journal_record&&x.commits)(*x.journal_record)[0]^=1;
@@ -204,17 +205,17 @@ void nvs_close(nvs_handle_t handle){
     if(wifi_nvs_test_store){
         auto& x=*wifi_nvs_test_store;
         if(handle==5&&x.nested_ro){x.nested_ro=false;++x.closes;return;}
-        if(!handle||handle!=x.live||x.nested_ro)std::abort();
+        if(!handle||handle!=x.live||x.nested_ro)::thm::qualification::test_diagnostic::abort_at();
         if(handle==6&&x.close_drift&&x.commits)x.saved[19]^=1;
         ++x.closes;x.live=0;x.staged=false;return;
     }
     if(local_nvs_test_store){
         auto& x=*local_nvs_test_store;
-        if(!handle||handle!=x.live)std::abort();
+        if(!handle||handle!=x.live)::thm::qualification::test_diagnostic::abort_at();
         ++x.closes;x.live=0;x.pending_size=0;return;
     }
     auto& x=*nvs_test_store;
-    if(!handle||handle!=x.live)std::abort();
+    if(!handle||handle!=x.live)::thm::qualification::test_diagnostic::abort_at();
     ++x.closes;x.live=0;x.pending.reset();
 }
 esp_err_t nvs_get_blob(nvs_handle_t handle,char const* key_name,void* out,std::size_t* size){
@@ -394,14 +395,14 @@ SignedApiProof sign(ApiRequest r,std::uint64_t generation=1,AuthEpoch e=epoch){
     std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,seed.data(),seed.size()),EVP_PKEY_free);
     std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
     std::size_t size=p.signature.size();
-    if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||EVP_DigestSign(ctx.get(),p.signature.data(),&size,bytes.data(),bytes.size())!=1||size!=p.signature.size())std::abort();
+    if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||EVP_DigestSign(ctx.get(),p.signature.data(),&size,bytes.data(),bytes.size())!=1||size!=p.signature.size())::thm::qualification::test_diagnostic::abort_at();
     return p;
 }
 
 using P=SignedSocketProgress;
 struct Pair {
     int fd[2]{-1,-1};
-    Pair(){if(socketpair(AF_UNIX,SOCK_STREAM,0,fd))std::abort();}
+    Pair(){if(socketpair(AF_UNIX,SOCK_STREAM,0,fd))::thm::qualification::test_diagnostic::abort_at();}
     ~Pair(){for(auto f:fd)if(f>=0)close(f);}
     Pair(Pair const&)=delete;Pair& operator=(Pair const&)=delete;
     bool send_bytes(std::string_view bytes){
@@ -410,7 +411,7 @@ struct Pair {
     }
 };
 std::string frame(SignedApiProof const& proof){
-    auto body=encode_web_ui_proof(proof);if(!body)std::abort();
+    auto body=encode_web_ui_proof(proof);if(!body)::thm::qualification::test_diagnostic::abort_at();
     std::string s="POST /v2/api HTTP/1.1\r\nHost: thermion.local\r\nContent-Type: application/octet-stream\r\nContent-Length: 122\r\n\r\n";
     s.append(reinterpret_cast<char const*>(body->bytes.data()),body->size);return s;
 }
@@ -541,9 +542,9 @@ struct TcpPair {
         socklen_t len=sizeof(addr);
         if(listener<0||client<0||bind(listener,reinterpret_cast<sockaddr*>(&addr),len)||
            listen(listener,1)||getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len)||
-           connect(client,reinterpret_cast<sockaddr*>(&addr),len))std::abort();
-        server=accept(listener,nullptr,nullptr);close(listener);if(server<0)std::abort();
-        timeval timeout{1,0};if(setsockopt(client,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout)))std::abort();
+           connect(client,reinterpret_cast<sockaddr*>(&addr),len))::thm::qualification::test_diagnostic::abort_at();
+        server=accept(listener,nullptr,nullptr);close(listener);if(server<0)::thm::qualification::test_diagnostic::abort_at();
+        timeval timeout{1,0};if(setsockopt(client,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout)))::thm::qualification::test_diagnostic::abort_at();
     }
     ~TcpPair(){if(client>=0)close(client);if(server>=0)close(server);}
     OwnedStream release(){int fd=server;server=-1;return OwnedStream(fd);}
@@ -568,7 +569,7 @@ void owned_lifetime(){
     OwnedLoopbackExchange owner(wifi.port(),store.port(),status.port(),modes,5);
     {Pair p;int fd=p.fd[0];p.fd[0]=-1;OwnedStream incoming(fd);
      check(!owner.begin(std::move(incoming),t,5,0)&&!incoming.valid()&&closed_fd(fd),"non IPv4 rejected and closed");}
-    {int fd=socket(AF_INET,SOCK_DGRAM,0);if(fd<0)std::abort();OwnedStream incoming(fd);
+    {int fd=socket(AF_INET,SOCK_DGRAM,0);if(fd<0)::thm::qualification::test_diagnostic::abort_at();OwnedStream incoming(fd);
      check(!owner.begin(std::move(incoming),t,5,0)&&closed_fd(fd),"datagram closed");}
     {TcpPair p;auto fd=p.server;auto incoming=p.release();
      check(owner.begin(std::move(incoming),t,5,0)&&!incoming.valid(),"transfer");
@@ -611,7 +612,7 @@ struct LocalClient {
         sockaddr_in address{};address.sin_family=AF_INET;address.sin_port=htons(port);address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
         timeval timeout{1,0};
         if(fd<0||setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout))||
-           connect(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address)))std::abort();
+           connect(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address)))::thm::qualification::test_diagnostic::abort_at();
     }
     ~LocalClient(){if(fd>=0)close(fd);}
     LocalClient(LocalClient const&)=delete;LocalClient& operator=(LocalClient const&)=delete;
@@ -791,7 +792,7 @@ void signed_reply_tests(){
         std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
         AuthSignature sig{};std::size_t size=sig.size();
         if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
-           EVP_DigestSign(ctx.get(),sig.data(),&size,message.data(),message.size())!=1||size!=sig.size())std::abort();
+           EVP_DigestSign(ctx.get(),sig.data(),&size,message.data(),message.size())!=1||size!=sig.size())::thm::qualification::test_diagnostic::abort_at();
         return sig;
     };
     // Independently assemble the protocol transcript in the test, not via production encoder.
@@ -847,13 +848,13 @@ void signed_reply_tests(){
           reject(server_key,request,nonce,forged,sig),"syntactic response is not authentic");
     // Even a valid server signature cannot admit a malformed response.
     auto malformed=wire+"x";auto bad_transcript=encode_reply_transcript(server_key,request,nonce,bytes(malformed));
-    if(!bad_transcript)std::abort();
+    if(!bad_transcript)::thm::qualification::test_diagnostic::abort_at();
     auto bad_sig=signer(std::span(bad_transcript->bytes).first(bad_transcript->size));
     check(reject(server_key,request,nonce,malformed,bad_sig),"signed malformed response denied");
     auto stop_request=sign({{L::http,{1,1},1,2},ApiOperation::stop,3,5});
     std::string stop(header);stop+="2\r\n\r\n";stop.push_back(2);stop.push_back(2);
     auto stop_message=encode_reply_transcript(server_key,stop_request,nonce,bytes(stop));
-    if(!stop_message)std::abort();
+    if(!stop_message)::thm::qualification::test_diagnostic::abort_at();
     auto stop_signature=signer(std::span(stop_message->bytes).first(stop_message->size));
     {SignedReplyVerifier verifier(server_key,stop_request,nonce,20,10);
      auto reply=verifier.finish(bytes(stop),stop_signature,true,11);
@@ -922,7 +923,7 @@ void signed_server_tests(){
         auto claim=verifier.finish(bytes,response->signature,true,11);
         check(claim&&claim->claim().claim==ClaimedReply::status&&claim->claim().intent==3,"client verifies actual server output");
         auto transcript=encode_reply_transcript(server_pin,proof,nonce,bytes);
-        if(!transcript)std::abort();
+        if(!transcript)::thm::qualification::test_diagnostic::abort_at();
         std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519,nullptr,server_pin.data(),server_pin.size()),EVP_PKEY_free);
         std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
         check(k&&ctx&&EVP_DigestVerifyInit(ctx.get(),nullptr,nullptr,nullptr,k.get())==1&&
@@ -1059,12 +1060,12 @@ void challenge_wire_tests(){
         std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
         std::size_t size=r.binding.size();
         if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
-           EVP_DigestSign(ctx.get(),r.binding.data(),&size,reinterpret_cast<unsigned char const*>(message.data()),message.size())!=1||size!=r.binding.size())std::abort();
-        auto wire=encode_challenge_request(r);if(!wire)std::abort();return *wire;
+           EVP_DigestSign(ctx.get(),r.binding.data(),&size,reinterpret_cast<unsigned char const*>(message.data()),message.size())!=1||size!=r.binding.size())::thm::qualification::test_diagnostic::abort_at();
+        auto wire=encode_challenge_request(r);if(!wire)::thm::qualification::test_diagnostic::abort_at();return *wire;
     };
     auto proof=sign({t,ApiOperation::status,0,5});auto request=make(proof,pin);
     {
-        auto body=encode_web_ui_proof(proof);if(!body)std::abort();
+        auto body=encode_web_ui_proof(proof);if(!body)::thm::qualification::test_diagnostic::abort_at();
         std::array<std::uint8_t,api_wire_body_size> direct{};
         check(write_web_ui_proof(direct,proof)&&std::equal(direct.begin(),direct.end(),body->bytes.begin())&&
               std::equal(direct.begin(),direct.end(),request.begin()+1),"direct signed body byte parity");
@@ -1215,7 +1216,7 @@ void client_lifecycle(){
         for(unsigned attempt=0;attempt<2;++attempt){
             snapshot_token.operation=1+attempt;
             auto wire=snapshot_client.begin({snapshot_token,ApiOperation::status,0,5},110,100+attempt);
-            if(!wire)std::abort();
+            if(!wire)::thm::qualification::test_diagnostic::abort_at();
             auto original=*wire;
             auto corrupted=original;corrupted.back()^=1;
             // First valid->invalid, then invalid->valid, with an independently
@@ -1231,7 +1232,7 @@ void client_lifecycle(){
                 response=snapshot_server.handle_wire(snapshot_token,original,true,0);
                 check(response.has_value(),"failed challenge binding never dispatches or consumes signer operation");
             }
-            if(!response)std::abort();
+            if(!response)::thm::qualification::test_diagnostic::abort_at();
             auto valid_reply=*response;
             auto bad_reply=valid_reply;bad_reply.bytes[bad_reply.size-1]^=1;
             *response=attempt?bad_reply:valid_reply;
@@ -1248,19 +1249,19 @@ void client_lifecycle(){
     auto first=client.begin(req(),110,100);
     check(first&&entropy.calls==1&&entropy.nested_denied,"first reservation and reentry");
     check(!client.begin(req(),110,100)&&entropy.calls==1,"one outstanding");
-    if(!first)std::abort();
+    if(!first)::thm::qualification::test_diagnostic::abort_at();
     auto first_decoded=decode_challenge_request(t,*first,true);
     check(first_decoded&&first_decoded->proof.signature==sign(req()).signature,"request independent OpenSSL signature");
     auto reply=server.handle_wire(t,*first,true,0);
     check(reply.has_value(),"actual server accepts client envelope");
-    if(!reply)std::abort();
+    if(!reply)::thm::qualification::test_diagnostic::abort_at();
     auto bytes=std::span(reply->bytes).first(reply->size);
     auto claim=client.finish(bytes,true,101);
     check(claim&&claim->claim().claim==ClaimedReply::status,"actual end-to-end signed status");
     check(!client.finish(bytes,true,101)&&!client.begin(req(),110,101),"consumed operation");
     ++t.operation;
     auto second=client.begin(req(),110,101);
-    if(!second)std::abort();
+    if(!second)::thm::qualification::test_diagnostic::abort_at();
     auto second_decoded=decode_challenge_request(t,*second,true);
     check(first_decoded&&second_decoded&&first_decoded->challenge!=second_decoded->challenge&&second_decoded->challenge.back()==2,"operation counter and entropy bound");
     check(!client.finish(bytes,true,102)&&!client.begin(req(),110,102),"previous signed reply denied and reservation burned");
@@ -1348,8 +1349,8 @@ void challenge_client_cutoff_tests(){
     constexpr NetworkIdentity id{1,1};constexpr SessionToken token{L::http,id,1,1};
     for(bool late:{false,true}){
         auto now=platform_monotonic_tick();auto deadline=platform_deadline(now,500000);
-        auto expiry=platform_deadline(now,5000000); if(!now||!deadline||!expiry)std::abort();
-        ApiCredentialOwner store;if(!store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true))std::abort();
+        auto expiry=platform_deadline(now,5000000); if(!now||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
+        ApiCredentialOwner store;if(!store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true))::thm::qualification::test_diagnostic::abort_at();
         struct Lease{NetworkTick deadline;bool late;unsigned reads{};bool elapsed{};} lease{*deadline,late};
         EntropyAuthorityPort authority{&lease,[](void const* p) noexcept -> std::uint64_t{
             auto& x=*const_cast<Lease*>(static_cast<Lease const*>(p));++x.reads;
@@ -1360,10 +1361,10 @@ void challenge_client_cutoff_tests(){
         PlatformEntropy entropy(authority);
         ChallengeClient client(store.port(),pin,seed,entropy.port());ChallengeTcp tcp(client,ChallengeClock::platform);
         TcpPair pair;int fd=pair.client;pair.client=-1;now=platform_monotonic_tick();
-        if(!now||*now>=*deadline)std::abort();
+        if(!now||*now>=*deadline)::thm::qualification::test_diagnostic::abort_at();
         bool accepted=tcp.begin_client(OwnedStream(fd),{token,ApiOperation::status,0,*deadline},*deadline,now);
         std::array<std::uint8_t,260> bytes{};std::size_t used=0;bool eof=false;
-        timeval timeout{1,0};if(setsockopt(pair.server,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout)))std::abort();
+        timeval timeout{1,0};if(setsockopt(pair.server,SOL_SOCKET,SO_RCVTIMEO,&timeout,sizeof(timeout)))::thm::qualification::test_diagnostic::abort_at();
         while(used<bytes.size()){const auto k=recv(pair.server,bytes.data()+used,bytes.size()-used,0);
             if(k<=0){eof=k==0;break;}used+=static_cast<std::size_t>(k);}
         check(lease.reads==2&&lease.elapsed==late,"actual platform entropy lease remained current across read");
@@ -1386,12 +1387,12 @@ void challenge_client_reply_cutoff_tests(){
         const auto start=platform_monotonic_tick();
         const auto deadline=platform_deadline(start,1000000);
         const auto expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
-           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         struct Probe {CredentialPort source;NetworkTick deadline;unsigned delay_read,reads{};
             bool armed{},fired{},expired{},valid{};} probe{store.port(),*deadline,phase};
         CredentialPort delayed{&probe,[](void const* opaque) noexcept -> std::optional<ApiCredential>{
@@ -1417,7 +1418,7 @@ void challenge_client_reply_cutoff_tests(){
         auto now=platform_monotonic_tick();
         if(!now||*now>=*deadline||!peer.begin_server(pair.release(),t,*deadline,now)||
            !tcp.begin_client(OwnedStream(cf),{t,ApiOperation::status,0,*deadline},*deadline,now))
-            std::abort();
+            ::thm::qualification::test_diagnostic::abort_at();
         ChallengeTcpResult sent{T::pending,{}};
         for(unsigned n=0;n<200&&sent.progress==T::pending;++n){
             sent=peer.step(platform_monotonic_tick());
@@ -1458,12 +1459,12 @@ void challenge_server_handoff_cutoff_tests(){
         const auto start=platform_monotonic_tick();
         const auto deadline=platform_deadline(start,1000000);
         const auto expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
-           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         struct Gate {CredentialPort source;NetworkTick deadline;bool armed{},late,fired{},expired{},valid{};}
             gate{store.port(),*deadline,false,late};
         CredentialPort delayed{&gate,[](void const* opaque) noexcept -> std::optional<ApiCredential>{
@@ -1489,9 +1490,9 @@ void challenge_server_handoff_cutoff_tests(){
         ChallengeTcp tcp(server,ChallengeClock::platform);
         TcpPair pair;const int sf=pair.server;
         auto now=platform_monotonic_tick();
-        if(!now||*now>=*deadline)std::abort();
+        if(!now||*now>=*deadline)::thm::qualification::test_diagnostic::abort_at();
         auto request=client.begin({t,ApiOperation::status,0,*deadline},*deadline,now);
-        if(!request)std::abort();
+        if(!request)::thm::qualification::test_diagnostic::abort_at();
         gate.armed=true;
         auto incoming=pair.release();
         const bool accepted=tcp.begin_server(std::move(incoming),t,*deadline,now);
@@ -1505,7 +1506,7 @@ void challenge_server_handoff_cutoff_tests(){
             done=pair.eof()&&tcp.step(platform_monotonic_tick()).progress==T::refused;
         }else{
             if(!pair.send_request({reinterpret_cast<char const*>(request->data()),request->size()})||
-               shutdown(pair.client,SHUT_WR)!=0)std::abort();
+               shutdown(pair.client,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
             ChallengeTcpResult result{T::pending,{}};
             for(unsigned n=0;n<200&&result.progress==T::pending;++n){
                 result=tcp.step(platform_monotonic_tick());
@@ -1535,12 +1536,12 @@ void challenge_server_cutoff_tests(){
         const auto start=platform_monotonic_tick();
         const auto deadline=platform_deadline(start,500000);
         const auto expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
-           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         struct Probe {ApiStatusPort source;NetworkTick deadline;bool late,seen{},valid{},expired{};} probe{status.port(),*deadline,late};
         ApiStatusPort delayed{&probe,[](void* p,std::optional<NetworkTick> now) noexcept {
             auto& x=*static_cast<Probe*>(p);x.seen=true;
@@ -1560,10 +1561,10 @@ void challenge_server_cutoff_tests(){
         ChallengeTcp tcp(server,ChallengeClock::platform);
         TcpPair pair;
         const auto now=platform_monotonic_tick();
-        if(!now||*now>=*deadline||!tcp.begin_server(pair.release(),t,*deadline,now))std::abort();
+        if(!now||*now>=*deadline||!tcp.begin_server(pair.release(),t,*deadline,now))::thm::qualification::test_diagnostic::abort_at();
         auto request=client.begin({t,ApiOperation::status,0,*deadline},*deadline,now);
         if(!request||!pair.send_request({reinterpret_cast<char const*>(request->data()),request->size()})||
-           shutdown(pair.client,SHUT_WR)!=0)std::abort();
+           shutdown(pair.client,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
         auto result=ChallengeTcpResult{T::pending,{}};
         for(unsigned i=0;i<200&&result.progress==T::pending;++i){
             result=tcp.step(platform_monotonic_tick());
@@ -1645,7 +1646,7 @@ void challenge_tcp_tests(){
     check(status.capture(ev)&&modes.view().stop_asserted(),"refresh stopped snapshot");
     ++t.operation;
     {TcpPair p;auto frame=client.begin(req(),110,101);
-     if(!frame)std::abort();
+     if(!frame)::thm::qualification::test_diagnostic::abort_at();
      check(s.begin_server(p.release(),t,5,0),"fragmented begin");
      std::string_view data(reinterpret_cast<char const*>(frame->data()),frame->size());
      check(p.send_request(data.substr(0,17)),"fragment one");
@@ -1703,13 +1704,13 @@ void challenge_client_connect_cutoff_tests(){
         const auto start=platform_monotonic_tick();
         const auto deadline=platform_deadline(start,1000000);
         const auto expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
            !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))
-            std::abort();
+            ::thm::qualification::test_diagnostic::abort_at();
         struct Gate {CredentialPort source;NetworkTick deadline;bool late,armed{},fired{},expired{},valid{};
             unsigned entropy_reads{};} gate{store.port(),*deadline,late};
         CredentialPort delayed{&gate,[](void const* opaque) noexcept -> std::optional<ApiCredential>{
@@ -1734,7 +1735,7 @@ void challenge_client_connect_cutoff_tests(){
                                    ChallengeClock::platform);
         LocalClientExchange exchange(client,ChallengeClock::platform);
         auto now=platform_monotonic_tick();
-        if(!now||*now>=*deadline||!listener.open(*expiry,now)||!listener.port())std::abort();
+        if(!now||*now>=*deadline||!listener.open(*expiry,now)||!listener.port())::thm::qualification::test_diagnostic::abort_at();
         const auto request=ApiRequest{t,ApiOperation::status,0,*deadline};
         gate.armed=true;
         const bool started=exchange.begin(listener.port(),request,*deadline,platform_monotonic_tick());
@@ -1795,24 +1796,24 @@ void challenge_transport_pending_cutoff_tests(){
     for(bool data:{false,true})for(bool late:{false,true}){
         const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
             expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
-           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         struct Counter{ApiModeStatusOwner& status;unsigned calls{};} counted{status};
         ApiStatusPort status_port{&counted,[](void* p,std::optional<NetworkTick> now) noexcept{
             auto& x=*static_cast<Counter*>(p);++x.calls;return x.status.port().current(now);
         }};
         SignedReplyServer server(wifi.port(),store.port(),status_port,modes,5000000,server_seed);
         ChallengeTcp tcp(server,ChallengeClock::platform);TcpPair pair;const int fd=pair.server;
-        if(!tcp.begin_server(pair.release(),token,*deadline,platform_monotonic_tick()))std::abort();
-        if(data&&!pair.send_request("G"))std::abort(); // actual positive non-EOF receipt
+        if(!tcp.begin_server(pair.release(),token,*deadline,platform_monotonic_tick()))::thm::qualification::test_diagnostic::abort_at();
+        if(data&&!pair.send_request("G"))::thm::qualification::test_diagnostic::abort_at(); // actual positive non-EOF receipt
         SocketBoundaryProbe probe{SocketBoundary::receive,fd,*deadline,late};
         ChallengeTcpResult result;
         const auto entry=platform_monotonic_tick();
-        if(!entry||*entry>=*deadline)std::abort();
+        if(!entry||*entry>=*deadline)::thm::qualification::test_diagnostic::abort_at();
         {SocketBoundaryScope scope(probe);result=tcp.step(entry);}
         const bool actual=data?probe.result==1:probe.result<0&&(probe.error==EAGAIN||probe.error==EWOULDBLOCK);
         const bool released=closed_fd(fd);
@@ -1834,26 +1835,26 @@ void challenge_transport_pending_cutoff_tests(){
         sockaddr_in address{};address.sin_family=AF_INET;address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
         socklen_t length=sizeof(address);
         if(lfd<0||bind(lfd,reinterpret_cast<sockaddr*>(&address),length)||
-           listen(lfd,0)||getsockname(lfd,reinterpret_cast<sockaddr*>(&address),&length))std::abort();
+           listen(lfd,0)||getsockname(lfd,reinterpret_cast<sockaddr*>(&address),&length))::thm::qualification::test_diagnostic::abort_at();
         const int blocker_fd=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);OwnedStream blocker(blocker_fd);
-        if(blocker_fd<0||connect(blocker_fd,reinterpret_cast<sockaddr*>(&address),length))std::abort();
+        if(blocker_fd<0||connect(blocker_fd,reinterpret_cast<sockaddr*>(&address),length))::thm::qualification::test_diagnostic::abort_at();
         const auto start=platform_monotonic_tick(),shorter=platform_deadline(start,1000000),
             longer=platform_deadline(start,2000000),expiry=platform_deadline(start,5000000);
-        if(!start||!shorter||!longer||!expiry)std::abort();
+        if(!start||!shorter||!longer||!expiry)::thm::qualification::test_diagnostic::abort_at();
         const auto connector_deadline=connector_first?*shorter:*longer;
         const auto operation_deadline=connector_first?*longer:*shorter;
         ApiCredentialOwner store;
-        if(!store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true))std::abort();
+        if(!store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true))::thm::qualification::test_diagnostic::abort_at();
         unsigned entropy_reads{};
         ChallengeEntropyPort entropy{&entropy_reads,[](void* p,ChallengeEntropy& out) noexcept{
             ++*static_cast<unsigned*>(p);out.fill(0x31);return true;
         }};
         ChallengeClient client(store.port(),pin,seed,entropy);ChallengeTcp tcp(client,ChallengeClock::platform);
         LoopbackConnector connector;
-        if(!connector.begin(ntohs(address.sin_port),connector_deadline,platform_monotonic_tick()))std::abort();
+        if(!connector.begin(ntohs(address.sin_port),connector_deadline,platform_monotonic_tick()))::thm::qualification::test_diagnostic::abort_at();
         SocketBoundaryProbe probe{SocketBoundary::connect_poll,-1,*shorter,late};
         const auto entry=platform_monotonic_tick();
-        if(!entry||*entry>=*shorter)std::abort();
+        if(!entry||*entry>=*shorter)::thm::qualification::test_diagnostic::abort_at();
         C result;
         {SocketBoundaryScope scope(probe);result=tcp.start_connected_client(connector,
             {token,ApiOperation::status,0,operation_deadline},operation_deadline,entry);}
@@ -1895,9 +1896,9 @@ void challenge_transport_send_cutoff_tests(){
     for(bool half_close:{false,true})for(bool late:{false,true}){
         const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
             expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         ApiCredentialOwner store;
-        if(!store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true))std::abort();
+        if(!store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true))::thm::qualification::test_diagnostic::abort_at();
         unsigned entropy_reads{};
         ChallengeEntropyPort entropy{&entropy_reads,[](void* p,ChallengeEntropy& out) noexcept{
             out.fill(static_cast<std::uint8_t>(++*static_cast<unsigned*>(p)));return true;
@@ -1935,14 +1936,14 @@ void challenge_transport_send_cutoff_tests(){
     for(bool stop:{false,true})for(bool late:{false,true}){
         const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
             expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};const auto ready=modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
            !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||
            modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,*expiry},ev)!=thm::ModeResult::admitted_mock||
-           !status.capture(ev))std::abort();
+           !status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         const auto generation=modes.view().generation;
         ChallengeEntropy entropy{};entropy.fill(0x31);
         ChallengeEntropyPort source{&entropy,[](void* p,ChallengeEntropy& out) noexcept{
@@ -1952,12 +1953,12 @@ void challenge_transport_send_cutoff_tests(){
         SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5000000,server_seed);
         ChallengeTcp tcp(server,ChallengeClock::platform);TcpPair pair;const int fd=pair.server;
         const auto now=platform_monotonic_tick();
-        if(!tcp.begin_server(pair.release(),token,*deadline,now))std::abort();
+        if(!tcp.begin_server(pair.release(),token,*deadline,now))::thm::qualification::test_diagnostic::abort_at();
         // The peer has its own longer deadline, so it can actually verify
         // already transmitted bytes on either local-completion outcome.
         auto request=client.begin({token,stop?ApiOperation::stop:ApiOperation::status,stop?generation:0,*expiry},*expiry,now);
         if(!request||!pair.send_request({reinterpret_cast<char const*>(request->data()),request->size()})||
-           shutdown(pair.client,SHUT_WR)!=0)std::abort();
+           shutdown(pair.client,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
         SocketBoundaryProbe probe{SocketBoundary::transmit,fd,*deadline,late};
         ChallengeTcpResult result{T::pending,{}};
         {SocketBoundaryScope scope(probe);
@@ -1999,14 +2000,14 @@ void challenge_transport_close_cutoff_tests(){
     for(bool client_side:{false,true})for(bool stop:{false,true})for(bool late:{false,true}){
         const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
             expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};const auto ready=modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
            !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||
            modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,*expiry},ev)!=thm::ModeResult::admitted_mock||
-           !status.capture(ev))std::abort();
+           !status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         const auto generation=modes.view().generation;
         unsigned entropy_reads{};
         ChallengeEntropyPort source{&entropy_reads,[](void* p,ChallengeEntropy& out) noexcept{
@@ -2020,7 +2021,7 @@ void challenge_transport_close_cutoff_tests(){
         const int client_fd=pair.client;pair.client=-1;
         const ApiRequest request{token,stop?ApiOperation::stop:ApiOperation::status,stop?generation:0,*expiry};
         if(!server_tcp.begin_server(pair.release(),token,client_side?*expiry:*deadline,platform_monotonic_tick())||
-           !client_tcp.begin_client(OwnedStream(client_fd),request,client_side?*deadline:*expiry,platform_monotonic_tick()))std::abort();
+           !client_tcp.begin_client(OwnedStream(client_fd),request,client_side?*deadline:*expiry,platform_monotonic_tick()))::thm::qualification::test_diagnostic::abort_at();
         SocketBoundaryProbe probe{SocketBoundary::descriptor_close,fd,*deadline,late};
         const auto pump=[](ChallengeTcp& tcp){
             ChallengeTcpResult result{T::pending,{}};
@@ -2072,25 +2073,25 @@ void challenge_listener_accept_cutoff_tests(){
     for(bool reserved:{false,true})for(bool queued:{false,true})for(bool late:{false,true}){
         const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
             expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
-           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         struct Reads{CredentialPort source;unsigned count{};} reads{store.port()};
         CredentialPort borrowed{&reads,[](void const* p) noexcept -> std::optional<ApiCredential>{
             auto& x=*const_cast<Reads*>(static_cast<Reads const*>(p));++x.count;return x.source.current();
         }};
         ChallengeListener listener(wifi.port(),borrowed,status.port(),modes,5000000,server_seed,ChallengeClock::platform);
         if(!listener.open(*expiry,platform_monotonic_tick())||
-           (reserved&&!listener.reserve(token,*deadline,platform_monotonic_tick())))std::abort();
+           (reserved&&!listener.reserve(token,*deadline,platform_monotonic_tick())))::thm::qualification::test_diagnostic::abort_at();
         const int peer=queued?socket(AF_INET,SOCK_STREAM,IPPROTO_TCP):-1;
         OwnedStream peer_owner(peer);
         if(queued){
             sockaddr_in address{};address.sin_family=AF_INET;address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
             address.sin_port=htons(listener.port());
-            if(peer<0||connect(peer,reinterpret_cast<sockaddr*>(&address),sizeof(address)))std::abort();
+            if(peer<0||connect(peer,reinterpret_cast<sockaddr*>(&address),sizeof(address)))::thm::qualification::test_diagnostic::abort_at();
         }
         reads.count=0;
         SocketBoundaryProbe probe{SocketBoundary::accept_result,-1,*deadline,late};
@@ -2137,12 +2138,12 @@ void challenge_listener_open_cutoff_tests(){
     for(unsigned phase:{0U,1U,2U})for(bool late:{false,true}){
         const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
             expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
-           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         struct Gate{CredentialPort source;NetworkTick deadline;unsigned reads{},delay_at{};bool armed{},late{},expired{},valid{};};
         Gate gate{store.port(),*deadline,0,phase==0?1U:phase==2?2U:0U,false,late,false,false};
         CredentialPort borrowed{&gate,[](void const* opaque) noexcept -> std::optional<ApiCredential>{
@@ -2196,12 +2197,12 @@ void challenge_listener_admission_cutoff_tests(){
         const auto start=platform_monotonic_tick();
         const auto deadline=platform_deadline(start,1000000);
         const auto expiry=platform_deadline(start,5000000);
-        if(!start||!deadline||!expiry)std::abort();
+        if(!start||!deadline||!expiry)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
         ApiModeStatusOwner status(modes,5000000);
         thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
         if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
-           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         struct Gate {CredentialPort source;NetworkTick deadline;bool late,armed{},fired{},expired{},valid{};
             unsigned reads{};} gate{store.port(),*deadline,late};
         CredentialPort delayed{&gate,[](void const* opaque) noexcept -> std::optional<ApiCredential>{
@@ -2224,17 +2225,17 @@ void challenge_listener_admission_cutoff_tests(){
         ChallengeListener listener(wifi.port(),delayed,status.port(),modes,5000000,server_seed,
                                    ChallengeClock::platform);
         auto now=platform_monotonic_tick();
-        if(!now||*now>=*deadline||!listener.open(*expiry,now)||!listener.port())std::abort();
-        if(phase==2&&!listener.reserve(t,*deadline,platform_monotonic_tick()))std::abort();
+        if(!now||*now>=*deadline||!listener.open(*expiry,now)||!listener.port())::thm::qualification::test_diagnostic::abort_at();
+        if(phase==2&&!listener.reserve(t,*deadline,platform_monotonic_tick()))::thm::qualification::test_diagnostic::abort_at();
         const int fd=phase==1?socket(AF_INET,SOCK_STREAM,IPPROTO_TCP):-1;
         OwnedStream peer(fd);
         if(phase==1){
             sockaddr_in address{};address.sin_family=AF_INET;
             address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);address.sin_port=htons(listener.port());
-            if(fd<0||connect(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address)))std::abort();
+            if(fd<0||connect(fd,reinterpret_cast<sockaddr*>(&address),sizeof(address)))::thm::qualification::test_diagnostic::abort_at();
         }
         now=platform_monotonic_tick();
-        if(!now||*now>=*deadline)std::abort();
+        if(!now||*now>=*deadline)::thm::qualification::test_diagnostic::abort_at();
         gate.armed=true;
         const bool admitted=phase==0?listener.reserve(t,*deadline,now):
             phase==1?listener.accept_once(t,*deadline,now)==A::accepted:
@@ -2298,7 +2299,7 @@ void challenge_listener_tests(){
     }
     SessionToken t{L::http,id,1,1};
     check(listener.open(9,0)&&listener.port()&&!listener.open(9,0),"challenge listener open once");
-    if(!listener.port())std::abort();
+    if(!listener.port())::thm::qualification::test_diagnostic::abort_at();
     auto port=listener.port();
     check(listener.accept_once(t,5,0)==A::pending,"empty accept does not burn");
     check(listener.accept_once(t,10,0)==A::rejected,"deadline ceiling");
@@ -2315,7 +2316,7 @@ void challenge_listener_tests(){
      check(progress==C::connected,"candidate connector confirms actual local TCP");
      auto stream=connector.take(100);
      check(stream&&stream->valid()&&!connector.take(100)&&connector.step(100)==C::refused,"one connected descriptor transfer");
-     if(!stream)std::abort();
+     if(!stream)::thm::qualification::test_diagnostic::abort_at();
      check(listener.accept_once(t,5,0)==A::accepted&&listener.accept_once(t,5,0)==A::rejected,"single active accept");
      check(tcp.begin_client(static_cast<OwnedStream&&>(*stream),{t,ApiOperation::status,0,5},110,100)&&!stream->valid(),"client through candidate connector");
      check(pump(listener,0).progress==T::sent,"listener signs response");
@@ -2461,7 +2462,7 @@ void challenge_listener_tests(){
         auto expiry_token=t;++expiry_token.operation;
         check(expiring.open(9,2)&&expiring.reserve(expiry_token,4,2)&&
               expiring.poll_reserved(2).progress==T::pending,"pending server deadline fixture");
-        if(!expiring.port())std::abort();
+        if(!expiring.port())::thm::qualification::test_diagnostic::abort_at();
         LocalClient queued(expiring.port());
         check(expiring.poll_reserved(4).progress==T::refused&&!expiring.port()&&
               queued.closed_without_data()&&!expiring.reserve(expiry_token,5,4),
@@ -2476,7 +2477,7 @@ void challenge_listener_tests(){
     {ChallengeListener reg(wifi.port(),store.port(),status.port(),modes,5,server_seed);
      check(reg.open(9,4)&&reg.step(3).progress==T::refused&&!reg.port()&&!reg.open(9,5),"clock regression permanent");}
     {ChallengeListener stopped(wifi.port(),store.port(),status.port(),modes,5,server_seed);
-     check(stopped.open(9,4),"stop setup");if(!stopped.port())std::abort();
+     check(stopped.open(9,4),"stop setup");if(!stopped.port())::thm::qualification::test_diagnostic::abort_at();
      LocalClient peer(stopped.port());stopped.stop();
      check(!stopped.port()&&peer.closed_without_data()&&!stopped.open(9,4),"explicit stop closes queue");}
     // Fresh isolated listeners prevent refused connector attempts from
@@ -2490,7 +2491,7 @@ void challenge_listener_tests(){
      check(!expired.begin(port,5,5)&&!expired.take(5),"exclusive start deadline");}
     for(unsigned scenario=0;scenario<3;++scenario){
         ChallengeListener isolated(wifi.port(),store.port(),status.port(),modes,5,server_seed);
-        check(isolated.open(9,4),"connector refusal listener");if(!isolated.port())std::abort();
+        check(isolated.open(9,4),"connector refusal listener");if(!isolated.port())::thm::qualification::test_diagnostic::abort_at();
         LoopbackConnector connector;
         check(connector.begin(isolated.port(),110,100),"connector refusal started");
         if(scenario==0)check(connector.step(110)==C::refused&&!connector.take(110),"connector deadline closes");
@@ -2559,7 +2560,7 @@ void peer_provision_tests(){
     AuthKey authority_seed{};authority_seed.fill(0x71);AuthKey root{};
     std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> k(EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,authority_seed.data(),authority_seed.size()),EVP_PKEY_free);
     std::size_t size=root.size();
-    if(!k||EVP_PKEY_get_raw_public_key(k.get(),root.data(),&size)!=1||size!=root.size())std::abort();
+    if(!k||EVP_PKEY_get_raw_public_key(k.get(),root.data(),&size)!=1||size!=root.size())::thm::qualification::test_diagnostic::abort_at();
     AuthKey scope{1,2,3};constexpr NetworkIdentity id{1,1};
     PeerProvision record{{1,key,epoch,id,L::http,1,10,true,true},pin};
     auto sign_record=[&](AuthKey const& scope_id,PeerProvision const& p){
@@ -2575,7 +2576,7 @@ void peer_provision_tests(){
         AuthSignature signature{};std::size_t n=signature.size();
         std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(),EVP_MD_CTX_free);
         if(!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
-           EVP_DigestSign(ctx.get(),signature.data(),&n,reinterpret_cast<unsigned char const*>(bytes.data()),bytes.size())!=1||n!=signature.size())std::abort();
+           EVP_DigestSign(ctx.get(),signature.data(),&n,reinterpret_cast<unsigned char const*>(bytes.data()),bytes.size())!=1||n!=signature.size())::thm::qualification::test_diagnostic::abort_at();
         return signature;
     };
     auto sig=sign_record(scope,record);
@@ -2593,7 +2594,7 @@ void peer_provision_tests(){
         auto second=issuer.issue_bound_request(ApiOperation::status,0,5,0,true);
         check(first&&second&&first->token()==SessionToken{L::http,id,1,1}&&
               second->token()==SessionToken{L::http,id,1,2},"issuer derives matching session and monotonic operations");
-        if(!first||!second)std::abort();
+        if(!first||!second)::thm::qualification::test_diagnostic::abort_at();
         NetworkStatusOwner local_wifi(20);thm::MockModes local_modes(7);
         ApiModeStatusOwner local_status(local_modes,3);PlatformEntropy local_entropy;
         check(local_wifi.submit({id,1,0,LinkPhase::addressed},0),"issued exchange network");
@@ -2607,7 +2608,7 @@ void peer_provision_tests(){
         PeerProvisionOwner foreign(root,scope);
         check(foreign.install(record,sig,0,0,true),"foreign issuance owner fixture");
         auto foreign_request=foreign.issue_bound_request(ApiOperation::status,0,5,0,true);
-        if(!foreign_request)std::abort();
+        if(!foreign_request)::thm::qualification::test_diagnostic::abort_at();
         {
             LocalClientExchange rejected(local_client);
             check(!local_listener.reserve_issued(*foreign_request,5,0)&&
@@ -2638,7 +2639,7 @@ void peer_provision_tests(){
         check(!issuer.issue_local_request(ApiOperation::stop,1,5,0,true),"issuer respects rotated permission");
         auto fresh=issuer.issue_bound_request(ApiOperation::status,0,5,0,true);
         check(fresh&&fresh->token()==first->token(),"new signed generation starts new issuance domain");
-        if(!fresh)std::abort();
+        if(!fresh)::thm::qualification::test_diagnostic::abort_at();
         {
             ChallengeClient rotated_client(issuer,seed,local_entropy.port());
             struct CountStatus { ApiModeStatusOwner& source; unsigned reads{}; };
@@ -2714,7 +2715,7 @@ void peer_provision_tests(){
             check(now&&expiry&&!platform_deadline(now,0)&&!platform_deadline({},1)&&
                   !platform_deadline(std::numeric_limits<NetworkTick>::max(),1),
                   "platform deadline checked arithmetic");
-            if(!now||!expiry)std::abort();
+            if(!now||!expiry)::thm::qualification::test_diagnostic::abort_at();
             auto clocked=record;clocked.credential.expiry=*expiry;
             PeerProvisionOwner clocked_issuer(root,scope);
             StationEventQueue clocked_wifi(10000000);thm::MockModes clocked_modes(7);
@@ -2984,7 +2985,7 @@ void peer_provision_tests(){
         constexpr NetworkTick budget=500000;
         const auto now=platform_monotonic_tick();
         const auto grant_expiry=platform_deadline(now,10000000);
-        if(!now||!grant_expiry)std::abort();
+        if(!now||!grant_expiry)::thm::qualification::test_diagnostic::abort_at();
         auto grant=record;grant.credential.expiry=*grant_expiry;
         PeerProvisionOwner issuer(root,scope);
         NetworkStatusOwner wifi(10000000);thm::MockModes modes(7);
@@ -3017,30 +3018,30 @@ void peer_provision_tests(){
               "signed service completion deadline fixture");
         PlatformIssuedRuntime runtime(issuer,network_port,status_port,modes,10000000,seed,server_seed);
         auto cutoff=platform_deadline(platform_monotonic_tick(),(phase==0||phase==2)?budget:5000000);
-        if(!cutoff)std::abort();
+        if(!cutoff)::thm::qualification::test_diagnostic::abort_at();
         bool accepted=false;
         ChallengeTcpResult result{};
         if(phase==0){
             probe.armed=late!=0;accepted=runtime.open_until(*cutoff);
         }else{
-            if(!runtime.open_until(*cutoff))std::abort();
+            if(!runtime.open_until(*cutoff))::thm::qualification::test_diagnostic::abort_at();
             if(phase==1){
                 probe.armed=late!=0;accepted=runtime.begin_for(ApiOperation::status,0,budget,true);
             }else if(phase==2){
                 probe.armed=late!=0;accepted=runtime.poll_idle();
             }else{
-                if(!runtime.begin_for(ApiOperation::status,0,budget,true))std::abort();
-                cutoff=runtime.cleanup_deadline();if(!cutoff)std::abort();
+                if(!runtime.begin_for(ApiOperation::status,0,budget,true))::thm::qualification::test_diagnostic::abort_at();
+                cutoff=runtime.cleanup_deadline();if(!cutoff)::thm::qualification::test_diagnostic::abort_at();
                 if(phase==4){
                     // Wait for the server's actual status dispatch and
                     // signed send, then consume the reply data before
                     // the final EOF/verification owner turn.
                     for(unsigned i=0;i<200&&!probe.status_reads;++i){
-                        if(runtime.step().progress!=ChallengeTcpProgress::pending)std::abort();
+                        if(runtime.step().progress!=ChallengeTcpProgress::pending)::thm::qualification::test_diagnostic::abort_at();
                         if(!probe.status_reads)usleep(1000);
                     }
                     if(!probe.status_reads||runtime.step().progress!=ChallengeTcpProgress::pending)
-                        std::abort();
+                        ::thm::qualification::test_diagnostic::abort_at();
                 }
                 probe.armed=late!=0;
                 result=runtime.step();
@@ -3066,7 +3067,7 @@ void peer_provision_tests(){
     for(bool final_reply:{false,true})for(bool client_first:{false,true})for(bool late:{false,true}){
         const auto now=platform_monotonic_tick();
         const auto short_deadline=platform_deadline(now,1000000),long_deadline=platform_deadline(now,5000000);
-        if(!now||!short_deadline||!long_deadline)std::abort();
+        if(!now||!short_deadline||!long_deadline)::thm::qualification::test_diagnostic::abort_at();
         const auto server_deadline=client_first?*long_deadline:*short_deadline;
         const auto client_deadline=client_first?*short_deadline:*long_deadline;
         auto grant=record;grant.credential.expiry=*long_deadline;
@@ -3097,22 +3098,22 @@ void peer_provision_tests(){
         if(!issuer.install(grant,sign_record(scope,grant),0,now,true)||
            !wifi.submit({id,1,*now,LinkPhase::addressed},now)||
            modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,*long_deadline},ev)!=thm::ModeResult::admitted_mock||
-           !status.capture(ev))std::abort();
+           !status.capture(ev))::thm::qualification::test_diagnostic::abort_at();
         const auto mode_generation=modes.view().generation;
         PlatformEntropy entropy;
         ChallengeClient client(issuer,seed,entropy.port());
         ChallengeListener listener(network,issuer,status_port,modes,5000000,server_seed,ChallengeClock::platform);
-        if(!listener.open(*long_deadline,platform_monotonic_tick()))std::abort();
+        if(!listener.open(*long_deadline,platform_monotonic_tick()))::thm::qualification::test_diagnostic::abort_at();
         auto issued=issuer.issue_bound_request(ApiOperation::status,0,server_deadline,platform_monotonic_tick(),true);
         LocalIssuedExchange exchange(client,listener,ChallengeClock::platform);
         if(!issued||!exchange.begin(*issued,server_deadline,platform_monotonic_tick(),
-                                    client_deadline,platform_monotonic_tick()))std::abort();
+                                    client_deadline,platform_monotonic_tick()))::thm::qualification::test_diagnostic::abort_at();
         const auto step=[&](){const auto tick=platform_monotonic_tick();return exchange.step(tick,tick);};
         for(unsigned i=0;i<200&&!gate.status_reads;++i){
-            if(step().progress!=ChallengeTcpProgress::pending)std::abort();
+            if(step().progress!=ChallengeTcpProgress::pending)::thm::qualification::test_diagnostic::abort_at();
             if(!gate.status_reads)usleep(1000);
         }
-        if(!gate.status_reads||(final_reply&&step().progress!=ChallengeTcpProgress::pending))std::abort();
+        if(!gate.status_reads||(final_reply&&step().progress!=ChallengeTcpProgress::pending))::thm::qualification::test_diagnostic::abort_at();
         gate.armed=true;const auto reads=gate.reads;
         const auto result=step();
         check(!gate.armed&&gate.valid&&gate.expired==late&&gate.reads==reads+1,
@@ -3157,7 +3158,7 @@ void peer_provision_tests(){
         ChallengeClient client(authority,seed,local_entropy.port());
         ChallengeListener listener(local_wifi.port(),authority,status_port,local_modes,5,server_seed);
         check(listener.open(9,0),"issued intent listener");
-        if(!listener.port())std::abort();
+        if(!listener.port())::thm::qualification::test_diagnostic::abort_at();
         const auto pump=[&](){
             auto result=ChallengeTcpProgress::pending;
             for(unsigned i=0;i<200&&result==ChallengeTcpProgress::pending;++i){
@@ -3171,7 +3172,7 @@ void peer_provision_tests(){
             const auto mode=op==ApiOperation::stop?generation:0;
             auto issued=authority.issue_bound_request(op,mode,5,0,true);
             check(issued.has_value(),"intent issued");
-            if(!issued)std::abort();
+            if(!issued)::thm::qualification::test_diagnostic::abort_at();
             ApiRequest altered{issued->token(),op,mode,5};
             if(scenario==0){altered.operation=ApiOperation::stop;altered.mode_generation=generation;}
             if(scenario==1){altered.operation=ApiOperation::status;altered.mode_generation=0;}
@@ -3180,7 +3181,7 @@ void peer_provision_tests(){
             check(listener.reserve_issued(*issued,5,0),"original intent reserved");
             auto wire=client.begin(altered,110,100);
             check(wire.has_value(),"altered intent validly signed by raw fixture");
-            if(!wire)std::abort();
+            if(!wire)::thm::qualification::test_diagnostic::abort_at();
             LocalClient peer(listener.port());
             check(peer.write(std::string_view(reinterpret_cast<char const*>(wire->data()),wire->size())),
                   "altered intent sent over TCP");
@@ -3192,7 +3193,7 @@ void peer_provision_tests(){
                   "mismatched accepted operation stays consumed");
         }
         auto fresh=authority.issue_bound_request(ApiOperation::status,0,5,0,true);
-        if(!fresh)std::abort();
+        if(!fresh)::thm::qualification::test_diagnostic::abort_at();
         LocalClientExchange exchange(client);
         check(listener.reserve_issued(*fresh,5,0)&&exchange.begin_issued(listener.port(),*fresh,110,100),
               "fresh exact intent after mismatches");
@@ -3219,16 +3220,16 @@ void peer_provision_tests(){
         ChallengeClient client(authority,seed,local_entropy.port());
         auto first=authority.issue_local_request(ApiOperation::status,0,5,0,true);
         check(first.has_value(),"accepted abandon request issued");
-        if(!first)std::abort();
+        if(!first)::thm::qualification::test_diagnostic::abort_at();
         auto first_wire=client.begin(*first,110,100);
         check(first_wire.has_value()&&client.cancel(100),"accepted abandon request signed");
-        if(!first_wire)std::abort();
+        if(!first_wire)::thm::qualification::test_diagnostic::abort_at();
         {
             ChallengeListener abandoned(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
             check(abandoned.open(9,0)&&abandoned.reserve(first->token,5,0)&&
                   abandoned.poll_reserved(0).progress==ChallengeTcpProgress::pending,
                   "empty poll leaves reservation available for actual accept");
-            if(!abandoned.port())std::abort();
+            if(!abandoned.port())::thm::qualification::test_diagnostic::abort_at();
             LocalClient peer(abandoned.port());
             check(abandoned.poll_reserved(0).progress==ChallengeTcpProgress::pending,"reserved socket accepted");
             // Another listener must refuse the token before the first
@@ -3249,16 +3250,16 @@ void peer_provision_tests(){
         }
         auto second=authority.issue_local_request(ApiOperation::status,0,5,0,true);
         auto third=authority.issue_local_request(ApiOperation::status,0,5,0,true);
-        if(!second||!third)std::abort();
+        if(!second||!third)::thm::qualification::test_diagnostic::abort_at();
         auto second_wire=client.begin(*second,110,100);
         check(second_wire.has_value()&&client.cancel(100),"older overlapping request signed");
         auto third_wire=client.begin(*third,110,100);
         check(third_wire.has_value(),"newer overlapping request signed");
-        if(!second_wire||!third_wire)std::abort();
+        if(!second_wire||!third_wire)::thm::qualification::test_diagnostic::abort_at();
         ChallengeListener older(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
         ChallengeListener newer(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
         check(older.open(9,0)&&newer.open(9,0),"two independent listeners open");
-        if(!older.port()||!newer.port())std::abort();
+        if(!older.port()||!newer.port())::thm::qualification::test_diagnostic::abort_at();
         LocalClient old_peer(older.port());LocalClient new_peer(newer.port());
         check(older.accept_once(second->token,5,0)==ChallengeAccept::accepted&&
               newer.accept_once(third->token,5,0)==ChallengeAccept::accepted,"new accept supersedes previous grant");
@@ -3298,7 +3299,7 @@ void peer_provision_tests(){
         check(after_server&&after_server->token.operation==21,"issuer advances past server watermark");
         ChallengeListener exhausted(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
         check(exhausted.open(9,0),"issuer exhaustion listener");
-        if(!exhausted.port())std::abort();
+        if(!exhausted.port())::thm::qualification::test_diagnostic::abort_at();
         LocalClient final_peer(exhausted.port());
         manual.token.operation=std::numeric_limits<std::uint64_t>::max();
         check(exhausted.accept_once(manual.token,5,0)==ChallengeAccept::accepted,
@@ -3320,10 +3321,10 @@ void peer_provision_tests(){
         check(local_status.capture(ev),"callback supersession status");
         auto first=authority.issue_local_request(ApiOperation::status,0,5,0,true);
         auto second=authority.issue_local_request(ApiOperation::status,0,5,0,true);
-        if(!first||!second)std::abort();
+        if(!first||!second)::thm::qualification::test_diagnostic::abort_at();
         ChallengeListener newer(local_wifi.port(),authority,local_status.port(),local_modes,5,server_seed);
         check(newer.open(9,0),"callback supersession listener");
-        if(!newer.port())std::abort();
+        if(!newer.port())::thm::qualification::test_diagnostic::abort_at();
         LocalClient peer(newer.port());
         struct Context {
             ApiModeStatusOwner& status;
@@ -3343,13 +3344,13 @@ void peer_provision_tests(){
         ChallengeClient client(authority,seed,local_entropy.port());
         auto wire=client.begin(*first,110,100);
         check(wire.has_value(),"older request signed for callback supersession");
-        if(!wire)std::abort();
+        if(!wire)::thm::qualification::test_diagnostic::abort_at();
         check(!older.handle_wire(first->token,*wire,true,0)&&ctx.attempted&&ctx.accepted&&older.public_key()==pin,
               "new acceptance during status callback suppresses older signed reply");
         check(client.cancel(100),"superseded client reservation canceled");
         auto next=client.begin(*second,110,100);
         check(next.has_value(),"new accepted operation signed");
-        if(!next)std::abort();
+        if(!next)::thm::qualification::test_diagnostic::abort_at();
         check(peer.write(std::string_view(reinterpret_cast<char const*>(next->data()),next->size())),
               "new accepted operation frame sent");
         auto progress=ChallengeTcpProgress::pending;
@@ -3380,10 +3381,10 @@ void peer_provision_tests(){
             auto generation=modes.view().generation;
             auto first=authority.issue_local_request(ApiOperation::stop,generation,5,0,true);
             auto second=authority.issue_local_request(ApiOperation::status,0,5,0,true);
-            if(!first||!second)std::abort();
+            if(!first||!second)::thm::qualification::test_diagnostic::abort_at();
             ChallengeListener newer(wifi.port(),authority,status.port(),modes,5,server_seed);
             check(newer.open(9,0),"STOP boundary parallel listener");
-            if(!newer.port())std::abort();
+            if(!newer.port())::thm::qualification::test_diagnostic::abort_at();
             LocalClient peer(newer.port());
             struct Context {
                 NetworkStatusPort source;
@@ -3418,7 +3419,7 @@ void peer_provision_tests(){
             ChallengeClient client(authority,seed,entropy.port());
             auto wire=client.begin(*first,110,100);
             check(wire.has_value(),"STOP boundary signed request");
-            if(!wire)std::abort();
+            if(!wire)::thm::qualification::test_diagnostic::abort_at();
             auto reply=server.handle_wire(first->token,*wire,true,0);
             if(scenario==0){
                 final_pre_stop=ctx.pre_stop;
@@ -3438,7 +3439,7 @@ void peer_provision_tests(){
                 check(client.cancel(100),"superseded STOP client reservation cleared");
                 auto next=client.begin(*second,110,100);
                 check(next.has_value(),"superseding status signed");
-                if(!next)std::abort();
+                if(!next)::thm::qualification::test_diagnostic::abort_at();
                 check(peer.write(std::string_view(reinterpret_cast<char const*>(next->data()),next->size())),
                       "superseding status sent");
                 auto progress=ChallengeTcpProgress::pending;
@@ -3465,7 +3466,7 @@ void peer_provision_tests(){
         check(status.capture(ev),"client supersession status");
         auto first=authority.issue_local_request(ApiOperation::status,0,5,0,true);
         auto second=authority.issue_local_request(ApiOperation::status,0,5,0,true);
-        if(!first||!second)std::abort();
+        if(!first||!second)::thm::qualification::test_diagnostic::abort_at();
         ChallengeClient newer(authority,seed,entropy.port());
         struct Context {
             ChallengeClient& newer;
@@ -3486,22 +3487,22 @@ void peer_provision_tests(){
               !older.awaiting(100)&&newer.awaiting(100),
               "entropy callback supersedes older signing without publishing wire");
         check(!older.begin(*first,110,100)&&ctx.calls==1,"superseded signing cannot retry");
-        if(!ctx.wire)std::abort();
+        if(!ctx.wire)::thm::qualification::test_diagnostic::abort_at();
         auto reply=server.handle_wire(second->token,*ctx.wire,true,0);
         check(reply&&newer.finish(std::span(reply->bytes).first(reply->size),true,101),
               "newer callback signing reply verified");
         auto third=authority.issue_local_request(ApiOperation::status,0,5,0,true);
         auto fourth=authority.issue_local_request(ApiOperation::status,0,5,0,true);
-        if(!third||!fourth)std::abort();
+        if(!third||!fourth)::thm::qualification::test_diagnostic::abort_at();
         auto older_wire=older.begin(*third,110,101);
         check(older_wire.has_value(),"older peer remains usable for fresh operation");
-        if(!older_wire)std::abort();
+        if(!older_wire)::thm::qualification::test_diagnostic::abort_at();
         auto old_reply=server.handle_wire(third->token,*older_wire,true,0);
         check(old_reply.has_value(),"valid older signed response captured");
-        if(!old_reply)std::abort();
+        if(!old_reply)::thm::qualification::test_diagnostic::abort_at();
         auto newer_wire=newer.begin(*fourth,110,101);
         check(newer_wire.has_value(),"newer signing supersedes pending older response");
-        if(!newer_wire)std::abort();
+        if(!newer_wire)::thm::qualification::test_diagnostic::abort_at();
         check(!older.finish(std::span(old_reply->bytes).first(old_reply->size),true,102)&&
               !older.awaiting(102)&&!older.cancel(102),
               "superseded pending client cannot publish even valid older response");
@@ -3555,7 +3556,7 @@ void peer_provision_tests(){
               !missing_listener.open(9,0),"missing signed provision denies all constructors");
         ChallengeListener listener(wifi.port(),owner,status.port(),modes,5,server_seed);
         check(listener.open(9,0)&&listener.port(),"signed pair allows loopback listener");
-        if(!listener.port())std::abort();
+        if(!listener.port())::thm::qualification::test_diagnostic::abort_at();
         LocalClient peer(listener.port());auto fd=peer.fd;peer.fd=-1;
         ChallengeClient loop_client(owner,seed,entropy.port());ChallengeTcp tcp(loop_client);
         check(listener.accept_once(token,5,0)==ChallengeAccept::accepted&&
@@ -3607,7 +3608,7 @@ void peer_provision_tests(){
         std::unique_ptr<EVP_PKEY,decltype(&EVP_PKEY_free)> replacement_key(
             EVP_PKEY_new_raw_private_key(EVP_PKEY_ED25519,nullptr,replacement_seed.data(),replacement_seed.size()),EVP_PKEY_free);
         if(!replacement_key||EVP_PKEY_get_raw_public_key(replacement_key.get(),replacement_pin.data(),&pin_size)!=1||
-           pin_size!=replacement_pin.size())std::abort();
+           pin_size!=replacement_pin.size())::thm::qualification::test_diagnostic::abort_at();
         PeerProvisionOwner rotating(root,scope);
         NetworkStatusOwner rotation_wifi(20);
         check(rotation_wifi.submit({id,1,0,LinkPhase::addressed},0)&&rotating.install(record,sig,0,0,true),"pair rotation setup");
@@ -3712,8 +3713,8 @@ void peer_provision_tests(){
             check(!decode_checkpoint(std::span(bytes).first(i)),"checkpoint truncation");
         }
         char dir[]="/tmp/thm-checkpoint-XXXXXX";
-        if(!mkdtemp(dir))std::abort();
-        int fd=open(dir,O_RDONLY|O_DIRECTORY|O_CLOEXEC);if(fd<0)std::abort();
+        if(!mkdtemp(dir))::thm::qualification::test_diagnostic::abort_at();
+        int fd=open(dir,O_RDONLY|O_DIRECTORY|O_CLOEXEC);if(fd<0)::thm::qualification::test_diagnostic::abort_at();
         std::optional<ChallengeRequestBytes> old_wire;
         SessionToken old_token{};
         {
@@ -3728,13 +3729,13 @@ void peer_provision_tests(){
             check(first_status.capture(first_ev),"restart original status");
             auto issued=first.issue_local_request(ApiOperation::status,0,5,0,true);
             check(issued.has_value(),"restart original issued request");
-            if(!issued)std::abort();
+            if(!issued)::thm::qualification::test_diagnostic::abort_at();
             old_token=issued->token;
             ChallengeClient first_client(first,seed,first_entropy.port());
             SignedReplyServer first_server(first_wifi.port(),first,first_status.port(),first_modes,5,server_seed);
             old_wire=first_client.begin(*issued,110,100);
             check(old_wire.has_value(),"restart original signed request");
-            if(!old_wire)std::abort();
+            if(!old_wire)::thm::qualification::test_diagnostic::abort_at();
             auto reply=first_server.handle_wire(old_token,*old_wire,true,0);
             check(reply&&first_client.finish(std::span(reply->bytes).first(reply->size),true,101),
                   "restart original exchange verified");
@@ -3755,14 +3756,14 @@ void peer_provision_tests(){
             check(new_status.capture(new_ev),"restart fresh status");
             auto issued=restarted.issue_local_request(ApiOperation::status,0,5,0,true);
             check(issued&&issued->token==old_token,"new generation may reuse numeric token only");
-            if(!issued)std::abort();
+            if(!issued)::thm::qualification::test_diagnostic::abort_at();
             ChallengeClient new_client(restarted,seed,new_entropy.port());
             SignedReplyServer new_server(new_wifi.port(),restarted,new_status.port(),new_modes,5,server_seed);
             check(!new_server.handle_wire(old_token,*old_wire,true,0)&&new_server.public_key()==pin,
                   "previous generation signed frame refused before watermark");
             auto wire=new_client.begin(*issued,110,100);
             check(wire.has_value(),"fresh signed request created");
-            if(!wire)std::abort();
+            if(!wire)::thm::qualification::test_diagnostic::abort_at();
             auto reply=new_server.handle_wire(issued->token,*wire,true,0);
             check(reply&&new_client.finish(std::span(reply->bytes).first(reply->size),true,101),
                   "stale signed frame cannot burn fresh operation");
@@ -3916,7 +3917,7 @@ void peer_provision_tests(){
                       disk.live==2&&disk.stages==0,"application durable admission");
                 const auto now=platform_monotonic_tick();
                 const auto expiry=platform_deadline(now,10000000);
-                if(!now||!expiry)std::abort();
+                if(!now||!expiry)::thm::qualification::test_diagnostic::abort_at();
                 auto clocked=record;clocked.credential.expiry=*expiry;
                 const auto transcript=encode_peer_provision(scope,clocked);
                 const auto signature=sign_record(scope,clocked);
@@ -4015,7 +4016,7 @@ void peer_provision_tests(){
                       restarted.checkpoint_generation(0)==1,
                       "NVS restart reports verified durable generation");
                 auto* live=restarted.authority();
-                if(!live)std::abort();
+                if(!live)::thm::qualification::test_diagnostic::abort_at();
                 const auto writes=disk.stages;
                 const auto package_for=[&](AuthKey const& scope_id,PeerProvision const& value){
                     ProvisionPackageBytes package{};
@@ -4041,7 +4042,7 @@ void peer_provision_tests(){
                     const bool exact=input.gcount()==static_cast<std::streamsize>(external.size())&&
                         input.peek()==std::char_traits<char>::eof()&&!input.bad();
                     check(exact&&external==package,"offline tool package matches independent native signer");
-                    if(!exact)std::abort();
+                    if(!exact)::thm::qualification::test_diagnostic::abort_at();
                     package=external;
                 }else{
                     check(false,"offline package interoperability fixture missing");
@@ -4170,7 +4171,7 @@ void peer_provision_tests(){
                                              10000000,1,{}, {},passive?CandidateWifiSetup{}:wifi);
                 if(passive)link.available=true;
                 const auto expiry=platform_deadline(platform_monotonic_tick(),10000000);
-                if(!expiry)std::abort();
+                if(!expiry)::thm::qualification::test_diagnostic::abort_at();
                 auto clocked=record;clocked.credential.expiry=*expiry;
                 auto transcript=encode_peer_provision(scope,clocked);
                 auto signature=sign_record(scope,clocked);
@@ -4390,9 +4391,9 @@ void peer_provision_tests(){
         // than merely corrupting a checksum. No physical anchor is implied.
         {
             char directory[]="/tmp/thm-anchored-file-XXXXXX";
-            if(!mkdtemp(directory))std::abort();
+            if(!mkdtemp(directory))::thm::qualification::test_diagnostic::abort_at();
             int fd=open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
-            if(fd<0)std::abort();
+            if(fd<0)::thm::qualification::test_diagnostic::abort_at();
             anchor.saved=checkpoint_anchor(initial);
             HostCheckpointFile file(fd);
             check(file.initialize(initial),"anchored actual file initialized");
@@ -4408,14 +4409,14 @@ void peer_provision_tests(){
                 check(rollback_status.capture(ev),"anchored rollback status");
                 auto issued=live.issue_local_request(ApiOperation::status,0,5,0,true);
                 check(issued.has_value(),"anchored rollback original issuance");
-                if(!issued)std::abort();
+                if(!issued)::thm::qualification::test_diagnostic::abort_at();
                 ChallengeClient client(live,seed,rollback_entropy.port());
                 SignedReplyServer server(rollback_wifi.port(),live,rollback_status.port(),rollback_modes,5,server_seed);
                 ChallengeListener listener(rollback_wifi.port(),live,rollback_status.port(),rollback_modes,5,server_seed);
                 check(listener.open(9,0)&&server.public_key()==pin,"anchored rollback peers live");
                 auto wire=client.begin(*issued,110,100);
                 check(wire.has_value(),"anchored rollback signed operation");
-                if(!wire||!listener.port())std::abort();
+                if(!wire||!listener.port())::thm::qualification::test_diagnostic::abort_at();
                 auto response=server.handle_wire(issued->token,*wire,true,0);
                 check(response&&client.finish(std::span(response->bytes).first(response->size),true,101),
                       "anchored rollback original response verified");
@@ -4965,7 +4966,7 @@ void manifest_writer_tests(){
         auto size=result.signature.size();
         if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
            EVP_DigestSign(ctx.get(),result.signature.data(),&size,data.data(),data.size())!=1||
-           size!=result.signature.size())std::abort();
+           size!=result.signature.size())::thm::qualification::test_diagnostic::abort_at();
         return result;
     };
     const ImageTrustPolicy policy{key,7,4,3,16};
@@ -4977,7 +4978,7 @@ void manifest_writer_tests(){
         using P=OtaRecoveryPhase;
         const OtaStagedReceipt receipt{r,{4},next,5};
         const auto record=selection_record(receipt,true);
-        if(!record)std::abort();
+        if(!record)::thm::qualification::test_diagnostic::abort_at();
         auto measured=BootPartitionObservation{BootSlot::b,0x190000,0x180000,ImageDigest{9},
             BootValidation::pending,1,true,4,BootHardwareState{true,false},true,true};
         auto boot=BootEvidence{{3,BootSlot::b,r.image.digest},1,BootValidation::pending,BootSecurity::verified,false};
@@ -5142,7 +5143,7 @@ void manifest_writer_tests(){
             std::size_t size=64;
             if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
                EVP_DigestSign(ctx.get(),proof.data()+message.size(),&size,message.data(),message.size())!=1||size!=64)
-                std::abort();
+                ::thm::qualification::test_diagnostic::abort_at();
             if(kind==4)proof.back()^=1;
             if(kind==5)++sample.view.running->generation;
             ManifestNvsTestStore store;store.archive=true;store.archive_proof=proof;
@@ -5332,15 +5333,15 @@ void manifest_writer_tests(){
         }
         {
             char directory[]="/tmp/thm-ota-archive-XXXXXX";
-            if(!mkdtemp(directory))std::abort();
+            if(!mkdtemp(directory))::thm::qualification::test_diagnostic::abort_at();
             const int fd=open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
-            if(fd<0)std::abort();
+            if(fd<0)::thm::qualification::test_diagnostic::abort_at();
             const BootIdentity current{3,r.image.target,r.image.digest};
             const auto message=encode_ota_archive(17,*record,current,{},false);
             const auto other=encode_ota_archive(18,*record,current,{},false);
             auto filename=[](OtaArchiveMessage const& m){
                 ImageDigest hash{};
-                if(crypto_hash_sha256(hash.data(),m.data(),m.size())!=0)std::abort();
+                if(crypto_hash_sha256(hash.data(),m.data(),m.size())!=0)::thm::qualification::test_diagnostic::abort_at();
                 std::string name;constexpr char hex[]="0123456789abcdef";
                 for(auto b:hash){name+=hex[b>>4];name+=hex[b&15];}
                 return name+".ota";
@@ -5359,19 +5360,19 @@ void manifest_writer_tests(){
                       "actual archive survives owner restart");
                 const auto n=filename(message);
                 const int corrupt=openat(fd,n.c_str(),O_WRONLY|O_TRUNC|O_CLOEXEC);
-                if(corrupt<0||write(corrupt,"x",1)!=1||close(corrupt)!=0)std::abort();
+                if(corrupt<0||write(corrupt,"x",1)!=1||close(corrupt)!=0)::thm::qualification::test_diagnostic::abort_at();
                 check(!archive.read(message)&&archive.persist(message)==ManifestCommit::refused&&
                       archive.read(other)==other,"partial archive entry never overwritten");
-                if(unlinkat(fd,n.c_str(),0)!=0||symlinkat("/dev/null",fd,n.c_str())!=0)std::abort();
+                if(unlinkat(fd,n.c_str(),0)!=0||symlinkat("/dev/null",fd,n.c_str())!=0)::thm::qualification::test_diagnostic::abort_at();
                 check(!archive.read(message)&&archive.persist(message)==ManifestCommit::refused,
                       "archive symlink refused");
-                if(unlinkat(fd,n.c_str(),0)!=0)std::abort();
-                if(fchmod(fd,0755)!=0)std::abort();
+                if(unlinkat(fd,n.c_str(),0)!=0)::thm::qualification::test_diagnostic::abort_at();
+                if(fchmod(fd,0755)!=0)::thm::qualification::test_diagnostic::abort_at();
                 HostOtaArchive denied(fd);
                 check(denied.persist(message)==ManifestCommit::refused&&!denied.read(other)&&
                       archive.persist(message)==ManifestCommit::refused&&!archive.read(other),
                       "non-private archive directory refused even after owner construction");
-                if(fchmod(fd,0700)!=0)std::abort();
+                if(fchmod(fd,0700)!=0)::thm::qualification::test_diagnostic::abort_at();
             }
             // Real durable files, external test signer, and the actual device
             // verifier joined through the same one-shot retirement owner.
@@ -5404,7 +5405,7 @@ void manifest_writer_tests(){
                         if(!k||!ctx||EVP_DigestSignInit(ctx.get(),nullptr,nullptr,nullptr,k.get())!=1||
                            EVP_DigestSign(ctx.get(),signature.data(),&size,m.data(),m.size())!=1||size!=signature.size())
                             return {};
-                        if(f.kind==4&&unlinkat(f.fd,f.path.c_str(),0)!=0)std::abort();
+                        if(f.kind==4&&unlinkat(f.fd,f.path.c_str(),0)!=0)::thm::qualification::test_diagnostic::abort_at();
                         return signature;
                     }});
                 auto result=issuer.issue(raw,live,rejected,predecessor,10000000,true);
@@ -5434,13 +5435,13 @@ void manifest_writer_tests(){
                     HostOtaArchive reopened(fd);
                     check(reopened.read(msg)==msg&&owner.retire(verifier.port(),10,true)==BootRetirementResult::retired&&
                           x.writes==1,"durable archive to signed proof to qualified retirement");
-                    if(unlinkat(fd,external.path.c_str(),0)!=0)std::abort();
+                    if(unlinkat(fd,external.path.c_str(),0)!=0)::thm::qualification::test_diagnostic::abort_at();
                 }else{
                     HostOtaArchive reopened(fd);
                     check(!reopened.read(msg),"denied or lost archive never published");
                 }
             }
-            if(unlinkat(fd,filename(other).c_str(),0)!=0||close(fd)!=0||rmdir(directory)!=0)std::abort();
+            if(unlinkat(fd,filename(other).c_str(),0)!=0||close(fd)!=0||rmdir(directory)!=0)::thm::qualification::test_diagnostic::abort_at();
         }
         auto rejected_view=pending_view;rejected_view.phase=P::candidate_rejected;
         for(unsigned kind=0;kind<19;++kind){
@@ -5795,7 +5796,7 @@ void station_trial_driver_tests(){
         }
     };
     auto request=[]{
-        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        const auto now=platform_monotonic_tick();if(!now)::thm::qualification::test_diagnostic::abort_at();
         return WifiSetupRequest{1,1,20,*now+5000000};
     };
     {
@@ -5807,7 +5808,7 @@ void station_trial_driver_tests(){
         const auto port=driver.port();const auto r=request();
         check(port.stage(port.context,r)&&f.resolves==0&&f.starts==1&&f.preparations==2&&f.arms==1&&
               !port.observe(port.context),"station stage requires explicit witness and no inferred IP");
-        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        const auto now=platform_monotonic_tick();if(!now)::thm::qualification::test_diagnostic::abort_at();
         f.trial=WifiTrialEvidence{r,{2,1},*now};
         f.trial->request.profile=21;
         check(!port.observe(port.context)&&!port.finish(port.context,r),"foreign trial refuses");
@@ -5885,7 +5886,7 @@ void station_trial_driver_tests(){
         Fixture f;StationTrialDriver driver(f.credentials(),f.radio(),f.witness());
         const auto port=driver.port();const auto r=request();
         check(port.stage(port.context,r),"finish contradiction fixture");
-        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        const auto now=platform_monotonic_tick();if(!now)::thm::qualification::test_diagnostic::abort_at();
         f.trial=WifiTrialEvidence{r,{2,1},*now};
         check(port.observe(port.context).has_value(),"exact trial before finish");
         f.trial->network.address=2;
@@ -5919,7 +5920,7 @@ void wifi_device_key_tests(){
         WifiDeviceKeyOwner owner(17,root,authority);
         const auto source=owner.source();
         WifiDeviceKey output{};f.output=&output;output.fill(77);
-        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        const auto now=platform_monotonic_tick();if(!now)::thm::qualification::test_diagnostic::abort_at();
         const bool ok=source.resolve(source.context,kind==7?18U:17U,{1,10},*now+1000000,output);
         check(ok==(kind==0)&&std::all_of(output.begin(),output.end(),[&](auto b){return b==(ok?42:0);})&&
               f.derivations==((kind==0||(kind>=3&&kind<=6))?1U:0U),
@@ -5976,11 +5977,11 @@ void printer_trust_profile_tests(){
     {
         NvsPrinterTrustAuthority abandoned(17,anchor.port());
         const auto port=abandoned.port();
-        if(!abandoned.issue(token,5000000,true))std::abort();
+        if(!abandoned.issue(token,5000000,true))::thm::qualification::test_diagnostic::abort_at();
         const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,1000000);
-        if(!deadline)std::abort();
+        if(!deadline)::thm::qualification::test_diagnostic::abort_at();
         const LanTlsAdmission request{profile.endpoint,token,profile.query,profile.name.data(),profile.ca_sha256,*deadline};
-        if(!port.claim(port.context,request,*now))std::abort();
+        if(!port.claim(port.context,request,*now))::thm::qualification::test_diagnostic::abort_at();
         port.finish(port.context,request,false);
         auto second=token;++second.operation;
         check(!abandoned.renew(second,5000000,true),"printer trust unsuccessful release terminal");
@@ -5995,7 +5996,7 @@ void printer_trust_profile_tests(){
         check(repeat.issue(token,5000000,true)&&!repeat.renew(second,5000000,true),
               "printer trust renewal requires finished grant");
         const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,1000000);
-        if(!deadline)std::abort();
+        if(!deadline)::thm::qualification::test_diagnostic::abort_at();
         const LanTlsAdmission request{profile.endpoint,token,profile.query,profile.name.data(),profile.ca_sha256,*deadline};
         check(port.claim(port.context,request,*now)&&!repeat.renew(second,5000000,true),
               "printer trust renewal refuses active grant");
@@ -6005,7 +6006,7 @@ void printer_trust_profile_tests(){
               repeat.renew(second,5000000,true)&&store.writes==writes,
               "printer trust exact next renewal without flash writes");
         const auto now2=platform_monotonic_tick(),deadline2=platform_deadline(now2,1000000);
-        if(!deadline2)std::abort();
+        if(!deadline2)::thm::qualification::test_diagnostic::abort_at();
         const LanTlsAdmission next_request{profile.endpoint,second,profile.query,profile.name.data(),profile.ca_sha256,*deadline2};
         check(!port.claim(port.context,request,*now2)&&port.claim(port.context,next_request,*now2)&&
               port.check(port.context,next_request,*now2),"printer trust stable port new grant only");
@@ -6016,7 +6017,7 @@ void printer_trust_profile_tests(){
               !repeat.restart(replacement,5000000,false)&&repeat.restart(replacement,5000000,true),
               "printer trust replacement only after approved completed run");
         const auto next_now=platform_monotonic_tick(),next_deadline=platform_deadline(next_now,1000000);
-        if(!next_deadline)std::abort();
+        if(!next_deadline)::thm::qualification::test_diagnostic::abort_at();
         const LanTlsAdmission replacement_request{profile.endpoint,replacement,profile.query,profile.name.data(),profile.ca_sha256,*next_deadline};
         check(!port.claim(port.context,next_request,*next_now)&&port.claim(port.context,replacement_request,*next_now),
               "printer trust replacement rejects old session");
@@ -6031,7 +6032,7 @@ void printer_trust_profile_tests(){
         check(!authority.issue(token,5000000,false)&&authority.issue(token,5000000,true)&&
               !authority.issue(token,5000000,true),"printer trust fresh one-operation issuance");
         const auto now=platform_monotonic_tick(),deadline=platform_deadline(now,1000000);
-        if(!deadline)std::abort();
+        if(!deadline)::thm::qualification::test_diagnostic::abort_at();
         const LanTlsAdmission request{profile.endpoint,token,profile.query,profile.name.data(),profile.ca_sha256,*deadline};
         check(port.claim(port.context,request,*now)&&port.check(port.context,request,*now)&&
               !port.claim(port.context,request,*now),"printer trust live anchored grant");
@@ -6247,11 +6248,11 @@ void application_nvs_wifi_tests(){
               "mutable NVS buffer decodes complete 64-bit fields");
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},
             {backend.backend(),f.approval(),f.wifi.port(),5000000,1000000});
-        const auto before=platform_monotonic_tick();if(!before)std::abort();
+        const auto before=platform_monotonic_tick();if(!before)::thm::qualification::test_diagnostic::abort_at();
         check(f.wifi.submit({{1,1},1,*before,LinkPhase::addressed},before)&&
               app.begin_wifi_setup(1,1,20,5000000,true)==W::testing&&f.storage.writes==0&&f.active,
               "stage does not persist credentials or selected profile");
-        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        const auto now=platform_monotonic_tick();if(!now)::thm::qualification::test_diagnostic::abort_at();
         if(!f.active)return;
         f.evidence=WifiTrialEvidence{*f.active,{2,1},*now};
         check(f.wifi.submit({{2,1},1,*now,LinkPhase::addressed},now)&&
@@ -6307,7 +6308,7 @@ void application_nvs_wifi_tests(){
             {backend.backend(),f.approval(),events.port(),5000000,1000000,&slot,kind==2?stored:WifiStoredCredentialSource{}});
         constexpr std::array<std::uint8_t,2> ssid{'T','H'};
         constexpr std::array<std::uint8_t,8> password{'x','x','x','x','x','x','x','x'};
-        const auto before=platform_monotonic_tick();if(!before)std::abort();
+        const auto before=platform_monotonic_tick();if(!before)::thm::qualification::test_diagnostic::abort_at();
         check(!events.port().current(before)&&!events.trial_evidence(),"fresh first-connect event fixture");
         const pa::AdvisoryConfig config{{pa::PrinterProvider::prusa,11,22},true,true,false,10000000,0,0};
         check(!app.select_printer(events.port(),config)&&
@@ -6329,7 +6330,7 @@ void application_nvs_wifi_tests(){
             unsigned long long length{};
             if(crypto_aead_xchacha20poly1305_ietf_encrypt(sealed.record.data()+56,&length,
                 plain.data(),plain.size(),header.data(),header.size(),nullptr,
-                sealed.record.data()+32,test_key.data())!=0||length!=114)std::abort();
+                sealed.record.data()+32,test_key.data())!=0||length!=114)::thm::qualification::test_diagnostic::abort_at();
             sodium_memzero(plain.data(),plain.size());
             sealed_wifi_nvs_test_store=&sealed;
             check(app.begin_selected_wifi_restore(1,5000000,false)==W::refused&&
@@ -6409,7 +6410,7 @@ void application_nvs_wifi_tests(){
         StationCredentials out{};const auto port=slot.port();
         check(!port.resolve(port.context,selected,out)&&!out.password_size,
               "slot consumed before trial approval");
-        const auto event=platform_monotonic_tick();if(!event)std::abort();
+        const auto event=platform_monotonic_tick();if(!event)::thm::qualification::test_diagnostic::abort_at();
         check(events.enqueue_association(ssid,event)&&events.enqueue(StationEvent::ipv4_ready,event)&&
               !events.trial_evidence()&&
               app.confirm_wifi_setup(1,true)==W::committed&&f.storage.writes==(restore?0U:1U)&&
@@ -7245,7 +7246,7 @@ void application_wifi_setup_tests(){
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,local,{},ports);
         check(app.begin_wifi_setup(1,1,20,750000,true)==R::testing&&f.staged,
               "dashboard cleanup deadline trial fixture");
-        if(!f.staged)std::abort();
+        if(!f.staged)::thm::qualification::test_diagnostic::abort_at();
         const auto expiry=f.staged->expiry;
         NetworkOwnerLoop loop(app,2000000,5000000);
         const auto first=loop.dispatch_notifications(owner_work_bit|owner_display_bit);
@@ -7317,7 +7318,7 @@ void application_wifi_setup_tests(){
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,{}, {},ports);
         check(app.begin_wifi_setup(1,1,20,5000000,true)==R::testing&&f.staged,"asynchronous trial fixture");
         const auto observed=platform_monotonic_tick();
-        if(!observed||!f.staged)std::abort();
+        if(!observed||!f.staged)::thm::qualification::test_diagnostic::abort_at();
         f.id={2,1};f.evidence=WifiTrialEvidence{*f.staged,f.id,*observed};
         check(app.confirm_wifi_setup(1,true)==R::committed&&f.commits==1&&
               f.evidence->observed_at==*observed&&app.select_printer(ports.network,config),
@@ -7624,31 +7625,31 @@ void application_printer_http_tests(){
         if(phase){
             std::array<char,192> request{};std::size_t used{};
             for(unsigned i=0;i<100;++i){
-                if(exchange.step(10)!=P::pending)std::abort();
+                if(exchange.step(10)!=P::pending)::thm::qualification::test_diagnostic::abort_at();
                 if(pair.readable(pair.server)){
                     auto len=recv(pair.server,request.data()+used,request.size()-used,MSG_DONTWAIT);
                     if(len>0)used+=static_cast<std::size_t>(len);
                 }
                 if(std::string_view(request.data(),used).ends_with("\r\n\r\n"))break;
             }
-            if(!std::string_view(request.data(),used).ends_with("\r\n\r\n"))std::abort();
+            if(!std::string_view(request.data(),used).ends_with("\r\n\r\n"))::thm::qualification::test_diagnostic::abort_at();
         }
         if(phase>=2){
             constexpr std::string_view frame="HTTP/1.1 200 OK\r\nContent-Length: 2\r\nContent-Type: application/json\r\n\r\n{}";
             if(send(pair.server,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||
-               !pair.readable(fd))std::abort();
+               !pair.readable(fd))::thm::qualification::test_diagnostic::abort_at();
             if(phase==3){
-                if(shutdown(pair.server,SHUT_WR)!=0)std::abort();
+                if(shutdown(pair.server,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
                 // Drain every data segment before the deliberately faulty EOF turn.
                 for(unsigned i=0;i<100;++i){
-                    if(!pair.readable(fd))std::abort();
+                    if(!pair.readable(fd))::thm::qualification::test_diagnostic::abort_at();
                     char c{};
                     const auto peek=recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT);
                     if(peek==0)break;
-                    if(peek<0||exchange.step(10)!=P::pending)std::abort();
+                    if(peek<0||exchange.step(10)!=P::pending)::thm::qualification::test_diagnostic::abort_at();
                 }
                 char c{};
-                if(recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT)!=0)std::abort();
+                if(recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT)!=0)::thm::qualification::test_diagnostic::abort_at();
             }
         }
         const auto reads=samples.networks;
@@ -7707,12 +7708,12 @@ void application_printer_http_tests(){
             sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
             socklen_t len=sizeof(addr);
             if(listener<0||bind(listener,reinterpret_cast<sockaddr*>(&addr),len)||listen(listener,1)||
-               getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len))std::abort();
+               getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len))::thm::qualification::test_diagnostic::abort_at();
             begun=exchange.begin_local(ntohs(addr.sin_port),ReadOnlyQuery::prusalink_status,token,20,10);
             pollfd ready{listener,POLLIN,0};
-            if(poll(&ready,1,500)<=0)std::abort();
+            if(poll(&ready,1,500)<=0)::thm::qualification::test_diagnostic::abort_at();
             peer=accept(listener,nullptr,nullptr);
-            if(peer<0)std::abort();
+            if(peer<0)::thm::qualification::test_diagnostic::abort_at();
             peer_owner.emplace(peer);
         }else{
             pair.emplace();
@@ -7753,7 +7754,7 @@ void application_printer_http_tests(){
         }};
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
         const pa::AdvisoryConfig config{{snapmaker?Provider::snapmaker:Provider::prusa,11,22},true,true,false,10000000,0,0};
-        const auto tick=platform_monotonic_tick();if(!tick)std::abort();
+        const auto tick=platform_monotonic_tick();if(!tick)::thm::qualification::test_diagnostic::abort_at();
         constexpr NetworkIdentity id{1,1};
         const SessionToken token{L::http,id,1,1};
         check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(network,config,{},
@@ -7763,7 +7764,7 @@ void application_printer_http_tests(){
         sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
         socklen_t len=sizeof(addr);
         if(listener<0||bind(listener,reinterpret_cast<sockaddr*>(&addr),len)||listen(listener,1)||
-           getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len))std::abort();
+           getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&len))::thm::qualification::test_diagnostic::abort_at();
         const auto port=ntohs(addr.sin_port);
         pollfd readiness{listener,POLLIN,0};
         const std::string_view secret=snapmaker?std::string_view(source.secret):std::string_view{};
@@ -7779,9 +7780,9 @@ void application_printer_http_tests(){
               "one owned local connection under original operation deadline");
         if(snapmaker)check(source.secret[0]=='f',"borrowed provider mutated caller token after snapshot");
         const int peer=accept(listener,nullptr,nullptr);OwnedStream peer_owner(peer);
-        if(peer<0)std::abort();
+        if(peer<0)::thm::qualification::test_diagnostic::abort_at();
         if(lose_link){
-            const auto now=platform_monotonic_tick();if(!now)std::abort();
+            const auto now=platform_monotonic_tick();if(!now)::thm::qualification::test_diagnostic::abort_at();
             check(wifi.submit({{2,1},2,*now,LinkPhase::addressed},now)&&!app.printer_view().network&&
                   app.step_printer_http()==P::refused,"link loss retires pending connect before HTTP send");
             pollfd readable{peer,POLLIN,0};char byte{};
@@ -7806,7 +7807,7 @@ void application_printer_http_tests(){
             R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
         const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
             "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
-        if(send(peer,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||shutdown(peer,SHUT_WR)!=0)std::abort();
+        if(send(peer,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||shutdown(peer,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
         auto result=P::pending;
         for(unsigned i=0;i<100&&result==P::pending;++i){result=app.step_printer_http();std::this_thread::yield();}
         const auto view=app.printer_view();
@@ -7817,7 +7818,7 @@ void application_printer_http_tests(){
         NetworkStatusOwner wifi(10000000);
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
         const pa::AdvisoryConfig config{{provider,11,22},true,true,false,10000000,0,0};
-        const auto tick=platform_monotonic_tick();if(!tick)std::abort();
+        const auto tick=platform_monotonic_tick();if(!tick)::thm::qualification::test_diagnostic::abort_at();
         constexpr NetworkIdentity id{1,1};
         const bool snapmaker=provider==Provider::snapmaker;
         check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config,{},
@@ -7866,7 +7867,7 @@ void application_printer_http_tests(){
         const auto frame=std::string("HTTP/1.1 200 OK\r\nContent-Length: ")+std::to_string(body.size())+
             "\r\nContent-Type: application/json\r\n\r\n"+std::string(body);
         if(send(pair.server,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||
-           shutdown(pair.server,SHUT_WR)!=0)std::abort();
+           shutdown(pair.server,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
         auto result=P::pending;
         for(unsigned i=0;i<100&&result==P::pending;++i){
             result=app.step_printer_http();
@@ -7889,7 +7890,7 @@ void application_printer_http_tests(){
         NetworkStatusOwner wifi(10000000);
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
         const pa::AdvisoryConfig config{{Provider::prusa,11,22},true,true,false,10000000,0,0};
-        const auto tick=platform_monotonic_tick();if(!tick)std::abort();
+        const auto tick=platform_monotonic_tick();if(!tick)::thm::qualification::test_diagnostic::abort_at();
         constexpr NetworkIdentity id{1,1};constexpr SessionToken token{L::http,id,1,1};
         check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&app.select_printer(wifi.port(),config),"failure fixture");
         TcpPair pair;const int fd=pair.client;pair.client=-1;
@@ -7903,14 +7904,14 @@ void application_printer_http_tests(){
                   "unconfigured printer-only fixture is scheduled without admitting Wi-Fi");
             check(app.local_stop()==thm::LocalStopStatus::delivered_mock,"STOP during pending HTTP");
         }else if(kind==1){
-            const auto now=platform_monotonic_tick();if(!now)std::abort();
+            const auto now=platform_monotonic_tick();if(!now)::thm::qualification::test_diagnostic::abort_at();
             check(wifi.submit({{2,1},1,*now,LinkPhase::addressed},now),"network changes during pending HTTP");
             check(!app.printer_view().network&&closed_fd(fd),
                   "first passive view of changed network closes pending socket without a transport step");
         }else{
             std::array<char,session_capacity+1> over{};over.fill('x');
             if(send(pair.server,over.data(),over.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(over.size())||
-               shutdown(pair.server,SHUT_WR)!=0)std::abort();
+               shutdown(pair.server,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
         }
         auto result=app.step_printer_http();
         for(unsigned i=0;i<100&&result==P::pending;++i){result=app.step_printer_http();std::this_thread::yield();}
@@ -7956,7 +7957,7 @@ void passive_printer_field_age_tests(){
         }},{},0};
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,local);
         const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,age,0,0};
-        const auto started=platform_monotonic_tick();if(!started)std::abort();
+        const auto started=platform_monotonic_tick();if(!started)::thm::qualification::test_diagnostic::abort_at();
         check(wifi.submit({id,1,*started,LinkPhase::addressed},started)&&app.select_printer(borrowed,config)&&
               app.begin_printer(id,1,session_budget),"passive field age selected session");
         auto submit=[&](std::uint64_t op,std::string_view body){
@@ -7967,7 +7968,7 @@ void passive_printer_field_age_tests(){
         };
         check(submit(1,explicit_unknown?unknown:known),"passive field age parsed report");
         const auto original=app.printer_view();
-        if(!original.observation.activity||!original.observation.progress_permille)std::abort();
+        if(!original.observation.activity||!original.observation.progress_permille)::thm::qualification::test_diagnostic::abort_at();
         const auto observed=original.observation.activity->observed_at;
         check(original.observation.progress_permille->observed_at==observed&&
               original.revisions.activity==1&&original.revisions.progress==1&&
@@ -8044,7 +8045,7 @@ void application_printer_tests(){
               !app.select_printer(wifi.port(),config,serial,profile)&&
               !app.begin_printer({1,1},1,1000000),"one selected passive provider, no implicit network");
         const auto now=platform_monotonic_tick();
-        if(!now)std::abort();
+        if(!now)::thm::qualification::test_diagnostic::abort_at();
         constexpr NetworkIdentity id{1,1};
         check(wifi.submit({id,1,*now,LinkPhase::addressed},now)&&
               app.begin_printer(id,1,5000000),"explicit application printer session");
@@ -8115,7 +8116,7 @@ void application_printer_tests(){
         }};
         CandidatePrinter printer;
         const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,10000000,0,0};
-        const auto started=platform_monotonic_tick();if(!started)std::abort();
+        const auto started=platform_monotonic_tick();if(!started)::thm::qualification::test_diagnostic::abort_at();
         check(wifi.submit({id,1,*started,LinkPhase::addressed},started)&&printer.select(borrowed,config)&&
               printer.begin(id,1,pending?5000000:budget),"passive view deadline fixture selected session");
         auto lower=started,upper=platform_monotonic_tick();
@@ -8173,7 +8174,7 @@ void application_printer_tests(){
     {
         constexpr NetworkIdentity id{1,1};NetworkStatusOwner wifi(10000000);
         CandidatePrinter printer;
-        const auto now=platform_monotonic_tick();if(!now)std::abort();
+        const auto now=platform_monotonic_tick();if(!now)::thm::qualification::test_diagnostic::abort_at();
         const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,10000000,0,0};
         check(wifi.submit({id,1,*now,LinkPhase::addressed},now)&&printer.select(wifi.port(),config)&&
               printer.begin(id,1,100000),"passive view already-expired session control");
@@ -8207,7 +8208,7 @@ void application_printer_tests(){
         }};
         CandidatePrinter printer;
         const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,10000000,0,0};
-        const auto tick=platform_monotonic_tick();if(!tick)std::abort();
+        const auto tick=platform_monotonic_tick();if(!tick)::thm::qualification::test_diagnostic::abort_at();
         check(wifi.submit({id,1,*tick,LinkPhase::addressed},tick)&&printer.select(borrowed,config)&&
               printer.begin(id,1,5000000),"provider completion deadline fixture");
         constexpr std::string_view body=R"({"printer":{"state":"PRINTING"},"job":{"progress":50}})";
@@ -8220,10 +8221,10 @@ void application_printer_tests(){
         const unsigned completion_reads=http?11U:9U;
         if(http){
             pair.emplace();fd=pair->client;pair->client=-1;
-            if(!printer.begin_http(OwnedStream(fd),token,duration))std::abort();
+            if(!printer.begin_http(OwnedStream(fd),token,duration))::thm::qualification::test_diagnostic::abort_at();
             std::array<char,192> request{};std::size_t used{};
             for(unsigned i=0;i<100;++i){
-                if(printer.step_http()!=PrinterHttpProgress::pending)std::abort();
+                if(printer.step_http()!=PrinterHttpProgress::pending)::thm::qualification::test_diagnostic::abort_at();
                 if(pair->readable(pair->server)){
                     const auto count=recv(pair->server,request.data()+used,request.size()-used,MSG_DONTWAIT);
                     if(count>0)used+=static_cast<std::size_t>(count);
@@ -8232,17 +8233,17 @@ void application_printer_tests(){
             }
             if(!std::string_view(request.data(),used).ends_with("\r\n\r\n")||
                send(pair->server,frame.data(),frame.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(frame.size())||
-               shutdown(pair->server,SHUT_WR)!=0)std::abort();
+               shutdown(pair->server,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
             // Drain data, then exercise the actual EOF/parse/take/notify turn.
             for(unsigned i=0;i<100;++i){
-                if(!pair->readable(fd))std::abort();
+                if(!pair->readable(fd))::thm::qualification::test_diagnostic::abort_at();
                 char c{};
                 const auto peek=recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT);
                 if(peek==0)break;
-                if(peek<0||printer.step_http()!=PrinterHttpProgress::pending)std::abort();
+                if(peek<0||printer.step_http()!=PrinterHttpProgress::pending)::thm::qualification::test_diagnostic::abort_at();
             }
             char c{};
-            if(recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT)!=0)std::abort();
+            if(recv(fd,&c,1,MSG_PEEK|MSG_DONTWAIT)!=0)::thm::qualification::test_diagnostic::abort_at();
             probe.reads=0;probe.delay_at=late?completion_reads:0;
             delivered=printer.step_http()==PrinterHttpProgress::delivered;
         }else{
@@ -8277,7 +8278,7 @@ void application_printer_tests(){
         CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1);
         const pa::AdvisoryConfig config{{P::prusa,11,22},true,true,false,10000000,0,0};
         const auto now=platform_monotonic_tick();
-        if(!now)std::abort();
+        if(!now)::thm::qualification::test_diagnostic::abort_at();
         constexpr NetworkIdentity id{1,1};
         check(wifi.submit({id,1,*now,LinkPhase::addressed},now)&&
               app.select_printer(borrowed,config)&&app.begin_printer(id,1,5000000),
@@ -8396,26 +8397,26 @@ void web_tcp_worker_cutoff_tests(){
             WebWorkerObservation r{};
             for(;;){
                 if(channel.take(id,tick,r))return r;
-                if(now()>=limit)std::abort();
+                if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
                 std::this_thread::yield();
             }
         };
         auto start=now();auto ticket=channel.submit(WebWorkerOp::open,0,start,start+3000000);
-        if(!ticket)std::abort();
+        if(!ticket)::thm::qualification::test_diagnostic::abort_at();
         auto opened=wait(*ticket,start);
-        if(!opened.current||!opened.result.port)std::abort();
+        if(!opened.current||!opened.result.port)::thm::qualification::test_diagnostic::abort_at();
         int fd=connect_peer(opened.result.port);
         start=now();ticket=channel.submit(WebWorkerOp::accept,0,start,start+3000000);
-        if(!ticket)std::abort();
+        if(!ticket)::thm::qualification::test_diagnostic::abort_at();
         auto accepted=wait(*ticket,start);
-        if(!accepted.current||!accepted.result.scope)std::abort();
+        if(!accepted.current||!accepted.result.scope)::thm::qualification::test_diagnostic::abort_at();
         start=now();const auto cutoff=start+1000000;
         probe.deadline=cutoff;
         inject.store(true,std::memory_order_release);
-        while(!armed.load(std::memory_order_acquire)){if(now()>=cutoff)std::abort();std::this_thread::yield();}
+        while(!armed.load(std::memory_order_acquire)){if(now()>=cutoff)::thm::qualification::test_diagnostic::abort_at();std::this_thread::yield();}
         const std::array<std::uint8_t,1> data{0x42};
         ticket=channel.submit(WebWorkerOp::write,accepted.result.scope,start,cutoff,1,data);
-        if(!ticket)std::abort();
+        if(!ticket)::thm::qualification::test_diagnostic::abort_at();
         std::uint8_t byte{};
         const bool actual=readable(fd)&&recv(fd,&byte,1,MSG_DONTWAIT)==1&&byte==data[0];
         WebWorkerObservation early{};
@@ -8425,7 +8426,7 @@ void web_tcp_worker_cutoff_tests(){
               "actual worker wire side effect while owner continues and STOP never waits");
         const auto observed=pending?wait(*ticket,start):early;
         const auto limit=now()+3000000;
-        while(channel.stop_state()==WebWorkerStop::requested){if(now()>=limit)std::abort();std::this_thread::yield();}
+        while(channel.stop_state()==WebWorkerStop::requested){if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();std::this_thread::yield();}
         delayed.join();
         check(!observed.current&&observed.result.outcome==WebWorkerOutcome::accepted&&
               observed.result.size==1&&probe.calls==1&&probe.result==1&&probe.after&&*probe.after>=cutoff,
@@ -8439,6 +8440,7 @@ void web_tcp_worker_cutoff_tests(){
 }
 #include "web_async_preview_tests.hpp"
 int main(){
+std::setvbuf(stdout,nullptr,_IOLBF,0);
 const auto async_before=n,async_failed=failed;
 thm::qualification::async_preview_tests([](bool ok,char const* message){check(ok,message);});
 std::printf("THERMION_WEB_ASYNC_PREVIEW %u/%u\n",n-async_before-(failed-async_failed),n-async_before);

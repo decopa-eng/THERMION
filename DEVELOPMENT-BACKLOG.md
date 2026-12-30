@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Rev648 first exact source attempt beae23a743c2afc4acd0002d5507eb08fb581038 failed retained ELF isolation audit (job 163596361511, forbidden compile-only probe name) and native ON (job 163596361974, exit 134 with no diagnostic); SDK Linux including 11/11 retirement and native OFF passed on that attempt. Correct named callback and probe wrapper optimization boundary; make native fixture abort locations visible without weakening checks. Fresh exact CI required; not a completed revision. See spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-CONTINUITY-REV648.json.
+
+
 Rev648 candidate (2026-12-31 owner local date, same-agent technical self-review): [Receipt](spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-CONTINUITY-REV648.json); exact input 9b5b2d994b9a1db5fb74d004b24789fa85dc8097. After web-only retirement, bridge turns bypass all root notification dispatch. Trusted local STOP, display and input-loss can be stranded even though root is still live. Separate web retired and owner terminal dispositions. Continue trusted root event dispatch with priority before stale result drain, finite wake while worker still owns cleanup, one terminal diagnostic observation then ordinary root wait; no live web gate, listener reopen or credit. Actual SDK Linux real pending peer revoke then display, coalesced STOP, worker EOF and delayed local display, terminal input loss; 11 explicit assertions. Exact CI pending; WF-12 / WF-15 / INT-344-B: verify exact Rev648 source/native/SDK/retained C3 evidence, promote record and stop at three-verified-revision owner checkpoint.
 
 

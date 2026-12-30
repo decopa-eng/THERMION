@@ -1,4 +1,5 @@
 #pragma once
+#include "fixture_abort.hpp"
 #include "web_worker_channel.hpp"
 #include <thread>
 #include <atomic>
@@ -63,7 +64,7 @@ void web_worker_channel_tests(Check check){
         auto id=terminal.submit(WebWorkerOp::write,7,10,20,3,payload);
         const bool cmd=terminal.claim(command);
         WebWorkerResult observed{1,7,mode==3?WebWorkerOutcome::uncertain:WebWorkerOutcome::accepted,0,mode==3?0U:2U,{}};
-        if(!id||!cmd||!terminal.complete(observed))std::abort();
+        if(!id||!cmd||!terminal.complete(observed))::thm::qualification::test_diagnostic::abort_at();
         std::optional<std::uint64_t> now=mode==0?std::optional<std::uint64_t>{20}:mode==1?std::optional<std::uint64_t>{9}:mode==2?std::nullopt:std::optional<std::uint64_t>{11};
         check(terminal.take(*id,now,o)&&!o.current&&o.result.size==observed.size&&
               terminal.stop_state()==WebWorkerStop::requested&&!terminal.submit(WebWorkerOp::open,0,11,20),
@@ -85,9 +86,9 @@ void web_worker_channel_tests(Check check){
                 WebWorkerResult result{q.ticket,q.scope,WebWorkerOutcome::accepted,0,q.size,{}};
                 result.bytes=q.bytes;
                 if(q.bytes[0]==static_cast<std::uint8_t>(q.ticket))++consumed;
-                if(!shared.complete(result))std::abort();
+                if(!shared.complete(result))::thm::qualification::test_diagnostic::abort_at();
             }else if(shared.stop_state()==WebWorkerStop::requested){
-                if(!shared.acknowledge_stop(true))std::abort();
+                if(!shared.acknowledge_stop(true))::thm::qualification::test_diagnostic::abort_at();
                 break;
             }else std::this_thread::yield();
         }
@@ -96,7 +97,7 @@ void web_worker_channel_tests(Check check){
     for(unsigned i=1;i<=256;++i){
         const std::array<std::uint8_t,1> data{static_cast<std::uint8_t>(i)};
         auto id=shared.submit(WebWorkerOp::write,1,1,2,1,data);
-        if(!id)std::abort();
+        if(!id)::thm::qualification::test_diagnostic::abort_at();
         while(!shared.take(*id,1,o))std::this_thread::yield();
         matched=matched&&o.current&&o.result.ticket==*id&&o.result.bytes[0]==data[0];
     }

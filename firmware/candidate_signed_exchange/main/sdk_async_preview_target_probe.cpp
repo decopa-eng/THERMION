@@ -8,6 +8,15 @@ using TargetPreview=AsyncWebPreview<SdkWebWorkerTask>;
 using TargetBridge=SdkAsyncPreviewOwner<SelectedRuntimeRoot>;
 using TargetDomain=SdkAsyncPreviewDomain<SelectedRuntimeRoot>;
 namespace {
+// Share a named publisher between the compile-only and retained bridge
+// paths. A compiler may merge equivalent template instantiations; none
+// of those shared helpers should carry the compile-only wrapper identity.
+struct TargetPublisher {
+    SelectedRuntimeRoot const& root;
+    [[nodiscard]] bool operator()(char const* report) const noexcept {
+        return selected_runtime_publish(root,report);
+    }
+};
 // Access only via explicit qualification call. No global constructor,
 // registration or call from selected startup. Storage is never rebound.
 [[gnu::noinline]] std::optional<TargetDomain>& target_domain_slot() noexcept {
@@ -19,15 +28,13 @@ namespace {
 [[gnu::used]] std::array<std::byte,sizeof(TargetPreview)> target_preview_layout{};
 [[gnu::used]] std::array<std::byte,sizeof(TargetBridge)> target_bridge_layout{};
 }
-extern "C" [[gnu::used,gnu::noinline]] bool thm_async_target_arm_probe(
+extern "C" [[gnu::used,gnu::noipa]] bool thm_async_target_arm_probe(
     TargetBridge& bridge,bool approval,std::uint64_t cutoff) noexcept {
     return bridge.arm(approval,cutoff);
 }
-extern "C" [[gnu::used,gnu::noinline]] SdkAsyncPreviewTurn thm_async_target_turn_probe(
+extern "C" [[gnu::used,gnu::noipa]] SdkAsyncPreviewTurn thm_async_target_turn_probe(
     TargetBridge& bridge,SelectedRuntimeRoot& root,bool approval) noexcept {
-    return bridge.turn(approval,[&](char const* report) noexcept {
-        return selected_runtime_publish(root,report);
-    });
+    return bridge.turn(approval,TargetPublisher{root});
 }
 extern "C" [[gnu::used,gnu::noinline]] bool thm_async_target_domain_arm(
     SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
@@ -42,9 +49,7 @@ extern "C" [[gnu::used,gnu::noinline]] SdkAsyncPreviewTurn thm_async_target_doma
     bool (*local)() noexcept) noexcept {
     auto& slot=target_domain_slot();
     if(!slot||!local)return SdkAsyncPreviewTurn::retired;
-    return slot->advance(local,[&](char const* report) noexcept {
-        return selected_runtime_publish(slot->root(),report);
-    });
+    return slot->advance(local,TargetPublisher{slot->root()});
 }
 }
 #endif

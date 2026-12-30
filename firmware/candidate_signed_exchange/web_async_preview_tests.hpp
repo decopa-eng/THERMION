@@ -1,4 +1,5 @@
 #pragma once
+#include "fixture_abort.hpp"
 #include "web_async_preview.hpp"
 #include <string>
 #include <cstdlib>
@@ -10,11 +11,11 @@ template<class Check> void async_preview_tests(Check check){
     WebWorkerCommand q{};
     std::uint64_t now=10;
     auto step=[&]{p.turn(now++,WebAdmission::admitted);};
-    auto claim=[&](Op op){step();const bool ok=c.claim(q);if(!ok||q.op!=op)std::abort();};
+    auto claim=[&](Op op){step();const bool ok=c.claim(q);if(!ok||q.op!=op)::thm::qualification::test_diagnostic::abort_at();};
     auto complete=[&](O result,std::size_t n=0,std::string_view payload={},std::uint64_t scope=0,std::uint16_t port=0){
         WebWorkerResult r{q.ticket,scope?scope:q.scope,result,port,n,{}};
         for(std::size_t i=0;i<payload.size();++i)r.bytes[i]=static_cast<std::uint8_t>(payload[i]);
-        if(!c.complete(r))std::abort();
+        if(!c.complete(r))::thm::qualification::test_diagnostic::abort_at();
         step();
     };
     check(p.wake_cutoff()==1010&&!p.pending(),"initial pure listener cutoff hint");
@@ -68,10 +69,10 @@ template<class Check> void async_preview_tests(Check check){
         WebWorkerCommand cmd{};
         const auto do_result=[&](std::uint64_t t,Op op,O outcome,std::uint64_t scope,std::uint16_t port,std::string_view body={}){
             other.turn(t,WebAdmission::admitted);
-            if(!channel.claim(cmd)||cmd.op!=op)std::abort();
+            if(!channel.claim(cmd)||cmd.op!=op)::thm::qualification::test_diagnostic::abort_at();
             WebWorkerResult r{cmd.ticket,scope,outcome,port,body.size(),{}};
             std::copy(body.begin(),body.end(),r.bytes.begin());
-            if(!channel.complete(r))std::abort();
+            if(!channel.complete(r))::thm::qualification::test_diagnostic::abort_at();
             other.turn(t+1,WebAdmission::admitted);
         };
         do_result(10,Op::open,O::accepted,0,1234);
@@ -81,9 +82,9 @@ template<class Check> void async_preview_tests(Check check){
             check(other.state()==S::stopped&&!other.pending(),"accepted peer cannot renew original idle epoch");
         }else{
             other.turn(14,WebAdmission::admitted);
-            if(!channel.claim(cmd)||cmd.op!=Op::read)std::abort();
+            if(!channel.claim(cmd)||cmd.op!=Op::read)::thm::qualification::test_diagnostic::abort_at();
             WebWorkerResult r{cmd.ticket,1,O::accepted,0,req.size(),{}};
-            std::copy(req.begin(),req.end(),r.bytes.begin());if(!channel.complete(r))std::abort();
+            std::copy(req.begin(),req.end(),r.bytes.begin());if(!channel.complete(r))::thm::qualification::test_diagnostic::abort_at();
             other.turn(15,WebAdmission::admitted);
             if(mode==1)other.turn(16,WebAdmission::admitted);
             else other.turn(15,WebAdmission::denied);
@@ -93,9 +94,9 @@ template<class Check> void async_preview_tests(Check check){
     for(unsigned mode=0;mode<4;++mode){
         WebWorkerChannel channel;AsyncWebPreview<WebWorkerChannel> other(channel,10,20,5,4);
         other.turn(10,WebAdmission::admitted);WebWorkerCommand cmd{};
-        if(!channel.claim(cmd))std::abort();
+        if(!channel.claim(cmd))::thm::qualification::test_diagnostic::abort_at();
         WebWorkerResult result{cmd.ticket,0,O::accepted,1234,0,{}};
-        if(!channel.complete(result))std::abort();
+        if(!channel.complete(result))::thm::qualification::test_diagnostic::abort_at();
         std::optional<std::uint64_t> stamp=mode==0?std::nullopt:mode==1?std::optional<std::uint64_t>{9}:mode==2?std::optional<std::uint64_t>{30}:std::optional<std::uint64_t>{11};
         other.turn(stamp,mode==3?WebAdmission::denied:WebAdmission::admitted);
         check(other.state()==S::stopped&&other.port()==0&&channel.stop_state()==WebWorkerStop::requested,"missing reversed expired or revoked observation fails closed");

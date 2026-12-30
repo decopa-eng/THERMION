@@ -1,5 +1,6 @@
 #pragma once
 // Shared original POSIX/SDK Linux qualification fixture; never target-run.
+#include "fixture_abort.hpp"
 #include "web_tcp_worker.hpp"
 #include <arpa/inet.h>
 #include <sys/socket.h>
@@ -12,12 +13,12 @@
 #include <algorithm>
 namespace thm::qualification::web_worker_test {
 inline std::uint64_t now(){
-    auto const t=platform_monotonic_tick();if(!t)std::abort();return *t;
+    auto const t=platform_monotonic_tick();if(!t)::thm::qualification::test_diagnostic::abort_at();return *t;
 }
 inline int connect_peer(std::uint16_t port){
     int fd=socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
     sockaddr_in a{};a.sin_family=AF_INET;a.sin_addr.s_addr=htonl(INADDR_LOOPBACK);a.sin_port=htons(port);
-    if(fd<0||connect(fd,reinterpret_cast<sockaddr*>(&a),sizeof(a))!=0)std::abort();
+    if(fd<0||connect(fd,reinterpret_cast<sockaddr*>(&a),sizeof(a))!=0)::thm::qualification::test_diagnostic::abort_at();
     return fd;
 }
 inline bool readable(int fd,int ms=1000){
@@ -33,12 +34,12 @@ void exchange(WebWorkerChannel& channel,Check check,Pump pump){
                        std::span<std::uint8_t const> data={}) {
         const auto start=now(),cutoff=start+3000000;
         auto ticket=channel.submit(op,scope,start,cutoff,size,data);
-        if(!ticket)std::abort();
+        if(!ticket)::thm::qualification::test_diagnostic::abort_at();
         WebWorkerObservation r{};
         for(;;){
             pump();
-            if(channel.take(*ticket,now(),r)){if(!r.current)std::abort();return r.result;}
-            if(now()>=cutoff)std::abort();
+            if(channel.take(*ticket,now(),r)){if(!r.current)::thm::qualification::test_diagnostic::abort_at();return r.result;}
+            if(now()>=cutoff)::thm::qualification::test_diagnostic::abort_at();
         }
     };
     auto r=run(WebWorkerOp::read,1,1);
@@ -46,20 +47,20 @@ void exchange(WebWorkerChannel& channel,Check check,Pump pump){
     r=run(WebWorkerOp::open);
     check(r.outcome==O::accepted&&r.port!=0&&r.scope==0,"private loopback TCP listener created");
     const auto port=r.port;
-    if(!port)std::abort();
+    if(!port)::thm::qualification::test_diagnostic::abort_at();
     check(run(WebWorkerOp::open).outcome==O::refused,"listener cannot be reopened");
     check(run(WebWorkerOp::accept).outcome==O::would_block,"empty real accept classified");
     int a=connect_peer(port);
     r=run(WebWorkerOp::accept);
     const auto first=r.scope;
     check(r.outcome==O::accepted&&first==1,"accepted exact first TCP lineage");
-    if(!first)std::abort();
+    if(!first)::thm::qualification::test_diagnostic::abort_at();
     check(run(WebWorkerOp::accept).outcome==O::refused,"sole peer owner not overwritten");
     check(run(WebWorkerOp::read,first,32).outcome==O::would_block,"empty real read classified");
     const std::array<std::uint8_t,4> data{21,42,63,84};
     check(run(WebWorkerOp::write,first+1,data.size(),data).outcome==O::refused&&
           !readable(a,0),"unminted write cannot reach wire");
-    if(send(a,data.data(),data.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(data.size()))std::abort();
+    if(send(a,data.data(),data.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(data.size()))::thm::qualification::test_diagnostic::abort_at();
     // Small loopback payload is available; still allow actual TCP fragmentation.
     std::array<std::uint8_t,4> observed{};std::size_t count{};bool clean_tail=true;
     for(unsigned i=0;i<64&&count<data.size();++i){
@@ -69,7 +70,7 @@ void exchange(WebWorkerChannel& channel,Check check,Pump pump){
             for(std::size_t j=r.size;j<r.bytes.size();++j)clean_tail=clean_tail&&r.bytes[j]==0;
             count+=r.size;
         }
-        else if(r.outcome!=O::would_block)std::abort();
+        else if(r.outcome!=O::would_block)::thm::qualification::test_diagnostic::abort_at();
         else std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
     check(count==data.size()&&observed==data,"actual accepted read bytes");
@@ -85,7 +86,7 @@ void exchange(WebWorkerChannel& channel,Check check,Pump pump){
     }
     check(r.outcome==O::accepted&&r.size==data.size()&&read==data.size()&&wire==data,
           "actual accepted local send and observed peer bytes");
-    if(shutdown(a,SHUT_WR)!=0)std::abort();
+    if(shutdown(a,SHUT_WR)!=0)::thm::qualification::test_diagnostic::abort_at();
     for(unsigned i=0;i<64;++i){
         r=run(WebWorkerOp::read,first,1);
         if(r.outcome!=O::would_block)break;
@@ -98,7 +99,7 @@ void exchange(WebWorkerChannel& channel,Check check,Pump pump){
     int b=connect_peer(port);
     r=run(WebWorkerOp::accept);
     check(r.outcome==O::accepted&&r.scope==first+1,"fresh peer cannot reuse prior scope");
-    const auto second=r.scope;if(!second)std::abort();
+    const auto second=r.scope;if(!second)::thm::qualification::test_diagnostic::abort_at();
     check(run(WebWorkerOp::release,first).outcome==O::refused,"stale release cannot close fresh peer");
     r=run(WebWorkerOp::write,second,1,std::span(data).first(1));
     std::uint8_t v{};
@@ -106,7 +107,7 @@ void exchange(WebWorkerChannel& channel,Check check,Pump pump){
           "fresh exact scope remains live after stale release");
     channel.request_stop();
     const auto limit=now()+3000000;
-    while(channel.stop_state()==WebWorkerStop::requested){pump();if(now()>=limit)std::abort();}
+    while(channel.stop_state()==WebWorkerStop::requested){pump();if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();}
     check(channel.stop_state()==WebWorkerStop::released&&eof(b)&&
           !channel.submit(WebWorkerOp::open,0,now(),now()+3000000),
           "STOP releases private listener and peer, no rearm");
@@ -119,7 +120,7 @@ void serial(Check check){
     // Actual queued work is not dispatched after its original budget.
     WebWorkerChannel late;WebTcpWorker expired(late);
     const auto start=now();auto id=late.submit(WebWorkerOp::open,0,start,start+1000);
-    if(!id)std::abort();
+    if(!id)::thm::qualification::test_diagnostic::abort_at();
     while(now()<start+1000)std::this_thread::yield();
     (void)expired.turn();
     // Even a supplied owner sample that looks timely cannot promote an

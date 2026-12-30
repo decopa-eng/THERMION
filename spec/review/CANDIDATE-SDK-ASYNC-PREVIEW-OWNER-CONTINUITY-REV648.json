@@ -28,22 +28,30 @@
   "previous_verified_commit": "d1ded1b35d642b2b235b6e115cd4f15ea81362bc",
   "owner_instruction": "2026-12-31 owner three-consecutive-verified-revision checkpoint at Rev648. No dependency on other agents.",
   "defect": "After web-only retirement, bridge turns bypass all root notification dispatch. Trusted local STOP, display and input-loss can be stranded even though root is still live.",
-  "design": "Separate web retired and owner terminal dispositions. Continue trusted root event dispatch with priority before stale result drain, finite wake while worker still owns cleanup, one terminal diagnostic observation then ordinary root wait; no live web gate, listener reopen or credit. Actual SDK Linux real pending peer revoke then display, coalesced STOP, worker EOF and delayed local display, terminal input loss; 11 explicit assertions.",
+  "design": "Separate web retired and owner terminal dispositions. Continue trusted root event dispatch with priority before stale result drain, finite wake while worker still owns cleanup, one terminal diagnostic observation then ordinary root wait; no live web gate, listener reopen or credit. Actual SDK Linux real pending peer revoke then display, coalesced STOP, worker EOF and delayed local display, terminal input loss; 11 explicit assertions. Correct retained link isolation after first source audit failure: common named callback and noipa compile-only probe wrappers, with unchanged strict symbol rule. Native fixture abort locations and pre-abort progress now logged (tests only, no assertion or deadline change).",
   "changes": [
+    "firmware/candidate_signed_exchange/fixture_abort.hpp",
     "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.cpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp",
     "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
     "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
     "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.hpp",
-    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "firmware/candidate_signed_exchange/web_async_preview_tests.hpp",
+    "firmware/candidate_signed_exchange/web_tcp_worker_checks.hpp",
+    "firmware/candidate_signed_exchange/web_worker_channel_tests.hpp"
   ],
   "tests_planned": [
     "Exact relevant native, SDK Linux and selected/fixture/retained C3 links; record actual checks and all workflow identity markers.",
-    "SDK retirement continuity 11/11, existing wake 6/6, native 5262 each; no repeated unrelated local native execution (SDK-only source change)."
+    "SDK retirement continuity 11/11, existing wake 6/6, native 5262 each; no repeated unrelated local native execution (SDK-only source change).",
+    "Fresh exact source CI after corrected target probe and native diagnostic inputs; earlier failed and successful attempt IDs retained."
   ],
   "limitations": [
     "No external peer, selected worker registration or activation, target execution, runtime heap/CPU/high-water or hard scheduling bound, physical/field/product or release admission. Retained ELF is not a qualification BIN or deliverable."
   ],
-  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev648 source/native/SDK/retained C3 evidence, promote record and stop at three-verified-revision owner checkpoint.",
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify corrected exact Rev648 after isolated ELF symbol-audit failure and native ON abort; promote only passing source and record, then stop at owner checkpoint.",
   "expected_native_checks": 5262,
   "expected_isolated_units": 87,
   "prior_main_ci": {
@@ -81,40 +89,46 @@
     ],
     "main_run_snapshot": [
       {
-        "id": 52847248150,
-        "name": "Independent review preparation",
-        "status": "queued",
-        "conclusion": null
-      },
-      {
-        "id": 52847248136,
-        "name": "Documentation consistency",
-        "status": "queued",
-        "conclusion": null
-      },
-      {
         "id": 52847248064,
         "name": "Neutral specification consistency",
-        "status": "queued",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "id": 52847248611,
         "name": "Development workflow consistency",
-        "status": "queued",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52847248150,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52847248136,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "id": 52847248112,
         "name": "Software actual SDK TLS runtime",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "id": 52847248086,
         "name": "Software isolated signed HTTP exchange",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52847097849,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "id": 52847097835,
@@ -133,12 +147,6 @@
         "name": "Neutral specification consistency",
         "status": "completed",
         "conclusion": "success"
-      },
-      {
-        "id": 52847097849,
-        "name": "Development workflow consistency",
-        "status": "completed",
-        "conclusion": "success"
       }
     ],
     "source_note": "Exact source and record verified before non-force promotion; main-triggered jobs recorded as pending/observed, not assumed success."
@@ -146,6 +154,143 @@
   "local_focused": {
     "python_syntax": "PASS",
     "documentation_guard": "PASS",
-    "source_review": "Checked priority and closure paths, settled root wait, terminal diagnostic single observation, no rearm; SDK runtime required for actual behavior."
-  }
+    "source_review": "Checked priority and closure paths, settled root wait, terminal diagnostic single observation, no rearm; SDK runtime required for actual behavior. Reviewed direct and retained probe callback identities, verified diagnostic edits preserve all abort branches and do not alter thresholds."
+  },
+  "interim_source_attempts": [
+    {
+      "source_commit": "beae23a743c2afc4acd0002d5507eb08fb581038",
+      "tree": "ebf8c06479faf54e0ba0607c68b27fcfdf583113",
+      "workflow_runs": [
+        {
+          "id": 52847461549,
+          "name": "Documentation consistency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52847461637,
+          "name": "Neutral specification consistency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52847461559,
+          "name": "Independent review preparation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52847461597,
+          "name": "Development workflow consistency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52847462137,
+          "name": "Software actual SDK TLS runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52847461565,
+          "name": "Software isolated signed HTTP exchange",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ],
+      "jobs": [
+        {
+          "run": 52847461549,
+          "jobs": [
+            {
+              "id": 163596361626,
+              "name": "docs-consistency",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run": 52847461637,
+          "jobs": [
+            {
+              "id": 163596362125,
+              "name": "neutral-specification",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run": 52847461559,
+          "jobs": [
+            {
+              "id": 163596362132,
+              "name": "review-preparation",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run": 52847461597,
+          "jobs": [
+            {
+              "id": 163596362290,
+              "name": "plan-consistency",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run": 52847462137,
+          "jobs": [
+            {
+              "id": 163596364498,
+              "name": "linux-sdk",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run": 52847461565,
+          "jobs": [
+            {
+              "id": 163596361511,
+              "name": "isolated-link",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "id": 163596361974,
+              "name": "native (ON)",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "id": 163596362262,
+              "name": "native (OFF)",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "failures": [
+        {
+          "job_id": 163596361511,
+          "run_id": 52847461565,
+          "observed": "Retained C3 ELF successfully linked; strict symbol exclusion audit rejected thm_async_target_turn_probe. Exact symbol kind not printed. Common named publisher and noipa direct compile-only entry wrappers replace lambda-specific instantiations; strict audit unchanged."
+        },
+        {
+          "job_id": 163596361974,
+          "run_id": 52847461565,
+          "observed": "Native ON exit 134 after compile/link; no ASAN or assertion diagnostic. Repeated Rev646 intermittent symptom; exact condition not established. Added test-only source location diagnostics and line-buffered stdout, without changing assertions, waits, or production behavior."
+        }
+      ],
+      "disposition": "Correct source before new exact candidate CI; earlier passes retained as evidence of the earlier source, not accepted for corrected candidate."
+    }
+  ]
 }
