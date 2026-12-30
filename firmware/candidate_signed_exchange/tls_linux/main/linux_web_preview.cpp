@@ -3,18 +3,24 @@
 #include <cerrno>
 #include <arpa/inet.h>
 #include <fcntl.h>
+#include <limits>
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <unistd.h>
 #include <utility>
 namespace thm::qualification {
+std::optional<WebTransferScope> LinuxPreviewScopeAuthority::issue() noexcept {
+    if(high_water_==std::numeric_limits<std::uint64_t>::max())return {};
+    ++high_water_;
+    return WebTransferScope{high_water_,high_water_};
+}
 LinuxPreviewAccepted::~LinuxPreviewAccepted() noexcept {
     const auto fd=std::exchange(fd_,-1);
     if(fd>=0)(void)::close(fd);
 }
 LinuxPreviewAccepted::LinuxPreviewAccepted(LinuxPreviewAccepted&& other) noexcept
-    :fd_(std::exchange(other.fd_,-1)),accepted_at_(other.accepted_at_),observed_at_(other.observed_at_){}
-std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listener) noexcept {
+    :fd_(std::exchange(other.fd_,-1)),accepted_at_(other.accepted_at_),observed_at_(other.observed_at_),scope_(other.scope_){}
+std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listener, LinuxPreviewScopeAuthority& authority) noexcept {
     sockaddr_in addr{};socklen_t address_length=sizeof(addr);
     int protocol{},accepting{};socklen_t plen=sizeof(protocol),alen=sizeof(accepting);
     const auto flags=::fcntl(listener,F_GETFL);
@@ -40,6 +46,9 @@ std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listen
     const auto after=platform_monotonic_tick();
     if(!after||*after<*before)return {};
     accepted.observed_at_=*after;
+    const auto scope=authority.issue();
+    if(!scope)return {}; // accepted owner closes; never wrap/reuse a generation
+    accepted.scope_=*scope;
     return std::optional<LinuxPreviewAccepted>(std::move(accepted));
 }
 bool LinuxWebPreview::within(std::optional<candidate::NetworkTick> tick,
@@ -135,9 +144,9 @@ LinuxWebPreview::LinuxWebPreview(int& fd,WebTransferScope scope,WebTransferBudge
     if(plan.status()==200&&initialize())bind(plan);
     else retire(WebLifecycleEnd::faulted);
 }
-LinuxWebPreview::LinuxWebPreview(LinuxPreviewAccepted&& accepted,WebTransferScope scope,WebTransferBudget budget,
+LinuxWebPreview::LinuxWebPreview(LinuxPreviewAccepted&& accepted,WebTransferBudget budget,
     LinuxPreviewAdmission admission) noexcept
-    :fd_(std::exchange(accepted.fd_,-1)),scope_(scope),budget_(budget),admission_(admission) {
+    :fd_(std::exchange(accepted.fd_,-1)),scope_(accepted.scope_),budget_(budget),admission_(admission) {
     if(initialize(accepted.accepted_at_,accepted.observed_at_)){intake_=true;unbound_end_=WebLifecycleEnd::none;
         unbound_cleanup_=WebCleanup::pending;}
     else retire(WebLifecycleEnd::faulted);

@@ -208,11 +208,11 @@ extern "C" void app_main(){
         });
         if(boot!=SelectedBootStatus::ready)fail("selected loopback SDK boot");
         const auto checks=linux_web_preview_checks(root);
-        if(checks!=28){
-            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/28 FAIL\n",checks);
+        if(checks!=30){
+            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/30 FAIL\n",checks);
             fail("selected loopback web preview");
         }
-        std::puts("THERMION_SDK_WEB_LOOPBACK 28/28 PASS");
+        std::puts("THERMION_SDK_WEB_LOOPBACK 30/30 PASS");
         std::fflush(stdout);std::exit(0);
     }
     // No CA, socket, NVS or radio initialization for this profile test.

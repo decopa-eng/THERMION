@@ -6,6 +6,7 @@
 #include <cerrno>
 #include <cstring>
 #include <fcntl.h>
+#include <limits>
 #include <poll.h>
 #include <string>
 #include <type_traits>
@@ -74,7 +75,7 @@ struct Pair {
 struct IntakePair {
     int peer{-1};
     std::optional<LinuxPreviewAccepted> owner{};
-    IntakePair() noexcept {
+    explicit IntakePair(LinuxPreviewScopeAuthority& authority) noexcept {
         const auto listener=::socket(AF_INET,SOCK_STREAM|SOCK_NONBLOCK,IPPROTO_TCP);
         if(listener<0)return;
         sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
@@ -87,7 +88,7 @@ struct IntakePair {
                 const auto connected=::connect(peer,reinterpret_cast<sockaddr*>(&addr),sizeof(addr));
                 if(connected==0||errno==EINTR){
                     for(unsigned n=0;n<64;++n){
-                        auto accepted=LinuxPreviewAccepted::accept_once(listener);
+                        auto accepted=LinuxPreviewAccepted::accept_once(listener,authority);
                         if(accepted){owner.emplace(std::move(*accepted));break;}
                         if(!wait_us(1000))break;
                     }
@@ -103,6 +104,7 @@ struct IntakePair {
 };
 static_assert(!std::is_constructible_v<LinuxPreviewAccepted,int>);
 static_assert(!std::is_constructible_v<LinuxWebPreview,int&,WebTransferScope,WebTransferBudget,LinuxPreviewAdmission>);
+static_assert(!std::is_constructible_v<LinuxWebPreview,LinuxPreviewAccepted&&,WebTransferScope,WebTransferBudget,LinuxPreviewAdmission>);
 struct Approval {
     SelectedRuntimeRoot* root;
     unsigned reads{},delay_at{},deny_at{};
@@ -197,11 +199,12 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
     constexpr std::string_view get_wire="GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n";
     constexpr std::string_view head_wire="HEAD / HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
     unsigned passed{};
+    LinuxPreviewScopeAuthority authority(1000);
     for(bool body:{true,false}){
-        IntakePair pair;if(!pair.valid())return refused(passed,__LINE__);
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};
-        const WebTransferScope scope{body?21U:22U,1};
-        LinuxWebPreview response(std::move(*pair.owner),scope,budget,approval.port());
+        const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
         const auto reads=approval.reads;
         if(!response.ready()||pair.owner->valid()||response.cleanup()!=WebCleanup::pending||
            response.step({scope.connection,2})!=WebStep::ignored||approval.reads!=reads)
@@ -240,10 +243,10 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         "GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\nGET / HTTP/1.1\r\nHost: thermion.local\r\n\r\n"
     }};
     for(auto wire:invalid){
-        IntakePair pair;if(!pair.valid())return refused(passed,__LINE__);
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};
-        const WebTransferScope scope{23U+passed,1};
-        LinuxWebPreview response(std::move(*pair.owner),scope,budget,approval.port());
+        const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
         if(!response.ready()||!write_request(pair.peer,wire)||::shutdown(pair.peer,SHUT_WR)!=0)
             return refused(passed,__LINE__);
         finish_request(response,scope);const auto& result=read_wire(pair.peer);
@@ -253,10 +256,10 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         ++passed;
     }
     for(bool overflow:{false,true}){
-        IntakePair pair;if(!pair.valid())return refused(passed,__LINE__);
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};
-        const WebTransferScope scope{40U+passed,1};
-        LinuxWebPreview response(std::move(*pair.owner),scope,budget,approval.port());
+        const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
         // Delayed trailing request data, including one-byte overflow.
         const auto tail=overflow?std::string(257-get_wire.size(),'x'):std::string("x");
         if(!write_request(pair.peer,get_wire)||!progressed(response,scope)||!no_bytes(pair.peer)||
@@ -268,10 +271,10 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         ++passed;
     }
     for(bool expire:{true,false}){
-        IntakePair pair;if(!pair.valid())return refused(passed,__LINE__);
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};
-        const WebTransferScope scope{60U+passed,1};
-        LinuxWebPreview response(std::move(*pair.owner),scope,expire?WebTransferBudget{1000000,100000}:budget,
+        const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),expire?WebTransferBudget{1000000,100000}:budget,
             approval.port());
         if(!response.ready()||!write_request(pair.peer,get_wire)||!progressed(response,scope)||
            !no_bytes(pair.peer))return refused(passed,__LINE__);
@@ -288,25 +291,25 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
     {
         // A connected outbound TCP socket and a blocking listener are not
         // accept capabilities. An empty nonblocking listener is not either.
-        Pair pair;if(!pair.valid()||LinuxPreviewAccepted::accept_once(pair.peer)||
-           LinuxPreviewAccepted::accept_once(pair.owner))return refused(passed,__LINE__);
+        Pair pair;if(!pair.valid()||LinuxPreviewAccepted::accept_once(pair.peer,authority)||
+           LinuxPreviewAccepted::accept_once(pair.owner,authority))return refused(passed,__LINE__);
         const auto listener=::socket(AF_INET,SOCK_STREAM,IPPROTO_TCP);
         if(listener<0)return refused(passed,__LINE__);
         sockaddr_in a{};a.sin_family=AF_INET;a.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
         const bool listening=::bind(listener,reinterpret_cast<sockaddr*>(&a),sizeof(a))==0&&::listen(listener,1)==0;
-        const bool refused_blocking=!LinuxPreviewAccepted::accept_once(listener);
+        const bool refused_blocking=!LinuxPreviewAccepted::accept_once(listener,authority);
         const bool nonblocking=::fcntl(listener,F_SETFL,O_NONBLOCK)==0;
-        const bool refused_empty=!LinuxPreviewAccepted::accept_once(listener);
+        const bool refused_empty=!LinuxPreviewAccepted::accept_once(listener,authority);
         (void)::close(listener);
         if(!listening||!refused_blocking||!nonblocking||!refused_empty)return refused(passed,__LINE__);
         ++passed;
     }
     {
-        IntakePair pair;if(!pair.valid())return refused(passed,__LINE__);
-        Approval approval{&root};const WebTransferScope scope{80,1};
-        LinuxWebPreview response(std::move(*pair.owner),scope,budget,approval.port());
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const auto scope=pair.owner->scope();
+        LinuxWebPreview response(std::move(*pair.owner),budget,approval.port());
         const auto reads=approval.reads;
-        LinuxWebPreview duplicate(std::move(*pair.owner),{81,1},budget,approval.port());
+        LinuxWebPreview duplicate(std::move(*pair.owner),budget,approval.port());
         if(!response.ready()||pair.owner->valid()||duplicate.ready()||
            duplicate.end()!=WebLifecycleEnd::faulted||approval.reads!=reads)return refused(passed,__LINE__);
         response.cancel(scope);
@@ -318,11 +321,11 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
     // lifetime and idle budget, even before the response owner is created.
     // No queued request may renew either budget at ownership transfer.
     for(bool lifetime:{true,false}){
-        IntakePair pair;if(!pair.valid())return refused(passed,__LINE__);
-        Approval approval{&root};const WebTransferScope scope{lifetime?90U:91U,1};
+        IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
+        Approval approval{&root};const auto scope=pair.owner->scope();
         if(!write_request(pair.peer,head_wire)||::shutdown(pair.peer,SHUT_WR)!=0||
            !wait_us(150000))return refused(passed,__LINE__);
-        LinuxWebPreview response(std::move(*pair.owner),scope,
+        LinuxWebPreview response(std::move(*pair.owner),
             lifetime?WebTransferBudget{100000,1000000}:WebTransferBudget{1000000,100000},
             approval.port());
         finish_request(response,scope);
@@ -332,6 +335,46 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
         if(!terminal_clean(response)||response.end()!=WebLifecycleEnd::faulted||
            pair.owner->valid()||approval.reads||result.size||response.acknowledged()||
            response.step(scope)!=WebStep::ignored)return refused(passed,__LINE__);
+        ++passed;
+    }
+    {
+        // Two actual accepted sockets in one authority domain. A stale
+        // event from a retired connection must not cancel or read the new.
+        IntakePair first(authority);if(!first.valid())return refused(passed,__LINE__);
+        Approval approval{&root};
+        const auto stale=first.owner->scope();
+        LinuxWebPreview old(std::move(*first.owner),budget,approval.port());
+        old.cancel(stale);
+        if(!terminal_clean(old))return refused(passed,__LINE__);
+        IntakePair second(authority);if(!second.valid())return refused(passed,__LINE__);
+        const auto fresh=second.owner->scope();
+        LinuxWebPreview current(std::move(*second.owner),budget,approval.port());
+        const auto reads=approval.reads;
+        current.cancel(stale);
+        const auto ignored=current.step(stale)==WebStep::ignored;
+        std::fprintf(stderr,"THERMION_SDK_WEB_SCOPE_REUSE distinct=%u stale_ignored=%u live=%u\n",
+            stale!=fresh?1U:0U,ignored?1U:0U,current.ready()?1U:0U);
+        if(stale==fresh||fresh.connection<=stale.connection||!current.ready()||
+           !ignored||approval.reads!=reads||!no_bytes(second.peer))return refused(passed,__LINE__);
+        if(!write_request(second.peer,head_wire)||::shutdown(second.peer,SHUT_WR)!=0)return refused(passed,__LINE__);
+        finish_request(current,fresh);const auto& result=read_wire(second.peer);
+        if(!terminal_clean(current)||current.end()!=WebLifecycleEnd::complete||
+           !result.eof||result.text()!=header)return refused(passed,__LINE__);
+        ++passed;
+    }
+    {
+        // Exhaustion is an ordinary fail-closed result, not wrap to zero.
+        LinuxPreviewScopeAuthority last(std::numeric_limits<std::uint64_t>::max()-1);
+        IntakePair first(last);if(!first.valid()||first.owner->scope().connection!=
+           std::numeric_limits<std::uint64_t>::max())return refused(passed,__LINE__);
+        first.owner.reset();
+        // One actual queued connection to a fresh listener; failed mint
+        // closes accepted descriptor, so the peer immediately sees EOF.
+        IntakePair exhausted(last);
+        if(exhausted.valid()||exhausted.peer<0||last.high_water()!=
+           std::numeric_limits<std::uint64_t>::max())return refused(passed,__LINE__);
+        const auto& result=read_wire(exhausted.peer);
+        if(result.size||!result.eof)return refused(passed,__LINE__);
         ++passed;
     }
     return passed;
@@ -496,7 +539,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     }
     const auto intake=intake_checks(root,get,header);
     passed+=intake;
-    if(intake!=16)return refused(passed,__LINE__);
+    if(intake!=18)return refused(passed,__LINE__);
     {
         Pair pair;if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};const WebTransferScope scope{9,1};

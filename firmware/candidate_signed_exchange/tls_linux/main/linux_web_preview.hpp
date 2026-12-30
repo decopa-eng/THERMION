@@ -4,20 +4,36 @@
 #include <array>
 namespace thm::qualification {
 // SDK Linux / POSIX qualification only. The trusted serialized fixture owns
-// admission and unique nonzero generations. The optional canonical intake
-// below is fixture-only; no listener, external transport, radio or product
+// admission. Canonical intake has an explicit serialized scope authority. The
+// intake below is fixture-only; no external transport, radio or product
 // admission here.
 struct LinuxPreviewAdmission {
     void* context{};
     bool (*check)(void*) noexcept{};
 };
+// One authority per serialized local qualification domain. It outlives
+// all accepted witnesses and stale events; never recreate it without
+// quiescence or the preserved high-water value. No global registry.
+class LinuxPreviewScopeAuthority final {
+    friend class LinuxPreviewAccepted;
+    std::uint64_t high_water_;
+    [[nodiscard]] std::optional<WebTransferScope> issue() noexcept;
+public:
+    explicit LinuxPreviewScopeAuthority(std::uint64_t high_water=0) noexcept:high_water_(high_water){}
+    LinuxPreviewScopeAuthority(LinuxPreviewScopeAuthority const&)=delete;
+    LinuxPreviewScopeAuthority& operator=(LinuxPreviewScopeAuthority const&)=delete;
+    LinuxPreviewScopeAuthority(LinuxPreviewScopeAuthority&&)=delete;
+    LinuxPreviewScopeAuthority& operator=(LinuxPreviewScopeAuthority&&)=delete;
+    [[nodiscard]] std::uint64_t high_water() const noexcept{return high_water_;}
+};
 // Unforgeable move-only witness from one actual nonblocking accept on a
 // caller-owned, serialized local IPv4 TCP listener. Never exposes the fd.
-// No listener creation, external bind or generation allocation here.
+// No listener creation or external bind here.
 class LinuxPreviewAccepted final {
     friend class LinuxWebPreview;
     int fd_{-1};
     candidate::NetworkTick accepted_at_{},observed_at_{};
+    WebTransferScope scope_{};
     explicit LinuxPreviewAccepted(int fd,candidate::NetworkTick accepted_at) noexcept
         :fd_(fd),accepted_at_(accepted_at){}
 public:
@@ -27,7 +43,8 @@ public:
     LinuxPreviewAccepted(LinuxPreviewAccepted&&) noexcept;
     LinuxPreviewAccepted& operator=(LinuxPreviewAccepted&&)=delete;
     [[nodiscard]] bool valid() const noexcept{return fd_>=0;}
-    [[nodiscard]] static std::optional<LinuxPreviewAccepted> accept_once(int listener) noexcept;
+    [[nodiscard]] WebTransferScope scope() const noexcept{return valid()?scope_:WebTransferScope{};}
+    [[nodiscard]] static std::optional<LinuxPreviewAccepted> accept_once(int listener, LinuxPreviewScopeAuthority&) noexcept;
 };
 class LinuxWebPreview final {
     int fd_{-1};
@@ -64,7 +81,7 @@ public:
     // Serialized local qualification only: consume exactly one canonical
     // EOF-framed request from the transferred TCP owner. The peer must
     // half-close its write side; this is not a general browser listener.
-    LinuxWebPreview(LinuxPreviewAccepted&&,WebTransferScope,WebTransferBudget,
+    LinuxWebPreview(LinuxPreviewAccepted&&,WebTransferBudget,
         LinuxPreviewAdmission) noexcept;
     ~LinuxWebPreview() noexcept;
     LinuxWebPreview(LinuxWebPreview const&)=delete;
