@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify exact Rev609 source CI, SDK Linux web 30/30, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then resolve actual borrowed-listener lifetime gap in Rev610, verify and stop. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+    "priority": "WF-12 / WF-15 / INT-344-B: close demonstrated borrowed Linux listener lifetime/provenance gap as Rev610, verify exact source and stop after Rev610. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify exact Rev609 source CI, SDK Linux web 30/30, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then resolve actual borrowed-listener lifetime gap in Rev610, verify and stop. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+    "next": "WF-12 / WF-15 / INT-344-B: close demonstrated borrowed Linux listener lifetime/provenance gap as Rev610, verify exact source and stop after Rev610. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 609,
       "candidate_receipt": "spec/review/CANDIDATE-LINUX-WEB-SCOPE-AUTHORITY-REV609.json",
-      "latest_verified_revision": 608,
-      "latest_verified_commit": "c612e5761f41b3c4bb5eb547538aec80a744bb1a",
-      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json",
+      "latest_verified_revision": 609,
+      "latest_verified_commit": "e7e5bd2fd3fb226583b8a5e2c60ab6a49d7e9133",
+      "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-SCOPE-AUTHORITY-REV609-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev609 source CI, SDK Linux web 30/30, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then resolve actual borrowed-listener lifetime gap in Rev610, verify and stop. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: close demonstrated borrowed Linux listener lifetime/provenance gap as Rev610, verify exact source and stop after Rev610. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4879,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 608,
-        "sdk_linux_evidence_commit": "c612e5761f41b3c4bb5eb547538aec80a744bb1a",
+        "sdk_linux_evidence_revision": 609,
+        "sdk_linux_evidence_commit": "e7e5bd2fd3fb226583b8a5e2c60ab6a49d7e9133",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-LINUX-WEB-SCOPE-AUTHORITY-REV609-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "e7e5bd2fd3fb226583b8a5e2c60ab6a49d7e9133",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "5441e56a600ec9abafcc6f2986c286807a87b409",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 608,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json",
+        "revision": 609,
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-SCOPE-AUTHORITY-REV609-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 608,
-          "commit": "c612e5761f41b3c4bb5eb547538aec80a744bb1a",
-          "receipt": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DEADLINE-REV608-VERIFIED.json",
+          "revision": 609,
+          "commit": "e7e5bd2fd3fb226583b8a5e2c60ab6a49d7e9133",
+          "receipt": "spec/review/CANDIDATE-LINUX-WEB-SCOPE-AUTHORITY-REV609-VERIFIED.json",
           "image_bytes": 663744,
-          "image_sha256": "861b2a364767acc5499fcf5865cd94f9aaf0888274435f6d090863f3bb188e88",
+          "image_sha256": "f237327bdcfcf3e9d510816080e4c7cdaadfd711a737b19c5be2e2916f6118fa",
           "elf_bytes": 14011624,
-          "elf_sha256": "c550ac637a972b307d440c74b72afbfccede09886a6cfbfd8e69d5672cd5a0dd",
+          "elf_sha256": "6d867f58bea1490c9a547eab3a0d8cb98b0e1a104a47fadc9bea5f6594b4cd17",
           "first_party_units": 87,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16343,
+            "bytes": 16344,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "76cb65a689d39bda02df31e7a1472896a1e41072aca8e6f4660c1cf4ea1b69b7"
+            "sha256": "c792df3d67cfbef287019a9a73ed26b138e21dc89b2cd338ce041fbf35a463aa"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85934,16 +85934,21 @@
         "owner_limit_revision": 610
       },
       "linux_web_scope_authority": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 609,
-        "receipt": "spec/review/CANDIDATE-LINUX-WEB-SCOPE-AUTHORITY-REV609.json",
+        "receipt": "spec/review/CANDIDATE-LINUX-WEB-SCOPE-AUTHORITY-REV609-VERIFIED.json",
         "scope": "LINUX_WEB_ACCEPTED_REQUEST_SCOPE_AUTHORITY",
         "local_posix_checks": "30/30",
         "expected_sdk_loopback_checks": 30,
         "local_owner_size_bytes": 632,
         "local_accepted_size_bytes": 40,
         "target_adapter_linked": false,
-        "target_network_admitted": false
+        "target_network_admitted": false,
+        "tested_commit": "e7e5bd2fd3fb226583b8a5e2c60ab6a49d7e9133",
+        "sdk_linux_loopback_checks": "30/30",
+        "run_id": 52677707033,
+        "job_id": 163023971155,
+        "scope_reuse_marker": "THERMION_SDK_WEB_SCOPE_REUSE distinct=1 stale_ignored=1 live=1"
       }
     },
     "historical_integration_through_rev360": {
