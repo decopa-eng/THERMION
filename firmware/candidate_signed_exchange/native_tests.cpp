@@ -8368,7 +8368,9 @@ void station_trial_preflight_tests(){
     }
 }
 #endif
+#include "web_worker_channel_tests.hpp"
 int main(){
+web_worker_channel_tests([](bool ok,char const* message){check(ok,message);});
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
