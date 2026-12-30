@@ -121,7 +121,7 @@ jobs:
             esac
           done
           test "${#update_objects[@]}" -eq 9
-          g++ "${flags[@]}" "${includes[@]}" firmware/candidate_signed_exchange/native_tests.cpp firmware/candidate_signed_exchange/native_socket_boundary.cpp "${objects[@]}" "$d/install/lib/libsodium.a" -Wl,--wrap=recv,--wrap=poll,--wrap=send,--wrap=shutdown,--wrap=close -pthread -lcrypto -o "$d/test"
+          g++ "${flags[@]}" "${includes[@]}" firmware/candidate_signed_exchange/native_tests.cpp firmware/candidate_signed_exchange/native_socket_boundary.cpp "${objects[@]}" "$d/install/lib/libsodium.a" -Wl,--wrap=recv,--wrap=poll,--wrap=send,--wrap=shutdown,--wrap=close,--wrap=accept -pthread -lcrypto -o "$d/test"
           ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/test"
           g++ "${flags[@]}" "${includes[@]}" firmware/software_candidate/tests/simulated_update_executor_tests.cpp "${update_objects[@]}" "$d/install/lib/libsodium.a" -o "$d/test-update"
           ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/test-update"

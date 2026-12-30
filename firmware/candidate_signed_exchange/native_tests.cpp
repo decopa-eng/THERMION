@@ -2061,6 +2061,73 @@ void challenge_transport_close_cutoff_tests(){
             client_side,stop,late,actual,result.progress==T::refused,result.claim.has_value(),closed_fd(fd),effect,retained);
     }
 }
+// Real accept return under the original reservation; empty queue must
+// not burn a token, while a successfully accepted late peer must burn it.
+void challenge_listener_accept_cutoff_tests(){
+    using namespace thm::qualification;
+    using namespace thm::qualification::native_test;
+    using A=ChallengeAccept;using T=ChallengeTcpProgress;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr NetworkIdentity id{1,1};constexpr SessionToken token{L::http,id,1,1};
+    for(bool reserved:{false,true})for(bool queued:{false,true})for(bool late:{false,true}){
+        const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
+            expiry=platform_deadline(start,5000000);
+        if(!start||!deadline||!expiry)std::abort();
+        NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
+        ApiModeStatusOwner status(modes,5000000);
+        thm::ModeEvidence ev{*start,7,true,true};(void)modes.observe(ev);
+        if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||!status.capture(ev))std::abort();
+        struct Reads{CredentialPort source;unsigned count{};} reads{store.port()};
+        CredentialPort borrowed{&reads,[](void const* p) noexcept -> std::optional<ApiCredential>{
+            auto& x=*const_cast<Reads*>(static_cast<Reads const*>(p));++x.count;return x.source.current();
+        }};
+        ChallengeListener listener(wifi.port(),borrowed,status.port(),modes,5000000,server_seed,ChallengeClock::platform);
+        if(!listener.open(*expiry,platform_monotonic_tick())||
+           (reserved&&!listener.reserve(token,*deadline,platform_monotonic_tick())))std::abort();
+        const int peer=queued?socket(AF_INET,SOCK_STREAM,IPPROTO_TCP):-1;
+        OwnedStream peer_owner(peer);
+        if(queued){
+            sockaddr_in address{};address.sin_family=AF_INET;address.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+            address.sin_port=htons(listener.port());
+            if(peer<0||connect(peer,reinterpret_cast<sockaddr*>(&address),sizeof(address)))std::abort();
+        }
+        reads.count=0;
+        SocketBoundaryProbe probe{SocketBoundary::accept_result,-1,*deadline,late};
+        A raw=A::rejected;ChallengeTcpResult result{};
+        {SocketBoundaryScope scope(probe);
+         if(reserved)result=listener.poll_reserved(platform_monotonic_tick());
+         else raw=listener.accept_once(token,*deadline,platform_monotonic_tick());}
+        const bool actual=probe.calls==1&&probe.fd>=0&&probe.before&&probe.after&&
+            *probe.before<*deadline&&*probe.after>=*probe.before&&(*probe.after>=*deadline)==late&&
+            (queued?probe.result>=0:probe.result<0&&(probe.error==EAGAIN||probe.error==EWOULDBLOCK));
+        check(actual,"actual accept result and original cutoff");
+        const auto accepted_fd=queued?static_cast<int>(probe.result):-1;
+        const bool accepted_released=queued&&closed_fd(accepted_fd);
+        const bool listener_released=closed_fd(probe.fd);
+        const bool disposition=reserved?result.progress==(late?T::refused:T::pending):
+            raw==(late?A::rejected:queued?A::accepted:A::pending);
+        check(disposition&&(!queued||accepted_released==late)&&listener_released==(reserved&&late),
+              "late accept releases exact peer; reserved expiry drains listener");
+        const unsigned boundary_reads=reads.count;
+        check(!late||boundary_reads==1,"late accept starts no further live authority callback");
+        bool witness{};
+        if(reserved)witness=late?!listener.port():listener.port()!=0;
+        else if(queued){
+            witness=listener.accept_once(token,*expiry,platform_monotonic_tick())==A::rejected;
+        }else{
+            witness=listener.reserve(token,*expiry,platform_monotonic_tick());
+        }
+        check(witness,"accepted operation remains burned; empty raw poll consumes no operation");
+        listener.stop();
+        const auto now=platform_monotonic_tick();
+        check(closed_fd(probe.fd)&&(!queued||closed_fd(accepted_fd))&&now&&
+              addressed_identity(wifi.current(now),now)==id&&store.port().current().has_value(),
+              "explicit cleanup preserves shared authority");
+        std::printf("THERMION_SIGNED_ACCEPT_CUTOFF reserved=%d queued=%d late=%d actual=%d disposition=%d peer_released=%d listener_released=%d reads=%u witness=%d\n",
+                    reserved,queued,late,actual,disposition,accepted_released,listener_released,boundary_reads,witness);
+    }
+}
 // A successful borrowed credential read can outlive the original operation
 // deadline before listener admission. Use the actual monotonic clock and a
 // real queued TCP peer; a later explicit raw probe witnesses the watermark.
@@ -8178,4 +8245,4 @@ int main(){
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
-peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_transport_pending_cutoff_tests();challenge_transport_send_cutoff_tests();challenge_transport_close_cutoff_tests();challenge_listener_admission_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_transport_pending_cutoff_tests();challenge_transport_send_cutoff_tests();challenge_transport_close_cutoff_tests();challenge_listener_accept_cutoff_tests();challenge_listener_admission_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

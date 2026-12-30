@@ -90,7 +90,7 @@ bool ChallengeListener::eligible(SessionToken t,NetworkTick deadline,NetworkTick
         deadline>now&&deadline<=expiry_&&
         (!provision_||provision_->operation_available(*bound_,t.operation,false));
 }
-bool ChallengeListener::admission_current(std::optional<NetworkTick> now,NetworkTick deadline) noexcept {
+bool ChallengeListener::admission_current(std::optional<NetworkTick>& now,NetworkTick deadline) noexcept {
     if(transport_.clock_mode_!=ChallengeClock::platform)return true;
     const auto fresh=platform_monotonic_tick();
     // A live authority callback may return its original valid receipt
@@ -99,6 +99,7 @@ bool ChallengeListener::admission_current(std::optional<NetworkTick> now,Network
     if(!now||!fresh||*fresh<*now||*fresh>=expiry_){
         retire();return false;
     }
+    now=fresh;
     return *fresh<deadline;
 }
 ChallengeAccept ChallengeListener::accept_once(SessionToken t,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
@@ -111,8 +112,14 @@ ChallengeAccept ChallengeListener::accept_snapshot(SessionToken t,NetworkTick de
     if(!eligible(t,deadline,*now))return ChallengeAccept::rejected;
     if(!admission_current(now,deadline))return retired_?ChallengeAccept::retired:ChallengeAccept::rejected;
     auto fd=accept(listener_.fd_,nullptr,nullptr);
+    const auto error=errno;
     if(fd<0){
-        if(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR)return ChallengeAccept::pending;
+        // A nonblocking empty accept can still return after the operation
+        // budget. Do not publish a stale pending disposition.
+        if(error==EAGAIN||error==EWOULDBLOCK||error==EINTR){
+            if(!admission_current(now,deadline))return retired_?ChallengeAccept::retired:ChallengeAccept::rejected;
+            return ChallengeAccept::pending;
+        }
         retire();return ChallengeAccept::retired;
     }
     OwnedStream incoming(fd);
@@ -124,6 +131,13 @@ ChallengeAccept ChallengeListener::accept_snapshot(SessionToken t,NetworkTick de
         // Burn the shared operation before another peer can accept it.
         if(!provision_->consume_operation(*bound_,t.operation,false)){retire();return ChallengeAccept::retired;}
         server_.accepted_operation_=t.operation;
+    }
+    // The accepted descriptor and operation are already owned. A late
+    // accept must burn that operation, but must not invoke another live
+    // authority callback or admit a transport with its expired budget.
+    if(!admission_current(now,deadline)){
+        server_.accepted_operation_=0;server_.reserved_intent_={};
+        return retired_?ChallengeAccept::retired:ChallengeAccept::rejected;
     }
     if(!live(now))return ChallengeAccept::retired;
     if(!transport_.begin_server(static_cast<OwnedStream&&>(incoming),t,deadline,now)){

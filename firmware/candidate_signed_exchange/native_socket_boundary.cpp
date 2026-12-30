@@ -83,3 +83,16 @@ extern "C" int __wrap_close(int fd){
     errno=error;
     return result;
 }
+
+extern "C" int __real_accept(int,sockaddr*,socklen_t*);
+extern "C" int __wrap_accept(int fd,sockaddr* address,socklen_t* length){
+    using namespace thm::qualification::native_test;
+    const auto result=__real_accept(fd,address,length);
+    const int error=errno;
+    // A single serialized listener call passes null address outputs.
+    if(active&&active->boundary==SocketBoundary::accept_result&&
+       (active->fd<0||active->fd==fd)&&!address&&!length)
+        complete(*active,fd,result,error);
+    errno=error;
+    return result;
+}

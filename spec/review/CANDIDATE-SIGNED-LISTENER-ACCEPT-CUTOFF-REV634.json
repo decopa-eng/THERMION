@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "revision": 634,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "7c59f1040c7e9515ea32b46acd4b59ec0af7e62f",
+  "input_content_tree": "ae6f7400d621a628701b942b5d5660167c6aa501",
+  "branch": "integration/rev634-signed-listener-accept-cutoff",
+  "previous_verified": "spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633-VERIFIED.json",
+  "previous_verified_commit": "b96870a48f01b1ec7cd025cd816203e2e8591378",
+  "owner_instruction": "Complete assigned Rev633–636 inclusive and stop after Rev636.",
+  "defect": "ChallengeListener::accept_snapshot rechecks before accept but publishes pending on transient result without checking the elapsed platform cutoff; a successful late accept burns the operation but calls further borrowed authority before checking deadline.",
+  "design": "Preserve actual errno, reject stale pending using the same original reservation cutoff; successful accepted peer burns exact operation then rechecks before another live callback or transport transfer. Late raw result rejects (listener survives while its lifetime is valid); reserved failure retires and drains queue. Fatal accept error always retires. Supplied clock fixtures unchanged.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/challenge_listener.cpp",
+    "firmware/candidate_signed_exchange/main/challenge_listener.hpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.hpp",
+    "firmware/candidate_signed_exchange/native_socket_boundary.cpp",
+    ".github/workflows/software-signed-exchange.yml",
+    "firmware/candidate_signed_exchange/native_tests.cpp"
+  ],
+  "tests_planned": [
+    "Eight native real accept outcomes (empty/queued, raw/reserved, timely/late), five new assertions each; 5064/profile expected. Check descriptor release, no further late callback, watermark and grant/network continuity.",
+    "Existing SDK Linux 9/9 TLS, 80/80 web, both target links, resource and documentation consistency."
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development. No reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Controlled delay of real accept return in native Linux only; no quantified lwIP dispatch or close bound, target web admission, external peer or physical operation.",
+    "Close means exact descriptor disposition, not target PCB drainage or rollback."
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "next_executable_action": "WF-10 / WF-15 / INT-344-B: verify Rev634 exact accept-boundary correction; then continue assigned revisions only through Rev636. Preserve all gated operations."
+}
