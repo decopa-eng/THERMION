@@ -1239,6 +1239,65 @@ unsigned linux_web_preview_owner_checks(SelectedRuntimeRoot& root,LinuxPreviewOw
             lifetime?1U:0U);
         ++passed;
     }
+    // A sibling can consume the final generation while an idle runtime
+    // still owns a listener. The known permanent cutoff must not defer
+    // retirement for the caller's poll interval, with or without work.
+    if(normal)for(bool priority:{false,true}){
+        struct ExhaustionGate {
+            LinuxPreviewOwnerPort upstream;
+            candidate::NetworkTick requested{};
+            unsigned waits{},reads{};
+        } gate{port};
+        const LinuxPreviewOwnerPort bounded{&gate,[](void* opaque) noexcept {
+            auto& g=*static_cast<ExhaustionGate*>(opaque);
+            return g.upstream.dispatch(g.upstream.context);
+        },[](void* opaque) noexcept {
+            auto& g=*static_cast<ExhaustionGate*>(opaque);
+            ++g.reads;
+            return g.upstream.admit(g.upstream.context);
+        },[](void* opaque,candidate::NetworkTick wake) noexcept {
+            auto& g=*static_cast<ExhaustionGate*>(opaque);
+            g.requested=wake;++g.waits;
+            return g.upstream.wait_until(g.upstream.context,wake);
+        }};
+        if(!port.wait_until)return refused(passed,__LINE__);
+        constexpr auto last=std::numeric_limits<std::uint64_t>::max();
+        constexpr candidate::NetworkTick poll=1000000;
+        LinuxPreviewScopeAuthority scopes(last-1);
+        LinuxPreviewOwnerRuntime idle(scopes,{1000000,500000},bounded);
+        Approval approval{&root};
+        LinuxPreviewService consumer(scopes,{1000000,500000},approval.port());
+        LocalPeer peer;WebTransferScope scope{};
+        if(!idle.open()||!consumer.open()||!connect_peer(peer.fd,consumer.port())||
+           !service_accept(consumer,scope)||scope.connection!=last||scope.request!=last||
+           scopes.high_water()!=last||!consumer.active()||!no_bytes(peer.fd))
+            return refused(passed,__LINE__);
+        const auto reads=gate.reads;
+        if(priority&&!signal.post(signal.context,LinuxPreviewOwnerSignal::work))
+            return refused(passed,__LINE__);
+        const auto before=platform_monotonic_tick();
+        const auto retired=idle.wait_advance(poll);
+        const auto after=platform_monotonic_tick();
+        if(!before||!after||gate.waits!=1||gate.requested<*before||
+           gate.requested>*after||gate.requested>=*before+poll||
+           retired.owner!=(priority?Turn::priority:Turn::idle)||
+           retired.web.step!=Step::faulted||idle.open()||idle.active()||
+           idle.listener_cleanup()!=WebCleanup::released||gate.reads!=reads||
+           scopes.high_water()!=last||!consumer.active()||!no_bytes(peer.fd))
+            return refused(passed,__LINE__);
+        if(!write_request(peer.fd,head)||::shutdown(peer.fd,SHUT_WR)!=0)
+            return refused(passed,__LINE__);
+        const auto finished=service_finish(consumer);
+        const auto& wire=read_wire(peer.fd);
+        if(finished.step!=Step::finished||finished.scope!=scope||
+           finished.end!=WebLifecycleEnd::complete||finished.cleanup!=WebCleanup::released||
+           !wire.eof||wire.text()!=header||consumer.open()||consumer.active()||
+           consumer.listener_cleanup()!=WebCleanup::released||scopes.high_water()!=last)
+            return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_EXHAUSTED_WAKE priority=%u immediate=1 released=1 last_completed=1\n",
+            priority?1U:0U);
+        ++passed;
+    }
     if(normal){
         LinuxPreviewScopeAuthority scopes;
         LinuxPreviewOwnerRuntime guarded(scopes,{1000000,500000},port);

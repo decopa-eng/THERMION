@@ -404,9 +404,10 @@ LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::wait_advance(candidate::N
         const auto turn=port_.dispatch?port_.dispatch(port_.context):LinuxPreviewOwnerTurn::retired;
         return {turn,service_.retire(true)};
     }
-    // Observe readiness without accepting/receiving/sending anything.
+    // Known immediate retirement or descriptor readiness can shorten
+    // the finite wait, without accepting/receiving/sending anything.
     // The trusted owner still dispatches first, even for an immediate wake.
-    const auto upper=service_.ready_hint()?*now:service_.limit_wake(*wake);
+    const auto upper=service_.wake_now_hint()?*now:service_.limit_wake(*wake);
     return handle(port_.wait_until(port_.context,upper));
 }
 LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::handle(LinuxPreviewOwnerTurn turn) noexcept {

@@ -2,6 +2,7 @@
 #include "web_provider.hpp"
 #include "platform_clock.hpp"
 #include <array>
+#include <limits>
 namespace thm::qualification {
 // SDK Linux / POSIX qualification only. The trusted serialized fixture owns
 // admission. Canonical intake has an explicit serialized scope authority. The
@@ -164,8 +165,13 @@ class LinuxPreviewService final {
     [[nodiscard]] LinuxPreviewServiceObservation finish_active() noexcept;
     [[nodiscard]] LinuxPreviewServiceObservation finish_checked_active() noexcept;
     [[nodiscard]] LinuxPreviewServiceObservation priority_guard() noexcept;
-    [[nodiscard]] bool ready_hint() const noexcept {
-        return active_?active_->ready_hint():listener_&&listener_->ready_hint();
+    // Known permanent idle exhaustion needs no descriptor polling or
+    // ordinary polling delay. Like readiness, it only shortens a wait;
+    // the trusted owner still dispatches before any retirement.
+    [[nodiscard]] bool wake_now_hint() const noexcept {
+        if(active_)return active_->ready_hint();
+        return authority_.high_water()==std::numeric_limits<std::uint64_t>::max()||
+            (listener_&&listener_->ready_hint());
     }
     [[nodiscard]] candidate::NetworkTick limit_wake(candidate::NetworkTick upper) const noexcept {
         return active_?active_->limit_wake(upper):upper;
