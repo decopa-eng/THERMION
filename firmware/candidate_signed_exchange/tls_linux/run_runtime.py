@@ -142,10 +142,10 @@ def main():
     binary=pathlib.Path(sys.argv[1]).resolve(strict=True)
     # Actual local response and canonical EOF-framed request/one-shot ownership.
     web=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="preview_loopback"),
-                       timeout=8,capture_output=True,text=True)
+                       timeout=12,capture_output=True,text=True)
     print(web.stdout,end="")
     print(web.stderr,end="",file=sys.stderr)
-    if web.returncode or "THERMION_SDK_WEB_LOOPBACK 55/55 PASS" not in web.stdout.splitlines():
+    if web.returncode or "THERMION_SDK_WEB_LOOPBACK 59/59 PASS" not in web.stdout.splitlines():
         raise RuntimeError("selected loopback web preview failed")
     # Exact shared selected startup on SDK Linux, without a server or
     # certificate generation for this additional non-network check.

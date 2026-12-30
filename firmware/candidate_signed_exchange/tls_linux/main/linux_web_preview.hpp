@@ -78,6 +78,7 @@ public:
     [[nodiscard]] WebCleanup cleanup() const noexcept{return cleanup_;}
 };
 class LinuxWebPreview final {
+    friend class LinuxPreviewService;
     int fd_{-1};
     const WebTransferScope scope_;
     const WebTransferBudget budget_;
@@ -100,6 +101,9 @@ class LinuxWebPreview final {
     void bind(WebPreviewPlan const&) noexcept;
     void retire(WebLifecycleEnd) noexcept;
     [[nodiscard]] WebStep receive() noexcept;
+    // Clock-only check after trusted owner admission; may close but cannot
+    // receive, send, accept or renew the original progress epoch.
+    [[nodiscard]] bool retire_if_due() noexcept;
     static bool valid_now(void*,WebTransferScope) noexcept;
     static WebRawWrite send(void*,WebTransferScope,std::span<std::byte const>) noexcept;
     static WebProviderRelease close(void*,WebTransferScope,WebClose) noexcept;
@@ -154,6 +158,8 @@ class LinuxPreviewService final {
     // the listener and active owner immediately, including on priority work.
     [[nodiscard]] LinuxPreviewServiceObservation check_admission() noexcept;
     [[nodiscard]] LinuxPreviewServiceObservation finish_active() noexcept;
+    [[nodiscard]] LinuxPreviewServiceObservation finish_checked_active() noexcept;
+    [[nodiscard]] LinuxPreviewServiceObservation priority_guard() noexcept;
     LinuxPreviewServiceObservation retire(bool fault) noexcept;
 public:
     LinuxPreviewService(LinuxPreviewScopeAuthority&,WebTransferBudget,LinuxPreviewAdmission) noexcept;
@@ -173,7 +179,7 @@ public:
     LinuxPreviewServiceObservation stop() noexcept {return retire(false);}
 };
 // The trusted serialized selected-owner dispatcher runs before any web
-// progress. Local priority work allows only web admission/cleanup, STOP or retirement
+// progress. Local priority work allows only web admission/time/cleanup, STOP or retirement
 // permanently retires the web service. No wait/task/remote command source.
 enum class LinuxPreviewOwnerTurn : std::uint8_t { idle, priority, stop, retired };
 struct LinuxPreviewOwnerPort {

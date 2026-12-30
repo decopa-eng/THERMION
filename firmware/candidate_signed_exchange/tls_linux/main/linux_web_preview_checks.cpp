@@ -917,6 +917,72 @@ unsigned linux_web_preview_owner_checks(SelectedRuntimeRoot& root,LinuxPreviewOw
             return refused(passed,__LINE__);
         ++passed;
     }
+    // On a real work notification, a healthy active request must receive
+    // no progress. Its original deadline must nevertheless retire it on
+    // a later priority turn, without allowing a queued connection through.
+    if(normal)for(bool lifetime:{true,false})for(bool responding:{false,true}){
+        constexpr std::string_view get_request="GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n";
+        LinuxPreviewScopeAuthority scopes;
+        LinuxPreviewOwnerRuntime guarded(scopes,lifetime?
+            WebTransferBudget{500000,3000000}:WebTransferBudget{3000000,500000},port);
+        LocalPeer peer;WebTransferScope scope{};
+        const auto accept_one=[&](WebTransferScope& out) noexcept {
+            for(unsigned n=0;n<128;++n){
+                const auto o=guarded.advance();
+                if(o.owner!=Turn::idle)return false;
+                if(o.web.step==Step::accepted){out=o.web.scope;return true;}
+                if(o.web.step!=Step::waiting||!wait_us(1000))return false;
+            }
+            return false;
+        };
+        if(!guarded.open()||!connect_peer(peer.fd,guarded.port())||!accept_one(scope))
+            return refused(passed,__LINE__);
+        if(responding){
+            if(!write_request(peer.fd,get_request)||::shutdown(peer.fd,SHUT_WR)!=0)
+                return refused(passed,__LINE__);
+            bool header_seen{};
+            for(unsigned n=0;n<128;++n){
+                const auto o=guarded.advance();
+                if(o.owner!=Turn::idle||!guarded.active()||
+                   (o.web.step!=Step::progressed&&o.web.step!=Step::waiting))
+                    return refused(passed,__LINE__);
+                char byte{};
+                const auto peek=::recv(peer.fd,&byte,1,MSG_PEEK|MSG_DONTWAIT);
+                if(peek==1){header_seen=true;break;}
+                if(peek<0&&errno!=EAGAIN&&errno!=EWOULDBLOCK&&errno!=EINTR)
+                    return refused(passed,__LINE__);
+                if(!wait_us(1000))return refused(passed,__LINE__);
+            }
+            if(!header_seen)return refused(passed,__LINE__);
+        }
+        if(!signal.post(signal.context,LinuxPreviewOwnerSignal::work))return refused(passed,__LINE__);
+        const auto healthy=guarded.advance();
+        if(healthy.owner!=Turn::priority||healthy.web.step!=Step::waiting||
+           !guarded.active()||scopes.high_water()!=1)return refused(passed,__LINE__);
+        if(!wait_us(650000)||!signal.post(signal.context,LinuxPreviewOwnerSignal::work))
+            return refused(passed,__LINE__);
+        const auto expired=guarded.advance();
+        std::fprintf(stderr,"THERMION_SDK_WEB_PRIORITY_EXPIRE lifetime=%u response=%u released=%u active=%u\n",
+            lifetime?1U:0U,responding?1U:0U,
+            expired.web.cleanup==WebCleanup::released?1U:0U,guarded.active()?1U:0U);
+        if(expired.owner!=Turn::priority||expired.web.step!=Step::finished||
+           expired.web.scope!=scope||expired.web.cleanup!=WebCleanup::released||
+           expired.web.end!=(responding?WebLifecycleEnd::cancelled:WebLifecycleEnd::faulted)||
+           expired.web.acknowledged||guarded.active()||!guarded.open()||scopes.high_water()!=1)
+            return refused(passed,__LINE__);
+        const auto& wire=read_wire(peer.fd);
+        if(!wire.eof||wire.text()!=(responding?std::string_view(header):std::string_view{}))
+            return refused(passed,__LINE__);
+        LocalPeer next;WebTransferScope next_scope{};
+        if(!connect_peer(next.fd,guarded.port())||
+           !signal.post(signal.context,LinuxPreviewOwnerSignal::work))return refused(passed,__LINE__);
+        const auto again=guarded.advance();
+        if(again.owner!=Turn::priority||again.web.step!=Step::waiting||
+           guarded.active()||scopes.high_water()!=1||!no_bytes(next.fd)||
+           !accept_one(next_scope)||scope==next_scope||scopes.high_water()!=2)
+            return refused(passed,__LINE__);
+        ++passed;
+    }
     {
         LocalPeer peer;WebTransferScope scope{};
         if(!connect_peer(peer.fd,runtime.port())||!accept(scope)||

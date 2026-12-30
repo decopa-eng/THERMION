@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "revision": 618,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "38f9911c89b2c904679fcb1baae5b0dc1267a63b",
+  "input_content_tree": "530c7e1532cca1f99dfc66703d83676ff1ca1540",
+  "branch": "integration/rev618-linux-web-priority-deadline-retirement",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-PRIORITY-ADMISSION-RETIREMENT-REV617-VERIFIED.json",
+  "previous_verified_commit": "fedbc3646e54bcc422ca647ceebb13525b284261",
+  "scope": "LINUX_WEB_PRIORITY_DEADLINE_RETIREMENT",
+  "owner_instruction": "Owner explicitly resumed after Rev616; complete Rev618 then stop; no Rev619 or subsequent work in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "55/55"
+  },
+  "defect": {
+    "old_path": "Rev617 fresh-admission priority branch still skips the active request's clock/budget check. With continuous trusted priority work, an expired TCP request can retain its single slot until a later idle or terminal owner turn.",
+    "observed": "Local real POSIX TCP and narrow root/notification stand-in. New regression against Rev617 implementation: THERMION_SDK_WEB_PRIORITY_EXPIRE lifetime=1 response=0 released=0 active=1; overall 54/59 expected failure.",
+    "old_log_sha256": "274cca2508d5a85235de323c2e12df6aaa0349878b2eaa7e6f9b578bfc3acf2a"
+  },
+  "design": {
+    "ownership": "On priority owner turns, after fresh admission, observe monotonic clock against original connection lifetime and idle budget without accept, recv, send or refreshing progress. Release an expired active descriptor using existing invalid-sample terminal semantics (intake faulted, bound response cancelled). Retire listener fail-closed if cleanup is not confirmed; otherwise leave it available for a later idle turn, never accept during priority. Share checked terminal observation with ordinary advancement. Four combinations of lifetime/idle and intake/response prove healthy priority no progress, late cleanup, exact scope and zero credited body, peer wire boundary and later distinct accepted scope. Increase only the bounded SDK preview fixture timeout from 8 to 12 seconds for the four real monotonic waits."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warnings -Werror; actual POSIX TCP and original web modules; narrow selected-root/notification stand-in, not full SDK.",
+    "old_result": "54/59 expected failure; released=0 active=1 after lifetime elapsed",
+    "old_log_sha256": "274cca2508d5a85235de323c2e12df6aaa0349878b2eaa7e6f9b578bfc3acf2a",
+    "fixed_checks": "59/59",
+    "fixed_log_sha256": "82d5b4d9a42e425c7b4c7c828b84166f009e0c7b6e276b988dc18a92de4703a2",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 40,
+    "accepted_size_delta": 0,
+    "listener_size_bytes": 8,
+    "service_size_bytes": 720,
+    "owner_runtime_size_bytes": 744,
+    "local_owner_signal_adapter": "narrow stand-in; actual SDK Linux CI required",
+    "fixture_short_budget_us": 500000,
+    "fixture_wait_us": 650000,
+    "fixture_preview_timeout_seconds": 12,
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": "55/55"
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 59/59, actual selected root/TLS 9/9",
+    "Native exact ON/OFF 4879/4879, target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION source/contracts; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical EOF half-close HTTP, not general browser. No external listener, target network or physical admission. No target runtime RAM/timing claimed.",
+    "Local selected-root stand-in; full exact CI pending.",
+    "Cooperative check after trusted dispatch; no new wake source, preemption, fairness or hard wall-clock/STOP latency guarantee. In the absence of owner turns, expiry cleanup is not guaranteed until the next turn. Healthy priority defers all web accept/read/write.",
+    "Retirement uses the existing sample-failure terminal codes (faulted intake, cancelled bound transport), not a new externally attributed timeout diagnostic. Actual SDK Linux fixture requires exact CI; no target transport, browser, external connection or physical acceptance."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev618 source CI, SDK Linux web 59/59, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. After verification record owner pause; no Rev619 or subsequent work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}
