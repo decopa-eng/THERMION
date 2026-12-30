@@ -84,8 +84,8 @@ class LinuxWebPreview final {
     [[nodiscard]] std::optional<candidate::NetworkTick> sample() noexcept;
     [[nodiscard]] bool within(std::optional<candidate::NetworkTick>,candidate::NetworkTick) const noexcept;
     [[nodiscard]] WebProviderRelease release() noexcept;
-    [[nodiscard]] bool initialize(std::optional<candidate::NetworkTick> origin={},
-        std::optional<candidate::NetworkTick> floor={}) noexcept;
+    [[nodiscard]] bool initialize(candidate::NetworkTick origin,
+        candidate::NetworkTick floor) noexcept;
     void bind(WebPreviewPlan const&) noexcept;
     void retire(WebLifecycleEnd) noexcept;
     [[nodiscard]] WebStep receive() noexcept;
@@ -93,10 +93,10 @@ class LinuxWebPreview final {
     static WebRawWrite send(void*,WebTransferScope,std::span<std::byte const>) noexcept;
     static WebProviderRelease close(void*,WebTransferScope,WebClose) noexcept;
 public:
-    // Transfer the sole descriptor even on refusal; caller's fd becomes -1.
-    // No descriptor aliases or asynchronous callbacks may survive transfer.
-    // One object, one request, one scope, no rebinding or retry of close.
-    LinuxWebPreview(int& owned_fd,WebTransferScope,WebTransferBudget,
+    // Preclassified response fixture: same accepted TCP witness, scope and
+    // original acceptance budget as canonical intake. No raw descriptor
+    // or caller-chosen scope can enter this owner.
+    LinuxWebPreview(LinuxPreviewAccepted&&,WebTransferBudget,
         WebPreviewPlan const&,LinuxPreviewAdmission) noexcept;
     // Serialized local qualification only: consume exactly one canonical
     // EOF-framed request from the transferred TCP owner. The peer must

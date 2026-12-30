@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "revision": 611,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "cf9009351f9b1b1edb6d2bc2edd88d58a6cef64f",
+  "input_content_tree": "7c9fb2b3614028f288772e2e0aac5e32b5d94f2f",
+  "branch": "integration/rev611-linux-web-accepted-plan-provenance",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-LISTENER-OWNER-REV610-VERIFIED.json",
+  "previous_verified_commit": "4a159525b37cfbc4e668290dade2ecd921eb070a",
+  "scope": "LINUX_WEB_PRECLASSIFIED_ACCEPTED_PROVENANCE",
+  "owner_instruction": "Owner explicitly resumed after Rev610; complete Rev612 then stop; no subsequent revision work in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "32/32"
+  },
+  "defect": {
+    "old_path": "Rev610 retains public preclassified response constructor accepting caller-controlled raw connected socket and scope, avoiding accepted witness and acceptance epoch. Intentional qualification seam, not admitted external product vulnerability.",
+    "observed": "Actual Rev610 TCP outbound client passed to raw preclassified constructor without request: outbound_consumed=1 wire_bytes=172 complete=1, exit 1."
+  },
+  "design": {
+    "ownership": "Remove raw-fd and caller-supplied scope constructor. Preclassified test path now consumes privately minted move-only accepted witness, exact scope and original acceptance/deadline floor; no initialization fallback to fresh tick. All prior response cases use real loopback accepted sockets, one shared authority, stale owner isolation with a new accepted connection; raw AF_UNIX/externally supplied descriptors impossible at compile time. Retain preclassified plan fixture temporarily; no product backend."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warnings -Werror; actual POSIX TCP and original web modules; narrow selected-root stand-in, not full SDK.",
+    "old_result": "outbound_consumed=1 wire_bytes=172 complete=1; exit 1",
+    "old_log_sha256": "70ddf8dd7822128643567d99111a2aa4fabc50b56286900dfb05b1828302029c",
+    "fixed_checks": "34/34",
+    "fixed_log_sha256": "2f31099fd513ce6f7d61f05d13018af10c98ec7eb41169ce0839ed9a87b2e4bd",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 40,
+    "accepted_size_delta": 0,
+    "listener_size_bytes": 8,
+    "raw_constructor_absent": true,
+    "prior_preclassified_handoff_zero_wire_and_reads": true,
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": 32
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 34/34, actual selected root/TLS 9/9",
+    "Native exact ON/OFF 4879/4879, target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION source/contracts; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical EOF half-close HTTP, not general browser. No external listener, target network or physical admission. No target runtime RAM/timing claimed.",
+    "Local selected-root stand-in; full exact CI pending.",
+    "Preclassified plan fixture still exists; no raw descriptor or caller-supplied scope path. Historical exact numeric descriptor reuse regression remains preserved in prior receipt; current tests assert isolation without exporting private fd."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev611 source CI, SDK Linux web 34/34, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then eliminate the preclassified plan bypass with canonical request intake in Rev612, verify and stop. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

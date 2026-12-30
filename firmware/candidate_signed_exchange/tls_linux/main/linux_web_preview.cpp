@@ -137,17 +137,16 @@ std::optional<WebPreviewPlan> request_plan(std::string_view wire) noexcept {
     return plan_web_preview({WebAdmission::admitted,method,WebRoute::preview,true,wire});
 }
 }
-bool LinuxWebPreview::initialize(std::optional<candidate::NetworkTick> origin,
-    std::optional<candidate::NetworkTick> floor) noexcept {
+bool LinuxWebPreview::initialize(candidate::NetworkTick origin,
+    candidate::NetworkTick floor) noexcept {
     const auto now=platform_monotonic_tick();
     int protocol{};socklen_t length=sizeof(protocol);
     if(!now||!scope_.connection||!scope_.request||!budget_.lifetime||!budget_.idle||
        fd_<0||!detail::local_stream(fd_)||
        ::getsockopt(fd_,SOL_SOCKET,SO_PROTOCOL,&protocol,&length)!=0||
        length!=sizeof(protocol)||protocol!=IPPROTO_TCP)return false;
-    const auto start=origin.value_or(*now);
-    if(*now<start||(floor&&*now<*floor))return false;
-    start_=progress_=start;last_=*now;
+    if(floor<origin||*now<floor)return false;
+    start_=progress_=origin;last_=*now;
     return sample().has_value();
 }
 void LinuxWebPreview::bind(WebPreviewPlan const& plan) noexcept {
@@ -161,10 +160,10 @@ void LinuxWebPreview::retire(WebLifecycleEnd end) noexcept {
     if(fd_>=0)unbound_cleanup_=release()==WebProviderRelease::confirmed?
         WebCleanup::released:WebCleanup::failed;
 }
-LinuxWebPreview::LinuxWebPreview(int& fd,WebTransferScope scope,WebTransferBudget budget,
+LinuxWebPreview::LinuxWebPreview(LinuxPreviewAccepted&& accepted,WebTransferBudget budget,
     WebPreviewPlan const& plan,LinuxPreviewAdmission admission) noexcept
-    :fd_(std::exchange(fd,-1)),scope_(scope),budget_(budget),admission_(admission) {
-    if(plan.status()==200&&initialize())bind(plan);
+    :fd_(std::exchange(accepted.fd_,-1)),scope_(accepted.scope_),budget_(budget),admission_(admission) {
+    if(plan.status()==200&&initialize(accepted.accepted_at_,accepted.observed_at_))bind(plan);
     else retire(WebLifecycleEnd::faulted);
 }
 LinuxWebPreview::LinuxWebPreview(LinuxPreviewAccepted&& accepted,WebTransferBudget budget,
