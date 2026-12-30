@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "revision": 610,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "44996ffd3e87034e7dc19bbcb2cce913009b45d4",
+  "input_content_tree": "782315cc6129ff5100cb657396d89a69e7e0c355",
+  "branch": "integration/rev610-linux-web-listener-owner",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-SCOPE-AUTHORITY-REV609-VERIFIED.json",
+  "previous_verified_commit": "e7e5bd2fd3fb226583b8a5e2c60ab6a49d7e9133",
+  "scope": "LINUX_WEB_LOCAL_LISTENER_OWNERSHIP",
+  "owner_instruction": "Owner explicitly resumed after Rev608; complete Rev610 then stop; no subsequent revision work in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "30/30"
+  },
+  "defect": {
+    "old_path": "Rev609 accepts via a borrowed numeric listener fd; serialized close/reopen can reuse the number and old listener identity can consume a connection on a different local listener. No public product listener is admitted.",
+    "observed": "Actual Rev609 narrow POSIX TCP witness: retired numeric fd reused, stale accept succeeded and the unintended fresh peer received response bytes."
+  },
+  "design": {
+    "ownership": "Noncopyable/nonmovable uniquely owned LinuxPreviewListener creates only ephemeral AF_INET IPv4 loopback nonblocking close-on-exec TCP listener. No supplied address or fd, no exported raw fd. Private accepted descriptor factory; explicit idempotent close exchanges fd before close, clears port, cannot adopt/reopen. Accepted witness independently owns its socket; listener retirement cannot revoke transferred descriptor.",
+    "authority": "Existing serialized scope authority, deadline origin, request framing and approval remain unchanged. Listener can accept multiple sequential scopes, not an external server."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warnings -Werror; actual POSIX TCP and original web modules; narrow selected-root stand-in, not full SDK.",
+    "old_result": "stale_numeric_fd_reused=1 stale_accepted=1 wrong_peer_wire_bytes=172; exit 1",
+    "old_log_sha256": "e0afee8a3a6ecb1eaf0956fb9c10f951e55cc4c9d47ac292fdc26be0548b7639",
+    "fixed_checks": "32/32",
+    "fixed_log_sha256": "dcbc3971998b83620312b5ed1d35aa020749859beca194ec8eb8be28c5ac71a8",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 40,
+    "accepted_size_delta": 0,
+    "listener_size_bytes": 8,
+    "stale_ignored": true,
+    "fresh_accepted": true,
+    "scope_delta": 1,
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": 30
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 32/32, actual selected root/TLS 9/9",
+    "Native exact ON/OFF 4879/4879, target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION source/contracts; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical EOF half-close HTTP, not general browser. No external listener, target network or physical admission. No target runtime RAM/timing claimed.",
+    "Local selected-root stand-in; full exact CI pending."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev610 source CI, SDK Linux web 32/32, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. After verification record owner pause; no Rev611 or subsequent work. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

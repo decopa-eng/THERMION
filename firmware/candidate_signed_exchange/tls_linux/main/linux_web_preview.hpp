@@ -27,15 +27,17 @@ public:
     [[nodiscard]] std::uint64_t high_water() const noexcept{return high_water_;}
 };
 // Unforgeable move-only witness from one actual nonblocking accept on a
-// caller-owned, serialized local IPv4 TCP listener. Never exposes the fd.
-// No listener creation or external bind here.
+// owned serialized local IPv4 TCP listener. Never exposes the fd.
+// The witness can only be minted by LinuxPreviewListener.
 class LinuxPreviewAccepted final {
     friend class LinuxWebPreview;
+    friend class LinuxPreviewListener;
     int fd_{-1};
     candidate::NetworkTick accepted_at_{},observed_at_{};
     WebTransferScope scope_{};
     explicit LinuxPreviewAccepted(int fd,candidate::NetworkTick accepted_at) noexcept
         :fd_(fd),accepted_at_(accepted_at){}
+    [[nodiscard]] static std::optional<LinuxPreviewAccepted> accept_once(int listener, LinuxPreviewScopeAuthority&) noexcept;
 public:
     ~LinuxPreviewAccepted() noexcept;
     LinuxPreviewAccepted(LinuxPreviewAccepted const&)=delete;
@@ -44,7 +46,25 @@ public:
     LinuxPreviewAccepted& operator=(LinuxPreviewAccepted&&)=delete;
     [[nodiscard]] bool valid() const noexcept{return fd_>=0;}
     [[nodiscard]] WebTransferScope scope() const noexcept{return valid()?scope_:WebTransferScope{};}
-    [[nodiscard]] static std::optional<LinuxPreviewAccepted> accept_once(int listener, LinuxPreviewScopeAuthority&) noexcept;
+};
+// Unique serialized listener owner for the local qualification path.
+// No caller-supplied address or descriptor. The public port is only the
+// actual ephemeral IPv4 loopback endpoint. Accepted witnesses own a
+// separate fd; close/destruction never looks up or reuses a descriptor.
+class LinuxPreviewListener final {
+    int fd_{-1};
+    std::uint16_t port_{};
+public:
+    LinuxPreviewListener() noexcept;
+    ~LinuxPreviewListener() noexcept;
+    LinuxPreviewListener(LinuxPreviewListener const&)=delete;
+    LinuxPreviewListener& operator=(LinuxPreviewListener const&)=delete;
+    LinuxPreviewListener(LinuxPreviewListener&&)=delete;
+    LinuxPreviewListener& operator=(LinuxPreviewListener&&)=delete;
+    [[nodiscard]] bool valid() const noexcept{return fd_>=0&&port_!=0;}
+    [[nodiscard]] std::uint16_t port() const noexcept{return valid()?port_:0;}
+    [[nodiscard]] std::optional<LinuxPreviewAccepted> accept_once(LinuxPreviewScopeAuthority&) noexcept;
+    void close() noexcept;
 };
 class LinuxWebPreview final {
     int fd_{-1};

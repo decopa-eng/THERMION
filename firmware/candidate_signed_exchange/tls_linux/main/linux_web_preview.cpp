@@ -51,6 +51,29 @@ std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listen
     accepted.scope_=*scope;
     return std::optional<LinuxPreviewAccepted>(std::move(accepted));
 }
+LinuxPreviewListener::LinuxPreviewListener() noexcept {
+    fd_=::socket(AF_INET,SOCK_STREAM|SOCK_NONBLOCK|SOCK_CLOEXEC,IPPROTO_TCP);
+    if(fd_<0)return;
+    sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+    socklen_t length=sizeof(addr);
+    if(::bind(fd_,reinterpret_cast<sockaddr*>(&addr),sizeof(addr))||
+       ::listen(fd_,1)||::getsockname(fd_,reinterpret_cast<sockaddr*>(&addr),&length)||
+       length!=sizeof(addr)||addr.sin_family!=AF_INET||
+       ntohl(addr.sin_addr.s_addr)!=INADDR_LOOPBACK||!addr.sin_port){
+        close();return;
+    }
+    port_=ntohs(addr.sin_port);
+}
+LinuxPreviewListener::~LinuxPreviewListener() noexcept {close();}
+void LinuxPreviewListener::close() noexcept {
+    port_=0;
+    const auto fd=std::exchange(fd_,-1);
+    if(fd>=0)(void)::close(fd);
+}
+std::optional<LinuxPreviewAccepted> LinuxPreviewListener::accept_once(LinuxPreviewScopeAuthority& authority) noexcept {
+    if(!valid())return {};
+    return LinuxPreviewAccepted::accept_once(fd_,authority);
+}
 bool LinuxWebPreview::within(std::optional<candidate::NetworkTick> tick,
     candidate::NetworkTick floor) const noexcept {
     return tick&&*tick>=floor&&*tick-start_<budget_.lifetime&&*tick-progress_<budget_.idle;
