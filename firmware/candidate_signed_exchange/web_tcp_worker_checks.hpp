@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <chrono>
 #include <thread>
+#include <algorithm>
 namespace thm::qualification::web_worker_test {
 inline std::uint64_t now(){
     auto const t=platform_monotonic_tick();if(!t)std::abort();return *t;
@@ -33,10 +34,10 @@ void exchange(WebWorkerChannel& channel,Check check,Pump pump){
         const auto start=now(),cutoff=start+3000000;
         auto ticket=channel.submit(op,scope,start,cutoff,size,data);
         if(!ticket)std::abort();
+        WebWorkerObservation r{};
         for(;;){
             pump();
-            auto r=channel.take(*ticket,now());
-            if(r){if(!r->current)std::abort();return r->result;}
+            if(channel.take(*ticket,now(),r)){if(!r.current)std::abort();return r.result;}
             if(now()>=cutoff)std::abort();
         }
     };
@@ -60,15 +61,22 @@ void exchange(WebWorkerChannel& channel,Check check,Pump pump){
           !readable(a,0),"unminted write cannot reach wire");
     if(send(a,data.data(),data.size(),MSG_NOSIGNAL)!=static_cast<ssize_t>(data.size()))std::abort();
     // Small loopback payload is available; still allow actual TCP fragmentation.
-    std::array<std::uint8_t,4> observed{};std::size_t count{};
+    std::array<std::uint8_t,4> observed{};std::size_t count{};bool clean_tail=true;
     for(unsigned i=0;i<64&&count<data.size();++i){
         r=run(WebWorkerOp::read,first,data.size()-count);
-        if(r.outcome==O::accepted){for(std::size_t j=0;j<r.size;++j)observed[count+j]=r.bytes[j];count+=r.size;}
+        if(r.outcome==O::accepted){
+            for(std::size_t j=0;j<r.size;++j)observed[count+j]=r.bytes[j];
+            for(std::size_t j=r.size;j<r.bytes.size();++j)clean_tail=clean_tail&&r.bytes[j]==0;
+            count+=r.size;
+        }
         else if(r.outcome!=O::would_block)std::abort();
         else std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
     check(count==data.size()&&observed==data,"actual accepted read bytes");
+    check(clean_tail,"actual read result never exposes stale tail bytes");
     r=run(WebWorkerOp::write,first,data.size(),data);
+    check(std::all_of(r.bytes.begin(),r.bytes.end(),[](auto b){return b==0;}),
+          "same result slot clears previous read bytes on write");
     std::array<std::uint8_t,4> wire{};std::size_t read{};
     while(read<r.size&&readable(a)){
         auto got=recv(a,wire.data()+read,r.size-read,MSG_DONTWAIT);
@@ -116,17 +124,17 @@ void serial(Check check){
     (void)expired.turn();
     // Even a supplied owner sample that looks timely cannot promote an
     // independently late worker observation.
-    const auto r=late.take(*id,start);
-    check(r&&!r->current&&r->result.outcome==WebWorkerOutcome::refused&&r->result.port==0&&
+    WebWorkerObservation r{};
+    check(late.take(*id,start,r)&&!r.current&&r.result.outcome==WebWorkerOutcome::refused&&r.result.port==0&&
           late.stop_state()==WebWorkerStop::requested,"expired queued open refused by worker clock");
     check(expired.turn()&&late.stop_state()==WebWorkerStop::released,"expired worker explicitly retires");
     WebWorkerChannel stopped;WebTcpWorker pending(stopped);
     const auto t=now();id=stopped.submit(WebWorkerOp::open,0,t,t+3000000);
     stopped.request_stop();
-    check(id&&stopped.stop_state()==WebWorkerStop::requested&&!stopped.take(*id,t),
+    check(id&&stopped.stop_state()==WebWorkerStop::requested&&!stopped.take(*id,t,r),
           "owner STOP does not wait for queued worker");
-    const auto terminal=pending.turn();auto refused=stopped.take(*id,now());
-    check(terminal&&refused&&!refused->current&&refused->result.port==0&&
+    const auto terminal=pending.turn();
+    check(terminal&&stopped.take(*id,now(),r)&&!r.current&&r.result.port==0&&
           stopped.stop_state()==WebWorkerStop::released,"queued open refused and worker cleanup confirmed");
 }
 template<class Check>

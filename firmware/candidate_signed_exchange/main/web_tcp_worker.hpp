@@ -18,7 +18,7 @@ class WebTcpWorker final {
     [[nodiscard]] bool live(WebWorkerCommand const&) noexcept;
     [[nodiscard]] bool close_one(int&) noexcept;
     void retire() noexcept;
-    [[nodiscard]] WebWorkerResult execute(WebWorkerCommand const&) noexcept;
+    void execute(WebWorkerCommand const&,WebWorkerResult&) noexcept;
 public:
     explicit WebTcpWorker(WebWorkerChannel& channel) noexcept:channel_(channel){}
     ~WebTcpWorker() noexcept;

@@ -8393,9 +8393,9 @@ void web_tcp_worker_cutoff_tests(){
         });
         const auto wait=[&](std::uint64_t id,std::uint64_t tick){
             const auto limit=now()+3000000;
+            WebWorkerObservation r{};
             for(;;){
-                auto r=channel.take(id,tick);
-                if(r)return *r;
+                if(channel.take(id,tick,r))return r;
                 if(now()>=limit)std::abort();
                 std::this_thread::yield();
             }
@@ -8418,12 +8418,12 @@ void web_tcp_worker_cutoff_tests(){
         if(!ticket)std::abort();
         std::uint8_t byte{};
         const bool actual=readable(fd)&&recv(fd,&byte,1,MSG_DONTWAIT)==1&&byte==data[0];
-        const auto early=channel.take(*ticket,start);
-        const bool pending=!early;
+        WebWorkerObservation early{};
+        const bool pending=!channel.take(*ticket,start,early);
         if(stopped)channel.request_stop();
         check(actual&&pending&&(!stopped||channel.stop_state()==WebWorkerStop::requested),
               "actual worker wire side effect while owner continues and STOP never waits");
-        const auto observed=early?*early:wait(*ticket,start);
+        const auto observed=pending?wait(*ticket,start):early;
         const auto limit=now()+3000000;
         while(channel.stop_state()==WebWorkerStop::requested){if(now()>=limit)std::abort();std::this_thread::yield();}
         delayed.join();

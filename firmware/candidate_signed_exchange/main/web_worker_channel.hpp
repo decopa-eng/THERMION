@@ -37,7 +37,9 @@ struct WebWorkerObservation {
     // promote them to an admitted operation or infer rollback/peer delivery.
     bool current{};
 };
+class WebTcpWorker;
 class WebWorkerChannel final {
+    friend class WebTcpWorker;
     enum class Slot : std::uint32_t { idle, queued, working, done };
     // C3 lacks a general atomic RMW guarantee. Only aligned 32-bit loads
     // and stores are used; target object audit rejects external atomic or
@@ -52,6 +54,9 @@ class WebWorkerChannel final {
     WebWorkerCommand command_{};
     WebWorkerResult result_{};
     std::uint64_t high_water_{};
+    // Internal worker-only access. The command and result storage remain
+    // exclusively claimed until complete() publishes done; no view escapes.
+    [[nodiscard]] bool claim_slot() noexcept;
 public:
     explicit WebWorkerChannel(std::uint64_t high_water=0) noexcept:high_water_(high_water){}
     WebWorkerChannel(WebWorkerChannel const&)=delete;
@@ -65,14 +70,17 @@ public:
         std::span<std::uint8_t const> payload={}) noexcept;
     // Worker only. Claim even after STOP so queued work can be explicitly
     // refused. The worker must check stop_state and its clock before I/O.
-    [[nodiscard]] std::optional<WebWorkerCommand> claim() noexcept;
+    // Caller-owned copy; false leaves out unchanged. No borrowed view.
+    [[nodiscard]] bool claim(WebWorkerCommand& out) noexcept;
     // Worker only. A wrong ticket/shape cannot release the slot. Result
     // publication is not an owner admission or a socket-release guarantee.
     [[nodiscard]] bool complete(WebWorkerResult const& r) noexcept;
     // Owner only. Only an exact ticket can consume the result. Recheck the
     // original epoch on the owner side, including missing/regressed clocks.
-    [[nodiscard]] std::optional<WebWorkerObservation> take(std::uint64_t ticket,
-        std::optional<std::uint64_t> now) noexcept;
+    // False leaves out unchanged; success copies the observation before
+    // releasing the slot, so later submissions cannot modify it.
+    [[nodiscard]] bool take(std::uint64_t ticket,
+        std::optional<std::uint64_t> now,WebWorkerObservation& out) noexcept;
     // Owner only. Irreversible; does not wait for a blocked worker.
     void request_stop() noexcept;
     [[nodiscard]] WebWorkerStop stop_state() const noexcept;

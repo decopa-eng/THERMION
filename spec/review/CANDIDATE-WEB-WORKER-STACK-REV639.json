@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "revision": 639,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "b049ffdbc3fc61ed0c2dcf941b32fd977871339c",
+  "input_content_tree": "d058c79ba21b85ce220d5295c5579ecd16496e46",
+  "branch": "integration/rev639-web-worker-stack",
+  "previous_verified": "spec/review/CANDIDATE-WEB-TCP-WORKER-REV638-VERIFIED.json",
+  "previous_verified_commit": "913e608ad6e4e14690bec6a48ff7ba3368d1517c",
+  "owner_instruction": "Complete Rev639 and stop.",
+  "defect": "Rev638 ESP32-C3 GCC frames: submit 656, take 592, worker turn 1136 bytes. Aggregate temporary copies duplicate existing 512-byte buffers on the stack, blocking efficient future task integration.",
+  "design": "Populate existing channel command fields individually; use caller-owned claim/take outputs unchanged on refusal. The sole private trusted worker claims the existing slot, consumes its command and fills its existing result in place, then publishes only after exact shape/ticket validation. No view escapes, no worker data accessed after release publication, no new persistent buffers, no new allocation/task/socket admission. Reset all command/result fields and entire byte arrays on reuse. Preserve STOP, cutoff, uncertain outcomes and exact slot ownership.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/web_worker_channel.hpp",
+    "firmware/candidate_signed_exchange/main/web_worker_channel.cpp",
+    "firmware/candidate_signed_exchange/main/web_tcp_worker.hpp",
+    "firmware/candidate_signed_exchange/main/web_tcp_worker.cpp",
+    "firmware/candidate_signed_exchange/web_worker_channel_tests.hpp",
+    "firmware/candidate_signed_exchange/web_tcp_worker_checks.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "firmware/candidate_signed_exchange/audit_link.py"
+  ],
+  "tests_planned": [
+    "Focused host 76/76 normal; first local ASan/UBSan process exited 134 without diagnostic output, unchanged executable rerun 76/76; cause not established, no test removed. Local LSan unavailable in executor; hosted sanitizer profile unchanged.",
+    "Native total expected 5226 each, +8: four channel output/ownership/reset checks and two actual TCP read-tail/write-reset checks in each serial/threaded fixture. Existing 256/256 channel handoffs, worker 46/46, actual delayed-send 2/2 retained. SDK Linux worker 22/22, existing web 80/80 and TLS 9/9.",
+    "Target mandatory named GCC static frames: submit <=160, take <=144, worker turn <=128, execute <=160; both unit maxima <=192 with no dynamic frames. Retain object atomic/wait helper and selected symbol exclusion checks. Compare exact selected and isolated target sections with Rev638."
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development, existing pinned public SDK contract; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Compiler per-function frames only, not task stack/high-water/call-chain or hard latency. Worker disabled in selected firmware; no target worker lifetime, actual target networking, physical release, product or independent acceptance."
+  ],
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev639 candidate and mandatory per-function frame budgets. Owner limit Rev639; no Rev640 work. No selected worker, external, physical, product or release admission."
+}

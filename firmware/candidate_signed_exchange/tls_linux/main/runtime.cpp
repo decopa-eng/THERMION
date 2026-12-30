@@ -213,7 +213,7 @@ extern "C" void app_main(){
             ++worker_checks;if(!ok){++worker_failed;std::printf("THERMION_WEB_WORKER_FAILURE %s\n",label);}
         });
         std::printf("THERMION_SDK_WEB_TCP_WORKER %u/%u\n",worker_checks-worker_failed,worker_checks);
-        if(worker_checks!=20||worker_failed)fail("worker-owned SDK Linux TCP qualification");
+        if(worker_checks!=22||worker_failed)fail("worker-owned SDK Linux TCP qualification");
         unsigned checks=linux_web_preview_checks(root);
         if(checks!=63)fail("selected low-level loopback web preview");
         // Actual notification owner and web service share a serialized SDK

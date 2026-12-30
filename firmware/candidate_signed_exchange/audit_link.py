@@ -41,7 +41,24 @@ for c in json.loads((root/"build/compile_commands.json").read_text()):
     compilers.add(str(pathlib.Path(shutil.which(compiler[0]) or compiler[0]).resolve()))
     found[rel]=digest(p)
     selectors=("CandidatePrinter::view()",) if rel=="candidate_signed_exchange/main/candidate_printer.cpp" else ()
+    frame_limits={}
+    if rel=="candidate_signed_exchange/main/web_worker_channel.cpp":
+        frame_limits={"WebWorkerChannel::submit(":160,"WebWorkerChannel::take(":144}
+    if rel=="candidate_signed_exchange/main/web_tcp_worker.cpp":
+        frame_limits={"WebTcpWorker::turn()":128,"WebTcpWorker::execute(":160}
+    if frame_limits:selectors=tuple(frame_limits)
     stack[rel]=stack_for_command(c,args,(root/"build").resolve(),required_functions=selectors)
+    if frame_limits:
+        report=stack[rel]
+        assert report["dynamic_unbounded"]==0 and report["dynamic_bounded"]==0,report
+        assert report["largest_frames"][0]["bytes"]<=192,report
+        matched={}
+        for name,limit in frame_limits.items():
+            records=report["matched_function_records"][name]
+            measured=max(f["bytes"] for f in records)
+            assert measured<=limit,(name,measured,limit)
+            matched[name]={"bytes":measured,"limit":limit}
+        print("THERMION_WEB_WORKER_FRAME_BUDGET "+json.dumps({"unit":rel,"frames":matched,"unit_max":report["largest_frames"][0]["bytes"],"scope":"GCC_PER_FUNCTION_STATIC_FRAMES_ONLY"}))
     if rel=="candidate_signed_exchange/main/web_tcp_worker.cpp":
         obj=object_path(c,args,(root/"build").resolve())
         undefined=subprocess.check_output(["riscv32-esp-elf-nm","-u",str(obj)],text=True)

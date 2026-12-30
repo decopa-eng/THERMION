@@ -43,9 +43,12 @@ void WebTcpWorker::retire() noexcept {
     retired_=true;scope_=0;port_=0;
     (void)close_one(listener_);(void)close_one(peer_);
 }
-WebWorkerResult WebTcpWorker::execute(WebWorkerCommand const& q) noexcept {
-    WebWorkerResult r{q.ticket,q.scope,WebWorkerOutcome::refused,0,0,{}};
-    if(retired_||!live(q)){r.worker_current=false;retire();return r;}
+void WebTcpWorker::execute(WebWorkerCommand const& q,WebWorkerResult& r) noexcept {
+    // Reset every field, including the full payload, before processing a
+    // new command. No stale bytes or freshness from a prior completion.
+    r.ticket=q.ticket;r.scope=q.scope;r.outcome=WebWorkerOutcome::refused;
+    r.port=0;r.size=0;r.bytes.fill(0);r.worker_current=true;
+    if(retired_||!live(q)){r.worker_current=false;retire();return;}
     // Each SDK call may stall; never call another ordinary operation after
     // a witnessed stop/deadline. Cleanup itself belongs only to this worker.
     const auto check=[&]() noexcept {
@@ -137,12 +140,13 @@ WebWorkerResult WebTcpWorker::execute(WebWorkerCommand const& q) noexcept {
     // Preserve accepted bytes/release truth even when the final boundary
     // consumed the original deadline; owner sees diagnostic only.
     (void)check();
-    return r;
 }
 bool WebTcpWorker::turn() noexcept {
-    if(auto q=channel_.claim()){
-        auto const result=execute(*q);
-        if(!channel_.complete(result)){retire();return true;}
+    if(channel_.claim_slot()){
+        // Exclusive working state: the owner cannot touch either buffer
+        // until done and exact take. Do not access these after publication.
+        execute(channel_.command_,channel_.result_);
+        if(!channel_.complete(channel_.result_)){retire();return true;}
     }
     if(channel_.stop_state()==WebWorkerStop::requested){
         retire();

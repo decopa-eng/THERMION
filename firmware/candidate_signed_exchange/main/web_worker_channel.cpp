@@ -21,15 +21,23 @@ std::optional<std::uint64_t> WebWorkerChannel::submit(WebWorkerOp op,std::uint64
                 break;
             default:return {};
         }
-        command_={op,++high_water_,scope,now,cutoff,count,{}};
+        // Populate the existing slot, not a 512-byte aggregate temporary.
+        command_.op=op;command_.ticket=++high_water_;command_.scope=scope;
+        command_.submitted=now;command_.cutoff=cutoff;command_.size=count;
+        command_.bytes.fill(0);
         for(std::size_t i=0;i<payload.size();++i)command_.bytes[i]=payload[i];
         slot_.store(Slot::queued,std::memory_order_release);
         return high_water_;
     }
-std::optional<WebWorkerCommand> WebWorkerChannel::claim() noexcept {
-        if(slot_.load(std::memory_order_acquire)!=Slot::queued)return {};
+bool WebWorkerChannel::claim_slot() noexcept {
+        if(slot_.load(std::memory_order_acquire)!=Slot::queued)return false;
         slot_.store(Slot::working,std::memory_order_relaxed);
-        return command_;
+        return true;
+    }
+bool WebWorkerChannel::claim(WebWorkerCommand& out) noexcept {
+        if(!claim_slot())return false;
+        out=command_;
+        return true;
     }
 bool WebWorkerChannel::complete(WebWorkerResult const& r) noexcept {
         if(slot_.load(std::memory_order_relaxed)!=Slot::working||
@@ -58,21 +66,24 @@ bool WebWorkerChannel::complete(WebWorkerResult const& r) noexcept {
                 break;
             default:return false;
         }
-        result_=r;
+        // The private worker produces directly into the already-owned slot.
+        // Public copy-based producers still undergo the same validation.
+        if(&r!=&result_)result_=r;
         slot_.store(Slot::done,std::memory_order_release);
         return true;
     }
-std::optional<WebWorkerObservation> WebWorkerChannel::take(std::uint64_t ticket,
-        std::optional<std::uint64_t> now) noexcept {
-        if(slot_.load(std::memory_order_acquire)!=Slot::done||ticket!=result_.ticket)return {};
-        WebWorkerObservation o{result_,result_.worker_current&&result_.outcome!=WebWorkerOutcome::uncertain&&
+bool WebWorkerChannel::take(std::uint64_t ticket,
+        std::optional<std::uint64_t> now,WebWorkerObservation& out) noexcept {
+        if(slot_.load(std::memory_order_acquire)!=Slot::done||ticket!=result_.ticket)return false;
+        out.result=result_;
+        out.current=result_.worker_current&&result_.outcome!=WebWorkerOutcome::uncertain&&
             stop_state()==WebWorkerStop::running&&now&&
-            *now>=command_.submitted&&*now<command_.cutoff};
+            *now>=command_.submitted&&*now<command_.cutoff;
         // A late/missing/reversed clock or ambiguous operation permanently
         // retires this domain; no retry or slot reuse can mask wire effects.
-        if(!o.current)request_stop();
+        if(!out.current)request_stop();
         slot_.store(Slot::idle,std::memory_order_release);
-        return o;
+        return true;
     }
 bool WebWorkerChannel::acknowledge_stop(bool released) noexcept {
         if(stop_state()!=WebWorkerStop::requested)return false;
