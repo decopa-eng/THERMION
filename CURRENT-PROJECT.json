@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify exact Rev638 candidate including actual TCP loopback worker and delayed send/STOP, target object-only socket contracts and explicit selected worker exclusion. Owner limit Rev638; no Rev639 work.",
+    "priority": "OWNER PAUSE AFTER REV638: Rev637 and Rev638 fully verified within their scoped software assignments. Stop; no Rev639 or subsequent work started or authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: reduce the measured owner-side channel aggregate-copy frames and worker turn frame (Rev638 GCC per-function evidence), then qualify actual isolated SDK worker lifetime, priority/wake and retirement/quarantine without owner join or unproven bounded TCPIP delay. Only after those gates consider asynchronous static HTTP preview composition and target admission. No external, physical, independent, product or release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,31 +85383,31 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify exact Rev638 candidate including actual TCP loopback worker and delayed send/STOP, target object-only socket contracts and explicit selected worker exclusion. Owner limit Rev638; no Rev639 work.",
+    "next": "OWNER PAUSE AFTER REV638: Rev637 and Rev638 fully verified within their scoped software assignments. Stop; no Rev639 or subsequent work started or authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: reduce the measured owner-side channel aggregate-copy frames and worker turn frame (Rev638 GCC per-function evidence), then qualify actual isolated SDK worker lifetime, priority/wake and retirement/quarantine without owner join or unproven bounded TCPIP delay. Only after those gates consider asynchronous static HTTP preview composition and target admission. No external, physical, independent, product or release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 638,
       "candidate_receipt": "spec/review/CANDIDATE-WEB-TCP-WORKER-REV638.json",
-      "latest_verified_revision": 637,
-      "latest_verified_commit": "7d65b004e2d370690c69ef4e7a8c05e9789f66b3",
-      "latest_verified_receipt": "spec/review/CANDIDATE-WEB-WORKER-CHANNEL-REV637-VERIFIED.json",
+      "latest_verified_revision": 638,
+      "latest_verified_commit": "913e608ad6e4e14690bec6a48ff7ba3368d1517c",
+      "latest_verified_receipt": "spec/review/CANDIDATE-WEB-TCP-WORKER-REV638-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev638 candidate including actual TCP loopback worker and delayed send/STOP, target object-only socket contracts and explicit selected worker exclusion. Owner limit Rev638; no Rev639 work.",
+      "next_executable_action": "OWNER PAUSE AFTER REV638: Rev637 and Rev638 fully verified within their scoped software assignments. Stop; no Rev639 or subsequent work started or authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: reduce the measured owner-side channel aggregate-copy frames and worker turn frame (Rev638 GCC per-function evidence), then qualify actual isolated SDK worker lifetime, priority/wake and retirement/quarantine without owner join or unproven bounded TCPIP delay. Only after those gates consider asynchronous static HTTP preview composition and target admission. No external, physical, independent, product or release admission.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 5176,
+        "native_checks_per_profile": 5218,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 637,
-        "sdk_linux_evidence_commit": "7d65b004e2d370690c69ef4e7a8c05e9789f66b3",
+        "sdk_linux_evidence_revision": 638,
+        "sdk_linux_evidence_commit": "913e608ad6e4e14690bec6a48ff7ba3368d1517c",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
-        "isolated_target_units": 85
+        "isolated_target_units": 86
       },
       "int_344": {
         "A": {
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-WEB-WORKER-CHANNEL-REV637-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-WEB-TCP-WORKER-REV638-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "913e608ad6e4e14690bec6a48ff7ba3368d1517c",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,19 +85482,19 @@
       "candidate_input_commit": "75e7b4b5719b8ff57ff9a86bae26db7c2adcc05c",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 637,
-        "receipt": "spec/review/CANDIDATE-WEB-WORKER-CHANNEL-REV637-VERIFIED.json",
+        "revision": 638,
+        "receipt": "spec/review/CANDIDATE-WEB-TCP-WORKER-REV638-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 637,
-          "commit": "7d65b004e2d370690c69ef4e7a8c05e9789f66b3",
-          "receipt": "spec/review/CANDIDATE-WEB-WORKER-CHANNEL-REV637-VERIFIED.json",
+          "revision": 638,
+          "commit": "913e608ad6e4e14690bec6a48ff7ba3368d1517c",
+          "receipt": "spec/review/CANDIDATE-WEB-TCP-WORKER-REV638-VERIFIED.json",
           "image_bytes": 664576,
-          "image_sha256": "9d330bfb3e7e5cfeb2af269f11486ab1af0fd3dcce9f3c3a7aaa6e750302530f",
+          "image_sha256": "738bf89700462e481103a8da9f3b2f2cdaa7c4889899840a613f37a6ba817d0e",
           "elf_bytes": 14026012,
-          "elf_sha256": "0da66eb0ced6dec781e0a3d3b59a21a84171f06a1fe5e1be50bb58672a438ee4",
-          "first_party_units": 88,
+          "elf_sha256": "7f81efc63b402c54714b63f2070e1f02a9ae549aa2fd61720593e853f1c61e26",
+          "first_party_units": 89,
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16475,
+            "bytes": 16602,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "fc343adfe0ccae0b2a25550f3a0cde555d7e139a0f110609f9ad0b98b32a1fb4"
+            "sha256": "d41015df6ead40187ad41b6c85d23492a7b7fa9355d0b420c98b6e81d974bf0b"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -86663,13 +86663,31 @@
         "interim_failure_receipt": "spec/review/WEB-WORKER-CHANNEL-REV637-INTERIM-FAILURE.json"
       },
       "web_tcp_worker": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 638,
-        "receipt": "spec/review/CANDIDATE-WEB-TCP-WORKER-REV638.json",
+        "receipt": "spec/review/CANDIDATE-WEB-TCP-WORKER-REV638-VERIFIED.json",
         "scope": "WEB_TCP_WORKER_PRIVATE_LOOPBACK_LINEAGE",
         "expected_native_checks_per_profile": 5218,
         "physical_operation_authorized": false,
-        "target_web_admitted": false
+        "target_web_admitted": false,
+        "tested_commit": "913e608ad6e4e14690bec6a48ff7ba3368d1517c",
+        "native_checks_per_profile": 5218,
+        "new_checks_per_profile": 42,
+        "channel_handoffs": "256/256",
+        "target_atomic_object_audited": true,
+        "sdk_linux_web_checks": "80/80",
+        "selected_image_delta_bytes": 0,
+        "native_worker_checks": "42/42",
+        "sdk_linux_worker_checks": "20/20",
+        "deferred_send_cases": "2/2",
+        "target_worker_object_compiled": true,
+        "target_worker_scheduled": false
+      },
+      "owner_pause_after_rev638": {
+        "status": "PAUSED_BY_OWNER",
+        "date_utc": "2026-12-30",
+        "scope": "Rev637 and Rev638 explicitly assigned and completed; no Rev639 started or authorized in this assignment.",
+        "resume_action": "OWNER PAUSE AFTER REV638: Rev637 and Rev638 fully verified within their scoped software assignments. Stop; no Rev639 or subsequent work started or authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: reduce the measured owner-side channel aggregate-copy frames and worker turn frame (Rev638 GCC per-function evidence), then qualify actual isolated SDK worker lifetime, priority/wake and retirement/quarantine without owner join or unproven bounded TCPIP delay. Only after those gates consider asynchronous static HTTP preview composition and target admission. No external, physical, independent, product or release admission."
       }
     },
     "historical_integration_through_rev360": {
