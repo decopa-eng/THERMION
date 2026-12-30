@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify exact Rev640 SDK worker task lifetime and owner progress, then continue Rev641 asynchronous preview composition. Owner authorized through Rev642 only; no selected target worker or external admission.",
+    "priority": "WF-12 / WF-15 / INT-344-B: Rev641 implement and verify bounded asynchronous static preview owner composition using the shared canonical intake and ticketed worker channel; retain all target and external admission gates.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,31 +85383,31 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify exact Rev640 SDK worker task lifetime and owner progress, then continue Rev641 asynchronous preview composition. Owner authorized through Rev642 only; no selected target worker or external admission.",
+    "next": "WF-12 / WF-15 / INT-344-B: Rev641 implement and verify bounded asynchronous static preview owner composition using the shared canonical intake and ticketed worker channel; retain all target and external admission gates.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 640,
       "candidate_receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-TASK-REV640.json",
-      "latest_verified_revision": 639,
-      "latest_verified_commit": "1cfd5c92e000b6de1092da675a9badfad14224fb",
-      "latest_verified_receipt": "spec/review/CANDIDATE-WEB-WORKER-STACK-REV639-VERIFIED.json",
+      "latest_verified_revision": 640,
+      "latest_verified_commit": "a798a11930f601f4be2bd2b9191bf6a9d1e42a17",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-TASK-REV640-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev640 SDK worker task lifetime and owner progress, then continue Rev641 asynchronous preview composition. Owner authorized through Rev642 only; no selected target worker or external admission.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: Rev641 implement and verify bounded asynchronous static preview owner composition using the shared canonical intake and ticketed worker channel; retain all target and external admission gates.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5226,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 639,
-        "sdk_linux_evidence_commit": "1cfd5c92e000b6de1092da675a9badfad14224fb",
+        "sdk_linux_evidence_revision": 640,
+        "sdk_linux_evidence_commit": "a798a11930f601f4be2bd2b9191bf6a9d1e42a17",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
-        "isolated_target_units": 86
+        "isolated_target_units": 87
       },
       "int_344": {
         "A": {
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-WEB-WORKER-STACK-REV639-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-TASK-REV640-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "a798a11930f601f4be2bd2b9191bf6a9d1e42a17",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85481,20 +85481,20 @@
       },
       "candidate_input_commit": "d374204803b671ba63792e8e4debb8199fdfc6e1",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 640,
-        "receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-TASK-REV640.json",
+        "receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-TASK-REV640-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 639,
-          "commit": "1cfd5c92e000b6de1092da675a9badfad14224fb",
-          "receipt": "spec/review/CANDIDATE-WEB-WORKER-STACK-REV639-VERIFIED.json",
+          "revision": 640,
+          "commit": "a798a11930f601f4be2bd2b9191bf6a9d1e42a17",
+          "receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-TASK-REV640-VERIFIED.json",
           "image_bytes": 664576,
-          "image_sha256": "ec1e26fcc4633db50250363acdf7ed2bf214b3cea410bd7b2def0d21eb74a728",
+          "image_sha256": "512e6772c09ffb1f2bdd8bee49bd7f676787170f22c60e32c41c0e73b6f77aaf",
           "elf_bytes": 14026012,
-          "elf_sha256": "cac56c1b7dadcabee01025a465f009ca76e1e64f495cbad90433bef156a8e32f",
-          "first_party_units": 89,
+          "elf_sha256": "c2dd97fe7539acba6b727369b56f43fd8a41e13d49b7fb1782bffd78d41edc29",
+          "first_party_units": 90,
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 16601,
+            "bytes": 16734,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "2d74934b9ca46cc3623d31f6ff2582a153e017ca11ea52f52f1d5991ca00f6ff"
+            "sha256": "46932d420bea471f4ff2711b926273308c29c467efa2cf5a37c4f44d8774440a"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -86747,15 +86747,18 @@
         "owner_limit_revision": 642
       },
       "sdk_web_worker_task": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 640,
-        "receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-TASK-REV640.json",
+        "receipt": "spec/review/CANDIDATE-SDK-WEB-WORKER-TASK-REV640-VERIFIED.json",
         "scope": "ISOLATED_SDK_WEB_WORKER_TASK_QUALIFICATION",
         "expected_native_checks_per_profile": 5226,
         "expected_sdk_loopback_checks": 80,
         "expected_sdk_worker_task_checks": 12,
         "physical_operation_authorized": false,
-        "external_network_admitted": false
+        "external_network_admitted": false,
+        "commit": "a798a11930f601f4be2bd2b9191bf6a9d1e42a17",
+        "native_checks_per_profile": 5226,
+        "sdk_linux_task_checks": "12/12"
       }
     },
     "historical_integration_through_rev360": {
