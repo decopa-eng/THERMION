@@ -86993,7 +86993,14 @@
           22
         ],
         "review_passes": 3,
-        "independent_acceptance": false
+        "independent_acceptance": false,
+        "execution_cadence": {
+          "initial_verified_revisions": 3,
+          "subsequent_verified_revisions_per_explicit_continuation": 1,
+          "stop_and_reassess_each_checkpoint": true,
+          "owner_override": true,
+          "failed_attempts_and_documentation_only_excluded": true
+        }
       }
     },
     "historical_integration_through_rev360": {

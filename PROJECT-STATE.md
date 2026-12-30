@@ -1,5 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
+Owner cadence correction (2026-12-31 Europe/Istanbul; planning only): [Software completion guide](SOFTWARE-COMPLETION-GUIDE.md) now specifies three consecutive verified firmware revisions per new takeover, then one per explicit continuation (3 → 1 → 1 …), stopping/reassessing after each checkpoint. A later explicit owner limit controls. No artificial revisions; no Rev646 resume or acceptance change.
+
+
 Software completion planning (2026-12-31 Europe/Istanbul; documentation only, baseline Rev645): [Compact execution guide](SOFTWARE-COMPLETION-GUIDE.md) records four remaining software-first work bundles, indicative 12–22 meaningful revisions (not an official denominator), low-token instructions and three technical self-review passes. The explicit Rev645 pause and all acceptance/physical/release gates are unchanged; no firmware work or independent acceptance asserted.
 
 
