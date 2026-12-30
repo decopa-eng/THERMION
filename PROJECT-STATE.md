@@ -1,5 +1,10 @@
 # THERMION — Current project state and continuity ledger
 
+Rev648 verified (2026-12-31 owner local date, scoped software / technical self-review): [Verified receipt](spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-CONTINUITY-REV648-VERIFIED.json); exact source fb35012d5d17fc8c5dd13769fa69904c936150ba / tree 38e30c1c0f85e218bc008a9bd3bc1add7fddc168; 6/6 workflows, 8 exact passing jobs; native 5262 each; SDK TLS 9/9, loopback 80/80, async 17/17, STOP 8/8; selected BIN 664576 B, static DRAM 23756 B; retained isolated ELF named storage 6560 B, DRAM delta 6576 B. No target execution, physical/external/product/release admission. OWNER CHECKPOINT AFTER REV648: three verified firmware revisions 646–648 complete; stop until explicit owner continuation. Next single Rev649 / WF-12 / WF-15 / INT-344-B: add non-consuming exact worker completion-ready hint and finite wait classification without bypassing STOP/priority, deadline, admission or stale diagnostics; keep fixture abort visibility and investigate if reproducible; no target activation, external/physical/product/release admission.
+
+First failed/incomplete job and retry disposition retained in the verified receipt.
+
+
 Rev648 first exact source attempt beae23a743c2afc4acd0002d5507eb08fb581038 failed retained ELF isolation audit (job 163596361511, forbidden compile-only probe name) and native ON (job 163596361974, exit 134 with no diagnostic); SDK Linux including 11/11 retirement and native OFF passed on that attempt. Correct named callback and probe wrapper optimization boundary; make native fixture abort locations visible without weakening checks. Fresh exact CI required; not a completed revision. See spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-CONTINUITY-REV648.json.
 
 
