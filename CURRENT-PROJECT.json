@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10 / WF-15 / INT-344-B: verify corrected Rev636 exact candidate. First native ON/OFF 5142/5150 each due to fixture initial STOP assumption; preserve all eight failures and all original assertions in new exact CI. Rev637 not started or authorized.",
+    "priority": "OWNER PAUSE AFTER REV636: Rev633–636 fully verified within scoped software evidence. Stop; no Rev637 or subsequent work authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: prioritize feasible target web architecture for bounded TCPIP dispatch/release and trusted TCP descriptor provenance using the existing pinned SDK contract review; do not repeat settled signed cutoff work unless a new concrete defect is shown. No hard syscall latency, target web, external, physical, independent, product or release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10 / WF-15 / INT-344-B: verify corrected Rev636 exact candidate. First native ON/OFF 5142/5150 each due to fixture initial STOP assumption; preserve all eight failures and all original assertions in new exact CI. Rev637 not started or authorized.",
+    "next": "OWNER PAUSE AFTER REV636: Rev633–636 fully verified within scoped software evidence. Stop; no Rev637 or subsequent work authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: prioritize feasible target web architecture for bounded TCPIP dispatch/release and trusted TCP descriptor provenance using the existing pinned SDK contract review; do not repeat settled signed cutoff work unless a new concrete defect is shown. No hard syscall latency, target web, external, physical, independent, product or release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 636,
       "candidate_receipt": "spec/review/CANDIDATE-SIGNED-PAIR-COMPLETION-CUTOFF-REV636.json",
-      "latest_verified_revision": 635,
-      "latest_verified_commit": "14b113ac60fec912d7bc63a7f935358344953230",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635-VERIFIED.json",
+      "latest_verified_revision": 636,
+      "latest_verified_commit": "cbac4ceb0b81b76c9bbf347071cee4fdd739b562",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-PAIR-COMPLETION-CUTOFF-REV636-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10 / WF-15 / INT-344-B: verify corrected Rev636 exact candidate. First native ON/OFF 5142/5150 each due to fixture initial STOP assumption; preserve all eight failures and all original assertions in new exact CI. Rev637 not started or authorized.",
+      "next_executable_action": "OWNER PAUSE AFTER REV636: Rev633–636 fully verified within scoped software evidence. Stop; no Rev637 or subsequent work authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: prioritize feasible target web architecture for bounded TCPIP dispatch/release and trusted TCP descriptor provenance using the existing pinned SDK contract review; do not repeat settled signed cutoff work unless a new concrete defect is shown. No hard syscall latency, target web, external, physical, independent, product or release admission.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 5094,
+        "native_checks_per_profile": 5150,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 635,
-        "sdk_linux_evidence_commit": "14b113ac60fec912d7bc63a7f935358344953230",
+        "sdk_linux_evidence_revision": 636,
+        "sdk_linux_evidence_commit": "cbac4ceb0b81b76c9bbf347071cee4fdd739b562",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-PAIR-COMPLETION-CUTOFF-REV636-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "cbac4ceb0b81b76c9bbf347071cee4fdd739b562",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -86613,15 +86613,35 @@
         "sdk_linux_web_checks": "80/80"
       },
       "signed_pair_completion_cutoff": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 636,
-        "receipt": "spec/review/CANDIDATE-SIGNED-PAIR-COMPLETION-CUTOFF-REV636.json",
+        "receipt": "spec/review/CANDIDATE-SIGNED-PAIR-COMPLETION-CUTOFF-REV636-VERIFIED.json",
         "scope": "PLATFORM_MONOTONIC_SIGNED_PAIR_ORIGINAL_ENDPOINT_COMPLETION",
         "expected_native_checks_per_profile": 5150,
         "expected_sdk_loopback_checks": 80,
         "physical_operation_authorized": false,
         "external_network_admitted": false,
-        "interim_failure_receipt": "spec/review/SIGNED-PAIR-COMPLETION-CUTOFF-REV636-INTERIM-FAILURE.json"
+        "interim_failure_receipt": "spec/review/SIGNED-PAIR-COMPLETION-CUTOFF-REV636-INTERIM-FAILURE.json",
+        "tested_commit": "cbac4ceb0b81b76c9bbf347071cee4fdd739b562",
+        "native_checks_per_profile": 5150,
+        "new_checks_per_profile": 56,
+        "observed_wire_markers": [
+          "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=0 late=0 valid=1 expired=0 refused=0 claim=0 listener=1 terminal=1",
+          "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=0 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+          "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=1 late=0 valid=1 expired=0 refused=0 claim=0 listener=1 terminal=1",
+          "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=0 client_first=1 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+          "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=0 late=0 valid=1 expired=0 refused=0 claim=1 listener=1 terminal=1",
+          "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=0 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0",
+          "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=1 late=0 valid=1 expired=0 refused=0 claim=1 listener=1 terminal=1",
+          "THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=1 client_first=1 late=1 valid=1 expired=1 refused=1 claim=0 listener=0 terminal=0"
+        ],
+        "sdk_linux_web_checks": "80/80"
+      },
+      "owner_pause_after_rev636": {
+        "status": "PAUSED_BY_OWNER",
+        "date_utc": "2026-12-30",
+        "scope": "Rev636 included in explicit assignment and completed; no Rev637 started or authorized in this assignment.",
+        "resume_action": "OWNER PAUSE AFTER REV636: Rev633–636 fully verified within scoped software evidence. Stop; no Rev637 or subsequent work authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: prioritize feasible target web architecture for bounded TCPIP dispatch/release and trusted TCP descriptor provenance using the existing pinned SDK contract review; do not repeat settled signed cutoff work unless a new concrete defect is shown. No hard syscall latency, target web, external, physical, independent, product or release admission."
       }
     },
     "historical_integration_through_rev360": {
