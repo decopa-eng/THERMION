@@ -308,7 +308,10 @@ bool LinuxPreviewService::admitted() const noexcept {
 LinuxPreviewService::LinuxPreviewService(LinuxPreviewScopeAuthority& authority,
     WebTransferBudget budget,LinuxPreviewAdmission admission) noexcept
     :authority_(authority),budget_(budget),admission_(admission){
-    if(!budget_.lifetime||!budget_.idle||!admitted()){faulted_=true;return;}
+    // An exhausted serialized scope authority cannot ever admit another
+    // connection. Do not open a listener which has no possible owner.
+    if(authority_.high_water()==std::numeric_limits<std::uint64_t>::max()||
+       !budget_.lifetime||!budget_.idle||!admitted()){faulted_=true;return;}
     listener_.emplace();
     if(!listener_->valid())faulted_=true;
 }
@@ -328,6 +331,11 @@ LinuxPreviewServiceObservation LinuxPreviewService::finish_checked_active() noex
         // An inner admission call can revoke after the service's first
         // check. Preserve the active receipt but retire the listener too.
         result.step=retire(false).step;
+    }else if(authority_.high_water()==std::numeric_limits<std::uint64_t>::max()){
+        // The last valid scope may finish normally. Preserve that receipt,
+        // but leave no unusable listener waiting on a further peer.
+        (void)retire(true);
+        if(listener_->cleanup()!=WebCleanup::released)result.step=LinuxPreviewServiceStep::faulted;
     }
     return result;
 }
@@ -346,6 +354,8 @@ LinuxPreviewServiceObservation LinuxPreviewService::retire(bool fault) noexcept 
 LinuxPreviewServiceObservation LinuxPreviewService::check_admission() noexcept {
     using Step=LinuxPreviewServiceStep;
     if(!open())return {faulted_?Step::faulted:Step::stopped};
+    if(!active_&&authority_.high_water()==std::numeric_limits<std::uint64_t>::max())
+        return retire(true);
     if(!admitted())return retire(false);
     return {Step::waiting};
 }

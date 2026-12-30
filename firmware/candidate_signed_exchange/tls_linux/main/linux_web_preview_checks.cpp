@@ -648,11 +648,38 @@ unsigned service_checks(SelectedRuntimeRoot& root,LinuxPreviewScopeAuthority& au
     {
         LinuxPreviewScopeAuthority exhausted(std::numeric_limits<std::uint64_t>::max());
         Approval approval{&root};LinuxPreviewService service(exhausted,budget,approval.port());
-        LocalPeer peer;if(!connect_peer(peer.fd,service.port()))return refused(passed,__LINE__);
-        auto stopped=service_finish(service);const auto& wire=read_wire(peer.fd);
-        if(stopped.step!=LinuxPreviewServiceStep::faulted||service.open()||service.active()||
-           service.listener_cleanup()!=WebCleanup::released||!wire.eof||wire.size)return refused(passed,__LINE__);
+        if(service.open()||service.active()||service.port()||approval.reads||
+           service.listener_cleanup()!=WebCleanup::unbound||
+           service.advance().step!=LinuxPreviewServiceStep::faulted)return refused(passed,__LINE__);
         std::fprintf(stderr,"THERMION_SDK_WEB_SERVICE_EXHAUSTED retired=1 bytes=0\n");
+        std::fprintf(stderr,"THERMION_SDK_WEB_EXHAUSTED_BEFORE_OPEN no_listener=1 reads=0\n");
+        ++passed;
+    }
+    {
+        // The final valid scope completes; an already-open idle service
+        // sharing the authority must also retire without accepting.
+        LinuxPreviewScopeAuthority last(std::numeric_limits<std::uint64_t>::max()-1);
+        Approval approval{&root},idle_approval{&root};
+        LinuxPreviewService service(last,budget,approval.port());
+        LinuxPreviewService idle(last,budget,idle_approval.port());
+        LocalPeer peer;WebTransferScope scope{};
+        if(!service.open()||!idle.open()||!connect_peer(peer.fd,service.port())||
+           !service_accept(service,scope)||scope.connection!=std::numeric_limits<std::uint64_t>::max()||
+           scope.request!=scope.connection)return refused(passed,__LINE__);
+        const auto reads=idle_approval.reads;
+        if(idle.advance().step!=LinuxPreviewServiceStep::faulted||idle.open()||idle.active()||
+           idle.listener_cleanup()!=WebCleanup::released||idle_approval.reads!=reads)
+            return refused(passed,__LINE__);
+        if(!write_request(peer.fd,head)||::shutdown(peer.fd,SHUT_WR)!=0)return refused(passed,__LINE__);
+        const auto last_receipt=service_finish(service);
+        const auto& wire=read_wire(peer.fd);
+        if(last_receipt.step!=LinuxPreviewServiceStep::finished||last_receipt.scope!=scope||
+           last_receipt.end!=WebLifecycleEnd::complete||last_receipt.cleanup!=WebCleanup::released||
+           !wire.eof||wire.text()!=header||service.open()||service.active()||
+           service.listener_cleanup()!=WebCleanup::released||
+           service.advance().step!=LinuxPreviewServiceStep::faulted||
+           last.high_water()!=std::numeric_limits<std::uint64_t>::max())return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_LAST_SCOPE complete=1 released=1 idle_retired=1 nowrap=1\n");
         ++passed;
     }
     return passed;
@@ -867,7 +894,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     if(intake!=31)return refused(passed,__LINE__);
     const auto services=service_checks(root,authority,header);
     passed+=services;
-    if(services!=9)return refused(passed,__LINE__);
+    if(services!=10)return refused(passed,__LINE__);
     {
         IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};const auto scope=pair.owner->scope();
