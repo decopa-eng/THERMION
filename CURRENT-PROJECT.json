@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify and promote the isolated retained bridge qualification profile and bound composition on SDK Linux; then qualify a trusted finite owner wake that preserves STOP/priority and revocation.",
+    "priority": "WF-12 / WF-15 / INT-344-B: implement trusted finite asynchronous owner wake and matching local task/root admission, with priority notifications and fresh approval around the wait.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify and promote the isolated retained bridge qualification profile and bound composition on SDK Linux; then qualify a trusted finite owner wake that preserves STOP/priority and revocation.",
+    "next": "WF-12 / WF-15 / INT-344-B: implement trusted finite asynchronous owner wake and matching local task/root admission, with priority notifications and fresh approval around the wait.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 646,
       "candidate_receipt": "spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646.json",
-      "latest_verified_revision": 645,
-      "latest_verified_commit": "461a127d56506ffea8deaa28091a90b5702932d7",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TARGET-PROBE-REV645-VERIFIED.json",
+      "latest_verified_revision": 646,
+      "latest_verified_commit": "f4c0592bdd0b324ef59bfc2f0b6998346ed40e26",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify and promote the isolated retained bridge qualification profile and bound composition on SDK Linux; then qualify a trusted finite owner wake that preserves STOP/priority and revocation.",
+      "next_executable_action": "WF-12 / WF-15 / INT-344-B: implement trusted finite asynchronous owner wake and matching local task/root admission, with priority notifications and fresh approval around the wait.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5258,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 645,
-        "sdk_linux_evidence_commit": "461a127d56506ffea8deaa28091a90b5702932d7",
+        "sdk_linux_evidence_revision": 646,
+        "sdk_linux_evidence_commit": "f4c0592bdd0b324ef59bfc2f0b6998346ed40e26",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TARGET-PROBE-REV645-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "f4c0592bdd0b324ef59bfc2f0b6998346ed40e26",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85481,19 +85481,19 @@
       },
       "candidate_input_commit": "ebcef7a7f2157c63462d33a18e6773b7fb6dacd8",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 646,
-        "receipt": "spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646.json",
+        "receipt": "spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 645,
-          "commit": "461a127d56506ffea8deaa28091a90b5702932d7",
-          "receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TARGET-PROBE-REV645-VERIFIED.json",
+          "revision": 646,
+          "commit": "f4c0592bdd0b324ef59bfc2f0b6998346ed40e26",
+          "receipt": "spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646-VERIFIED.json",
           "image_bytes": 664576,
-          "image_sha256": "efe616a98c9bc65b646a33c6e7d9b0ec1965245a36d4ca39bd3e732b60fe5850",
+          "image_sha256": "a7ddba2ce122dd82135f9a98cd142be9e1ecd65c5ea1a75f785aa0da22dce8a3",
           "elf_bytes": 14026012,
-          "elf_sha256": "574624dc5c89f126038769866fec7ca5206094f2506ea0781d0cfafd501b1bb7",
+          "elf_sha256": "03e4b44967f140b4e10d5c24e03f76f7d9dcdc2fedcc21749634282052db9b2a",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85522,7 +85522,7 @@
           "quarantine_manifest": {
             "bytes": 17074,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "7fcce787e6cf218a9552d073f968ae611c17ee6667d2ef57ecc629afc1d832dd"
+            "sha256": "1dff3d3ad25bec3853018b667be1766bad001d6ccc6d57af28b458097aa8a485"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -87006,15 +87006,34 @@
         "status": "ACTIVE_OWNER_RESUME",
         "input_revision": 645,
         "verification_target": 648,
-        "count_failed_or_docs_only": false
+        "count_failed_or_docs_only": false,
+        "completed": [
+          646
+        ]
       },
       "sdk_retained_preview_bridge": {
         "revision": 646,
-        "status": "PENDING_EXACT_CI",
-        "receipt": "spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646.json",
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646-VERIFIED.json",
         "scope": "ISOLATED_UNCALLED_TARGET_LINK_AND_SDK_LINUX_COMPOSITION",
         "physical_operation_authorized": false,
-        "external_network_admitted": false
+        "external_network_admitted": false,
+        "commit": "f4c0592bdd0b324ef59bfc2f0b6998346ed40e26",
+        "native_checks_per_profile": 5258,
+        "sdk_linux": "9/9",
+        "retained_target_storage_bytes": {
+          "preview_composition_slot": 1216,
+          "worker_channel_domain": 1152,
+          "worker_stack": 4096,
+          "worker_tcb": 96
+        },
+        "retained_target_section_delta": {
+          ".dram0.bss": 6576,
+          ".dram0.data": 0,
+          ".flash.rodata": 680,
+          ".flash.text": 11090,
+          ".iram0.text": 0
+        }
       }
     },
     "historical_integration_through_rev360": {

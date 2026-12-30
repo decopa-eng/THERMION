@@ -1,5 +1,10 @@
 # THERMION — Current project state and continuity ledger
 
+Rev646 verified (2026-12-31 owner local date, scoped software / technical self-review): [Verified receipt](spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646-VERIFIED.json); exact source f4c0592bdd0b324ef59bfc2f0b6998346ed40e26 / tree 668eeacd51c3d48a44ce72a791eedfe3b34abf66; 6/6 workflows, 8 exact passing jobs; native 5258 each; SDK TLS 9/9, loopback 80/80, async 17/17, STOP 8/8; selected BIN 664576 B, static DRAM 23756 B; retained isolated ELF named storage 6560 B, DRAM delta 6576 B. No target execution, physical/external/product/release admission. WF-12 / WF-15 / INT-344-B: implement trusted finite asynchronous owner wake and matching local task/root admission, with priority notifications and fresh approval around the wait.
+
+First failed/incomplete job and retry disposition retained in the verified receipt.
+
+
 Rev646 candidate (2026-12-31 owner local date, same-agent technical self-review): [Receipt](spec/review/CANDIDATE-SDK-RETAINED-PREVIEW-BRIDGE-REV646.json); exact input ebcef7a7f2157c63462d33a18e6773b7fb6dacd8. Owner resumed from Rev645 for three verified firmware revisions. Rev645 compiled but discarded C3 bridge. Separate retained integration and actual storage/resource evidence absent; externally passed worker and preview can refer to different domains. Bind the preview, bridge and singleton worker in one lifetime domain; exercise the actual composition on SDK Linux. Link a separately named qualification-only C3 ELF with explicit uncalled bridge arm/turn roots and actual static composition, worker channel, stack and TCB. Match selected source/config/lock and quantify section deltas; ordinary selected image excludes all bridge/worker symbols, no target execution or qualification BIN. Exact CI pending; WF-12 / WF-15 / INT-344-B: verify and promote the isolated retained bridge qualification profile and bound composition on SDK Linux; then qualify a trusted finite owner wake that preserves STOP/priority and revocation.
 
 
