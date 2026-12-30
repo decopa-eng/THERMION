@@ -1,11 +1,40 @@
 #include "linux_web_preview.hpp"
 #include "local_stream.hpp"
 #include <cerrno>
+#include <arpa/inet.h>
+#include <fcntl.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <unistd.h>
 #include <utility>
 namespace thm::qualification {
+LinuxPreviewAccepted::~LinuxPreviewAccepted() noexcept {
+    const auto fd=std::exchange(fd_,-1);
+    if(fd>=0)(void)::close(fd);
+}
+LinuxPreviewAccepted::LinuxPreviewAccepted(LinuxPreviewAccepted&& other) noexcept
+    :fd_(std::exchange(other.fd_,-1)){}
+std::optional<LinuxPreviewAccepted> LinuxPreviewAccepted::accept_once(int listener) noexcept {
+    sockaddr_in addr{};socklen_t address_length=sizeof(addr);
+    int protocol{},accepting{};socklen_t plen=sizeof(protocol),alen=sizeof(accepting);
+    const auto flags=::fcntl(listener,F_GETFL);
+    // accept4's flags apply to the returned socket, not the listener.
+    // Under the serialized owner contract, refusing a blocking listener
+    // is necessary even when there might be a pending connection.
+    if(flags<0||!(flags&O_NONBLOCK)||
+       ::getsockopt(listener,SOL_SOCKET,SO_ACCEPTCONN,&accepting,&alen)!=0||
+       alen!=sizeof(accepting)||accepting!=1||
+       ::getsockopt(listener,SOL_SOCKET,SO_PROTOCOL,&protocol,&plen)!=0||
+       plen!=sizeof(protocol)||protocol!=IPPROTO_TCP||
+       ::getsockname(listener,reinterpret_cast<sockaddr*>(&addr),&address_length)!=0||
+       address_length!=sizeof(addr)||addr.sin_family!=AF_INET||!addr.sin_port||
+       ntohl(addr.sin_addr.s_addr)!=INADDR_LOOPBACK)return {};
+    const auto fd=::accept4(listener,nullptr,nullptr,SOCK_NONBLOCK|SOCK_CLOEXEC);
+    if(fd<0)return {};
+    LinuxPreviewAccepted accepted(fd);
+    if(!detail::local_stream(fd))return {};
+    return std::optional<LinuxPreviewAccepted>(std::move(accepted));
+}
 bool LinuxWebPreview::within(std::optional<candidate::NetworkTick> tick,
     candidate::NetworkTick floor) const noexcept {
     return tick&&*tick>=floor&&*tick-start_<budget_.lifetime&&*tick-progress_<budget_.idle;
@@ -96,9 +125,9 @@ LinuxWebPreview::LinuxWebPreview(int& fd,WebTransferScope scope,WebTransferBudge
     if(plan.status()==200&&initialize())bind(plan);
     else retire(WebLifecycleEnd::faulted);
 }
-LinuxWebPreview::LinuxWebPreview(int& fd,WebTransferScope scope,WebTransferBudget budget,
+LinuxWebPreview::LinuxWebPreview(LinuxPreviewAccepted&& accepted,WebTransferScope scope,WebTransferBudget budget,
     LinuxPreviewAdmission admission) noexcept
-    :fd_(std::exchange(fd,-1)),scope_(scope),budget_(budget),admission_(admission) {
+    :fd_(std::exchange(accepted.fd_,-1)),scope_(scope),budget_(budget),admission_(admission) {
     if(initialize()){intake_=true;unbound_end_=WebLifecycleEnd::none;
         unbound_cleanup_=WebCleanup::pending;}
     else retire(WebLifecycleEnd::faulted);

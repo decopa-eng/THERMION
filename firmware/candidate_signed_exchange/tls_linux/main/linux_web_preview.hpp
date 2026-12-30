@@ -11,6 +11,22 @@ struct LinuxPreviewAdmission {
     void* context{};
     bool (*check)(void*) noexcept{};
 };
+// Unforgeable move-only witness from one actual nonblocking accept on a
+// caller-owned, serialized local IPv4 TCP listener. Never exposes the fd.
+// No listener creation, external bind or generation allocation here.
+class LinuxPreviewAccepted final {
+    friend class LinuxWebPreview;
+    int fd_{-1};
+    explicit LinuxPreviewAccepted(int fd) noexcept:fd_(fd){}
+public:
+    ~LinuxPreviewAccepted() noexcept;
+    LinuxPreviewAccepted(LinuxPreviewAccepted const&)=delete;
+    LinuxPreviewAccepted& operator=(LinuxPreviewAccepted const&)=delete;
+    LinuxPreviewAccepted(LinuxPreviewAccepted&&) noexcept;
+    LinuxPreviewAccepted& operator=(LinuxPreviewAccepted&&)=delete;
+    [[nodiscard]] bool valid() const noexcept{return fd_>=0;}
+    [[nodiscard]] static std::optional<LinuxPreviewAccepted> accept_once(int listener) noexcept;
+};
 class LinuxWebPreview final {
     int fd_{-1};
     const WebTransferScope scope_;
@@ -45,7 +61,7 @@ public:
     // Serialized local qualification only: consume exactly one canonical
     // EOF-framed request from the transferred TCP owner. The peer must
     // half-close its write side; this is not a general browser listener.
-    LinuxWebPreview(int& owned_fd,WebTransferScope,WebTransferBudget,
+    LinuxWebPreview(LinuxPreviewAccepted&&,WebTransferScope,WebTransferBudget,
         LinuxPreviewAdmission) noexcept;
     ~LinuxWebPreview() noexcept;
     LinuxWebPreview(LinuxWebPreview const&)=delete;
