@@ -8448,6 +8448,7 @@ web_worker_channel_tests([](bool ok,char const* message){check(ok,message);});
 const auto worker_before=n,worker_failed=failed;
 thm::qualification::web_worker_test::serial([](bool ok,char const* message){check(ok,message);});
 thm::qualification::web_worker_test::threaded([](bool ok,char const* message){check(ok,message);});
+thm::qualification::web_worker_test::stop_race([](bool ok,char const* message){check(ok,message);});
 web_tcp_worker_cutoff_tests();
 std::printf("THERMION_WEB_TCP_WORKER_NATIVE %u/%u\n",n-worker_before-(failed-worker_failed),n-worker_before);
 #ifdef THERMION_TEST_NVS

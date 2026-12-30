@@ -331,4 +331,99 @@ unsigned sdk_async_preview_retirement_checks(){
     return n;
 }
 
+unsigned sdk_async_preview_ready_checks(){
+    using namespace web_worker_test;
+    using S=AsyncPreviewState;
+    unsigned n=0;
+    auto check=[&](bool ok,char const* label){
+        if(!ok){std::fprintf(stderr,"THERMION_SDK_ASYNC_READY_FAILURE %s\n",label);::thm::qualification::test_diagnostic::abort_at();}
+        ++n;
+    };
+    static SelectedRuntimeRoot root;
+    const auto owner=xTaskGetCurrentTaskHandle();
+    static SdkNetworkOwnerLoop loop(root,owner,20000,100000);
+    unsigned published=0;
+    auto present=[&](char const* report) noexcept {
+        ++published;return selected_runtime_publish(root,report);
+    };
+    const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
+        return xTaskNotify(owner,bits,eSetBits)==pdPASS;
+    },[&]() noexcept {return loop.try_advance();},present);
+    check(boot==SelectedBootStatus::ready&&published==1&&
+          uxTaskPriorityGet(nullptr)>tskIDLE_PRIORITY,"actual prioritized owner boot");
+    auto& worker=SdkWebWorkerTask::instance();
+    static SdkAsyncPreviewDomain domain(root,loop,now(),10000000,3000000,2000000);
+    auto const& preview=domain.preview();
+    auto approval=[]() noexcept {return true;};
+    check(domain.arm(true,now()+3000000)&&!preview.pending()&&!preview.completion_ready(),
+          "arm does not open or publish work");
+    const auto until=[&](auto condition,auto drive){
+        const auto limit=now()+3000000;
+        while(!condition()){
+            if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
+            drive();vTaskDelay(1);
+        }
+    };
+    auto drive=[&]{const auto turn=domain.turn(true,present);
+        if(turn==SdkAsyncPreviewTurn::retired||turn==SdkAsyncPreviewTurn::owner_terminal)
+            ::thm::qualification::test_diagnostic::abort_at();};
+    until([&]{return preview.pending();},drive);
+    check(preview.state()==S::opening&&preview.port()==0,"owner submitted open without consuming");
+    until([&]{return preview.completion_ready();},[]{});
+    check(preview.completion_ready()&&preview.pending()&&preview.port()==0,
+          "actual worker published exact open but no owner grant");
+    check(signal_owner_display(owner)&&domain.advance(approval,present)==SdkAsyncPreviewTurn::priority&&
+          published==2&&preview.pending()&&preview.completion_ready()&&preview.port()==0,
+          "actual queued trusted display wins over ready completion");
+
+    // The observer task runs strictly below this owner. With the result
+    // already published, a blocking wait would admit the lower-priority
+    // task; it would post a display before the owner consumes the result.
+    // This is a scheduler-order witness, not a microsecond latency claim.
+    struct IdleObserver {
+        TaskHandle_t owner_task;
+        std::atomic<bool> ran{false},posted{false};
+    };
+    static IdleObserver observer{owner};
+    auto observe=[](void* opaque){
+        auto& value=*static_cast<IdleObserver*>(opaque);
+        value.ran.store(true,std::memory_order_release);
+        if(!signal_owner_display(value.owner_task))::thm::qualification::test_diagnostic::abort_at();
+        value.posted.store(true,std::memory_order_release);
+        vTaskDelete(nullptr);
+    };
+    check(xTaskCreate(observe,"thm-q-ready-order",4096,&observer,tskIDLE_PRIORITY,nullptr)==pdPASS,
+          "lower priority scheduling witness created");
+    const auto turn=domain.advance(approval,present);
+    check(turn==SdkAsyncPreviewTurn::idle&&!observer.ran.load(std::memory_order_acquire)&&
+          preview.state()==S::accepting&&preview.port()!=0&&!preview.pending()&&!preview.completion_ready()&&
+          published==2,"ready result consumes without blocking or invented work");
+    until([&]{return observer.posted.load(std::memory_order_acquire);},[]{});
+    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::priority&&published==3&&
+          !preview.pending(),"real later display remains available");
+
+    int peer=connect_peer(preview.port());
+    until([&]{return preview.pending();},drive);
+    until([&]{return preview.completion_ready();},[]{});
+    check(preview.state()==S::accepting&&preview.pending()&&preview.completion_ready()&&
+          preview.completed()==0,"real accept ready but not granted");
+    unsigned reads=0;
+    check(domain.advance([&]() noexcept {return ++reads==1;},present)==SdkAsyncPreviewTurn::retired&&
+          reads==2&&preview.pending()&&preview.completion_ready()&&preview.port()==0&&
+          preview.completed()==0,"second local gate revokes even when no wait is needed");
+    check(signal_owner_stop(owner)&&signal_owner_display(owner)&&
+          domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+          root.inhibited()&&published==3&&preview.pending()&&preview.completion_ready(),
+          "STOP precedes ready terminal diagnostic");
+    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+          !preview.pending()&&!preview.completion_ready()&&preview.completed()==0&&preview.port()==0,
+          "retired exact result drains without granting peer or response");
+    until([&]{return worker.state()==SdkWebWorkerState::released;},[]{});
+    check(preview.cleanup()==WebWorkerStop::released&&eof(peer),"actual peer and listener release confirmed");
+    (void)close(peer);
+    check(!domain.arm(true,now()+3000000)&&!worker.start(true,now()+3000000)&&
+          preview.completed()==0&&!preview.completion_ready(),"one shot, no stale response credit");
+    std::puts("THERMION_SDK_ASYNC_READY_WITNESS exact=1 non_consuming=1 priority=1 no_block_order=1 double_gate=1 stale=1 released=1");
+    return n;
+}
 }

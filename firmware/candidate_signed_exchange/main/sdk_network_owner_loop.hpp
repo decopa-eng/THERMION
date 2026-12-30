@@ -79,6 +79,15 @@ public:
     // The existing unbounded/target path remains unchanged. No producer
     // bit is synthesized: an actual queued notification still wins.
     [[nodiscard]] NetworkOwnerEventResult advance_until(candidate::NetworkTick upper) noexcept {
+        return advance_until(upper,[]() noexcept {return false;});
+    }
+    // A serialized local lane may supply a pure non-consuming readiness
+    // predicate. Check only after owner priority and clock validation,
+    // immediately before the wait. Even ready means poll the real owner
+    // notification slot again, not dispatch invented work. A result
+    // published after the hint can still incur the existing finite wait.
+    template<class Ready>
+    [[nodiscard]] NetworkOwnerEventResult advance_until(candidate::NetworkTick upper,Ready&& ready) noexcept {
         auto result=try_advance();
         if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
         const auto now=platform_monotonic_tick();
@@ -92,7 +101,7 @@ public:
         static_assert(cap>0&&configTICK_RATE_HZ>0);
         const auto timeout=static_cast<TickType_t>(owner_wait_ticks(*now,upper,
             static_cast<std::uint32_t>(configTICK_RATE_HZ),cap));
-        result=loop_.dispatch_notifications(take(timeout));
+        result=loop_.dispatch_notifications(take(ready()?TickType_t{0}:timeout));
         return result;
     }
 };

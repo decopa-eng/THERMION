@@ -96,6 +96,9 @@ std::optional<std::uint64_t> SdkWebWorkerTask::submit(WebWorkerOp op,std::uint64
     if(state()!=SdkWebWorkerState::running)return {};
     return channel_.submit(op,scope,now,cutoff,count,data);
 }
+bool SdkWebWorkerTask::completion_ready(std::uint64_t ticket) const noexcept {
+    return channel_.completion_ready(ticket);
+}
 bool SdkWebWorkerTask::take(std::uint64_t ticket,std::optional<std::uint64_t> now,
     WebWorkerObservation& out) noexcept {
     return channel_.take(ticket,now,out);

@@ -148,10 +148,15 @@ bool WebTcpWorker::turn() noexcept {
         execute(channel_.command_,channel_.result_);
         if(!channel_.complete(channel_.result_)){retire();return true;}
     }
-    if(channel_.stop_state()==WebWorkerStop::requested){
+    // Classify one acquired STOP observation. If STOP arrives after a
+    // running sample, return nonterminal and let the next turn retire.
+    // A second read here could see requested and exit without any release
+    // acknowledgement, leaving the owner permanently in requested.
+    const auto stop=channel_.stop_state();
+    if(stop==WebWorkerStop::requested){
         retire();
         return channel_.acknowledge_stop(release_known_);
     }
-    return channel_.stop_state()!=WebWorkerStop::running;
+    return stop!=WebWorkerStop::running;
 }
 }

@@ -18,10 +18,15 @@ template<class Check> void async_preview_tests(Check check){
         if(!c.complete(r))::thm::qualification::test_diagnostic::abort_at();
         step();
     };
-    check(p.wake_cutoff()==1010&&!p.pending(),"initial pure listener cutoff hint");
+    check(p.wake_cutoff()==1010&&!p.pending()&&!p.completion_ready(),"initial pure listener cutoff hint");
     claim(Op::open);check(p.observe_boundary(now++,WebAdmission::admitted)&&p.pending(),"priority boundary has no command consumption");step();check(p.pending()&&p.port()==0,"async owner returns while open pending");
-    complete(O::accepted,0,{},0,1234);
-    check(p.state()==S::accepting&&p.port()==1234,"exact open grants private port");
+    check(!p.completion_ready(),"pending claimed preview is not ready");
+    const WebWorkerResult open{q.ticket,0,O::accepted,1234,0,{}};
+    if(!c.complete(open))::thm::qualification::test_diagnostic::abort_at();
+    check(p.completion_ready()&&p.completion_ready()&&p.pending()&&p.port()==0&&
+          p.state()==S::opening,"exact completed preview hint is non-consuming and not an open grant");
+    step();
+    check(p.state()==S::accepting&&p.port()==1234&&!p.completion_ready(),"exact open grants private port");
     claim(Op::accept);complete(O::would_block);check(p.state()==S::accepting,"accept backpressure");
     claim(Op::accept);complete(O::accepted,0,{},5);check(p.state()==S::reading,"fresh scope accepted");
     check(p.wake_cutoff()==q.submitted+100,"accepted scope retains original idle cutoff");
@@ -61,8 +66,12 @@ template<class Check> void async_preview_tests(Check check){
     claim(Op::accept);p.turn(now++,WebAdmission::denied);
     check(!p.wake_cutoff(),"stopped preview cannot supply live wake");
     check(p.state()==S::stopped&&p.pending()&&c.stop_state()==WebWorkerStop::requested,"revocation while pending requests STOP without waiting");
-    complete(O::accepted,0,{},8);
-    check(p.state()==S::stopped&&!p.pending()&&p.port()==0&&p.completed()==2,"late accept never becomes active");
+    const WebWorkerResult late{q.ticket,8,O::accepted,0,0,{}};
+    if(!c.complete(late))::thm::qualification::test_diagnostic::abort_at();
+    check(p.completion_ready()&&p.pending()&&p.port()==0&&p.completed()==2&&
+          p.state()==S::stopped,"stopped preview reports only ready diagnostic");
+    step();
+    check(p.state()==S::stopped&&!p.pending()&&!p.completion_ready()&&p.port()==0&&p.completed()==2,"late accept never becomes active");
     check(c.acknowledge_stop(true)&&p.cleanup()==WebWorkerStop::released,"resource release distinct from STOP");
     for(unsigned mode=0;mode<3;++mode){
         WebWorkerChannel channel;AsyncWebPreview<WebWorkerChannel> other(channel,10,100,9,4);
@@ -97,11 +106,12 @@ template<class Check> void async_preview_tests(Check check){
         if(!channel.claim(cmd))::thm::qualification::test_diagnostic::abort_at();
         WebWorkerResult result{cmd.ticket,0,O::accepted,1234,0,{}};
         if(!channel.complete(result))::thm::qualification::test_diagnostic::abort_at();
+        check(other.completion_ready()&&other.port()==0&&other.pending(),"ready never admits unobserved open");
         std::optional<std::uint64_t> stamp=mode==0?std::nullopt:mode==1?std::optional<std::uint64_t>{9}:mode==2?std::optional<std::uint64_t>{30}:std::optional<std::uint64_t>{11};
         other.turn(stamp,mode==3?WebAdmission::denied:WebAdmission::admitted);
-        check(other.state()==S::stopped&&other.port()==0&&channel.stop_state()==WebWorkerStop::requested,"missing reversed expired or revoked observation fails closed");
+        check(other.state()==S::stopped&&other.port()==0&&other.completion_ready()&&channel.stop_state()==WebWorkerStop::requested,"missing reversed expired or revoked observation fails closed");
         other.turn(12,WebAdmission::admitted);
-        check(!other.pending()&&other.state()==S::stopped,"diagnostic drain cannot restart");
+        check(!other.pending()&&!other.completion_ready()&&other.state()==S::stopped,"diagnostic drain cannot restart");
     }
 }
 }

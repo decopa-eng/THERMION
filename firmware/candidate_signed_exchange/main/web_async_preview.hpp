@@ -123,6 +123,11 @@ public:
     [[nodiscard]] std::size_t completed() const noexcept {return completed_;}
     [[nodiscard]] std::size_t acknowledged() const noexcept {return sent_;}
     [[nodiscard]] bool pending() const noexcept {return pending_.has_value();}
+    // True only for this preview's outstanding ticket, even after STOP.
+    // Do not credit or discard it here; turn() owns all observations.
+    [[nodiscard]] bool completion_ready() const noexcept {
+        return pending_&&port_.completion_ready(*pending_);
+    }
     // Pure scheduling hint. It cannot submit, consume or grant admission.
     [[nodiscard]] std::optional<std::uint64_t> wake_cutoff() const noexcept {
         if(state_==AsyncPreviewState::stopped)return {};

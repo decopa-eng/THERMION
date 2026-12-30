@@ -72,6 +72,9 @@ bool WebWorkerChannel::complete(WebWorkerResult const& r) noexcept {
         slot_.store(Slot::done,std::memory_order_release);
         return true;
     }
+bool WebWorkerChannel::completion_ready(std::uint64_t ticket) const noexcept {
+    return slot_.load(std::memory_order_acquire)==Slot::done&&ticket==result_.ticket;
+}
 bool WebWorkerChannel::take(std::uint64_t ticket,
         std::optional<std::uint64_t> now,WebWorkerObservation& out) noexcept {
         if(slot_.load(std::memory_order_acquire)!=Slot::done||ticket!=result_.ticket)return false;

@@ -33,6 +33,9 @@ public:
     [[nodiscard]] std::optional<std::uint64_t> submit(WebWorkerOp op,std::uint64_t scope,
         std::uint64_t now,std::uint64_t cutoff,std::size_t count=0,
         std::span<std::uint8_t const> data={}) noexcept;
+    // Exact publication, including terminal diagnostic results. No task
+    // handle or worker state admission is implied.
+    [[nodiscard]] bool completion_ready(std::uint64_t ticket) const noexcept;
     [[nodiscard]] bool take(std::uint64_t ticket,std::optional<std::uint64_t> now,
         WebWorkerObservation& out) noexcept;
     void request_stop() noexcept;

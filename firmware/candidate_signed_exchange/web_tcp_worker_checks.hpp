@@ -148,4 +148,36 @@ void threaded(Check check){
     exchange(channel,check,[]{std::this_thread::yield();});
     worker.join(); // test only, after exact stop acknowledgement
 }
+// Exercise the idle-turn/STOP publication race repeatedly without
+// opening a listener. A worker that exits on a second, inconsistent STOP
+// read leaves the channel requested, despite having returned terminal.
+template<class Check>
+void stop_race(Check check){
+    constexpr unsigned trials=512;
+    unsigned acknowledged=0;
+    for(unsigned i=0;i<trials;++i){
+        WebWorkerChannel channel;
+        std::atomic<bool> entered{false},exited{false};
+        std::thread worker([&]{
+            WebTcpWorker backend(channel);
+            entered.store(true,std::memory_order_release);
+            while(!backend.turn())std::this_thread::yield();
+            exited.store(true,std::memory_order_release);
+        });
+        const auto limit=now()+3000000;
+        while(!entered.load(std::memory_order_acquire)){
+            if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
+            std::this_thread::yield();
+        }
+        channel.request_stop();
+        while(!exited.load(std::memory_order_acquire)){
+            if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
+            std::this_thread::yield();
+        }
+        worker.join();
+        if(channel.stop_state()==WebWorkerStop::released)++acknowledged;
+    }
+    check(acknowledged==trials,"concurrent idle STOP always has terminal acknowledgement");
+    std::printf("THERMION_WEB_WORKER_STOP_RACE %u/%u\n",acknowledged,trials);
+}
 }

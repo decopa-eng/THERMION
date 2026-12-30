@@ -14,6 +14,7 @@ void web_worker_channel_tests(Check check){
     WebWorkerChannel c;
     WebWorkerCommand command{};WebWorkerObservation o{};
     command.ticket=123;o.result.ticket=456;o.current=true;
+    check(!c.completion_ready(0)&&!c.completion_ready(1),"empty slot has no published ticket");
     check(!c.claim(command)&&command.ticket==123,"empty claim preserves caller storage");
     check(!c.take(1,10,o)&&o.result.ticket==456&&o.current,"empty take preserves caller storage");
     std::array<std::uint8_t,3> payload{1,2,3};
@@ -25,8 +26,10 @@ void web_worker_channel_tests(Check check){
     payload[0]=99;
     check(ticket==1&&!c.submit(WebWorkerOp::open,0,10,20)&&!c.take(1,10,o),
           "one occupied slot; no completion before work");
+    check(!c.completion_ready(1),"queued ticket is not yet published");
     check(c.claim(command)&&command.ticket==1&&command.scope==7&&command.bytes[0]==1&&
           command.size==3&&!c.claim(command),"worker sees owned copy, exactly one claim");
+    check(!c.completion_ready(1),"claimed ticket is not yet published");
     WebWorkerResult r{2,7,WebWorkerOutcome::accepted,0,2,{}};
     check(!c.complete(r),"wrong completion ticket refused");
     r.ticket=1;r.size=4;
@@ -35,8 +38,13 @@ void web_worker_channel_tests(Check check){
     check(!c.complete(r),"foreign scope refused");
     r.scope=7;
     check(c.complete(r)&&!c.complete(r)&&!c.take(2,11,o),"exact completion once, stale take ignored");
+    check(c.completion_ready(1)&&c.completion_ready(1)&&!c.completion_ready(0)&&
+          !c.completion_ready(2)&&o.result.ticket==456&&o.current&&
+          !c.submit(WebWorkerOp::open,0,11,20),"exact repeated hint neither consumes nor exposes result");
     check(c.take(1,19,o)&&o.current&&o.result.size==2&&!c.take(1,19,o),"timely committed bytes and exact consumption");
+    check(!c.completion_ready(1),"consumed ticket no longer ready");
     check(c.submit(WebWorkerOp::read,7,30,40,8)==2,"slot returns only after exact take");
+    check(!c.completion_ready(1)&&!c.completion_ready(2),"reused slot has no stale or queued result");
     const bool claimed=c.claim(command);
     check(claimed&&std::all_of(command.bytes.begin(),command.bytes.end(),[](auto b){return b==0;}),
           "reused command clears prior payload completely");
@@ -55,6 +63,8 @@ void web_worker_channel_tests(Check check){
     check(c.claim(command)&&!c.acknowledge_stop(true),"STOP blocks false cleanup while working");
     r={4,0,WebWorkerOutcome::refused,0,0,{}};
     check(c.complete(r)&&c.acknowledge_stop(false),"worker publishes explicit uncertain cleanup");
+    check(c.completion_ready(4)&&!c.completion_ready(3)&&c.stop_state()==WebWorkerStop::uncertain,
+          "terminal diagnostic remains ready without admission or cleanup upgrade");
     const bool stopped_taken=c.take(4,51,o);
     c.request_stop();
     check(stopped_taken&&!o.current&&c.stop_state()==WebWorkerStop::uncertain&&
@@ -66,6 +76,8 @@ void web_worker_channel_tests(Check check){
         WebWorkerResult observed{1,7,mode==3?WebWorkerOutcome::uncertain:WebWorkerOutcome::accepted,0,mode==3?0U:2U,{}};
         if(!id||!cmd||!terminal.complete(observed))::thm::qualification::test_diagnostic::abort_at();
         std::optional<std::uint64_t> now=mode==0?std::optional<std::uint64_t>{20}:mode==1?std::optional<std::uint64_t>{9}:mode==2?std::nullopt:std::optional<std::uint64_t>{11};
+        check(terminal.completion_ready(*id)&&terminal.stop_state()==WebWorkerStop::running,
+              "hint does not infer expiry, uncertain disposition, or request STOP");
         check(terminal.take(*id,now,o)&&!o.current&&o.result.size==observed.size&&
               terminal.stop_state()==WebWorkerStop::requested&&!terminal.submit(WebWorkerOp::open,0,11,20),
               "late/regressed/missing/uncertain completion retires without hiding effects");
@@ -98,8 +110,11 @@ void web_worker_channel_tests(Check check){
         const std::array<std::uint8_t,1> data{static_cast<std::uint8_t>(i)};
         auto id=shared.submit(WebWorkerOp::write,1,1,2,1,data);
         if(!id)::thm::qualification::test_diagnostic::abort_at();
-        while(!shared.take(*id,1,o))std::this_thread::yield();
-        matched=matched&&o.current&&o.result.ticket==*id&&o.result.bytes[0]==data[0];
+        while(!shared.completion_ready(*id))std::this_thread::yield();
+        matched=matched&&shared.completion_ready(*id)&&!shared.completion_ready(*id-1);
+        const bool taken=shared.take(*id,1,o);
+        matched=matched&&taken&&o.current&&o.result.ticket==*id&&o.result.bytes[0]==data[0]&&
+            !shared.completion_ready(*id);
     }
     shared.request_stop();worker.join();
     check(matched&&consumed==256&&shared.stop_state()==WebWorkerStop::released,

@@ -75,6 +75,10 @@ public:
     // Worker only. A wrong ticket/shape cannot release the slot. Result
     // publication is not an owner admission or a socket-release guarantee.
     [[nodiscard]] bool complete(WebWorkerResult const& r) noexcept;
+    // Owner-only non-consuming scheduling hint. Acquire the published
+    // slot before reading its immutable ticket. No clock, authority,
+    // outcome, cleanup or payload is observed; true includes stale results.
+    [[nodiscard]] bool completion_ready(std::uint64_t ticket) const noexcept;
     // Owner only. Only an exact ticket can consume the result. Recheck the
     // original epoch on the owner side, including missing/regressed clocks.
     // False leaves out unchanged; success copies the observation before

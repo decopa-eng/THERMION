@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 649,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "ee4a926a03ea4752a6e2ffc48241e28b27b1607e",
+  "input_content_tree": "2b2b131cc42a1c97ce5c02e137736e3daab7c571",
+  "branch": "integration/rev649",
+  "previous_verified": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-OWNER-CONTINUITY-REV648-VERIFIED.json",
+  "previous_verified_commit": "fb35012d5d17fc8c5dd13769fa69904c936150ba",
+  "owner_instruction": "2026-12-31 explicit owner continuation: exactly one real verified firmware revision (Rev649), then stop and report Rev650 only.",
+  "defect": "A published pending worker result still forced a finite owner wait. Rev648 main native ON also reproduced an actual STOP acknowledgement race: two reads could see running then requested, returning terminal before cleanup.",
+  "design": "Acquire-only exact completion hint, no payload or admission; preview forwards outstanding ticket; SDK checks priority and clock before a zero-tick notification poll on ready, preserves finite wait on not-ready and rechecks local approval/deadline before take. Fix worker terminal classification using one STOP sample; add actual 512 concurrent STOP trials and ready/priority/revocation/stale SDK Linux case.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_web_worker_task.cpp",
+    "firmware/candidate_signed_exchange/main/sdk_web_worker_task.hpp",
+    "firmware/candidate_signed_exchange/main/web_async_preview.hpp",
+    "firmware/candidate_signed_exchange/main/web_tcp_worker.cpp",
+    "firmware/candidate_signed_exchange/main/web_worker_channel.cpp",
+    "firmware/candidate_signed_exchange/main/web_worker_channel.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "firmware/candidate_signed_exchange/web_async_preview_tests.hpp",
+    "firmware/candidate_signed_exchange/web_tcp_worker_checks.hpp",
+    "firmware/candidate_signed_exchange/web_worker_channel_tests.hpp"
+  ],
+  "tests_planned": [
+    "Exact relevant native, SDK Linux and selected/fixture/retained C3 links; record actual checks and all workflow identity markers.",
+    "Native exact ticket states and 256 concurrent handoffs; 512 concurrent STOP publication trials; new SDK actual ready/priority/revocation/stale release and scheduling-order witness 14/14."
+  ],
+  "limitations": [
+    "No external peer, selected worker registration or activation, target execution, runtime heap/CPU/high-water or hard scheduling bound, physical/field/product or release admission. Retained ELF is not a qualification BIN or deliverable."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev649 native, SDK and C3 retained link; retain failed prior main evidence; promote verified record and stop at one-revision owner checkpoint.",
+  "expected_native_checks": 5281,
+  "expected_isolated_units": 87,
+  "prior_main_ci": {
+    "main_confirmation": "ee4a926a03ea4752a6e2ffc48241e28b27b1607e",
+    "source": "fb35012d5d17fc8c5dd13769fa69904c936150ba",
+    "record_ci": [
+      {
+        "run_id": 52849277704,
+        "job_id": 163602527980,
+        "name": "neutral-specification",
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "run_id": 52849277863,
+        "job_id": 163602528762,
+        "name": "docs-consistency",
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "run_id": 52849277697,
+        "job_id": 163602527909,
+        "name": "review-preparation",
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "run_id": 52849277763,
+        "job_id": 163602528504,
+        "name": "plan-consistency",
+        "conclusion": "success",
+        "exact_checkout": true
+      }
+    ],
+    "main_run_snapshot": [
+      {
+        "id": 52849445111,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52849445107,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52849445198,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52849445168,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52849445123,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52849445174,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 52849277704,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52849277863,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52849277697,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52849277763,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "main_jobs": [
+      {
+        "id": 163603084003,
+        "name": "review-preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849445111
+      },
+      {
+        "id": 163603083926,
+        "name": "neutral-specification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849445107
+      },
+      {
+        "id": 163603084495,
+        "name": "docs-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849445198
+      },
+      {
+        "id": 163603084269,
+        "name": "plan-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849445168
+      },
+      {
+        "id": 163603084119,
+        "name": "linux-sdk",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849445123
+      },
+      {
+        "id": 163603084051,
+        "name": "isolated-link",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849445174
+      },
+      {
+        "id": 163603084531,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849445174
+      },
+      {
+        "id": 163603084533,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 52849445174
+      },
+      {
+        "id": 163602527980,
+        "name": "neutral-specification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849277704
+      },
+      {
+        "id": 163602528762,
+        "name": "docs-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849277863
+      },
+      {
+        "id": 163602527909,
+        "name": "review-preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849277697
+      },
+      {
+        "id": 163602528504,
+        "name": "plan-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 52849277763
+      }
+    ],
+    "failed_main_job": {
+      "id": 163603084533,
+      "run": 52849445174,
+      "checkout": "ee4a926a03ea4752a6e2ffc48241e28b27b1607e",
+      "conclusion": "failure",
+      "diagnostic": "THERMION_FIXTURE_ABORT web_tcp_worker_checks.hpp:110 threaded exchange: STOP stayed requested until 3s test deadline, exit 134",
+      "disposition": "Do not retry old unchanged input merely to hide the failure; Rev649 fixes actual double-read STOP classification and validates new exact source."
+    }
+  },
+  "local_focused": {
+    "python_syntax": "PASS",
+    "focused_ASan_UBSan": "124/124 (without new STOP race fixture, 256/256 handoffs; leak detector disabled because local LSan ptrace environment limitation)",
+    "stop_race_before": "497/512 on original Rev648 WebTcpWorker::turn; 15 lost acknowledgements, exit 1",
+    "stop_race_after": "512/512 on corrected source, exit 0",
+    "stop_race_environment": "GCC ASan/UBSan, detect_leaks=0 local; exact prior worker source from live main, identical test and channel code",
+    "source_review": "Owner-only read acquire of done, no payload data or result consumption; single serialized owner excludes reuse while reading. Priority and root clock guarded before zero-tick notification wait; both local approval and original preview cutoff remain checked. One acquired STOP sample prevents exit on a late request without acknowledgement."
+  }
+}
