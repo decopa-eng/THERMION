@@ -1,5 +1,10 @@
 # THERMION — Master development backlog
 
+Rev649 verified (2026-12-31 owner local date, scoped software / technical self-review): [Verified receipt](spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-EXACT-READY-STOP-REV649-VERIFIED.json); exact source 144d8ed1f8da6189280e249b782fc53253bb68f3 / tree 5b550a8c6d3df554d8bc8f2d0b2e9564dbaa927d; 6/6 workflows, 8 exact passing jobs; native 5281 each; SDK TLS 9/9, loopback 80/80, async 17/17, STOP 8/8; selected BIN 664576 B, static DRAM 23756 B; retained isolated ELF named storage 6560 B, DRAM delta 6576 B. No target execution, physical/external/product/release admission. OWNER CHECKPOINT AFTER REV649: one verified firmware revision completed; stop until explicit continuation. Next single Rev650 / WF-12 / WF-15 / INT-344-B: make worker rejected-completion publication failure a truthful terminal quarantine disposition (not release or current ticket), propagate it through owner/SDK cleanup and test invalid publication/no reuse and stale-credit refusal; preserve STOP/priority, exact ticket, clock gates and no selected/external/physical/product/release admission.
+
+Prior Rev648 main native ON failure and locally reproduced STOP race (old 497/512; corrected 512/512), plus first Rev649 SDK test expectation failure and corrected exact Rev649 regression, retained in the verified receipt.
+
+
 Rev649 first source f50828df17348cf8e9436b5408f9301a4f15f3b8 passed native ON/OFF 5281 each, 512/512 STOP races and C3 target isolation; SDK readiness fixture failed (job 163608191720) on its immediate stale drain expectation after STOP. The required scheduled root refresh must precede the drain: add an explicit check that the diagnostic survives the priority refresh, then drains on the eligible turn. No production change or acceptance weakening. Fresh exact CI required; not a completed revision. See spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-EXACT-READY-STOP-REV649.json.
 
 
