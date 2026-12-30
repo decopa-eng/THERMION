@@ -1,5 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
+Rev633 verified (2026-12-30 UTC, same-agent technical review): [Exact receipt](spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633-VERIFIED.json), source `b96870a48f01b1ec7cd025cd816203e2e8591378`, tree `64b87207eca8bec3d0083513c210c0be5aba7be4`, 6/6 workflows, 8/8 jobs, native 5024/5024 per profile, new eight exact real close markers; SDK Linux TLS 9/9 and web 80/80; ESP32-C3 isolated and selected links, no runtime. Selected BIN 664160 -> 664304 bytes (+144), static DRAM 23756 -> 23756 bytes; partition remaining 384272. Late sent/verified dispositions suppressed; peer bytes and mock effect preserved, no hard close latency or target-web admission. Next: Rev634 accept cutoff.
+
+
 Rev633 candidate (2026-12-30 UTC, same-agent technical review): [Receipt](spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633.json), based on exact verified Rev632 main `417fcbd40b41ccf73b2584f4734cfa45727be5f2`. Capture the original transaction deadline through exact descriptor close, refresh before reporting sent/verified/io_failed, retain no-retry close and real peer/STOP outcomes. Eight native actual-close timely/late cases covering both roles and STATUS/STOP (+48 checks/profile), exact CI pending. Owner authorizes through Rev636 inclusive; all external/target-web/physical/product/release gates retained. Next: exact candidate CI and resource comparison.
 
 

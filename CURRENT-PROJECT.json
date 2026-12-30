@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10 / WF-15 / INT-344-B: verify exact Rev633 post-close completion cutoff candidate, then continue assigned Rev634–636 only after relevant evidence. No target web, external, physical, independent, product or release admission.",
+    "priority": "WF-10 / WF-15 / INT-344-B: Rev633 exact scoped verification complete; next Rev634 review and correct stale accept result under the original reservation deadline. Preserve all physical, external, target web, independent, product and release boundaries.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10 / WF-15 / INT-344-B: verify exact Rev633 post-close completion cutoff candidate, then continue assigned Rev634–636 only after relevant evidence. No target web, external, physical, independent, product or release admission.",
+    "next": "WF-10 / WF-15 / INT-344-B: Rev633 exact scoped verification complete; next Rev634 review and correct stale accept result under the original reservation deadline. Preserve all physical, external, target web, independent, product and release boundaries.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 633,
       "candidate_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633.json",
-      "latest_verified_revision": 632,
-      "latest_verified_commit": "2c1135cd066ac5297cc63267a8d66a81763a9a31",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-SEND-CUTOFF-REV632-VERIFIED.json",
+      "latest_verified_revision": 633,
+      "latest_verified_commit": "b96870a48f01b1ec7cd025cd816203e2e8591378",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10 / WF-15 / INT-344-B: verify exact Rev633 post-close completion cutoff candidate, then continue assigned Rev634–636 only after relevant evidence. No target web, external, physical, independent, product or release admission.",
+      "next_executable_action": "WF-10 / WF-15 / INT-344-B: Rev633 exact scoped verification complete; next Rev634 review and correct stale accept result under the original reservation deadline. Preserve all physical, external, target web, independent, product and release boundaries.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 4976,
+        "native_checks_per_profile": 5024,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 632,
-        "sdk_linux_evidence_commit": "2c1135cd066ac5297cc63267a8d66a81763a9a31",
+        "sdk_linux_evidence_revision": 633,
+        "sdk_linux_evidence_commit": "b96870a48f01b1ec7cd025cd816203e2e8591378",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-SEND-CUTOFF-REV632-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "b96870a48f01b1ec7cd025cd816203e2e8591378",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -86543,14 +86543,28 @@
         "resume_action": "REV632 ASSIGNMENT COMPLETE: Rev632 fully verified within scoped software evidence. Await next explicit owner direction before Rev633. On resume, WF-10 / WF-15 / INT-344-B: review completion publication after exact descriptor close (server sent/client verified) against the original platform budget and existing bounded-release contract; implement only a demonstrated defect, otherwise prioritize feasible target web TCPIP dispatch/release and trusted descriptor provenance software. No hard syscall latency, wire rollback, external, physical, independent, product or release admission."
       },
       "signed_transport_close_cutoff": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 633,
-        "receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633.json",
+        "receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633-VERIFIED.json",
         "scope": "PLATFORM_MONOTONIC_SIGNED_TRANSPORT_POST_CLOSE_CUTOFF",
         "expected_native_checks_per_profile": 5024,
         "expected_sdk_loopback_checks": 80,
         "physical_operation_authorized": false,
-        "external_network_admitted": false
+        "external_network_admitted": false,
+        "tested_commit": "b96870a48f01b1ec7cd025cd816203e2e8591378",
+        "native_checks_per_profile": 5024,
+        "new_checks_per_profile": 48,
+        "observed_wire_markers": [
+          "THERMION_SIGNED_CLOSE_CUTOFF client=0 stop=0 late=0 actual=1 refused=0 claim=0 released=1 effect=1 retained=1",
+          "THERMION_SIGNED_CLOSE_CUTOFF client=0 stop=0 late=1 actual=1 refused=1 claim=0 released=1 effect=1 retained=1",
+          "THERMION_SIGNED_CLOSE_CUTOFF client=0 stop=1 late=0 actual=1 refused=0 claim=0 released=1 effect=1 retained=1",
+          "THERMION_SIGNED_CLOSE_CUTOFF client=0 stop=1 late=1 actual=1 refused=1 claim=0 released=1 effect=1 retained=1",
+          "THERMION_SIGNED_CLOSE_CUTOFF client=1 stop=0 late=0 actual=1 refused=0 claim=1 released=1 effect=1 retained=1",
+          "THERMION_SIGNED_CLOSE_CUTOFF client=1 stop=0 late=1 actual=1 refused=1 claim=0 released=1 effect=1 retained=1",
+          "THERMION_SIGNED_CLOSE_CUTOFF client=1 stop=1 late=0 actual=1 refused=0 claim=1 released=1 effect=1 retained=1",
+          "THERMION_SIGNED_CLOSE_CUTOFF client=1 stop=1 late=1 actual=1 refused=1 claim=0 released=1 effect=1 retained=1"
+        ],
+        "sdk_linux_web_checks": "80/80"
       }
     },
     "historical_integration_through_rev360": {
