@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "revision": 614,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "4240dc49f2b85a747fbd6b2522689b68e0e3cc92",
+  "input_content_tree": "2a23ecdcf267c38c279c5410e7dd61522815b2b2",
+  "branch": "integration/rev614-linux-web-serial-service-owner",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-ACCEPT-DISPOSITION-REV613-VERIFIED.json",
+  "previous_verified_commit": "04a962ccdca4269c6eca4be6fee2be763b582b70",
+  "scope": "LINUX_WEB_SINGLE_SLOT_SERIAL_SERVICE",
+  "owner_instruction": "Owner explicitly resumed after Rev612; complete Rev616 then stop; no subsequent revision work in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "37/37"
+  },
+  "defect": {
+    "old_path": "Rev613 has low-level listener and response owners only; no component owns admission, one-slot acceptance, progression and listener/response retirement together.",
+    "observed": "Actual Rev613 manual direct accept retains two separate witnesses concurrently: first_owned=1 second_owned=1 scope_high_water=2; exit 0 (direct primitive behavior, not a defect in primitive). This is valid for the primitive, demonstrates missing composition-level one-slot policy."
+  },
+  "design": {
+    "ownership": "New noncopyable/nonmovable LinuxPreviewService owns one ephemeral local listener and one optional response. Admission checked before opening and each advance; one accept or one step; exact completion/scope/cleanup observation before next accept. STOP and revocation close listener then retire active owner; failed cleanup or accept disposition retires service. Checked listener close records unbound/pending/released/failed."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warnings -Werror; actual POSIX TCP and original web modules; narrow selected-root stand-in, not full SDK.",
+    "old_result": "first_owned=1 second_owned=1 scope_high_water=2; exit 0 (direct primitive behavior, not a defect in primitive)",
+    "old_log_sha256": "b3053d14cd5e0d0e9c84326f73419ec8a6977b77779dbf5efdac3f0872126b91",
+    "fixed_checks": "43/43",
+    "fixed_log_sha256": "93dfa2893e6b973e9570826c978fff9936f8293ab12f204401b39f9c84c19d8a",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 40,
+    "accepted_size_delta": 0,
+    "listener_size_bytes": 8,
+    "service_size_bytes": 720,
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": "37/37"
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 43/43, actual selected root/TLS 9/9",
+    "Native exact ON/OFF 4879/4879, target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION source/contracts; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical EOF half-close HTTP, not general browser. No external listener, target network or physical admission. No target runtime RAM/timing claimed.",
+    "Local selected-root stand-in; full exact CI pending."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev614 source CI, SDK Linux web 43/43, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Then reject demonstrated impossible request prefixes without waiting for EOF in Rev615. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

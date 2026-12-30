@@ -450,6 +450,106 @@ unsigned intake_checks(SelectedRuntimeRoot& root,WebPreviewPlan const& get,
     return passed;
 }
 
+// A real service owner owns the listener and exactly one connection.
+// Bounded fixture polling drives the owner, never borrowed descriptors.
+bool service_accept(LinuxPreviewService& service,WebTransferScope& scope) noexcept {
+    for(unsigned i=0;i<64;++i){
+        const auto r=service.advance();
+        if(r.step==LinuxPreviewServiceStep::accepted){scope=r.scope;return true;}
+        if(r.step!=LinuxPreviewServiceStep::waiting||!wait_us(1000))return false;
+    }
+    return false;
+}
+LinuxPreviewServiceObservation service_finish(LinuxPreviewService& service) noexcept {
+    for(unsigned i=0;i<128;++i){
+        const auto r=service.advance();
+        if(r.step==LinuxPreviewServiceStep::finished||r.step==LinuxPreviewServiceStep::faulted||
+           r.step==LinuxPreviewServiceStep::stopped)return r;
+        if(r.step==LinuxPreviewServiceStep::waiting&&!wait_us(1000))break;
+    }
+    return {};
+}
+unsigned service_checks(SelectedRuntimeRoot& root,LinuxPreviewScopeAuthority& authority,
+    std::string const& header) noexcept {
+    constexpr WebTransferBudget budget{1000000,500000};
+    constexpr std::string_view head="HEAD / HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+    unsigned passed{};
+    {
+        Approval approval{&root};LinuxPreviewService service(authority,budget,approval.port());
+        LocalPeer a,b;WebTransferScope sa{},sb{};
+        if(!service.open()||!connect_peer(a.fd,service.port())||!service_accept(service,sa)||
+           !connect_peer(b.fd,service.port())||!write_request(b.fd,head)||::shutdown(b.fd,SHUT_WR)!=0)
+            return refused(passed,__LINE__);
+        const auto before=authority.high_water();
+        if(service.advance().step!=LinuxPreviewServiceStep::waiting||
+           authority.high_water()!=before||!no_bytes(a.fd)||!no_bytes(b.fd))
+            return refused(passed,__LINE__);
+        if(!write_request(a.fd,head)||::shutdown(a.fd,SHUT_WR)!=0)return refused(passed,__LINE__);
+        auto ra=service_finish(service);const auto& wa=read_wire(a.fd);
+        if(ra.step!=LinuxPreviewServiceStep::finished||ra.scope!=sa||ra.end!=WebLifecycleEnd::complete||
+           ra.cleanup!=WebCleanup::released||!wa.eof||wa.text()!=header||service.active())
+            return refused(passed,__LINE__);
+        if(!service_accept(service,sb)||sa==sb||authority.high_water()!=before+1)return refused(passed,__LINE__);
+        auto rb=service_finish(service);const auto& wb=read_wire(b.fd);
+        if(rb.step!=LinuxPreviewServiceStep::finished||rb.scope!=sb||rb.end!=WebLifecycleEnd::complete||
+           rb.cleanup!=WebCleanup::released||!wb.eof||wb.text()!=header||service.active())
+            return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_SERVICE_SERIAL first=1 second=1 distinct=1 busy_no_accept=1\n");
+        if(service.stop().step!=LinuxPreviewServiceStep::stopped||
+           service.listener_cleanup()!=WebCleanup::released)return refused(passed,__LINE__);
+        ++passed;
+    }
+    {
+        Approval approval{&root};LinuxPreviewService service(authority,budget,approval.port());
+        LocalPeer peer;WebTransferScope scope{};
+        if(!connect_peer(peer.fd,service.port())||!service_accept(service,scope))return refused(passed,__LINE__);
+        const auto closed=service.stop();const auto& wire=read_wire(peer.fd);
+        if(closed.step!=LinuxPreviewServiceStep::stopped||closed.scope!=scope||
+           closed.end!=WebLifecycleEnd::cancelled||closed.cleanup!=WebCleanup::released||
+           wire.size||!wire.eof||service.open()||service.active()||
+           service.listener_cleanup()!=WebCleanup::released||
+           service.stop().step!=LinuxPreviewServiceStep::stopped||
+           service.advance().step!=LinuxPreviewServiceStep::stopped)return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_SERVICE_STOP active_released=1 listener_released=1 bytes=0\n");
+        ++passed;
+    }
+    for(bool active:{false,true}){
+        Approval approval{&root};LinuxPreviewService service(authority,budget,approval.port());
+        LocalPeer peer;WebTransferScope scope{};
+        if(!service.open()||(active&&(!connect_peer(peer.fd,service.port())||
+           !service_accept(service,scope))))return refused(passed,__LINE__);
+        approval.allowed=false;
+        auto stopped=service.advance();
+        if(stopped.step!=LinuxPreviewServiceStep::stopped||service.open()||service.active()||
+           service.listener_cleanup()!=WebCleanup::released)return refused(passed,__LINE__);
+        if(active){
+            const auto& wire=read_wire(peer.fd);
+            if(stopped.scope!=scope||stopped.cleanup!=WebCleanup::released||wire.size||!wire.eof)
+                return refused(passed,__LINE__);
+        }
+        std::fprintf(stderr,"THERMION_SDK_WEB_SERVICE_REVOKED active=%u listener_released=1\n",active?1U:0U);
+        ++passed;
+    }
+    {
+        Approval approval{&root,0,0,0,false};
+        LinuxPreviewService denied(authority,budget,approval.port());
+        if(denied.open()||denied.active()||denied.port()||denied.listener_cleanup()!=WebCleanup::unbound||
+           denied.advance().step!=LinuxPreviewServiceStep::faulted)return refused(passed,__LINE__);
+        ++passed;
+    }
+    {
+        LinuxPreviewScopeAuthority exhausted(std::numeric_limits<std::uint64_t>::max());
+        Approval approval{&root};LinuxPreviewService service(exhausted,budget,approval.port());
+        LocalPeer peer;if(!connect_peer(peer.fd,service.port()))return refused(passed,__LINE__);
+        auto stopped=service_finish(service);const auto& wire=read_wire(peer.fd);
+        if(stopped.step!=LinuxPreviewServiceStep::faulted||service.open()||service.active()||
+           service.listener_cleanup()!=WebCleanup::released||!wire.eof||wire.size)return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_SERVICE_EXHAUSTED retired=1 bytes=0\n");
+        ++passed;
+    }
+    return passed;
+}
+
 }
 unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     if(!root.owner_available()||!root.inhibited()||!root.thermal_denial_observed())return refused(0,__LINE__);
@@ -657,6 +757,9 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     const auto intake=intake_checks(root,get,header,authority);
     passed+=intake;
     if(intake!=21)return refused(passed,__LINE__);
+    const auto services=service_checks(root,authority,header);
+    passed+=services;
+    if(services!=6)return refused(passed,__LINE__);
     {
         IntakePair pair(authority);if(!pair.valid())return refused(passed,__LINE__);
         Approval approval{&root};const auto scope=pair.owner->scope();

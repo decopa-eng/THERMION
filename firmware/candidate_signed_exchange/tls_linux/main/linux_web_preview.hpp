@@ -63,6 +63,7 @@ struct LinuxPreviewAcceptResult {
 class LinuxPreviewListener final {
     int fd_{-1};
     std::uint16_t port_{};
+    WebCleanup cleanup_{WebCleanup::unbound};
 public:
     LinuxPreviewListener() noexcept;
     ~LinuxPreviewListener() noexcept;
@@ -73,7 +74,8 @@ public:
     [[nodiscard]] bool valid() const noexcept{return fd_>=0&&port_!=0;}
     [[nodiscard]] std::uint16_t port() const noexcept{return valid()?port_:0;}
     [[nodiscard]] LinuxPreviewAcceptResult accept_once(LinuxPreviewScopeAuthority&) noexcept;
-    void close() noexcept;
+    WebCleanup close() noexcept;
+    [[nodiscard]] WebCleanup cleanup() const noexcept{return cleanup_;}
 };
 class LinuxWebPreview final {
     int fd_{-1};
@@ -126,5 +128,44 @@ public:
     [[nodiscard]] std::size_t acknowledged() const noexcept {
         return transport_?transport_->acknowledged():0;
     }
+};
+// Single-slot, explicitly owned local qualification service. All operations
+// are serialized and nonreentrant; the authority and admission context
+// outlive the service. No listener opens before fresh admission.
+enum class LinuxPreviewServiceStep : std::uint8_t { waiting, accepted, progressed, finished, stopped, faulted };
+struct LinuxPreviewServiceObservation {
+    LinuxPreviewServiceStep step{LinuxPreviewServiceStep::faulted};
+    WebTransferScope scope{};
+    WebLifecycleEnd end{WebLifecycleEnd::none};
+    WebCleanup cleanup{WebCleanup::unbound};
+    std::size_t acknowledged{};
+};
+class LinuxPreviewService final {
+    LinuxPreviewScopeAuthority& authority_;
+    const WebTransferBudget budget_;
+    const LinuxPreviewAdmission admission_;
+    std::optional<LinuxPreviewListener> listener_{};
+    std::optional<LinuxWebPreview> active_{};
+    WebTransferScope scope_{};
+    bool faulted_{};
+    [[nodiscard]] bool admitted() const noexcept;
+    [[nodiscard]] LinuxPreviewServiceObservation finish_active() noexcept;
+    LinuxPreviewServiceObservation retire(bool fault) noexcept;
+public:
+    LinuxPreviewService(LinuxPreviewScopeAuthority&,WebTransferBudget,LinuxPreviewAdmission) noexcept;
+    ~LinuxPreviewService() noexcept;
+    LinuxPreviewService(LinuxPreviewService const&)=delete;
+    LinuxPreviewService& operator=(LinuxPreviewService const&)=delete;
+    LinuxPreviewService(LinuxPreviewService&&)=delete;
+    LinuxPreviewService& operator=(LinuxPreviewService&&)=delete;
+    [[nodiscard]] bool open() const noexcept{return listener_&&listener_->valid();}
+    [[nodiscard]] std::uint16_t port() const noexcept{return open()?listener_->port():0;}
+    [[nodiscard]] bool active() const noexcept{return active_.has_value();}
+    [[nodiscard]] WebCleanup listener_cleanup() const noexcept{return listener_?listener_->cleanup():WebCleanup::unbound;}
+    // One accept or one existing connection step, not both. Terminal
+    // response observes exact scope and release before allowing another.
+    [[nodiscard]] LinuxPreviewServiceObservation advance() noexcept;
+    // Idempotent: stop listening first, then retire the sole active response.
+    LinuxPreviewServiceObservation stop() noexcept {return retire(false);}
 };
 }

@@ -58,6 +58,7 @@ LinuxPreviewAcceptResult LinuxPreviewAccepted::accept_once(int listener, LinuxPr
 LinuxPreviewListener::LinuxPreviewListener() noexcept {
     fd_=::socket(AF_INET,SOCK_STREAM|SOCK_NONBLOCK|SOCK_CLOEXEC,IPPROTO_TCP);
     if(fd_<0)return;
+    cleanup_=WebCleanup::pending;
     sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
     socklen_t length=sizeof(addr);
     if(::bind(fd_,reinterpret_cast<sockaddr*>(&addr),sizeof(addr))||
@@ -69,10 +70,11 @@ LinuxPreviewListener::LinuxPreviewListener() noexcept {
     port_=ntohs(addr.sin_port);
 }
 LinuxPreviewListener::~LinuxPreviewListener() noexcept {close();}
-void LinuxPreviewListener::close() noexcept {
+WebCleanup LinuxPreviewListener::close() noexcept {
     port_=0;
     const auto fd=std::exchange(fd_,-1);
-    if(fd>=0)(void)::close(fd);
+    if(fd>=0)cleanup_=::close(fd)==0?WebCleanup::released:WebCleanup::failed;
+    return cleanup_;
 }
 LinuxPreviewAcceptResult LinuxPreviewListener::accept_once(LinuxPreviewScopeAuthority& authority) noexcept {
     if(!valid())return {LinuxPreviewAcceptState::retired,{}};
@@ -218,5 +220,60 @@ void LinuxWebPreview::cancel(WebTransferScope scope) noexcept {
     if(scope!=scope_)return;
     if(intake_)retire(WebLifecycleEnd::cancelled);
     else if(transport_)transport_->cancel(scope_);
+}
+bool LinuxPreviewService::admitted() const noexcept {
+    return admission_.check&&admission_.check(admission_.context);
+}
+LinuxPreviewService::LinuxPreviewService(LinuxPreviewScopeAuthority& authority,
+    WebTransferBudget budget,LinuxPreviewAdmission admission) noexcept
+    :authority_(authority),budget_(budget),admission_(admission){
+    if(!budget_.lifetime||!budget_.idle||!admitted()){faulted_=true;return;}
+    listener_.emplace();
+    if(!listener_->valid())faulted_=true;
+}
+LinuxPreviewService::~LinuxPreviewService() noexcept {(void)retire(false);}
+LinuxPreviewServiceObservation LinuxPreviewService::finish_active() noexcept {
+    LinuxPreviewServiceObservation result{LinuxPreviewServiceStep::finished,scope_,
+        active_->end(),active_->cleanup(),active_->acknowledged()};
+    active_.reset();scope_={};
+    return result;
+}
+LinuxPreviewServiceObservation LinuxPreviewService::retire(bool fault) noexcept {
+    faulted_=faulted_||fault;
+    if(listener_&&listener_->close()==WebCleanup::failed)faulted_=true;
+    LinuxPreviewServiceObservation result{};
+    if(active_){
+        active_->cancel(scope_);
+        result=finish_active();
+        if(result.cleanup!=WebCleanup::released)faulted_=true;
+    }
+    result.step=faulted_?LinuxPreviewServiceStep::faulted:LinuxPreviewServiceStep::stopped;
+    return result;
+}
+LinuxPreviewServiceObservation LinuxPreviewService::advance() noexcept {
+    using Step=LinuxPreviewServiceStep;
+    if(!open())return {faulted_?Step::faulted:Step::stopped};
+    if(!admitted())return retire(false);
+    if(active_){
+        const auto step=active_->step(scope_);
+        if(step==WebStep::terminal||!active_->ready()){
+            auto result=finish_active();
+            if(result.cleanup!=WebCleanup::released){(void)retire(true);result.step=Step::faulted;}
+            return result;
+        }
+        if(step==WebStep::ignored)return retire(true);
+        return {step==WebStep::progressed?Step::progressed:Step::waiting,scope_};
+    }
+    auto result=listener_->accept_once(authority_);
+    if(result.state==LinuxPreviewAcceptState::waiting)return {Step::waiting};
+    if(result.state!=LinuxPreviewAcceptState::accepted||!result.witness)return retire(true);
+    scope_=result.witness->scope();
+    active_.emplace(std::move(*result.witness),budget_,admission_);
+    if(!active_->ready()){
+        auto outcome=finish_active();
+        (void)retire(true);outcome.step=Step::faulted;
+        return outcome;
+    }
+    return {Step::accepted,scope_};
 }
 }
