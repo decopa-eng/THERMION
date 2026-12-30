@@ -207,12 +207,62 @@ extern "C" void app_main(){
             return selected_runtime_publish(root,report);
         });
         if(boot!=SelectedBootStatus::ready)fail("selected loopback SDK boot");
-        const auto checks=linux_web_preview_checks(root);
-        if(checks!=48){
-            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/48 FAIL\n",checks);
-            fail("selected loopback web preview");
+        unsigned checks=linux_web_preview_checks(root);
+        if(checks!=48)fail("selected low-level loopback web preview");
+        // Actual notification owner and web service share a serialized SDK
+        // Linux turn. No new task, external socket or target runtime path.
+        const auto owner_case=[&](SelectedRuntimeRoot& selected,LinuxPreviewOwnerSignal terminal,
+                                  bool normal) noexcept -> unsigned {
+            SdkNetworkOwnerLoop owner_loop(selected,task,1000,5000);
+            const auto ready=selected_runtime_boot(selected,[&](std::uint32_t bits) noexcept {
+                return xTaskNotify(task,bits,eSetBits)==pdPASS;
+            },[&]() noexcept {return owner_loop.try_advance();},[&](char const* report) noexcept {
+                return selected_runtime_publish(selected,report);
+            });
+            if(ready!=SelectedBootStatus::ready)return 0;
+            struct Context {
+                SelectedRuntimeRoot& root;
+                SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop;
+                TaskHandle_t task;
+            } context{selected,owner_loop,task};
+            const LinuxPreviewOwnerPort port{&context,[](void* opaque) noexcept {
+                auto& state=*static_cast<Context*>(opaque);
+                const auto event=state.loop.try_advance();
+                const auto disposition=selected_runtime_handle_event(state.root,event,
+                    [&](char const* report) noexcept {return selected_runtime_publish(state.root,report);});
+                if(disposition!=SelectedOwnerDisposition::keep_running)return LinuxPreviewOwnerTurn::retired;
+                if(event.stop)return LinuxPreviewOwnerTurn::stop;
+                if(!event.display&&event.network.state==NetworkLoopState::waiting)
+                    return LinuxPreviewOwnerTurn::idle;
+                return LinuxPreviewOwnerTurn::priority;
+            },[](void* opaque) noexcept {
+                auto& state=*static_cast<Context*>(opaque);
+                return state.root.thermal_denial_observed()&&
+                    state.root.local_web_preview(true,thm::WebMethod::head,false,{}).status()==200;
+            }};
+            const LinuxPreviewOwnerSignalPort signals{&context,[](void* opaque,LinuxPreviewOwnerSignal signal) noexcept {
+                auto& state=*static_cast<Context*>(opaque);
+                switch(signal){
+                case LinuxPreviewOwnerSignal::work:return xTaskNotify(state.task,owner_work_bit,eSetBits)==pdPASS;
+                case LinuxPreviewOwnerSignal::stop:return signal_owner_stop(state.task);
+                case LinuxPreviewOwnerSignal::input_loss:return xTaskNotify(state.task,
+                    owner_input_loss_bit|owner_work_bit|owner_stop_bit,eSetBits)==pdPASS;
+                case LinuxPreviewOwnerSignal::invalid:return xTaskNotify(state.task,
+                    16U|owner_work_bit|owner_stop_bit|owner_display_bit,eSetBits)==pdPASS;
+                }
+                return false;
+            }};
+            return linux_web_preview_owner_checks(selected,port,signals,terminal,normal);
+        };
+        static SelectedRuntimeRoot owner_stop_root,owner_loss_root,owner_invalid_root;
+        checks+=owner_case(owner_stop_root,LinuxPreviewOwnerSignal::stop,true);
+        checks+=owner_case(owner_loss_root,LinuxPreviewOwnerSignal::input_loss,false);
+        checks+=owner_case(owner_invalid_root,LinuxPreviewOwnerSignal::invalid,false);
+        if(checks!=53){
+            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/53 FAIL\n",checks);
+            fail("selected loopback web owner integration");
         }
-        std::puts("THERMION_SDK_WEB_LOOPBACK 48/48 PASS");
+        std::puts("THERMION_SDK_WEB_LOOPBACK 53/53 PASS");
         std::fflush(stdout);std::exit(0);
     }
     // No CA, socket, NVS or radio initialization for this profile test.

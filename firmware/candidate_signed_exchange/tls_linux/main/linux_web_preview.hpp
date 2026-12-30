@@ -168,4 +168,34 @@ public:
     // Idempotent: stop listening first, then retire the sole active response.
     LinuxPreviewServiceObservation stop() noexcept {return retire(false);}
 };
+// The trusted serialized selected-owner dispatcher runs before any web
+// progress. Local priority work yields the entire turn, STOP or retirement
+// permanently retires the web service. No wait/task/remote command source.
+enum class LinuxPreviewOwnerTurn : std::uint8_t { idle, priority, stop, retired };
+struct LinuxPreviewOwnerPort {
+    void* context{};
+    LinuxPreviewOwnerTurn (*dispatch)(void*) noexcept{};
+    bool (*admit)(void*) noexcept{};
+};
+struct LinuxPreviewOwnerObservation {
+    LinuxPreviewOwnerTurn owner{LinuxPreviewOwnerTurn::retired};
+    LinuxPreviewServiceObservation web{};
+};
+class LinuxPreviewOwnerRuntime final {
+    const LinuxPreviewOwnerPort port_;
+    LinuxPreviewService service_;
+public:
+    LinuxPreviewOwnerRuntime(LinuxPreviewScopeAuthority& authority,WebTransferBudget budget,
+        LinuxPreviewOwnerPort port) noexcept:
+        port_(port),service_(authority,budget,{port.context,port.dispatch?port.admit:nullptr}){}
+    LinuxPreviewOwnerRuntime(LinuxPreviewOwnerRuntime const&)=delete;
+    LinuxPreviewOwnerRuntime& operator=(LinuxPreviewOwnerRuntime const&)=delete;
+    LinuxPreviewOwnerRuntime(LinuxPreviewOwnerRuntime&&)=delete;
+    LinuxPreviewOwnerRuntime& operator=(LinuxPreviewOwnerRuntime&&)=delete;
+    [[nodiscard]] bool open() const noexcept{return service_.open();}
+    [[nodiscard]] bool active() const noexcept{return service_.active();}
+    [[nodiscard]] std::uint16_t port() const noexcept{return service_.port();}
+    [[nodiscard]] WebCleanup listener_cleanup() const noexcept{return service_.listener_cleanup();}
+    [[nodiscard]] LinuxPreviewOwnerObservation advance() noexcept;
+};
 }

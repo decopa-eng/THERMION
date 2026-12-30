@@ -300,4 +300,14 @@ LinuxPreviewServiceObservation LinuxPreviewService::advance() noexcept {
     }
     return {Step::accepted,scope_};
 }
+LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::advance() noexcept {
+    const auto turn=port_.dispatch?port_.dispatch(port_.context):LinuxPreviewOwnerTurn::retired;
+    switch(turn){
+    case LinuxPreviewOwnerTurn::idle:return {turn,service_.advance()};
+    case LinuxPreviewOwnerTurn::priority:return {turn,{LinuxPreviewServiceStep::waiting}};
+    case LinuxPreviewOwnerTurn::stop:
+    case LinuxPreviewOwnerTurn::retired:return {turn,service_.stop()};
+    }
+    return {LinuxPreviewOwnerTurn::retired,service_.stop()};
+}
 }

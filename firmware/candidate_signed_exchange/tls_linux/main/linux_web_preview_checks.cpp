@@ -809,4 +809,74 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
     }
     return passed;
 }
+
+unsigned linux_web_preview_owner_checks(SelectedRuntimeRoot& root,LinuxPreviewOwnerPort port,
+    LinuxPreviewOwnerSignalPort signal,LinuxPreviewOwnerSignal terminal,bool normal) noexcept {
+    using Step=LinuxPreviewServiceStep;
+    using Turn=LinuxPreviewOwnerTurn;
+    const auto get=root.local_web_preview(true,WebMethod::get,true,"gzip");
+    if(get.status()!=200||!root.owner_available()||!root.inhibited()||
+       !root.thermal_denial_observed()||!signal.post)return refused(0,__LINE__);
+    const auto header=expected_header(get.content_length());
+    constexpr std::string_view head="HEAD / HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+    LinuxPreviewScopeAuthority authority;
+    LinuxPreviewOwnerRuntime runtime(authority,{1000000,500000},port);
+    if(!runtime.open())return refused(0,__LINE__);
+    unsigned passed{};
+    const auto accept=[&](WebTransferScope& scope) noexcept{
+        for(unsigned i=0;i<128;++i){
+            const auto observed=runtime.advance();
+            if(observed.owner==Turn::priority)continue;
+            if(observed.owner!=Turn::idle)return false;
+            if(observed.web.step==Step::accepted){scope=observed.web.scope;return true;}
+            if(observed.web.step!=Step::waiting||!wait_us(1000))return false;
+        }
+        return false;
+    };
+    if(normal){
+        LocalPeer peer;WebTransferScope scope{};
+        if(!connect_peer(peer.fd,runtime.port())||!signal.post(signal.context,LinuxPreviewOwnerSignal::work))
+            return refused(passed,__LINE__);
+        // Even with a real queued connection, local work gets the whole turn.
+        const auto priority=runtime.advance();
+        if(priority.owner!=Turn::priority||priority.web.step!=Step::waiting||
+           runtime.active()||authority.high_water()||!no_bytes(peer.fd))return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_OWNER_PRIORITY no_accept=1 bytes=0\n");
+        ++passed;
+        if(!accept(scope)||!write_request(peer.fd,head)||::shutdown(peer.fd,SHUT_WR)!=0)
+            return refused(passed,__LINE__);
+        LinuxPreviewOwnerObservation finished{};
+        for(unsigned i=0;i<128;++i){
+            finished=runtime.advance();
+            if(finished.owner==Turn::priority)continue;
+            if(finished.owner!=Turn::idle)return refused(passed,__LINE__);
+            if(finished.web.step==Step::finished)break;
+            if(finished.web.step==Step::waiting&&!wait_us(1000))return refused(passed,__LINE__);
+        }
+        const auto& wire=read_wire(peer.fd);
+        if(finished.web.step!=Step::finished||finished.web.scope!=scope||
+           finished.web.end!=WebLifecycleEnd::complete||finished.web.cleanup!=WebCleanup::released||
+           !wire.eof||wire.text()!=header||runtime.active())return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_OWNER_PROGRESS complete=1 released=1\n");
+        ++passed;
+    }
+    {
+        LocalPeer peer;WebTransferScope scope{};
+        if(!connect_peer(peer.fd,runtime.port())||!accept(scope)||
+           !signal.post(signal.context,terminal))return refused(passed,__LINE__);
+        // Terminal input must be acted on before the pending web turn.
+        const auto stop=runtime.advance();
+        const bool ordinary_stop=terminal==LinuxPreviewOwnerSignal::stop;
+        const auto& wire=read_wire(peer.fd);
+        if(stop.owner!=(ordinary_stop?Turn::stop:Turn::retired)||stop.web.step!=Step::stopped||
+           stop.web.scope!=scope||stop.web.end!=WebLifecycleEnd::cancelled||
+           stop.web.cleanup!=WebCleanup::released||runtime.open()||runtime.active()||
+           runtime.listener_cleanup()!=WebCleanup::released||!wire.eof||wire.size||
+           root.owner_available()!=ordinary_stop||!root.inhibited())return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_OWNER_RETIRE signal=%u listener_released=1 active_released=1 bytes=0\n",
+            static_cast<unsigned>(terminal));
+        ++passed;
+    }
+    return passed;
+}
 }
