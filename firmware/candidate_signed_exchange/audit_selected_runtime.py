@@ -216,7 +216,7 @@ for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update
              "SdkStationLifecycle::prepare(","CandidateApplication::begin_local_wifi_setup(",
              "CandidateApplication::begin_lan_printer_tls(","SdkOtaStager::stage(",
              "httpd_start","thm::WebPreviewTransport::","thm::WebPreviewProvider::",
-             "WebTcpWorker::","WebWorkerChannel::","SdkWebWorkerTask::",
+             "WebTcpWorker::","WebWorkerChannel::","SdkWebWorkerTask::","SdkWebWorkerOwnerPort::",
              "AsyncWebPreview<","SdkAsyncPreviewOwner<","target_worker_stack","target_worker_tcb",
              "target_preview_layout","target_bridge_layout","thm_async_target_arm_probe","thm_async_target_turn_probe",
              "SdkAsyncPreviewDomain<","target_domain_slot","thm_async_target_domain_arm","thm_async_target_domain_turn"):

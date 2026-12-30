@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 651,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "ed8aee54b062705daf15995121710e0769adc8cd",
+  "input_content_tree": "5a7e24ecb75ae8eba344ecc92d74cf8adc482e83",
+  "branch": "integration/rev651",
+  "previous_verified": "spec/review/CANDIDATE-WEB-WORKER-TERMINAL-QUARANTINE-REV650-VERIFIED.json",
+  "previous_verified_commit": "359af273fce91fb63fae6d33020e99fcffa7d1e7",
+  "owner_instruction": "2026-12-31 explicit continuation: next three real verified revisions Rev650–652; stop only after third verified revision.",
+  "changes": [
+    "firmware/candidate_signed_exchange/audit_retained_preview_bridge.py",
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp",
+    "firmware/candidate_signed_exchange/main/sdk_web_worker_task.cpp",
+    "firmware/candidate_signed_exchange/main/sdk_web_worker_task.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_web_worker_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev651 native, SDK Linux and C3 retained link, record source and main confirmation; then continue to Rev652.",
+  "expected_isolated_units": 87,
+  "prior_main_ci": {
+    "main_confirmation": "ed8aee54b062705daf15995121710e0769adc8cd",
+    "source": "359af273fce91fb63fae6d33020e99fcffa7d1e7",
+    "record_ci": [
+      {
+        "id": 163623796421,
+        "name": "neutral-specification",
+        "conclusion": "success",
+        "run_id": 52855561762,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163623796840,
+        "name": "review-preparation",
+        "conclusion": "success",
+        "run_id": 52855561759,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163623796309,
+        "name": "plan-consistency",
+        "conclusion": "success",
+        "run_id": 52855561722,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163623796443,
+        "name": "docs-consistency",
+        "conclusion": "success",
+        "run_id": 52855561752,
+        "exact_checkout_verified": true
+      }
+    ],
+    "main_run_snapshot": [
+      {
+        "id": 52855779709,
+        "name": "Independent review preparation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52855779835,
+        "name": "Development workflow consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52855779695,
+        "name": "Documentation consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52855779717,
+        "name": "Neutral specification consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52855779761,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52855779700,
+        "name": "Software actual SDK TLS runtime",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52855561762,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52855561759,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52855561722,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52855561752,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "defect": "Independent preview compositions shared the singleton worker without a one-shot owner binding: an invalid constructor/destructor or second arm could STOP the actual lane; an unarmed duplicate could consume the root notification.",
+  "design": "Separate private singleton worker control from a noncopyable owner-side capability. A single-core task-context boot claim is serialized with scheduler suspension; no rebind, no worker wait or task handle exposed. Bound owner identity guards submit/take/hints/STOP/start and root notification dispatch; unbound duplicate construction/destruction inert. Bridge construction restricted to its paired domain. Extend selected exclusion and retained link audits.",
+  "tests_planned": [
+    "SDK Linux actual worker 14/14 including rogue port attempts; ready/priority fixture 19/19 including invalid unbound composition before start, duplicate arm/turn/advance and destruction while exact result ready, queued display remains for actual owner.",
+    "Retain native checks 5294 each, exact SDK Linux and ESP32-C3 selected/fixture/retained build isolation; no target execution."
+  ],
+  "limitations": [
+    "No external peer, selected worker registration or activation, target execution, runtime heap/CPU/high-water or hard scheduling bound, physical/field/product or release admission. Retained ELF not deliverable.",
+    "Local mock task gates are not SDK runtime or scheduler evidence; owner must outlive its one-shot lane."
+  ],
+  "expected_native_checks": 5294,
+  "local_focused": {
+    "mock_owner_control": "9/9 with local mock FreeRTOS task API and compiled actual port/channel/backend; no actual SDK scheduler or worker runtime claimed",
+    "python_syntax": "PASS",
+    "source_review": "Boot-only single-core scheduler suspension serializes claim; port task identity immutable once published; unbound port cannot mutate singleton or consume root; no worker task handle."
+  }
+}

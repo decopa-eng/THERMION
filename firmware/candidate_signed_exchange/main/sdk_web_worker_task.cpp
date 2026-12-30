@@ -21,6 +21,32 @@ SdkWebWorkerTask& SdkWebWorkerTask::instance() noexcept {
     static SdkWebWorkerTask domain;
     return domain;
 }
+bool SdkWebWorkerTask::claim_owner() noexcept {
+    // Startup only, not the owner-turn path. Both pinned SDK profiles
+    // are single-core and callers are task-context only. Serialize the
+    // single claim against another task, never wait on a worker or socket.
+#if defined(configNUMBER_OF_CORES)
+    static_assert(configNUMBER_OF_CORES==1);
+#endif
+#if defined(configNUM_CORES)
+    static_assert(configNUM_CORES==1);
+#endif
+    vTaskSuspendAll();
+    const bool accepted=!owner_claimed_&&state()==SdkWebWorkerState::dormant;
+    if(accepted)owner_claimed_=true;
+    (void)xTaskResumeAll();
+    return accepted;
+}
+bool SdkWebWorkerOwnerPort::bind() noexcept {
+    const auto current=xTaskGetCurrentTaskHandle();
+    if(!current||owner_.load(std::memory_order_acquire)||!task_.claim_owner())return false;
+    owner_.store(current,std::memory_order_release);
+    return true;
+}
+bool SdkWebWorkerOwnerPort::owns_current() const noexcept {
+    const auto owner=owner_.load(std::memory_order_acquire);
+    return owner&&owner==xTaskGetCurrentTaskHandle();
+}
 SdkWebWorkerState SdkWebWorkerTask::state() const noexcept {
     return state_.load(std::memory_order_acquire);
 }

@@ -69,7 +69,7 @@ unsigned sdk_async_preview_checks(bool owner_stop){
         check(preview.cleanup()==WebWorkerStop::released&&!preview.pending()&&eof(peer),
               "retired bridge drains diagnostic only and worker releases peer");
         (void)close(peer);
-        check(!worker.start(true,now()+3000000)&&preview.completed()==0,"STOP cannot restart or credit request");
+        check(!SdkWebWorkerOwnerPort{}.bind()&&preview.completed()==0,"STOP cannot restart or credit request");
         std::puts("THERMION_SDK_ASYNC_OWNER_STOP_WITNESS priority=1 pending=1 diagnostic_only=1 released=1 no_restart=1");
         return n;
     }
@@ -144,7 +144,7 @@ unsigned sdk_async_preview_checks(bool owner_stop){
     }
     check(preview.cleanup()==WebWorkerStop::released&&eof(peer),"worker-owned peer and listener retirement");
     (void)close(peer);
-    check(!worker.start(true,now()+3000000)&&preview.completed()==2,"domain not reusable after stop");
+    check(!SdkWebWorkerOwnerPort{}.bind()&&preview.completed()==2,"domain not reusable after stop");
     std::puts("THERMION_SDK_ASYNC_PREVIEW_WITNESS canonical_get=1 canonical_head=1 eof=1 trailing_refused=1 owner_priority=1 revoked=1 released=1");
     return n;
 }
@@ -187,7 +187,7 @@ unsigned sdk_async_preview_startup_checks(bool approved){
         check(worker.state()==S::start_failed&&preview.state()==AsyncPreviewState::stopped&&
               preview.cleanup()==WebWorkerStop::uncertain,"denied startup never creates task or claims release");
     }
-    check(!domain.arm(true,now()+3000000)&&!worker.start(true,now()+3000000)&&
+    check(!domain.arm(true,now()+3000000)&&!SdkWebWorkerOwnerPort{}.bind()&&
           preview.completed()==0&&!worker.retirement_stack_free_bytes(),"one shot, no fake target measurement");
     return n;
 }
@@ -352,6 +352,13 @@ unsigned sdk_async_preview_ready_checks(){
     check(boot==SelectedBootStatus::ready&&published==1&&
           uxTaskPriorityGet(nullptr)>tskIDLE_PRIORITY,"actual prioritized owner boot");
     auto& worker=SdkWebWorkerTask::instance();
+    {
+        SdkAsyncPreviewDomain invalid(root,loop,now(),0,3000000,2000000);
+        check(worker.state()==SdkWebWorkerState::dormant&&
+              invalid.turn(true,present)==SdkAsyncPreviewTurn::foreign,
+              "unbound invalid composition neither consumes startup nor dispatches root");
+    }
+    check(worker.state()==SdkWebWorkerState::dormant,"unbound destruction leaves dormant singleton untouched");
     static SdkAsyncPreviewDomain domain(root,loop,now(),10000000,3000000,2000000);
     auto const& preview=domain.preview();
     auto approval=[]() noexcept {return true;};
@@ -372,7 +379,17 @@ unsigned sdk_async_preview_ready_checks(){
     until([&]{return preview.completion_ready();},[]{});
     check(preview.completion_ready()&&preview.pending()&&preview.port()==0,
           "actual worker published exact open but no owner grant");
-    check(signal_owner_display(owner)&&domain.advance(approval,present)==SdkAsyncPreviewTurn::priority&&
+    {
+        SdkAsyncPreviewDomain duplicate(root,loop,now(),10000000,3000000,2000000);
+        check(signal_owner_display(owner)&&!duplicate.arm(true,now()+3000000)&&
+              duplicate.turn(true,present)==SdkAsyncPreviewTurn::foreign&&
+              duplicate.advance(approval,present)==SdkAsyncPreviewTurn::foreign&&
+              published==1&&preview.completion_ready()&&worker.state()==SdkWebWorkerState::running,
+              "second composition cannot acquire worker or consume root notification");
+    }
+    check(worker.stop_state()==WebWorkerStop::running&&preview.completion_ready()&&
+          published==1,"duplicate destruction cannot stop live owner or clear exact publication");
+    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::priority&&
           published==2&&preview.pending()&&preview.completion_ready()&&preview.port()==0,
           "actual queued trusted display wins over ready completion");
 
@@ -427,7 +444,7 @@ unsigned sdk_async_preview_ready_checks(){
     until([&]{return worker.state()==SdkWebWorkerState::released;},[]{});
     check(preview.cleanup()==WebWorkerStop::released&&eof(peer),"actual peer and listener release confirmed");
     (void)close(peer);
-    check(!domain.arm(true,now()+3000000)&&!worker.start(true,now()+3000000)&&
+    check(!domain.arm(true,now()+3000000)&&!SdkWebWorkerOwnerPort{}.bind()&&
           preview.completed()==0&&!preview.completion_ready(),"one shot, no stale response credit");
     std::puts("THERMION_SDK_ASYNC_READY_WITNESS exact=1 non_consuming=1 priority=1 no_block_order=1 double_gate=1 stale=1 released=1");
     return n;

@@ -4,7 +4,7 @@
 // qualification. Deliberately no caller or app_main registration. The
 // selected ELF audit requires these probe symbols and both layouts absent.
 namespace thm::qualification {
-using TargetPreview=AsyncWebPreview<SdkWebWorkerTask>;
+using TargetPreview=AsyncWebPreview<SdkWebWorkerOwnerPort>;
 using TargetBridge=SdkAsyncPreviewOwner<SelectedRuntimeRoot>;
 using TargetDomain=SdkAsyncPreviewDomain<SelectedRuntimeRoot>;
 namespace {

@@ -152,7 +152,7 @@ def main():
                           timeout=12,capture_output=True,text=True)
     print(worker.stdout,end="")
     print(worker.stderr,end="",file=sys.stderr)
-    if worker.returncode or "THERMION_SDK_WEB_TASK 12/12" not in worker.stdout.splitlines():
+    if worker.returncode or "THERMION_SDK_WEB_TASK 14/14" not in worker.stdout.splitlines():
         raise RuntimeError("actual isolated SDK worker task qualification failed")
     for launch_mode in ("worker_launch_denied","worker_launch_expired","worker_launch_pre_stop","worker_launch_stop"):
         launch=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE=launch_mode),
@@ -186,7 +186,7 @@ def main():
                             timeout=12,capture_output=True,text=True)
     print(async_ready.stdout,end="")
     print(async_ready.stderr,end="",file=sys.stderr)
-    if async_ready.returncode or "THERMION_SDK_ASYNC_READY 15/15" not in async_ready.stdout.splitlines():
+    if async_ready.returncode or "THERMION_SDK_ASYNC_READY 19/19" not in async_ready.stdout.splitlines():
         raise RuntimeError("actual exact asynchronous completion readiness failed")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)

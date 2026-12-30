@@ -44,7 +44,8 @@ unsigned sdk_web_worker_task_checks(){
         const auto limit=now()+3000000;
         while(!condition()){if(now()>=limit)std::abort();vTaskDelay(1);}
     };
-    auto& task=SdkWebWorkerTask::instance();
+    SdkWebWorkerOwnerPort task;
+    if(!task.bind())::thm::qualification::test_diagnostic::abort_at();
     check(task.state()==S::dormant&&!task.submit(WebWorkerOp::open,0,now(),now()+3000000),
           "dormant domain cannot queue");
     check(uxTaskPriorityGet(nullptr)>tskIDLE_PRIORITY&&task.start(true,now()+3000000)&&!task.start(true,now()+3000000),
@@ -61,6 +62,14 @@ unsigned sdk_web_worker_task_checks(){
     run(WebWorkerOp::open);const auto port=result.result.port;
     check(result.result.outcome==O::accepted&&port,"worker wake creates actual private TCP listener");
     const int peer=connect_peer(port);
+    SdkWebWorkerOwnerPort rogue;
+    WebWorkerObservation untouched{};untouched.result.ticket=99;untouched.current=true;
+    check(!rogue.bind()&&!rogue.start(true,now()+3000000)&&
+          !rogue.submit(WebWorkerOp::open,0,now(),now()+3000000)&&
+          !rogue.take(1,now(),untouched)&&untouched.current&&untouched.result.ticket==99,
+          "unbound second port cannot control singleton or consume result");
+    rogue.request_stop();
+    check(task.stop_state()==WebWorkerStop::running,"unbound STOP has no effect");
     run(WebWorkerOp::accept);const auto scope=result.result.scope;
     check(result.result.outcome==O::accepted&&scope==1,"worker wake accepts trusted scope");
     gate.store(Gate::armed,std::memory_order_release);
@@ -102,7 +111,8 @@ unsigned sdk_web_worker_launch_checks(char const* mode){
         if(!ok){std::fprintf(stderr,"THERMION_SDK_WEB_LAUNCH_FAILURE %s %s\n",mode,message);std::abort();}
         ++checks;
     };
-    auto& task=SdkWebWorkerTask::instance();
+    SdkWebWorkerOwnerPort task;
+    if(!task.bind())::thm::qualification::test_diagnostic::abort_at();
     check(task.state()==S::dormant&&task.stop_state()==WebWorkerStop::uncertain,
           "unstarted task is not an admitted running channel");
     if(std::strcmp(mode,"worker_launch_stop")==0){

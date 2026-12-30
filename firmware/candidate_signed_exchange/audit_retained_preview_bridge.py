@@ -49,7 +49,7 @@ for command in json.loads((build / "compile_commands.json").read_text()):
         undefined = subprocess.check_output(
             ["riscv32-esp-elf-nm","-u","-C",str(object_path(command,args,build))], text=True)
         assert not any(x in undefined for x in (
-            "SdkAsyncPreview", "SdkWebWorkerTask", "thm_async_target_", "WebTcpWorker"))
+            "SdkAsyncPreview", "SdkWebWorkerTask", "SdkWebWorkerOwnerPort", "thm_async_target_", "WebTcpWorker"))
 assert found == selected["first_party"] and frames is not None
 elf = build / "thm_retained_preview_bridge.elf"
 assert elf.is_file() and not elf.with_suffix(".bin").exists()
@@ -57,6 +57,7 @@ symbols = subprocess.check_output(
     ["riscv32-esp-elf-nm","-S","-C","--defined-only",str(elf)], text=True)
 for required in ("thm_async_target_domain_arm","thm_async_target_domain_turn",
                  "SdkWebWorkerTask::entry(", "SdkWebWorkerTask::start(",
+                 "SdkWebWorkerTask::claim_owner(", "SdkWebWorkerOwnerPort::bind(",
                  "WebTcpWorker::turn(", "WebWorkerChannel::submit(",
                  "xTaskCreateStaticPinnedToCore","lwip_socket","lwip_accept",
                  "lwip_recv","lwip_send","lwip_close"):

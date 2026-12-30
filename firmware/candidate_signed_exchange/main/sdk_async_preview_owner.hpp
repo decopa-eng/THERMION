@@ -12,13 +12,15 @@ enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired, foreign
 // preview wait, or selected entry registration. Owner dispatch wins every turn;
 // live local-only approval, root inhibition and unavailable providers
 // are rechecked before even consuming a worker result.
+template<class Root> class SdkAsyncPreviewDomain;
 template<class Root> class SdkAsyncPreviewOwner final {
+    friend class SdkAsyncPreviewDomain<Root>;
     Root& root_;
     SdkNetworkOwnerLoop<Root>& loop_;
-    SdkWebWorkerTask& worker_;
-    AsyncWebPreview<SdkWebWorkerTask>& preview_;
+    SdkWebWorkerOwnerPort& worker_;
+    AsyncWebPreview<SdkWebWorkerOwnerPort>& preview_;
     std::uint64_t launch_cutoff_{};
-    bool armed_{},ready_{},retired_{},owner_terminal_{},terminal_diagnostic_attempted_{};
+    bool bound_{},armed_{},ready_{},retired_{},owner_terminal_{},terminal_diagnostic_attempted_{};
     [[nodiscard]] static std::uint64_t finite_poll_upper(std::uint64_t now) noexcept {
         constexpr std::uint64_t quantum=10000;
         return now+std::min(quantum,UINT64_MAX-now);
@@ -44,10 +46,10 @@ template<class Root> class SdkAsyncPreviewOwner final {
     [[nodiscard]] SdkAsyncPreviewTurn retire() noexcept {
         retired_=true;preview_.stop();return SdkAsyncPreviewTurn::retired;
     }
-public:
     SdkAsyncPreviewOwner(Root& root,SdkNetworkOwnerLoop<Root>& loop,
-        SdkWebWorkerTask& worker,AsyncWebPreview<SdkWebWorkerTask>& preview) noexcept:
+        SdkWebWorkerOwnerPort& worker,AsyncWebPreview<SdkWebWorkerOwnerPort>& preview) noexcept:
         root_(root),loop_(loop),worker_(worker),preview_(preview){}
+public:
     SdkAsyncPreviewOwner(SdkAsyncPreviewOwner const&)=delete;
     SdkAsyncPreviewOwner& operator=(SdkAsyncPreviewOwner const&)=delete;
     // One-shot local boot/qualification startup only: task creation is
@@ -56,7 +58,8 @@ public:
     // launching; advance uses only a bounded local notification wait.
     // The worker and preview must denote the same domain.
     [[nodiscard]] bool arm(bool local_approval,std::uint64_t cutoff) noexcept {
-        if(!loop_.owns_current(root_)||armed_||retired_)return false;
+        if(!loop_.owns_current(root_)||bound_||retired_||!worker_.bind())return false;
+        bound_=true;
         const auto admission=allowed(local_approval)?WebAdmission::admitted:WebAdmission::denied;
         if(!preview_.prepare_launch(platform_monotonic_tick(),cutoff,admission)||
            !worker_.start(true,cutoff)){
@@ -105,7 +108,7 @@ private:
     }
 public:
     template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local_approval,Present&& present) noexcept {
-        if(!loop_.owns_current(root_))return SdkAsyncPreviewTurn::foreign;
+        if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current())return SdkAsyncPreviewTurn::foreign;
         if(owner_terminal_)return handle({},false,std::forward<Present>(present));
         return handle(loop_.try_advance(),local_approval,std::forward<Present>(present));
     }
@@ -117,7 +120,7 @@ public:
     // the settled root may wait normally for trusted local notifications.
     // Not an SDK scheduler/latency bound, no new producer or external grant.
     template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance(Local&& local,Present&& present) noexcept {
-        if(!loop_.owns_current(root_))return SdkAsyncPreviewTurn::foreign;
+        if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current())return SdkAsyncPreviewTurn::foreign;
         if(owner_terminal_)return handle({},false,std::forward<Present>(present));
         auto event=loop_.try_advance();
         if(retired_){
@@ -163,8 +166,8 @@ public:
 // another worker. The root and owner loop must outlive this domain.
 template<class Root> class SdkAsyncPreviewDomain final {
     Root& root_;
-    SdkWebWorkerTask& worker_=SdkWebWorkerTask::instance();
-    AsyncWebPreview<SdkWebWorkerTask> preview_;
+    SdkWebWorkerOwnerPort worker_{};
+    AsyncWebPreview<SdkWebWorkerOwnerPort> preview_;
     SdkAsyncPreviewOwner<Root> bridge_;
 public:
     SdkAsyncPreviewDomain(Root& root,SdkNetworkOwnerLoop<Root>& loop,
@@ -184,7 +187,7 @@ public:
         return bridge_.advance(std::forward<Local>(local),std::forward<Present>(present));
     }
     [[nodiscard]] Root const& root() const noexcept {return root_;}
-    [[nodiscard]] AsyncWebPreview<SdkWebWorkerTask> const& preview() const noexcept {return preview_;}
+    [[nodiscard]] AsyncWebPreview<SdkWebWorkerOwnerPort> const& preview() const noexcept {return preview_;}
 };
 }
 #endif
