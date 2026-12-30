@@ -5,10 +5,22 @@
 #include <fcntl.h>
 #include <limits>
 #include <netinet/in.h>
+#include <poll.h>
 #include <sys/socket.h>
 #include <unistd.h>
 #include <utility>
 namespace thm::qualification {
+namespace {
+// One zero-time POSIX observation. Readiness only shortens a wait; it
+// conveys neither admission nor a successful operation. Error/hangup
+// events likewise prompt the existing guarded terminal path. Failure to
+// obtain a hint falls back to the original finite wake.
+bool socket_ready_hint(int fd,short events) noexcept {
+    if(fd<0)return false;
+    pollfd descriptor{fd,events,0};
+    return ::poll(&descriptor,1,0)>0&&descriptor.revents!=0;
+}
+}
 std::optional<WebTransferScope> LinuxPreviewScopeAuthority::issue() noexcept {
     if(high_water_==std::numeric_limits<std::uint64_t>::max())return {};
     ++high_water_;
@@ -75,6 +87,9 @@ WebCleanup LinuxPreviewListener::close() noexcept {
     const auto fd=std::exchange(fd_,-1);
     if(fd>=0)cleanup_=::close(fd)==0?WebCleanup::released:WebCleanup::failed;
     return cleanup_;
+}
+bool LinuxPreviewListener::ready_hint() const noexcept {
+    return valid()&&socket_ready_hint(fd_,POLLIN);
 }
 LinuxPreviewAcceptResult LinuxPreviewListener::accept_once(LinuxPreviewScopeAuthority& authority) noexcept {
     if(!valid())return {LinuxPreviewAcceptState::retired,{}};
@@ -253,6 +268,9 @@ bool LinuxWebPreview::retire_if_due() noexcept {
     else transport_->cancel(scope_);
     return true;
 }
+bool LinuxWebPreview::ready_hint() const noexcept {
+    return ready()&&socket_ready_hint(fd_,intake_?POLLIN:POLLOUT);
+}
 candidate::NetworkTick LinuxWebPreview::limit_wake(candidate::NetworkTick upper) const noexcept {
     // An overflowing deadline is beyond every representable finite wake;
     // the caller already supplied a representable polling bound.
@@ -340,14 +358,18 @@ LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::advance() noexcept {
 }
 LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::wait_advance(candidate::NetworkTick poll) noexcept {
     if(!service_.open())return advance();
-    const auto wake=platform_deadline(platform_monotonic_tick(),poll);
+    const auto now=platform_monotonic_tick();
+    const auto wake=platform_deadline(now,poll);
     if(!wake||!port_.wait_until){
         // Still dispatch trusted STOP/terminal work; never progress web with
         // an invalid waiting policy or without a bounded wait adapter.
         const auto turn=port_.dispatch?port_.dispatch(port_.context):LinuxPreviewOwnerTurn::retired;
         return {turn,service_.retire(true)};
     }
-    return handle(port_.wait_until(port_.context,service_.limit_wake(*wake)));
+    // Observe readiness without accepting/receiving/sending anything.
+    // The trusted owner still dispatches first, even for an immediate wake.
+    const auto upper=service_.ready_hint()?*now:service_.limit_wake(*wake);
+    return handle(port_.wait_until(port_.context,upper));
 }
 LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::handle(LinuxPreviewOwnerTurn turn) noexcept {
     switch(turn){

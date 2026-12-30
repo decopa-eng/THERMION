@@ -61,9 +61,11 @@ struct LinuxPreviewAcceptResult {
 // actual ephemeral IPv4 loopback endpoint. Accepted witnesses own a
 // separate fd; close/destruction never looks up or reuses a descriptor.
 class LinuxPreviewListener final {
+    friend class LinuxPreviewService;
     int fd_{-1};
     std::uint16_t port_{};
     WebCleanup cleanup_{WebCleanup::unbound};
+    [[nodiscard]] bool ready_hint() const noexcept;
 public:
     LinuxPreviewListener() noexcept;
     ~LinuxPreviewListener() noexcept;
@@ -105,6 +107,7 @@ class LinuxWebPreview final {
     // receive, send, accept or renew the original progress epoch.
     [[nodiscard]] bool retire_if_due() noexcept;
     [[nodiscard]] candidate::NetworkTick limit_wake(candidate::NetworkTick) const noexcept;
+    [[nodiscard]] bool ready_hint() const noexcept;
     static bool valid_now(void*,WebTransferScope) noexcept;
     static WebRawWrite send(void*,WebTransferScope,std::span<std::byte const>) noexcept;
     static WebProviderRelease close(void*,WebTransferScope,WebClose) noexcept;
@@ -161,6 +164,9 @@ class LinuxPreviewService final {
     [[nodiscard]] LinuxPreviewServiceObservation finish_active() noexcept;
     [[nodiscard]] LinuxPreviewServiceObservation finish_checked_active() noexcept;
     [[nodiscard]] LinuxPreviewServiceObservation priority_guard() noexcept;
+    [[nodiscard]] bool ready_hint() const noexcept {
+        return active_?active_->ready_hint():listener_&&listener_->ready_hint();
+    }
     [[nodiscard]] candidate::NetworkTick limit_wake(candidate::NetworkTick upper) const noexcept {
         return active_?active_->limit_wake(upper):upper;
     }
@@ -216,7 +222,9 @@ public:
     [[nodiscard]] LinuxPreviewOwnerObservation advance() noexcept;
     // Caller supplies a finite polling cadence in monotonic microseconds.
     // The earlier active deadline cannot be replaced by the polling wake.
-    // No network readiness notification or hard latency is assumed.
+    // A zero-time observation of the owned descriptor may shorten the
+    // wait; it never admits I/O before trusted dispatch. No asynchronous
+    // socket notification or hard latency is assumed.
     [[nodiscard]] LinuxPreviewOwnerObservation wait_advance(candidate::NetworkTick poll) noexcept;
 };
 }

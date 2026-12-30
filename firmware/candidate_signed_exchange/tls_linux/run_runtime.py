@@ -145,7 +145,7 @@ def main():
                        timeout=12,capture_output=True,text=True)
     print(web.stdout,end="")
     print(web.stderr,end="",file=sys.stderr)
-    if web.returncode or "THERMION_SDK_WEB_LOOPBACK 62/62 PASS" not in web.stdout.splitlines():
+    if web.returncode or "THERMION_SDK_WEB_LOOPBACK 63/63 PASS" not in web.stdout.splitlines():
         raise RuntimeError("selected loopback web preview failed")
     # Exact shared selected startup on SDK Linux, without a server or
     # certificate generation for this additional non-network check.
