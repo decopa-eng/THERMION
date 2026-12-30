@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10 / WF-15 / INT-344-B: verify the exact Rev635 listener lifetime correction and then proceed to assigned Rev636 only. No new scope admission.",
+    "priority": "WF-10 / WF-15 / INT-344-B: Rev635 exact scoped verification complete; next assigned Rev636 enforce the two original platform-domain endpoint deadlines after the composed issued exchange's final live server authority callback; then stop. No target web, external, physical, independent, product or release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10 / WF-15 / INT-344-B: verify the exact Rev635 listener lifetime correction and then proceed to assigned Rev636 only. No new scope admission.",
+    "next": "WF-10 / WF-15 / INT-344-B: Rev635 exact scoped verification complete; next assigned Rev636 enforce the two original platform-domain endpoint deadlines after the composed issued exchange's final live server authority callback; then stop. No target web, external, physical, independent, product or release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
       "candidate_revision": 635,
       "candidate_receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635.json",
-      "latest_verified_revision": 634,
-      "latest_verified_commit": "edadae6b74b6301577913540a565242b3bfe7f32",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-ACCEPT-CUTOFF-REV634-VERIFIED.json",
+      "latest_verified_revision": 635,
+      "latest_verified_commit": "14b113ac60fec912d7bc63a7f935358344953230",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10 / WF-15 / INT-344-B: verify the exact Rev635 listener lifetime correction and then proceed to assigned Rev636 only. No new scope admission.",
+      "next_executable_action": "WF-10 / WF-15 / INT-344-B: Rev635 exact scoped verification complete; next assigned Rev636 enforce the two original platform-domain endpoint deadlines after the composed issued exchange's final live server authority callback; then stop. No target web, external, physical, independent, product or release admission.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 5064,
+        "native_checks_per_profile": 5094,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 634,
-        "sdk_linux_evidence_commit": "edadae6b74b6301577913540a565242b3bfe7f32",
+        "sdk_linux_evidence_revision": 635,
+        "sdk_linux_evidence_commit": "14b113ac60fec912d7bc63a7f935358344953230",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 84
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-ACCEPT-CUTOFF-REV634-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "14b113ac60fec912d7bc63a7f935358344953230",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -86591,14 +86591,26 @@
         "sdk_linux_web_checks": "80/80"
       },
       "signed_listener_open_cutoff": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 635,
-        "receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635.json",
+        "receipt": "spec/review/CANDIDATE-SIGNED-LISTENER-OPEN-CUTOFF-REV635-VERIFIED.json",
         "scope": "PLATFORM_MONOTONIC_SIGNED_LISTENER_OPEN_LIFETIME",
         "expected_native_checks_per_profile": 5094,
         "expected_sdk_loopback_checks": 80,
         "physical_operation_authorized": false,
-        "external_network_admitted": false
+        "external_network_admitted": false,
+        "tested_commit": "14b113ac60fec912d7bc63a7f935358344953230",
+        "native_checks_per_profile": 5094,
+        "new_checks_per_profile": 30,
+        "observed_wire_markers": [
+          "THERMION_SIGNED_LISTENER_OPEN_CUTOFF phase=0 late=0 actual=1 opened=1 reads=2 socket=1 released=1",
+          "THERMION_SIGNED_LISTENER_OPEN_CUTOFF phase=0 late=1 actual=1 opened=0 reads=1 socket=0 released=1",
+          "THERMION_SIGNED_LISTENER_OPEN_CUTOFF phase=1 late=0 actual=1 opened=1 reads=2 socket=1 released=1",
+          "THERMION_SIGNED_LISTENER_OPEN_CUTOFF phase=1 late=1 actual=1 opened=0 reads=1 socket=1 released=1",
+          "THERMION_SIGNED_LISTENER_OPEN_CUTOFF phase=2 late=0 actual=1 opened=1 reads=2 socket=1 released=1",
+          "THERMION_SIGNED_LISTENER_OPEN_CUTOFF phase=2 late=1 actual=1 opened=0 reads=2 socket=1 released=1"
+        ],
+        "sdk_linux_web_checks": "80/80"
       }
     },
     "historical_integration_through_rev360": {
