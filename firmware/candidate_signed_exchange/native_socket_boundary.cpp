@@ -72,3 +72,14 @@ extern "C" int __wrap_shutdown(int fd,int how){
     errno=error;
     return result;
 }
+
+extern "C" int __real_close(int);
+extern "C" int __wrap_close(int fd){
+    using namespace thm::qualification::native_test;
+    const auto result=__real_close(fd);
+    const int error=errno;
+    if(active&&active->fd==fd&&active->boundary==SocketBoundary::descriptor_close)
+        complete(*active,fd,result,error);
+    errno=error;
+    return result;
+}

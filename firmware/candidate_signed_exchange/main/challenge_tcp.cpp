@@ -32,6 +32,17 @@ void ChallengeTcp::close_stream(std::optional<NetworkTick> now) noexcept {
     if(stream_.valid()&&client_&&client_->owns_pending(token_))(void)client_->cancel(now);
     stream_.reset();used_=0;token_={};deadline_=0;
 }
+bool ChallengeTcp::finish_close(std::optional<NetworkTick> now) noexcept {
+    const auto cutoff=deadline_;
+    close_stream(now);
+    if(clock_mode_!=ChallengeClock::platform)return true;
+    // close_stream clears the transaction. Compare after descriptor
+    // invalidation with the captured original cutoff, without closing again.
+    const auto fresh=platform_monotonic_tick();
+    if(!now||!fresh||*fresh<*now){retired_=true;return false;}
+    last_=fresh;
+    return *fresh<cutoff;
+}
 bool ChallengeTcp::clock(std::optional<NetworkTick> now) noexcept {
     if(retired_)return false;
     if(!now||(last_&&*now<*last_)){
@@ -138,7 +149,8 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     if(!refresh_tick(now))return {};
     if(n<0){
         if(error==EAGAIN||error==EWOULDBLOCK||error==EINTR)return {ChallengeTcpProgress::pending,{}};
-        close_stream(now);return {ChallengeTcpProgress::io_failed,{}};
+        if(!finish_close(now))return {};
+        return {ChallengeTcpProgress::io_failed,{}};
     }
     if(n>0){
         used_+=static_cast<std::size_t>(n);
@@ -151,7 +163,7 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
         // A slow live credential callback or signature verification
         // can consume the budget. Never expose a late verified claim.
         if(!refresh_tick(now))return {};
-        close_stream(now);
+        if(!finish_close(now))return {};
         return {claim?ChallengeTcpProgress::verified:ChallengeTcpProgress::refused,claim};
     }
     auto reply=server_->handle_wire(token_,data,true,now);
@@ -164,7 +176,8 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     // Suppress late local completion, not previously emitted bytes or
     // an already applied mock STOP. This is not a bound on close latency.
     if(!refresh_tick(now))return {};
-    close_stream(now);return {sent?ChallengeTcpProgress::sent:ChallengeTcpProgress::io_failed,{}};
+    if(!finish_close(now))return {};
+    return {sent?ChallengeTcpProgress::sent:ChallengeTcpProgress::io_failed,{}};
 }
 void ChallengeTcp::cancel(std::optional<NetworkTick> now) noexcept {
     if(busy_)return;

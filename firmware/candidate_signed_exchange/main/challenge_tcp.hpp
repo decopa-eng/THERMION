@@ -31,6 +31,7 @@ class ChallengeTcp final {
     bool busy_{},retired_{};
     const ChallengeClock clock_mode_{ChallengeClock::supplied};
     void close_stream(std::optional<candidate::NetworkTick>) noexcept;
+    [[nodiscard]] bool finish_close(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool clock(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool take(OwnedStream&&) noexcept;
     // Abort before signing, ingress or further I/O and before publishing

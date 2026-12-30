@@ -1988,6 +1988,79 @@ void challenge_transport_send_cutoff_tests(){
             stop,late,actual,probe.after&&*probe.after>=*deadline,result.progress==T::refused,released,used,eof,verified,effect,retained);
     }
 }
+// Delay only the return from real close on the exact operation descriptor.
+void challenge_transport_close_cutoff_tests(){
+    using namespace thm::qualification;
+    using namespace thm::qualification::native_test;
+    using T=ChallengeTcpProgress;
+    constexpr AuthKey server_seed{0x4c,0xcd,0x08,0x9b,0x28,0xff,0x96,0xda,0x9d,0xb6,0xc3,0x46,0xec,0x11,0x4e,0x0f,0x5b,0x8a,0x31,0x9f,0x35,0xab,0xa6,0x24,0xda,0x8c,0xf6,0xed,0x4f,0xb8,0xa6,0xfb};
+    constexpr AuthKey pin{0x3d,0x40,0x17,0xc3,0xe8,0x43,0x89,0x5a,0x92,0xb7,0x0a,0xa7,0x4d,0x1b,0x7e,0xbc,0x9c,0x98,0x2c,0xcf,0x2e,0xc4,0x96,0x8c,0xc0,0xcd,0x55,0xf1,0x2a,0xf4,0x66,0x0c};
+    constexpr NetworkIdentity id{1,1};constexpr SessionToken token{L::http,id,1,1};
+    for(bool client_side:{false,true})for(bool stop:{false,true})for(bool late:{false,true}){
+        const auto start=platform_monotonic_tick(),deadline=platform_deadline(start,1000000),
+            expiry=platform_deadline(start,5000000);
+        if(!start||!deadline||!expiry)std::abort();
+        NetworkStatusOwner wifi(5000000);ApiCredentialOwner store;thm::MockModes modes(7);
+        ApiModeStatusOwner status(modes,5000000);
+        thm::ModeEvidence ev{*start,7,true,true};const auto ready=modes.observe(ev);
+        if(!wifi.submit({id,1,*start,LinkPhase::addressed},start)||
+           !store.install({1,key,epoch,id,L::http,1,*expiry,true,true},0,true)||
+           modes.submit({thm::MockIntent::user_fan,thm::MockSource::local,ready.generation,1,*expiry},ev)!=thm::ModeResult::admitted_mock||
+           !status.capture(ev))std::abort();
+        const auto generation=modes.view().generation;
+        unsigned entropy_reads{};
+        ChallengeEntropyPort source{&entropy_reads,[](void* p,ChallengeEntropy& out) noexcept{
+            out.fill(static_cast<std::uint8_t>(++*static_cast<unsigned*>(p)));return true;
+        }};
+        ChallengeClient client(store.port(),pin,seed,source);
+        SignedReplyServer server(wifi.port(),store.port(),status.port(),modes,5000000,server_seed);
+        ChallengeTcp client_tcp(client,ChallengeClock::platform),server_tcp(server,ChallengeClock::platform);
+        TcpPair pair;const int fd=client_side?pair.client:pair.server;
+        const int peer=client_side?pair.server:pair.client;
+        const int client_fd=pair.client;pair.client=-1;
+        const ApiRequest request{token,stop?ApiOperation::stop:ApiOperation::status,stop?generation:0,*expiry};
+        if(!server_tcp.begin_server(pair.release(),token,client_side?*expiry:*deadline,platform_monotonic_tick())||
+           !client_tcp.begin_client(OwnedStream(client_fd),request,client_side?*deadline:*expiry,platform_monotonic_tick()))std::abort();
+        SocketBoundaryProbe probe{SocketBoundary::descriptor_close,fd,*deadline,late};
+        const auto pump=[](ChallengeTcp& tcp){
+            ChallengeTcpResult result{T::pending,{}};
+            for(unsigned n=0;n<200&&result.progress==T::pending;++n){
+                result=tcp.step(platform_monotonic_tick());if(result.progress==T::pending)usleep(1000);
+            }
+            return result;
+        };
+        ChallengeTcpResult server_result{},client_result{};
+        if(client_side){
+            server_result=pump(server_tcp);
+            {SocketBoundaryScope scope(probe);client_result=pump(client_tcp);}
+        }else{
+            {SocketBoundaryScope scope(probe);server_result=pump(server_tcp);}
+            client_result=pump(client_tcp);
+        }
+        const auto result=client_side?client_result:server_result;
+        const auto actual=probe.calls==1&&probe.result==0&&probe.before&&probe.after&&
+            *probe.before<*deadline&&*probe.after>=*probe.before&&(*probe.after>=*deadline)==late;
+        check(actual,"real exact close completed; return crossed cutoff only in late case");
+        check(result.progress==(late?T::refused:(client_side?T::verified:T::sent))&&
+              result.claim.has_value()==(client_side&&!late),"post-close completion and claim respect original cutoff");
+        check(closed_fd(fd)&&closed_fd(peer),"both actual descriptors released");
+        check(client_side?server_result.progress==T::sent:
+              client_result.progress==T::verified&&client_result.claim&&
+              client_result.claim->claim().claim==(stop?ClaimedReply::mock_stop:ClaimedReply::status),
+              "opposite endpoint completed under its independent longer budget");
+        const bool effect=stop?modes.view().stop_asserted()&&modes.view().generation!=generation:
+            !modes.view().stop_asserted()&&modes.view().generation==generation;
+        const auto now=platform_monotonic_tick();auto next=token;++next.operation;
+        const bool retained=effect&&now&&addressed_identity(wifi.current(now),now)==id&&store.port().current().has_value()&&
+            !client.begin(request,*expiry,now)&&entropy_reads==1&&
+            client.begin({next,ApiOperation::status,0,*expiry},*expiry,now).has_value()&&client.cancel(now);
+        check(retained,"preserve actual mock effect, burned client operation and shared authority");
+        check(client_tcp.step(now).progress==T::refused&&server_tcp.step(now).progress==T::refused,
+              "no duplicate completion after close");
+        std::printf("THERMION_SIGNED_CLOSE_CUTOFF client=%d stop=%d late=%d actual=%d refused=%d claim=%d released=%d effect=%d retained=%d\n",
+            client_side,stop,late,actual,result.progress==T::refused,result.claim.has_value(),closed_fd(fd),effect,retained);
+    }
+}
 // A successful borrowed credential read can outlive the original operation
 // deadline before listener admission. Use the actual monotonic clock and a
 // real queued TCP peer; a later explicit raw probe witnesses the watermark.
@@ -8105,4 +8178,4 @@ int main(){
 #ifdef THERMION_TEST_NVS
 passive_printer_field_age_tests();application_printer_tests();application_printer_http_tests();application_image_inspection_tests();application_nvs_local_tests();application_wifi_setup_tests();wifi_device_key_tests();printer_trust_profile_tests();bound_sealed_wifi_writer_tests();sealed_wifi_writer_tests();application_nvs_wifi_tests();station_credential_slot_tests();station_trial_driver_tests();station_trial_preflight_tests();ota_layout_policy_tests();ota_target_binding_tests();boot_hardware_consistency_tests();boot_observation_binding_tests();manifest_writer_tests();selection_journal_tests();retired_journal_stage_tests();boot_byte_readback_tests();
 #endif
-peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_transport_pending_cutoff_tests();challenge_transport_send_cutoff_tests();challenge_listener_admission_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}
+peer_provision_tests();platform_entropy_tests();check(exchange_fixture()==0,"same target fixture");exercise();credential_binding();owned_lifetime();listener_lifecycle();listener_credential_lifetime();response_parser();signed_reply_tests();signed_server_tests();challenge_wire_tests();client_lifecycle();challenge_tcp_tests();challenge_server_cutoff_tests();challenge_client_cutoff_tests();challenge_client_reply_cutoff_tests();challenge_server_handoff_cutoff_tests();challenge_client_connect_cutoff_tests();challenge_transport_pending_cutoff_tests();challenge_transport_send_cutoff_tests();challenge_transport_close_cutoff_tests();challenge_listener_admission_cutoff_tests();challenge_listener_tests();std::printf("THERMION_SIGNED_EXCHANGE_CHECKS %u/%u\n",n-failed,n);return failed?1:0;}

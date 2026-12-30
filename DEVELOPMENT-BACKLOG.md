@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Rev633 candidate (2026-12-30 UTC, same-agent technical review): [Receipt](spec/review/CANDIDATE-SIGNED-TRANSPORT-CLOSE-CUTOFF-REV633.json), based on exact verified Rev632 main `417fcbd40b41ccf73b2584f4734cfa45727be5f2`. Capture the original transaction deadline through exact descriptor close, refresh before reporting sent/verified/io_failed, retain no-retry close and real peer/STOP outcomes. Eight native actual-close timely/late cases covering both roles and STATUS/STOP (+48 checks/profile), exact CI pending. Owner authorizes through Rev636 inclusive; all external/target-web/physical/product/release gates retained. Next: exact candidate CI and resource comparison.
+
+
 ## Owner directive — sole-agent end-to-end THERMION project authority (2026-12-29)
 
 The successor is the single accountable end-to-end project agent. It may autonomously plan, decide, implement, integrate, test, manage GitHub/CI, optimize, maintain records and prepare all in-scope deliverables without another agent, previous-agent sign-off or repeated confirmation for routine decisions. Complete all feasible software work end-to-end. THERMION USB Flasher is outside scope. Physical operation, firmware flashing, product acceptance, release and genuine independent certification remain separately gated. See [authority directive](OWNER-DIRECTIVE-SOLE-AGENT-2026-12-29.md) and [complete transfer](AGENT-TRANSFER-REV588.md).
