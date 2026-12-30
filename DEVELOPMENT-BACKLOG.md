@@ -1,5 +1,8 @@
 # THERMION — Master development backlog
 
+Rev649 first source f50828df17348cf8e9436b5408f9301a4f15f3b8 passed native ON/OFF 5281 each, 512/512 STOP races and C3 target isolation; SDK readiness fixture failed (job 163608191720) on its immediate stale drain expectation after STOP. The required scheduled root refresh must precede the drain: add an explicit check that the diagnostic survives the priority refresh, then drains on the eligible turn. No production change or acceptance weakening. Fresh exact CI required; not a completed revision. See spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-EXACT-READY-STOP-REV649.json.
+
+
 Rev649 candidate (2026-12-31 owner local date, same-agent technical self-review): [Receipt](spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-EXACT-READY-STOP-REV649.json); exact input ee4a926a03ea4752a6e2ffc48241e28b27b1607e. A published pending worker result still forced a finite owner wait. Rev648 main native ON also reproduced an actual STOP acknowledgement race: two reads could see running then requested, returning terminal before cleanup. Acquire-only exact completion hint, no payload or admission; preview forwards outstanding ticket; SDK checks priority and clock before a zero-tick notification poll on ready, preserves finite wait on not-ready and rechecks local approval/deadline before take. Fix worker terminal classification using one STOP sample; add actual 512 concurrent STOP trials and ready/priority/revocation/stale SDK Linux case. Exact CI pending; WF-12 / WF-15 / INT-344-B: verify exact Rev649 native, SDK and C3 retained link; retain failed prior main evidence; promote verified record and stop at one-revision owner checkpoint.
 
 

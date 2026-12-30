@@ -28,7 +28,7 @@
   "previous_verified_commit": "fb35012d5d17fc8c5dd13769fa69904c936150ba",
   "owner_instruction": "2026-12-31 explicit owner continuation: exactly one real verified firmware revision (Rev649), then stop and report Rev650 only.",
   "defect": "A published pending worker result still forced a finite owner wait. Rev648 main native ON also reproduced an actual STOP acknowledgement race: two reads could see running then requested, returning terminal before cleanup.",
-  "design": "Acquire-only exact completion hint, no payload or admission; preview forwards outstanding ticket; SDK checks priority and clock before a zero-tick notification poll on ready, preserves finite wait on not-ready and rechecks local approval/deadline before take. Fix worker terminal classification using one STOP sample; add actual 512 concurrent STOP trials and ready/priority/revocation/stale SDK Linux case.",
+  "design": "Acquire-only exact completion hint, no payload or admission; preview forwards outstanding ticket; SDK checks priority and clock before a zero-tick notification poll on ready, preserves finite wait on not-ready and rechecks local approval/deadline before take. Fix worker terminal classification using one STOP sample; add actual 512 concurrent STOP trials and ready/priority/revocation/stale SDK Linux case. Corrected SDK fixture explicitly observes the required scheduled owner refresh after STOP before exact stale drain; no runtime behavior or acceptance weakened.",
   "changes": [
     "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
     "firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp",
@@ -49,12 +49,12 @@
   ],
   "tests_planned": [
     "Exact relevant native, SDK Linux and selected/fixture/retained C3 links; record actual checks and all workflow identity markers.",
-    "Native exact ticket states and 256 concurrent handoffs; 512 concurrent STOP publication trials; new SDK actual ready/priority/revocation/stale release and scheduling-order witness 14/14."
+    "Native exact ticket states and 256 concurrent handoffs; 512 concurrent STOP publication trials; new SDK actual ready/priority/revocation/stale release and scheduling-order witness 15/15."
   ],
   "limitations": [
     "No external peer, selected worker registration or activation, target execution, runtime heap/CPU/high-water or hard scheduling bound, physical/field/product or release admission. Retained ELF is not a qualification BIN or deliverable."
   ],
-  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev649 native, SDK and C3 retained link; retain failed prior main evidence; promote verified record and stop at one-revision owner checkpoint.",
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify corrected exact Rev649 source after recording initial SDK readiness fixture assumption failure; all prior successful jobs retained, fresh exact CI required, then verified main promotion and owner stop.",
   "expected_native_checks": 5281,
   "expected_isolated_units": 87,
   "prior_main_ci": {
@@ -254,5 +254,135 @@
     "stop_race_after": "512/512 on corrected source, exit 0",
     "stop_race_environment": "GCC ASan/UBSan, detect_leaks=0 local; exact prior worker source from live main, identical test and channel code",
     "source_review": "Owner-only read acquire of done, no payload data or result consumption; single serialized owner excludes reuse while reading. Priority and root clock guarded before zero-tick notification wait; both local approval and original preview cutoff remain checked. One acquired STOP sample prevents exit on a late request without acknowledgement."
-  }
+  },
+  "interim_source_attempts": [
+    {
+      "source_commit": "f50828df17348cf8e9436b5408f9301a4f15f3b8",
+      "tree": "cb4fe282f662792a920d9e023a9d10c942b439f4",
+      "runs": [
+        {
+          "id": 52850956837,
+          "name": "Neutral specification consistency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52850956898,
+          "name": "Documentation consistency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52850956897,
+          "name": "Independent review preparation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52850957006,
+          "name": "Development workflow consistency",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52850956955,
+          "name": "Software actual SDK TLS runtime",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 52850956815,
+          "name": "Software isolated signed HTTP exchange",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "jobs": [
+        {
+          "run_id": 52850956837,
+          "jobs": [
+            {
+              "id": 163608191516,
+              "name": "neutral-specification",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run_id": 52850956898,
+          "jobs": [
+            {
+              "id": 163608191541,
+              "name": "docs-consistency",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run_id": 52850956897,
+          "jobs": [
+            {
+              "id": 163608191456,
+              "name": "review-preparation",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run_id": 52850957006,
+          "jobs": [
+            {
+              "id": 163608191438,
+              "name": "plan-consistency",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "run_id": 52850956955,
+          "jobs": [
+            {
+              "id": 163608191720,
+              "name": "linux-sdk",
+              "status": "completed",
+              "conclusion": "failure"
+            }
+          ]
+        },
+        {
+          "run_id": 52850956815,
+          "jobs": [
+            {
+              "id": 163608191393,
+              "name": "isolated-link",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 163608191899,
+              "name": "native (ON)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 163608192052,
+              "name": "native (OFF)",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "failed": {
+        "job_id": 163608191720,
+        "run_id": 52850956955,
+        "observed": "New SDK readiness check incorrectly expected immediate drain on first post-STOP turn; actual root scheduled refresh takes priority (NetworkOwnerLoop::local_stop resets initialized/wake). Earlier wake 6/6, retirement 11/11 and readiness checks through coalesced STOP succeeded; final drain assertion failed. Correct fixture by additionally asserting scheduled refresh preserves the diagnostic, then next eligible owner turn drains it. No production behavior changed or acceptance weakened."
+      },
+      "disposition": "Retain prior native ON/OFF 5281 each, STOP race 512/512, target link success and four guard passes as earlier source evidence; fresh mandatory exact corrected source CI."
+    }
+  ]
 }

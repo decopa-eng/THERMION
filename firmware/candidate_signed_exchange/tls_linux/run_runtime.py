@@ -186,7 +186,7 @@ def main():
                             timeout=12,capture_output=True,text=True)
     print(async_ready.stdout,end="")
     print(async_ready.stderr,end="",file=sys.stderr)
-    if async_ready.returncode or "THERMION_SDK_ASYNC_READY 14/14" not in async_ready.stdout.splitlines():
+    if async_ready.returncode or "THERMION_SDK_ASYNC_READY 15/15" not in async_ready.stdout.splitlines():
         raise RuntimeError("actual exact asynchronous completion readiness failed")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)

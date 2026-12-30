@@ -415,6 +415,12 @@ unsigned sdk_async_preview_ready_checks(){
           domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
           root.inhibited()&&published==3&&preview.pending()&&preview.completion_ready(),
           "STOP precedes ready terminal diagnostic");
+    // STOP invalidates the prior network wake. The required subsequent
+    // root dispatch is itself priority even though the preview is retired.
+    // It must not consume the diagnostic on that serviced network turn.
+    check(domain.turn(true,present)==SdkAsyncPreviewTurn::retired&&
+          preview.pending()&&preview.completion_ready()&&published==3&&preview.completed()==0,
+          "post-STOP scheduled root refresh precedes ready diagnostic");
     check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
           !preview.pending()&&!preview.completion_ready()&&preview.completed()==0&&preview.port()==0,
           "retired exact result drains without granting peer or response");
