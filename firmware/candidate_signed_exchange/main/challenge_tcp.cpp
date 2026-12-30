@@ -106,11 +106,17 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     if(!clock(now)||!stream_.valid())return {};
     if(server_&&!server_->tick(now)){close_stream(now);return {};}
     if(*now>=deadline_||(client_&&(!client_->owns_pending(token_)||!client_->awaiting(now)))){close_stream(now);return {};}
-    if(server_&&!refresh_tick(now))return {};
+    // Both roles may have just called a live authority provider. Do
+    // not start a new receive using an expired platform observation.
+    if(!refresh_tick(now))return {};
     const auto capacity=client_?input_.size():challenged_request_size+1;
     auto n=recv(stream_.fd_,input_.data()+used_,capacity-used_,MSG_DONTWAIT);
+    const auto error=errno;
+    // The client must not report pending, accept EOF or verify data
+    // after the receive boundary consumes the original local budget.
+    if(client_&&!refresh_tick(now))return {};
     if(n<0){
-        if(errno==EAGAIN||errno==EWOULDBLOCK||errno==EINTR)return {ChallengeTcpProgress::pending,{}};
+        if(error==EAGAIN||error==EWOULDBLOCK||error==EINTR)return {ChallengeTcpProgress::pending,{}};
         close_stream(now);return {ChallengeTcpProgress::io_failed,{}};
     }
     if(n>0){
@@ -121,7 +127,10 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     auto data=std::span(input_).first(used_);
     if(client_){
         auto claim=client_->finish(data,true,now);
-        stream_.reset();used_=0;token_={};deadline_=0;
+        // A slow live credential callback or signature verification
+        // can consume the budget. Never expose a late verified claim.
+        if(!refresh_tick(now))return {};
+        close_stream(now);
         return {claim?ChallengeTcpProgress::verified:ChallengeTcpProgress::refused,claim};
     }
     // EOF is the dispatch boundary. A socket call can block longer than

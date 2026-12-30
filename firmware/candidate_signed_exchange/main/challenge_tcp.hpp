@@ -32,8 +32,9 @@ class ChallengeTcp final {
     void close_stream(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool clock(std::optional<candidate::NetworkTick>) noexcept;
     [[nodiscard]] bool take(OwnedStream&&) noexcept;
-    // Abort before signing, ingress or a subsequent send if a real callback/socket
-    // boundary consumed the original platform-domain budget.
+    // Abort before signing, ingress or I/O and before exposing a late
+    // verified client claim if a callback/socket boundary consumes the
+    // original platform-domain budget.
     [[nodiscard]] bool refresh_tick(std::optional<candidate::NetworkTick>&) noexcept;
 public:
     explicit ChallengeTcp(ChallengeClient& client,ChallengeClock clock=ChallengeClock::supplied) noexcept:
