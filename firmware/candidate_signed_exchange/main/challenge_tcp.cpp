@@ -73,7 +73,14 @@ bool ChallengeTcp::begin_client(OwnedStream&& incoming,ApiRequest req,NetworkTic
     if(!request){close_stream(now);return false;}
     token_=req.token; // Bind cancellation and reply processing to this socket's operation.
     if(!refresh_tick(now))return false;
-    if(!send_once(stream_.fd_,*request)||shutdown(stream_.fd_,SHUT_WR)!=0){close_stream(now);return false;}
+    const bool sent=send_once(stream_.fd_,*request);
+    // A completed send may already be visible to the peer. Refuse locally
+    // on expiry without initiating another explicit I/O operation.
+    if(!refresh_tick(now))return false;
+    if(!sent){close_stream(now);return false;}
+    const bool half_closed=shutdown(stream_.fd_,SHUT_WR)==0;
+    if(!refresh_tick(now))return false;
+    if(!half_closed){close_stream(now);return false;}
     return true;
 }
 ConnectedClientStart ChallengeTcp::start_connected_client(LoopbackConnector& connector,ApiRequest request,
@@ -153,7 +160,10 @@ ChallengeTcpResult ChallengeTcp::step(std::optional<NetworkTick> now) noexcept {
     // by a slow provider. Do not initiate a new stale send. This is not a
     // hard bound on send/close, nor a rollback of an already applied STOP.
     if(!refresh_tick(now))return {};
-    bool sent=send_once(stream_.fd_,std::span(reply->bytes).first(reply->size));
+    const bool sent=send_once(stream_.fd_,std::span(reply->bytes).first(reply->size));
+    // Suppress late local completion, not previously emitted bytes or
+    // an already applied mock STOP. This is not a bound on close latency.
+    if(!refresh_tick(now))return {};
     close_stream(now);return {sent?ChallengeTcpProgress::sent:ChallengeTcpProgress::io_failed,{}};
 }
 void ChallengeTcp::cancel(std::optional<NetworkTick> now) noexcept {

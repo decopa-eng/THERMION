@@ -48,3 +48,27 @@ extern "C" int __wrap_poll(pollfd* fds,nfds_t count,int timeout){
     errno=error;
     return result;
 }
+extern "C" ssize_t __real_send(int,void const*,std::size_t,int);
+extern "C" int __real_shutdown(int,int);
+extern "C" ssize_t __wrap_send(int fd,void const* buffer,std::size_t size,int flags){
+    using namespace thm::qualification::native_test;
+    const auto result=__real_send(fd,buffer,size,flags);
+    const int error=errno;
+    if(active&&active->fd==fd&&(flags&MSG_DONTWAIT)){
+        ++active->send_calls;
+        if(active->boundary==SocketBoundary::transmit)complete(*active,fd,result,error);
+    }
+    errno=error;
+    return result;
+}
+extern "C" int __wrap_shutdown(int fd,int how){
+    using namespace thm::qualification::native_test;
+    const auto result=__real_shutdown(fd,how);
+    const int error=errno;
+    if(active&&active->fd==fd&&how==SHUT_WR){
+        ++active->shutdown_calls;
+        if(active->boundary==SocketBoundary::write_shutdown)complete(*active,fd,result,error);
+    }
+    errno=error;
+    return result;
+}

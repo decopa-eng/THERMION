@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "REV631 ASSIGNMENT COMPLETE: Rev631 fully verified within scoped software evidence. Await next explicit owner direction before Rev632. On resume, WF-10 / WF-15 / INT-344-B: review actual post-send/shutdown completion semantics of platform ChallengeTcp against original deadline and irrevocable network side effects; implement only a demonstrated remaining software defect without claiming rollback, hard syscall latency, or physical operation. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance. No external, physical, independent, product or release admission.",
+    "priority": "WF-10 / WF-15 / INT-344-B: exact Rev632 scoped verification; native 4976/4976 each, eight real send/half-close completion markers including peer bytes and mock STOP disposition, retained SDK Linux TLS 9/9 and web 80/80, selected/isolated ESP32-C3 link and consistency. Finish assigned Rev632 before further development; no external or target web admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85337,7 +85337,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 631,
+    "revision": 632,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85383,13 +85383,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "REV631 ASSIGNMENT COMPLETE: Rev631 fully verified within scoped software evidence. Await next explicit owner direction before Rev632. On resume, WF-10 / WF-15 / INT-344-B: review actual post-send/shutdown completion semantics of platform ChallengeTcp against original deadline and irrevocable network side effects; implement only a demonstrated remaining software defect without claiming rollback, hard syscall latency, or physical operation. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance. No external, physical, independent, product or release admission.",
+    "next": "WF-10 / WF-15 / INT-344-B: exact Rev632 scoped verification; native 4976/4976 each, eight real send/half-close completion markers including peer bytes and mock STOP disposition, retained SDK Linux TLS 9/9 and web 80/80, selected/isolated ESP32-C3 link and consistency. Finish assigned Rev632 before further development; no external or target web admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-30",
-      "candidate_revision": 631,
-      "candidate_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-PENDING-CUTOFF-REV631.json",
+      "candidate_revision": 632,
+      "candidate_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-SEND-CUTOFF-REV632.json",
       "latest_verified_revision": 631,
       "latest_verified_commit": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
       "latest_verified_receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-PENDING-CUTOFF-REV631-VERIFIED.json",
@@ -85399,7 +85399,7 @@
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "REV631 ASSIGNMENT COMPLETE: Rev631 fully verified within scoped software evidence. Await next explicit owner direction before Rev632. On resume, WF-10 / WF-15 / INT-344-B: review actual post-send/shutdown completion semantics of platform ChallengeTcp against original deadline and irrevocable network side effects; implement only a demonstrated remaining software defect without claiming rollback, hard syscall latency, or physical operation. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance. No external, physical, independent, product or release admission.",
+      "next_executable_action": "WF-10 / WF-15 / INT-344-B: exact Rev632 scoped verification; native 4976/4976 each, eight real send/half-close completion markers including peer bytes and mock STOP disposition, retained SDK Linux TLS 9/9 and web 80/80, selected/isolated ESP32-C3 link and consistency. Finish assigned Rev632 before further development; no external or target web admission.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 4944,
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": "8c5367a541102ddb9b9220f912b6e9d965a0a6e7",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,11 +85479,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "de25f1f5267c31a563133175c3aff2b5b728c06a",
+      "candidate_input_commit": "03b63a43e74a0339157ba1ffadd433c7844341ff",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 631,
-        "receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-PENDING-CUTOFF-REV631-VERIFIED.json",
+        "status": "PENDING_EXACT_CI",
+        "revision": 632,
+        "receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-SEND-CUTOFF-REV632.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -86503,10 +86503,24 @@
         "sdk_linux_web_checks": "80/80"
       },
       "owner_pause_after_rev631": {
-        "status": "AWAITING_NEXT_OWNER_DIRECTION",
+        "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev631 assigned by owner and completed; do not begin another revision in this assignment.",
-        "resume_action": "REV631 ASSIGNMENT COMPLETE: Rev631 fully verified within scoped software evidence. Await next explicit owner direction before Rev632. On resume, WF-10 / WF-15 / INT-344-B: review actual post-send/shutdown completion semantics of platform ChallengeTcp against original deadline and irrevocable network side effects; implement only a demonstrated remaining software defect without claiming rollback, hard syscall latency, or physical operation. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance. No external, physical, independent, product or release admission."
+        "resume_action": "REV631 ASSIGNMENT COMPLETE: Rev631 fully verified within scoped software evidence. Await next explicit owner direction before Rev632. On resume, WF-10 / WF-15 / INT-344-B: review actual post-send/shutdown completion semantics of platform ChallengeTcp against original deadline and irrevocable network side effects; implement only a demonstrated remaining software defect without claiming rollback, hard syscall latency, or physical operation. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance. No external, physical, independent, product or release admission.",
+        "resumed_revision": 632,
+        "owner_limit_revision": 632
+      },
+      "signed_transport_send_cutoff": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 632,
+        "receipt": "spec/review/CANDIDATE-SIGNED-TRANSPORT-SEND-CUTOFF-REV632.json",
+        "scope": "PLATFORM_MONOTONIC_SIGNED_TRANSPORT_SEND_SHUTDOWN_CUTOFF",
+        "expected_native_checks_per_profile": 4976,
+        "expected_sdk_loopback_checks": 80,
+        "focused_old_checks": "68/72",
+        "focused_fixed_checks": "72/72",
+        "physical_operation_authorized": false,
+        "external_network_admitted": false
       }
     },
     "historical_integration_through_rev360": {

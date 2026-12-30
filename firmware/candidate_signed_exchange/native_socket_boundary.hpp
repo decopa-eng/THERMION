@@ -3,13 +3,13 @@
 #include "platform_clock.hpp"
 #include <cstddef>
 namespace thm::qualification::native_test {
-enum class SocketBoundary : unsigned char { receive, connect_poll };
+enum class SocketBoundary : unsigned char { receive, connect_poll, transmit, write_shutdown };
 struct SocketBoundaryProbe {
     SocketBoundary boundary;
     int fd; // exact receive descriptor; captured poll descriptor for scoped connect
     candidate::NetworkTick deadline;
     bool late;
-    unsigned calls{};
+    unsigned calls{},send_calls{},shutdown_calls{};
     std::ptrdiff_t result{};
     int error{};
     std::optional<candidate::NetworkTick> before{},after{};
