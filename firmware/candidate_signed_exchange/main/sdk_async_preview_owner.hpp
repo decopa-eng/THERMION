@@ -6,7 +6,7 @@
 #include <utility>
 #ifdef ESP_PLATFORM
 namespace thm::qualification {
-enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired, foreign };
+enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired, foreign, owner_terminal };
 // Isolated SDK qualification composition. Root and the two serialized
 // lanes must outlive this bridge. No worker task handle, socket, indefinite
 // preview wait, or selected entry registration. Owner dispatch wins every turn;
@@ -18,7 +18,25 @@ template<class Root> class SdkAsyncPreviewOwner final {
     SdkWebWorkerTask& worker_;
     AsyncWebPreview<SdkWebWorkerTask>& preview_;
     std::uint64_t launch_cutoff_{};
-    bool armed_{},ready_{},retired_{};
+    bool armed_{},ready_{},retired_{},owner_terminal_{},terminal_diagnostic_attempted_{};
+    [[nodiscard]] static std::uint64_t finite_poll_upper(std::uint64_t now) noexcept {
+        constexpr std::uint64_t quantum=10000;
+        return now+std::min(quantum,UINT64_MAX-now);
+    }
+    [[nodiscard]] bool worker_live() const noexcept {
+        const auto state=worker_.state();
+        return state==SdkWebWorkerState::launching||state==SdkWebWorkerState::running;
+    }
+    void drain_diagnostic() noexcept {
+        // No exact stale result may become current. A terminal worker
+        // cannot publish any later result; one observation is enough to
+        // avoid a retired lane spinning forever on an unresolved ticket.
+        const bool live=worker_live();
+        if(live||!terminal_diagnostic_attempted_){
+            if(!live)terminal_diagnostic_attempted_=true;
+            preview_.turn(platform_monotonic_tick(),WebAdmission::denied);
+        }
+    }
     [[nodiscard]] bool allowed(bool local) const noexcept {
         return local&&root_.thermal_denial_observed()&&
             root_.local_web_preview(true,WebMethod::head,false,{}).status()==200;
@@ -35,7 +53,8 @@ public:
     // One-shot local boot/qualification startup only: task creation is
     // not an owner-turn latency bound. No descriptor is opened here.
     // The later turn path observes readiness without submitting while
-    // launching; advance uses only a bounded local notification wait. The worker and preview must denote the same domain.
+    // launching; advance uses only a bounded local notification wait.
+    // The worker and preview must denote the same domain.
     [[nodiscard]] bool arm(bool local_approval,std::uint64_t cutoff) noexcept {
         if(!loop_.owns_current(root_)||armed_||retired_)return false;
         const auto admission=allowed(local_approval)?WebAdmission::admitted:WebAdmission::denied;
@@ -48,16 +67,25 @@ public:
 private:
     template<class Present> [[nodiscard]] SdkAsyncPreviewTurn handle(
         NetworkOwnerEventResult const& event,bool local_approval,Present&& present) noexcept {
-        if(retired_){
-            // Only drain an exact stale disposition, never restart.
-            preview_.turn(platform_monotonic_tick(),WebAdmission::denied);
-            return SdkAsyncPreviewTurn::retired;
+        if(owner_terminal_){
+            drain_diagnostic();
+            return SdkAsyncPreviewTurn::owner_terminal;
         }
         auto result=selected_runtime_handle_event(root_,event,std::forward<Present>(present));
-        if(result!=SelectedOwnerDisposition::keep_running||event.stop||!armed_)return retire();
+        if(result!=SelectedOwnerDisposition::keep_running){
+            owner_terminal_=true;(void)retire();
+            return SdkAsyncPreviewTurn::owner_terminal;
+        }
+        // Web retirement is not root retirement. STOP and all trusted local
+        // owner notifications still dispatch before any stale diagnostic.
+        const bool priority=event.stop||event.display||event.network.state!=NetworkLoopState::waiting;
+        if(retired_){
+            if(!priority)drain_diagnostic();
+            return SdkAsyncPreviewTurn::retired;
+        }
+        if(event.stop||!armed_)return retire();
         const auto admission=allowed(local_approval)?WebAdmission::admitted:WebAdmission::denied;
         const auto now=platform_monotonic_tick();
-        const bool priority=event.display||event.network.state!=NetworkLoopState::waiting;
         if(!ready_){
             if(!now||*now>=launch_cutoff_||!preview_.observe_boundary(now,admission))return retire();
             const auto state=worker_.state();
@@ -78,18 +106,36 @@ private:
 public:
     template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local_approval,Present&& present) noexcept {
         if(!loop_.owns_current(root_))return SdkAsyncPreviewTurn::foreign;
-        if(retired_)return handle({},false,std::forward<Present>(present));
+        if(owner_terminal_)return handle({},false,std::forward<Present>(present));
         return handle(loop_.try_advance(),local_approval,std::forward<Present>(present));
     }
     // Trusted serialized local approval callable. Never sleep if a command
     // can be issued now; while launching or awaiting a result, allow a
     // finite owner notification wait. Observe approval before AND after the
     // wait; revocation cannot be mistaken for a valid worker completion.
+    // After retirement, only a live worker supplies a finite cleanup poll;
+    // the settled root may wait normally for trusted local notifications.
     // Not an SDK scheduler/latency bound, no new producer or external grant.
     template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance(Local&& local,Present&& present) noexcept {
         if(!loop_.owns_current(root_))return SdkAsyncPreviewTurn::foreign;
-        if(retired_)return handle({},false,std::forward<Present>(present));
+        if(owner_terminal_)return handle({},false,std::forward<Present>(present));
         auto event=loop_.try_advance();
+        if(retired_){
+            if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting)
+                return handle(event,false,std::forward<Present>(present));
+            if(worker_live()){
+                const auto now=platform_monotonic_tick();
+                // Let the root's owner loop classify missing/reversed time.
+                event=loop_.advance_until(now?finite_poll_upper(*now):0);
+            }else if(preview_.pending()&&!terminal_diagnostic_attempted_){
+                // Observe the last possible result once, without waiting.
+            }else{
+                // No live web lane and no unobserved disposition. Restore
+                // the ordinary owner wake instead of polling the dead lane.
+                event=loop_.advance();
+            }
+            return handle(event,false,std::forward<Present>(present));
+        }
         const bool before=local();
         if(!armed_||event.stop||event.display||event.network.state!=NetworkLoopState::waiting||
            (ready_&&!preview_.pending())||!allowed(before))
@@ -100,8 +146,7 @@ public:
             return retire();
         // Single finite poll quantum; clamp in the wide absolute domain.
         // Never synthesize an owner work bit or extend the existing cutoff.
-        constexpr std::uint64_t quantum=10000;
-        auto upper=std::min(*cutoff,*now+std::min(quantum,UINT64_MAX-*now));
+        auto upper=std::min(*cutoff,finite_poll_upper(*now));
         if(!ready_)upper=std::min(upper,launch_cutoff_);
         if(upper<=*now)return handle(event,before,std::forward<Present>(present));
         event=loop_.advance_until(upper);

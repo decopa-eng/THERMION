@@ -251,4 +251,84 @@ unsigned sdk_async_preview_wake_checks(){
     return n;
 }
 
+unsigned sdk_async_preview_retirement_checks(){
+    using namespace web_worker_test;
+    unsigned n=0;
+    auto check=[&](bool ok,char const* label){
+        if(!ok){std::fprintf(stderr,"THERMION_SDK_ASYNC_RETIREMENT_FAILURE %s\n",label);std::abort();}
+        ++n;
+    };
+    static SelectedRuntimeRoot root;
+    const auto owner=xTaskGetCurrentTaskHandle();
+    static SdkNetworkOwnerLoop loop(root,owner,20000,100000);
+    unsigned published=0;
+    auto present=[&](char const* report) noexcept {
+        ++published;return selected_runtime_publish(root,report);
+    };
+    auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
+        return xTaskNotify(owner,bits,eSetBits)==pdPASS;
+    },[&]() noexcept {return loop.try_advance();},present);
+    check(boot==SelectedBootStatus::ready&&published==1,"actual selected boot");
+    auto& worker=SdkWebWorkerTask::instance();
+    static SdkAsyncPreviewDomain domain(root,loop,now(),10000000,3000000,2000000);
+    auto const& preview=domain.preview();
+    bool local=true;
+    unsigned local_reads=0;
+    auto approval=[&]() noexcept {++local_reads;return local;};
+    check(domain.arm(true,now()+3000000),"local domain armed");
+    auto until=[&](auto condition){
+        const auto limit=now()+3000000;
+        while(!condition()){
+            auto turn=domain.advance(approval,present);
+            if(turn==SdkAsyncPreviewTurn::retired||turn==SdkAsyncPreviewTurn::owner_terminal||now()>=limit)std::abort();
+        }
+    };
+    until([&]{return preview.port()!=0;});
+    int peer=connect_peer(preview.port());
+    until([&]{return preview.state()==AsyncPreviewState::reading&&preview.pending();});
+    check(preview.pending()&&root.owner_available(),"pending real peer read");
+    local=false;
+    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+          preview.pending()&&preview.port()==0&&root.owner_available(),"web-only revoke leaves root live");
+    const auto retired_reads=local_reads;
+    check(signal_owner_display(owner)&&domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+          published==2&&preview.pending()&&preview.completed()==0,
+          "actual local display survives web retirement, priority preserves pending diagnostic");
+    check(signal_owner_stop(owner)&&signal_owner_display(owner)&&
+          domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+          published==2&&root.inhibited()&&root.owner_available()&&preview.pending(),
+          "STOP remains first after web retirement; coalesced display discarded");
+    // The retired lane still provides finite cleanup wake while the
+    // worker owns descriptors. No new preview command or authority.
+    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+          preview.port()==0&&preview.completed()==0,"retired lane finite cleanup opportunity");
+    const auto limit=now()+3000000;
+    while(worker.state()!=SdkWebWorkerState::released){
+        if(now()>=limit)std::abort();
+        (void)domain.turn(false,present);vTaskDelay(1);
+    }
+    (void)domain.turn(false,present);
+    check(preview.cleanup()==WebWorkerStop::released&&!preview.pending()&&eof(peer)&&
+          preview.completed()==0,"exact stale result drained; peer release witnessed");
+    (void)close(peer);
+    // Once resource disposition is settled, a fresh trusted notification
+    // still belongs to the root; a dead preview cannot re-arm.
+    const auto delayed_display=[](void* opaque){
+        vTaskDelay(1);
+        if(!signal_owner_display(static_cast<TaskHandle_t>(opaque)))std::abort();
+        vTaskDelete(nullptr);
+    };
+    if(xTaskCreate(delayed_display,"thm-q-display",4096,owner,tskIDLE_PRIORITY,nullptr)!=pdPASS)std::abort();
+    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+          published==3&&local_reads==retired_reads&&!domain.arm(true,now()+3000000),
+          "settled root waits for actual trusted display notification, no web gate or rearm");
+    check(signal_owner_input_loss(owner)&&domain.advance(approval,present)==SdkAsyncPreviewTurn::owner_terminal&&
+          !root.owner_available()&&root.inhibited()&&preview.completed()==0,
+          "input loss terminal for root, separate from prior web retirement");
+    check(domain.turn(true,present)==SdkAsyncPreviewTurn::owner_terminal&&published==3,
+          "terminal owner never resumes or publishes");
+    std::puts("THERMION_SDK_ASYNC_RETIREMENT_WITNESS priority=1 root_live=1 display=1 stop=1 cleanup=1 input_loss=1 terminal=1");
+    return n;
+}
+
 }

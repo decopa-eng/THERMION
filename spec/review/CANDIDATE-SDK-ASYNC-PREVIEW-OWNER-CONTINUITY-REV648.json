@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 648,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "9b5b2d994b9a1db5fb74d004b24789fa85dc8097",
+  "input_content_tree": "9163b468545ce88fdd5a066dac7c379dd7e226ca",
+  "branch": "integration/rev648",
+  "previous_verified": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-FINITE-WAKE-REV647-VERIFIED.json",
+  "previous_verified_commit": "d1ded1b35d642b2b235b6e115cd4f15ea81362bc",
+  "owner_instruction": "2026-12-31 owner three-consecutive-verified-revision checkpoint at Rev648. No dependency on other agents.",
+  "defect": "After web-only retirement, bridge turns bypass all root notification dispatch. Trusted local STOP, display and input-loss can be stranded even though root is still live.",
+  "design": "Separate web retired and owner terminal dispositions. Continue trusted root event dispatch with priority before stale result drain, finite wake while worker still owns cleanup, one terminal diagnostic observation then ordinary root wait; no live web gate, listener reopen or credit. Actual SDK Linux real pending peer revoke then display, coalesced STOP, worker EOF and delayed local display, terminal input loss; 11 explicit assertions.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "tests_planned": [
+    "Exact relevant native, SDK Linux and selected/fixture/retained C3 links; record actual checks and all workflow identity markers.",
+    "SDK retirement continuity 11/11, existing wake 6/6, native 5262 each; no repeated unrelated local native execution (SDK-only source change)."
+  ],
+  "limitations": [
+    "No external peer, selected worker registration or activation, target execution, runtime heap/CPU/high-water or hard scheduling bound, physical/field/product or release admission. Retained ELF is not a qualification BIN or deliverable."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev648 source/native/SDK/retained C3 evidence, promote record and stop at three-verified-revision owner checkpoint.",
+  "expected_native_checks": 5262,
+  "expected_isolated_units": 87,
+  "prior_main_ci": {
+    "main_confirmation": "9b5b2d994b9a1db5fb74d004b24789fa85dc8097",
+    "source": "d1ded1b35d642b2b235b6e115cd4f15ea81362bc",
+    "record_ci": [
+      {
+        "run_id": 52847097835,
+        "job_id": 163595123662,
+        "name": "docs-consistency",
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "run_id": 52847097838,
+        "job_id": 163595123802,
+        "name": "review-preparation",
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "run_id": 52847097791,
+        "job_id": 163595124094,
+        "name": "neutral-specification",
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "run_id": 52847097849,
+        "job_id": 163595123922,
+        "name": "plan-consistency",
+        "conclusion": "success",
+        "exact_checkout": true
+      }
+    ],
+    "main_run_snapshot": [
+      {
+        "id": 52847248150,
+        "name": "Independent review preparation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52847248136,
+        "name": "Documentation consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52847248064,
+        "name": "Neutral specification consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52847248611,
+        "name": "Development workflow consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52847248112,
+        "name": "Software actual SDK TLS runtime",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52847248086,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52847097835,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52847097838,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52847097791,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52847097849,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "source_note": "Exact source and record verified before non-force promotion; main-triggered jobs recorded as pending/observed, not assumed success."
+  },
+  "local_focused": {
+    "python_syntax": "PASS",
+    "documentation_guard": "PASS",
+    "source_review": "Checked priority and closure paths, settled root wait, terminal diagnostic single observation, no rearm; SDK runtime required for actual behavior."
+  }
+}
