@@ -253,6 +253,15 @@ bool LinuxWebPreview::retire_if_due() noexcept {
     else transport_->cancel(scope_);
     return true;
 }
+candidate::NetworkTick LinuxWebPreview::limit_wake(candidate::NetworkTick upper) const noexcept {
+    // An overflowing deadline is beyond every representable finite wake;
+    // the caller already supplied a representable polling bound.
+    const auto life=platform_deadline(start_,budget_.lifetime);
+    const auto idle=platform_deadline(progress_,budget_.idle);
+    if(life&&*life<upper)upper=*life;
+    if(idle&&*idle<upper)upper=*idle;
+    return upper;
+}
 void LinuxWebPreview::cancel(WebTransferScope scope) noexcept {
     if(scope!=scope_)return;
     if(intake_)retire(WebLifecycleEnd::cancelled);
@@ -327,7 +336,20 @@ LinuxPreviewServiceObservation LinuxPreviewService::advance() noexcept {
     return {Step::accepted,scope_};
 }
 LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::advance() noexcept {
-    const auto turn=port_.dispatch?port_.dispatch(port_.context):LinuxPreviewOwnerTurn::retired;
+    return handle(port_.dispatch?port_.dispatch(port_.context):LinuxPreviewOwnerTurn::retired);
+}
+LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::wait_advance(candidate::NetworkTick poll) noexcept {
+    if(!service_.open())return advance();
+    const auto wake=platform_deadline(platform_monotonic_tick(),poll);
+    if(!wake||!port_.wait_until){
+        // Still dispatch trusted STOP/terminal work; never progress web with
+        // an invalid waiting policy or without a bounded wait adapter.
+        const auto turn=port_.dispatch?port_.dispatch(port_.context):LinuxPreviewOwnerTurn::retired;
+        return {turn,service_.retire(true)};
+    }
+    return handle(port_.wait_until(port_.context,service_.limit_wake(*wake)));
+}
+LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::handle(LinuxPreviewOwnerTurn turn) noexcept {
     switch(turn){
     case LinuxPreviewOwnerTurn::idle:return {turn,service_.advance()};
     case LinuxPreviewOwnerTurn::priority:return {turn,service_.priority_guard()};

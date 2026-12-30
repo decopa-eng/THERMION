@@ -70,6 +70,26 @@ public:
         result=loop_.dispatch_notifications(take(timeout));
         return result;
     }
+    // A trusted co-owned local lane supplies an absolute monotonic wake.
+    // The existing unbounded/target path remains unchanged. No producer
+    // bit is synthesized: an actual queued notification still wins.
+    [[nodiscard]] NetworkOwnerEventResult advance_until(candidate::NetworkTick upper) noexcept {
+        auto result=try_advance();
+        if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
+        const auto now=platform_monotonic_tick();
+        if(!loop_.observe_wait_clock(now)||!now){
+            result.network=loop_.wait_clock_failed();
+            return result;
+        }
+        if(result.network.wake&&*result.network.wake<upper)upper=*result.network.wake;
+        static_assert(sizeof(TickType_t)<=sizeof(std::uint64_t));
+        constexpr auto cap=owner_finite_tick_cap(static_cast<std::uint64_t>(portMAX_DELAY));
+        static_assert(cap>0&&configTICK_RATE_HZ>0);
+        const auto timeout=static_cast<TickType_t>(owner_wait_ticks(*now,upper,
+            static_cast<std::uint32_t>(configTICK_RATE_HZ),cap));
+        result=loop_.dispatch_notifications(take(timeout));
+        return result;
+    }
 };
 }
 #endif

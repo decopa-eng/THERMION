@@ -224,21 +224,26 @@ extern "C" void app_main(){
                 SelectedRuntimeRoot& root;
                 SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop;
                 TaskHandle_t task;
+                LinuxPreviewOwnerTurn handle(NetworkOwnerEventResult const& event) noexcept {
+                    const auto disposition=selected_runtime_handle_event(root,event,
+                        [&](char const* report) noexcept {return selected_runtime_publish(root,report);});
+                    if(disposition!=SelectedOwnerDisposition::keep_running)return LinuxPreviewOwnerTurn::retired;
+                    if(event.stop)return LinuxPreviewOwnerTurn::stop;
+                    if(!event.display&&event.network.state==NetworkLoopState::waiting)
+                        return LinuxPreviewOwnerTurn::idle;
+                    return LinuxPreviewOwnerTurn::priority;
+                }
             } context{selected,owner_loop,task};
             const LinuxPreviewOwnerPort port{&context,[](void* opaque) noexcept {
                 auto& state=*static_cast<Context*>(opaque);
-                const auto event=state.loop.try_advance();
-                const auto disposition=selected_runtime_handle_event(state.root,event,
-                    [&](char const* report) noexcept {return selected_runtime_publish(state.root,report);});
-                if(disposition!=SelectedOwnerDisposition::keep_running)return LinuxPreviewOwnerTurn::retired;
-                if(event.stop)return LinuxPreviewOwnerTurn::stop;
-                if(!event.display&&event.network.state==NetworkLoopState::waiting)
-                    return LinuxPreviewOwnerTurn::idle;
-                return LinuxPreviewOwnerTurn::priority;
+                return state.handle(state.loop.try_advance());
             },[](void* opaque) noexcept {
                 auto& state=*static_cast<Context*>(opaque);
                 return state.root.thermal_denial_observed()&&
                     state.root.local_web_preview(true,thm::WebMethod::head,false,{}).status()==200;
+            },[](void* opaque,NetworkTick wake) noexcept {
+                auto& state=*static_cast<Context*>(opaque);
+                return state.handle(state.loop.advance_until(wake));
             }};
             const LinuxPreviewOwnerSignalPort signals{&context,[](void* opaque,LinuxPreviewOwnerSignal signal) noexcept {
                 auto& state=*static_cast<Context*>(opaque);
@@ -258,11 +263,11 @@ extern "C" void app_main(){
         checks+=owner_case(owner_stop_root,LinuxPreviewOwnerSignal::stop,true);
         checks+=owner_case(owner_loss_root,LinuxPreviewOwnerSignal::input_loss,false);
         checks+=owner_case(owner_invalid_root,LinuxPreviewOwnerSignal::invalid,false);
-        if(checks!=59){
-            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/59 FAIL\n",checks);
+        if(checks!=62){
+            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/62 FAIL\n",checks);
             fail("selected loopback web owner integration");
         }
-        std::puts("THERMION_SDK_WEB_LOOPBACK 59/59 PASS");
+        std::puts("THERMION_SDK_WEB_LOOPBACK 62/62 PASS");
         std::fflush(stdout);std::exit(0);
     }
     // No CA, socket, NVS or radio initialization for this profile test.

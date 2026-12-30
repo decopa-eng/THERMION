@@ -983,12 +983,88 @@ unsigned linux_web_preview_owner_checks(SelectedRuntimeRoot& root,LinuxPreviewOw
             return refused(passed,__LINE__);
         ++passed;
     }
+    // The finite local wake is merged by the trusted SDK wait adapter,
+    // not posted as a synthetic work/STOP notification. Observe the exact
+    // requested bound and retain the original accepted epoch on every turn.
+    if(normal)for(bool lifetime:{true,false}){
+        struct WaitGate {
+            LinuxPreviewOwnerPort upstream;
+            candidate::NetworkTick requested{};
+            unsigned waits{};
+        } gate{port};
+        const LinuxPreviewOwnerPort bounded{&gate,[](void* opaque) noexcept {
+            auto& g=*static_cast<WaitGate*>(opaque);
+            return g.upstream.dispatch(g.upstream.context);
+        },[](void* opaque) noexcept {
+            auto& g=*static_cast<WaitGate*>(opaque);
+            return g.upstream.admit(g.upstream.context);
+        },[](void* opaque,candidate::NetworkTick wake) noexcept {
+            auto& g=*static_cast<WaitGate*>(opaque);
+            g.requested=wake;++g.waits;
+            return g.upstream.wait_until(g.upstream.context,wake);
+        }};
+        if(!port.wait_until)return refused(passed,__LINE__);
+        LinuxPreviewScopeAuthority scopes;
+        constexpr candidate::NetworkTick short_budget=200000,poll=20000;
+        LinuxPreviewOwnerRuntime guarded(scopes,lifetime?
+            WebTransferBudget{short_budget,1000000}:WebTransferBudget{1000000,short_budget},bounded);
+        LocalPeer peer;WebTransferScope scope{};
+        if(!guarded.open()||!connect_peer(peer.fd,guarded.port()))return refused(passed,__LINE__);
+        std::optional<candidate::NetworkTick> accepted_before{},accepted_after{};
+        for(unsigned n=0;n<16;++n){
+            accepted_before=platform_monotonic_tick();
+            const auto o=guarded.wait_advance(poll);
+            accepted_after=platform_monotonic_tick();
+            if(!accepted_before||!accepted_after||gate.requested<*accepted_before||
+               gate.requested-*accepted_before<poll||gate.requested>*accepted_after+poll)
+                return refused(passed,__LINE__);
+            if(o.owner==Turn::idle&&o.web.step==Step::accepted){scope=o.web.scope;break;}
+            if(o.web.step!=Step::waiting)return refused(passed,__LINE__);
+        }
+        if(!scope.connection||!guarded.active()||scopes.high_water()!=1||!gate.waits||!no_bytes(peer.fd))
+            return refused(passed,__LINE__);
+        // A pending trusted notification must win even with a finite wake.
+        if(!signal.post(signal.context,LinuxPreviewOwnerSignal::work))return refused(passed,__LINE__);
+        const auto priority=guarded.wait_advance(1000000);
+        const auto deadline=gate.requested;
+        if(priority.owner!=Turn::priority||priority.web.step!=Step::waiting||!guarded.active()||
+           deadline<*accepted_before+short_budget||deadline>*accepted_after+short_budget||
+           !no_bytes(peer.fd))return refused(passed,__LINE__);
+        LinuxPreviewOwnerObservation expired{};
+        for(unsigned n=0;n<16;++n){
+            expired=guarded.wait_advance(1000000);
+            if(gate.requested!=deadline)return refused(passed,__LINE__);
+            if(expired.web.step==Step::finished)break;
+            if(expired.web.step!=Step::waiting)return refused(passed,__LINE__);
+        }
+        const auto after=platform_monotonic_tick();
+        const auto& wire=read_wire(peer.fd);
+        if(!after||*after<deadline||expired.web.step!=Step::finished||expired.web.scope!=scope||
+           expired.web.end!=WebLifecycleEnd::faulted||expired.web.cleanup!=WebCleanup::released||
+           expired.web.acknowledged||guarded.active()||!guarded.open()||scopes.high_water()!=1||
+           !wire.eof||wire.size)return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_WAIT_BOUND lifetime=%u finite=1 exact=1 priority=1 released=1 bytes=0\n",
+            lifetime?1U:0U);
+        ++passed;
+    }
+    if(normal){
+        LinuxPreviewScopeAuthority scopes;
+        LinuxPreviewOwnerRuntime guarded(scopes,{1000000,500000},port);
+        if(!guarded.open()||!signal.post(signal.context,LinuxPreviewOwnerSignal::work))
+            return refused(passed,__LINE__);
+        const auto invalid=guarded.wait_advance(0);
+        if(invalid.owner!=Turn::priority||invalid.web.step!=Step::faulted||
+           guarded.open()||guarded.active()||scopes.high_water()||
+           guarded.listener_cleanup()!=WebCleanup::released)return refused(passed,__LINE__);
+        std::fprintf(stderr,"THERMION_SDK_WEB_WAIT_INVALID retired=1 no_accept=1\n");
+        ++passed;
+    }
     {
         LocalPeer peer;WebTransferScope scope{};
         if(!connect_peer(peer.fd,runtime.port())||!accept(scope)||
            !signal.post(signal.context,terminal))return refused(passed,__LINE__);
         // Terminal input must be acted on before the pending web turn.
-        const auto stop=runtime.advance();
+        const auto stop=runtime.wait_advance(1000000);
         const bool ordinary_stop=terminal==LinuxPreviewOwnerSignal::stop;
         const auto& wire=read_wire(peer.fd);
         if(stop.owner!=(ordinary_stop?Turn::stop:Turn::retired)||stop.web.step!=Step::stopped||

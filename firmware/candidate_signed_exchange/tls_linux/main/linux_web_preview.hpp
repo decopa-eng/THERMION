@@ -104,6 +104,7 @@ class LinuxWebPreview final {
     // Clock-only check after trusted owner admission; may close but cannot
     // receive, send, accept or renew the original progress epoch.
     [[nodiscard]] bool retire_if_due() noexcept;
+    [[nodiscard]] candidate::NetworkTick limit_wake(candidate::NetworkTick) const noexcept;
     static bool valid_now(void*,WebTransferScope) noexcept;
     static WebRawWrite send(void*,WebTransferScope,std::span<std::byte const>) noexcept;
     static WebProviderRelease close(void*,WebTransferScope,WebClose) noexcept;
@@ -160,6 +161,9 @@ class LinuxPreviewService final {
     [[nodiscard]] LinuxPreviewServiceObservation finish_active() noexcept;
     [[nodiscard]] LinuxPreviewServiceObservation finish_checked_active() noexcept;
     [[nodiscard]] LinuxPreviewServiceObservation priority_guard() noexcept;
+    [[nodiscard]] candidate::NetworkTick limit_wake(candidate::NetworkTick upper) const noexcept {
+        return active_?active_->limit_wake(upper):upper;
+    }
     LinuxPreviewServiceObservation retire(bool fault) noexcept;
 public:
     LinuxPreviewService(LinuxPreviewScopeAuthority&,WebTransferBudget,LinuxPreviewAdmission) noexcept;
@@ -180,12 +184,14 @@ public:
 };
 // The trusted serialized selected-owner dispatcher runs before any web
 // progress. Local priority work allows only web admission/time/cleanup, STOP or retirement
-// permanently retires the web service. No wait/task/remote command source.
+// permanently retires the web service. The optional trusted wait adapter
+// merges a finite local wake with the owner notification wait. No new task.
 enum class LinuxPreviewOwnerTurn : std::uint8_t { idle, priority, stop, retired };
 struct LinuxPreviewOwnerPort {
     void* context{};
     LinuxPreviewOwnerTurn (*dispatch)(void*) noexcept{};
     bool (*admit)(void*) noexcept{};
+    LinuxPreviewOwnerTurn (*wait_until)(void*,candidate::NetworkTick) noexcept{};
 };
 struct LinuxPreviewOwnerObservation {
     LinuxPreviewOwnerTurn owner{LinuxPreviewOwnerTurn::retired};
@@ -194,6 +200,7 @@ struct LinuxPreviewOwnerObservation {
 class LinuxPreviewOwnerRuntime final {
     const LinuxPreviewOwnerPort port_;
     LinuxPreviewService service_;
+    [[nodiscard]] LinuxPreviewOwnerObservation handle(LinuxPreviewOwnerTurn) noexcept;
 public:
     LinuxPreviewOwnerRuntime(LinuxPreviewScopeAuthority& authority,WebTransferBudget budget,
         LinuxPreviewOwnerPort port) noexcept:
@@ -207,5 +214,9 @@ public:
     [[nodiscard]] std::uint16_t port() const noexcept{return service_.port();}
     [[nodiscard]] WebCleanup listener_cleanup() const noexcept{return service_.listener_cleanup();}
     [[nodiscard]] LinuxPreviewOwnerObservation advance() noexcept;
+    // Caller supplies a finite polling cadence in monotonic microseconds.
+    // The earlier active deadline cannot be replaced by the polling wake.
+    // No network readiness notification or hard latency is assumed.
+    [[nodiscard]] LinuxPreviewOwnerObservation wait_advance(candidate::NetworkTick poll) noexcept;
 };
 }
