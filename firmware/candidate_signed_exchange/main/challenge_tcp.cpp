@@ -234,6 +234,14 @@ ChallengeTcpResult LocalClientExchange::step(std::optional<NetworkTick> now) noe
     if(result.progress!=ChallengeTcpProgress::pending)phase_=Phase::terminal;
     return result;
 }
+bool LocalClientExchange::completion_current(std::optional<NetworkTick> now) const noexcept {
+    if(tcp_.clock_mode_!=ChallengeClock::platform)return true;
+    // A final server authority read occurs after the client owner has
+    // returned. Preserve this endpoint's own original client cutoff too.
+    const auto fresh=platform_monotonic_tick();
+    return now&&tcp_.last_&&platform_within_deadline(fresh,*now,deadline_)&&
+        *fresh>=*tcp_.last_;
+}
 void LocalClientExchange::cancel(std::optional<NetworkTick> now) noexcept {
     if(busy_||phase_==Phase::terminal)return;
     Busy busy(busy_);

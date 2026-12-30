@@ -3061,6 +3061,76 @@ void peer_provision_tests(){
               addressed_identity(wifi.current(after),after)==id,
               "late service completion retires endpoints without revoking grant or shared network");
     }
+    // The raw issued composition exposes separate platform budgets. A live
+    // server revalidation after the client transport finalized must fit BOTH.
+    for(bool final_reply:{false,true})for(bool client_first:{false,true})for(bool late:{false,true}){
+        const auto now=platform_monotonic_tick();
+        const auto short_deadline=platform_deadline(now,1000000),long_deadline=platform_deadline(now,5000000);
+        if(!now||!short_deadline||!long_deadline)std::abort();
+        const auto server_deadline=client_first?*long_deadline:*short_deadline;
+        const auto client_deadline=client_first?*short_deadline:*long_deadline;
+        auto grant=record;grant.credential.expiry=*long_deadline;
+        PeerProvisionOwner issuer(root,scope);NetworkStatusOwner wifi(5000000);
+        thm::MockModes modes(7);ApiModeStatusOwner status(modes,5000000);
+        struct Gate{NetworkStatusOwner& wifi;ApiModeStatusOwner& status;NetworkTick cutoff;
+            unsigned reads{},status_reads{};bool armed{},late{},valid{},expired{};};
+        Gate gate{wifi,status,*short_deadline,0,0,false,late,false,false};
+        NetworkStatusPort network{&gate,[](void* p,std::optional<NetworkTick> tick) noexcept{
+            auto& g=*static_cast<Gate*>(p);++g.reads;
+            const bool armed=std::exchange(g.armed,false);
+            if(armed&&g.late){
+                const auto before=platform_monotonic_tick();
+                if(before&&*before<g.cutoff)
+                    std::this_thread::sleep_for(std::chrono::microseconds(g.cutoff-*before+10000));
+            }
+            const auto receipt=g.wifi.current(tick);
+            if(armed){
+                const auto after=platform_monotonic_tick();
+                g.valid=addressed_identity(receipt,tick)==NetworkIdentity{1,1};g.expired=after&&*after>=g.cutoff;
+            }
+            return receipt;
+        }};
+        ApiStatusPort status_port{&gate,[](void* p,std::optional<NetworkTick> tick) noexcept{
+            auto& g=*static_cast<Gate*>(p);++g.status_reads;return g.status.port().current(tick);
+        }};
+        thm::ModeEvidence ev{*now,7,true,true};(void)modes.observe(ev);
+        if(!issuer.install(grant,sign_record(scope,grant),0,now,true)||
+           !wifi.submit({id,1,*now,LinkPhase::addressed},now)||!status.capture(ev))std::abort();
+        PlatformEntropy entropy;
+        ChallengeClient client(issuer,seed,entropy.port());
+        ChallengeListener listener(network,issuer,status_port,modes,5000000,server_seed,ChallengeClock::platform);
+        if(!listener.open(*long_deadline,platform_monotonic_tick()))std::abort();
+        auto issued=issuer.issue_bound_request(ApiOperation::status,0,server_deadline,platform_monotonic_tick(),true);
+        LocalIssuedExchange exchange(client,listener,ChallengeClock::platform);
+        if(!issued||!exchange.begin(*issued,server_deadline,platform_monotonic_tick(),
+                                    client_deadline,platform_monotonic_tick()))std::abort();
+        const auto step=[&](){const auto tick=platform_monotonic_tick();return exchange.step(tick,tick);};
+        for(unsigned i=0;i<200&&!gate.status_reads;++i){
+            if(step().progress!=ChallengeTcpProgress::pending)std::abort();
+            if(!gate.status_reads)usleep(1000);
+        }
+        if(!gate.status_reads||(final_reply&&step().progress!=ChallengeTcpProgress::pending))std::abort();
+        gate.armed=true;const auto reads=gate.reads;
+        const auto result=step();
+        check(!gate.armed&&gate.valid&&gate.expired==late&&gate.reads==reads+1,
+              "actual final server receipt consumed the selected original endpoint budget");
+        check(result.progress==(late?ChallengeTcpProgress::refused:final_reply?
+              ChallengeTcpProgress::verified:ChallengeTcpProgress::pending)&&
+              result.claim.has_value()==(!late&&final_reply),"raw paired completion obeys both original platform deadlines");
+        const auto terminal=!late&&!final_reply?step():result;
+        check(terminal.progress==(late?ChallengeTcpProgress::refused:ChallengeTcpProgress::verified)&&
+              terminal.claim.has_value()==!late,"timely pending advances once to verified; late path remains terminal");
+        const auto after=platform_monotonic_tick();
+        check((listener.port()!=0)==!late&&!exchange.step(after,after).claim,
+              "late pair retires listener; no second completion");
+        check(issuer.current()==grant&&addressed_identity(wifi.current(after),after)==id&&
+              !listener.reserve_issued(*issued,server_deadline,after),
+              "late paired completion retains grant and network; no token replay");
+        check(!modes.view().stop_asserted(),"read-only STATUS has no mode side effect");
+        std::printf("THERMION_SIGNED_PAIR_COMPLETION_CUTOFF final=%d client_first=%d late=%d valid=%d expired=%d refused=%d claim=%d listener=%d terminal=%d\n",
+                    final_reply,client_first,late,gate.valid,gate.expired,result.progress==ChallengeTcpProgress::refused,result.claim.has_value(),listener.port()!=0,terminal.progress==ChallengeTcpProgress::verified);
+        listener.stop();
+    }
     {
         // A trusted issuance fixes intent, not just the operation number.
         // Sign deliberately different but structurally valid requests using

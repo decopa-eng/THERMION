@@ -62,6 +62,7 @@ public:
 // outlives the owner and is exclusively driven by it while active. No
 // request reservation before connection confirmation; no automatic retry.
 class LocalClientExchange final {
+    friend class LocalIssuedExchange;
     enum class Phase : std::uint8_t { idle, connecting, exchanging, terminal };
     LoopbackConnector connector_;
     ChallengeTcp tcp_;
@@ -69,6 +70,7 @@ class LocalClientExchange final {
     candidate::NetworkTick deadline_{};
     Phase phase_{Phase::idle};
     bool busy_{};
+    [[nodiscard]] bool completion_current(std::optional<candidate::NetworkTick>) const noexcept;
 public:
     explicit LocalClientExchange(ChallengeClient& client,ChallengeClock clock=ChallengeClock::supplied) noexcept:
         tcp_(client,clock){}

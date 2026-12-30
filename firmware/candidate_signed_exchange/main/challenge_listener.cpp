@@ -224,6 +224,7 @@ bool ChallengeListener::sent_current(std::uint64_t operation,NetworkTick deadlin
     Busy busy(busy_);
     if(!opened_||!now||*now>=deadline||active_||reserved_||watermark_!=operation||
        !live(now)||!bound_||!provision_)return false;
+    if(!admission_current(now,deadline))return false;
     // The last live provider callback may have driven a different peer.
     // Check both shared watermarks AFTER it, without another callback.
     return provision_->accepted_operation_current(*bound_,operation)&&
@@ -271,7 +272,8 @@ ChallengeTcpResult LocalIssuedExchange::step(std::optional<NetworkTick> server_n
     if(phase_==Phase::awaiting_reply){
         if((result.progress!=ChallengeTcpProgress::pending&&
             (result.progress!=ChallengeTcpProgress::verified||!result.claim))||
-           !listener_.sent_current(operation_,server_deadline_,server_now)){
+           !listener_.sent_current(operation_,server_deadline_,server_now)||
+           !client_.completion_current(client_now)){
             fail(client_now);return {};
         }
         if(result.progress==ChallengeTcpProgress::verified){
