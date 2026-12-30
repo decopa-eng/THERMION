@@ -125,6 +125,17 @@ public:
     [[nodiscard]] bool pending() const noexcept {return pending_.has_value();}
     [[nodiscard]] WebWorkerStop cleanup() const noexcept {return port_.stop_state();}
     void stop() noexcept {stop_now();}
+    // Boot-only admission before the SDK task has entered. This checks
+    // the original preview epoch without treating a dormant port as live.
+    // It cannot extend listener lifetime or submit a command.
+    [[nodiscard]] bool prepare_launch(std::optional<std::uint64_t> now,
+                                      std::uint64_t launch_cutoff,WebAdmission admission) noexcept {
+        if(state_!=AsyncPreviewState::opening||pending_||!now||*now<last_||
+           *now>=launch_cutoff||launch_cutoff>listener_cutoff_||admission!=WebAdmission::admitted){
+            stop_now();return false;
+        }
+        last_=*now;return true;
+    }
     // Priority owner turns may inspect expiry and revocation without
     // advancing the command slot or issuing network work.
     [[nodiscard]] bool observe_boundary(std::optional<std::uint64_t> now,

@@ -15,13 +15,36 @@ enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired };
 template<class Root> class SdkAsyncPreviewOwner final {
     Root& root_;
     SdkNetworkOwnerLoop<Root>& loop_;
+    SdkWebWorkerTask& worker_;
     AsyncWebPreview<SdkWebWorkerTask>& preview_;
-    bool retired_{};
+    std::uint64_t launch_cutoff_{};
+    bool armed_{},ready_{},retired_{};
+    [[nodiscard]] bool allowed(bool local) const noexcept {
+        return local&&root_.thermal_denial_observed()&&
+            root_.local_web_preview(true,WebMethod::head,false,{}).status()==200;
+    }
+    [[nodiscard]] SdkAsyncPreviewTurn retire() noexcept {
+        retired_=true;preview_.stop();return SdkAsyncPreviewTurn::retired;
+    }
 public:
     SdkAsyncPreviewOwner(Root& root,SdkNetworkOwnerLoop<Root>& loop,
-        AsyncWebPreview<SdkWebWorkerTask>& preview) noexcept:root_(root),loop_(loop),preview_(preview){}
+        SdkWebWorkerTask& worker,AsyncWebPreview<SdkWebWorkerTask>& preview) noexcept:
+        root_(root),loop_(loop),worker_(worker),preview_(preview){}
     SdkAsyncPreviewOwner(SdkAsyncPreviewOwner const&)=delete;
     SdkAsyncPreviewOwner& operator=(SdkAsyncPreviewOwner const&)=delete;
+    // One-shot local boot/qualification startup only: task creation is
+    // not an owner-turn latency bound. No descriptor is opened here.
+    // The later turn path observes readiness without waiting or submitting
+    // while launching. The worker and preview must denote the same domain.
+    [[nodiscard]] bool arm(bool local_approval,std::uint64_t cutoff) noexcept {
+        if(armed_||retired_)return false;
+        const auto admission=allowed(local_approval)?WebAdmission::admitted:WebAdmission::denied;
+        if(!preview_.prepare_launch(platform_monotonic_tick(),cutoff,admission)||
+           !worker_.start(true,cutoff)){
+            (void)retire();return false;
+        }
+        launch_cutoff_=cutoff;armed_=true;return true;
+    }
     template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local_approval,Present&& present) noexcept {
         if(retired_){
             // Only drain an exact stale disposition, never restart.
@@ -30,18 +53,25 @@ public:
         }
         auto event=loop_.try_advance();
         auto result=selected_runtime_handle_event(root_,event,std::forward<Present>(present));
-        if(result!=SelectedOwnerDisposition::keep_running||event.stop){
-            retired_=true;preview_.stop();return SdkAsyncPreviewTurn::retired;
+        if(result!=SelectedOwnerDisposition::keep_running||event.stop||!armed_)return retire();
+        const auto admission=allowed(local_approval)?WebAdmission::admitted:WebAdmission::denied;
+        const auto now=platform_monotonic_tick();
+        const bool priority=event.display||event.network.state!=NetworkLoopState::waiting;
+        if(!ready_){
+            if(!now||*now>=launch_cutoff_||!preview_.observe_boundary(now,admission))return retire();
+            const auto state=worker_.state();
+            if(state==SdkWebWorkerState::launching)
+                return priority?SdkAsyncPreviewTurn::priority:SdkAsyncPreviewTurn::idle;
+            if(state!=SdkWebWorkerState::running)return retire();
+            ready_=true;
         }
-        const bool allowed=local_approval&&root_.thermal_denial_observed()&&
-            root_.local_web_preview(true,WebMethod::head,false,{}).status()==200;
-        const auto admission=allowed?WebAdmission::admitted:WebAdmission::denied;
-        if(event.display||event.network.state!=NetworkLoopState::waiting){
+        if(priority){
             // Checking expiry/revocation is not consuming a completion.
-            (void)preview_.observe_boundary(platform_monotonic_tick(),admission);
+            if(!preview_.observe_boundary(now,admission))return retire();
             return SdkAsyncPreviewTurn::priority;
         }
-        preview_.turn(platform_monotonic_tick(),admission);
+        preview_.turn(now,admission);
+        if(preview_.state()==AsyncPreviewState::stopped)return retire();
         return SdkAsyncPreviewTurn::idle;
     }
 };

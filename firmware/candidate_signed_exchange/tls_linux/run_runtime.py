@@ -162,6 +162,14 @@ def main():
         if launch.returncode or f"THERMION_SDK_WEB_LAUNCH_CASE {launch_mode} 4/4" not in launch.stdout.splitlines():
             raise RuntimeError("actual worker launch gate failed: "+launch_mode)
     print("THERMION_SDK_WEB_LAUNCH_GATES 16/16")
+    for startup_mode in ("async_startup_denied","async_startup_revoke"):
+        startup=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE=startup_mode),
+                               timeout=8,capture_output=True,text=True)
+        print(startup.stdout,end="")
+        print(startup.stderr,end="",file=sys.stderr)
+        if startup.returncode or f"THERMION_SDK_ASYNC_STARTUP_CASE {startup_mode} 5/5" not in startup.stdout.splitlines():
+            raise RuntimeError("actual async owner startup gate failed: "+startup_mode)
+    print("THERMION_SDK_ASYNC_STARTUP_GATES 10/10")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)
     print(async_preview.stdout,end="")

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original repository source-exposed development, existing pinned public SDK contract; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 645,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "9e914ecdf69d4e7b22e6d0f1c92f217ca3f71f76",
+  "input_content_tree": "b16705397c6c57416556acef72d1466a7db23d50",
+  "branch": "integration/rev645",
+  "previous_verified": "spec/review/CANDIDATE-SDK-WEB-WORKER-LAUNCH-GATES-REV644-VERIFIED.json",
+  "previous_verified_commit": "662aa89bbbb509da3f28a80265f70821cf8d3f63",
+  "owner_instruction": "Owner explicitly assigned uninterrupted Rev643 through Rev645 after verified Rev642; stop only at Rev645.",
+  "defect": "Rev644 worker startup checks are not connected to shared SDK owner startup and C3 specialization is not compiled in target profile.",
+  "design": "Reusable SDK bridge arms the one-shot worker only at approved local boot qualification with original preview/listener and launch cutoff, rechecks root/clock/priority and observes readiness without wait or command while launching. Refusal or revocation retires before any listener command. Actual SDK Linux two independent startup denial/revocation cases. Instantiate actual C3 owner specialization and wire/transfer objects in selected compile profile, record exact preview/bridge layouts and compiler frames, prove no retained worker/bridge/probe symbols or activation in selected ELF.",
+  "changes": [
+    ".github/workflows/software-signed-exchange.yml",
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/main/CMakeLists.txt",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp",
+    "firmware/candidate_signed_exchange/main/web_async_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "tests_planned": [
+    "Existing native 5258 each; actual SDK TLS 9/9, web 80/80, TCP worker 22/22, task 12/12, async preview 17/17, owner STOP 8/8, launch gates 16/16; two new root startup gates 5/5 each (10/10).",
+    "ESP32-C3 isolated/selected 87/93 source units; static reservation and self-scan API object audit, actual target-specific preview/bridge object size and compiler frames, selected symbol exclusion and section/partition comparison."
+  ],
+  "limitations": [
+    "Actual SDK Linux root and task startup, not target task execution. C3 specialization compiled only, link discards probe; no claimed target stack high-water, heap or latency, selected worker scheduling, external network, physical/product/release admission."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: finish Rev645 exact SDK Linux and target compile-only bridge qualification, controlled main and final CI, stop at explicit owner limit.",
+  "expected_native_checks": 5258,
+  "expected_sdk_worker_task_checks": 12,
+  "expected_isolated_units": 87,
+  "prior_main_ci": {
+    "head": "9e914ecdf69d4e7b22e6d0f1c92f217ca3f71f76",
+    "revision": 644,
+    "record_ci": {
+      "runs": [
+        52839412753,
+        52839412859,
+        52839412764,
+        52839412804
+      ],
+      "jobs": [
+        {
+          "id": 163568951683,
+          "run_id": 52839412753,
+          "name": "docs-consistency",
+          "exact_checkout": true,
+          "conclusion": "success"
+        },
+        {
+          "id": 163568952498,
+          "run_id": 52839412859,
+          "name": "review-preparation",
+          "exact_checkout": true,
+          "conclusion": "success"
+        },
+        {
+          "id": 163568951617,
+          "run_id": 52839412764,
+          "name": "neutral-specification",
+          "exact_checkout": true,
+          "conclusion": "success"
+        },
+        {
+          "id": 163568952417,
+          "run_id": 52839412804,
+          "name": "plan-consistency",
+          "exact_checkout": true,
+          "conclusion": "success"
+        }
+      ]
+    },
+    "source_commit": "662aa89bbbb509da3f28a80265f70821cf8d3f63",
+    "main_ci_status": "PENDING_EXACT_MAIN_CI"
+  }
+}

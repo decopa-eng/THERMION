@@ -198,6 +198,11 @@ extern "C" void app_main(){
     auto* ca_path=std::getenv("THM_TLS_CA");
     auto* port_text=std::getenv("THM_TLS_PORT");
     auto* mode=std::getenv("THM_TLS_CASE");
+    if(mode&&(std::strcmp(mode,"async_startup_denied")==0||std::strcmp(mode,"async_startup_revoke")==0)){
+        const auto checks=sdk_async_preview_startup_checks(std::strcmp(mode,"async_startup_revoke")==0);
+        std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/5\n",mode,checks);
+        std::fflush(stdout);std::exit(checks==5?0:1);
+    }
     if(mode&&std::strcmp(mode,"async_preview")==0){
         const auto checks=sdk_async_preview_checks(false);
         std::printf("THERMION_SDK_ASYNC_PREVIEW %u/17\n",checks);

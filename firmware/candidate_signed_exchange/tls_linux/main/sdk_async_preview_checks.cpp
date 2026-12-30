@@ -31,17 +31,9 @@ unsigned sdk_async_preview_checks(bool owner_stop){
     check(boot==SelectedBootStatus::ready&&root.thermal_denial_observed()&&
         root.local_web_preview(true,WebMethod::head,false,{}).status()==200,"selected root supplies negative physical and local preview gate");
     auto& worker=SdkWebWorkerTask::instance();
-    check(worker.start(true,now()+3000000),"distinct SDK worker started");
-    // Test fixture waits for actual task readiness; no owner implementation
-    // enqueues or blocks on a worker before it has entered.
-    const auto launch_limit=now()+3000000;
-    while(worker.state()==SdkWebWorkerState::launching){
-        if(now()>=launch_limit)std::abort();
-        vTaskDelay(1);
-    }
-    if(worker.state()!=SdkWebWorkerState::running)std::abort();
     static AsyncWebPreview<SdkWebWorkerTask> preview(worker,now(),10000000,3000000,2000000);
-    SdkAsyncPreviewOwner bridge(root,loop,preview);
+    SdkAsyncPreviewOwner bridge(root,loop,worker,preview);
+    check(bridge.arm(true,now()+3000000),"distinct SDK worker armed from live local root");
     bool allowed=true,retired=false;
     unsigned priority_turns=0;
     auto turn=[&]{
@@ -157,4 +149,48 @@ unsigned sdk_async_preview_checks(bool owner_stop){
     std::puts("THERMION_SDK_ASYNC_PREVIEW_WITNESS canonical_get=1 canonical_head=1 eof=1 trailing_refused=1 owner_priority=1 revoked=1 released=1");
     return n;
 }
+unsigned sdk_async_preview_startup_checks(bool approved){
+    using namespace thm::candidate;
+    using namespace web_worker_test;
+    using S=SdkWebWorkerState;
+    unsigned n=0;
+    auto check=[&](bool ok,char const* label){
+        if(!ok){std::fprintf(stderr,"THERMION_SDK_ASYNC_STARTUP_FAILURE %s\n",label);std::abort();}
+        ++n;
+    };
+    static SelectedRuntimeRoot root;
+    auto owner=xTaskGetCurrentTaskHandle();
+    SdkNetworkOwnerLoop loop(root,owner,20000,100000);
+    auto present=[&](char const* report) noexcept {return selected_runtime_publish(root,report);};
+    const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
+        return xTaskNotify(owner,bits,eSetBits)==pdPASS;
+    },[&]() noexcept {return loop.try_advance();},present);
+    check(boot==SelectedBootStatus::ready,"actual selected root boot");
+    auto& worker=SdkWebWorkerTask::instance();
+    static AsyncWebPreview<SdkWebWorkerTask> preview(worker,now(),10000000,3000000,2000000);
+    SdkAsyncPreviewOwner bridge(root,loop,worker,preview);
+    check(bridge.arm(approved,now()+3000000)==approved,"boot-only local approval");
+    check(!preview.pending()&&preview.port()==0,"boot arm opens no listener or command");
+    if(approved){
+        // A real owner work notification must win before the first preview
+        // command. Revocation is evaluated even on that priority turn.
+        if(xTaskNotify(owner,owner_work_bit,eSetBits)!=pdPASS)std::abort();
+        const auto turn=bridge.turn(false,present);
+        const auto limit=now()+3000000;
+        while(worker.state()!=S::released&&worker.state()!=S::quarantined){
+            if(now()>=limit)std::abort();
+            (void)bridge.turn(false,present);vTaskDelay(1);
+        }
+        check(turn==SdkAsyncPreviewTurn::retired&&worker.state()==S::released&&
+              preview.state()==AsyncPreviewState::stopped&&!preview.pending()&&preview.port()==0&&
+              preview.cleanup()==WebWorkerStop::released,"startup revoked before first command, worker confirms release");
+    }else{
+        check(worker.state()==S::start_failed&&preview.state()==AsyncPreviewState::stopped&&
+              preview.cleanup()==WebWorkerStop::uncertain,"denied startup never creates task or claims release");
+    }
+    check(!bridge.arm(true,now()+3000000)&&!worker.start(true,now()+3000000)&&
+          preview.completed()==0&&!worker.retirement_stack_free_bytes(),"one shot, no fake target measurement");
+    return n;
+}
+
 }

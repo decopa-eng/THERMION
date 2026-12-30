@@ -1,9 +1,9 @@
 set(FW "${CMAKE_CURRENT_LIST_DIR}/../..")
 if(THERMION_SELECTED_RUNTIME)
-    set(ENTRY_SOURCES "selected_runtime.cpp" "${FW}/sdk_wifi_probe/sdk_resource_sample.cpp"
+    set(ENTRY_SOURCES "selected_runtime.cpp" "sdk_async_preview_target_probe.cpp" "${FW}/sdk_wifi_probe/sdk_resource_sample.cpp"
         "${FW}/target_mock/components/thm_board/mock_board.cpp"
         "${FW}/target_mock/components/thm_hal/mock_hal.cpp"
-        "${FW}/web_ui/web_asset.cpp" "${FW}/web_ui/web_response.cpp")
+        "${FW}/web_ui/web_asset.cpp" "${FW}/web_ui/web_response.cpp" "${FW}/web_ui/web_wire.cpp" "${FW}/web_ui/web_transfer.cpp")
     set(ENTRY_INCLUDES "${FW}/target_mock/components/thm_board/include"
         "${FW}/target_mock/components/thm_hal/include"
         "${FW}/web_ui/include")

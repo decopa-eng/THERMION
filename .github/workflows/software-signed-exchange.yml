@@ -149,7 +149,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host "$RUNNER_TEMP/sodium-target/firmware/"
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware/web_ui"
-          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,include,assets,pack_asset.py} "$RUNNER_TEMP/sodium-target/firmware/web_ui/"
+          cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,web_wire.cpp,web_transfer.cpp,include,assets,pack_asset.py} "$RUNNER_TEMP/sodium-target/firmware/web_ui/"
           # Reuse the previously qualified read-only partition inspector.
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware/update_mock"
           mkdir -p "$RUNNER_TEMP/sodium-target/firmware/target_mock/components"

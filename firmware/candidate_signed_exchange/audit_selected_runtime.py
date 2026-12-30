@@ -1,6 +1,6 @@
 """Separate selected-runtime image evidence; no target execution or flash."""
 import hashlib,json,os,pathlib,re,shlex,subprocess,sys,tempfile
-from stack_evidence import stack_for_command
+from stack_evidence import stack_for_command,object_path
 from selected_image_fit import audit_image_fit
 from esptool import __version__ as esptool_version
 from esptool.bin_image import LoadFirmwareImage
@@ -93,7 +93,9 @@ expected[sampler]=digest(root.parent/sampler)
 board_units=("target_mock/components/thm_board/mock_board.cpp",
              "target_mock/components/thm_hal/mock_hal.cpp")
 for path in board_units:expected[path]=digest(root.parent/path)
-web_units=("web_ui/web_asset.cpp","web_ui/web_response.cpp")
+web_units=("web_ui/web_asset.cpp","web_ui/web_response.cpp","web_ui/web_wire.cpp","web_ui/web_transfer.cpp")
+probe="candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp"
+expected[probe]=digest(root.parent/probe)
 for path in web_units:expected[path]=digest(root.parent/path)
 # Selected startup now reaches these existing thermal units. Match
 # explicitly retained function names, not merely each unit's top frame.
@@ -114,7 +116,7 @@ thermal_units={
     "host/components/thm_heater/mock_heater.cpp":(("MockHeater::evaluate(",),()),
     "host/components/thm_fan/mock_fan.cpp":(("MockFan::evaluate(",),()),
 }
-found={};entry_stack=None;sampler_stack=None;thermal_stack={}
+found={};entry_stack=None;sampler_stack=None;thermal_stack={};async_probe=None
 component=root/"managed_components/espressif__libsodium"
 for c in json.loads((build/"compile_commands.json").read_text()):
     p=pathlib.Path(c["file"])
@@ -135,10 +137,23 @@ for c in json.loads((build/"compile_commands.json").read_text()):
         ("SelectedRuntimeRoot::SelectedRuntimeRoot()", "SdkNetworkOwnerLoop<Root>::advance()",
          "NetworkOwnerLoop<Root>::dispatch_notifications(", "SelectedRuntimeRoot::providers_unavailable()",
          "NetworkOwnerLoop<Root>::dispatch(bool)"))
+    if rel==probe:
+        obj=object_path(c,args,build)
+        lines=subprocess.check_output(["riscv32-esp-elf-nm","-S","-C","--defined-only",str(obj)],text=True).splitlines()
+        def layout_bytes(name):
+            rows=[line.split(maxsplit=3) for line in lines if line.endswith(name)]
+            assert len(rows)==1 and len(rows[0])==4 and rows[0][2] in ("b","B"),rows
+            return int(rows[0][1],16)
+        frames=stack_for_command(c,args,build,("thm_async_target_arm_probe","thm_async_target_turn_probe"))
+        assert not frames["dynamic_unbounded"],frames
+        async_probe={"scope":"TARGET_COMPILED_PROBE_NOT_RETAINED_OR_EXECUTED",
+                     "preview_object_bytes":layout_bytes("target_preview_layout"),
+                     "bridge_object_bytes":layout_bytes("target_bridge_layout"),
+                     "compiler_frames":frames,"runtime_executed":False,"selected_registered":False}
     if rel==sampler:sampler_stack=stack_for_command(c,args,build)
     if rel in thermal_units:
         thermal_stack[rel]=stack_for_command(c,args,build,*thermal_units[rel])
-assert found==expected and entry_stack is not None and sampler_stack is not None
+assert found==expected and entry_stack is not None and sampler_stack is not None and async_probe is not None
 assert thermal_stack.keys()==thermal_units.keys()
 assert not entry_stack['dynamic_unbounded'],entry_stack
 assert not sampler_stack['dynamic_unbounded'],sampler_stack
@@ -202,7 +217,8 @@ for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update
              "CandidateApplication::begin_lan_printer_tls(","SdkOtaStager::stage(",
              "httpd_start","thm::WebPreviewTransport::","thm::WebPreviewProvider::",
              "WebTcpWorker::","WebWorkerChannel::","SdkWebWorkerTask::",
-             "AsyncWebPreview<","SdkAsyncPreviewOwner<","target_worker_stack","target_worker_tcb"):
+             "AsyncWebPreview<","SdkAsyncPreviewOwner<","target_worker_stack","target_worker_tcb",
+             "target_preview_layout","target_bridge_layout","thm_async_target_arm_probe","thm_async_target_turn_probe"):
     assert name not in symbols,name
 sections={}
 for line in subprocess.check_output(["riscv32-esp-elf-size","-A",str(elf)],text=True).splitlines():
@@ -281,6 +297,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
                         "atomic_snapshot":False,"hard_latency_bound":False,
                         "runtime_executed":False,"heap_measured":False},
     "entry_stack":entry_stack,"section_bytes":sections,
+    "async_preview_target_probe":async_probe,
     "reset_reason_report":{"scope":"SDK_RAW_RESET_REASON_LINK_ONLY",
                            "runtime_executed":False,"fault_cause_verified":False,
                            "startup_paths":["ready","refused"]},
