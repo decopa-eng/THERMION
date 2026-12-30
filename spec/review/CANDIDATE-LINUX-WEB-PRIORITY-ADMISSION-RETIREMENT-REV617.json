@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "revision": 617,
+  "status": "PENDING_EXACT_CI",
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "workflows": [
+    "WF-12",
+    "WF-15"
+  ],
+  "input_commit": "8f0166dad04533cb5958704e5860f59eebe53642",
+  "input_content_tree": "4985f4c47b52d3bfb059d04db1a0654fd1506429",
+  "branch": "integration/rev617-linux-web-priority-admission-retirement",
+  "previous_verified": "spec/review/CANDIDATE-LINUX-WEB-SELECTED-OWNER-RUNTIME-REV616-VERIFIED.json",
+  "previous_verified_commit": "cae7cb42e9f27f41d9a190455a924cb73f9cd243",
+  "scope": "LINUX_WEB_PRIORITY_ADMISSION_RETIREMENT",
+  "owner_instruction": "Owner explicitly resumed after Rev616; complete Rev618 then stop; no Rev619 or subsequent work in this session.",
+  "prior_exact_evidence": {
+    "workflows": 6,
+    "jobs": 8,
+    "native": "4879/4879 each",
+    "sdk_tls": "9/9",
+    "sdk_web": "53/53"
+  },
+  "defect": {
+    "old_path": "Rev616 priority branch returns waiting without rechecking current application admission; listener and accepted owner can stay live under sustained priority work, including after a local approval is withdrawn.",
+    "observed": "Local real POSIX TCP / narrow selected-root and owner-notification stand-in, new regression against unchanged Rev616 implementation: THERMION_SDK_WEB_PRIORITY_DENY active=0 stopped=0 listener_released=0 reads=0; overall 52/55, expected failure. No actual incident or target run.",
+    "old_log_sha256": "b3cf6c023d0370416ded419ee5375a8bb3b43c9300886ad86f889781f7f31990"
+  },
+  "design": {
+    "ownership": "After trusted priority dispatch, check fresh web admission and synchronously retire listener and active owner if denied. No accept, request read, or response write on priority; terminal state remains sticky even if admission subsequently restored. Reuse same guard for idle turns. Test inactive and accepted actual TCP endpoint with injected local withdrawal alongside actual SDK work notification; retained STOP/loss/invalid and normal progress."
+  },
+  "changes": [
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "local_validation": {
+    "compiler": "GCC 14.2.0 GNU C++23 strict warnings -Werror; actual POSIX TCP and original web modules; narrow selected-root/notification stand-in, not full SDK.",
+    "old_result": "52/55 expected failure; stopped=0 listener_released=0 reads=0",
+    "old_log_sha256": "b3cf6c023d0370416ded419ee5375a8bb3b43c9300886ad86f889781f7f31990",
+    "fixed_checks": "55/55",
+    "fixed_log_sha256": "f19c2c4ec1009aa472ccd01bafde1bfd68b9e44d9739fcf1ef1ac1152171811a",
+    "owner_size_bytes": 632,
+    "owner_size_delta": 0,
+    "accepted_size_bytes": 40,
+    "accepted_size_delta": 0,
+    "listener_size_bytes": 8,
+    "service_size_bytes": 720,
+    "owner_runtime_size_bytes": 744,
+    "local_owner_signal_adapter": "narrow stand-in; actual FreeRTOS notification adapter requires exact hosted SDK Linux CI",
+    "asan_ubsan": "PASS",
+    "lsan": "disabled in narrowed local sanitizer run"
+  },
+  "baseline": {
+    "native_checks_per_profile": 4879,
+    "selected_image_bytes": 663744,
+    "selected_static_dram_bytes": 23756,
+    "isolated_first_party_units": 84,
+    "selected_first_party_units": 87,
+    "sdk_linux_tls_cases": 9,
+    "sdk_linux_web_cases": "53/53"
+  },
+  "tests_planned": [
+    "Exact SDK Linux web 55/55, actual selected root/TLS 9/9",
+    "Native exact ON/OFF 4879/4879, target isolated/selected link resource checks",
+    "Documentation consistency"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized original source-exposed development. Existing THERMION source/contracts; no reference firmware implementation copied or adapted."
+  },
+  "limitations": [
+    "Fixture-only canonical EOF half-close HTTP, not general browser. No external listener, target network or physical admission. No target runtime RAM/timing claimed.",
+    "Local selected-root stand-in; full exact CI pending.",
+    "Cooperative priority guard, no fairness or hard wall-clock latency guarantee. Local approval withdrawal is deliberately injected; actual notification and TCP paths are tested by hosted SDK Linux fixture.",
+    "Active lifetime/idle expiry during continuing priority work remains open until Rev618. No production scheduler, external admission or target transport."
+  ],
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev617 source CI, SDK Linux web 55/55, TLS 9/9, native ON/OFF 4879/4879 and isolated/selected ESP32-C3 link/resource comparison; exact record checks. Rev618: address observed active connection deadline cleanup during priority-only turns, with no web accept/read/write; then pause at Rev618. Target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

@@ -860,6 +860,63 @@ unsigned linux_web_preview_owner_checks(SelectedRuntimeRoot& root,LinuxPreviewOw
         std::fprintf(stderr,"THERMION_SDK_WEB_OWNER_PROGRESS complete=1 released=1\n");
         ++passed;
     }
+    // The selected owner is busy with actual local work, not STOP. A
+    // separate trusted local approval may nevertheless be withdrawn.
+    // A priority turn must release the web owner without an accept/read/write.
+    if(normal)for(bool active:{false,true}){
+        struct Gate {
+            LinuxPreviewOwnerPort upstream;
+            bool allow{true};
+            unsigned reads{};
+        } gate{port};
+        const LinuxPreviewOwnerPort gated{&gate,[](void* opaque) noexcept {
+            auto& g=*static_cast<Gate*>(opaque);
+            return g.upstream.dispatch(g.upstream.context);
+        },[](void* opaque) noexcept {
+            auto& g=*static_cast<Gate*>(opaque);
+            ++g.reads;
+            return g.allow&&g.upstream.admit(g.upstream.context);
+        }};
+        LinuxPreviewScopeAuthority scopes;
+        LinuxPreviewOwnerRuntime guarded(scopes,{1000000,500000},gated);
+        LocalPeer peer;WebTransferScope scope{};
+        if(!guarded.open())return refused(passed,__LINE__);
+        if(active){
+            if(!connect_peer(peer.fd,guarded.port()))return refused(passed,__LINE__);
+            for(unsigned n=0;n<128;++n){
+                const auto o=guarded.advance();
+                if(o.web.step==Step::accepted){scope=o.web.scope;break;}
+                if(o.web.step!=Step::waiting||!wait_us(1000))return refused(passed,__LINE__);
+            }
+            if(!scope.connection||!guarded.active()||!no_bytes(peer.fd))return refused(passed,__LINE__);
+        }
+        const auto before=gate.reads;
+        const auto high=scopes.high_water();
+        gate.allow=false;
+        if(!signal.post(signal.context,LinuxPreviewOwnerSignal::work))return refused(passed,__LINE__);
+        const auto denied=guarded.advance();
+        std::fprintf(stderr,"THERMION_SDK_WEB_PRIORITY_DENY active=%u stopped=%u listener_released=%u reads=%u\n",
+            active?1U:0U,denied.web.step==Step::stopped?1U:0U,
+            guarded.listener_cleanup()==WebCleanup::released?1U:0U,gate.reads-before);
+        if(denied.owner!=Turn::priority||denied.web.step!=Step::stopped||
+           gate.reads!=before+1||scopes.high_water()!=high||guarded.open()||guarded.active()||
+           guarded.listener_cleanup()!=WebCleanup::released)return refused(passed,__LINE__);
+        if(active){
+            const auto& wire=read_wire(peer.fd);
+            if(denied.web.scope!=scope||denied.web.end!=WebLifecycleEnd::cancelled||
+               denied.web.cleanup!=WebCleanup::released||!wire.eof||wire.size)
+                return refused(passed,__LINE__);
+        }
+        // Restoring admission does not resurrect the released listener,
+        // and another priority turn cannot misreport waiting or reread it.
+        gate.allow=true;
+        if(!signal.post(signal.context,LinuxPreviewOwnerSignal::work))return refused(passed,__LINE__);
+        const auto repeat=guarded.advance();
+        if(repeat.owner!=Turn::priority||repeat.web.step!=Step::stopped||
+           gate.reads!=before+1||guarded.open()||guarded.active()||scopes.high_water()!=high)
+            return refused(passed,__LINE__);
+        ++passed;
+    }
     {
         LocalPeer peer;WebTransferScope scope{};
         if(!connect_peer(peer.fd,runtime.port())||!accept(scope)||

@@ -274,10 +274,16 @@ LinuxPreviewServiceObservation LinuxPreviewService::retire(bool fault) noexcept 
     result.step=faulted_?LinuxPreviewServiceStep::faulted:LinuxPreviewServiceStep::stopped;
     return result;
 }
-LinuxPreviewServiceObservation LinuxPreviewService::advance() noexcept {
+LinuxPreviewServiceObservation LinuxPreviewService::check_admission() noexcept {
     using Step=LinuxPreviewServiceStep;
     if(!open())return {faulted_?Step::faulted:Step::stopped};
     if(!admitted())return retire(false);
+    return {Step::waiting};
+}
+LinuxPreviewServiceObservation LinuxPreviewService::advance() noexcept {
+    using Step=LinuxPreviewServiceStep;
+    const auto guard=check_admission();
+    if(guard.step!=Step::waiting)return guard;
     if(active_){
         const auto step=active_->step(scope_);
         if(step==WebStep::terminal||!active_->ready()){
@@ -304,7 +310,7 @@ LinuxPreviewOwnerObservation LinuxPreviewOwnerRuntime::advance() noexcept {
     const auto turn=port_.dispatch?port_.dispatch(port_.context):LinuxPreviewOwnerTurn::retired;
     switch(turn){
     case LinuxPreviewOwnerTurn::idle:return {turn,service_.advance()};
-    case LinuxPreviewOwnerTurn::priority:return {turn,{LinuxPreviewServiceStep::waiting}};
+    case LinuxPreviewOwnerTurn::priority:return {turn,service_.check_admission()};
     case LinuxPreviewOwnerTurn::stop:
     case LinuxPreviewOwnerTurn::retired:return {turn,service_.stop()};
     }

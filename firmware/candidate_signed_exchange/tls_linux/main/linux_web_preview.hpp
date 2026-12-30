@@ -141,6 +141,7 @@ struct LinuxPreviewServiceObservation {
     std::size_t acknowledged{};
 };
 class LinuxPreviewService final {
+    friend class LinuxPreviewOwnerRuntime;
     LinuxPreviewScopeAuthority& authority_;
     const WebTransferBudget budget_;
     const LinuxPreviewAdmission admission_;
@@ -149,6 +150,9 @@ class LinuxPreviewService final {
     WebTransferScope scope_{};
     bool faulted_{};
     [[nodiscard]] bool admitted() const noexcept;
+    // Guard-only turn: no accept or response I/O. Admission denial retires
+    // the listener and active owner immediately, including on priority work.
+    [[nodiscard]] LinuxPreviewServiceObservation check_admission() noexcept;
     [[nodiscard]] LinuxPreviewServiceObservation finish_active() noexcept;
     LinuxPreviewServiceObservation retire(bool fault) noexcept;
 public:
@@ -169,7 +173,7 @@ public:
     LinuxPreviewServiceObservation stop() noexcept {return retire(false);}
 };
 // The trusted serialized selected-owner dispatcher runs before any web
-// progress. Local priority work yields the entire turn, STOP or retirement
+// progress. Local priority work allows only web admission/cleanup, STOP or retirement
 // permanently retires the web service. No wait/task/remote command source.
 enum class LinuxPreviewOwnerTurn : std::uint8_t { idle, priority, stop, retired };
 struct LinuxPreviewOwnerPort {

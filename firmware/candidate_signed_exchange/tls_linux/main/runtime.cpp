@@ -258,11 +258,11 @@ extern "C" void app_main(){
         checks+=owner_case(owner_stop_root,LinuxPreviewOwnerSignal::stop,true);
         checks+=owner_case(owner_loss_root,LinuxPreviewOwnerSignal::input_loss,false);
         checks+=owner_case(owner_invalid_root,LinuxPreviewOwnerSignal::invalid,false);
-        if(checks!=53){
-            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/53 FAIL\n",checks);
+        if(checks!=55){
+            std::fprintf(stderr,"THERMION_SDK_WEB_LOOPBACK %u/55 FAIL\n",checks);
             fail("selected loopback web owner integration");
         }
-        std::puts("THERMION_SDK_WEB_LOOPBACK 53/53 PASS");
+        std::puts("THERMION_SDK_WEB_LOOPBACK 55/55 PASS");
         std::fflush(stdout);std::exit(0);
     }
     // No CA, socket, NVS or radio initialization for this profile test.
