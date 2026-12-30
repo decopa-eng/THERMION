@@ -154,14 +154,25 @@ bool ChallengeListener::reserve_issued(IssuedLocalRequest const& issued,NetworkT
     // Copy ALL intent fields before the live credential callback; the
     // caller may replace its IssuedLocalRequest object in that callback.
     const auto request=issued.request_;
-    if(!reserve(request.token,deadline,now))return false;
+    if(!reserve_snapshot(request.token,deadline,now,true))return false;
     server_.reserved_intent_={request.mode_generation,request.expiry,request.operation};
     return true;
 }
 bool ChallengeListener::reserve(SessionToken token,NetworkTick deadline,std::optional<NetworkTick> now) noexcept {
+    return reserve_snapshot(token,deadline,now,false);
+}
+bool ChallengeListener::reserve_snapshot(SessionToken token,NetworkTick deadline,
+    std::optional<NetworkTick> now,bool issued) noexcept {
     if(busy_||reserved_||active_)return false;
     Busy busy(busy_);
-    if(!opened_||!live(now)||!eligible(token,deadline,*now)||!admission_current(now,deadline))return false;
+    if(!opened_||!live(now)||!eligible(token,deadline,*now))return false;
+    if(!admission_current(now,deadline)){
+        // The trusted service has already consumed an issued operation.
+        // Preserve its terminal endpoint cleanup even when refusal now
+        // occurs before installing the reservation or opening a client.
+        if(issued&&!retired_)retire();
+        return false;
+    }
     server_.reserved_intent_={};
     reserved_=token;reserved_deadline_=deadline;return true;
 }

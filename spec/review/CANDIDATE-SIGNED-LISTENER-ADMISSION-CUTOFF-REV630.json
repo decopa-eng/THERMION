@@ -8,8 +8,8 @@
     "WF-10",
     "WF-15"
   ],
-  "input_commit": "91629c1fca9d86de9284ff2a63480f3dc9d24101",
-  "input_content_tree": "11256f6c2c8f53a0d81a4f87988fc6ceb743eaaf",
+  "input_commit": "64a043b430589bc44b8806a05ea3dc664993dc6a",
+  "input_content_tree": "19276369c902f8a383c04e93baff459feaa31f39",
   "branch": "integration/rev630-signed-listener-admission-cutoff",
   "previous_verified": "spec/review/CANDIDATE-SIGNED-CLIENT-CONNECT-CUTOFF-REV629-VERIFIED.json",
   "previous_verified_commit": "d50d8b4cb5c940d0a502e00ef6a56bf7efa0dc3d",
@@ -18,7 +18,7 @@
     "source_review": "ChallengeListener::reserve and accept_snapshot used the caller tick after the live authority callback. A valid late credential receipt can install a stale reservation, consume a queued TCP connection and its watermark before the transport's lower handoff rejects, or report a stale pending reserved poll. The outer runtime may refuse later but cannot undo an already consumed connection.",
     "negative_control": "Actual CLOCK_MONOTONIC and real loopback queued peer on Rev629 production code with new narrowed regression: 12/18, six expected failures. Late reserve and empty reserved poll admitted; late queued raw accept consumed the peer/token despite refusing final handoff."
   },
-  "design": "Check the original operation and listener lifetime cutoffs with a fresh local monotonic sample after live authority and eligibility but before reserving or calling accept. No new persistent state, new authority read, retimed receipt or synthetic clock into shared providers. Missing/backward or lifetime-expired fresh clock retires the private listener. Late operation alone leaves an unreserved raw listener intact; the reserved poll's existing terminal path drains its queue. Preserve supplied-clock fixtures and the existing actual-accept watermark burn and subsequent handoff check.",
+  "design": "Check the original operation and listener lifetime cutoffs with a fresh local monotonic sample after live authority and eligibility but before reserving or calling accept. No new persistent state, new authority read, retimed receipt or synthetic clock into shared providers. Missing/backward or lifetime-expired fresh clock retires the private listener. Late operation alone leaves an unreserved raw listener intact; the reserved poll's existing terminal path drains its queue. Preserve supplied-clock fixtures and the existing actual-accept watermark burn and subsequent handoff check. Keep the same guarded reservation implementation for both raw and issuer-bound callers, but on post-authority cutoff refusal retire the private listener for the issuer-bound path. The enclosing runtime then retires both endpoints without revoking shared grant/network. Raw unreserved operation cutoff preserves the still-live listener; reserve polling retains existing terminal queue drain. No changes to test denominators or expectations.",
   "changes": [
     "firmware/candidate_signed_exchange/main/challenge_listener.cpp",
     "firmware/candidate_signed_exchange/main/challenge_listener.hpp",
@@ -33,7 +33,8 @@
   ],
   "tests_planned": [
     "Actual native platform clock, 1 s operation/5 s listener budgets and valid callback crossing original cutoff by at least 10 ms; timely/late cases for reservation, real queued IPv4 TCP raw accept and empty reserved poll. Check admission, exact callback count on late path, raw queued-peer and token witness, existing terminal reserved-poll cleanup and shared network/credential preservation.",
-    "Exact native ON/OFF 4920/4920 each (+18); simulation 68/68 and stack parser 8/8 retained; SDK Linux TLS 9/9 and web 80/80 retained; selected and isolated ESP32-C3 target links and resource comparison; record consistency."
+    "Exact native ON/OFF 4920/4920 each (+18); simulation 68/68 and stack parser 8/8 retained; SDK Linux TLS 9/9 and web 80/80 retained; selected and isolated ESP32-C3 target links and resource comparison; record consistency.",
+    "Retain the unchanged composed signed service deadline assertion on both exact native profiles; no test exclusions or relaxed expectations."
   ],
   "expected_markers": [
     "THERMION_LISTENER_ADMISSION_CUTOFF phase=0 late=0 admitted=1 expired=0 witness=1 reads=1",
@@ -132,7 +133,10 @@
     "fixed_checks": "18/18",
     "fixed_exit_code": 0,
     "fixed_stdout_sha256": "c10d025e60006453081b1d58157ebee45043ad2b0927b1910a6488df55523257",
-    "logs_archived": false
+    "logs_archived": false,
+    "composed_interim": "57/58",
+    "composed_corrected": "58/58",
+    "composed_correction_receipt": "spec/review/SIGNED-LISTENER-ADMISSION-CUTOFF-REV630-INTERIM-FAILURE.json"
   },
   "review": {
     "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
@@ -149,5 +153,7 @@
   "release_authorized": false,
   "artifact_uploaded": false,
   "write_authorized": false,
-  "ota_admitted": false
+  "ota_admitted": false,
+  "original_main_input": "91629c1fca9d86de9284ff2a63480f3dc9d24101",
+  "interim_failure": "spec/review/SIGNED-LISTENER-ADMISSION-CUTOFF-REV630-INTERIM-FAILURE.json"
 }

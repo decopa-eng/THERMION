@@ -85479,7 +85479,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "91629c1fca9d86de9284ff2a63480f3dc9d24101",
+      "candidate_input_commit": "64a043b430589bc44b8806a05ea3dc664993dc6a",
       "selected_runtime": {
         "status": "PENDING_EXACT_CI",
         "revision": 630,
@@ -86451,7 +86451,10 @@
         "focused_old_checks": "12/18",
         "focused_fixed_checks": "18/18",
         "physical_operation_authorized": false,
-        "external_network_admitted": false
+        "external_network_admitted": false,
+        "interim_failure": "spec/review/SIGNED-LISTENER-ADMISSION-CUTOFF-REV630-INTERIM-FAILURE.json",
+        "local_composed_interim": "57/58",
+        "local_composed_corrected": "58/58"
       }
     },
     "historical_integration_through_rev360": {
