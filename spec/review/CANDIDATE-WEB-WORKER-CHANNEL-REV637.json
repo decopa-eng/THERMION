@@ -4,8 +4,8 @@
   "task": "INT-344-B",
   "revision": 637,
   "status": "PENDING_EXACT_CI",
-  "input_commit": "9b8ba0dfb1435dbbef4d63e29e268b5b680c31df",
-  "input_content_tree": "7aeef1c166678ca2768cea8c7f7204d1303a564a",
+  "input_commit": "1b3d4e0f2b9454ab73c58f5f46665fa08b4a6baa",
+  "input_content_tree": "d42705eafad9aa8cf49453f9505fd02afc808343",
   "branch": "integration/rev637-web-worker-channel",
   "previous_verified": "spec/review/CANDIDATE-SIGNED-PAIR-COMPLETION-CUTOFF-REV636-VERIFIED.json",
   "previous_verified_commit": "cbac4ceb0b81b76c9bbf347071cee4fdd739b562",
@@ -24,7 +24,8 @@
   ],
   "tests_planned": [
     "26 new native assertions per profile, including 256 actual concurrent handoffs, malformed/stale/late/uncertain cases and STOP dispositions. Focused normal 26/26 and ASan/UBSan 26/26; local LSan unavailable under ptrace (hosted unchanged).",
-    "Exact native ON/OFF, SDK Linux TLS and current web regression, target build/compiler evidence, resource comparison."
+    "Exact native ON/OFF, SDK Linux TLS and current web regression, target build/compiler evidence, resource comparison.",
+    "Corrected full source object audit: no external atomic/lock/wait helpers in target channel object. Focused native after relocation 26/26 normal and ASan/UBSan; exact candidate CI required."
   ],
   "review": {
     "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
@@ -46,5 +47,8 @@
   "artifact_uploaded": false,
   "write_authorized": false,
   "ota_admitted": false,
-  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev637 candidate, then implement explicitly isolated worker-owned loopback TCP creation/accept and release without exposing descriptors. Rev638 is the final authorized revision; no target web admission."
+  "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact Rev637 candidate, then implement explicitly isolated worker-owned loopback TCP creation/accept and release without exposing descriptors. Rev638 is the final authorized revision; no target web admission.",
+  "original_main_input": "9b8ba0dfb1435dbbef4d63e29e268b5b680c31df",
+  "interim_failure_receipt": "spec/review/WEB-WORKER-CHANNEL-REV637-INTERIM-FAILURE.json",
+  "correction": "Pinned C3 compiler does not guarantee every 32-bit atomic operation always lock-free (including RMW, not used). Retain C++ acquire/release load/store; move all methods into explicit source object and audit undefined symbols for absence of non-memory-copy wait/atomic/lock helpers. Host static assertion retained; no unsupported runtime claim."
 }

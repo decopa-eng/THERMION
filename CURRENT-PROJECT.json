@@ -85479,7 +85479,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "9b8ba0dfb1435dbbef4d63e29e268b5b680c31df",
+      "candidate_input_commit": "1b3d4e0f2b9454ab73c58f5f46665fa08b4a6baa",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 632,

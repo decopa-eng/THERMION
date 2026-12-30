@@ -1,5 +1,87 @@
 #include "web_worker_channel.hpp"
 namespace thm::qualification {
+std::optional<std::uint64_t> WebWorkerChannel::submit(WebWorkerOp op,std::uint64_t scope,
+        std::uint64_t now,std::uint64_t cutoff,std::size_t count,
+        std::span<std::uint8_t const> payload) noexcept {
+        if(stop_state()!=WebWorkerStop::running||slot_.load(std::memory_order_acquire)!=Slot::idle||
+           now>=cutoff||high_water_==std::numeric_limits<std::uint64_t>::max()||
+           count>web_worker_capacity)return {};
+        switch(op){
+            case WebWorkerOp::open:case WebWorkerOp::accept:
+                if(scope||count||!payload.empty())return {};
+                break;
+            case WebWorkerOp::release:
+                if(!scope||count||!payload.empty())return {};
+                break;
+            case WebWorkerOp::read:
+                if(!scope||!count||!payload.empty())return {};
+                break;
+            case WebWorkerOp::write:
+                if(!scope||!count||payload.size()!=count)return {};
+                break;
+            default:return {};
+        }
+        command_={op,++high_water_,scope,now,cutoff,count,{}};
+        for(std::size_t i=0;i<payload.size();++i)command_.bytes[i]=payload[i];
+        slot_.store(Slot::queued,std::memory_order_release);
+        return high_water_;
+    }
+std::optional<WebWorkerCommand> WebWorkerChannel::claim() noexcept {
+        if(slot_.load(std::memory_order_acquire)!=Slot::queued)return {};
+        slot_.store(Slot::working,std::memory_order_relaxed);
+        return command_;
+    }
+bool WebWorkerChannel::complete(WebWorkerResult const& r) noexcept {
+        if(slot_.load(std::memory_order_relaxed)!=Slot::working||
+           r.ticket!=command_.ticket||r.size>command_.size)return false;
+        switch(r.outcome){
+            case WebWorkerOutcome::accepted:
+                switch(command_.op){
+                    case WebWorkerOp::open:if(r.scope||!r.port||r.size)return false;break;
+                    case WebWorkerOp::accept:if(!r.scope||r.port||r.size)return false;break;
+                    case WebWorkerOp::read:case WebWorkerOp::write:
+                        if(r.scope!=command_.scope||r.port||!r.size)return false;
+                        break;
+                    default:return false;
+                }break;
+            case WebWorkerOutcome::released:
+                if(command_.op!=WebWorkerOp::release||r.scope!=command_.scope||r.port||r.size)return false;
+                break;
+            case WebWorkerOutcome::eof:
+                if(command_.op!=WebWorkerOp::read||r.scope!=command_.scope||r.port||r.size)return false;
+                break;
+            case WebWorkerOutcome::would_block:
+                if(command_.op!=WebWorkerOp::accept&&command_.op!=WebWorkerOp::read&&command_.op!=WebWorkerOp::write)return false;
+                [[fallthrough]];
+            case WebWorkerOutcome::refused:case WebWorkerOutcome::uncertain:
+                if(r.scope!=command_.scope||r.port||r.size)return false;
+                break;
+            default:return false;
+        }
+        result_=r;
+        slot_.store(Slot::done,std::memory_order_release);
+        return true;
+    }
+std::optional<WebWorkerObservation> WebWorkerChannel::take(std::uint64_t ticket,
+        std::optional<std::uint64_t> now) noexcept {
+        if(slot_.load(std::memory_order_acquire)!=Slot::done||ticket!=result_.ticket)return {};
+        WebWorkerObservation o{result_,result_.outcome!=WebWorkerOutcome::uncertain&&
+            stop_state()==WebWorkerStop::running&&now&&
+            *now>=command_.submitted&&*now<command_.cutoff};
+        // A late/missing/reversed clock or ambiguous operation permanently
+        // retires this domain; no retry or slot reuse can mask wire effects.
+        if(!o.current)request_stop();
+        slot_.store(Slot::idle,std::memory_order_release);
+        return o;
+    }
+bool WebWorkerChannel::acknowledge_stop(bool released) noexcept {
+        if(stop_state()!=WebWorkerStop::requested)return false;
+        auto const slot=slot_.load(std::memory_order_acquire);
+        if(slot==Slot::queued||slot==Slot::working)return false;
+        stop_.store(released?WebWorkerStop::released:WebWorkerStop::uncertain,
+            std::memory_order_release);
+        return true;
+    }
 void WebWorkerChannel::request_stop() noexcept {
     if(stop_state()==WebWorkerStop::running)
         stop_.store(WebWorkerStop::requested,std::memory_order_release);

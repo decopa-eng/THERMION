@@ -42,6 +42,11 @@ for c in json.loads((root/"build/compile_commands.json").read_text()):
     found[rel]=digest(p)
     selectors=("CandidatePrinter::view()",) if rel=="candidate_signed_exchange/main/candidate_printer.cpp" else ()
     stack[rel]=stack_for_command(c,args,(root/"build").resolve(),required_functions=selectors)
+    if rel=="candidate_signed_exchange/main/web_worker_channel.cpp":
+        obj=object_path(c,args,(root/"build").resolve())
+        undefined=subprocess.check_output(["riscv32-esp-elf-nm","-u",str(obj)],text=True)
+        assert all(line.split()[-1] in {"memcpy","memset","memmove"} or re.fullmatch(r"__riscv_(?:save|restore)_\d+",line.split()[-1]) for line in undefined.splitlines() if line.strip()),undefined
+        print("THERMION_WEB_WORKER_ATOMIC_OBJECT_NO_EXTERNAL_WAIT_HELPERS "+json.dumps({"undefined":undefined.splitlines(),"scope":"ALIGNED_32BIT_LOAD_STORE_OBJECT_ONLY_NO_RUNTIME_BOUND"}))
     if rel=="candidate_signed_exchange/main/entry.cpp":
         layout_object=object_path(c,args,(root/"build").resolve())
 assert set(found)==expected and set(stack)==expected and external and sdk_count
