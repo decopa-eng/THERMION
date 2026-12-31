@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 656,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "2b9e58e0faec95c5cab2478e73ff43ca3cecc75f",
+  "input_content_tree": "7dc8a0ef92b90aed1f14185f0e8d0f8ee551d016",
+  "branch": "integration/rev656",
+  "previous_verified": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json",
+  "previous_verified_commit": "53d62dffc877d07f4fa183a875787dbbdc0908ea",
+  "owner_instruction": "2026-12-31 explicit owner continuation: complete only Rev656, then stop at verified one-revision checkpoint.",
+  "changes": [
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "firmware/candidate_signed_exchange/web_async_preview_tests.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_terminal_handoff.hpp"
+  ],
+  "next_executable_action": "WF-12 / WF-13 / WF-15 / INT-344-B: verify exact Rev656 native, actual SDK Linux handoff and retained C3 link; controlled main promotion then stop at explicit one-revision owner checkpoint.",
+  "expected_isolated_units": 87,
+  "prior_main_ci": {
+    "main_confirmation": "2b9e58e0faec95c5cab2478e73ff43ca3cecc75f",
+    "source": "53d62dffc877d07f4fa183a875787dbbdc0908ea",
+    "main_run_snapshot": [
+      {
+        "id": 52904942448,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52904942431,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52904942497,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52904942447,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52904942452,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52904942436,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "defect": "A retired preview or terminal root returned the same bare enum whether worker cleanup still needed scheduling, a last exact ticket remained unobserved, or release/refusal was final. A worker settling without an outstanding ticket between calls could cause the live root to enter ordinary wait before communicating final disposition.",
+  "design": "Return a typed turn result and independent cleanup handoff: not applicable, live worker, final exact ticket observation, confirmed release, unresolved ticket or uncertain disposition. Only required cleanup states request another turn. Cache terminal handoff after the one terminal observation; never read/poll the retired worker again from ordinary dispatch. Return previously unreported final disposition before root wait. Preserve task ownership, priority, no stale credit and root terminal irreversibility. The retained adapter returns the same structured result, invalid entry is foreign/not applicable.",
+  "tests_planned": [
+    "Focused native 88/88 (16 new assertions), both full native profiles 5335 each planned; known/uncertain/rejected/unresolved and invalid input classifications.",
+    "Actual SDK Linux startup 7/7 each, wake 7/7 with real between-call no-ticket release before ordinary wait, ready 33/33 with actual terminal exact ticket pending across priority, foreign refusal, then drain; owner terminal progression 9/9 driven exclusively by returned disposition. Require distinct exact witness markers.",
+    "C3 isolated compiled/linked structured retained return and resource identity; selected exclusion audit, no target execution."
+  ],
+  "limitations": [
+    "Handoff does not expose ticket identity/payload, task handle, reaping, reuse or hard time bound. Unresolved and uncertain are final refusal outcomes; no automatic retry or external admission. Only serialized owner/qualification caller; root-live normal event loop remains separate.",
+    "No selected bridge registration, external peer, physical/field/product or release admission, actual target execution or runtime C3 stack/CPU/heap observations. Retained ELF is not deliverable."
+  ],
+  "expected_native_checks": 5335,
+  "local_focused": {
+    "async_preview": "88/88 actual focused GCC host -Wall -Wextra -Wconversion -Wsign-conversion -Werror; exit 0",
+    "source_review": "All existing turn callers migrated explicitly; foreign returns before owner state read; final handoff cached only after terminal worker and no outstanding ticket or one terminal observation; live root priority preserved; no after-terminal worker polling in ordinary dispatch. SDK case entry denominators synchronized."
+  }
+}

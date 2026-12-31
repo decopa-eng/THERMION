@@ -1,7 +1,7 @@
 #pragma once
 #include "fixture_abort.hpp"
 #include "web_async_preview.hpp"
-#include "sdk_async_terminal_report.hpp"
+#include "sdk_async_terminal_handoff.hpp"
 #include <string>
 #include <cstdlib>
 namespace thm::qualification {
@@ -27,6 +27,33 @@ template<class Check> void async_preview_tests(Check check){
     check(!SdkAsyncTerminalReport::format({T::none,W::pending,1}),"live worker cannot present stack measurement");
     check(!SdkAsyncTerminalReport::format({static_cast<T>(255),W::released,{}}),"invalid ticket format refused");
     check(!SdkAsyncTerminalReport::format({T::none,static_cast<W>(255),{}}),"invalid worker format refused");
+    using H=SdkAsyncCleanupHandoff;
+    const auto classify=[](W worker,T ticket,bool outstanding,bool observed){
+        return sdk_async_cleanup_handoff(worker,ticket,outstanding,observed);
+    };
+    check(classify(W::pending,T::none,false,false)==H::worker_pending,"live worker with no ticket needs progress");
+    check(classify(W::pending,T::pending,true,false)==H::worker_pending,"live worker with pending exact ticket needs progress");
+    check(classify(W::pending,T::drained,false,false)==H::worker_pending,"drained ticket cannot claim live worker release");
+    check(classify(W::released,T::pending,true,false)==H::final_ticket_pending,"released worker still owes final exact ticket observation");
+    check(classify(W::uncertain,T::rejected,true,false)==H::final_ticket_pending,"rejected publication still requires one owner observation");
+    check(classify(W::released,T::pending,true,true)==H::unresolved_ticket,"unresolved exact ticket after final observation must stop polling");
+    check(classify(W::uncertain,T::pending,true,true)==H::unresolved_ticket,"uncertain worker and unresolved ticket never claim release");
+    check(classify(W::released,T::none,false,false)==H::released,"known terminal no-ticket release");
+    check(classify(W::released,T::drained,false,true)==H::released,"known terminal drained-ticket release");
+    check(classify(W::uncertain,T::none,false,false)==H::uncertain,"failed launch does not claim release");
+    check(classify(W::uncertain,T::drained,false,true)==H::uncertain,"drained ticket does not prove descriptor release");
+    check(classify(W::released,T::rejected,false,true)==H::uncertain,"rejection never upgrades to release");
+    check(classify(W::released,T::pending,false,true)==H::unresolved_ticket,"inconsistent pending input fails closed");
+    check(classify(static_cast<W>(255),T::drained,false,true)==H::uncertain,"invalid worker disposition fails closed");
+    check(classify(W::released,static_cast<T>(255),false,true)==H::uncertain,"invalid ticket disposition fails closed");
+    check(SdkAsyncPreviewTurnResult{SdkAsyncPreviewTurn::retired,H::worker_pending}.needs_cleanup_turn()&&
+          SdkAsyncPreviewTurnResult{SdkAsyncPreviewTurn::owner_terminal,H::final_ticket_pending}.needs_cleanup_turn()&&
+          !SdkAsyncPreviewTurnResult{SdkAsyncPreviewTurn::retired,H::unresolved_ticket}.needs_cleanup_turn()&&
+          !SdkAsyncPreviewTurnResult{SdkAsyncPreviewTurn::retired,H::uncertain}.needs_cleanup_turn()&&
+          !SdkAsyncPreviewTurnResult{SdkAsyncPreviewTurn::retired,H::released}.needs_cleanup_turn()&&
+          !SdkAsyncPreviewTurnResult{}.needs_cleanup_turn()&&
+          !SdkAsyncPreviewTurnResult{SdkAsyncPreviewTurn::foreign,H::worker_pending}.needs_cleanup_turn(),
+          "only authorized retired worker or one final observation permits additional cleanup turn");
     WebWorkerChannel c;
     AsyncWebPreview<WebWorkerChannel> p(c,10,1000,200,100);
     WebWorkerCommand q{};

@@ -3,11 +3,10 @@
 #include "sdk_web_worker_task.hpp"
 #include "selected_runtime.hpp"
 #include "web_async_preview.hpp"
-#include "sdk_async_terminal_report.hpp"
+#include "sdk_async_terminal_handoff.hpp"
 #include <utility>
 #ifdef ESP_PLATFORM
 namespace thm::qualification {
-enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired, foreign, owner_terminal };
 // Isolated SDK qualification composition. Root and the two serialized
 // lanes must outlive this bridge. No worker task handle, socket, indefinite
 // preview wait, or selected entry registration. Owner dispatch wins every turn;
@@ -22,6 +21,7 @@ template<class Root> class SdkAsyncPreviewOwner final {
     AsyncWebPreview<SdkWebWorkerOwnerPort>& preview_;
     std::uint64_t launch_cutoff_{};
     bool bound_{},armed_{},ready_{},retired_{},owner_terminal_{},terminal_diagnostic_attempted_{};
+    SdkAsyncCleanupHandoff terminal_handoff_{SdkAsyncCleanupHandoff::not_applicable};
     [[nodiscard]] static std::uint64_t finite_poll_upper(std::uint64_t now) noexcept {
         constexpr std::uint64_t quantum=10000;
         return now+std::min(quantum,UINT64_MAX-now);
@@ -30,10 +30,30 @@ template<class Root> class SdkAsyncPreviewOwner final {
         const auto state=worker_.state();
         return state==SdkWebWorkerState::launching||state==SdkWebWorkerState::running;
     }
+    [[nodiscard]] SdkAsyncWorkerDisposition worker_disposition(SdkWebWorkerState state) const noexcept {
+        if(state==SdkWebWorkerState::launching||state==SdkWebWorkerState::running)
+            return SdkAsyncWorkerDisposition::pending;
+        if(state==SdkWebWorkerState::released&&worker_.stop_state()==WebWorkerStop::released)
+            return SdkAsyncWorkerDisposition::released;
+        return SdkAsyncWorkerDisposition::uncertain;
+    }
+    [[nodiscard]] SdkAsyncPreviewTurnResult handoff(SdkAsyncPreviewTurn turn) noexcept {
+        using H=SdkAsyncCleanupHandoff;
+        // A refused task/port never observes or latches owner state.
+        if(turn!=SdkAsyncPreviewTurn::retired&&turn!=SdkAsyncPreviewTurn::owner_terminal)
+            return {turn,H::not_applicable};
+        if(terminal_handoff_!=H::not_applicable)return {turn,terminal_handoff_};
+        const auto cleanup=sdk_async_cleanup_handoff(worker_disposition(worker_.state()),
+            preview_.terminal_ticket(),preview_.pending(),terminal_diagnostic_attempted_);
+        const SdkAsyncPreviewTurnResult result{turn,cleanup};
+        if(!result.needs_cleanup_turn())terminal_handoff_=cleanup;
+        return result;
+    }
     void drain_diagnostic() noexcept {
         // No exact stale result may become current. A terminal worker
         // cannot publish any later result; one observation is enough to
         // avoid a retired lane spinning forever on an unresolved ticket.
+        if(!preview_.pending())return;
         const bool live=worker_live();
         if(live||!terminal_diagnostic_attempted_){
             if(!live)terminal_diagnostic_attempted_=true;
@@ -59,11 +79,7 @@ public:
     [[nodiscard]] std::optional<SdkAsyncPreviewTerminalDiagnostic> terminal_diagnostic() const noexcept {
         if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current()||!retired_)return {};
         const auto state=worker_.state();
-        SdkAsyncWorkerDisposition disposition=SdkAsyncWorkerDisposition::uncertain;
-        if(state==SdkWebWorkerState::launching||state==SdkWebWorkerState::running)
-            disposition=SdkAsyncWorkerDisposition::pending;
-        else if(state==SdkWebWorkerState::released&&worker_.stop_state()==WebWorkerStop::released)
-            disposition=SdkAsyncWorkerDisposition::released;
+        const auto disposition=worker_disposition(state);
         const auto stack=(state==SdkWebWorkerState::released||state==SdkWebWorkerState::quarantined)?
             worker_.retirement_stack_free_bytes():std::nullopt;
         return SdkAsyncPreviewTerminalDiagnostic{preview_.terminal_ticket(),disposition,stack};
@@ -96,7 +112,7 @@ private:
     template<class Present> [[nodiscard]] SdkAsyncPreviewTurn handle(
         NetworkOwnerEventResult const& event,bool local_approval,Present&& present) noexcept {
         if(owner_terminal_){
-            drain_diagnostic();
+            if(terminal_handoff_==SdkAsyncCleanupHandoff::not_applicable)drain_diagnostic();
             return SdkAsyncPreviewTurn::owner_terminal;
         }
         auto result=selected_runtime_handle_event(root_,event,std::forward<Present>(present));
@@ -108,7 +124,7 @@ private:
         // owner notifications still dispatch before any stale diagnostic.
         const bool priority=event.stop||event.display||event.network.state!=NetworkLoopState::waiting;
         if(retired_){
-            if(!priority)drain_diagnostic();
+            if(!priority&&terminal_handoff_==SdkAsyncCleanupHandoff::not_applicable)drain_diagnostic();
             return SdkAsyncPreviewTurn::retired;
         }
         if(event.stop||!armed_)return retire();
@@ -131,8 +147,7 @@ private:
         if(preview_.state()==AsyncPreviewState::stopped)return retire();
         return SdkAsyncPreviewTurn::idle;
     }
-public:
-    template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local_approval,Present&& present) noexcept {
+    template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn_impl(bool local_approval,Present&& present) noexcept {
         if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current())return SdkAsyncPreviewTurn::foreign;
         if(owner_terminal_)return handle({},false,std::forward<Present>(present));
         return handle(loop_.try_advance(),local_approval,std::forward<Present>(present));
@@ -141,10 +156,10 @@ public:
     // can be issued now; while launching or awaiting a result, allow a
     // finite owner notification wait. Observe approval before AND after the
     // wait; revocation cannot be mistaken for a valid worker completion.
-    // After retirement, only a live worker supplies a finite cleanup poll;
-    // the settled root may wait normally for trusted local notifications.
+    // After retirement only a live worker supplies a finite cleanup poll.
+    // Return final handoff before restoring the ordinary root wait.
     // Not an SDK scheduler/latency bound, no new producer or external grant.
-    template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance(Local&& local,Present&& present) noexcept {
+    template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance_impl(Local&& local,Present&& present) noexcept {
         if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current())return SdkAsyncPreviewTurn::foreign;
         if(owner_terminal_){
             // Root is irreversibly retired. No notification dispatch or
@@ -152,7 +167,8 @@ public:
             // Do not starve the lower-priority worker when a caller keeps
             // advancing. A ready exact diagnostic is drained first; one
             // scheduler tick only while the worker can still progress.
-            if(worker_live()&&!preview_.completion_ready()&&!preview_.completion_rejected())
+            if(terminal_handoff_==SdkAsyncCleanupHandoff::not_applicable&&worker_live()&&
+               !preview_.completion_ready()&&!preview_.completion_rejected())
                 vTaskDelay(1);
             return handle({},false,std::forward<Present>(present));
         }
@@ -160,18 +176,19 @@ public:
         if(retired_){
             if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting)
                 return handle(event,false,std::forward<Present>(present));
-            if(worker_live()){
+            if(terminal_handoff_!=SdkAsyncCleanupHandoff::not_applicable){
+                // The upper task already received final disposition.
+                // Restore ordinary owner wake, without worker polling.
+                event=loop_.advance();
+            }else if(worker_live()){
                 const auto now=platform_monotonic_tick();
                 // Let the root's owner loop classify missing/reversed time.
                 event=loop_.advance_until(now?finite_poll_upper(*now):0,
                     [&]() noexcept {return preview_.completion_ready()||preview_.completion_rejected();});
-            }else if(preview_.pending()&&!terminal_diagnostic_attempted_){
-                // Observe the last possible result once, without waiting.
-            }else{
-                // No live web lane and no unobserved disposition. Restore
-                // the ordinary owner wake instead of polling the dead lane.
-                event=loop_.advance();
             }
+            // A final worker transition between calls belongs to the
+            // upper task before the ordinary root wait. This is one
+            // bounded observation, even if there is no outstanding ticket.
             return handle(event,false,std::forward<Present>(present));
         }
         const bool before=local();
@@ -194,6 +211,13 @@ public:
         const bool after=local();
         return handle(event,before&&after,std::forward<Present>(present));
     }
+public:
+    template<class Present> [[nodiscard]] SdkAsyncPreviewTurnResult turn(bool local_approval,Present&& present) noexcept {
+        return handoff(turn_impl(local_approval,std::forward<Present>(present)));
+    }
+    template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurnResult advance(Local&& local,Present&& present) noexcept {
+        return handoff(advance_impl(std::forward<Local>(local),std::forward<Present>(present)));
+    }
 };
 // One serialized, boot-lifetime qualification domain. Construct the
 // preview and the bridge together so neither can accidentally refer to
@@ -214,10 +238,10 @@ public:
     [[nodiscard]] bool arm(bool local,std::uint64_t cutoff) noexcept {
         return bridge_.arm(local,cutoff);
     }
-    template<class Present> [[nodiscard]] SdkAsyncPreviewTurn turn(bool local,Present&& present) noexcept {
+    template<class Present> [[nodiscard]] SdkAsyncPreviewTurnResult turn(bool local,Present&& present) noexcept {
         return bridge_.turn(local,std::forward<Present>(present));
     }
-    template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance(Local&& local,Present&& present) noexcept {
+    template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurnResult advance(Local&& local,Present&& present) noexcept {
         return bridge_.advance(std::forward<Local>(local),std::forward<Present>(present));
     }
     [[nodiscard]] std::optional<SdkAsyncPreviewTerminalDiagnostic> terminal_diagnostic() const noexcept {

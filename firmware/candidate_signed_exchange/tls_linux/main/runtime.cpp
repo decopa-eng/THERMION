@@ -200,13 +200,13 @@ extern "C" void app_main(){
     auto* mode=std::getenv("THM_TLS_CASE");
     if(mode&&(std::strcmp(mode,"async_startup_denied")==0||std::strcmp(mode,"async_startup_revoke")==0)){
         const auto checks=sdk_async_preview_startup_checks(std::strcmp(mode,"async_startup_revoke")==0);
-        std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/6\n",mode,checks);
-        std::fflush(stdout);std::exit(checks==6?0:1);
+        std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/7\n",mode,checks);
+        std::fflush(stdout);std::exit(checks==7?0:1);
     }
     if(mode&&std::strcmp(mode,"async_wake")==0){
         const auto checks=sdk_async_preview_wake_checks();
-        std::printf("THERMION_SDK_ASYNC_WAKE %u/6\n",checks);
-        std::fflush(stdout);std::exit(checks==6?0:1);
+        std::printf("THERMION_SDK_ASYNC_WAKE %u/7\n",checks);
+        std::fflush(stdout);std::exit(checks==7?0:1);
     }
     if(mode&&std::strcmp(mode,"async_retirement")==0){
         const auto checks=sdk_async_preview_retirement_checks();

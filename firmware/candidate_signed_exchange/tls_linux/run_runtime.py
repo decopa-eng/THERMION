@@ -173,15 +173,17 @@ def main():
                                timeout=8,capture_output=True,text=True)
         print(startup.stdout,end="")
         print(startup.stderr,end="",file=sys.stderr)
-        if startup.returncode or f"THERMION_SDK_ASYNC_STARTUP_CASE {startup_mode} 6/6" not in startup.stdout.splitlines():
+        if startup.returncode or f"THERMION_SDK_ASYNC_STARTUP_CASE {startup_mode} 7/7" not in startup.stdout.splitlines():
             raise RuntimeError("actual async owner startup gate failed: "+startup_mode)
-    print("THERMION_SDK_ASYNC_STARTUP_GATES 12/12")
+    print("THERMION_SDK_ASYNC_STARTUP_GATES 14/14")
     async_wake=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_wake"),
                               timeout=8,capture_output=True,text=True)
     print(async_wake.stdout,end="")
     print(async_wake.stderr,end="",file=sys.stderr)
-    if async_wake.returncode or "THERMION_SDK_ASYNC_WAKE 6/6" not in async_wake.stdout.splitlines():
+    if async_wake.returncode or "THERMION_SDK_ASYNC_WAKE 7/7" not in async_wake.stdout.splitlines():
         raise RuntimeError("actual asynchronous owner finite wake failed")
+    if "THERMION_SDK_ASYNC_HANDOFF_WAKE_WITNESS between_calls=1 no_ticket=1 no_wait=1 root_live=1" not in async_wake.stdout.splitlines():
+        raise RuntimeError("final upper handoff before ordinary root wait absent")
     async_retirement=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_retirement"),
                                     timeout=14,capture_output=True,text=True)
     print(async_retirement.stdout,end="")
@@ -194,6 +196,8 @@ def main():
     print(async_ready.stderr,end="",file=sys.stderr)
     if async_ready.returncode or "THERMION_SDK_ASYNC_READY 33/33" not in async_ready.stdout.splitlines() or "THERMION_SDK_ASYNC_DIAGNOSTIC_WITNESS owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1" not in async_ready.stdout.splitlines():
         raise RuntimeError("actual exact asynchronous completion readiness failed")
+    if "THERMION_SDK_ASYNC_HANDOFF_READY_WITNESS terminal_ticket_pending=1 priority=1 drained=1 foreign_refused=1" not in async_ready.stdout.splitlines():
+        raise RuntimeError("terminal ticket disposition handoff absent")
     if "THERMION_PREVIEW_TERMINAL ticket=drained worker=released min_untouched_stack_bytes=unavailable" not in async_ready.stdout.splitlines():
         raise RuntimeError("actual owner-local terminal report absent")
     async_terminal=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_terminal_progress"),
@@ -202,6 +206,8 @@ def main():
     print(async_terminal.stderr,end="",file=sys.stderr)
     if async_terminal.returncode or "THERMION_SDK_ASYNC_TERMINAL_PROGRESS 9/9" not in async_terminal.stdout.splitlines() or "THERMION_SDK_ASYNC_TERMINAL_PROGRESS_WITNESS worker_live=1 owner_yield=1 exact_drain=1 peer_eof=1 no_dispatch=1 settled_nonblocking=1" not in async_terminal.stdout.splitlines():
         raise RuntimeError("actual owner-terminal worker progression failed")
+    if "THERMION_SDK_ASYNC_HANDOFF_UPPER_WITNESS result_driven=1 settled_release=1 stable=1 no_dispatch=1" not in async_terminal.stdout.splitlines():
+        raise RuntimeError("upper task disposition-driven terminal progression absent")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)
     print(async_preview.stdout,end="")

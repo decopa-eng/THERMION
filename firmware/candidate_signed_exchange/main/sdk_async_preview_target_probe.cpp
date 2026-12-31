@@ -32,7 +32,7 @@ extern "C" [[gnu::used,gnu::noipa]] bool thm_async_target_arm_probe(
     TargetBridge& bridge,bool approval,std::uint64_t cutoff) noexcept {
     return bridge.arm(approval,cutoff);
 }
-extern "C" [[gnu::used,gnu::noipa]] SdkAsyncPreviewTurn thm_async_target_turn_probe(
+extern "C" [[gnu::used,gnu::noipa]] SdkAsyncPreviewTurnResult thm_async_target_turn_probe(
     TargetBridge& bridge,SelectedRuntimeRoot& root,bool approval) noexcept {
     return bridge.turn(approval,TargetPublisher{root});
 }
@@ -59,10 +59,10 @@ extern "C" [[gnu::used,gnu::noinline]] SdkAsyncTerminalPresentation thm_async_ta
     if(!slot)return SdkAsyncTerminalPresentation::unavailable;
     return slot->present_terminal(sdk_async_terminal_stdout);
 }
-extern "C" [[gnu::used,gnu::noinline]] SdkAsyncPreviewTurn thm_async_target_domain_turn(
+extern "C" [[gnu::used,gnu::noinline]] SdkAsyncPreviewTurnResult thm_async_target_domain_turn(
     bool (*local)() noexcept) noexcept {
     auto& slot=target_domain_slot();
-    if(!slot||!local)return SdkAsyncPreviewTurn::retired;
+    if(!slot||!local)return {};
     return slot->advance(local,TargetPublisher{slot->root()});
 }
 }

@@ -14,6 +14,7 @@
 #include <cstdlib>
 #include <string>
 namespace thm::qualification {
+using Handoff=SdkAsyncCleanupHandoff;
 unsigned sdk_async_preview_checks(bool owner_stop){
     using namespace thm::candidate;
     using namespace web_worker_test;
@@ -42,8 +43,8 @@ unsigned sdk_async_preview_checks(bool owner_stop){
         auto result=domain.advance([&]() noexcept {return allowed;},[&](char const* report) noexcept {
             return selected_runtime_publish(root,report);
         });
-        retired=result==SdkAsyncPreviewTurn::retired;
-        if(result==SdkAsyncPreviewTurn::priority)++priority_turns;
+        retired=result.turn==SdkAsyncPreviewTurn::retired;
+        if(result.turn==SdkAsyncPreviewTurn::priority)++priority_turns;
     };
     auto until=[&](auto condition){
         const auto limit=now()+3000000;
@@ -182,13 +183,17 @@ unsigned sdk_async_preview_startup_checks(bool approved){
             if(now()>=limit)std::abort();
             (void)domain.turn(false,present);vTaskDelay(1);
         }
-        check(turn==SdkAsyncPreviewTurn::retired&&worker.state()==S::released&&
+        check(turn.turn==SdkAsyncPreviewTurn::retired&&worker.state()==S::released&&
               preview.state()==AsyncPreviewState::stopped&&!preview.pending()&&preview.port()==0&&
               preview.cleanup()==WebWorkerStop::released,"startup revoked before first command, worker confirms release");
     }else{
         check(worker.state()==S::start_failed&&preview.state()==AsyncPreviewState::stopped&&
               preview.cleanup()==WebWorkerStop::uncertain,"denied startup never creates task or claims release");
     }
+    const auto final_turn=domain.turn(false,present);
+    check(final_turn.turn==SdkAsyncPreviewTurn::retired&&!final_turn.needs_cleanup_turn()&&
+          final_turn.cleanup==(approved?Handoff::released:Handoff::uncertain),
+          "startup terminal upper handoff distinguishes known release from refusal");
     const auto diag=domain.terminal_diagnostic();
     check(diag&&diag->ticket==AsyncPreviewTicketDisposition::none&&
           diag->worker==(approved?SdkAsyncWorkerDisposition::released:SdkAsyncWorkerDisposition::uncertain)&&
@@ -225,7 +230,7 @@ unsigned sdk_async_preview_wake_checks(){
         auto& a=*static_cast<ForeignAttempt*>(opaque);
         const bool arm=a.target.arm(true,now()+3000000);
         const auto turn=a.target.turn(true,[](char const*) noexcept {std::abort();return false;});
-        a.result.store(!arm&&turn==SdkAsyncPreviewTurn::foreign?1U:2U,std::memory_order_release);
+        a.result.store(!arm&&turn.turn==SdkAsyncPreviewTurn::foreign&&turn.cleanup==Handoff::not_applicable?1U:2U,std::memory_order_release);
         vTaskDelete(nullptr);
     };
     if(xTaskCreate(foreign,"thm-q-foreign",4096,&attempt,tskIDLE_PRIORITY,nullptr)!=pdPASS)std::abort();
@@ -241,18 +246,35 @@ unsigned sdk_async_preview_wake_checks(){
           "local startup admitted without opening listener");
     unsigned reads=0;
     auto result=domain.advance([&]() noexcept {return ++reads==1;},present);
-    check(reads==2&&result==SdkAsyncPreviewTurn::retired&&
+    check(reads==2&&result.turn==SdkAsyncPreviewTurn::retired&&result.needs_cleanup_turn()&&
           domain.preview().state()==AsyncPreviewState::stopped&&
           !domain.preview().pending()&&domain.preview().port()==0,
           "approval rechecked across real finite SDK wait before any command");
     const auto limit=now()+3000000;
     while(worker.state()!=SdkWebWorkerState::released&&worker.state()!=SdkWebWorkerState::quarantined){
         if(now()>=limit)std::abort();
-        (void)domain.turn(false,present);vTaskDelay(1);
+        vTaskDelay(1); // worker finishes while the upper task is doing no preview turns
     }
     check(worker.state()==SdkWebWorkerState::released&&domain.preview().cleanup()==WebWorkerStop::released,
           "worker retires without any listener admission");
+    // The final no-ticket worker disposition must return before an
+    // ordinary root wait, even when the worker settled between calls.
+    struct HandoffObserver {TaskHandle_t task;std::atomic<bool> ran{};};
+    static HandoffObserver observer{owner};
+    auto observe=[](void* opaque){
+        auto& value=*static_cast<HandoffObserver*>(opaque);
+        value.ran.store(true,std::memory_order_release);
+        if(!signal_owner_display(value.task))::thm::qualification::test_diagnostic::abort_at();
+        vTaskDelete(nullptr);
+    };
+    if(xTaskCreate(observe,"thm-q-handoff-order",4096,&observer,tskIDLE_PRIORITY,nullptr)!=pdPASS)
+        ::thm::qualification::test_diagnostic::abort_at();
+    const auto finished=domain.advance([&]() noexcept {++reads;return false;},present);
+    check(finished.turn==SdkAsyncPreviewTurn::retired&&finished.cleanup==Handoff::released&&
+          !finished.needs_cleanup_turn()&&!observer.ran.load(std::memory_order_acquire)&&reads==2&&
+          root.owner_available(),"final no-ticket handoff returned before ordinary root wait");
     check(!domain.arm(true,now()+3000000)&&domain.preview().completed()==0,"no rearm or request credit");
+    std::puts("THERMION_SDK_ASYNC_HANDOFF_WAKE_WITNESS between_calls=1 no_ticket=1 no_wait=1 root_live=1");
     std::puts("THERMION_SDK_ASYNC_WAKE_WITNESS bound=1 double_local_gate=1 no_listener=1 released=1");
     return n;
 }
@@ -286,7 +308,7 @@ unsigned sdk_async_preview_retirement_checks(){
         const auto limit=now()+3000000;
         while(!condition()){
             auto turn=domain.advance(approval,present);
-            if(turn==SdkAsyncPreviewTurn::retired||turn==SdkAsyncPreviewTurn::owner_terminal||now()>=limit)std::abort();
+            if(turn.turn==SdkAsyncPreviewTurn::retired||turn.turn==SdkAsyncPreviewTurn::owner_terminal||now()>=limit)std::abort();
         }
     };
     until([&]{return preview.port()!=0;});
@@ -294,19 +316,19 @@ unsigned sdk_async_preview_retirement_checks(){
     until([&]{return preview.state()==AsyncPreviewState::reading&&preview.pending();});
     check(preview.pending()&&root.owner_available(),"pending real peer read");
     local=false;
-    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+    check(domain.advance(approval,present).turn==SdkAsyncPreviewTurn::retired&&
           preview.pending()&&preview.port()==0&&root.owner_available(),"web-only revoke leaves root live");
     const auto retired_reads=local_reads;
-    check(signal_owner_display(owner)&&domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+    check(signal_owner_display(owner)&&domain.advance(approval,present).turn==SdkAsyncPreviewTurn::retired&&
           published==2&&preview.pending()&&preview.completed()==0,
           "actual local display survives web retirement, priority preserves pending diagnostic");
     check(signal_owner_stop(owner)&&signal_owner_display(owner)&&
-          domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+          domain.advance(approval,present).turn==SdkAsyncPreviewTurn::retired&&
           published==2&&root.inhibited()&&root.owner_available()&&preview.pending(),
           "STOP remains first after web retirement; coalesced display discarded");
     // The retired lane still provides finite cleanup wake while the
     // worker owns descriptors. No new preview command or authority.
-    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+    check(domain.advance(approval,present).turn==SdkAsyncPreviewTurn::retired&&
           preview.port()==0&&preview.completed()==0,"retired lane finite cleanup opportunity");
     const auto limit=now()+3000000;
     while(worker.state()!=SdkWebWorkerState::released){
@@ -325,13 +347,13 @@ unsigned sdk_async_preview_retirement_checks(){
         vTaskDelete(nullptr);
     };
     if(xTaskCreate(delayed_display,"thm-q-display",4096,owner,tskIDLE_PRIORITY,nullptr)!=pdPASS)std::abort();
-    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+    check(domain.advance(approval,present).turn==SdkAsyncPreviewTurn::retired&&
           published==3&&local_reads==retired_reads&&!domain.arm(true,now()+3000000),
           "settled root waits for actual trusted display notification, no web gate or rearm");
-    check(signal_owner_input_loss(owner)&&domain.advance(approval,present)==SdkAsyncPreviewTurn::owner_terminal&&
+    check(signal_owner_input_loss(owner)&&domain.advance(approval,present).turn==SdkAsyncPreviewTurn::owner_terminal&&
           !root.owner_available()&&root.inhibited()&&preview.completed()==0,
           "input loss terminal for root, separate from prior web retirement");
-    check(domain.turn(true,present)==SdkAsyncPreviewTurn::owner_terminal&&published==3,
+    check(domain.turn(true,present).turn==SdkAsyncPreviewTurn::owner_terminal&&published==3,
           "terminal owner never resumes or publishes");
     std::puts("THERMION_SDK_ASYNC_RETIREMENT_WITNESS priority=1 root_live=1 display=1 stop=1 cleanup=1 input_loss=1 terminal=1");
     return n;
@@ -361,7 +383,7 @@ unsigned sdk_async_preview_ready_checks(){
     {
         SdkAsyncPreviewDomain invalid(root,loop,now(),0,3000000,2000000);
         check(worker.state()==SdkWebWorkerState::dormant&&
-              invalid.turn(true,present)==SdkAsyncPreviewTurn::foreign,
+              invalid.turn(true,present).turn==SdkAsyncPreviewTurn::foreign,
               "unbound invalid composition neither consumes startup nor dispatches root");
     }
     check(worker.state()==SdkWebWorkerState::dormant,"unbound destruction leaves dormant singleton untouched");
@@ -387,7 +409,7 @@ unsigned sdk_async_preview_ready_checks(){
         }
     };
     auto drive=[&]{const auto turn=domain.turn(true,present);
-        if(turn==SdkAsyncPreviewTurn::retired||turn==SdkAsyncPreviewTurn::owner_terminal)
+        if(turn.turn==SdkAsyncPreviewTurn::retired||turn.turn==SdkAsyncPreviewTurn::owner_terminal)
             ::thm::qualification::test_diagnostic::abort_at();};
     until([&]{return preview.pending();},drive);
     check(preview.state()==S::opening&&preview.port()==0,"owner submitted open without consuming");
@@ -397,15 +419,15 @@ unsigned sdk_async_preview_ready_checks(){
     {
         SdkAsyncPreviewDomain duplicate(root,loop,now(),10000000,3000000,2000000);
         check(signal_owner_display(owner)&&!duplicate.arm(true,now()+3000000)&&
-              duplicate.turn(true,present)==SdkAsyncPreviewTurn::foreign&&
-              duplicate.advance(approval,present)==SdkAsyncPreviewTurn::foreign&&
+              duplicate.turn(true,present).turn==SdkAsyncPreviewTurn::foreign&&
+              duplicate.advance(approval,present).turn==SdkAsyncPreviewTurn::foreign&&
               published==1&&preview.completion_ready()&&worker.state()==SdkWebWorkerState::running,
               "second composition cannot acquire worker or consume root notification");
         check(!duplicate.terminal_diagnostic(),"unbound duplicate cannot inspect diagnostic");
     }
     check(worker.stop_state()==WebWorkerStop::running&&preview.completion_ready()&&
           published==1,"duplicate destruction cannot stop live owner or clear exact publication");
-    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::priority&&
+    check(domain.advance(approval,present).turn==SdkAsyncPreviewTurn::priority&&
           published==2&&preview.pending()&&preview.completion_ready()&&preview.port()==0,
           "actual queued trusted display wins over ready completion");
 
@@ -428,11 +450,11 @@ unsigned sdk_async_preview_ready_checks(){
     check(xTaskCreate(observe,"thm-q-ready-order",4096,&observer,tskIDLE_PRIORITY,nullptr)==pdPASS,
           "lower priority scheduling witness created");
     const auto turn=domain.advance(approval,present);
-    check(turn==SdkAsyncPreviewTurn::idle&&!observer.ran.load(std::memory_order_acquire)&&
+    check(turn.turn==SdkAsyncPreviewTurn::idle&&!observer.ran.load(std::memory_order_acquire)&&
           preview.state()==S::accepting&&preview.port()!=0&&!preview.pending()&&!preview.completion_ready()&&
           published==2,"ready result consumes without blocking or invented work");
     until([&]{return observer.posted.load(std::memory_order_acquire);},[]{});
-    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::priority&&published==3&&
+    check(domain.advance(approval,present).turn==SdkAsyncPreviewTurn::priority&&published==3&&
           !preview.pending(),"real later display remains available");
 
     int peer=connect_peer(preview.port());
@@ -441,7 +463,7 @@ unsigned sdk_async_preview_ready_checks(){
     check(preview.state()==S::accepting&&preview.pending()&&preview.completion_ready()&&
           preview.completed()==0,"real accept ready but not granted");
     unsigned reads=0;
-    check(domain.advance([&]() noexcept {return ++reads==1;},present)==SdkAsyncPreviewTurn::retired&&
+    check(domain.advance([&]() noexcept {return ++reads==1;},present).turn==SdkAsyncPreviewTurn::retired&&
           reads==2&&preview.pending()&&preview.completion_ready()&&preview.port()==0&&
           preview.completed()==0,"second local gate revokes even when no wait is needed");
     const auto pending=domain.terminal_diagnostic();
@@ -453,20 +475,25 @@ unsigned sdk_async_preview_ready_checks(){
                   value.text().ends_with(" min_untouched_stack_bytes=unavailable");
           })==Presentation::published&&terminal_publishes==1&&preview.completion_ready(),
           "pending presentation preserves exact ticket");
-    check(signal_owner_stop(owner)&&signal_owner_display(owner)&&
-          domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
+    until([&]{return worker.state()==SdkWebWorkerState::released;},[]{});
+    if(!signal_owner_stop(owner)||!signal_owner_display(owner))
+        ::thm::qualification::test_diagnostic::abort_at();
+    const auto stop_handoff=domain.advance(approval,present);
+    check(stop_handoff.turn==SdkAsyncPreviewTurn::retired&&
+          stop_handoff.cleanup==Handoff::final_ticket_pending&&stop_handoff.needs_cleanup_turn()&&
           root.inhibited()&&published==3&&preview.pending()&&preview.completion_ready(),
           "STOP precedes ready terminal diagnostic");
     // STOP invalidates the prior network wake. The required subsequent
     // root dispatch is itself priority even though the preview is retired.
     // It must not consume the diagnostic on that serviced network turn.
-    check(domain.turn(true,present)==SdkAsyncPreviewTurn::retired&&
+    const auto refresh_handoff=domain.turn(true,present);
+    check(refresh_handoff.turn==SdkAsyncPreviewTurn::retired&&refresh_handoff.cleanup==Handoff::final_ticket_pending&&
           preview.pending()&&preview.completion_ready()&&published==3&&preview.completed()==0,
           "post-STOP scheduled root refresh precedes ready diagnostic");
-    check(domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
-          !preview.pending()&&!preview.completion_ready()&&preview.completed()==0&&preview.port()==0,
+    const auto drained_handoff=domain.advance(approval,present);
+    check(drained_handoff.turn==SdkAsyncPreviewTurn::retired&&drained_handoff.cleanup==Handoff::released&&
+          !drained_handoff.needs_cleanup_turn()&&!preview.pending()&&!preview.completion_ready()&&preview.completed()==0&&preview.port()==0,
           "retired exact result drains without granting peer or response");
-    until([&]{return worker.state()==SdkWebWorkerState::released;},[]{});
     check(preview.cleanup()==WebWorkerStop::released&&eof(peer),"actual peer and listener release confirmed");
     const auto final=domain.terminal_diagnostic();
     check(final&&final->ticket==AsyncPreviewTicketDisposition::drained&&
@@ -496,7 +523,10 @@ unsigned sdk_async_preview_ready_checks(){
     ForeignProbe foreign{&domain};
     auto inspect=[](void* opaque) {
         auto& f=*static_cast<ForeignProbe*>(opaque);
-        f.denied.store(!f.target->terminal_diagnostic(),std::memory_order_relaxed);
+        const auto denied_turn=f.target->advance([]() noexcept {std::abort();return false;},
+            [](char const*) noexcept {std::abort();return false;});
+        f.denied.store(!f.target->terminal_diagnostic()&&denied_turn.turn==SdkAsyncPreviewTurn::foreign&&
+            denied_turn.cleanup==Handoff::not_applicable&&!denied_turn.needs_cleanup_turn(),std::memory_order_relaxed);
         bool called=false;
         const auto presentation=f.target->present_terminal([&](SdkAsyncTerminalReport const&) noexcept {
             called=true;return true;
@@ -516,6 +546,7 @@ unsigned sdk_async_preview_ready_checks(){
           preview.completed()==0&&!preview.completion_ready(),"one shot, no stale response credit");
     std::puts("THERMION_SDK_ASYNC_READY_WITNESS exact=1 non_consuming=1 priority=1 no_block_order=1 double_gate=1 stale=1 released=1");
     std::puts("THERMION_SDK_ASYNC_DIAGNOSTIC_WITNESS owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1");
+    std::puts("THERMION_SDK_ASYNC_HANDOFF_READY_WITNESS terminal_ticket_pending=1 priority=1 drained=1 foreign_refused=1");
     return n;
 }
 
@@ -549,27 +580,31 @@ unsigned sdk_async_preview_terminal_progress_checks(){
         while(!condition()){
             if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
             const auto t=domain.advance(approval,present);
-            if(t==T::owner_terminal||t==T::retired||t==T::foreign)::thm::qualification::test_diagnostic::abort_at();
+            if(t.turn==T::owner_terminal||t.turn==T::retired||t.turn==T::foreign)::thm::qualification::test_diagnostic::abort_at();
         }
     };
     drive_until([&]{return preview.port()!=0;});
     int peer=connect_peer(preview.port());
     drive_until([&]{return preview.state()==AsyncPreviewState::reading&&preview.pending();});
     check(worker.state()==S::running&&preview.pending()&&root.owner_available(),"real worker owns peer, exact pending read");
-    check(signal_owner_input_loss(owner)&&domain.advance(approval,present)==T::owner_terminal&&
+    if(!signal_owner_input_loss(owner))::thm::qualification::test_diagnostic::abort_at();
+    auto outcome=domain.advance(approval,present);
+    check(outcome.turn==T::owner_terminal&&outcome.cleanup==Handoff::worker_pending&&outcome.needs_cleanup_turn()&&
           !root.owner_available()&&root.inhibited()&&preview.port()==0&&preview.completed()==0,
           "owner input loss while worker still live");
     check(worker.state()==S::running,"lower priority worker not yet scheduled");
     const auto terminal_reads=reads;
     const auto limit=now()+3000000;
     unsigned turns=0;
-    while(worker.state()!=S::released&&worker.state()!=S::quarantined){
-        if(now()>=limit||domain.advance(approval,present)!=T::owner_terminal)::thm::qualification::test_diagnostic::abort_at();
+    while(outcome.needs_cleanup_turn()){
+        if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
+        outcome=domain.advance(approval,present);
+        if(outcome.turn!=T::owner_terminal)::thm::qualification::test_diagnostic::abort_at();
         ++turns;
     }
-    check(turns>0&&worker.state()==S::released&&reads==terminal_reads&&published==1,
-          "advance alone yields to cleanup, no approval or root callback");
-    check(domain.advance(approval,present)==T::owner_terminal&&
+    check(turns>0&&outcome.cleanup==Handoff::released&&worker.state()==S::released&&reads==terminal_reads&&published==1,
+          "upper task continues only required turns, no approval or root callback");
+    check(domain.advance(approval,present)==outcome&&
           preview.cleanup()==WebWorkerStop::released&&!preview.pending()&&preview.completed()==0&&eof(peer),
           "exact stopped diagnostic drained, real peer EOF");
     (void)close(peer);
@@ -578,14 +613,15 @@ unsigned sdk_async_preview_terminal_progress_checks(){
     static IdleWitness witness;
     auto idle=[](void* opaque){static_cast<IdleWitness*>(opaque)->ran.store(true,std::memory_order_release);vTaskDelete(nullptr);};
     check(xTaskCreate(idle,"thm-q-terminal-order",4096,&witness,tskIDLE_PRIORITY,nullptr)==pdPASS&&
-          signal_owner_display(owner)&&domain.advance(approval,present)==T::owner_terminal&&
+          signal_owner_display(owner)&&domain.advance(approval,present)==outcome&&
           !witness.ran.load(std::memory_order_acquire)&&reads==terminal_reads&&published==1,
           "settled terminal advance neither waits nor dispatches");
     std::uint32_t received{};
     check(xTaskNotifyWait(0,UINT32_MAX,&received,0)==pdTRUE&&(received&owner_display_bit)!=0&&
-          domain.turn(true,present)==T::owner_terminal&&!root.owner_available()&&root.inhibited(),
+          domain.turn(true,present)==outcome&&!root.owner_available()&&root.inhibited(),
           "post-terminal notification not consumed and root cannot revive");
     std::puts("THERMION_SDK_ASYNC_TERMINAL_PROGRESS_WITNESS worker_live=1 owner_yield=1 exact_drain=1 peer_eof=1 no_dispatch=1 settled_nonblocking=1");
+    std::puts("THERMION_SDK_ASYNC_HANDOFF_UPPER_WITNESS result_driven=1 settled_release=1 stable=1 no_dispatch=1");
     return n;
 }
 }
