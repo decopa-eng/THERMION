@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "Rev685 / WF-13/WF-19: eliminate redundant full ResourceSample temporaries in the selected shared SDK heap pair sampler using synchronous owned output and compact the reporting prefix arguments to reduce the reporting frame, preserve exact failure disposition, no partial metrics, absolute-anchor and query-budget semantics. Verify fake SDK call traces, poisoned-output clearing and actual C3 sampler frames against Rev684, applicable host regressions. No target execution, physical, upload or release. Continue to Rev686.",
+    "priority": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 250/250 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85336,7 +85336,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 684,
+    "revision": 685,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev685 / WF-13/WF-19: eliminate redundant full ResourceSample temporaries in the selected shared SDK heap pair sampler using synchronous owned output and compact the reporting prefix arguments to reduce the reporting frame, preserve exact failure disposition, no partial metrics, absolute-anchor and query-budget semantics. Verify fake SDK call traces, poisoned-output clearing and actual C3 sampler frames against Rev684, applicable host regressions. No target execution, physical, upload or release. Continue to Rev686.",
+    "next": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 250/250 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 684,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-BOUNDED-REPORT-REV684.json",
+      "candidate_revision": 685,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-HEAP-SAMPLER-OWNED-OUTPUT-REV685.json",
       "latest_verified_revision": 684,
       "latest_verified_commit": "548b758dd0df1607150fd7e317d250ef8a73eeed",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-BOUNDED-REPORT-REV684-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev685 / WF-13/WF-19: eliminate redundant full ResourceSample temporaries in the selected shared SDK heap pair sampler using synchronous owned output and compact the reporting prefix arguments to reduce the reporting frame, preserve exact failure disposition, no partial metrics, absolute-anchor and query-budget semantics. Verify fake SDK call traces, poisoned-output clearing and actual C3 sampler frames against Rev684, applicable host regressions. No target execution, physical, upload or release. Continue to Rev686.",
+      "next_executable_action": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 250/250 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5349,
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": "548b758dd0df1607150fd7e317d250ef8a73eeed",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,7 +85477,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "392fbea068ec7e4ff1dcc3a428c0821eed20ccdb",
+      "candidate_input_commit": "92281481da7db653dcf3093eabbbda31b2fa8207",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 684,

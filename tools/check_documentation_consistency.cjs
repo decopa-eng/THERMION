@@ -90,10 +90,17 @@ for(const [name,mut] of [
 const liveReceipt=m.active_software_first.current_execution.latest_verified_receipt;
 const liveEvidence=json(liveReceipt);
 if(liveEvidence.linux_runtime?.reused_from){
- for(const [name,mut] of [
+ const carriedNegatives=[
   ["carried SDK commit drift",x=>x.reused_from.commit="1".repeat(40)],
   ["carried SDK changed runtime source",x=>x.reused_from.changed_paths.push("firmware/candidate_signed_exchange/main/candidate_application.cpp")]
- ]){
+ ];
+ if(liveEvidence.linux_runtime.reused_from.resource_sampler_exclusion){
+  carriedNegatives.push(
+   ["carried sampler manifest drift",x=>x.reused_from.resource_sampler_exclusion.manifest_after="1".repeat(40)],
+   ["carried sampler workflow drift",x=>x.reused_from.resource_sampler_exclusion.workflow_after="1".repeat(40)],
+   ["carried sampler source included",x=>x.reused_from.resource_sampler_exclusion.sampler_and_fake_tests_absent=false]);
+ }
+ for(const [name,mut] of carriedNegatives){
   const badReceipt=JSON.parse(JSON.stringify(liveEvidence));mut(badReceipt.linux_runtime);
   const bad=validateCurrentExecution(m,files,p=>p===liveReceipt?badReceipt:json(p),phaseIds).length>0;
   rejected.push({name,rejected:bad});if(!bad)errors.push("retained SDK negative accepted: "+name);

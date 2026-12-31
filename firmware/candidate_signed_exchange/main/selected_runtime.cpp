@@ -39,12 +39,14 @@ namespace {
 // Share the identical metric format across the two overlapping pools.
 // Both lines carry the same pair elapsed time; never sum their values.
 // Keep the helper separate to measure its compiler frame explicitly.
-[[gnu::noinline]] void report_heap_sample(char const* lane,char const* scope,
+// The exact lane and scope prefix is static: one variadic argument instead
+// of two, with the same diagnostic line bytes.
+[[gnu::noinline]] void report_heap_sample(char const* prefix,
     thm::ResourceSample const& sample,unsigned elapsed,unsigned pair_elapsed) noexcept {
-    std::printf("%s scope=%s phase=inhibited_boot "
+    std::printf("%s phase=inhibited_boot "
                 "free_bytes=%zu allocated_bytes=%zu largest_free_block=%zu "
                 "sum_per_heap_minimum_free_bytes=%zu elapsed_us=%u pair_elapsed_us=%u\n",
-                lane,scope,sample.free_bytes,sample.allocated_bytes,sample.largest_free_block,
+                prefix,sample.free_bytes,sample.allocated_bytes,sample.largest_free_block,
                 sample.minimum_free_bytes,
                 elapsed,pair_elapsed);
 }
@@ -67,9 +69,9 @@ namespace {
         std::puts("THERMION_SELECTED_HEAP unavailable invalid_timing");
         return;
     }
-    report_heap_sample("THERMION_SELECTED_HEAP","global_internal_8bit",pair.internal,
+    report_heap_sample("THERMION_SELECTED_HEAP scope=global_internal_8bit",pair.internal,
                        elapsed.internal_us,elapsed.pair_us);
-    report_heap_sample("THERMION_SELECTED_HEAP_DMA","internal_dma_8bit_subset",pair.dma,
+    report_heap_sample("THERMION_SELECTED_HEAP_DMA scope=internal_dma_8bit_subset",pair.dma,
                        elapsed.dma_us,elapsed.pair_us);
 }
 #endif

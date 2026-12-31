@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-13-01",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned SDK contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 685,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "92281481da7db653dcf3093eabbbda31b2fa8207",
+  "input_content_tree": "28b725ebce559d42139ca62d1aaf81ece129b626",
+  "branch": "integration/rev685-heap-sampler-owned-output",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-BOOT-HEAP-BOUNDED-REPORT-REV684-VERIFIED.json",
+  "previous_verified_commit": "548b758dd0df1607150fd7e317d250ef8a73eeed",
+  "owner_instruction": "Four real verified revisions Rev683–686; stop after Rev686, failures and docs-only do not count. Physical/field/USB Flasher excluded.",
+  "changes": [
+    "Direct output slots with all-failure clearing and exact budget semantics",
+    "Compact report prefix and explicit sampler stack selectors",
+    "46 extra fake-SDK boundary and poison-clearing assertions",
+    "Guard exact unchanged Linux staging/CMake lineage for excluded C3 entry/sampler"
+  ],
+  "change": "Replace two full temporary ResourceSample values in SDK pair traversal with synchronous uniquely owned output slots; reset both before failure return, preserving individual timestamp disposition, failure detail, exact SDK call ordering, shared and absolute-anchor budgets, and overlapping pool separation. Compact selected report prefix to one variadic argument while retaining line text. Record matched C3 compiled sampler frames including explicit optional (not assumed zero) selectors. No actuation, execution or release.",
+  "next_executable_action": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 250/250 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5349,
+  "local_focused": {
+    "status": "PARTIAL_PASS_LOCAL",
+    "sdk_resource_tests": "250/250 PASS UBSan; ASan/UBSan 250/250 with local LeakSanitizer disabled only because host ptrace denies it (initial leak sanitizer fatal, not a test assertion failure); full GitHub sanitizer run required",
+    "previous_baseline": "204/204 UBSan",
+    "documentation_consistency": "PASS",
+    "C3_measurement": "PENDING_CI"
+  },
+  "expected_focused_tests": {
+    "fit": 11,
+    "inventory": 10,
+    "retained": 40,
+    "package": 111,
+    "metrics_cost": 11,
+    "build_driver": 11,
+    "reproducibility": 8,
+    "boot_elapsed": 10,
+    "sdk_resource": 250
+  },
+  "prior_main_ci": {
+    "head": "92281481da7db653dcf3093eabbbda31b2fa8207",
+    "status": "Exact Rev684 source CI 6/6 workflows 8/8 jobs verified and main fast-forward/tree confirmed; automatic main reruns evaluated separately."
+  }
+}

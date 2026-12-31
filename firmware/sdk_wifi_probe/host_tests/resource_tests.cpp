@@ -98,7 +98,9 @@ int main(){
         case 17:clocks[2]=120;clocks[3]=121;break;
         default:break;
         }
-        HeapPairSample pair{};pair.internal.free_bytes=99;pair.dma.free_bytes=88;
+        HeapPairSample pair{P::sampled,S::sampled,
+                            {S::sampled,7,8,99,98,97,96},
+                            {S::sampled,9,10,88,87,86,85}};
         check(sample_internal_heap_pair(pair,budget)==expected&&pair.status==expected&&pair.detail==detail,"pair disposition");
         check(calls==expected_calls&&heap_calls==expected_heap,"exact pair SDK calls and masks");
         bool const good=expected==P::sampled;
@@ -110,10 +112,46 @@ int main(){
               pair.dma.minimum_free_bytes==(good?infos[1].minimum_free_bytes:0U),"separate largest and low water");
         check(pair.internal.allocated_bytes==(good?infos[0].total_allocated_bytes:0U)&&
               pair.dma.allocated_bytes==(good?infos[1].total_allocated_bytes:0U),"separate allocated bytes");
+        check(pair.internal.status==(good?S::sampled:S::invalid_budget)&&
+              pair.dma.status==(good?S::sampled:S::invalid_budget),"sampled states only on complete pair");
         check(pair.internal.began_us==(good?static_cast<std::uint64_t>(clocks[0]):0U)&&
               pair.internal.ended_us==(good?static_cast<std::uint64_t>(clocks[1]):0U)&&
               pair.dma.began_us==(good?static_cast<std::uint64_t>(clocks[2]):0U)&&
               pair.dma.ended_us==(good?static_cast<std::uint64_t>(clocks[3]):0U),"separate brackets");
+    }
+    for(unsigned mode=0;mode<7;++mode){
+        reset();pair_mode=true;
+        std::uint64_t anchor=90,budget=31;
+        P expected=P::sampled;S detail=S::sampled;
+        unsigned expected_calls=6,expected_heap=2;
+        switch(mode){
+        case 1:anchor=101;expected=P::invalid_clock;detail=S::invalid_clock;expected_calls=1;expected_heap=0;break;
+        case 2:budget=10;expected=P::too_slow;detail=S::too_slow;expected_calls=1;expected_heap=0;break;
+        case 3:budget=30;expected=P::too_slow;detail=S::too_slow;break;
+        case 4:clocks[0]=-1;expected=P::invalid_clock;detail=S::invalid_clock;expected_calls=1;expected_heap=0;break;
+        case 5:anchor=100;budget=21;break;
+        case 6:budget=20;expected=P::too_slow;detail=S::too_slow;expected_calls=3;expected_heap=1;break;
+        default:break;
+        }
+        HeapPairSample pair{P::sampled,S::sampled,
+                            {S::sampled,7,8,99,98,97,96},
+                            {S::sampled,9,10,88,87,86,85}};
+        check(sample_internal_heap_pair_since(pair,anchor,budget)==expected&&
+              pair.status==expected&&pair.detail==detail,"anchored pair disposition");
+        check(calls==expected_calls&&heap_calls==expected_heap,"anchored pair exact SDK queries");
+        bool const good=expected==P::sampled;
+        check(pair.internal.status==(good?S::sampled:S::invalid_budget)&&
+              pair.dma.status==(good?S::sampled:S::invalid_budget)&&
+              pair.internal.began_us==(good?100U:0U)&&pair.internal.ended_us==(good?110U:0U)&&
+              pair.dma.began_us==(good?111U:0U)&&pair.dma.ended_us==(good?121U:0U),"anchored pair no partial brackets");
+        check(pair.internal.free_bytes==(good?infos[0].total_free_bytes:0U)&&
+              pair.dma.free_bytes==(good?infos[1].total_free_bytes:0U)&&
+              pair.internal.allocated_bytes==(good?infos[0].total_allocated_bytes:0U)&&
+              pair.dma.allocated_bytes==(good?infos[1].total_allocated_bytes:0U)&&
+              pair.internal.minimum_free_bytes==(good?infos[0].minimum_free_bytes:0U)&&
+              pair.dma.minimum_free_bytes==(good?infos[1].minimum_free_bytes:0U)&&
+              pair.internal.largest_free_block==(good?infos[0].largest_free_block:0U)&&
+              pair.dma.largest_free_block==(good?infos[1].largest_free_block:0U),"anchored pair no partial metrics");
     }
     std::printf("THERMION_SDK_RESOURCE_CHECKS %u/%u\n",checks-failures,checks);
     return failures?1:0;

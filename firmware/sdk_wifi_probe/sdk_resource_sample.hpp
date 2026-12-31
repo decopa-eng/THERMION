@@ -32,7 +32,9 @@ struct HeapPairSample {
 };
 // Check the remaining whole-pair budget before the second heap query,
 // and detect an overrun after SDK return. Neither query is preempted.
-// Output contains no partial metrics on failure.
+// The caller exclusively owns out for this synchronous call; do not
+// observe it concurrently or from an SDK callback. Output contains no
+// partial metrics on failure; both slots are reset before return.
 [[nodiscard]] HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,
     std::uint64_t max_elapsed_us) noexcept;
 // Absolute stage anchor in the same ESP Timer domain. Charge any delay

@@ -71,7 +71,22 @@ function validateCurrentExecution(m, files, load, phaseIds) {
    const paths=carried.changed_paths;
    const targetEntry="firmware/candidate_signed_exchange/main/selected_runtime.cpp";
    const targetOnly=Array.isArray(paths)&&paths.includes(targetEntry);
-   eq(carried.scope,targetOnly?"UNCHANGED_SDK_LINUX_INPUTS_TARGET_ENTRY_ONLY":"UNCHANGED_SDK_LINUX_INPUTS_BUILD_AUDIT_ONLY","carried SDK scope");
+   const samplerPaths=["firmware/sdk_wifi_probe/sdk_resource_sample.cpp",
+     "firmware/sdk_wifi_probe/sdk_resource_sample.hpp","firmware/sdk_wifi_probe/host_tests/resource_tests.cpp"];
+   const resourceSamplerOnly=Array.isArray(paths)&&samplerPaths.some(p=>paths.includes(p));
+   eq(carried.scope,resourceSamplerOnly?(targetOnly?"UNCHANGED_SDK_LINUX_INPUTS_EXCLUDED_C3_ENTRY_AND_RESOURCE_SAMPLER":"UNCHANGED_SDK_LINUX_INPUTS_EXCLUDED_RESOURCE_SAMPLER"):
+      (targetOnly?"UNCHANGED_SDK_LINUX_INPUTS_TARGET_ENTRY_ONLY":"UNCHANGED_SDK_LINUX_INPUTS_BUILD_AUDIT_ONLY"),"carried SDK scope");
+   if(resourceSamplerOnly){
+     // The standalone Linux project does not stage the ESP heap sampler or
+     // host fake-SDK tests. Require both unchanged input declarations, not
+     // merely a file extension or an unverified assertion of equivalence.
+     const exclusion=carried.resource_sampler_exclusion;
+     eq(exclusion?.manifest_path,"firmware/candidate_signed_exchange/tls_linux/main/CMakeLists.txt","carried sampler manifest path");
+     eq(exclusion?.workflow_path,".github/workflows/software-sdk-tls-runtime.yml","carried sampler workflow path");
+     eq(sha(exclusion?.manifest_before)&&exclusion.manifest_before===exclusion.manifest_after,true,"carried sampler unchanged manifest");
+     eq(sha(exclusion?.workflow_before)&&exclusion.workflow_before===exclusion.workflow_after,true,"carried sampler unchanged workflow");
+     eq(exclusion?.sampler_and_fake_tests_absent,true,"carried sampler excluded from Linux build/staging");
+   }
    if(targetOnly){
      // Only the ESP target entry is excluded from the explicit Linux source list.
      // Record the unchanged manifest identity at both endpoints; this is
@@ -81,7 +96,7 @@ function validateCurrentExecution(m, files, load, phaseIds) {
      eq(sha(exclusion?.source_blob)&&exclusion.source_blob===exclusion.target_blob,true,"carried SDK unchanged source manifest");
      eq(exclusion?.selected_entry_absent,true,"carried SDK selected entry excluded");
    }
-   const permitted=new Set([".github/workflows/software-signed-exchange.yml",
+   const permitted=new Set([...samplerPaths,".github/workflows/software-signed-exchange.yml",
       "firmware/candidate_signed_exchange/audit_selected_runtime.py",
       "firmware/candidate_signed_exchange/selected_image_fit.py",
       "firmware/candidate_signed_exchange/selected_image_identity.py",
@@ -110,7 +125,7 @@ function validateCurrentExecution(m, files, load, phaseIds) {
       // No shared application code or SDK Linux workflow inputs allowed.
       "firmware/candidate_signed_exchange/stack_evidence.py",
       "firmware/candidate_signed_exchange/test_stack_evidence.py",
-      "tools/check_current_execution.cjs",
+      "tools/check_current_execution.cjs","tools/check_documentation_consistency.cjs",
       "CURRENT-PROJECT.json","PROJECT-STATE.md","DEVELOPMENT-BACKLOG.md"]);
    eq(Array.isArray(paths)&&paths.length>0&&new Set(paths).size===paths.length&&
       paths.every(p=>permitted.has(p)||(targetOnly&&p===targetEntry)||/^spec\/review\/CANDIDATE-.*-REV\d+(-VERIFIED)?\.json$/.test(p)),

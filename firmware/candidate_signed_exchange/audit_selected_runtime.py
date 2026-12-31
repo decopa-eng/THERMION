@@ -112,7 +112,9 @@ for c in json.loads((build/"compile_commands.json").read_text()):
                      "preview_object_bytes":layout_bytes("target_preview_layout"),
                      "bridge_object_bytes":layout_bytes("target_bridge_layout"),
                      "compiler_frames":frames,"runtime_executed":False,"selected_registered":False}
-    if rel==sampler:sampler_stack=stack_for_command(c,args,build)
+    if rel==sampler:sampler_stack=stack_for_command(c,args,build,
+        ("thm::sample_internal_heap_pair(", "thm::sample_internal_heap_pair_since(", "pair_failure("),
+        ("pair_at(", "sample_heap_at("))
     if rel in thermal_units:
         thermal_stack[rel]=stack_for_command(c,args,build,*thermal_units[rel])
 assert found==expected and entry_stack is not None and sampler_stack is not None and async_probe is not None
