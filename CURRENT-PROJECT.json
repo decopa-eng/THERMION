@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "Rev686 / WF-13/WF-19/WF-10/WF-11: reuse the serialized SDK owner event result after notification wait; verify notification/STOP/display/input-loss/terminal priority, no stale output, exact native 5357 per profile, direct SDK Linux staging and selected C3 build/resource observations. Stop only after exact verification of Rev686.",
+    "priority": "Rev686: confirm corrected same-storage reconstruction, nine new native checks, direct SDK Linux and matched C3 compiler frame/link evidence; preserve initial all-green but regressed source receipt; do not claim runtime stack or product acceptance.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -8038,7 +8038,7 @@
       "technical_review_assignment": {
         "revision": 264,
         "date": "2026-12-26",
-        "owner_statement": "bağımsız doğrulamayı sen yapacaksın",
+        "owner_statement": "ba\u011f\u0131ms\u0131z do\u011frulamay\u0131 sen yapacaks\u0131n",
         "assignee": "Ajan 00 / assistant, functional technical reviewer",
         "status": "OWNER_ASSIGNED_TECHNICAL_REVIEW",
         "review_class": "SAME_AGENT_TECHNICAL_REVIEW_NOT_INDEPENDENT",
@@ -85382,7 +85382,7 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev686 / WF-13/WF-19/WF-10/WF-11: reuse the serialized SDK owner event result after notification wait; verify notification/STOP/display/input-loss/terminal priority, no stale output, exact native 5357 per profile, direct SDK Linux staging and selected C3 build/resource observations. Stop only after exact verification of Rev686.",
+    "next": "Rev686: confirm corrected same-storage reconstruction, nine new native checks, direct SDK Linux and matched C3 compiler frame/link evidence; preserve initial all-green but regressed source receipt; do not claim runtime stack or product acceptance.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev686 / WF-13/WF-19/WF-10/WF-11: reuse the serialized SDK owner event result after notification wait; verify notification/STOP/display/input-loss/terminal priority, no stale output, exact native 5357 per profile, direct SDK Linux staging and selected C3 build/resource observations. Stop only after exact verification of Rev686.",
+      "next_executable_action": "Rev686: confirm corrected same-storage reconstruction, nine new native checks, direct SDK Linux and matched C3 compiler frame/link evidence; preserve initial all-green but regressed source receipt; do not claim runtime stack or product acceptance.",
       "verified_ci": {
         "workflows": 7,
         "native_checks_per_profile": 5349,
@@ -85461,7 +85461,7 @@
           "scope": "Exact non-actuating build artifact and package preparation within authorization; no flash or publication permission"
         },
         {
-          "id": "WF-05/WF-16–18/WF-21–22",
+          "id": "WF-05/WF-16\u201318/WF-21\u201322",
           "scope": "Separate feasible device and final acceptance; explicit authorization for physical/release"
         }
       ],
@@ -86956,7 +86956,7 @@
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev624 fully scoped verified; no Rev625 or subsequent development until explicit owner resume",
-        "resume_action": "OWNER PAUSE AFTER REV624: Rev621–624 fully verified within scoped software evidence; no Rev625 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+        "resume_action": "OWNER PAUSE AFTER REV624: Rev621\u2013624 fully verified within scoped software evidence; no Rev625 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
         "resumed_revision": 625,
         "owner_limit_revision": 626
       },
@@ -87006,7 +87006,7 @@
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev626 fully scoped verified; no Rev627 or subsequent development until explicit owner resume",
-        "resume_action": "OWNER PAUSE AFTER REV626: Rev625–626 fully verified within scoped software evidence; no Rev627 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+        "resume_action": "OWNER PAUSE AFTER REV626: Rev625\u2013626 fully verified within scoped software evidence; no Rev627 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
         "resumed_revision": 627,
         "owner_limit_revision": 628
       },
@@ -87047,7 +87047,7 @@
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev628 fully scoped verified; no Rev629 or subsequent development until explicit owner resume",
-        "resume_action": "OWNER PAUSE AFTER REV628: Rev627–628 fully verified within scoped software evidence; no Rev629 or subsequent work authorized in this session. On explicit owner resume, WF-10 / WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+        "resume_action": "OWNER PAUSE AFTER REV628: Rev627\u2013628 fully verified within scoped software evidence; no Rev629 or subsequent work authorized in this session. On explicit owner resume, WF-10 / WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
         "resumed_revision": 629,
         "owner_limit_revision": 629
       },
@@ -87275,7 +87275,7 @@
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev636 included in explicit assignment and completed; no Rev637 started or authorized in this assignment.",
-        "resume_action": "OWNER PAUSE AFTER REV636: Rev633–636 fully verified within scoped software evidence. Stop; no Rev637 or subsequent work authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: prioritize feasible target web architecture for bounded TCPIP dispatch/release and trusted TCP descriptor provenance using the existing pinned SDK contract review; do not repeat settled signed cutoff work unless a new concrete defect is shown. No hard syscall latency, target web, external, physical, independent, product or release admission.",
+        "resume_action": "OWNER PAUSE AFTER REV636: Rev633\u2013636 fully verified within scoped software evidence. Stop; no Rev637 or subsequent work authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: prioritize feasible target web architecture for bounded TCPIP dispatch/release and trusted TCP descriptor provenance using the existing pinned SDK contract review; do not repeat settled signed cutoff work unless a new concrete defect is shown. No hard syscall latency, target web, external, physical, independent, product or release admission.",
         "resumed_revision": 637,
         "owner_limit_revision": 638
       },
@@ -87913,7 +87913,7 @@
           655
         ],
         "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json",
-        "next": "OWNER CHECKPOINT AFTER REV655: three verified firmware revisions 653–655 completed; stop until explicit continuation. Next single Rev656 / WF-12 / WF-13 / WF-15 / INT-344-B: validate and implement bounded disposition handoff from retired isolated preview to its local operator-facing qualification lifecycle, distinguishing an unresolved terminal ticket from a completed cleanup without repolling or granting reuse; preserve selected/external/physical/product/release gates. Then reassess remaining selected integration, passive resource evidence and offline quarantined package preparation."
+        "next": "OWNER CHECKPOINT AFTER REV655: three verified firmware revisions 653\u2013655 completed; stop until explicit continuation. Next single Rev656 / WF-12 / WF-13 / WF-15 / INT-344-B: validate and implement bounded disposition handoff from retired isolated preview to its local operator-facing qualification lifecycle, distinguishing an unresolved terminal ticket from a completed cleanup without repolling or granting reuse; preserve selected/external/physical/product/release gates. Then reassess remaining selected integration, passive resource evidence and offline quarantined package preparation."
       },
       "sdk_async_preview_cleanup_handoff": {
         "revision": 656,
@@ -102857,6 +102857,14 @@
         },
         "physical_operation_authorized": false,
         "release_authorized": false
+      },
+      "rev686_interim_regression": {
+        "receipt": "spec/review/REV686-INTERIM-RESOURCE-REGRESSION.json",
+        "commit": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+        "status": "CI_PASSED_RESOURCE_REGRESSION_NOT_ACCEPTED",
+        "selected_app_delta_bytes": 144,
+        "baseline_dispatch_frame_bytes": 176,
+        "candidate_dispatch_frame_bytes": 352
       }
     },
     "historical_integration_through_rev360": {

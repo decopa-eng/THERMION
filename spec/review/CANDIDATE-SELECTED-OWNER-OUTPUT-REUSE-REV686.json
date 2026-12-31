@@ -24,22 +24,25 @@
   "branch": "integration/rev686-owner-output-reuse",
   "previous_verified": "spec/review/CANDIDATE-SELECTED-HEAP-SAMPLER-OWNED-OUTPUT-REV685-VERIFIED.json",
   "previous_verified_commit": "9dae8078fc312e46a2a403674aeebb473e82f122",
-  "owner_instruction": "Four real verified revisions Rev683–686; stop after Rev686, failures and docs-only do not count. Physical/field/USB Flasher excluded.",
+  "owner_instruction": "Four real verified revisions Rev683\u2013686; stop after Rev686, failures and docs-only do not count. Physical/field/USB Flasher excluded.",
   "changes": [
     "Retire all previous event observations before serialized notification dispatch.",
     "Preserve by-value entry, use owned event after SDK wait for advance and advance_until.",
     "Eight new real native checks with poisoned outputs: STOP, work, display, malformed, terminal, input loss, invalid cadence and clock failure.",
-    "Capture optional actual C3 dispatch_into per-function frame evidence without inferring absent frames equal zero."
+    "Capture optional actual C3 dispatch_into per-function frame evidence without inferring absent frames equal zero.",
+    "Correct frame expansion by retaining the original NRVO-friendly by-value dispatcher and directly reconstructing a trivially destructible exclusively owned result in the same storage (C++ guaranteed prvalue elision; no heap).",
+    "Apply direct storage reuse on clock-failure network result as well; add one poisoned wake/claim clock failure assertion."
   ],
-  "change": "Reuse an exclusively owned NetworkOwnerEventResult after actual SDK notification wait instead of constructing and assigning a second full result. Preserve original notification grammar, ready/wake/timeout, caller identity, terminal and STOP priority, and no stale claim/display/turn/wake. No new authority or execution.",
-  "next_executable_action": "Rev686 / WF-13/WF-19/WF-10/WF-11: reuse the serialized SDK owner event result after notification wait; verify notification/STOP/display/input-loss/terminal priority, no stale output, exact native 5357 per profile, direct SDK Linux staging and selected C3 build/resource observations. Stop only after exact verification of Rev686.",
+  "change": "Reuse one exclusively owned event and network observation storage after SDK notification wait or clock failure, with direct prvalue construction and unchanged by-value dispatcher. Preserve priority, no stale observations, original logical STOP, task identity and gates; reject resource regression.",
+  "next_executable_action": "Rev686: confirm corrected same-storage reconstruction, nine new native checks, direct SDK Linux and matched C3 compiler frame/link evidence; preserve initial all-green but regressed source receipt; do not claim runtime stack or product acceptance.",
   "expected_isolated_units": 87,
-  "expected_native_checks": 5357,
+  "expected_native_checks": 5358,
   "local_focused": {
     "status": "PARTIAL_PASS_LOCAL",
     "header_stub": "8/8 owner output and 7/7 fake RTOS wait checks with actual patched headers, minimal dependencies, warnings and UBSan in scratch preflight; not actual SDK/native CI, not independent acceptance.",
     "documentation_consistency": "PASS pending exact source CI",
-    "C3_measurement": "PENDING_CI"
+    "C3_measurement": "PENDING_CI",
+    "correction": "Exact native translation unit syntax check with actual headers and warning flags; actual corrected native/SDK/C3 CI pending."
   },
   "expected_focused_tests": {
     "fit": 11,
@@ -54,5 +57,10 @@
   "prior_main_ci": {
     "head": "a97ef6f71d975f466bc71e57503ff7aa3720d38d",
     "status": "Exact prior Rev685 source jobs verified and main nonforce fast-forward/tree confirmed; automatic main reruns evaluated separately."
+  },
+  "superseded_source_attempt": {
+    "commit": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+    "receipt": "spec/review/REV686-INTERIM-RESOURCE-REGRESSION.json",
+    "status": "CI_PASSED_RESOURCE_REGRESSION_NOT_ACCEPTED"
   }
 }

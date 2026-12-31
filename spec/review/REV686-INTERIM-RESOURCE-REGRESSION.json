@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "revision": 686,
+  "status": "CI_PASSED_RESOURCE_REGRESSION_NOT_ACCEPTED",
+  "tested_commit": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+  "tested_tree": "378cfb2780db051ce14e58c4e9792d2d56ecb487",
+  "baseline_revision": 685,
+  "baseline_source": "9dae8078fc312e46a2a403674aeebb473e82f122",
+  "matched_environment": true,
+  "baseline_app_bytes": 665120,
+  "selected_app_bytes": 665264,
+  "selected_app_delta_bytes": 144,
+  "baseline_frames": {
+    "dynamic_bounded": 0,
+    "dynamic_unbounded": 0,
+    "functions": 23,
+    "largest_frames": [
+      {
+        "bytes": 432,
+        "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+        "kind": "static"
+      },
+      {
+        "bytes": 208,
+        "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:133:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+        "kind": "static"
+      },
+      {
+        "bytes": 208,
+        "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:52:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+        "kind": "static"
+      },
+      {
+        "bytes": 176,
+        "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:75:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+        "kind": "static"
+      },
+      {
+        "bytes": 128,
+        "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+        "kind": "static"
+      }
+    ],
+    "matched_function_records": {
+      "NetworkOwnerLoop<Root>::dispatch(bool)": [
+        {
+          "bytes": 208,
+          "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:133:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+        {
+          "bytes": 176,
+          "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:75:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "SdkNetworkOwnerLoop<Root>::advance()": [
+        {
+          "bytes": 208,
+          "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:52:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+      "SelectedRuntimeRoot::providers_unavailable()": [
+        {
+          "bytes": 112,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:49:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+          "kind": "static"
+        }
+      ],
+      "report_boot_heap()": [
+        {
+          "bytes": 128,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+          "kind": "static"
+        }
+      ],
+      "report_boot_reset()": [
+        {
+          "bytes": 16,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:19:24:void {anonymous}::report_boot_reset()",
+          "kind": "static"
+        }
+      ],
+      "report_boot_stack()": [
+        {
+          "bytes": 16,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:27:24:void {anonymous}::report_boot_stack()",
+          "kind": "static"
+        }
+      ],
+      "report_heap_sample(": [
+        {
+          "bytes": 0,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:44:24:void {anonymous}::report_heap_sample(const char*, const thm::ResourceSample&, unsigned int, unsigned int)",
+          "kind": "static"
+        }
+      ],
+      "void app_main()": [
+        {
+          "bytes": 432,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+          "kind": "static"
+        }
+      ]
+    }
+  },
+  "candidate_frames": {
+    "dynamic_bounded": 0,
+    "dynamic_unbounded": 0,
+    "functions": 23,
+    "largest_frames": [
+      {
+        "bytes": 432,
+        "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+        "kind": "static"
+      },
+      {
+        "bytes": 352,
+        "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:84:10:void thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications_into(uint32_t, thm::qualification::NetworkOwnerEventResult&) [with Root = thm::qualification::SelectedRuntimeRoot]",
+        "kind": "static"
+      },
+      {
+        "bytes": 208,
+        "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:142:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+        "kind": "static"
+      },
+      {
+        "bytes": 208,
+        "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:52:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+        "kind": "static"
+      },
+      {
+        "bytes": 128,
+        "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+        "kind": "static"
+      }
+    ],
+    "matched_function_records": {
+      "NetworkOwnerLoop<Root>::dispatch(bool)": [
+        {
+          "bytes": 208,
+          "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:142:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "NetworkOwnerLoop<Root>::dispatch_notifications(": [],
+      "NetworkOwnerLoop<Root>::dispatch_notifications_into(": [
+        {
+          "bytes": 352,
+          "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:84:10:void thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications_into(uint32_t, thm::qualification::NetworkOwnerEventResult&) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "SdkNetworkOwnerLoop<Root>::advance()": [
+        {
+          "bytes": 208,
+          "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:52:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+      "SelectedRuntimeRoot::providers_unavailable()": [
+        {
+          "bytes": 112,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:49:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+          "kind": "static"
+        }
+      ],
+      "report_boot_heap()": [
+        {
+          "bytes": 128,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+          "kind": "static"
+        }
+      ],
+      "report_boot_reset()": [
+        {
+          "bytes": 16,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:19:24:void {anonymous}::report_boot_reset()",
+          "kind": "static"
+        }
+      ],
+      "report_boot_stack()": [
+        {
+          "bytes": 16,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:27:24:void {anonymous}::report_boot_stack()",
+          "kind": "static"
+        }
+      ],
+      "report_heap_sample(": [
+        {
+          "bytes": 0,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:44:24:void {anonymous}::report_heap_sample(const char*, const thm::ResourceSample&, unsigned int, unsigned int)",
+          "kind": "static"
+        }
+      ],
+      "void app_main()": [
+        {
+          "bytes": 432,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+          "kind": "static"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "compile_commands": 937,
+    "dependency_lock": {
+      "bytes": 518,
+      "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
+    },
+    "epoch": "1798156800",
+    "normalized_compile_commands_sha256": "3fd215274c9548dd8d535ab7d4ea0a8c2e5403ef8cdbb195c556ae397deb5272",
+    "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "sdk_image": "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+    "sdkconfig": {
+      "bytes": 72340,
+      "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
+    }
+  },
+  "workflows": [
+    {
+      "id": 52991972057,
+      "name": "Software isolated signed HTTP exchange",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52991971956,
+      "name": "Neutral specification consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52991972144,
+      "name": "Documentation consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52991972027,
+      "name": "Independent review preparation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52991971972,
+      "name": "Development workflow consistency",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52991972084,
+      "name": "Software actual SDK TLS runtime",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 164076537390,
+      "name": "native (OFF)",
+      "head_sha": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52991972057,
+      "exact_checkout_verified": true
+    },
+    {
+      "id": 164076537796,
+      "name": "native (ON)",
+      "head_sha": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52991972057,
+      "exact_checkout_verified": true
+    },
+    {
+      "id": 164076537891,
+      "name": "isolated-link",
+      "head_sha": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52991972057,
+      "exact_checkout_verified": true
+    },
+    {
+      "id": 164076537482,
+      "name": "neutral-specification",
+      "head_sha": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52991971956,
+      "exact_checkout_verified": true
+    },
+    {
+      "id": 164076537716,
+      "name": "docs-consistency",
+      "head_sha": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52991972144,
+      "exact_checkout_verified": true
+    },
+    {
+      "id": 164076537540,
+      "name": "review-preparation",
+      "head_sha": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52991972027,
+      "exact_checkout_verified": true
+    },
+    {
+      "id": 164076537317,
+      "name": "plan-consistency",
+      "head_sha": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52991971972,
+      "exact_checkout_verified": true
+    },
+    {
+      "id": 164076537443,
+      "name": "linux-sdk",
+      "head_sha": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52991972084,
+      "exact_checkout_verified": true
+    }
+  ],
+  "decision": "Do not promote first source: 144 B app growth, dispatcher frame 176 to 352 B, advance remains 208 B. No demonstrated stack reduction. Correct within Rev686; original passing functional evidence retained, no claim of CI failure or optimization acceptance.",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false
+}

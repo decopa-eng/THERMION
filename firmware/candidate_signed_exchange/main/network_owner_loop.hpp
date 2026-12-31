@@ -2,6 +2,8 @@
 #include "candidate_application.hpp"
 #include "platform_clock.hpp"
 #include "network_owner_notification.hpp"
+#include <new>
+#include <type_traits>
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 // Cooperative scheduling adapter for an already constructed, serialized
@@ -57,6 +59,13 @@ public:
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
         return clock_failed();
     }
+    // Only the network observation is owned here. A waiting SDK event
+    // has no STOP/display. Construct the terminal observation directly;
+    // never return the stale wake or allocate another large result.
+    void wait_clock_failed_into(NetworkLoopResult& result) noexcept {
+        static_assert(std::is_trivially_destructible_v<NetworkLoopResult>);
+        ::new (static_cast<void*>(&result)) NetworkLoopResult(wait_clock_failed());
+    }
     // Observe the additional clock sample used to compute a wait. A
     // regression between dispatch and wait is terminal too.
     [[nodiscard]] bool observe_wait_clock(std::optional<candidate::NetworkTick> now) noexcept {
@@ -73,31 +82,22 @@ public:
     // with a later dashboard read (that read can itself observe loss).
     // No display cache, extra polling cadence or provider start.
     [[nodiscard]] NetworkOwnerEventResult dispatch_notifications(std::uint32_t bits) noexcept {
+        // One named event result on every path, eligible for NRVO.
+        // Keep terminal, STOP and display results mutually exclusive.
         NetworkOwnerEventResult result{};
-        dispatch_notifications_into(bits,result);
-        return result;
-    }
-    // Caller owns the output for this serialized dispatch. Retire every
-    // previous observation before testing busy, terminal, STOP or time.
-    // The result is not shared with a producer, callback or nested turn.
-    // This avoids a second full event temporary after the SDK wait.
-    void dispatch_notifications_into(std::uint32_t bits,NetworkOwnerEventResult& result) noexcept {
-        result.network.state=NetworkLoopState::invalid;
-        result.network.turn.reset();result.network.wake.reset();
-        result.stop.reset();result.display.reset();
-        if(busy_)return;
-        if(input_lost_){result.network.state=NetworkLoopState::input_lost;return;}
-        if(notification_invalid_){result.network.state=NetworkLoopState::notification_invalid;return;}
+        if(busy_)return result;
+        if(input_lost_){result.network.state=NetworkLoopState::input_lost;return result;}
+        if(notification_invalid_){result.network.state=NetworkLoopState::notification_invalid;return result;}
         if(bits&owner_input_loss_bit){
             struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
             input_lost_=true;initialized_=false;display_pending_=false;wake_.reset();
             if(!failed_)root_.close();
             result.network.state=NetworkLoopState::input_lost;
-            return;
+            return result;
         }
         // Clock failure already closed the root. Preserve the terminal
         // result before any new STOP, presentation or work dispatch.
-        if(failed_){result.network.state=NetworkLoopState::clock_failed;return;}
+        if(failed_){result.network.state=NetworkLoopState::clock_failed;return result;}
         // The reserved slot is a typed local protocol. Unknown bits are
         // not a timeout or permission to drive known coalesced work.
         // Retire with logical STOP via close(), without a false STOP
@@ -107,14 +107,14 @@ public:
             notification_invalid_=true;initialized_=false;display_pending_=false;wake_.reset();
             root_.close();
             result.network.state=NetworkLoopState::notification_invalid;
-            return;
+            return result;
         }
-        if(bits&owner_stop_bit){result.stop=local_stop();return;}
+        if(bits&owner_stop_bit){result.stop=local_stop();return result;}
         if(bits&owner_display_bit)display_pending_=true;
         result.network=dispatch((bits&owner_work_bit)!=0);
         if(result.network.state==NetworkLoopState::clock_failed||result.network.state==NetworkLoopState::invalid)
             display_pending_=false;
-        if(result.network.state!=NetworkLoopState::waiting||!display_pending_)return;
+        if(result.network.state!=NetworkLoopState::waiting||!display_pending_)return result;
         display_pending_=false;
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
         result.display=root_.local_dashboard();
@@ -123,18 +123,28 @@ public:
         // clock retires the root just as it does after network work.
         const auto after=platform_monotonic_tick();
         if(!after||(last_&&*after<*last_)){
-            result.display.reset();result.network=clock_failed();return;
+            result.display.reset();result.network=clock_failed();return result;
         }
         last_=after;
         // Consume the attempted request, not the due network turn. Keep
         // the original now-due wake even if the dashboard observed
         // retirement; the SDK adapter must not wait indefinitely. No
         // automatic display retry or coalesced network claim.
-        if(wake_&&*after>=*wake_){result.display.reset();return;}
+        if(wake_&&*after>=*wake_){result.display.reset();return result;}
         if(result.display->wifi==WifiConnectionState::retired||result.display->wifi==WifiConnectionState::closed){
             initialized_=false;wake_.reset();result.network.wake.reset();
         }
-        return;
+        return result;
+    }
+    // The caller owns one complete, non-overlapping result for this
+    // serialized dispatch. No callback or producer observes its storage.
+    // Reconstruct it from the by-value prvalue directly in that storage:
+    // C++ guaranteed copy elision avoids a second full event temporary.
+    // Retaining the NRVO-friendly dispatcher also avoids its earlier
+    // assignment-into-caller frame expansion. No allocation or retry.
+    void dispatch_notifications_into(std::uint32_t bits,NetworkOwnerEventResult& result) noexcept {
+        static_assert(std::is_trivially_destructible_v<NetworkOwnerEventResult>);
+        ::new (static_cast<void*>(&result)) NetworkOwnerEventResult(dispatch_notifications(bits));
     }
     // signaled bypasses the wake only for an explicit owner event/new work.
     // Early timer dispatch is cheap: no root/provider read. Missing or

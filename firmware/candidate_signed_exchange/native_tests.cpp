@@ -7000,7 +7000,11 @@ void application_wifi_setup_tests(){
               "invalid cadence returns no stale event");
         LossRoot clock_root;
         NetworkOwnerLoop clock_result_loop(clock_root,1,2);
-        (void)clock_result_loop.wait_clock_failed();
+        result={};
+        result.network.turn.emplace();result.network.wake=123;
+        clock_result_loop.wait_clock_failed_into(result.network);
+        check(result.network.state==NetworkLoopState::clock_failed&&empty(result)&&
+              clock_root.closes==1,"owned wait clock failure removes stale wake and network claim");
         poison(result);clock_result_loop.dispatch_notifications_into(owner_stop_bit,result);
         check(result.network.state==NetworkLoopState::clock_failed&&empty(result)&&
               clock_root.closes==1&&!clock_root.stops,"owned output preserves clock-failure retirement");

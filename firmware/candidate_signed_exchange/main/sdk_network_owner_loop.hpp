@@ -61,7 +61,7 @@ public:
             if(!loop_.observe_wait_clock(now)||!now){
                 // Waiting had neither STOP nor display. Replace only the
                 // network result; no prior wake or turn may escape.
-                result.network=loop_.wait_clock_failed();
+                loop_.wait_clock_failed_into(result.network);
                 return result;
             }
             // Linux uses 64-bit ticks; ESP32-C3 uses 32-bit ticks.
@@ -92,7 +92,7 @@ public:
         if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
         const auto now=platform_monotonic_tick();
         if(!loop_.observe_wait_clock(now)||!now){
-            result.network=loop_.wait_clock_failed();
+            loop_.wait_clock_failed_into(result.network);
             return result;
         }
         if(result.network.wake&&*result.network.wake<upper)upper=*result.network.wake;
