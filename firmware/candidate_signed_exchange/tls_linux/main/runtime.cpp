@@ -223,6 +223,13 @@ extern "C" void app_main(){
         std::printf("THERMION_SDK_ASYNC_TERMINAL_PROGRESS %u/9\n",checks);
         std::fflush(stdout);std::exit(checks==9?0:1);
     }
+    if(mode&&(std::strcmp(mode,"async_entry")==0||std::strcmp(mode,"async_entry_denied")==0)){
+        const bool approved=std::strcmp(mode,"async_entry")==0;
+        const auto expected=approved?19u:10u;
+        const auto checks=sdk_async_preview_entry_checks(approved);
+        std::printf("THERMION_SDK_ASYNC_ENTRY_CASE %s %u/%u\n",mode,checks,expected);
+        std::fflush(stdout);std::exit(checks==expected?0:1);
+    }
     if(mode&&std::strcmp(mode,"async_preview")==0){
         const auto checks=sdk_async_preview_checks(false);
         std::printf("THERMION_SDK_ASYNC_PREVIEW %u/17\n",checks);

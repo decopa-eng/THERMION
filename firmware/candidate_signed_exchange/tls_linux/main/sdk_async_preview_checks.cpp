@@ -1,5 +1,6 @@
 #include "sdk_async_preview_checks.hpp"
 #include "sdk_async_preview_owner.hpp"
+#include "sdk_async_preview_entry.hpp"
 #include "sdk_web_worker_task.hpp"
 #include "web_async_preview.hpp"
 #include "selected_runtime.hpp"
@@ -622,6 +623,146 @@ unsigned sdk_async_preview_terminal_progress_checks(){
           "post-terminal notification not consumed and root cannot revive");
     std::puts("THERMION_SDK_ASYNC_TERMINAL_PROGRESS_WITNESS worker_live=1 owner_yield=1 exact_drain=1 peer_eof=1 no_dispatch=1 settled_nonblocking=1");
     std::puts("THERMION_SDK_ASYNC_HANDOFF_UPPER_WITNESS result_driven=1 settled_release=1 stable=1 no_dispatch=1");
+    return n;
+}
+
+// Execute the exact four retained C3 entry functions, not a test-only
+// domain or port. The fixture uses only read-only worker observations;
+// no raw listen port, ticket, worker handle or authorization is exported.
+unsigned sdk_async_preview_entry_checks(bool approved){
+    using namespace web_worker_test;
+    using T=SdkAsyncPreviewTurn;
+    using W=SdkWebWorkerState;
+    using P=SdkAsyncTerminalPresentation;
+    unsigned n=0;
+    auto check=[&](bool ok,char const* label){
+        if(!ok){std::fprintf(stderr,"THERMION_SDK_ASYNC_ENTRY_FAILURE %s\n",label);::thm::qualification::test_diagnostic::abort_at();}
+        ++n;
+    };
+    static SelectedRuntimeRoot root,wrong_root;
+    const auto owner=xTaskGetCurrentTaskHandle();
+    static SdkNetworkOwnerLoop loop(root,owner,20000,100000);
+    static unsigned reads=0;
+    const auto approval=[]() noexcept {++reads;return true;};
+    const auto never=[]() noexcept -> bool {std::abort();};
+    const auto refused=SdkAsyncPreviewTurnResult{};
+    const SdkAsyncPreviewTerminalDiagnostic sentinel{AsyncPreviewTicketDisposition::rejected,
+        SdkAsyncWorkerDisposition::uncertain,42};
+    SdkAsyncPreviewTerminalDiagnostic diagnostic=sentinel;
+    auto& worker=SdkWebWorkerTask::instance();
+    check(thm_async_target_domain_turn(never)==refused&&thm_async_target_domain_turn(nullptr)==refused&&
+          !thm_async_target_domain_diagnostic(diagnostic)&&diagnostic==sentinel&&
+          thm_async_target_domain_present()==P::unavailable&&worker.state()==W::dormant,
+          "unarmed entry inert, no callback or output mutation");
+    check(!thm_async_target_domain_arm(wrong_root,loop,true,now(),now()+3000000)&&
+          worker.state()==W::dormant,"wrong root cannot reserve entry");
+    struct Foreign {
+        SelectedRuntimeRoot& root;
+        SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop;
+        std::atomic<bool> done{},denied{};
+    };
+    static Foreign foreign{root,loop};
+    const auto run_foreign=[&]{
+        foreign.done.store(false,std::memory_order_relaxed);
+        foreign.denied.store(false,std::memory_order_relaxed);
+        const auto probe=[](void* opaque){
+            auto& f=*static_cast<Foreign*>(opaque);
+            const SdkAsyncPreviewTerminalDiagnostic before{AsyncPreviewTicketDisposition::rejected,
+                SdkAsyncWorkerDisposition::uncertain,42};
+            auto out=before;
+            const bool denied=!thm_async_target_domain_arm(f.root,f.loop,true,now(),now()+3000000)&&
+                thm_async_target_domain_turn([]() noexcept -> bool {std::abort();})==SdkAsyncPreviewTurnResult{}&&
+                !thm_async_target_domain_diagnostic(out)&&out==before&&
+                thm_async_target_domain_present()==SdkAsyncTerminalPresentation::unavailable;
+            f.denied.store(denied,std::memory_order_relaxed);
+            f.done.store(true,std::memory_order_release);
+            vTaskDelete(nullptr);
+        };
+        if(xTaskCreate(probe,"thm-q-entry-foreign",4096,&foreign,tskIDLE_PRIORITY,nullptr)!=pdPASS)
+            ::thm::qualification::test_diagnostic::abort_at();
+        const auto limit=now()+3000000;
+        while(!foreign.done.load(std::memory_order_acquire)){
+            if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
+            vTaskDelay(1);
+        }
+        return foreign.denied.load(std::memory_order_relaxed);
+    };
+    check(run_foreign()&&worker.state()==W::dormant,"foreign before arm cannot claim slot or inspect");
+    const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
+        return xTaskNotify(owner,bits,eSetBits)==pdPASS;
+    },[&]() noexcept {return loop.try_advance();},[&](char const* report) noexcept {
+        return selected_runtime_publish(root,report);
+    });
+    check(boot==SelectedBootStatus::ready&&root.inhibited()&&root.thermal_denial_observed(),
+          "explicit inhibited local root boot");
+    const auto start=now();
+    check(thm_async_target_domain_arm(root,loop,approved,start,start+3000000)==approved,
+          "only explicit owner arm, false local approval refuses");
+    check(!thm_async_target_domain_arm(root,loop,true,now(),now()+3000000)&&reads==0,
+          "same task duplicate does not rebind or call gate");
+    if(!approved){
+        check(worker.state()==W::start_failed,"denied startup never starts worker");
+        const auto denied=thm_async_target_domain_turn(never);
+        check(denied.turn==T::retired&&denied.cleanup==Handoff::uncertain&&!denied.needs_cleanup_turn(),
+              "denied arm is terminal uncertain, not released");
+        check(thm_async_target_domain_diagnostic(diagnostic)&&diagnostic.ticket==AsyncPreviewTicketDisposition::none&&
+              diagnostic.worker==SdkAsyncWorkerDisposition::uncertain&&!diagnostic.minimum_untouched_stack_bytes&&
+              thm_async_target_domain_present()==P::published,"denied startup owner-local truthful report");
+        check(run_foreign()&&!thm_async_target_domain_arm(root,loop,true,now(),now()+3000000),
+              "foreign and duplicate denied after refused startup");
+        std::puts("THERMION_SDK_ASYNC_ENTRY_DENIED_WITNESS one_shot=1 uncertain=1 no_task=1 foreign_refused=1");
+        return n;
+    }
+    check(worker.state()==W::launching&&!thm_async_target_domain_diagnostic(diagnostic)&&diagnostic==sentinel&&
+          thm_async_target_domain_present()==P::unavailable,"arm launches worker but no terminal access");
+    check(run_foreign(),"foreign after arm refused without invoking approval");
+    const auto ready_limit=now()+3000000;
+    while(worker.state()==W::launching){
+        if(now()>=ready_limit)::thm::qualification::test_diagnostic::abort_at();
+        vTaskDelay(1);
+    }
+    check(worker.state()==W::running,"actual SDK worker ready");
+    // First idle owner turn submits the open ticket. The lower priority
+    // worker cannot consume it until the owner allows scheduling.
+    SdkAsyncPreviewTurnResult result;
+    do{
+        if(now()>=ready_limit)::thm::qualification::test_diagnostic::abort_at();
+        result=thm_async_target_domain_turn(approval);
+        if(result.turn!=T::priority&&result.turn!=T::idle)::thm::qualification::test_diagnostic::abort_at();
+    }while(result.turn!=T::idle);
+    check(reads>0&&result.cleanup==Handoff::not_applicable,"live gate and first bounded preview command");
+    check(signal_owner_stop(owner)&&signal_owner_display(owner)&&
+          thm_async_target_domain_turn(nullptr)==refused,"null callback cannot consume queued STOP");
+    result=thm_async_target_domain_turn(approval);
+    check(result.turn==T::retired&&result.cleanup==Handoff::worker_pending&&result.needs_cleanup_turn()&&
+          root.inhibited()&&root.owner_available(),"STOP priority propagates live worker disposition");
+    check(thm_async_target_domain_diagnostic(diagnostic)&&diagnostic.ticket==AsyncPreviewTicketDisposition::pending&&
+          diagnostic.worker==SdkAsyncWorkerDisposition::pending,"STOP preserves exact outstanding ticket");
+    const auto stopped_reads=reads;
+    const auto limit=now()+3000000;
+    while(result.needs_cleanup_turn()){
+        if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
+        result=thm_async_target_domain_turn(never);
+        if(result.turn!=T::retired)::thm::qualification::test_diagnostic::abort_at();
+    }
+    check(result.cleanup==Handoff::released&&worker.state()==W::released&&reads==stopped_reads,
+          "typed entry result alone drives cleanup to actual release");
+    check(thm_async_target_domain_diagnostic(diagnostic)&&diagnostic.ticket==AsyncPreviewTicketDisposition::drained&&
+          diagnostic.worker==SdkAsyncWorkerDisposition::released&&!diagnostic.minimum_untouched_stack_bytes&&
+          thm_async_target_domain_present()==P::published,"released exact drain and real terminal stdout");
+    check(run_foreign()&&!thm_async_target_domain_arm(root,loop,true,now(),now()+3000000),
+          "foreign and duplicate denied after release");
+    check(signal_owner_input_loss(owner)&&
+          (result=thm_async_target_domain_turn(never)).turn==T::owner_terminal&&
+          result.cleanup==Handoff::released&&!result.needs_cleanup_turn()&&!root.owner_available(),
+          "terminal root remains distinct from web retirement");
+    check(signal_owner_display(owner)&&thm_async_target_domain_turn(never)==result&&
+          thm_async_target_domain_turn(nullptr)==refused&&reads==stopped_reads,
+          "settled terminal entry nonblocking and no approval");
+    std::uint32_t received{};
+    check(xTaskNotifyWait(0,UINT32_MAX,&received,0)==pdTRUE&&(received&owner_display_bit)!=0&&
+          root.inhibited(),"terminal notification remains unconsumed");
+    std::puts("THERMION_SDK_ASYNC_ENTRY_WITNESS unarmed=1 foreign=1 wrong_root=1 duplicate=1 null=1 stop=1 exact_drain=1 released=1 terminal=1");
     return n;
 }
 }

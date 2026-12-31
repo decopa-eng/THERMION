@@ -80,6 +80,8 @@ storage = {
     "worker_tcb": reservation("target_worker_tcb"),
     "worker_channel_domain": reservation("SdkWebWorkerTask::instance()::domain"),
     "preview_composition_slot": reservation("target_domain_slot()::slot"),
+    "entry_owner": reservation("target_domain_owner"),
+    "entry_claim": reservation("target_domain_claimed"),
 }
 assert storage["worker_stack"] == 4096
 assert storage["worker_tcb"] > 0 and storage["worker_channel_domain"] > 0

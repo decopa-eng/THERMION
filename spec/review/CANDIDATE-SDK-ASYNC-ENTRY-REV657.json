@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 657,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "1e66ce1a2ca33e7e814f8a6dc48f9cae065c8d45",
+  "input_content_tree": "d551a9bc971ace2e16feb40a4e8bd1b78e019d52",
+  "branch": "integration/rev657",
+  "previous_verified": "spec/review/CANDIDATE-SDK-ASYNC-CLEANUP-HANDOFF-REV656-VERIFIED.json",
+  "previous_verified_commit": "589307331d73e4cc5b2e2303a2597c38939ffb08",
+  "owner_instruction": "2026-12-31 explicit owner continuation: complete only Rev657, then stop at verified one-revision checkpoint.",
+  "changes": [
+    "firmware/candidate_signed_exchange/audit_retained_preview_bridge.py",
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/CMakeLists.txt",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_entry.hpp"
+  ],
+  "next_executable_action": "WF-10 / WF-12 / WF-15 / INT-344-B: verify exact Rev657 shared Linux/C3 isolated SDK entry lifecycle, selected exclusion and retained target link; controlled main promotion then stop at explicit one-revision owner checkpoint.",
+  "expected_isolated_units": 87,
+  "prior_main_ci": {
+    "main_confirmation": "1e66ce1a2ca33e7e814f8a6dc48f9cae065c8d45",
+    "source": "589307331d73e4cc5b2e2303a2597c38939ffb08",
+    "main_run_snapshot": [
+      {
+        "id": 52906782049,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52906781945,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52906781940,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52906781976,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52906782011,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52906781995,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "defect": "Only the direct SDK domain was exercised on Linux; the retained target entry adapter lacked shared execution and read the optional composition slot before task identity checks, including a possible concurrent startup access.",
+  "design": "Compile the same four isolated entry functions in SDK Linux and C3. Serialize a one-shot boot claim on the pinned single-core scheduler and release-publish the owner only after construction/arm; reject foreign/unarmed/null before slot access, preserve failed startup diagnostic and no restart. Verify STOP priority and result-driven terminal drain through the exact entry, with no selected activation or exported port.",
+  "tests_planned": [
+    "Exact source CI: two native profiles 5335 each; actual SDK Linux prior cases and exact shared entry approved 19/19, denied 10/10; isolated and selected C3 links and retained entry storage/exclusion checks; documentation/plan/review/neutral guards."
+  ],
+  "limitations": [
+    "Task-context boot-lifetime owner, root and loop must outlive entry. No rebind or reuse. Single-core pinned SDK only.",
+    "Linux actual SDK scheduler and synthetic local-only worker; C3 retained uncalled link only. No device CPU/heap/stack/physical or field evidence. No external producer, product/release admission, upload, flash or OTA."
+  ],
+  "expected_native_checks": 5335,
+  "local_focused": {
+    "scope": "Source technical self-review, Python syntax checks and scoped Git whitespace check; actual runtime delegated to exact SDK CI, not inferred from syntax."
+  }
+}

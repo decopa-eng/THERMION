@@ -2,7 +2,7 @@
 set(CAND "${CMAKE_CURRENT_LIST_DIR}/../../main")
 set(FW "${CAND}/../..")
 set(SODIUM "${FW}/../sodium-install")
-idf_component_register(SRCS "runtime.cpp" "sdk_web_worker_checks.cpp" "sdk_async_preview_checks.cpp" "${CAND}/sdk_web_worker_task.cpp" "linux_web_preview.cpp" "${CAND}/web_worker_channel.cpp" "${CAND}/web_tcp_worker.cpp" "linux_web_preview_checks.cpp"
+idf_component_register(SRCS "runtime.cpp" "sdk_web_worker_checks.cpp" "sdk_async_preview_checks.cpp" "${CAND}/sdk_async_preview_target_probe.cpp" "${CAND}/sdk_web_worker_task.cpp" "linux_web_preview.cpp" "${CAND}/web_worker_channel.cpp" "${CAND}/web_tcp_worker.cpp" "linux_web_preview_checks.cpp"
     "${FW}/target_mock/components/thm_board/mock_board.cpp"
     "${FW}/target_mock/components/thm_hal/mock_hal.cpp"
     "${FW}/web_ui/web_asset.cpp" "${FW}/web_ui/web_response.cpp"
