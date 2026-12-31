@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev679 (three actual revisions Rev677–679). On explicit resume, Rev680 / WF-20: implement a bounded offline quarantine package assembly CLI from exact generated app, manifest and inventory paths. Require trusted expected source commit and archive SHA-256 before publishing the local output; refuse mismatches, symlinks and overwrite; verify deterministic same-build identity with real C3 fixtures and no flash, upload, OTA, installation or release capability. No new revision started.",
+    "priority": "WF-20: exact Rev680 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev680.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85336,7 +85336,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 679,
+    "revision": 680,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev679 (three actual revisions Rev677–679). On explicit resume, Rev680 / WF-20: implement a bounded offline quarantine package assembly CLI from exact generated app, manifest and inventory paths. Require trusted expected source commit and archive SHA-256 before publishing the local output; refuse mismatches, symlinks and overwrite; verify deterministic same-build identity with real C3 fixtures and no flash, upload, OTA, installation or release capability. No new revision started.",
+    "next": "WF-20: exact Rev680 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev680.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 679,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-ELF-APP-SECTION-CORRELATION-REV679.json",
+      "candidate_revision": 680,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-ASSEMBLY-REV680.json",
       "latest_verified_revision": 679,
       "latest_verified_commit": "8b8c793031fbb67a9216af3b516a016022a6702c",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-ELF-APP-SECTION-CORRELATION-REV679-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev679 (three actual revisions Rev677–679). On explicit resume, Rev680 / WF-20: implement a bounded offline quarantine package assembly CLI from exact generated app, manifest and inventory paths. Require trusted expected source commit and archive SHA-256 before publishing the local output; refuse mismatches, symlinks and overwrite; verify deterministic same-build identity with real C3 fixtures and no flash, upload, OTA, installation or release capability. No new revision started.",
+      "next_executable_action": "WF-20: exact Rev680 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev680.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": "8b8c793031fbb67a9216af3b516a016022a6702c",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,7 +85477,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "7e948e377c0db879f4b7761133c7149bdd77bdf1",
+      "candidate_input_commit": "4502c6962bb5b04fe355bd14be70c00ee52e88b5",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 679,
@@ -94580,6 +94580,23 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 680
+      },
+      "owner_resume_rev680": {
+        "status": "IN_PROGRESS_EXPLICIT_OWNER_SEQUENCE",
+        "input_revision": 679,
+        "verification_target": 680,
+        "completed": [],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 680
+      },
+      "selected_quarantine_anchored_assembly": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 680,
+        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-ASSEMBLY-REV680.json",
+        "scope": "SELECTED_QUARANTINE_ANCHORED_ASSEMBLY",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "observation": "Provide the bounded public offline assemble command with mandatory externally supplied exact source and archive SHA-256, one snapshot of each regular input, canonical archive semantic replay before any output, POSIX no-follow directory walk and atomic exclusive publication of complete fsynced bytes. Preserve the existing read-only verification CLI and internal build producer. Exercise exact real selected C3 same-build app/manifest/inventory CLI byte parity and failure cases. Trusted local directories only; no cross-build reproducibility, artifact upload, device action or acceptance."
       }
     },
     "historical_integration_through_rev360": {

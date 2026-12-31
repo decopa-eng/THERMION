@@ -2,16 +2,25 @@
 
 Use the exact source checkout, pinned esptool, and firmware/update_mock on
 PYTHONPATH for the shared read-only partition inspector (as in target CI).
+The public assembly command is POSIX/local-only and requires externally
+trusted expected source and digest, and exact same-build inputs:
+    selected_quarantine_package.py assemble --app APP --manifest MANIFEST
+        --inventory INVENTORY --output ZIP --expected-source COMMIT
+        --expected-sha256 SHA256
+Use a trusted local directory; no cross-build byte reproducibility claim.
+The existing read-only verification CLI remains: ZIP --expected-source
+COMMIT --expected-sha256 SHA256. Neither command installs or uploads.
 """
 import hashlib
 import io
 import json
 import os
 import stat
+from contextlib import contextmanager
+import secrets
 from pathlib import Path
 import re
 import zipfile
-from selected_image_identity import audit_image_identity, audit_static_web_payload, recompute_elf_image_sections
 
 MAX_MANIFEST = 2 * 1024 * 1024
 MAX_INVENTORY = 4 * 1024 * 1024
@@ -39,12 +48,39 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def bounded_read(path, limit):
+@contextmanager
+def strict_parent(path):
+    """Open each directory component without following symlinks (POSIX).
+
+    The assembly command requires a trusted local directory and refuses
+    unsupported filesystem primitives instead of falling back to an unsafe
+    path walk. Directory descriptors also prevent ancestor path replacement
+    from redirecting the subsequent input open or output publication.
+    """
     path=Path(path)
-    if path.is_symlink():
-        raise ValueError("refused artifact input")
-    flags=os.O_RDONLY | getattr(os,"O_BINARY",0) | getattr(os,"O_NOFOLLOW",0) | getattr(os,"O_NONBLOCK",0)
-    with os.fdopen(os.open(path,flags),"rb") as source:
+    if not path.name or ".." in path.parts:
+        raise ValueError("refused artifact path")
+    required={os.open,os.link,os.unlink}
+    if (not hasattr(os,"O_NOFOLLOW") or not hasattr(os,"O_DIRECTORY")
+            or not required.issubset(os.supports_dir_fd)
+            or os.link not in os.supports_follow_symlinks):
+        raise ValueError("safe local assembly filesystem primitives unavailable")
+    flags=os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    fd=os.open(path.anchor or ".",flags)
+    try:
+        for component in path.parent.parts:
+            if component==path.anchor:
+                continue
+            child=os.open(component,flags,dir_fd=fd)
+            os.close(fd)
+            fd=child
+        yield fd,path.name
+    finally:
+        os.close(fd)
+
+
+def read_snapshot(fd,limit):
+    with os.fdopen(fd,"rb") as source:
         before=os.fstat(source.fileno())
         if not stat.S_ISREG(before.st_mode) or before.st_size>limit:
             raise ValueError("refused artifact input")
@@ -54,6 +90,17 @@ def bounded_read(path, limit):
             (before.st_size,before.st_mtime_ns,before.st_ctime_ns)!=(after.st_size,after.st_mtime_ns,after.st_ctime_ns)):
             raise ValueError("artifact input changed during read")
         return data
+
+
+def bounded_read(path, limit, *, strict=False):
+    path=Path(path)
+    flags=os.O_RDONLY | getattr(os,"O_BINARY",0) | getattr(os,"O_NOFOLLOW",0) | getattr(os,"O_NONBLOCK",0)
+    if strict:
+        with strict_parent(path) as (parent,name):
+            return read_snapshot(os.open(name,flags,dir_fd=parent),limit)
+    if path.is_symlink():
+        raise ValueError("refused artifact input")
+    return read_snapshot(os.open(path,flags),limit)
 
 
 def strict_json(raw):
@@ -317,12 +364,14 @@ def validate_build_manifest(m,inv,app):
     witness=preview.get("payload_witness")
     if not isinstance(witness,dict):
         raise ValueError("missing selected static preview payload witness")
+    from selected_image_identity import audit_static_web_payload
     actual=audit_static_web_payload(app,witness["segment_index"],witness["segment_offset"],preview["gzip_bytes"],preview["raw_bytes"])
     if (witness!=actual or any(preview[k]!=actual[k] for k in ("gzip_bytes","raw_bytes","gzip_sha256","raw_sha256"))):
         raise ValueError("selected static preview app payload mismatch")
 
 
 def validate_inputs(app, manifest_raw, inventory_raw):
+    from selected_image_identity import audit_image_identity, recompute_elf_image_sections
     m=strict_json(manifest_raw)
     inv=strict_json(inventory_raw)
     if m.get("scope")!="QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY" or m.get("archive_created") is not False:
@@ -464,29 +513,72 @@ def encode_archive(entries):
     return sink.getvalue()
 
 
-def build_archive(app_path, manifest_path, inventory_path, output):
-    app=bounded_read(app_path,MAX_APP)
-    manifest=bounded_read(manifest_path,MAX_MANIFEST)
-    inventory=bounded_read(inventory_path,MAX_INVENTORY)
-    validate_inputs(app,manifest,inventory)
+def encoded_inputs(app_path, manifest_path, inventory_path, *, strict=False):
+    app=bounded_read(app_path,MAX_APP,strict=strict)
+    manifest=bounded_read(manifest_path,MAX_MANIFEST,strict=strict)
+    inventory=bounded_read(inventory_path,MAX_INVENTORY,strict=strict)
     entries=dict(zip(NAMES[:-1],(README,app,manifest,inventory)))
     entries[NAMES[-1]]=sums(entries)
-    # Exclusive creation prevents replacing any previous evidence. No
-    # shell, upload, flash, OTA, extraction or deployment operation.
-    with Path(output).open("xb") as sink:
-        sink.write(encode_archive(entries))
-    return verify_archive(output)
+    return encode_archive(entries)
 
 
-def verify_archive(path, expected_source=None, expected_sha256=None):
-    # Callers either supply both trusted identities or neither. An anchor
-    # supplied by the same untrusted archive is not an authentication proof.
-    if (expected_source is None)!=(expected_sha256 is None):
+def expected_identities(expected_source,expected_sha256,*,required=False):
+    # An anchor supplied by the same untrusted archive is not authentication.
+    if (expected_source is None)!=(expected_sha256 is None) or (required and expected_source is None):
         raise ValueError("both expected identities required")
     if expected_source is not None and (not isinstance(expected_source,str) or not re.fullmatch(r"[0-9a-f]{40}",expected_source) or expected_source=="0"*40 or not isinstance(expected_sha256,str) or not re.fullmatch(r"[0-9a-f]{64}",expected_sha256)):
         raise ValueError("invalid expected identity")
+
+
+def publish_local_archive(output,raw):
+    # No final name exists until the complete verified bytes have been
+    # written and fsynced. Hard-link publication is exclusive and atomic on
+    # the supported local filesystem; never replace an existing file/link.
+    # The caller must control the directory (not a hostile shared directory).
+    with strict_parent(output) as (parent,name):
+        temporary=".thermion-evidence-"+secrets.token_hex(16)
+        flags=os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
+        fd=os.open(temporary,flags,0o600,dir_fd=parent)
+        try:
+            with os.fdopen(fd,"wb") as sink:
+                if sink.write(raw)!=len(raw):
+                    raise OSError("incomplete archive write")
+                sink.flush()
+                os.fsync(sink.fileno())
+            os.link(temporary,name,src_dir_fd=parent,dst_dir_fd=parent,follow_symlinks=False)
+        finally:
+            os.unlink(temporary,dir_fd=parent)
+
+
+def build_archive(app_path, manifest_path, inventory_path, output):
+    # Existing internal same-build producer. Preserve its unanchored API;
+    # the public assembly command below has mandatory trusted identities.
+    raw=encoded_inputs(app_path,manifest_path,inventory_path)
+    verify_archive_bytes(raw)
+    with Path(output).open("xb") as sink:
+        sink.write(raw)
+    return verify_archive(output)
+
+
+def assemble_archive(app_path,manifest_path,inventory_path,output,*,expected_source,expected_sha256):
+    expected_identities(expected_source,expected_sha256,required=True)
+    raw=encoded_inputs(app_path,manifest_path,inventory_path,strict=True)
+    result=verify_archive_bytes(raw,expected_source,expected_sha256)
+    publish_local_archive(output,raw)
+    return result
+
+
+def verify_archive(path, expected_source=None, expected_sha256=None):
+    expected_identities(expected_source,expected_sha256)
     limit=len(README)+MAX_APP+MAX_MANIFEST+MAX_INVENTORY+16384
-    raw=bounded_read(path,limit)
+    return verify_archive_bytes(bounded_read(path,limit),expected_source,expected_sha256)
+
+
+def verify_archive_bytes(raw,expected_source=None,expected_sha256=None):
+    expected_identities(expected_source,expected_sha256)
+    limit=len(README)+MAX_APP+MAX_MANIFEST+MAX_INVENTORY+16384
+    if type(raw) is not bytes or len(raw)>limit:
+        raise ValueError("archive outside policy")
     # Inspect the same byte sequence whose SHA-256 is reported; do not
     # reopen a path that could have changed between digest and validation.
     with zipfile.ZipFile(io.BytesIO(raw),"r") as archive:
@@ -520,16 +612,32 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
 
 
 
-def main():
+def main(argv=None):
     import argparse
     import sys
-    parser=argparse.ArgumentParser(description="Read-only verification of quarantined evidence; never installs or releases firmware.")
-    parser.add_argument("archive",type=Path)
+    argv=list(sys.argv[1:] if argv is None else argv)
+    assembly=bool(argv and argv[0]=="assemble")
+    if assembly:
+        argv=argv[1:]
+        parser=argparse.ArgumentParser(prog="selected_quarantine_package.py assemble",
+            description="Assemble anchored local quarantine evidence only; never installs or releases firmware.",
+            epilog="Use exact same-build inputs and trusted externally supplied identities in a trusted POSIX local directory.")
+        parser.add_argument("--app",type=Path,required=True)
+        parser.add_argument("--manifest",type=Path,required=True)
+        parser.add_argument("--inventory",type=Path,required=True)
+        parser.add_argument("--output",type=Path,required=True)
+    else:
+        parser=argparse.ArgumentParser(description="Read-only verification of quarantined evidence; never installs or releases firmware.")
+        parser.add_argument("archive",type=Path)
     parser.add_argument("--expected-source",required=True,help="Exact source commit from a trusted verification receipt")
     parser.add_argument("--expected-sha256",required=True,help="Exact archive digest from a trusted verification receipt")
-    args=parser.parse_args()
+    args=parser.parse_args(argv)
     try:
-        result=verify_archive(args.archive,args.expected_source,args.expected_sha256)
+        if assembly:
+            result=assemble_archive(args.app,args.manifest,args.inventory,args.output,
+                expected_source=args.expected_source,expected_sha256=args.expected_sha256)
+        else:
+            result=verify_archive(args.archive,args.expected_source,args.expected_sha256)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,zipfile.BadZipFile) as exc:
         print("REFUSED:",str(exc),file=sys.stderr)
         return 1

@@ -323,6 +323,27 @@ assert json.loads(manifest_path.read_text(encoding="utf-8"))==manifest
 archive_path=build/"selected-quarantine-evidence.zip"
 package_evidence=build_archive(binary,manifest_path,inventory_path,archive_path)
 assert verify_archive(archive_path,source_commit,package_evidence["archive_sha256"])==package_evidence
+# Exercise the public anchored assembly command on the exact same generated
+# app, manifest and inventory, not just on synthetic inventory test fixtures.
+# The expected digest is from this build's already verified internal archive.
+with tempfile.TemporaryDirectory(prefix="thermion-assembly-",dir=build) as directory:
+    output=pathlib.Path(directory)/"assembled.zip"
+    assembly=subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name("selected_quarantine_package.py")),
+        "assemble","--app",str(binary),"--manifest",str(manifest_path),
+        "--inventory",str(inventory_path),"--output",str(output),
+        "--expected-source",source_commit,"--expected-sha256",package_evidence["archive_sha256"]],
+        check=True,capture_output=True,text=True)
+    assert json.loads(assembly.stdout)==package_evidence
+    assert output.read_bytes()==archive_path.read_bytes()
+    assert verify_archive(output,source_commit,package_evidence["archive_sha256"])==package_evidence
+    assert sorted(p.name for p in pathlib.Path(directory).iterdir())==["assembled.zip"]
+print("THERMION_SELECTED_QUARANTINE_ASSEMBLY "+json.dumps({
+    "scope":"EXACT_SAME_BUILD_ANCHORED_LOCAL_ASSEMBLY_ONLY",
+    "source_commit":source_commit,"archive_sha256":package_evidence["archive_sha256"],
+    "archive_bytes":package_evidence["archive_bytes"],"byte_identical":True,
+    "public_cli_executed":True,"expected_identity_verified":True,
+    "cross_build_reproducibility_verified":False,"artifact_uploaded":False,
+    "physical_operation_authorized":False,"release_authorized":False},sort_keys=True))
 # This is an exact same-build identity witness, not third-party authentication.
 print("THERMION_SELECTED_QUARANTINE_ANCHORED_VERIFY "+json.dumps({
     "source_commit":source_commit,"archive_sha256":package_evidence["archive_sha256"],

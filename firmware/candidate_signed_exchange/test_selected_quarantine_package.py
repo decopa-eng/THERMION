@@ -1,4 +1,6 @@
 import json
+import os
+from unittest import mock
 import hashlib
 import struct
 from selected_image_identity import audit_image_identity, audit_static_web_payload, audit_elf_image_sections, recompute_elf_image_sections
@@ -10,7 +12,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from selected_quarantine_package import (build_archive, verify_archive, sha, FALSE_FLAGS, NAMES)
+from selected_quarantine_package import (build_archive, assemble_archive, verify_archive, sha, FALSE_FLAGS, NAMES)
 
 class PackageTests(unittest.TestCase):
     @classmethod
@@ -402,6 +404,109 @@ class PackageTests(unittest.TestCase):
         self.assertNotEqual(failure.returncode,0)
         self.assertIn("REFUSED",failure.stderr)
         self.assertEqual(sha(self.output.read_bytes()),result["archive_sha256"])
+
+    def assembly_args(self,result,output=None):
+        return [sys.executable,str(Path(__file__).with_name("selected_quarantine_package.py")),
+                "assemble","--app",str(self.app),"--manifest",str(self.manifest),
+                "--inventory",str(self.inventory),"--output",str(output or self.root/"assembled.zip"),
+                "--expected-source",result["source_commit"],"--expected-sha256",result["archive_sha256"]]
+
+    def assemble(self,result,output=None,app=None,manifest=None,inventory=None):
+        return assemble_archive(app or self.app,manifest or self.manifest,inventory or self.inventory,
+                                output or self.root/"assembled.zip",expected_source=result["source_commit"],
+                                expected_sha256=result["archive_sha256"])
+
+    def assert_no_publication(self,output):
+        self.assertFalse(output.exists() or output.is_symlink())
+        self.assertEqual(list(output.parent.glob(".thermion-evidence-*")),[])
+
+    def test_anchored_assembly_cli_byte_parity(self):
+        result=self.create()
+        output=self.root/"assembled.zip"
+        run=subprocess.run(self.assembly_args(result),capture_output=True,text=True,check=True)
+        self.assertEqual(json.loads(run.stdout),result)
+        self.assertEqual(output.read_bytes(),self.output.read_bytes())
+        self.assertEqual(verify_archive(output,result["source_commit"],result["archive_sha256"]),result)
+        self.assertEqual(output.stat().st_mode&0o777,0o600)
+        self.assertEqual(list(self.root.glob(".thermion-evidence-*")),[])
+
+    def test_assembly_mandatory_and_malformed_anchors(self):
+        result=self.create();output=self.root/"assembled.zip"
+        cmd=self.assembly_args(result)
+        for bad in (cmd[:-2],cmd[:-4]+cmd[-2:],cmd[:-1]+["bad"],
+                    cmd[:-3]+["0"*40]+cmd[-2:]):
+            with self.subTest(bad=bad[-4:]):
+                failed=subprocess.run(bad,capture_output=True,text=True)
+                self.assertNotEqual(failed.returncode,0)
+                self.assert_no_publication(output)
+        with self.assertRaises(ValueError):
+            assemble_archive(self.app,self.manifest,self.inventory,output,expected_source=None,expected_sha256=None)
+        self.assert_no_publication(output)
+
+    def test_assembly_wrong_trusted_source_or_hash(self):
+        result=self.create();output=self.root/"assembled.zip"
+        for wrong in (dict(result,source_commit="2"*40),dict(result,archive_sha256="0"*64)):
+            with self.subTest(wrong=wrong):
+                failed=subprocess.run(self.assembly_args(wrong),capture_output=True,text=True)
+                self.assertNotEqual(failed.returncode,0)
+                self.assertIn("REFUSED",failed.stderr)
+                self.assert_no_publication(output)
+
+    def test_assembly_tampered_input_no_output(self):
+        result=self.create();output=self.root/"assembled.zip"
+        self.app.write_bytes(b"tampered")
+        with self.assertRaises(ValueError):
+            self.assemble(result)
+        self.assert_no_publication(output)
+
+    def test_assembly_refuses_leaf_and_ancestor_input_symlinks(self):
+        result=self.create();output=self.root/"assembled.zip"
+        parent=self.root/"alias";parent.symlink_to(self.root,target_is_directory=True)
+        for key,path in (("app",self.app),("manifest",self.manifest),("inventory",self.inventory)):
+            link=self.root/(key+"-link");link.symlink_to(path)
+            for alias in (link,parent/path.name):
+                with self.subTest(key=key,alias=alias),self.assertRaises((OSError,ValueError)):
+                    self.assemble(result,**{key:alias})
+                self.assert_no_publication(output)
+
+    def test_assembly_refuses_output_overwrite_and_dangling_symlink(self):
+        result=self.create();output=self.root/"assembled.zip"
+        output.write_bytes(b"existing")
+        with self.assertRaises(FileExistsError):
+            self.assemble(result)
+        self.assertEqual(output.read_bytes(),b"existing")
+        output.unlink()
+        target=self.root/"not-created"
+        output.symlink_to(target)
+        with self.assertRaises(FileExistsError):
+            self.assemble(result)
+        self.assertTrue(output.is_symlink())
+        self.assertFalse(target.exists())
+        self.assertEqual(list(self.root.glob(".thermion-evidence-*")),[])
+
+    def test_assembly_refuses_output_symlink_ancestor(self):
+        result=self.create()
+        directory=self.root/"actual";directory.mkdir()
+        alias=self.root/"alias";alias.symlink_to(directory,target_is_directory=True)
+        with self.assertRaises((OSError,ValueError)):
+            self.assemble(result,output=alias/"assembled.zip")
+        self.assertEqual(list(directory.iterdir()),[])
+
+    def test_assembly_write_error_no_publication_or_temporary_file(self):
+        result=self.create();output=self.root/"assembled.zip"
+        with mock.patch("selected_quarantine_package.os.fsync",side_effect=OSError("fixture write failure")):
+            with self.assertRaises(OSError):
+                self.assemble(result)
+        self.assert_no_publication(output)
+
+    def test_assembly_nonregular_or_oversized_input_refused(self):
+        result=self.create();output=self.root/"assembled.zip"
+        fifo=self.root/"pipe";os.mkfifo(fifo)
+        large=self.root/"large";large.write_bytes(bytes(1024*1024+1))
+        for invalid in (fifo,large,self.root):
+            with self.subTest(invalid=invalid),self.assertRaises((OSError,ValueError)):
+                self.assemble(result,app=invalid)
+            self.assert_no_publication(output)
 
     def test_legacy_inventory(self):
         self.inv["schema_version"]=1;self.write_inputs()
