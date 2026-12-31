@@ -37,10 +37,24 @@
   "next_executable_action": "Rev695 / WF-12/WF-15 / INT-344-B: verify Bind trusted selected status requests to the existing owner-local stream session and contiguous mixed presentation/status sequence; reject replay, gap, foreign session, loss, STOP and failed post without extra queue or external transport. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
   "expected_isolated_units": 87,
   "local_focused": {
-    "status": "Code review and diff/policy checks; exact hosted native and SDK Linux/target CI required."
+    "status": "Focused mixed stream C++ smoke passed. Python syntax, policy and canonical consistency checks passed on initial candidate; SDK main task frame failure corrected in selected-only test helper; exact revised CI required."
   },
   "prior_main_ci": {
     "head": "da41e4405f32e0c9ba046cfe79ae9108bcc37b90",
     "status": "Prior source verified; main CI exact GitHub runs, still pending final target workflow when inspected."
-  }
+  },
+  "failed_attempts": [
+    {
+      "source_commit": "d46fe977379c61c0107c35099d102b8dbb4e3480",
+      "source_tree": "21aae738589af03425574977d9ccba3ea51a9513",
+      "workflow_run": 53036625437,
+      "job_id": 164225748556,
+      "conclusion": "failure",
+      "observations": [
+        "Exact selected mixed input PASS; selected boot and projection PASS.",
+        "Moonraker TLS fixture aborted: stack overflow in SDK main task. Browser step not executed."
+      ],
+      "correction": "Move selected-only qualification locals and result temporaries into a noinline helper, preserving test coverage and task stack configuration. Revalidate exact revised source."
+    }
+  ]
 }
