@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev680 (one authorized revision). On explicit resume, Rev681 / WF-20: close actual independent clean same-source selected C3 reproducibility gap. Pin deterministic build metadata/time and applicable SDK reproducibility settings within exact existing SDK/dependency pins; perform two clean offline builds at controlled identical container workdir, compare actual BIN/ELF, manifest, inventory and canonical ZIP identities, record exact matched/divergent evidence; no upload, install, target execution or release. No new revision started.",
+    "priority": "WF-20: exact Rev681 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev681.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85336,7 +85336,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 680,
+    "revision": 681,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev680 (one authorized revision). On explicit resume, Rev681 / WF-20: close actual independent clean same-source selected C3 reproducibility gap. Pin deterministic build metadata/time and applicable SDK reproducibility settings within exact existing SDK/dependency pins; perform two clean offline builds at controlled identical container workdir, compare actual BIN/ELF, manifest, inventory and canonical ZIP identities, record exact matched/divergent evidence; no upload, install, target execution or release. No new revision started.",
+    "next": "WF-20: exact Rev681 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev681.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 680,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-ASSEMBLY-REV680.json",
+      "candidate_revision": 681,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-CLEAN-REPRODUCIBILITY-REV681.json",
       "latest_verified_revision": 680,
       "latest_verified_commit": "cc25b74fd099884c49e77c7e0358e1471f581d88",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-ASSEMBLY-REV680-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev680 (one authorized revision). On explicit resume, Rev681 / WF-20: close actual independent clean same-source selected C3 reproducibility gap. Pin deterministic build metadata/time and applicable SDK reproducibility settings within exact existing SDK/dependency pins; perform two clean offline builds at controlled identical container workdir, compare actual BIN/ELF, manifest, inventory and canonical ZIP identities, record exact matched/divergent evidence; no upload, install, target execution or release. No new revision started.",
+      "next_executable_action": "WF-20: exact Rev681 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev681.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": "cc25b74fd099884c49e77c7e0358e1471f581d88",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,7 +85477,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "4502c6962bb5b04fe355bd14be70c00ee52e88b5",
+      "candidate_input_commit": "36fc06d32a32858fffcf2bc9b558260632500dac",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 680,
@@ -94637,6 +94637,23 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 681
+      },
+      "owner_resume_rev681": {
+        "status": "IN_PROGRESS_EXPLICIT_OWNER_SEQUENCE",
+        "input_revision": 680,
+        "verification_target": 680,
+        "completed": [],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 681
+      },
+      "selected_clean_reproducibility": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 681,
+        "receipt": "spec/review/CANDIDATE-SELECTED-CLEAN-REPRODUCIBILITY-REV681.json",
+        "scope": "SELECTED_CLEAN_REPRODUCIBILITY",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "observation": "Enable target-only SDK reproducible build and fixed experimental epoch; construct two independent selected C3 roots before network resolution, copy exact pinned dependency and lock only, build each offline in fresh containers at identical path; actual complete audits and byte-compare app, ELF, manifest, inventory, ZIP, map, partition table and compile commands. Mandatory context match, no generated objects shared; fail on any divergence, preserve observed exact identities. No physical, upload or release authorization."
       }
     },
     "historical_integration_through_rev360": {

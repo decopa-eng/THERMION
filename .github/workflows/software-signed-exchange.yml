@@ -134,7 +134,7 @@ jobs:
   isolated-link:
     if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -176,37 +176,64 @@ jobs:
           done
           image="espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91"
           docker pull "$image"
-          docker run --rm -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
+          python3 -B firmware/candidate_signed_exchange/test_selected_reproducibility.py -v
+          # Stage fresh selected input roots BEFORE dependency resolution.
+          # Neither receives generated config, build files or reusable objects.
+          for attempt in 1 2; do
+            root="$RUNNER_TEMP/selected-clean-$attempt"
+            test ! -e "$root"
+            mkdir "$root"
+            cp -a "$RUNNER_TEMP/sodium-target/firmware" "$RUNNER_TEMP/sodium-target/tools" "$root/"
+          done
+          docker run --rm -e SOURCE_DATE_EPOCH=1798156800 -e TZ=UTC -e LC_ALL=C.UTF-8 -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
             git config --global --add safe.directory "$IDF_PATH"
             test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
             idf.py -B build -DIDF_TARGET=esp32c3 -DTHERMION_SELECTED_RUNTIME=OFF -DTHERMION_RETAINED_PREVIEW_BRIDGE=OFF reconfigure
           '
-          docker run --rm --network none -e THERMION_SOURCE_COMMIT="$source_commit" -e THERMION_SDK_IMAGE="$image" -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
+          for attempt in 1 2; do
+            project="$RUNNER_TEMP/selected-clean-$attempt/firmware/candidate_signed_exchange"
+            cp -a "$RUNNER_TEMP/sodium-target/firmware/candidate_signed_exchange/managed_components" "$RUNNER_TEMP/sodium-target/firmware/candidate_signed_exchange/dependencies.lock" "$project/"
+          done
+          docker run --rm --network none -e SOURCE_DATE_EPOCH=1798156800 -e TZ=UTC -e LC_ALL=C.UTF-8 -e THERMION_SOURCE_COMMIT="$source_commit" -e THERMION_SDK_IMAGE="$image" -v "$RUNNER_TEMP/sodium-target:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
             git config --global --add safe.directory "$IDF_PATH"
             test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
             python3 check_policy.py /work/firmware/candidate_signed_exchange dependency
             ninja -C build thm_candidate_signed_exchange.elf
             set -o pipefail
-            python3 audit_link.py /work/firmware/candidate_signed_exchange | tee /tmp/thermion-fixture-link.log
-            # Reconfigure the same isolated tree, preserving exact dependency
-            # pins and reusing applicable compiled objects. No flash, monitor,
-            # artifact upload, or target execution.
+            python3 audit_link.py /work/firmware/candidate_signed_exchange | tee /work/fixture-link.log
             test ! -e build/generated/thermion_web/web_asset_data.hpp
-            test ! -e ../web_ui/generated/web_asset_data.hpp
-            idf.py -B build -DTHERMION_SELECTED_RUNTIME=ON -DTHERMION_RETAINED_PREVIEW_BRIDGE=OFF reconfigure
-            idf.py -B build app partition-table
-            test -s build/generated/thermion_web/web_asset_data.hpp
-            test ! -e ../web_ui/generated/web_asset_data.hpp
-            export PYTHONPATH=/work/firmware/update_mock
-            python3 test_selected_image_fit.py
-            python3 test_selected_dependency_inventory.py
-            python3 test_selected_retained_inputs.py
-            python3 test_selected_quarantine_package.py
-            python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /tmp/thermion-fixture-link.log | tee /tmp/thermion-selected-link.log
-            # Separate, deliberately uncalled qualification ELF. No binary,
-            # execution or upload. The ordinary selected audit above must
-            # reject all bridge/worker symbols before this build.
+          '
+          for attempt in 1 2; do
+            root="$RUNNER_TEMP/selected-clean-$attempt"
+            cp "$RUNNER_TEMP/sodium-target/fixture-link.log" "$root/fixture-link.log"
+            docker run --rm --network none -e SOURCE_DATE_EPOCH=1798156800 -e TZ=UTC -e LC_ALL=C.UTF-8 -e THERMION_SOURCE_COMMIT="$source_commit" -e THERMION_SDK_IMAGE="$image" -v "$root:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
+              set -o pipefail
+              git config --global --add safe.directory "$IDF_PATH"
+              python3 selected_reproducibility.py start "$1" "$THERMION_SOURCE_COMMIT"
+              python3 check_policy.py /work/firmware/candidate_signed_exchange dependency
+              idf.py -B build -DIDF_TARGET=esp32c3 -DCCACHE_ENABLE=OFF -DTHERMION_SELECTED_RUNTIME=ON -DTHERMION_RETAINED_PREVIEW_BRIDGE=OFF reconfigure
+              idf.py -B build app partition-table
+              test -s build/generated/thermion_web/web_asset_data.hpp
+              test ! -e ../web_ui/generated/web_asset_data.hpp
+              export PYTHONPATH=/work/firmware/update_mock
+              if [ "$1" = 1 ]; then
+                python3 test_selected_image_fit.py
+                python3 test_selected_dependency_inventory.py
+                python3 test_selected_retained_inputs.py
+                python3 test_selected_quarantine_package.py
+                python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /work/fixture-link.log | tee /work/selected-link.log
+              else
+                python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /work/fixture-link.log > /work/selected-link.log
+              fi
+              python3 selected_reproducibility.py snapshot
+            ' bash "$attempt"
+          done
+          python3 firmware/candidate_signed_exchange/selected_reproducibility.py compare "$RUNNER_TEMP/selected-clean-1" "$RUNNER_TEMP/selected-clean-2" "$source_commit"
+          # Separate deliberately uncalled qualification ELF after comparison.
+          docker run --rm --network none -e SOURCE_DATE_EPOCH=1798156800 -e TZ=UTC -e LC_ALL=C.UTF-8 -e THERMION_SOURCE_COMMIT="$source_commit" -e THERMION_SDK_IMAGE="$image" -v "$RUNNER_TEMP/selected-clean-1:/work" -w /work/firmware/candidate_signed_exchange "$image" bash -ec '
+            git config --global --add safe.directory "$IDF_PATH"
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = 051e4c4eb20346e043cdd47bc388fde75ff8af63
             idf.py -B build -DTHERMION_SELECTED_RUNTIME=ON -DTHERMION_RETAINED_PREVIEW_BRIDGE=ON reconfigure
             ninja -C build thm_retained_preview_bridge.elf
-            python3 audit_retained_preview_bridge.py /work/firmware/candidate_signed_exchange /tmp/thermion-selected-link.log
+            python3 audit_retained_preview_bridge.py /work/firmware/candidate_signed_exchange /work/selected-link.log
           '

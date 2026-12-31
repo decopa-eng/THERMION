@@ -94,6 +94,10 @@ function validateCurrentExecution(m, files, load, phaseIds) {
       "firmware/candidate_signed_exchange/test_selected_retained_inputs.py",
       "firmware/candidate_signed_exchange/selected_quarantine_package.py",
       "firmware/candidate_signed_exchange/test_selected_quarantine_package.py",
+      // Top-level ESP32-C3 defaults and reproducibility evidence are absent from the Linux project inputs.
+      "firmware/candidate_signed_exchange/sdkconfig.defaults",
+      "firmware/candidate_signed_exchange/selected_reproducibility.py",
+      "firmware/candidate_signed_exchange/test_selected_reproducibility.py",
       // Build evidence parsers and this documentation-only lineage guard.
       // No shared application code or SDK Linux workflow inputs allowed.
       "firmware/candidate_signed_exchange/stack_evidence.py",
