@@ -100,6 +100,10 @@ function validateCurrentExecution(m, files, load, phaseIds) {
       "firmware/candidate_signed_exchange/test_selected_reproducibility.py",
       // Host build/recovery driver and instructions are not Linux SDK runtime inputs.
       "firmware/candidate_signed_exchange/selected_build.py",
+      "firmware/candidate_signed_exchange/selected_metrics_cost.py",
+      "firmware/candidate_signed_exchange/test_selected_metrics_cost.py",
+      "firmware/candidate_signed_exchange/CMakeLists.txt",
+      "firmware/candidate_signed_exchange/main/CMakeLists.txt",
       "firmware/candidate_signed_exchange/test_selected_build.py",
       "firmware/candidate_signed_exchange/README.md",
       // Build evidence parsers and this documentation-only lineage guard.

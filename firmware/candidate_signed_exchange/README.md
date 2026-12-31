@@ -344,3 +344,16 @@ command for the second independent offline build against the first digest,
 compares the eight complete outputs, and links the existing uncalled bridge
 qualification ELF. Qualification establishes build evidence only, not a
 release or external trusted identity. No binaries leave the local workspace.
+
+### Matched boot instrumentation cost (Rev683)
+
+Qualification compares the default selected C3 link with an independent clean
+metrics-off selected link (same committed input, SDK, dependency lock,
+generated SDK configuration and normalized compilation commands). Only the
+selected entry translation unit can receive the explicit
+`THERMION_SELECTED_BOOT_METRICS` definition. Default diagnostics remain on.
+Reset/error observations, logical STOP, mock safety and unconfigured
+providers are required; the disabled build is a local comparison only, not a
+quarantine or installable package. Static ELF sections, app bytes and GCC
+per-function frames are observations, not measured device heap, stack peak,
+latency, execution, optimization acceptance or release authority.

@@ -1,9 +1,17 @@
 #include "selected_runtime.hpp"
 #include "sdk_network_owner_loop.hpp"
-#include "sdk_resource_sample.hpp"
 #include <cstdio>
 #ifdef ESP_PLATFORM
 #include "esp_system.h"
+#ifndef THERMION_SELECTED_BOOT_METRICS
+#error "Selected target must declare boot metrics policy"
+#endif
+#if THERMION_SELECTED_BOOT_METRICS != 0 && THERMION_SELECTED_BOOT_METRICS != 1
+#error "Invalid selected boot metrics policy"
+#endif
+#if THERMION_SELECTED_BOOT_METRICS
+#include "sdk_resource_sample.hpp"
+#endif
 namespace {
 // One raw SDK reset-cause observation; not a verified prior fault, boot
 // attestation, electrical diagnosis, or permission to resume operation.
@@ -11,6 +19,7 @@ namespace {
     std::printf("THERMION_SELECTED_RESET scope=raw_sdk_observation reason=%u\n",
                 static_cast<unsigned>(esp_reset_reason()));
 }
+#if THERMION_SELECTED_BOOT_METRICS
 // ESP-IDF RISC-V returns the minimum untouched stack in bytes, not
 // upstream FreeRTOS words. One scan after boot diagnostics, before idle;
 // not a hard peak bound, and subsequent logging/turns are not measured.
@@ -54,6 +63,7 @@ namespace {
     report_heap_sample("THERMION_SELECTED_HEAP","global_internal_8bit",pair.internal,elapsed);
     report_heap_sample("THERMION_SELECTED_HEAP_DMA","internal_dma_8bit_subset",pair.dma,elapsed);
 }
+#endif
 }
 // Separate, explicitly selected non-actuating image. No fixture main,
 // GPIO, station initialization, NVS initialization, key or OTA mutation.
@@ -82,8 +92,10 @@ extern "C" void app_main(){
         return;
     }
     report_boot_reset();
+#if THERMION_SELECTED_BOOT_METRICS
     report_boot_heap();
     report_boot_stack();
+#endif
     for(;;){
         const auto event=loop.advance();
         switch(selected_runtime_handle_event(root,event,present)){

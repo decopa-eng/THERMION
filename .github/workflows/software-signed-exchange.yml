@@ -148,4 +148,5 @@ jobs:
           git diff --quiet HEAD --
           python3 -B firmware/candidate_signed_exchange/test_selected_reproducibility.py -v
           python3 -B firmware/candidate_signed_exchange/test_selected_build.py -v
+          python3 -B firmware/candidate_signed_exchange/test_selected_metrics_cost.py -v
           python3 -B firmware/candidate_signed_exchange/selected_build.py qualify --expected-source "$source_commit" --workspace "$RUNNER_TEMP/selected-qualification"

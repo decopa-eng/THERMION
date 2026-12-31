@@ -67,6 +67,13 @@ if [ "$1" = 1 ]; then
 fi
 python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /work/fixture-link.log | tee /work/selected-link.log
 python3 selected_reproducibility.py snapshot
+python3 selected_metrics_cost.py on
+'''
+METRICS_OFF = SDK_CHECK + '''
+python3 check_policy.py /work/firmware/candidate_signed_exchange dependency
+idf.py -B build -DIDF_TARGET=esp32c3 -DCCACHE_ENABLE=OFF -DTHERMION_SELECTED_RUNTIME=ON -DTHERMION_RETAINED_PREVIEW_BRIDGE=OFF -DTHERMION_SELECTED_BOOT_METRICS=OFF reconfigure
+idf.py -B build app partition-table
+python3 selected_metrics_cost.py off
 '''
 BRIDGE = SDK_CHECK + '''
 idf.py -B build -DTHERMION_SELECTED_RUNTIME=ON -DTHERMION_RETAINED_PREVIEW_BRIDGE=ON reconfigure
@@ -284,6 +291,12 @@ def execute(args, repo):
     result = compare(first, second, source)
     require(evidence(second_workspace / ARCHIVE) == result["attempts"][0]["outputs"]["zip"],
             "public recovered archive identity differs")
+    baseline = workspace / "metrics-off"
+    shutil.copytree(seed,baseline)
+    require(stage_cache(cache,baseline / PROJECT)==cache_identity(cache),"metrics comparison cache differs")
+    docker_run(baseline,source,METRICS_OFF,quiet=True)
+    subprocess.run([sys.executable,"-B",str(Path(__file__).with_name("selected_metrics_cost.py")),"compare",
+                    str(first/"selected-metrics-cost.json"),str(baseline/"selected-metrics-cost.json")],check=True)
     docker_run(first, source, BRIDGE)
     print("THERMION_SELECTED_BUILD_DRIVER " + json.dumps({
         "source_commit": source, "archive_sha256": digest, "staged_committed_blobs": count,
