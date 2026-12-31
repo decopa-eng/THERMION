@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-20 / WF-19: exact Rev670 scoped build-audit verification; retained inputs 30/30, package 56/56, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
+    "priority": "PAUSED_BY_OWNER after verified Rev670. On explicit resume, Rev671 / WF-19/WF-20: correlate exact uncovered ELF intervals with explicit GNU ld map fill and linker-reserved/padding evidence; independently recompute disjoint bounded coverage, distinguish proved non-member spans from genuinely unexplained bytes, preserve uncertainty and no firmware/runtime/license/physical/release claim. No new revision started.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,22 +85382,22 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-20 / WF-19: exact Rev670 scoped build-audit verification; retained inputs 30/30, package 56/56, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
+    "next": "PAUSED_BY_OWNER after verified Rev670. On explicit resume, Rev671 / WF-19/WF-20: correlate exact uncovered ELF intervals with explicit GNU ld map fill and linker-reserved/padding evidence; independently recompute disjoint bounded coverage, distinguish proved non-member spans from genuinely unexplained bytes, preserve uncertainty and no firmware/runtime/license/physical/release claim. No new revision started.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 670,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670.json",
-      "latest_verified_revision": 667,
-      "latest_verified_commit": "84e00c08c854217d6891c988ca854ae5bf83bdb4",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667-VERIFIED.json",
+      "latest_verified_revision": 670,
+      "latest_verified_commit": "9809ab62a764edf3b068d7af1539c60bd332697d",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670-VERIFIED.json",
       "active_phases": [
         "WF-13",
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-20 / WF-19: exact Rev670 scoped build-audit verification; retained inputs 30/30, package 56/56, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
+      "next_executable_action": "PAUSED_BY_OWNER after verified Rev670. On explicit resume, Rev671 / WF-19/WF-20: correlate exact uncovered ELF intervals with explicit GNU ld map fill and linker-reserved/padding evidence; independently recompute disjoint bounded coverage, distinguish proved non-member spans from genuinely unexplained bytes, preserve uncertainty and no firmware/runtime/license/physical/release claim. No new revision started.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85416,7 +85416,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "9809ab62a764edf3b068d7af1539c60bd332697d",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,19 +85479,19 @@
       },
       "candidate_input_commit": "93474113723bbaaa42c50dcf0a5bdbc802fecbcd",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 670,
-        "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 667,
-          "commit": "84e00c08c854217d6891c988ca854ae5bf83bdb4",
-          "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667-VERIFIED.json",
+          "revision": 670,
+          "commit": "9809ab62a764edf3b068d7af1539c60bd332697d",
+          "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670-VERIFIED.json",
           "image_bytes": 665152,
-          "image_sha256": "3c8f8a13da2de79e5ef86115c2358ab0992acf92c9d7ef52f05a45b2f05aac41",
+          "image_sha256": "8b67c93764c9899867e28d49437a712bc62d33b2bc3b8834d127a887daca965a",
           "elf_bytes": 14028116,
-          "elf_sha256": "1d48318e926370ec0cb470730f3ac0849d434f1d230d4f62a7900770c2fb4f41",
+          "elf_sha256": "3a7135709b8dbf68ca66659d31f9266ed549e7abc48a83638c7f03de2641c618",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85518,9 +85518,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 54336,
+            "bytes": 83952,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "08dc3e2a45f2c02f263ef49e971911ecda0c01515f4f1a21e9699a1eabf5a1f1"
+            "sha256": "672a273ad7e48d1dfa2da7e43eed072e6e7ddbc807552ea5479acbe7433ffeaa"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85614,26 +85614,30 @@
             "scope": "SDK_SEQUENTIAL_INTERNAL_8BIT_AND_DMA_SUBSET_LINK_ONLY"
           },
           "quarantine_package": {
+            "actual_app_integrity_recomputed": true,
+            "allocated_span_union_recomputed": true,
             "app_bytes": 665152,
-            "archive_bytes": 1720833,
+            "archive_bytes": 2174132,
             "archive_created": true,
-            "archive_sha256": "236d2180b475ecf345daf278f39dbafdc4bf2d65c6a4925253c98fb565b69c75",
+            "archive_sha256": "9f1ca313f69313b1829d60a646d6c959936c45f73ec62d49118ae7cb1079bb65",
             "artifact_uploaded": false,
+            "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
             "flash_authorized": false,
+            "generated_slot_metadata_checked": true,
             "member_sha256": {
               "README.txt": "49b75605f9da8ea69af91d5bf7836b0b232cefe2492227107fb62404afedc7bb",
-              "SHA256SUMS": "7b3c719c7d526a2bda875c1e880dc43881ead9622e993b24295f1deb4927d399",
-              "selected-app.bin": "3c8f8a13da2de79e5ef86115c2358ab0992acf92c9d7ef52f05a45b2f05aac41",
-              "selected-dependency-inventory.json": "b8637ecd6bcbfdb6703c425806fbb228538974de3bb669a0db288842190ef37d",
-              "selected-quarantine-manifest.json": "08dc3e2a45f2c02f263ef49e971911ecda0c01515f4f1a21e9699a1eabf5a1f1"
+              "SHA256SUMS": "6baed0c44ee448c0bea465f2cbfcac34c929c342e8d29638740402438943e894",
+              "selected-app.bin": "8b67c93764c9899867e28d49437a712bc62d33b2bc3b8834d127a887daca965a",
+              "selected-dependency-inventory.json": "ac6bb7ba69919647c08b26920f89ff89558e9d515002b7d51faf140fcb22e695",
+              "selected-quarantine-manifest.json": "672a273ad7e48d1dfa2da7e43eed072e6e7ddbc807552ea5479acbe7433ffeaa"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "84e00c08c854217d6891c988ca854ae5bf83bdb4"
+            "source_commit": "9809ab62a764edf3b068d7af1539c60bd332697d"
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -87409,13 +87413,16 @@
       },
       "selected_dependency_inventory": {
         "status": "VERIFIED_SCOPED",
-        "revision": 667,
-        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667-VERIFIED.json",
+        "revision": 670,
+        "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670-VERIFIED.json",
         "archive_input_count": 75,
         "artifact_uploaded": false,
-        "bytes": 999565,
+        "bytes": 1423248,
         "compile_commands": 937,
         "complete_sbom": false,
+        "empty_compile_input_files": [
+          "build/project_elf_src_esp32c3.c"
+        ],
         "license_file_count": 18,
         "license_review_complete": false,
         "link_map_sha256": "aa15f77c7237af39054ffbc28f365490e14bf9dbd75c9ba9a4af804bb67039b6",
@@ -87423,33 +87430,37 @@
         "path": "selected-dependency-inventory.json",
         "scope": "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
         "sdk_component_count": 57,
-        "sha256": "b8637ecd6bcbfdb6703c425806fbb228538974de3bb669a0db288842190ef37d",
+        "sha256": "ac6bb7ba69919647c08b26920f89ff89558e9d515002b7d51faf140fcb22e695",
         "unique_compile_sources": 937
       },
       "selected_quarantine_package": {
         "status": "VERIFIED_SCOPED",
-        "revision": 667,
-        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667-VERIFIED.json",
+        "revision": 670,
+        "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670-VERIFIED.json",
+        "actual_app_integrity_recomputed": true,
+        "allocated_span_union_recomputed": true,
         "app_bytes": 665152,
-        "archive_bytes": 1720833,
+        "archive_bytes": 2174132,
         "archive_created": true,
-        "archive_sha256": "236d2180b475ecf345daf278f39dbafdc4bf2d65c6a4925253c98fb565b69c75",
+        "archive_sha256": "9f1ca313f69313b1829d60a646d6c959936c45f73ec62d49118ae7cb1079bb65",
         "artifact_uploaded": false,
+        "build_manifest_inventory_binding_checked": true,
         "device_compatibility_verified": false,
         "flash_authorized": false,
+        "generated_slot_metadata_checked": true,
         "member_sha256": {
           "README.txt": "49b75605f9da8ea69af91d5bf7836b0b232cefe2492227107fb62404afedc7bb",
-          "SHA256SUMS": "7b3c719c7d526a2bda875c1e880dc43881ead9622e993b24295f1deb4927d399",
-          "selected-app.bin": "3c8f8a13da2de79e5ef86115c2358ab0992acf92c9d7ef52f05a45b2f05aac41",
-          "selected-dependency-inventory.json": "b8637ecd6bcbfdb6703c425806fbb228538974de3bb669a0db288842190ef37d",
-          "selected-quarantine-manifest.json": "08dc3e2a45f2c02f263ef49e971911ecda0c01515f4f1a21e9699a1eabf5a1f1"
+          "SHA256SUMS": "6baed0c44ee448c0bea465f2cbfcac34c929c342e8d29638740402438943e894",
+          "selected-app.bin": "8b67c93764c9899867e28d49437a712bc62d33b2bc3b8834d127a887daca965a",
+          "selected-dependency-inventory.json": "ac6bb7ba69919647c08b26920f89ff89558e9d515002b7d51faf140fcb22e695",
+          "selected-quarantine-manifest.json": "672a273ad7e48d1dfa2da7e43eed072e6e7ddbc807552ea5479acbe7433ffeaa"
         },
         "ota_admitted": false,
         "product_acceptance": false,
         "release_authorized": false,
         "runtime_executed": false,
         "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-        "source_commit": "84e00c08c854217d6891c988ca854ae5bf83bdb4"
+        "source_commit": "9809ab62a764edf3b068d7af1539c60bd332697d"
       },
       "owner_pause_after_rev661": {
         "status": "STOP_AT_EXPLICIT_OWNER_CHECKPOINT",
@@ -87466,92 +87477,1561 @@
       },
       "selected_retained_input_evidence": {
         "status": "VERIFIED_SCOPED",
-        "revision": 667,
-        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667-VERIFIED.json",
+        "revision": 670,
+        "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670-VERIFIED.json",
         "allocated_sections": {
           ".dram0.bss": {
             "address": 1070115552,
             "attributed_union_bytes": 15789,
             "elf_bytes": 15856,
-            "unattributed_bytes": 67
+            "unattributed_bytes": 67,
+            "unattributed_spans": [
+              [
+                1070115562,
+                1070115564
+              ],
+              [
+                1070115878,
+                1070115880
+              ],
+              [
+                1070118708,
+                1070118712
+              ],
+              [
+                1070130714,
+                1070130716
+              ],
+              [
+                1070130724,
+                1070130728
+              ],
+              [
+                1070130749,
+                1070130752
+              ],
+              [
+                1070130757,
+                1070130760
+              ],
+              [
+                1070130801,
+                1070130804
+              ],
+              [
+                1070130940,
+                1070130944
+              ],
+              [
+                1070130964,
+                1070130968
+              ],
+              [
+                1070131029,
+                1070131032
+              ],
+              [
+                1070131068,
+                1070131072
+              ],
+              [
+                1070131081,
+                1070131082
+              ],
+              [
+                1070131133,
+                1070131136
+              ],
+              [
+                1070131173,
+                1070131176
+              ],
+              [
+                1070131183,
+                1070131184
+              ],
+              [
+                1070131218,
+                1070131220
+              ],
+              [
+                1070131230,
+                1070131232
+              ],
+              [
+                1070131257,
+                1070131260
+              ],
+              [
+                1070131274,
+                1070131276
+              ],
+              [
+                1070131299,
+                1070131300
+              ],
+              [
+                1070131373,
+                1070131376
+              ],
+              [
+                1070131388,
+                1070131392
+              ],
+              [
+                1070131404,
+                1070131408
+              ]
+            ]
           },
           ".dram0.data": {
             "address": 1070107648,
             "attributed_union_bytes": 7830,
             "elf_bytes": 7900,
-            "unattributed_bytes": 70
+            "unattributed_bytes": 70,
+            "unattributed_spans": [
+              [
+                1070107970,
+                1070107976
+              ],
+              [
+                1070108700,
+                1070108704
+              ],
+              [
+                1070110270,
+                1070110272
+              ],
+              [
+                1070110278,
+                1070110280
+              ],
+              [
+                1070110406,
+                1070110408
+              ],
+              [
+                1070110471,
+                1070110472
+              ],
+              [
+                1070110521,
+                1070110524
+              ],
+              [
+                1070110669,
+                1070110672
+              ],
+              [
+                1070110693,
+                1070110696
+              ],
+              [
+                1070110719,
+                1070110720
+              ],
+              [
+                1070110787,
+                1070110788
+              ],
+              [
+                1070110818,
+                1070110820
+              ],
+              [
+                1070110839,
+                1070110840
+              ],
+              [
+                1070110857,
+                1070110860
+              ],
+              [
+                1070110877,
+                1070110880
+              ],
+              [
+                1070110898,
+                1070110900
+              ],
+              [
+                1070110923,
+                1070110924
+              ],
+              [
+                1070110947,
+                1070110948
+              ],
+              [
+                1070110969,
+                1070110972
+              ],
+              [
+                1070110991,
+                1070110992
+              ],
+              [
+                1070111011,
+                1070111012
+              ],
+              [
+                1070111037,
+                1070111040
+              ],
+              [
+                1070111089,
+                1070111092
+              ],
+              [
+                1070111099,
+                1070111100
+              ],
+              [
+                1070111317,
+                1070111320
+              ],
+              [
+                1070111447,
+                1070111448
+              ],
+              [
+                1070111489,
+                1070111492
+              ],
+              [
+                1070111637,
+                1070111640
+              ],
+              [
+                1070111769,
+                1070111772
+              ],
+              [
+                1070111901,
+                1070111904
+              ],
+              [
+                1070112031,
+                1070112032
+              ]
+            ]
           },
           ".dram0.dummy": {
             "address": 1070071808,
             "attributed_union_bytes": 0,
             "elf_bytes": 35840,
-            "unattributed_bytes": 35840
+            "unattributed_bytes": 35840,
+            "unattributed_spans": [
+              [
+                1070071808,
+                1070107648
+              ]
+            ]
           },
           ".flash.appdesc": {
             "address": 1007157280,
             "attributed_union_bytes": 256,
             "elf_bytes": 256,
-            "unattributed_bytes": 0
+            "unattributed_bytes": 0,
+            "unattributed_spans": []
           },
           ".flash.init_array": {
             "address": 1007286408,
             "attributed_union_bytes": 260,
             "elf_bytes": 260,
-            "unattributed_bytes": 0
+            "unattributed_bytes": 0,
+            "unattributed_spans": []
           },
           ".flash.rodata": {
             "address": 1007157536,
             "attributed_union_bytes": 128237,
             "elf_bytes": 128872,
-            "unattributed_bytes": 635
+            "unattributed_bytes": 635,
+            "unattributed_spans": [
+              [
+                1007208207,
+                1007208208
+              ],
+              [
+                1007208375,
+                1007208376
+              ],
+              [
+                1007208402,
+                1007208404
+              ],
+              [
+                1007208809,
+                1007208812
+              ],
+              [
+                1007208850,
+                1007208852
+              ],
+              [
+                1007208869,
+                1007208872
+              ],
+              [
+                1007208890,
+                1007208892
+              ],
+              [
+                1007208910,
+                1007208912
+              ],
+              [
+                1007208927,
+                1007208928
+              ],
+              [
+                1007208947,
+                1007208948
+              ],
+              [
+                1007208970,
+                1007208972
+              ],
+              [
+                1007209826,
+                1007209828
+              ],
+              [
+                1007209845,
+                1007209848
+              ],
+              [
+                1007210138,
+                1007210140
+              ],
+              [
+                1007211781,
+                1007211784
+              ],
+              [
+                1007211802,
+                1007211804
+              ],
+              [
+                1007211853,
+                1007211856
+              ],
+              [
+                1007211873,
+                1007211876
+              ],
+              [
+                1007211891,
+                1007211892
+              ],
+              [
+                1007211906,
+                1007211908
+              ],
+              [
+                1007211935,
+                1007211936
+              ],
+              [
+                1007212111,
+                1007212112
+              ],
+              [
+                1007212127,
+                1007212128
+              ],
+              [
+                1007212145,
+                1007212148
+              ],
+              [
+                1007212174,
+                1007212176
+              ],
+              [
+                1007212202,
+                1007212204
+              ],
+              [
+                1007212226,
+                1007212228
+              ],
+              [
+                1007212253,
+                1007212256
+              ],
+              [
+                1007212277,
+                1007212280
+              ],
+              [
+                1007212321,
+                1007212324
+              ],
+              [
+                1007212351,
+                1007212352
+              ],
+              [
+                1007212375,
+                1007212376
+              ],
+              [
+                1007212399,
+                1007212400
+              ],
+              [
+                1007212482,
+                1007212484
+              ],
+              [
+                1007212506,
+                1007212508
+              ],
+              [
+                1007212521,
+                1007212524
+              ],
+              [
+                1007212547,
+                1007212548
+              ],
+              [
+                1007212569,
+                1007212572
+              ],
+              [
+                1007212606,
+                1007212608
+              ],
+              [
+                1007212626,
+                1007212628
+              ],
+              [
+                1007212655,
+                1007212656
+              ],
+              [
+                1007212674,
+                1007212676
+              ],
+              [
+                1007212706,
+                1007212708
+              ],
+              [
+                1007212733,
+                1007212736
+              ],
+              [
+                1007212761,
+                1007212764
+              ],
+              [
+                1007212785,
+                1007212788
+              ],
+              [
+                1007212834,
+                1007212836
+              ],
+              [
+                1007212855,
+                1007212856
+              ],
+              [
+                1007212889,
+                1007212892
+              ],
+              [
+                1007212922,
+                1007212924
+              ],
+              [
+                1007212954,
+                1007212956
+              ],
+              [
+                1007212977,
+                1007212980
+              ],
+              [
+                1007213034,
+                1007213036
+              ],
+              [
+                1007213055,
+                1007213056
+              ],
+              [
+                1007213079,
+                1007213080
+              ],
+              [
+                1007213185,
+                1007213188
+              ],
+              [
+                1007213213,
+                1007213216
+              ],
+              [
+                1007213238,
+                1007213240
+              ],
+              [
+                1007213259,
+                1007213260
+              ],
+              [
+                1007213279,
+                1007213280
+              ],
+              [
+                1007213294,
+                1007213296
+              ],
+              [
+                1007213311,
+                1007213312
+              ],
+              [
+                1007213343,
+                1007213344
+              ],
+              [
+                1007213357,
+                1007213360
+              ],
+              [
+                1007213394,
+                1007213396
+              ],
+              [
+                1007213418,
+                1007213420
+              ],
+              [
+                1007213450,
+                1007213452
+              ],
+              [
+                1007213467,
+                1007213468
+              ],
+              [
+                1007213507,
+                1007213508
+              ],
+              [
+                1007213529,
+                1007213532
+              ],
+              [
+                1007213553,
+                1007213556
+              ],
+              [
+                1007213631,
+                1007213632
+              ],
+              [
+                1007213653,
+                1007213656
+              ],
+              [
+                1007213678,
+                1007213680
+              ],
+              [
+                1007213726,
+                1007213728
+              ],
+              [
+                1007213750,
+                1007213752
+              ],
+              [
+                1007213763,
+                1007213764
+              ],
+              [
+                1007213781,
+                1007213784
+              ],
+              [
+                1007213794,
+                1007213796
+              ],
+              [
+                1007213807,
+                1007213808
+              ],
+              [
+                1007213819,
+                1007213820
+              ],
+              [
+                1007213831,
+                1007213832
+              ],
+              [
+                1007213843,
+                1007213844
+              ],
+              [
+                1007214019,
+                1007214020
+              ],
+              [
+                1007214069,
+                1007214072
+              ],
+              [
+                1007214163,
+                1007214164
+              ],
+              [
+                1007214615,
+                1007214616
+              ],
+              [
+                1007214869,
+                1007214872
+              ],
+              [
+                1007216633,
+                1007216636
+              ],
+              [
+                1007216649,
+                1007216652
+              ],
+              [
+                1007216662,
+                1007216664
+              ],
+              [
+                1007217437,
+                1007217440
+              ],
+              [
+                1007249274,
+                1007249276
+              ],
+              [
+                1007249300,
+                1007249312
+              ],
+              [
+                1007249562,
+                1007249564
+              ],
+              [
+                1007249606,
+                1007249608
+              ],
+              [
+                1007249627,
+                1007249628
+              ],
+              [
+                1007249647,
+                1007249648
+              ],
+              [
+                1007249666,
+                1007249668
+              ],
+              [
+                1007249690,
+                1007249692
+              ],
+              [
+                1007249737,
+                1007249740
+              ],
+              [
+                1007249763,
+                1007249764
+              ],
+              [
+                1007249789,
+                1007249792
+              ],
+              [
+                1007249817,
+                1007249820
+              ],
+              [
+                1007249843,
+                1007249844
+              ],
+              [
+                1007249858,
+                1007249860
+              ],
+              [
+                1007249889,
+                1007249892
+              ],
+              [
+                1007249909,
+                1007249912
+              ],
+              [
+                1007249934,
+                1007249936
+              ],
+              [
+                1007249978,
+                1007249980
+              ],
+              [
+                1007249997,
+                1007250000
+              ],
+              [
+                1007250087,
+                1007250088
+              ],
+              [
+                1007250111,
+                1007250112
+              ],
+              [
+                1007250131,
+                1007250132
+              ],
+              [
+                1007250142,
+                1007250144
+              ],
+              [
+                1007250161,
+                1007250164
+              ],
+              [
+                1007250179,
+                1007250180
+              ],
+              [
+                1007250193,
+                1007250196
+              ],
+              [
+                1007250214,
+                1007250216
+              ],
+              [
+                1007250239,
+                1007250240
+              ],
+              [
+                1007250611,
+                1007250612
+              ],
+              [
+                1007250638,
+                1007250640
+              ],
+              [
+                1007250661,
+                1007250664
+              ],
+              [
+                1007250689,
+                1007250692
+              ],
+              [
+                1007250714,
+                1007250716
+              ],
+              [
+                1007250741,
+                1007250744
+              ],
+              [
+                1007250758,
+                1007250760
+              ],
+              [
+                1007250782,
+                1007250784
+              ],
+              [
+                1007250805,
+                1007250808
+              ],
+              [
+                1007250823,
+                1007250824
+              ],
+              [
+                1007250846,
+                1007250848
+              ],
+              [
+                1007250882,
+                1007250884
+              ],
+              [
+                1007250895,
+                1007250896
+              ],
+              [
+                1007250927,
+                1007250928
+              ],
+              [
+                1007250941,
+                1007250944
+              ],
+              [
+                1007250958,
+                1007250960
+              ],
+              [
+                1007250987,
+                1007250988
+              ],
+              [
+                1007251031,
+                1007251032
+              ],
+              [
+                1007251047,
+                1007251048
+              ],
+              [
+                1007251081,
+                1007251084
+              ],
+              [
+                1007251095,
+                1007251096
+              ],
+              [
+                1007251114,
+                1007251116
+              ],
+              [
+                1007251210,
+                1007251212
+              ],
+              [
+                1007251214,
+                1007251216
+              ],
+              [
+                1007251218,
+                1007251220
+              ],
+              [
+                1007251222,
+                1007251224
+              ],
+              [
+                1007251226,
+                1007251228
+              ],
+              [
+                1007251230,
+                1007251232
+              ],
+              [
+                1007251234,
+                1007251236
+              ],
+              [
+                1007251238,
+                1007251240
+              ],
+              [
+                1007251242,
+                1007251244
+              ],
+              [
+                1007251246,
+                1007251248
+              ],
+              [
+                1007251250,
+                1007251252
+              ],
+              [
+                1007251254,
+                1007251256
+              ],
+              [
+                1007251258,
+                1007251260
+              ],
+              [
+                1007251262,
+                1007251264
+              ],
+              [
+                1007251266,
+                1007251268
+              ],
+              [
+                1007251270,
+                1007251272
+              ],
+              [
+                1007251274,
+                1007251276
+              ],
+              [
+                1007251278,
+                1007251280
+              ],
+              [
+                1007251306,
+                1007251308
+              ],
+              [
+                1007251333,
+                1007251336
+              ],
+              [
+                1007251361,
+                1007251364
+              ],
+              [
+                1007251375,
+                1007251376
+              ],
+              [
+                1007251394,
+                1007251396
+              ],
+              [
+                1007251427,
+                1007251428
+              ],
+              [
+                1007251438,
+                1007251440
+              ],
+              [
+                1007251463,
+                1007251464
+              ],
+              [
+                1007251473,
+                1007251476
+              ],
+              [
+                1007251485,
+                1007251488
+              ],
+              [
+                1007251498,
+                1007251500
+              ],
+              [
+                1007251519,
+                1007251520
+              ],
+              [
+                1007251541,
+                1007251544
+              ],
+              [
+                1007251557,
+                1007251560
+              ],
+              [
+                1007251581,
+                1007251584
+              ],
+              [
+                1007251595,
+                1007251596
+              ],
+              [
+                1007251614,
+                1007251616
+              ],
+              [
+                1007251626,
+                1007251628
+              ],
+              [
+                1007251651,
+                1007251652
+              ],
+              [
+                1007251665,
+                1007251668
+              ],
+              [
+                1007251683,
+                1007251684
+              ],
+              [
+                1007251693,
+                1007251696
+              ],
+              [
+                1007251713,
+                1007251716
+              ],
+              [
+                1007251725,
+                1007251728
+              ],
+              [
+                1007251741,
+                1007251744
+              ],
+              [
+                1007251767,
+                1007251768
+              ],
+              [
+                1007251791,
+                1007251792
+              ],
+              [
+                1007251827,
+                1007251828
+              ],
+              [
+                1007251863,
+                1007251864
+              ],
+              [
+                1007251885,
+                1007251888
+              ],
+              [
+                1007251897,
+                1007251900
+              ],
+              [
+                1007251923,
+                1007251924
+              ],
+              [
+                1007251937,
+                1007251940
+              ],
+              [
+                1007251998,
+                1007252000
+              ],
+              [
+                1007252022,
+                1007252024
+              ],
+              [
+                1007252038,
+                1007252040
+              ],
+              [
+                1007252083,
+                1007252084
+              ],
+              [
+                1007252117,
+                1007252120
+              ],
+              [
+                1007252151,
+                1007252152
+              ],
+              [
+                1007252167,
+                1007252168
+              ],
+              [
+                1007252195,
+                1007252196
+              ],
+              [
+                1007252211,
+                1007252212
+              ],
+              [
+                1007252234,
+                1007252236
+              ],
+              [
+                1007252259,
+                1007252260
+              ],
+              [
+                1007252279,
+                1007252280
+              ],
+              [
+                1007252291,
+                1007252292
+              ],
+              [
+                1007252310,
+                1007252312
+              ],
+              [
+                1007252325,
+                1007252328
+              ],
+              [
+                1007252349,
+                1007252352
+              ],
+              [
+                1007252371,
+                1007252372
+              ],
+              [
+                1007252390,
+                1007252392
+              ],
+              [
+                1007252409,
+                1007252412
+              ],
+              [
+                1007252422,
+                1007252424
+              ],
+              [
+                1007252470,
+                1007252472
+              ],
+              [
+                1007252494,
+                1007252496
+              ],
+              [
+                1007252506,
+                1007252508
+              ],
+              [
+                1007252527,
+                1007252528
+              ],
+              [
+                1007252539,
+                1007252540
+              ],
+              [
+                1007252550,
+                1007252552
+              ],
+              [
+                1007252570,
+                1007252572
+              ],
+              [
+                1007252594,
+                1007252596
+              ],
+              [
+                1007252609,
+                1007252612
+              ],
+              [
+                1007252669,
+                1007252672
+              ],
+              [
+                1007252713,
+                1007252716
+              ],
+              [
+                1007252754,
+                1007252756
+              ],
+              [
+                1007252789,
+                1007252792
+              ],
+              [
+                1007252807,
+                1007252808
+              ],
+              [
+                1007252819,
+                1007252820
+              ],
+              [
+                1007252834,
+                1007252836
+              ],
+              [
+                1007252859,
+                1007252860
+              ],
+              [
+                1007252894,
+                1007252896
+              ],
+              [
+                1007252914,
+                1007252916
+              ],
+              [
+                1007252931,
+                1007252932
+              ],
+              [
+                1007252949,
+                1007252952
+              ],
+              [
+                1007252967,
+                1007252968
+              ],
+              [
+                1007252997,
+                1007253000
+              ],
+              [
+                1007253018,
+                1007253020
+              ],
+              [
+                1007253078,
+                1007253080
+              ],
+              [
+                1007253126,
+                1007253128
+              ],
+              [
+                1007253154,
+                1007253156
+              ],
+              [
+                1007253194,
+                1007253196
+              ],
+              [
+                1007253209,
+                1007253212
+              ],
+              [
+                1007253226,
+                1007253228
+              ],
+              [
+                1007253237,
+                1007253240
+              ],
+              [
+                1007253249,
+                1007253252
+              ],
+              [
+                1007253283,
+                1007253284
+              ],
+              [
+                1007253310,
+                1007253312
+              ],
+              [
+                1007253321,
+                1007253324
+              ],
+              [
+                1007253365,
+                1007253368
+              ],
+              [
+                1007253477,
+                1007253480
+              ],
+              [
+                1007253489,
+                1007253492
+              ],
+              [
+                1007253523,
+                1007253524
+              ],
+              [
+                1007253618,
+                1007253620
+              ],
+              [
+                1007253646,
+                1007253648
+              ],
+              [
+                1007254334,
+                1007254336
+              ],
+              [
+                1007254342,
+                1007254344
+              ],
+              [
+                1007254501,
+                1007254504
+              ],
+              [
+                1007255814,
+                1007255816
+              ],
+              [
+                1007255861,
+                1007255864
+              ],
+              [
+                1007265015,
+                1007265016
+              ],
+              [
+                1007267809,
+                1007267812
+              ],
+              [
+                1007268837,
+                1007268840
+              ],
+              [
+                1007269609,
+                1007269612
+              ],
+              [
+                1007270125,
+                1007270128
+              ],
+              [
+                1007270513,
+                1007270516
+              ],
+              [
+                1007271028,
+                1007271032
+              ],
+              [
+                1007271711,
+                1007271712
+              ],
+              [
+                1007271807,
+                1007271808
+              ],
+              [
+                1007271834,
+                1007271836
+              ],
+              [
+                1007271866,
+                1007271868
+              ],
+              [
+                1007271902,
+                1007271904
+              ],
+              [
+                1007271925,
+                1007271928
+              ],
+              [
+                1007271957,
+                1007271960
+              ],
+              [
+                1007271987,
+                1007271988
+              ],
+              [
+                1007272053,
+                1007272056
+              ],
+              [
+                1007272129,
+                1007272132
+              ],
+              [
+                1007272179,
+                1007272180
+              ],
+              [
+                1007272233,
+                1007272236
+              ],
+              [
+                1007272345,
+                1007272348
+              ],
+              [
+                1007272405,
+                1007272408
+              ],
+              [
+                1007272437,
+                1007272440
+              ],
+              [
+                1007272452,
+                1007272456
+              ],
+              [
+                1007285052,
+                1007285056
+              ],
+              [
+                1007285914,
+                1007285916
+              ],
+              [
+                1007285965,
+                1007285968
+              ],
+              [
+                1007285981,
+                1007285984
+              ],
+              [
+                1007286001,
+                1007286004
+              ],
+              [
+                1007286017,
+                1007286020
+              ],
+              [
+                1007286037,
+                1007286040
+              ],
+              [
+                1007286050,
+                1007286052
+              ],
+              [
+                1007286071,
+                1007286072
+              ],
+              [
+                1007286119,
+                1007286120
+              ],
+              [
+                1007286142,
+                1007286144
+              ],
+              [
+                1007286162,
+                1007286164
+              ],
+              [
+                1007286182,
+                1007286184
+              ],
+              [
+                1007286202,
+                1007286204
+              ],
+              [
+                1007286214,
+                1007286216
+              ],
+              [
+                1007286234,
+                1007286236
+              ],
+              [
+                1007286245,
+                1007286248
+              ],
+              [
+                1007286259,
+                1007286260
+              ],
+              [
+                1007286269,
+                1007286272
+              ],
+              [
+                1007286357,
+                1007286360
+              ],
+              [
+                1007286405,
+                1007286408
+              ]
+            ]
           },
           ".flash.tbss": {
             "address": 1007286684,
             "attributed_union_bytes": 36,
             "elf_bytes": 36,
-            "unattributed_bytes": 0
+            "unattributed_bytes": 0,
+            "unattributed_spans": []
           },
           ".flash.tdata": {
             "address": 1007286668,
             "attributed_union_bytes": 16,
             "elf_bytes": 16,
-            "unattributed_bytes": 0
+            "unattributed_bytes": 0,
+            "unattributed_spans": []
           },
           ".flash.text": {
             "address": 1107296288,
             "attributed_union_bytes": 492320,
             "elf_bytes": 492336,
-            "unattributed_bytes": 16
+            "unattributed_bytes": 16,
+            "unattributed_spans": [
+              [
+                1107788608,
+                1107788624
+              ]
+            ]
           },
           ".flash_rodata_dummy": {
             "address": 1006632992,
             "attributed_union_bytes": 0,
             "elf_bytes": 524288,
-            "unattributed_bytes": 524288
+            "unattributed_bytes": 524288,
+            "unattributed_spans": [
+              [
+                1006632992,
+                1007157280
+              ]
+            ]
           },
           ".iram0.text": {
             "address": 1077411840,
             "attributed_union_bytes": 35362,
             "elf_bytes": 35362,
-            "unattributed_bytes": 0
+            "unattributed_bytes": 0,
+            "unattributed_spans": []
           },
           ".iram0.text_end": {
             "address": 1077447202,
             "attributed_union_bytes": 0,
             "elf_bytes": 478,
-            "unattributed_bytes": 478
+            "unattributed_bytes": 478,
+            "unattributed_spans": [
+              [
+                1077447202,
+                1077447680
+              ]
+            ]
           },
           ".rtc.force_slow": {
             "address": 1342177280,
             "attributed_union_bytes": 36,
             "elf_bytes": 36,
-            "unattributed_bytes": 0
+            "unattributed_bytes": 0,
+            "unattributed_spans": []
           },
           ".rtc_reserved": {
             "address": 1342185448,
             "attributed_union_bytes": 24,
             "elf_bytes": 24,
-            "unattributed_bytes": 0
+            "unattributed_bytes": 0,
+            "unattributed_spans": []
           }
         },
         "artifact_uploaded": false,
@@ -87561,7 +89041,7 @@
         },
         "compile_output_unavailable_count": 0,
         "complete_sbom": false,
-        "elf_sha256": "1d48318e926370ec0cb470730f3ac0849d434f1d230d4f62a7900770c2fb4f41",
+        "elf_sha256": "3a7135709b8dbf68ca66659d31f9266ed549e7abc48a83638c7f03de2641c618",
         "historical_name_ambiguous_or_missing_rows": 20,
         "license_conclusion": "NOASSERTION",
         "license_review_complete": false,
@@ -87574,9 +89054,9 @@
         "retained_components_with_source_license_tags": 47,
         "retained_components_without_license_observations": 38,
         "retained_direct_objects": 0,
-        "retained_rows_sha256": "49d087a31f4165df926667358525d770ca49e822997171b06d1ead657edca689",
+        "retained_rows_sha256": "15b173bbb08baf8bdb53e6df991bbc9eb1ad27a3cd4d42e613e89ffb7720c8eb",
         "sbom_components": 75,
-        "sbom_components_sha256": "850e9b3582a60059e1c2a3883f91b8853b86d92c187200ea5a072b688da3cb4b",
+        "sbom_components_sha256": "a55d69ed3f1af2c4e3644d330be4ea61a29210826880f71c6c81c7db99954afb",
         "scope": "SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
         "source_provenance_counts": {
           "EXACT_COMPILED_OBJECT_SOURCE": 408,
@@ -87723,34 +89203,143 @@
         "next_single_revision": 668
       },
       "owner_resume_rev668_to_rev670": {
-        "status": "EXPLICIT_OWNER_RESUME",
+        "status": "COMPLETED_EXPLICIT_OWNER_SEQUENCE",
         "input_revision": 667,
         "verification_target": 670,
-        "count_failed_or_docs_only": false
+        "count_failed_or_docs_only": false,
+        "completed": [
+          668,
+          669,
+          670
+        ]
       },
       "selected_app_identity_revalidation": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 668,
-        "receipt": "spec/review/CANDIDATE-SELECTED-APP-IDENTITY-REVALIDATION-REV668.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-APP-IDENTITY-REVALIDATION-REV668-VERIFIED.json",
         "scope": "QUARANTINE_ACTUAL_APP_INTEGRITY_RECOMPUTATION",
         "physical_operation_authorized": false,
-        "release_authorized": false
+        "release_authorized": false,
+        "tested_commit": "50e9dc5ce3d308c4d77173687281b21387c64923",
+        "focused_checks": {
+          "status": "NOT_RUN_LOCAL",
+          "reason": "No local repository or Python/WSL distribution; exact hosted CI required. Source self-review only.",
+          "source_whitespace_self_check": "pass",
+          "actual_c3_retained_input_tests": "28/28",
+          "actual_c3_package_tests": "39/39",
+          "actual_c3_inventory_tests": "8/8",
+          "actual_c3_partition_fit_tests": "3/3",
+          "actual_c3_image_identity_refusals": "4/4"
+        },
+        "observation": "Actual selected C3 quarantine app integrity revalidated via shared pinned esptool parser, full witness and bounded generated slot metadata; 39/39 package checks, including rehashed invalid app refusals.",
+        "failed_attempts": [
+          {
+            "id": 52939962374,
+            "job_id": 163903461946,
+            "conclusion": "failure",
+            "head_sha": "e0505f2e6911a038ab05d78c595851df31d369ba"
+          },
+          {
+            "id": 52939962362,
+            "job_id": 163903461518,
+            "conclusion": "failure",
+            "head_sha": "e0505f2e6911a038ab05d78c595851df31d369ba"
+          }
+        ]
       },
       "selected_manifest_input_binding": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 669,
-        "receipt": "spec/review/CANDIDATE-SELECTED-MANIFEST-INPUT-BINDING-REV669.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-MANIFEST-INPUT-BINDING-REV669-VERIFIED.json",
         "scope": "QUARANTINE_MANIFEST_COMPILE_AND_PROFILE_BINDING",
         "physical_operation_authorized": false,
-        "release_authorized": false
+        "release_authorized": false,
+        "tested_commit": "0495c330d0f7f6b7b1aa1231564132ada9037e50",
+        "focused_checks": {
+          "status": "NOT_RUN_LOCAL",
+          "reason": "No local repository or Python/WSL distribution; exact hosted CI required. Source self-review only.",
+          "source_whitespace_self_check": "pass",
+          "actual_c3_retained_input_tests": "28/28",
+          "actual_c3_package_tests": "50/50",
+          "actual_c3_inventory_tests": "8/8",
+          "actual_c3_partition_fit_tests": "3/3",
+          "actual_c3_image_identity_refusals": "4/4"
+        },
+        "observation": "Actual build manifest, pinned profile, compile inventory/group accounting, component and first-party source hashes cross-validated; 50/50 package checks. Exact empty generated compile source build/project_elf_src_esp32c3.c bound to empty SHA-256, not fabricated missing input.",
+        "failed_attempts": [
+          {
+            "id": 52940611373,
+            "job_id": 163905606815,
+            "conclusion": "failure",
+            "head_sha": "53eb5e03e8915d7450261bb85f27f470bb8fff21"
+          },
+          {
+            "id": 52940091789,
+            "job_id": 163903862105,
+            "conclusion": "failure",
+            "head_sha": "4a9adf2808db35f8a80d8e5f8d303c63ae7eb44c"
+          },
+          {
+            "id": 52940091750,
+            "job_id": 163903860996,
+            "conclusion": "failure",
+            "head_sha": "4a9adf2808db35f8a80d8e5f8d303c63ae7eb44c"
+          }
+        ]
       },
       "selected_retained_span_recomputation": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 670,
-        "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SPAN-RECOMPUTATION-REV670-VERIFIED.json",
         "scope": "PARTIAL_ALLOCATED_ELF_SPAN_UNION_RECOMPUTATION",
         "physical_operation_authorized": false,
-        "release_authorized": false
+        "release_authorized": false,
+        "tested_commit": "9809ab62a764edf3b068d7af1539c60bd332697d",
+        "focused_checks": {
+          "status": "NOT_RUN_LOCAL",
+          "reason": "No local repository or Python/WSL distribution; exact hosted CI required. Source self-review only.",
+          "source_whitespace_self_check": "pass",
+          "actual_c3_retained_input_tests": "30/30",
+          "actual_c3_package_tests": "56/56",
+          "actual_c3_inventory_tests": "8/8",
+          "actual_c3_partition_fit_tests": "3/3",
+          "actual_c3_image_identity_refusals": "4/4"
+        },
+        "observation": "Exact per-occurrence allocated spans and per-output union/complement independently recomputed for real C3 archive; 30/30 retained-input and 56/56 package checks. 461 retained occurrences, zero unresolved member rows. Uncovered spans remain unclassified (flash text 16 B; rodata 635 B; static DRAM bss 67 B/data 70 B; dummy and end sections separately).",
+        "failed_attempts": [
+          {
+            "id": 52940626949,
+            "job_id": 163905659240,
+            "conclusion": "failure",
+            "head_sha": "5614abc073a3def3dea296c31b31bde85984cb69"
+          },
+          {
+            "id": 52940437555,
+            "job_id": 163905019578,
+            "conclusion": "failure",
+            "head_sha": "b6c61ad9732e20eb150e086faee0add2d71a87e3"
+          }
+        ],
+        "anchor": {
+          "archive_sha256": "9f1ca313f69313b1829d60a646d6c959936c45f73ec62d49118ae7cb1079bb65",
+          "canonical_encoding_verified": true,
+          "expected_identity_verified": true,
+          "physical_operation_authorized": false,
+          "release_authorized": false,
+          "source_commit": "9809ab62a764edf3b068d7af1539c60bd332697d"
+        }
+      },
+      "owner_pause_after_rev670": {
+        "status": "STOP_AT_EXPLICIT_OWNER_CHECKPOINT",
+        "input_revision": 667,
+        "verification_target": 670,
+        "completed": [
+          668,
+          669,
+          670
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 671
       }
     },
     "historical_integration_through_rev360": {
