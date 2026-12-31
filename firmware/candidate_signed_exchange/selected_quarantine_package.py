@@ -1,4 +1,8 @@
-"""Create and verify a local, non-installable selected app evidence archive."""
+"""Create and verify a local, non-installable selected app evidence archive.
+
+Use the exact source checkout, pinned esptool, and firmware/update_mock on
+PYTHONPATH for the shared read-only partition inspector (as in target CI).
+"""
 import hashlib
 import io
 import json
@@ -19,8 +23,8 @@ README = (
     "Not a released firmware, installer, flash package, or OTA package.\n"
     "Selected unconfigured non-actuating profile; no field or device compatibility evidence.\n"
     "Do not install, flash, upload, energize, or apply as an update. The binary is app-only.\n"
-    "No bootloader, partition table, external credentials, or USB flasher is included.\n"
-    "Factory-slot fit is build geometry only. Device geometry, secure boot, OTA, recovery,\n"
+    "No bootloader, partition-table binary, external credentials, or USB flasher is included.\n"
+    "Ordered partition metadata is checked against the table digest; factory-slot fit is build geometry only. Device geometry, secure boot, OTA, recovery,\n"
     "license review, independent acceptance, and physical/product qualification remain open.\n"
     "The dependency inventory includes partial allocated-map/member and SBOM evidence; no license conclusion.\n"
     "If already installed unexpectedly, do not operate the device; follow an authorized\n"
@@ -224,7 +228,7 @@ def validate_build_manifest(m,inv,app):
         return isinstance(value,dict) and integer(value.get("bytes")) and digest(value.get("sha256"))
     def relative(name):
         return isinstance(name,str) and "\\" not in name and all(x not in ("",".","..") for x in name.split("/"))
-    if type(m.get("schema_version")) is not int or m["schema_version"]!=2 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
+    if type(m.get("schema_version")) is not int or m["schema_version"]!=3 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
         raise ValueError("selected manifest profile")
     # These are the reviewed workflow pins, not a device compatibility claim.
     if m.get("sdk")!={"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
@@ -328,7 +332,7 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     commit=m.get("source_commit")
     if not isinstance(commit,str) or not re.fullmatch(r"[0-9a-f]{40}",commit) or commit=="0"*40 or inv.get("source_commit")!=commit:
         raise ValueError("source identity mismatch")
-    p=m["app_payload"]; fit=m["generated_partition_fit"]; slot=fit["app_slot"]
+    p=m["app_payload"]; fit=m["generated_partition_fit"]
     elf=m["companion_evidence"]["linked_elf"]
     table=m["companion_evidence"]["partition_table"]
     if type(p["bytes"]) is not int or p["sha256"]!=sha(app) or p["bytes"]!=len(app):
@@ -338,26 +342,21 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     identity=audit_image_identity(app,elf["sha256"])
     if json.dumps(m["image_identity"],sort_keys=True,separators=(",",":"))!=json.dumps(identity,sort_keys=True,separators=(",",":")):
         raise ValueError("recomputed image identity mismatch")
-    def number(x):
-        return type(x) is int and 0 < x <= (1 << 32)
-    def aligned(x,alignment):
-        return number(x) and x % alignment == 0
-    capacity=fit["configured_flash_bytes"]; address=fit["configured_table_offset"]
-    if (fit.get("scope")!="GENERATED_BUILD_TABLE_CAPACITY_ONLY"
-        or not aligned(capacity,4096) or not aligned(address,4096)
-        or not aligned(slot["offset"],65536) or not aligned(slot["size"],4096)
-        or address+4096>slot["offset"] or slot["offset"]+slot["size"]>capacity
-        or not 0<len(app)<=MAX_APP or slot["size"]>MAX_APP
-        or type(fit["partition_count"]) is not int or not 1<=fit["partition_count"]<=94
-        or type(fit["image_bytes"]) is not int or fit["image_bytes"]!=len(app)
-        or any(type(slot[k]) is not int or slot[k]!=0 for k in ("kind","subtype","flags"))
-        or type(fit["remaining_app_bytes"]) is not int or fit["remaining_app_bytes"]!=slot["size"]-len(app)
-        or len(app)>slot["size"] or fit["table_bytes"]!=3072 or table["bytes"]!=3072
-        or not isinstance(fit["table_sha256"],str) or not re.fullmatch(r"[0-9a-f]{64}",fit["table_sha256"])
-        or table["sha256"]!=fit["table_sha256"]):
-        raise ValueError("not a fitting factory app")
-    if any(fit.get(k) is not False for k in ("device_geometry_verified","authenticated","ota_admitted","write_authorized")):
-        raise ValueError("fit authority mismatch")
+    # The exact generated companion table is not packaged. Recompute its
+    # canonical identity and every entry's geometry from ordered metadata,
+    # not merely the claimed factory slot and a pair of matching hashes.
+    from selected_image_fit import recompute_partition_fit
+    try:
+        actual_fit=recompute_partition_fit(fit["configured_flash_bytes"],
+                                            fit["configured_table_offset"],
+                                            fit.get("partition_records"),len(app))
+    except (ValueError, TypeError, KeyError) as exc:
+        raise ValueError("not a fitting factory app: " + str(exc)) from exc
+    if (json.dumps(fit,sort_keys=True,separators=(",",":"))!=json.dumps(actual_fit,sort_keys=True,separators=(",",":"))
+        or not 0<len(app)<=MAX_APP or actual_fit["app_slot"]["size"]>MAX_APP
+        or type(table["bytes"]) is not int or table["bytes"]!=actual_fit["table_bytes"]
+        or table["sha256"]!=actual_fit["table_sha256"]):
+        raise ValueError("not a fitting factory app: partition evidence mismatch")
     binding=m["dependency_inventory"]
     if binding["sha256"]!=sha(inventory_raw) or binding["bytes"]!=len(inventory_raw):
         raise ValueError("dependency inventory identity mismatch")
@@ -502,6 +501,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "member_sha256":{name:sha(entries[name]) for name in NAMES},
             "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
             "actual_app_integrity_recomputed":True,"generated_slot_metadata_checked":True,
+            "generated_partition_table_recomputed":True,
             "build_manifest_inventory_binding_checked":True,"allocated_span_union_recomputed":True,
             "linker_gap_disposition_recomputed":True,
             "static_web_payload_recomputed":True,

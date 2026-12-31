@@ -291,7 +291,7 @@ inventory_evidence={**artifact(inventory_path),
     "linked_code_attribution_complete":False,"artifact_uploaded":False}
 print("THERMION_SELECTED_DEPENDENCY_INVENTORY "+json.dumps(inventory_evidence,sort_keys=True))
 manifest={
-    "schema_version":2,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+    "schema_version":3,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
     "dependency_inventory":inventory_evidence,
     "source_commit":source_commit,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
     "sdk":{"commit":sdk_commit,"container":sdk_image,"compiler_version":compiler_version,

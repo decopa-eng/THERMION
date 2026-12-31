@@ -1,5 +1,6 @@
 import json
 import hashlib
+import struct
 from selected_image_identity import audit_image_identity, audit_static_web_payload
 from selected_image_fit import audit_image_fit
 from selected_retained_inputs import recompute_linker_gap
@@ -70,7 +71,7 @@ class PackageTests(unittest.TestCase):
                       "linked_code_attribution_complete":False,"source_license_observations":{},"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
-                "schema_version":2,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
+                "schema_version":3,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
                 "sdk":{"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
                        "container":"espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
                        "compiler_version":"15.2.0","target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
@@ -448,6 +449,49 @@ class PackageTests(unittest.TestCase):
     def test_rebound_boolean_slot_kind(self):
         self.m["generated_partition_fit"]["app_slot"]["kind"]=False;self.write_inputs()
         with self.assertRaisesRegex(ValueError,"not a fitting factory app"):self.create()
+
+    def test_complete_partition_witness_roundtrip(self):
+        result=self.create()
+        self.assertTrue(result["generated_partition_table_recomputed"])
+        self.assertEqual(self.fit["table_sha256"],sha(self.table))
+        self.assertEqual(self.fit["partition_count"],len(self.fit["partition_records"]))
+        with zipfile.ZipFile(self.output) as archive:
+            self.assertEqual(tuple(archive.namelist()),NAMES)
+
+    def test_rebound_same_forged_partition_digests(self):
+        self.fit["table_sha256"]=self.m["companion_evidence"]["partition_table"]["sha256"]="0"*64
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"not a fitting factory app"):self.create()
+
+    def test_rebound_partition_order(self):
+        self.fit["partition_records"].reverse()
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"not a fitting factory app"):self.create()
+
+    def test_rebound_partition_omission(self):
+        self.fit["partition_records"]=[self.fit["app_slot"]]
+        self.fit["partition_count"]=1
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"not a fitting factory app"):self.create()
+
+    def test_rebound_overlapping_non_app_partition_with_matching_digests(self):
+        # Independently re-seal a synthetic corrupted table in memory.
+        # Even mutually matching digests must not admit overlap.
+        data=next(r for r in self.fit["partition_records"] if r["kind"]==1)
+        data["offset"]=self.fit["app_slot"]["offset"]
+        body=b"".join(struct.pack("<HBBII16sI",0x50aa,r["kind"],r["subtype"],r["offset"],
+                                  r["size"],r["label"].encode("ascii"),r["flags"])
+                      for r in self.fit["partition_records"])
+        table=(body+bytes.fromhex("ebeb"+"ff"*14)+hashlib.md5(body,usedforsecurity=False).digest()).ljust(3072,b"\xff")
+        self.fit["table_sha256"]=self.m["companion_evidence"]["partition_table"]["sha256"]=sha(table)
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"partition_overlap"):self.create()
+
+    def test_legacy_manifest_without_complete_partition_witness_refused(self):
+        self.m["schema_version"]=2
+        self.fit.pop("partition_records")
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
 
     def test_rebound_wrong_selected_profile(self):
         self.m["profile"]="PRODUCT_RELEASE";self.write_inputs()

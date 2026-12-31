@@ -2,7 +2,7 @@
 import hashlib
 import struct
 import unittest
-from selected_image_fit import audit_image_fit
+from selected_image_fit import audit_image_fit, recompute_partition_fit
 
 CONFIG = 'CONFIG_ESPTOOLPY_FLASHSIZE="4MB"\nCONFIG_PARTITION_TABLE_OFFSET=0x8000\n'
 
@@ -45,6 +45,40 @@ class FitTests(unittest.TestCase):
         ):
             with self.subTest(config=config, length=len(table)), self.assertRaises(ValueError):
                 audit_image_fit(config, table, 1)
+
+    def test_ordered_table_identity(self):
+        table=sealed(row(),row(b"nvs",1,2,0x9000,0x6000),row(b"1234567890abcdef",1,1,0xf000,0x1000))
+        report=audit_image_fit(CONFIG,table,656544)
+        self.assertEqual(report["table_sha256"],hashlib.sha256(table).hexdigest())
+        self.assertEqual([r["label"] for r in report["partition_records"]],["factory","nvs","1234567890abcdef"])
+        self.assertEqual(report,recompute_partition_fit(4<<20,0x8000,report["partition_records"],656544))
+        reversed_report=recompute_partition_fit(4<<20,0x8000,list(reversed(report["partition_records"])),656544)
+        self.assertNotEqual(reversed_report["table_sha256"],report["table_sha256"])
+
+    def test_record_shape_and_count_refusals(self):
+        records=audit_image_fit(CONFIG,sealed(row()),1)["partition_records"]
+        for bad in (None,[],records*95,[{**records[0],"kind":False}],
+                    [{**records[0],"subtype":256}],[{**records[0],"offset":1<<32}],
+                    [{**records[0],"flags":-1}],[{**records[0],"label":"a b"}],
+                    [{**records[0],"label":"x"*17}],[{**records[0],"label":"ç"}],
+                    [{**records[0],"unexpected":1}]):
+            with self.subTest(bad=bad),self.assertRaises(ValueError):
+                recompute_partition_fit(4<<20,0x8000,bad,1)
+
+    def test_all_record_geometry_refusals(self):
+        records=audit_image_fit(CONFIG,sealed(row(),row(b"nvs",1,2,0x9000,0x6000)),1)["partition_records"]
+        for fields in ({"label":"factory"},{"offset":0x10000},{"offset":0x8000},
+                       {"offset":0x9001},{"size":1},{"size":0},{"offset":4<<20},
+                       {"kind":2},{"flags":4},{"kind":0,"subtype":16,"offset":0x110000,"size":0x10000}):
+            with self.subTest(fields=fields),self.assertRaises(ValueError):
+                recompute_partition_fit(4<<20,0x8000,[records[0],{**records[1],**fields}],1)
+
+    def test_maximum_record_count(self):
+        rows=[row()]+[row(f"d{i}".encode(),1,1,0x110000+i*0x1000,0x1000) for i in range(93)]
+        table=sealed(*rows)
+        report=audit_image_fit(CONFIG,table,1)
+        self.assertEqual(report["partition_count"],94)
+        self.assertEqual(report["table_sha256"],hashlib.sha256(table).hexdigest())
 
 
 if __name__ == "__main__":
