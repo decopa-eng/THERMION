@@ -10,7 +10,8 @@ from selected_dependency_inventory import evidence
 from selected_archive_occurrences import (archive_occurrences, allocated_member_sections, compile_object_index,
                                           compile_match, symbol_evidence, member_symbol_evidence,
                                           corroborate_duplicate)
-from selected_retained_inputs import allocated_sections, attribution, sbom_evidence, toolchain_license_evidence, union_bytes
+from selected_retained_inputs import (allocated_sections, attribution, sbom_evidence, toolchain_license_evidence,
+                                      union_bytes, classify_provenance, observed_source_license_tags)
 
 HEADER = "Linker script and memory map\n"
 ELF = """  [ 1] .flash.text PROGBITS 42000000 001000 000040 00 AX 0 0 4
@@ -152,6 +153,32 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(sbom["toolchain_license_disposition"],"NO_LICENSE_FILES_OBSERVED")
         self.assertTrue(all(x["license_concluded"]=="NOASSERTION" for x in sbom["components"]))
         self.assertEqual(next(x for x in sbom["components"] if x["build_input"]==other)["retention"],"LOAD_INPUT_RETENTION_UNRESOLVED")
+
+class ProvenanceTests(unittest.TestCase):
+    def test_exact_toolchain_input(self):
+        row={"input":"toolchain/lib/libc.a","member":"same.o","compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT"}}
+        identity={"sha256":"a"*64,"bytes":200}
+        self.assertEqual(classify_provenance(row,{"link_archive_inputs":{row["input"]:identity}}),
+                         {"status":"EXACT_TOOLCHAIN_DISTRIBUTION_ARCHIVE_MEMBER","archive_identity":identity})
+    def test_build_archive_without_match_is_unknown(self):
+        row={"input":"build/esp-idf/a/liba.a","member":"same.o","compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT"}}
+        self.assertEqual(classify_provenance(row,{"link_archive_inputs":{row["input"]:{"sha256":"a"*64}}})["status"],
+                         "UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT")
+    def test_source_header_only_exact_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);path=root/"a.c"
+            path.write_text("/* SPDX-License-Identifier: MIT OR Apache-2.0 */\nint a;")
+            self.assertEqual(observed_source_license_tags("sdk/a.c",evidence(path),[("sdk",root)])["observed_spdx_identifiers"],
+                             ["MIT OR Apache-2.0"])
+            with self.assertRaises(ValueError):
+                observed_source_license_tags("sdk/a.c",{"sha256":"a"*64,"bytes":1},[("sdk",root)])
+    def test_sdk_root_not_component_license(self):
+        inv={"link_archive_inputs":{"sdk/components/a/lib.a":{"sha256":"a"*64,"bytes":1}},
+             "license_file_evidence":{"sdk/LICENSE":{"bytes":1}}}
+        link={"retained_inputs":[],"direct_object_evidence":{}}
+        obs=sbom_evidence(link,inv,{})["components"][0]["license_observations"]
+        self.assertEqual(obs["observed_license_paths"],[])
+        self.assertEqual(obs["observed_sdk_distribution_license_paths"],["sdk/LICENSE"])
 
 class SymbolCorroborationTests(unittest.TestCase):
     def setUp(self):

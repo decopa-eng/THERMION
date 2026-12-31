@@ -14,12 +14,14 @@ class PackageTests(unittest.TestCase):
         self.output=self.root/"package.zip"
         self.inv={"scope":"SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
                   "source_commit":"1"*40,"schema_version":3,"complete_sbom":False,"license_review_complete":False,
+                  "link_archive_inputs":{"build/lib.a":{"sha256":"d"*64,"bytes":200}},
                   "link_map_sha256":"a"*64,
                   "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
                       "elf_sha256":"b"*64,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
                       "retained_inputs":[{"input":"build/lib.a","member":"a.o","archive_occurrence":{"occurrence":1,"payload_offset":100,"sha256":"c"*64,"bytes":10},
-                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]}}],"allocated_sections":{},"unresolved_map_rows":{},
-                      "historical_name_ambiguous_or_missing_rows":0,"resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0},
+                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None}}],"allocated_sections":{},"unresolved_map_rows":{},
+                      "historical_name_ambiguous_or_missing_rows":0,"resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0,
+                      "source_provenance_scope":"EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION"},
                   "sbom_evidence":{"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE","components":[{"license_concluded":"NOASSERTION","retention":"MATCHED_ALLOCATED_MAP_MEMBER",
                           "license_observations":{"scope":"OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION","component_families":[],"observed_license_paths":[],"disposition":"NO_COMPONENT_LICENSE_FILE_MATCHED"}}],
                       "complete_sbom":False,"license_review_complete":False,"toolchain_license_review_complete":False,
@@ -48,7 +50,10 @@ class PackageTests(unittest.TestCase):
                                             "license_conclusion":"NOASSERTION","retained_rows_sha256":self.row_digest,"sbom_components_sha256":self.component_digest,
                                             "compile_match_counts":{"NO_EXACT_COMPILE_OUTPUT":1},"historical_name_ambiguous_or_missing_rows":0,
                                             "resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0,
-                                            "retained_components_with_license_observations":0,"retained_components_without_license_observations":1}}
+                                            "retained_components_with_license_observations":0,"retained_components_without_license_observations":1,
+                                            "source_provenance_scope":"EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION",
+                                            "source_provenance_counts":{"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT":1},
+                                            "retained_components_with_source_license_tags":0,"retained_components_with_sdk_distribution_license_paths":0}}
         self.manifest.write_text(json.dumps(self.m))
 
     def create(self):
@@ -125,6 +130,12 @@ class PackageTests(unittest.TestCase):
 
     def test_disposition_drift(self):
         self.inv["retained_link_evidence"]["historical_name_ambiguous_or_missing_rows"]=1
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_invented_archive_origin(self):
+        self.inv["retained_link_evidence"]["retained_inputs"][0]["source_provenance"]={"status":"EXACT_TOOLCHAIN_DISTRIBUTION_ARCHIVE_MEMBER","archive_identity":None}
+        self.row_digest=sha(json.dumps(self.inv["retained_link_evidence"]["retained_inputs"],sort_keys=True,separators=(",",":")).encode())
         self.write_inputs()
         with self.assertRaises(ValueError):self.create()
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 SCOPE = "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE"
-LICENSE_RE = re.compile(r"^(?:LICENSE|COPYING|NOTICE)(?:$|[._-].*)", re.I)
+LICENSE_RE = re.compile(r"^(?:LICENSE|COPYING|NOTICE)(?:[0-9]*)(?:$|[._-].*)", re.I)
 
 
 def digest(path):

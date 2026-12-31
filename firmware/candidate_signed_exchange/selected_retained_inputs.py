@@ -218,7 +218,47 @@ def toolchain_license_evidence(toolchain):
     return out
 
 
-def component_license_observations(name, retained_rows, inventory, licenses):
+def classify_provenance(row, inventory):
+    match = row["compile_match"]["status"]
+    if match == "UNIQUE_EXACT_COMPILE_OUTPUT_BYTES":
+        return {"status":"EXACT_COMPILED_OBJECT_SOURCE", "archive_identity":None}
+    if match == "AMBIGUOUS_IDENTICAL_COMPILE_OUTPUTS":
+        return {"status":"AMBIGUOUS_COMPILE_OUTPUT_SOURCE", "archive_identity":None}
+    name = row["input"]
+    identity = inventory["link_archive_inputs"].get(name)
+    if row["member"] is not None and identity:
+        if name.startswith("toolchain/"):
+            return {"status":"EXACT_TOOLCHAIN_DISTRIBUTION_ARCHIVE_MEMBER", "archive_identity":identity}
+        if name.startswith("sdk/components/"):
+            return {"status":"EXACT_SDK_DISTRIBUTION_ARCHIVE_MEMBER", "archive_identity":identity}
+        if name.startswith("managed/"):
+            return {"status":"EXACT_MANAGED_DISTRIBUTION_ARCHIVE_MEMBER", "archive_identity":identity}
+    return {"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT", "archive_identity":None}
+
+
+SPDX_LINE = re.compile(r"^\s*(?://+|/\*+|\*|#|;)\s*SPDX-License-Identifier:\s*([^*\r\n]+?)(?:\s*\*/)?\s*$")
+
+
+def observed_source_license_tags(source, identity, roots):
+    # A source declaration is an observation, not an effective license
+    # or a legal conclusion. Only exact compile-source bytes may be read.
+    label, _, rel = source.partition("/")
+    base = next((base for root, base in roots if root == label), None)
+    if base is None or not rel:
+        raise ValueError("unclassified observed source")
+    path = (base / rel).resolve(strict=True)
+    if not path.is_relative_to(base) or evidence(path) != identity:
+        raise ValueError("source identity changed before observation")
+    with path.open("rb") as handle:
+        head = handle.read(16384).decode("utf-8", errors="replace")
+    tags = sorted({m[1].strip() for line in head.splitlines()
+                   if (m := SPDX_LINE.fullmatch(line)) and 0 < len(m[1].strip()) <= 256})
+    return {"source":source,"source_sha256":identity["sha256"],
+            "observed_spdx_identifiers":tags,
+            "scope":"EXACT_SOURCE_HEADER_DECLARATION_OBSERVATION_ONLY"}
+
+
+def component_license_observations(name, retained_rows, inventory, licenses, source_tags=None):
     families=set()
     # SDK archive directory alone is a component-location observation,
     # not proof of source identity or an effective license.
@@ -247,12 +287,21 @@ def component_license_observations(name, retained_rows, inventory, licenses):
             families.add("toolchain/share/licenses/gcc")
     available={**inventory.get("license_file_evidence",{}),**licenses}
     paths=sorted(k for k in available if any(k.startswith(f+"/") for f in families) and available[k]["bytes"]>0)
+    exact_sources=sorted({r["compile_match"]["candidates"][0]["source"] for r in retained_rows
+                          if r["compile_match"]["status"]=="UNIQUE_EXACT_COMPILE_OUTPUT_BYTES"})
+    tags=[source_tags[s] for s in exact_sources if source_tags and s in source_tags
+          and source_tags[s]["observed_spdx_identifiers"]]
+    # SDK-root license files are distribution context, NOT evidence that
+    # the root license applies to any particular component/member.
+    shared=sorted(k for k in available if k.startswith("sdk/") and k.count("/")==1
+                  and available[k]["bytes"]>0 and any(f.startswith("sdk/components/") for f in families))
     return {"scope":"OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION",
             "component_families":sorted(families),"observed_license_paths":paths,
+            "observed_source_license_tags":tags,"observed_sdk_distribution_license_paths":shared,
             "disposition":"OBSERVED_FILES_NO_CONCLUSION" if paths else "NO_COMPONENT_LICENSE_FILE_MATCHED"}
 
 
-def sbom_evidence(link, inventory, licenses):
+def sbom_evidence(link, inventory, licenses, source_tags=None):
     # This is a custom machine-readable inventory, not an SPDX-conformant
     # document, and NOASSERTION is deliberately not a license conclusion.
     retained = defaultdict(list)
@@ -263,12 +312,12 @@ def sbom_evidence(link, inventory, licenses):
         components.append({"build_input":name,"kind":"archive","identity":identity,
             "retention":"MATCHED_ALLOCATED_MAP_MEMBER" if name in retained else "LOAD_INPUT_RETENTION_UNRESOLVED",
             "retained_members":[{"member":r["member"],"occurrence":r["archive_occurrence"]["occurrence"]} for r in retained[name]],
-            "license_observations":component_license_observations(name,retained[name],inventory,licenses),
+            "license_observations":component_license_observations(name,retained[name],inventory,licenses,source_tags),
             "license_concluded":"NOASSERTION"})
     for name, identity in sorted(link["direct_object_evidence"].items()):
         components.append({"build_input":name,"kind":"direct_object","identity":identity,
             "retention":"MATCHED_ALLOCATED_MAP_OBJECT","retained_members":[],
-            "license_observations":component_license_observations(name,retained[name],inventory,licenses),
+            "license_observations":component_license_observations(name,retained[name],inventory,licenses,source_tags),
             "license_concluded":"NOASSERTION"})
     return {"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE",
             "components":components,
@@ -297,6 +346,14 @@ def build_retained_inventory(build, sdk, project, managed, toolchain, elf, inven
     if not any(row["input"].startswith("toolchain/") for row in link["retained_inputs"]):
         raise ValueError("missing selected toolchain retained attribution")
     licenses=toolchain_license_evidence(toolchain)
+    source_tags={}
+    for row in link["retained_inputs"]:
+        row["source_provenance"]=classify_provenance(row,inventory)
+        if row["compile_match"]["status"]=="UNIQUE_EXACT_COMPILE_OUTPUT_BYTES":
+            source=row["compile_match"]["candidates"][0]["source"]
+            if source not in source_tags:
+                source_tags[source]=observed_source_license_tags(source,inventory["compile_input_files"][source],roots)
+    link["source_provenance_scope"]="EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION"
     link["elf_sha256"]=evidence(elf)["sha256"]
     link["link_map_sha256"]=inventory["link_map_sha256"]
-    return link,sbom_evidence(link,inventory,licenses)
+    return link,sbom_evidence(link,inventory,licenses,source_tags)

@@ -95,11 +95,27 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     if link["historical_name_ambiguous_or_missing_rows"]!=len(link["resolved_duplicate_rows"])+len(link["unresolved_member_rows"]):
         raise ValueError("incomplete previous ambiguity accounting")
     available={**inv.get("license_file_evidence",{}),**sbom.get("toolchain_license_file_evidence",{})}
+    if link.get("source_provenance_scope")!="EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION" or summary.get("source_provenance_scope")!=link.get("source_provenance_scope"):
+        raise ValueError("retained provenance scope mismatch")
+    from selected_retained_inputs import classify_provenance
+    for row in rows:
+        if row.get("source_provenance")!=classify_provenance(row,inv):
+            raise ValueError("retained provenance mismatch")
+    if summary.get("source_provenance_counts")!=dict(Counter(r["source_provenance"]["status"] for r in rows)):
+        raise ValueError("retained provenance summary mismatch")
     retained_components=[r for r in components if r["retention"]!="LOAD_INPUT_RETENTION_UNRESOLVED"]
     for c in components:
         obs=c["license_observations"]
         if obs["scope"]!="OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION" or any(k not in available or not available[k]["bytes"] for k in obs["observed_license_paths"]):
             raise ValueError("unbound component license observation")
+        shared=obs.get("observed_sdk_distribution_license_paths",[])
+        if any(k not in available or not available[k]["bytes"] or not k.startswith("sdk/") or k.count("/")!=1 for k in shared):
+            raise ValueError("unbound SDK distribution license observation")
+        for tag in obs.get("observed_source_license_tags",[]):
+            if tag.get("scope")!="EXACT_SOURCE_HEADER_DECLARATION_OBSERVATION_ONLY" or tag.get("source_sha256")!=inv.get("compile_input_files",{}).get(tag.get("source"),{}).get("sha256") or not tag.get("observed_spdx_identifiers"):
+                raise ValueError("unbound source license declaration")
+    if summary.get("retained_components_with_source_license_tags")!=sum(bool(r["license_observations"].get("observed_source_license_tags")) for r in retained_components) or summary.get("retained_components_with_sdk_distribution_license_paths")!=sum(bool(r["license_observations"].get("observed_sdk_distribution_license_paths")) for r in retained_components):
+        raise ValueError("source or distribution observation summary mismatch")
     if summary.get("retained_components_with_license_observations")!=sum(bool(r["license_observations"]["observed_license_paths"]) for r in retained_components) or summary.get("retained_components_without_license_observations")!=sum(not r["license_observations"]["observed_license_paths"] for r in retained_components):
         raise ValueError("component license summary mismatch")
     return commit
