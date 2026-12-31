@@ -32,7 +32,8 @@
     "Original standalone Turkish read-only browser fixture, actual GET of captured exact SDK status bytes, three approved status states and explicit unknown on missing/invalid/timeout; no commands or device routes.",
     "Validate exact compact schema, types, invariant nonphysical scope, cross-field coherence, UTF-8, byte limit and no-store; reject duplicate or extra fields, injected markup, wrong media type.",
     "Cancel and generation-guard superseded reads, clear on pagehide, refresh restored page. Local server only ephemeral IPv4 loopback; no credentials, external endpoint or selected asset modification.",
-    "Real Chromium CDP in SDK workflow verifies rendered values, mobile fit, negative response transitions, supersession, timeout and method boundary; original SDK JSON SHA-256 recorded."
+    "Real Chromium CDP in SDK workflow verifies rendered values, mobile fit, negative response transitions, supersession, timeout and method boundary; original SDK JSON SHA-256 recorded.",
+    "Correct failed Chrome CDP startup: private temporary profile, ephemeral loopback WebSocket DevTools endpoint, validated port/path, bounded startup, diagnostic stderr on failure; no external listener."
   ],
   "expected_isolated_units": 87,
   "expected_native_checks": 5370,
@@ -63,5 +64,16 @@
     "status": "All successful; previous exact main checkout and SDK projection verified."
   },
   "next_executable_action": "Rev688 / WF-12/WF-15 / INT-344-B: qualify the read-only browser status fixture against exact SDK JSON, visible observed/unavailable/stale, missing/invalid, supersession, timeout and method boundary; exact CI. Preserve immutable firmware asset and all admission gates. Stop after verified Rev688.",
-  "expected_browser_cases": 23
+  "expected_browser_cases": 23,
+  "prior_failed_attempts": [
+    {
+      "tested_commit": "bc5bfa6ef8401bac986e2c39352349922b854ea4",
+      "tested_tree": "5b53ebbbd05eb9cddc1a0450614c70607866393a",
+      "sdk_run_id": 53012310591,
+      "sdk_job_id": 164144903225,
+      "sdk_runtime": "9/9",
+      "browser": "FAIL CDP timeout Browser.getVersion; Chrome 158.0.8127.88 detected",
+      "disposition": "Not promoted. Replace inherited fd pipe with ephemeral loopback WebSocket in private temporary profile; strict local endpoint parsing and startup diagnostics. Re-run exact CI."
+    }
+  ]
 }

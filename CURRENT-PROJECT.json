@@ -103431,7 +103431,12 @@
         "selected_listener_registered": false,
         "external_transport_admitted": false,
         "physical_operation_authorized": false,
-        "release_authorized": false
+        "release_authorized": false,
+        "prior_failed_attempt": {
+          "commit": "bc5bfa6ef8401bac986e2c39352349922b854ea4",
+          "sdk_job_id": 164144903225,
+          "reason": "CDP startup timeout; no browser pass"
+        }
       }
     },
     "historical_integration_through_rev360": {

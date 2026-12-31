@@ -7,7 +7,6 @@ import {spawn} from "node:child_process";
 import {createServer} from "node:http";
 import {readFile, mkdtemp, rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {StringDecoder} from "node:string_decoder";
 import {join} from "node:path";
 import {setTimeout as delay} from "node:timers/promises";
 import {decodeStatus, readStatusResponse, StatusError} from "./status_model.mjs";
@@ -119,10 +118,9 @@ await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0
 const origin = "http://127.0.0.1:"+server.address().port;
 const profile = await mkdtemp(join(tmpdir(),"thermion-browser-"));
 const executable=process.env.CHROME_BIN || "/usr/bin/google-chrome";
-let child, exit, stderr="";
+let child, exit, socket, stderr="";
 const pending = new Map();
-let serial=0, wire="";
-const decoder = new StringDecoder("utf8");
+let serial=0;
 let session;
 const pageRequests=[];
 function failPending(error){for(const p of pending.values()){clearTimeout(p.timer);p.reject(error);}pending.clear();}
@@ -133,9 +131,8 @@ function call(method,params={},sessionId){
     pending.set(id,{resolve,reject,timer});
     const msg={id,method,params};
     if(sessionId)msg.sessionId=sessionId;
-    child.stdio[3].write(JSON.stringify(msg)+"\0",error=>{
-      if(error){clearTimeout(timer);pending.delete(id);reject(error);}
-    });
+    try { socket.send(JSON.stringify(msg)); }
+    catch(error){clearTimeout(timer);pending.delete(id);reject(error);}
   });
 }
 async function evaluate(expression){
@@ -198,27 +195,40 @@ async function show(item,quiet=false){
 }
 try {
   child=spawn(executable,["--headless=new","--no-sandbox","--disable-dev-shm-usage",
-    "--remote-debugging-pipe","--no-first-run","--no-default-browser-check",
+    "--remote-debugging-port=0","--remote-debugging-address=127.0.0.1","--no-first-run","--no-default-browser-check",
     "--disable-background-networking","--disable-component-update","--disable-sync","--disable-extensions",
     "--no-proxy-server","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
-    "--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","pipe","pipe","pipe"]});
+    "--user-data-dir="+profile,"about:blank"],{stdio:["ignore","ignore","pipe"]});
   exit=new Promise(resolve=>{child.once("exit",resolve);child.once("error",resolve);});
   child.on("error",e=>failPending(e));
   child.on("exit",()=>failPending(new Error("Chrome exited: "+stderr)));
   child.stderr.on("data",b=>{stderr=(stderr+b.toString()).slice(-4000);});
-  child.stdio[3].on("error",failPending);
-  child.stdio[4].on("error",failPending);
-  child.stdio[4].on("data",bytes=>{
-    wire+=decoder.write(bytes);
-    for(;;){
-      const n=wire.indexOf("\0");if(n<0)break;
-      const packet=JSON.parse(wire.slice(0,n));wire=wire.slice(n+1);
-      if(packet.id){
-        const p=pending.get(packet.id);if(!p)continue;pending.delete(packet.id);clearTimeout(p.timer);
-        if(packet.error)p.reject(new Error(JSON.stringify(packet.error)));else p.resolve(packet.result);
-      }else if(packet.method==="Network.requestWillBeSent"&&packet.sessionId===session){
-        pageRequests.push({url:packet.params.request.url,method:packet.params.request.method});
-      }
+  // Chrome's temporary profile supplies the dynamically assigned local
+  // DevTools endpoint. No globally exposed debug port or fixed-port race.
+  const endpoint=await until(async()=>{
+    if(child.exitCode!==null)throw new Error("Chrome exited during startup: "+stderr);
+    try {
+      const [port,path]=(await readFile(join(profile,"DevToolsActivePort"),"utf8")).trim().split(/\r?\n/);
+      assert(/^\d+$/.test(port)&&Number(port)>0&&Number(port)<=65535);
+      assert(/^\/devtools\/browser\/[a-f0-9-]+$/i.test(path));
+      return "ws://127.0.0.1:"+port+path;
+    } catch(e) { if(e.code==="ENOENT")return null;throw e; }
+  },"Chrome local DevTools startup",18000);
+  socket=new WebSocket(endpoint);
+  await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error("Chrome DevTools websocket open timeout: "+stderr)),8000);
+    socket.addEventListener("open",()=>{clearTimeout(timer);resolve();},{once:true});
+    socket.addEventListener("error",()=>{clearTimeout(timer);reject(new Error("Chrome DevTools websocket failed: "+stderr));},{once:true});
+  });
+  socket.addEventListener("error",()=>failPending(new Error("Chrome DevTools websocket error: "+stderr)));
+  socket.addEventListener("close",()=>failPending(new Error("Chrome DevTools websocket closed")));
+  socket.addEventListener("message",event=>{
+    const packet=JSON.parse(event.data);
+    if(packet.id){
+      const p=pending.get(packet.id);if(!p)return;pending.delete(packet.id);clearTimeout(p.timer);
+      if(packet.error)p.reject(new Error(JSON.stringify(packet.error)));else p.resolve(packet.result);
+    }else if(packet.method==="Network.requestWillBeSent"&&packet.sessionId===session){
+      pageRequests.push({url:packet.params.request.url,method:packet.params.request.method});
     }
   });
   const version=await call("Browser.getVersion");
@@ -277,9 +287,15 @@ try {
     selected_asset_modified:false,external_transport_admitted:false,runtime_device_executed:false,
   }));
   console.log("THERMION_BROWSER_STATUS "+total+"/"+total);
+} catch(error) {
+  console.error("Chrome diagnostic:",stderr);
+  throw error;
 } finally {
   if(child){
-    if(child.exitCode===null){try{await call("Browser.close")}catch{}child.kill();}
+    if(child.exitCode===null){
+      if(socket?.readyState===WebSocket.OPEN){try{await call("Browser.close")}catch{}}
+      socket?.close();child.kill();
+    }
     await Promise.race([exit,delay(3000)]);if(child.exitCode===null)child.kill("SIGKILL");
   }
   server.closeAllConnections();
