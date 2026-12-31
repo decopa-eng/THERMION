@@ -1,7 +1,13 @@
 import tempfile
+from collections import defaultdict
+import hashlib
+import subprocess
+import shutil
+import json
 import unittest
 from pathlib import Path
 from selected_dependency_inventory import evidence
+from selected_archive_occurrences import archive_occurrences, allocated_member_sections, compile_object_index, compile_match
 from selected_retained_inputs import allocated_sections, attribution, sbom_evidence, toolchain_license_evidence, union_bytes
 
 HEADER = "Linker script and memory map\n"
@@ -34,9 +40,19 @@ class AttributionTests(unittest.TestCase):
         self.roots=[("build",self.build),("toolchain",self.toolchain)]
         self.sections=allocated_sections(ELF)
         self.list_members=lambda p:["a.o","b.obj","dead.o"]
+        self.sections_by_offset={}
+        self.compiled={}
+    def inspect(self,p):
+        out=defaultdict(list)
+        for i,name in enumerate(self.list_members(p)):
+            out[name].append({"occurrence":len(out[name])+1,"payload_offset":100+i*100,
+                              "bytes":10,"sha256":hashlib.sha256(str(i).encode()).hexdigest()})
+        return dict(out)
+    def inspect_sections(self,p,occurrence):
+        return self.sections_by_offset.get(occurrence["payload_offset"],set())
 
     def run_map(self,text=TEXT):
-        return attribution(HEADER+text,self.sections,self.build,self.roots,self.archives,self.list_members)
+        return attribution(HEADER+text,self.sections,self.build,self.roots,self.archives,self.inspect,self.inspect_sections,self.compiled)
 
     def test_elf_alloc_only(self):
         self.assertEqual(self.sections,{".flash.text":(0x42000000,64),".dram0.bss":(0x3fc80000,16)})
@@ -46,7 +62,7 @@ class AttributionTests(unittest.TestCase):
 
     def test_retained_not_loaded_or_discarded(self):
         pre="Discarded input sections\n .text 0x0 0x4 esp-idf/a/liba.a(dead.o)\n"
-        link=attribution(pre+HEADER+TEXT,self.sections,self.build,self.roots,self.archives,self.list_members)
+        link=attribution(pre+HEADER+TEXT,self.sections,self.build,self.roots,self.archives,self.inspect,self.inspect_sections,self.compiled)
         self.assertEqual({x["member"] for x in link["retained_inputs"]},{"a.o","b.obj",None})
         self.assertEqual(link["allocated_sections"][".flash.text"]["attributed_union_bytes"],40)
         self.assertEqual(link["allocated_sections"][".flash.text"]["unattributed_bytes"],24)
@@ -59,11 +75,44 @@ class AttributionTests(unittest.TestCase):
     def test_member_not_present(self):
         self.list_members=lambda p:["a.o"]
         out=self.run_map()
-        self.assertEqual(out["unresolved_map_rows"]["archive_member_missing_or_ambiguous"],2)
+        self.assertEqual(out["unresolved_map_rows"]["archive_member_missing"],2)
 
     def test_duplicate_member(self):
         self.list_members=lambda p:["a.o","b.obj","b.obj"]
-        self.assertEqual(self.run_map()["unresolved_map_rows"]["archive_member_missing_or_ambiguous"],2)
+        self.assertEqual(self.run_map()["unresolved_map_rows"]["archive_member_duplicate_unresolved"],2)
+
+    def test_duplicate_unique_section(self):
+        self.list_members=lambda p:["a.o","b.obj","b.obj"]
+        self.sections_by_offset={200:{".text.really_long_name"},300:{".bss.x"}}
+        out=self.run_map()
+        self.assertEqual(out["historical_name_ambiguous_or_missing_rows"],2)
+        self.assertEqual(len(out["resolved_duplicate_rows"]),2)
+        self.assertFalse(out["unresolved_member_rows"])
+        b=[x for x in out["retained_inputs"] if x["member"]=="b.obj"]
+        self.assertEqual([x["archive_occurrence"]["occurrence"] for x in b],[1,2])
+
+    def test_duplicate_no_guess_by_size_or_order(self):
+        self.list_members=lambda p:["a.o","b.obj","b.obj"]
+        self.sections_by_offset={200:{".text.really_long_name",".bss.x"},300:{".text.really_long_name",".bss.x"}}
+        out=self.run_map()
+        self.assertEqual(len(out["unresolved_member_rows"]),2)
+        self.assertFalse(out["resolved_duplicate_rows"])
+
+    def test_missing_wrapped_section_not_reused(self):
+        self.list_members=lambda p:["a.o","b.obj","b.obj"]
+        self.sections_by_offset={200:{".text.really_long_name"},300:{".bss.x"}}
+        text=TEXT.replace(" .text.really_long_name\n"," .text.really_long_name\n *(intervening)\n")
+        out=self.run_map(text)
+        self.assertEqual(len(out["resolved_duplicate_rows"]),1)
+        self.assertIsNone(out["unresolved_member_rows"][0]["input_section"])
+
+    def test_compile_match_exact_hash_not_name(self):
+        occ=self.inspect(self.archive)["a.o"][0]
+        one={"source":"sdk/components/a/a.c","object":"build/a.o","source_sha256":"1"*64}
+        self.compiled={(occ["sha256"],occ["bytes"]):[one]}
+        row=next(x for x in self.run_map()["retained_inputs"] if x["member"]=="a.o")
+        self.assertEqual(row["compile_match"],{"status":"UNIQUE_EXACT_COMPILE_OUTPUT_BYTES","candidates":[one]})
+        self.assertEqual(compile_match(occ,{(occ["sha256"],occ["bytes"]):[one,{**one,"object":"build/other.o"}]})["status"],"AMBIGUOUS_IDENTICAL_COMPILE_OUTPUTS")
 
     def test_unclassified_path(self):
         p=self.build.parent/"outside.o";p.write_bytes(b"x")
@@ -86,6 +135,13 @@ class AttributionTests(unittest.TestCase):
         (self.toolchain/"not-license.txt").write_text("synthetic")
         self.assertEqual(len(toolchain_license_evidence(self.toolchain)),2)
 
+    def test_license_association_not_global(self):
+        inv={"link_archive_inputs":self.archives,"sdk_component_dispositions":{"a":{}},
+             "license_file_evidence":{"sdk/components/a/LICENSE":{"bytes":1},"sdk/components/b/LICENSE":{"bytes":2},"sdk/LICENSE":{"bytes":3}}}
+        sbom=sbom_evidence(self.run_map(),inv,{"toolchain/share/licenses/gcc/COPYING":{"bytes":4}})
+        a=next(x for x in sbom["components"] if x["kind"]=="archive")
+        self.assertEqual(a["license_observations"]["observed_license_paths"],["sdk/components/a/LICENSE"])
+        self.assertEqual(a["license_concluded"],"NOASSERTION")
     def test_no_license_conclusion(self):
         other="build/esp-idf/unused/libunused.a"
         inv={"link_archive_inputs":{**self.archives,other:{"sha256":"b"*64,"bytes":123}}}
@@ -94,5 +150,34 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(sbom["toolchain_license_disposition"],"NO_LICENSE_FILES_OBSERVED")
         self.assertTrue(all(x["license_concluded"]=="NOASSERTION" for x in sbom["components"]))
         self.assertEqual(next(x for x in sbom["components"] if x["build_input"]==other)["retention"],"LOAD_INPUT_RETENTION_UNRESOLVED")
+
+class RealArchiveTests(unittest.TestCase):
+    def test_real_duplicate_archive_occurrences(self):
+        # Test on the actual pinned toolchain in C3 CI, or host GNU tools locally.
+        prefix="riscv32-esp-elf-" if shutil.which("riscv32-esp-elf-gcc") else ""
+        compiler=prefix+"gcc";ar=prefix+"ar";readelf=prefix+"readelf"
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/"a").mkdir();(root/"b").mkdir()
+            cmds=[]
+            for name,func in (("a","foo"),("b","bar")):
+                src=root/name/"same.c";obj=root/name/"same.o"
+                src.write_text(f"int {func}(void){{return 1;}}\n")
+                args=[compiler,"-ffunction-sections","-c",str(src),"-o",str(obj)]
+                subprocess.run(args,check=True)
+                cmds.append({"directory":str(root),"file":str(src),"arguments":args})
+            archive=root/"liba.a"
+            subprocess.run([ar,"qc",str(archive),str(root/"a/same.o"),str(root/"b/same.o")],check=True)
+            rows=archive_occurrences(archive,ar)["same.o"]
+            self.assertEqual(len(rows),2)
+            self.assertNotEqual(rows[0]["payload_offset"],rows[1]["payload_offset"])
+            self.assertIn(".text.foo",allocated_member_sections(archive,rows[0],readelf))
+            self.assertIn(".text.bar",allocated_member_sections(archive,rows[1],readelf))
+            self.assertEqual(rows[0]["sha256"],evidence(root/"a/same.o")["sha256"])
+            (root/"compile_commands.json").write_text(json.dumps(cmds))
+            roots=[("build",root)]
+            inv={"compile_input_files":{f"build/{n}/same.c":evidence(root/n/"same.c") for n in ("a","b")}}
+            match,missing=compile_object_index(root,roots,inv)
+            self.assertEqual(missing,0)
+            self.assertEqual(compile_match(rows[1],match)["candidates"][0]["source"],"build/b/same.c")
 
 if __name__=="__main__":unittest.main()

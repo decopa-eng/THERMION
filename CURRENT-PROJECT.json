@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "OWNER CHECKPOINT AFTER REV662: one real verified revision completed; stop until explicit continuation. Next single Rev663 / WF-20 / WF-19: diagnose the 20 actual missing-or-ambiguous retained archive-member map rows (distinguish missing from duplicate member names, identify unique archive occurrences and matched compile object/source identities where provable), preserve residual ambiguity explicitly, and bind component-specific observed license evidence for the retained SDK/toolchain inputs to the partial SBOM and local package. No invented SPDX/license conclusion, external admission, device, physical, field, USB Flasher, product or release authority.",
+    "priority": "WF-20 / WF-19: verify exact selected C3 occurrence table, positive input-section disambiguation and matched compile-output bytes, account for all 20 Rev662 rows on the same map, retain residual ambiguity and component license observations, verify package and retained bridge; then stop at single-revision owner checkpoint.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85336,7 +85336,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 662,
+    "revision": 663,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "OWNER CHECKPOINT AFTER REV662: one real verified revision completed; stop until explicit continuation. Next single Rev663 / WF-20 / WF-19: diagnose the 20 actual missing-or-ambiguous retained archive-member map rows (distinguish missing from duplicate member names, identify unique archive occurrences and matched compile object/source identities where provable), preserve residual ambiguity explicitly, and bind component-specific observed license evidence for the retained SDK/toolchain inputs to the partial SBOM and local package. No invented SPDX/license conclusion, external admission, device, physical, field, USB Flasher, product or release authority.",
+    "next": "WF-20 / WF-19: verify exact selected C3 occurrence table, positive input-section disambiguation and matched compile-output bytes, account for all 20 Rev662 rows on the same map, retain residual ambiguity and component license observations, verify package and retained bridge; then stop at single-revision owner checkpoint.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 662,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SBOM-REV662.json",
+      "candidate_revision": 663,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-ARCHIVE-OCCURRENCES-REV663.json",
       "latest_verified_revision": 662,
       "latest_verified_commit": "fcec6e554127998966104888739a5f2ed7011b7b",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SBOM-REV662-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "OWNER CHECKPOINT AFTER REV662: one real verified revision completed; stop until explicit continuation. Next single Rev663 / WF-20 / WF-19: diagnose the 20 actual missing-or-ambiguous retained archive-member map rows (distinguish missing from duplicate member names, identify unique archive occurrences and matched compile object/source identities where provable), preserve residual ambiguity explicitly, and bind component-specific observed license evidence for the retained SDK/toolchain inputs to the partial SBOM and local package. No invented SPDX/license conclusion, external admission, device, physical, field, USB Flasher, product or release authority.",
+      "next_executable_action": "WF-20 / WF-19: verify exact selected C3 occurrence table, positive input-section disambiguation and matched compile-output bytes, account for all 20 Rev662 rows on the same map, retain residual ambiguity and component license observations, verify package and retained bridge; then stop at single-revision owner checkpoint.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": "fcec6e554127998966104888739a5f2ed7011b7b",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,7 +85477,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "ac8c4dd8f2bb86d284b5f26c24818899af4dfb20",
+      "candidate_input_commit": "46afc3057d0af320a927d30367c4730714818b8d",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 662,

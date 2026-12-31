@@ -1,5 +1,6 @@
 """Selected ELF map attribution evidence, not a complete or legally reviewed SBOM."""
 from collections import Counter, defaultdict
+from selected_archive_occurrences import archive_occurrences, allocated_member_sections, compile_object_index, compile_match
 from pathlib import Path
 import re
 import subprocess
@@ -10,7 +11,8 @@ SCOPE = "SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL"
 # GNU readelf -SW is stable for the pinned GNU toolchain. Only positive-sized
 # SHF_ALLOC sections, not debugging metadata or discarded inputs, qualify.
 SECTION = re.compile(r"^\s*\[\s*\d+\]\s+(\S+)\s+\S+\s+([0-9a-fA-F]+)\s+[0-9a-fA-F]+\s+([0-9a-fA-F]+)\s+[0-9a-fA-F]+\s+([A-Za-z]+)\s+\d+\s+\d+\s+\d+\s*$")
-ROW = re.compile(r"^\s+(?:\S+\s+)?(0x[0-9a-fA-F]+)\s+(0x[0-9a-fA-F]+)\s+(.+?)\s*$")
+ROW = re.compile(r"^\s+(?:(\S+)\s+)?(0x[0-9a-fA-F]+)\s+(0x[0-9a-fA-F]+)\s+(.+?)\s*$")
+WRAPPED = re.compile(r"^\s+(\.\S+|COMMON)\s*$")
 MEMBER = re.compile(r"(.+\.a)\(([^()]+)\)")
 OBJECT = re.compile(r".+\.(?:o|obj)")
 LICENSE = re.compile(r"^(?:LICENSE|NOTICE|COPYING)(?:[0-9]*)(?:$|[._-].*)", re.I)
@@ -47,7 +49,7 @@ def resolve_input(raw, build, roots):
     return normalized(path, roots), path.resolve(strict=True)
 
 
-def attribution(map_text, sections, build, roots, archives, list_members):
+def attribution(map_text, sections, build, roots, archives, inspect_archive, inspect_sections, compiled):
     if map_text.count("Linker script and memory map") != 1:
         raise ValueError("missing or ambiguous linker map body")
     body = map_text.split("Linker script and memory map", 1)[1]
@@ -57,18 +59,31 @@ def attribution(map_text, sections, build, roots, archives, list_members):
     covered = defaultdict(list)
     members = {}
     direct = {}
+    pending = None
+    details = []
+    resolved = []
+    occurrence_records = {}
+    section_cache = {}
+    historical_ambiguous = 0
     for line in body.splitlines():
         # GNU ld output section headings start at column zero, unlike
         # input rows. Long input names may wrap to the next indented line.
         if line and not line[0].isspace():
             current = line.split()[0]
+            pending = None
             continue
         if current not in sections:
             continue
+        wrapped=WRAPPED.fullmatch(line)
+        if wrapped:
+            pending=wrapped[1]
+            continue
         match = ROW.fullmatch(line)
+        input_section=(match[1] or pending) if match else None
+        pending=None
         if not match:
             continue
-        addr, size, token = int(match[1], 16), int(match[2], 16), match[3]
+        addr, size, token = int(match[2], 16), int(match[3], 16), match[4]
         a = MEMBER.fullmatch(token)
         is_obj = OBJECT.fullmatch(token)
         if not size or not (a or is_obj):
@@ -89,15 +104,44 @@ def attribution(map_text, sections, build, roots, archives, list_members):
             if name not in members:
                 if evidence(path) != archives[name]:
                     raise ValueError("link archive identity changed")
-                members[name] = Counter(list_members(path))
-            if members[name][a[2]] != 1:
-                ignored["archive_member_missing_or_ambiguous"] += 1
-                continue
-            key = (name, a[2])
+                members[name] = inspect_archive(path)
+            candidates=members[name].get(a[2],[])
+            detail={"input":name,"member":a[2],"input_section":input_section,
+                    "output_section":current,"address":addr,"bytes":size}
+            if len(candidates)!=1:
+                historical_ambiguous+=1
+                if not candidates:
+                    ignored["archive_member_missing"]+=1
+                    details.append({**detail,"reason":"archive_member_missing","candidates":[]})
+                    continue
+                # Same-name members: choose ONLY if exactly one occurrence
+                # has this positive allocated input section. Never infer from
+                # row size (relaxation/merge) or map appearance order.
+                matches=[]
+                inspectable=True
+                for occurrence in candidates:
+                    ck=(name,occurrence["payload_offset"])
+                    if ck not in section_cache:
+                        section_cache[ck]=inspect_sections(path,occurrence)
+                    if section_cache[ck] is None:
+                        inspectable=False
+                    elif input_section in section_cache[ck]:
+                        matches.append(occurrence)
+                if not inspectable or len(matches)!=1:
+                    ignored["archive_member_duplicate_unresolved"]+=1
+                    details.append({**detail,"reason":"archive_member_duplicate_unresolved",
+                                    "candidates":candidates,"section_matches":[x["occurrence"] for x in matches]})
+                    continue
+                occurrence=matches[0]
+                resolved.append({**detail,"occurrence":occurrence,"reason":"UNIQUE_POSITIVE_ALLOCATED_INPUT_SECTION"})
+            else:
+                occurrence=candidates[0]
+            key = (name, a[2], occurrence["occurrence"])
+            occurrence_records[key]=occurrence
         else:
             if name not in direct:
                 direct[name] = evidence(path)
-            key = (name, "")
+            key = (name, "", 0)
         # Aggregate map contributions by exact archive/member or standalone
         # object, retain both raw row sums and union coverage (not equivalent
         # to on-device resource consumption; linker aliases may overlap).
@@ -108,8 +152,11 @@ def attribution(map_text, sections, build, roots, archives, list_members):
     if not members or not identities:
         raise ValueError("no matched retained archive members")
     rows = []
-    for (name, member), by_section in sorted(identities.items()):
+    for (name, member, ordinal), by_section in sorted(identities.items()):
+        occurrence=occurrence_records[(name,member,ordinal)] if member else direct[name]
         rows.append({"input":name, "member":member or None,
+            "archive_occurrence":occurrence if member else None,
+            "compile_match":compile_match(occurrence,compiled),
             "sections":{k:{"map_rows":len(v), "map_row_bytes":sum(b-a for a,b in v),
                             "union_bytes":union_bytes(v)} for k,v in sorted(by_section.items())}})
     section_rows = {}
@@ -123,6 +170,9 @@ def attribution(map_text, sections, build, roots, archives, list_members):
         raise ValueError("no retained text attribution")
     return {"scope":SCOPE,"retained_inputs":rows,"direct_object_evidence":direct,
             "allocated_sections":section_rows,"unresolved_map_rows":dict(ignored),
+            "historical_name_ambiguous_or_missing_rows":historical_ambiguous,
+            "resolved_duplicate_rows":resolved,"unresolved_member_rows":details,
+            "compile_match_scope":"EXACT_OBJECT_BYTES_NOT_BASENAME_OR_LICENSE_CONCLUSION",
             "linked_code_attribution_complete":False,
             "coverage_scope":"ELF_ALLOC_SECTION_ADDRESS_UNIONS_NOT_FLASH_OR_RUNTIME_BYTES"}
 
@@ -136,20 +186,58 @@ def toolchain_license_evidence(toolchain):
     return out
 
 
+def component_license_observations(name, retained_rows, inventory, licenses):
+    families=set()
+    # SDK archive directory alone is a component-location observation,
+    # not proof of source identity or an effective license.
+    parts=name.split("/")
+    if len(parts)>3 and parts[:2]==["build","esp-idf"] and parts[2] in inventory.get("sdk_component_dispositions",{}):
+        families.add("sdk/components/"+parts[2])
+    if len(parts)>3 and parts[:2]==["sdk","components"]:
+        families.add("/".join(parts[:3]))
+    for row in retained_rows:
+        match=row["compile_match"]
+        if match["status"]!="UNIQUE_EXACT_COMPILE_OUTPUT_BYTES":
+            continue
+        source=match["candidates"][0]["source"].split("/")
+        if source[:2]==["sdk","components"] and len(source)>3:
+            families.add("/".join(source[:3]))
+        elif source[0]=="managed":
+            families.add("managed")
+    if parts[0]=="toolchain":
+        # Only explicit family locations / well-known compiler runtime
+        # archive names. libc/libm without a family marker remain unknown.
+        if "picolibc" in parts:
+            families.add("toolchain/share/licenses/picolibc")
+        elif "newlib" in parts:
+            families.add("toolchain/share/licenses/newlib")
+        elif "gcc" in parts or parts[-1] in ("libgcc.a","libstdc++.a","libsupc++.a"):
+            families.add("toolchain/share/licenses/gcc")
+    available={**inventory.get("license_file_evidence",{}),**licenses}
+    paths=sorted(k for k in available if any(k.startswith(f+"/") for f in families) and available[k]["bytes"]>0)
+    return {"scope":"OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION",
+            "component_families":sorted(families),"observed_license_paths":paths,
+            "disposition":"OBSERVED_FILES_NO_CONCLUSION" if paths else "NO_COMPONENT_LICENSE_FILE_MATCHED"}
+
+
 def sbom_evidence(link, inventory, licenses):
     # This is a custom machine-readable inventory, not an SPDX-conformant
     # document, and NOASSERTION is deliberately not a license conclusion.
     retained = defaultdict(list)
     for row in link["retained_inputs"]:
-        retained[row["input"]].append(row["member"])
+        retained[row["input"]].append(row)
     components = []
     for name, identity in sorted(inventory["link_archive_inputs"].items()):
         components.append({"build_input":name,"kind":"archive","identity":identity,
             "retention":"MATCHED_ALLOCATED_MAP_MEMBER" if name in retained else "LOAD_INPUT_RETENTION_UNRESOLVED",
-            "retained_members":retained[name],"license_concluded":"NOASSERTION"})
+            "retained_members":[{"member":r["member"],"occurrence":r["archive_occurrence"]["occurrence"]} for r in retained[name]],
+            "license_observations":component_license_observations(name,retained[name],inventory,licenses),
+            "license_concluded":"NOASSERTION"})
     for name, identity in sorted(link["direct_object_evidence"].items()):
         components.append({"build_input":name,"kind":"direct_object","identity":identity,
-            "retention":"MATCHED_ALLOCATED_MAP_OBJECT","retained_members":[],"license_concluded":"NOASSERTION"})
+            "retention":"MATCHED_ALLOCATED_MAP_OBJECT","retained_members":[],
+            "license_observations":component_license_observations(name,retained[name],inventory,licenses),
+            "license_concluded":"NOASSERTION"})
     return {"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE",
             "components":components,
             "toolchain_license_file_evidence":licenses,
@@ -164,9 +252,11 @@ def build_retained_inventory(build, sdk, project, managed, toolchain, elf, inven
     map_path=build/"thm_selected_runtime.map"
     if evidence(map_path)["sha256"] != inventory["link_map_sha256"]:
         raise ValueError("selected link map identity changed")
+    compiled,unavailable=compile_object_index(build,roots,inventory)
     link = attribution(map_path.read_text(encoding="utf-8"),sections,build,roots,
-                       inventory["link_archive_inputs"],
-                       lambda p:subprocess.check_output([ar,"t",str(p)],text=True).splitlines())
+                       inventory["link_archive_inputs"],lambda p:archive_occurrences(p,ar),
+                       lambda p,o:allocated_member_sections(p,o,readelf),compiled)
+    link["compile_output_unavailable_count"]=unavailable
     if not any(row["input"].startswith("build/esp-idf/") for row in link["retained_inputs"]):
         raise ValueError("missing selected SDK retained attribution")
     if not any(row["input"].startswith("toolchain/") for row in link["retained_inputs"]):

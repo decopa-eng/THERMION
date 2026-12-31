@@ -61,12 +61,12 @@ def validate_inputs(app, manifest_raw, inventory_raw):
         raise ValueError("dependency inventory identity mismatch")
     if inv.get("scope")!="SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE" or any(inv.get(k) is not False for k in ("complete_sbom","license_review_complete","release_authorized","write_authorized","artifact_uploaded")):
         raise ValueError("dependency inventory scope mismatch")
-    # Rev662 inventory schema: bind map and ELF identities as well as the
+    # Rev663 inventory schema: bind map, ELF and occurrence identities as well as the
     # archive bytes. Do not accept a legacy or promoted SBOM disposition.
     link=inv.get("retained_link_evidence",{})
     sbom=inv.get("sbom_evidence",{})
     summary=binding.get("retained_link_evidence",{})
-    if inv.get("schema_version")!=2 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
+    if inv.get("schema_version")!=3 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
         raise ValueError("retained input evidence scope")
     if link.get("elf_sha256")!=m["image_identity"]["embedded_elf_sha256"] or link.get("elf_sha256")!=m["companion_evidence"]["linked_elf"]["sha256"] or link.get("elf_sha256")!=summary.get("elf_sha256") or link.get("link_map_sha256")!=inv.get("link_map_sha256") or link.get("link_map_sha256")!=summary.get("link_map_sha256"):
         raise ValueError("retained input evidence identity")
@@ -80,6 +80,28 @@ def validate_inputs(app, manifest_raw, inventory_raw):
         raise ValueError("retained input detail summary mismatch")
     if any(summary.get(k) is not False for k in ("complete_sbom","license_review_complete","linked_code_attribution_complete")) or summary.get("license_conclusion")!="NOASSERTION":
         raise ValueError("retained input summary acceptance mismatch")
+    from collections import Counter
+    rows=link.get("retained_inputs",[])
+    components=sbom["components"]
+    def canonical_sha(value):
+        return sha(json.dumps(value,sort_keys=True,separators=(",",":")).encode("utf-8"))
+    for key,value in (("retained_rows_sha256",canonical_sha(rows)),("sbom_components_sha256",canonical_sha(components)),
+                      ("compile_match_counts",dict(Counter(r["compile_match"]["status"] for r in rows)))):
+        if summary.get(key)!=value:
+            raise ValueError("retained occurrence or component digest mismatch")
+    for key in ("historical_name_ambiguous_or_missing_rows","resolved_duplicate_rows","unresolved_member_rows","compile_output_unavailable_count"):
+        if key not in link or summary.get(key)!=link[key]:
+            raise ValueError("retained occurrence disposition mismatch")
+    if link["historical_name_ambiguous_or_missing_rows"]!=len(link["resolved_duplicate_rows"])+len(link["unresolved_member_rows"]):
+        raise ValueError("incomplete previous ambiguity accounting")
+    available={**inv.get("license_file_evidence",{}),**sbom.get("toolchain_license_file_evidence",{})}
+    retained_components=[r for r in components if r["retention"]!="LOAD_INPUT_RETENTION_UNRESOLVED"]
+    for c in components:
+        obs=c["license_observations"]
+        if obs["scope"]!="OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION" or any(k not in available or not available[k]["bytes"] for k in obs["observed_license_paths"]):
+            raise ValueError("unbound component license observation")
+    if summary.get("retained_components_with_license_observations")!=sum(bool(r["license_observations"]["observed_license_paths"]) for r in retained_components) or summary.get("retained_components_without_license_observations")!=sum(not r["license_observations"]["observed_license_paths"] for r in retained_components):
+        raise ValueError("component license summary mismatch")
     return commit
 
 

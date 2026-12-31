@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 663,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "46afc3057d0af320a927d30367c4730714818b8d",
+  "input_content_tree": "90f8b718781eb176d9fc2ce36b80e0637ffc1a95",
+  "branch": "integration/rev663",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-RETAINED-SBOM-REV662-VERIFIED.json",
+  "previous_verified_commit": "fcec6e554127998966104888739a5f2ed7011b7b",
+  "owner_instruction": "2026-12-31 explicit continuation, exactly one real verified revision from Rev662 then stop.",
+  "changes": [
+    "firmware/candidate_signed_exchange/selected_archive_occurrences.py",
+    "firmware/candidate_signed_exchange/selected_retained_inputs.py",
+    "firmware/candidate_signed_exchange/test_selected_retained_inputs.py",
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/test_selected_quarantine_package.py",
+    "tools/check_current_execution.cjs"
+  ],
+  "change": "Read GNU ar exact regular-archive occurrence payload offsets and SHA-256; classify previous missing versus duplicate rows; admit duplicate only for unique positive allocated input section across inspectable occurrences; match exact compile object bytes to unique source/output, keep residual ambiguity; bind scoped component location/source license file observations and occurrence/component digests to schema3 package evidence. No application runtime or authorization change.",
+  "next_executable_action": "WF-20 / WF-19: verify exact selected C3 occurrence table, positive input-section disambiguation and matched compile-output bytes, account for all 20 Rev662 rows on the same map, retain residual ambiguity and component license observations, verify package and retained bridge; then stop at single-revision owner checkpoint.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5339,
+  "prior_main_ci": {
+    "main_confirmation": "46afc3057d0af320a927d30367c4730714818b8d",
+    "source": "fcec6e554127998966104888739a5f2ed7011b7b",
+    "main_run_snapshot": [
+      {
+        "id": 52926367035,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52926367004,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52926366958,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52926367008,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52926367015,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52926330114,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52926330108,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52926330111,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52926330095,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "local_focused": {
+    "retained_input_tests": "18/18",
+    "package_tests": "18/18",
+    "inventory_tests": "8/8",
+    "real_duplicate_gnu_ld_map": "2 unique / 2 deliberately unresolved",
+    "python_syntax": "pass",
+    "git_whitespace": "pass"
+  }
+}

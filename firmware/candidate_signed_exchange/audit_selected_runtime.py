@@ -270,7 +270,17 @@ dependency_inventory=build_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,source_commit)
 retained_inputs,sbom=build_retained_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,elf,dependency_inventory,"riscv32-esp-elf-readelf","riscv32-esp-elf-ar")
-dependency_inventory.update(schema_version=2,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
+dependency_inventory.update(schema_version=3,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
+from collections import Counter
+def canonical_sha(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest()
+retained_components=[r for r in sbom["components"] if r["retention"]!="LOAD_INPUT_RETENTION_UNRESOLVED"]
+# The Rev662 exact baseline map had 20 ambiguous-or-missing rows.
+# If the identical map recurs, require a complete accounting of all 20.
+baseline_map="aa15f77c7237af39054ffbc28f365490e14bf9dbd75c9ba9a4af804bb67039b6"
+if retained_inputs["link_map_sha256"]==baseline_map:
+    assert retained_inputs["historical_name_ambiguous_or_missing_rows"]==20
+assert retained_inputs["historical_name_ambiguous_or_missing_rows"]==len(retained_inputs["resolved_duplicate_rows"])+len(retained_inputs["unresolved_member_rows"])
 assert retained_inputs["elf_sha256"]==linked_elf["sha256"]
 retained_summary={
     "scope":retained_inputs["scope"],
@@ -281,6 +291,15 @@ retained_summary={
     "matched_archive_count":len({r["input"] for r in retained_inputs["retained_inputs"] if r["member"] is not None}),
     "allocated_sections":retained_inputs["allocated_sections"],
     "unresolved_map_rows":retained_inputs["unresolved_map_rows"],
+    "historical_name_ambiguous_or_missing_rows":retained_inputs["historical_name_ambiguous_or_missing_rows"],
+    "resolved_duplicate_rows":retained_inputs["resolved_duplicate_rows"],
+    "unresolved_member_rows":retained_inputs["unresolved_member_rows"],
+    "compile_match_counts":dict(Counter(r["compile_match"]["status"] for r in retained_inputs["retained_inputs"])),
+    "compile_output_unavailable_count":retained_inputs["compile_output_unavailable_count"],
+    "retained_components_with_license_observations":sum(bool(r["license_observations"]["observed_license_paths"]) for r in retained_components),
+    "retained_components_without_license_observations":sum(not r["license_observations"]["observed_license_paths"] for r in retained_components),
+    "retained_rows_sha256":canonical_sha(retained_inputs["retained_inputs"]),
+    "sbom_components_sha256":canonical_sha(sbom["components"]),
     "sbom_components":len(sbom["components"]),
     "toolchain_license_file_count":len(sbom["toolchain_license_file_evidence"]),
     "toolchain_license_file_evidence":sbom["toolchain_license_file_evidence"],

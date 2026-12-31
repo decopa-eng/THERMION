@@ -88,6 +88,7 @@ function validateCurrentExecution(m, files, load, phaseIds) {
       // Selected C3 build-only inventory; not staged in SDK Linux runtime.
       "firmware/candidate_signed_exchange/selected_dependency_inventory.py",
       "firmware/candidate_signed_exchange/test_selected_dependency_inventory.py",
+      "firmware/candidate_signed_exchange/selected_archive_occurrences.py",
       "firmware/candidate_signed_exchange/selected_retained_inputs.py",
       "firmware/candidate_signed_exchange/test_selected_retained_inputs.py",
       "firmware/candidate_signed_exchange/selected_quarantine_package.py",
