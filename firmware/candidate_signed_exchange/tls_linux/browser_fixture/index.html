@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>THERMION | Yerel durum doğrulaması</title>
+<link rel="stylesheet" href="/status.css">
+<script type="module" src="/status_view.mjs"></script>
+</head>
+<body>
+<header>
+  <span class="brand">THERMION</span>
+  <span class="muted">Yerel yazılım doğrulaması</span>
+</header>
+<main>
+  <div class="heading">
+    <div><h1>Durum görünümü</h1><p class="muted">Son yerel test yanıtı. Canlı cihaz verisi veya çalışma izni değildir.</p></div>
+    <button id="refresh" type="button">Yenile</button>
+  </div>
+  <section id="status" class="notice" data-state="loading" role="status" aria-live="polite" aria-atomic="true">
+    <strong id="summary">Veri bekleniyor</strong><p id="detail">Durum yanıtı okunuyor.</p>
+  </section>
+  <section class="grid" aria-label="Durum alanları">
+    <article><h2>Isıl doğrulama</h2><p class="value" id="thermal">Bilinmiyor</p><p class="muted" id="thermal-detail">Termal kanıt yok.</p></article>
+    <article><h2>Mantıksal STOP</h2><p class="value" id="stop">Bilinmiyor</p><p class="muted">Fiziksel çıkış durumu değildir.</p></article>
+    <article><h2>Sıcaklık</h2><p class="value" id="temperature">Ölçüm yok</p><p class="muted" id="sensor">Sensör doğrulanmadı.</p></article>
+    <article><h2>Isıtıcı ve fan</h2><p class="value" id="outputs">Bilinmiyor</p><p class="muted">Fiziksel durum doğrulanmadı.</p></article>
+    <article><h2>Ağ ve API</h2><p class="value" id="network">Bilinmiyor</p><p class="muted" id="transport">Bağlantı kanıtı yok.</p></article>
+    <article><h2>Önizleme</h2><p class="value" id="preview">Bilinmiyor</p><p class="muted">Dinleyici veya harici bağlantı izni değildir.</p></article>
+    <article><h2>Kart ve yerel ekran</h2><p class="value" id="board">Bilinmiyor</p><p class="muted" id="display">Yerel ekran durumu bilinmiyor.</p></article>
+    <article><h2>Yazıcı ve fiziksel kabul</h2><p class="value" id="printer">Bilinmiyor</p><p class="muted" id="physical">Fiziksel kabul: doğrulanmadı.</p></article>
+  </section>
+</main>
+<footer>Yerel STOP ve bağımsız koruma tarayıcıdan ayrıdır. Bu görünüm yalnızca okuma yapar; cihaz kontrol komutu içermez.</footer>
+</body>
+</html>

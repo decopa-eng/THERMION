@@ -330,4 +330,13 @@ jobs:
             grep -qx "CONFIG_MBEDTLS_HAVE_TIME_DATE=y" sdkconfig
             grep -qx "CONFIG_ESP_TLS_USING_MBEDTLS=y" sdkconfig
             python3 run_runtime.py build/thm_tls_linux.elf
-          '
+          ' | tee "$RUNNER_TEMP/tls-runtime/sdk-runtime.log"
+      - name: Verify selected status in real headless browser on localhost
+        shell: bash
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          node firmware/candidate_signed_exchange/tls_linux/browser_fixture/test_browser_status.mjs "$RUNNER_TEMP/tls-runtime/sdk-runtime.log"
