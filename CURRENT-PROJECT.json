@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev695 / WF-12/WF-15 / INT-344-B: verify Bind trusted selected status requests to the existing owner-local stream session and contiguous mixed presentation/status sequence; reject replay, gap, foreign session, loss, STOP and failed post without extra queue or external transport. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
+    "priority": "Continue owner-authorized sequence: Rev696 / WF-12/WF-15 / INT-344-B: integrate the trusted mixed owner-local status stream in the real selected firmware startup; shared actual Linux SDK execution and C3 link scope, fail closed on STOP, loss or sink failure; no external transport, physical operation or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev695 / WF-12/WF-15 / INT-344-B: verify Bind trusted selected status requests to the existing owner-local stream session and contiguous mixed presentation/status sequence; reject replay, gap, foreign session, loss, STOP and failed post without extra queue or external transport. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
+    "next": "Continue owner-authorized sequence: Rev696 / WF-12/WF-15 / INT-344-B: integrate the trusted mixed owner-local status stream in the real selected firmware startup; shared actual Linux SDK execution and C3 link scope, fail closed on STOP, loss or sink failure; no external transport, physical operation or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 695,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-MIXED-INPUT-REV695.json",
-      "latest_verified_revision": 694,
-      "latest_verified_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-SYNCHRONOUS-DELIVERY-REV694-VERIFIED.json",
+      "latest_verified_revision": 695,
+      "latest_verified_commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-MIXED-INPUT-REV695-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev695 / WF-12/WF-15 / INT-344-B: verify Bind trusted selected status requests to the existing owner-local stream session and contiguous mixed presentation/status sequence; reject replay, gap, foreign session, loss, STOP and failed post without extra queue or external transport. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
+      "next_executable_action": "Continue owner-authorized sequence: Rev696 / WF-12/WF-15 / INT-344-B: integrate the trusted mixed owner-local status stream in the real selected firmware startup; shared actual Linux SDK execution and C3 link scope, fail closed on STOP, loss or sink failure; no external transport, physical operation or release.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 5419,
+        "native_checks_per_profile": 5424,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 694,
-        "sdk_linux_evidence_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e",
+        "sdk_linux_evidence_revision": 695,
+        "sdk_linux_evidence_commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-SYNCHRONOUS-DELIVERY-REV694-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-MIXED-INPUT-REV695-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85488,20 +85488,20 @@
       "candidate_input_commit": "da41e4405f32e0c9ba046cfe79ae9108bcc37b90",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 694,
-        "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-SYNCHRONOUS-DELIVERY-REV694-VERIFIED.json",
+        "revision": 695,
+        "receipt": "spec/review/CANDIDATE-SELECTED-MIXED-INPUT-REV695-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 694,
-          "commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e",
-          "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-SYNCHRONOUS-DELIVERY-REV694-VERIFIED.json",
+          "revision": 695,
+          "commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
+          "receipt": "spec/review/CANDIDATE-SELECTED-MIXED-INPUT-REV695-VERIFIED.json",
           "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
           "image_bytes": 665536,
-          "image_sha256": "fe993c51b97366941a20a5c2f77652bc8e139f58cefdbca30815732c1aa5924f",
-          "elf_bytes": 13935148,
-          "elf_sha256": "bfa8219426eac917317e0ebd8f67c50b8b7d2ef565afbb7863022b677c1099a1",
+          "image_sha256": "65739c7dbfe6c43257c3dbb23baf10bb1754d08b2bb0a086ef41ccf1b68e1e6e",
+          "elf_bytes": 13936040,
+          "elf_sha256": "24a004b1688523dec2ac7f6e709e60631e2fd6287a797bef80013094f31b15ce",
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85572,9 +85572,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 223543,
+            "bytes": 223544,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "28f01461351fc6eca3735df58b0cc0eafa902c034c611b75c1e5e697688778a1"
+            "sha256": "e9bd1a005c7f9d9c00800e3475aedabeaf5f4adca78b56dc469280442cc75c58"
           },
           "image_identity": {
             "app_segment_layout": {
@@ -85592,7 +85592,7 @@
                   "index": 0,
                   "load_address": 1007157280,
                   "payload_offset": 32,
-                  "payload_sha256": "08f699d3abdf7a15ae6dfdf9b7eb86a5acdec6c03d7af07dacfb4242d30fcb99",
+                  "payload_sha256": "d02063c419d50f89c1955332a4b0ebf2bcba08987cace62336f25377af93a37f",
                   "region": "DROM"
                 },
                 {
@@ -85645,15 +85645,15 @@
               "write_authorized": false
             },
             "authenticated": false,
-            "checksum": 64,
+            "checksum": 138,
             "checksum_matches": true,
             "chip_id": 5,
             "device_compatibility_verified": false,
             "elf_identity_matches": true,
-            "embedded_elf_sha256": "bfa8219426eac917317e0ebd8f67c50b8b7d2ef565afbb7863022b677c1099a1",
+            "embedded_elf_sha256": "24a004b1688523dec2ac7f6e709e60631e2fd6287a797bef80013094f31b15ce",
             "entrypoint": 1077413424,
             "esptool_version": "5.6.0",
-            "image_sha256": "fe993c51b97366941a20a5c2f77652bc8e139f58cefdbca30815732c1aa5924f",
+            "image_sha256": "65739c7dbfe6c43257c3dbb23baf10bb1754d08b2bb0a086ef41ccf1b68e1e6e",
             "product_acceptance": false,
             "project_name": "thm_selected_runtime",
             "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
@@ -85661,7 +85661,7 @@
             "trailing_bytes": 0,
             "validated_prefix_bytes": 665504,
             "validation_digest_matches": true,
-            "validation_sha256": "daac76580f7c8ae6cb045384dbb503ffc95a9c316d6b8e5dcb57dc37508f25a1",
+            "validation_sha256": "37e3c6cf5419b24bad78796ff325df9ee8afe0bdd4465e64a0c2990191ba4b29",
             "write_authorized": false
           },
           "app_segment_layout": {
@@ -85679,7 +85679,7 @@
                 "index": 0,
                 "load_address": 1007157280,
                 "payload_offset": 32,
-                "payload_sha256": "08f699d3abdf7a15ae6dfdf9b7eb86a5acdec6c03d7af07dacfb4242d30fcb99",
+                "payload_sha256": "d02063c419d50f89c1955332a4b0ebf2bcba08987cace62336f25377af93a37f",
                 "region": "DROM"
               },
               {
@@ -85732,9 +85732,9 @@
             "write_authorized": false
           },
           "elf_image_section_binding": {
-            "elf_bytes": 13935148,
+            "elf_bytes": 13936040,
             "elf_contents_in_archive": false,
-            "elf_sha256": "bfa8219426eac917317e0ebd8f67c50b8b7d2ef565afbb7863022b677c1099a1",
+            "elf_sha256": "24a004b1688523dec2ac7f6e709e60631e2fd6287a797bef80013094f31b15ce",
             "file_backed_bytes": 665420,
             "file_backed_sections": 8,
             "nobits_metadata_sections": 7,
@@ -85805,10 +85805,10 @@
                     "app_file_offset": 32,
                     "bytes": 256,
                     "segment_index": 0,
-                    "sha256": "dd6556fe043f20d5ab8375bbe2421d681668221c89390b83988db9c75abee201"
+                    "sha256": "3d54d38dfe27476daf9d342a1ad8e370975166c9abe63c10b494112a5d76cca7"
                   }
                 ],
-                "app_sha256": "dd6556fe043f20d5ab8375bbe2421d681668221c89390b83988db9c75abee201",
+                "app_sha256": "3d54d38dfe27476daf9d342a1ad8e370975166c9abe63c10b494112a5d76cca7",
                 "bytes": 256,
                 "disposition": "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED",
                 "elf_file_offset": 528416,
@@ -85968,17 +85968,17 @@
           },
           "section_bytes": {
             ".comment": 47,
-            ".debug_abbrev": 502917,
+            ".debug_abbrev": 502953,
             ".debug_aranges": 57304,
             ".debug_frame": 197484,
-            ".debug_info": 5611322,
-            ".debug_line": 2401046,
+            ".debug_info": 5611700,
+            ".debug_line": 2401093,
             ".debug_line_str": 8210,
-            ".debug_loc": 2015835,
+            ".debug_loc": 2015965,
             ".debug_loclists": 133143,
-            ".debug_ranges": 206048,
+            ".debug_ranges": 206128,
             ".debug_rnglists": 14703,
-            ".debug_str": 1238827,
+            ".debug_str": 1239051,
             ".dram0.bss": 15864,
             ".dram0.data": 7900,
             ".dram0.dummy": 35840,
@@ -86210,9 +86210,9 @@
             "app_bytes": 665536,
             "app_flash_declarations_recomputed": true,
             "app_virtual_segment_layout_recomputed": true,
-            "archive_bytes": 2587335,
+            "archive_bytes": 2587336,
             "archive_created": true,
-            "archive_sha256": "8cd26ec7960b1401ea997e5754495d6e55d0b45edeb9705423abb7d34b313d79",
+            "archive_sha256": "edb1b96e5d01cf9bcdb2b78ee78bc1a96a1443cee879ee5fb2d67557e6976bfd",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -86223,17 +86223,17 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
-              "SHA256SUMS": "d44a844cdfb3cf95a4ea54b682c28c8d7bd7959b713c4545c8ebe447a93043d7",
-              "selected-app.bin": "fe993c51b97366941a20a5c2f77652bc8e139f58cefdbca30815732c1aa5924f",
-              "selected-dependency-inventory.json": "fb97e4da86adb63599350947f903aaa53eb9f5bc7997320435daa1cbb7e57585",
-              "selected-quarantine-manifest.json": "28f01461351fc6eca3735df58b0cc0eafa902c034c611b75c1e5e697688778a1"
+              "SHA256SUMS": "05dda3f3717995ff4335507bbc84b596ea23cb3a17832cfe4682bacb2d95df30",
+              "selected-app.bin": "65739c7dbfe6c43257c3dbb23baf10bb1754d08b2bb0a086ef41ccf1b68e1e6e",
+              "selected-dependency-inventory.json": "40aa010eb1ebe048e0a2763ae0e338de76cd2ef45e9d00b594444362b6e4e214",
+              "selected-quarantine-manifest.json": "e9bd1a005c7f9d9c00800e3475aedabeaf5f4adca78b56dc469280442cc75c58"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e",
+            "source_commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
             "static_web_payload_recomputed": true
           },
           "boot_metrics_cost": {
@@ -86242,7 +86242,7 @@
             "disabled": {
               "app": {
                 "bytes": 664080,
-                "sha256": "bcf3ed3b319ce5adca09add3730e257d91afcdc6525ac786866659008f4eb47a"
+                "sha256": "225e26cb4c46cf0e913209aa2b5af07bfb617ad1d6714104ff7e988bd23bf224"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86251,8 +86251,8 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 13922016,
-                "sha256": "b56d63b43709628063307f66e3847c16aa04500be102e73db5877b13ec8f92e6"
+                "bytes": 13922908,
+                "sha256": "9f42dd77e98ab6c7ecf987eb2d6dc0114c7eb713f09e2c119d6bec0285c2c32b"
               },
               "enabled": false,
               "entry_frames": {
@@ -86322,12 +86322,12 @@
                 ".flash.text": 491520,
                 ".iram0.text": 35362
               },
-              "source_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e"
+              "source_commit": "8849453a0dfcd8afdc8001767dab8402a1581184"
             },
             "enabled": {
               "app": {
                 "bytes": 665536,
-                "sha256": "fe993c51b97366941a20a5c2f77652bc8e139f58cefdbca30815732c1aa5924f"
+                "sha256": "65739c7dbfe6c43257c3dbb23baf10bb1754d08b2bb0a086ef41ccf1b68e1e6e"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86336,8 +86336,8 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 13935148,
-                "sha256": "bfa8219426eac917317e0ebd8f67c50b8b7d2ef565afbb7863022b677c1099a1"
+                "bytes": 13936040,
+                "sha256": "24a004b1688523dec2ac7f6e709e60631e2fd6287a797bef80013094f31b15ce"
               },
               "enabled": true,
               "entry_frames": {
@@ -86428,7 +86428,7 @@
                 ".flash.text": 492462,
                 ".iram0.text": 35362
               },
-              "source_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e"
+              "source_commit": "8849453a0dfcd8afdc8001767dab8402a1581184"
             },
             "enabled_minus_disabled_app_bytes": 1456,
             "enabled_minus_disabled_section_bytes": {
@@ -86443,27 +86443,27 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e"
+            "source_commit": "8849453a0dfcd8afdc8001767dab8402a1581184"
           },
           "latest_static_comparison": {
-            "baseline_revision": 693,
-            "baseline_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
+            "baseline_revision": 694,
+            "baseline_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e",
             "selected_app_before_bytes": 665536,
             "selected_app_after_bytes": 665536,
             "selected_app_delta_bytes": 0,
             "selected_section_delta_bytes": {
               ".comment": 0,
-              ".debug_abbrev": 0,
+              ".debug_abbrev": 36,
               ".debug_aranges": 0,
               ".debug_frame": 0,
-              ".debug_info": 60,
-              ".debug_line": 35,
+              ".debug_info": 378,
+              ".debug_line": 47,
               ".debug_line_str": 0,
-              ".debug_loc": 34,
+              ".debug_loc": 130,
               ".debug_loclists": 0,
-              ".debug_ranges": 0,
+              ".debug_ranges": 80,
               ".debug_rnglists": 0,
-              ".debug_str": 5,
+              ".debug_str": 224,
               ".dram0.bss": 0,
               ".dram0.data": 0,
               ".dram0.dummy": 0,
@@ -86473,7 +86473,7 @@
               ".flash.rodata": 0,
               ".flash.tbss": 0,
               ".flash.tdata": 0,
-              ".flash.text": 8,
+              ".flash.text": 0,
               ".flash_rodata_dummy": 0,
               ".iram0.bss": 0,
               ".iram0.data": 0,
@@ -86491,12 +86491,13 @@
             },
             "runtime_executed": false,
             "optimization_acceptance": false,
-            "scope": "Matched selected C3 static observations only; no target execution or device metric."
+            "scope": "Static exact selected C3 image/link comparison only; not device RAM, CPU, timing or product acceptance."
           },
           "shared_status_projection": {
             "cases": "3/3",
             "markers": [
               "THERMION_SDK_ASYNC_STATUS_OWNER_WITNESS active_refused=1 cleanup_refused=1 exact_binding=1 released_stale=1 superseded=1 loss_refused=1",
+              "THERMION_SDK_SELECTED_MIXED_INPUT PASS",
               "THERMION_SDK_SELECTED_STATUS_DELIVERY_WITNESS borrowed=1 exact_once=1 reentry_refused=1 stop_preserved=1 failed_sink_retired=1",
               "THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1",
               "THERMION_SDK_SELECTED_STATUS_RETAINED_ENTRY PASS",
@@ -86525,8 +86526,8 @@
               "external_transport_admitted": false,
               "runtime_device_executed": false
             },
-            "exact_sdk_job": 164205029731,
-            "exact_source_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e"
+            "exact_sdk_job": 164227696806,
+            "exact_source_commit": "8849453a0dfcd8afdc8001767dab8402a1581184"
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -104618,9 +104619,11 @@
         "verification_target": 696,
         "completed": [
           693,
-          694
+          694,
+          695
         ],
-        "count_failed_or_docs_only": false
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 696
       },
       "selected_status_notification_identity": {
         "revision": 693,
@@ -104639,6 +104642,17 @@
         "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-SYNCHRONOUS-DELIVERY-REV694-VERIFIED.json",
         "tested_commit": "2c1d79aa23b1320f47e01b5efd84f22fad00a28e",
         "scope": "Replace by-value selected status authority with guarded exact same-turn delivery; consume the one-use grant, refuse reentrant notification take, retire on sink failure, preserve STOP and no external transport.",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "selected_listener_registered": false,
+        "external_transport_admitted": false
+      },
+      "selected_mixed_input_stream": {
+        "revision": 695,
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SELECTED-MIXED-INPUT-REV695-VERIFIED.json",
+        "tested_commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
+        "scope": "SELECTED_OWNER_LOCAL_MIXED_INPUT_STREAM",
         "physical_operation_authorized": false,
         "release_authorized": false,
         "selected_listener_registered": false,
