@@ -518,4 +518,74 @@ unsigned sdk_async_preview_ready_checks(){
     std::puts("THERMION_SDK_ASYNC_DIAGNOSTIC_WITNESS owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1");
     return n;
 }
+
+// Actual single-core SDK scheduler: owner is higher priority than the
+// worker. No fixture delay, yield or root dispatch after terminal input loss.
+unsigned sdk_async_preview_terminal_progress_checks(){
+    using namespace web_worker_test;
+    using T=SdkAsyncPreviewTurn;
+    using S=SdkWebWorkerState;
+    unsigned n=0;
+    auto check=[&](bool ok,char const* label){
+        if(!ok){std::fprintf(stderr,"THERMION_SDK_ASYNC_TERMINAL_PROGRESS_FAILURE %s\n",label);::thm::qualification::test_diagnostic::abort_at();}
+        ++n;
+    };
+    static SelectedRuntimeRoot root;
+    auto owner=xTaskGetCurrentTaskHandle();
+    static SdkNetworkOwnerLoop loop(root,owner,20000,100000);
+    unsigned published=0,reads=0;
+    auto present=[&](char const* report) noexcept {++published;return selected_runtime_publish(root,report);};
+    auto approval=[&]() noexcept {++reads;return true;};
+    const auto boot=selected_runtime_boot(root,[&](std::uint32_t bits) noexcept {
+        return xTaskNotify(owner,bits,eSetBits)==pdPASS;
+    },[&]() noexcept {return loop.try_advance();},present);
+    check(boot==SelectedBootStatus::ready&&published==1,"root boot");
+    static SdkAsyncPreviewDomain domain(root,loop,now(),10000000,3000000,2000000);
+    auto& worker=SdkWebWorkerTask::instance();
+    auto const& preview=domain.preview();
+    check(domain.arm(true,now()+3000000),"worker armed");
+    const auto drive_until=[&](auto condition){
+        const auto limit=now()+3000000;
+        while(!condition()){
+            if(now()>=limit)::thm::qualification::test_diagnostic::abort_at();
+            const auto t=domain.advance(approval,present);
+            if(t==T::owner_terminal||t==T::retired||t==T::foreign)::thm::qualification::test_diagnostic::abort_at();
+        }
+    };
+    drive_until([&]{return preview.port()!=0;});
+    int peer=connect_peer(preview.port());
+    drive_until([&]{return preview.state()==AsyncPreviewState::reading&&preview.pending();});
+    check(worker.state()==S::running&&preview.pending()&&root.owner_available(),"real worker owns peer, exact pending read");
+    check(signal_owner_input_loss(owner)&&domain.advance(approval,present)==T::owner_terminal&&
+          !root.owner_available()&&root.inhibited()&&preview.port()==0&&preview.completed()==0,
+          "owner input loss while worker still live");
+    check(worker.state()==S::running,"lower priority worker not yet scheduled");
+    const auto terminal_reads=reads;
+    const auto limit=now()+3000000;
+    unsigned turns=0;
+    while(worker.state()!=S::released&&worker.state()!=S::quarantined){
+        if(now()>=limit||domain.advance(approval,present)!=T::owner_terminal)::thm::qualification::test_diagnostic::abort_at();
+        ++turns;
+    }
+    check(turns>0&&worker.state()==S::released&&reads==terminal_reads&&published==1,
+          "advance alone yields to cleanup, no approval or root callback");
+    check(domain.advance(approval,present)==T::owner_terminal&&
+          preview.cleanup()==WebWorkerStop::released&&!preview.pending()&&preview.completed()==0&&eof(peer),
+          "exact stopped diagnostic drained, real peer EOF");
+    (void)close(peer);
+    // No settled wait, nor notification consumption/dispatch after root loss.
+    struct IdleWitness {std::atomic<bool> ran{};};
+    static IdleWitness witness;
+    auto idle=[](void* opaque){static_cast<IdleWitness*>(opaque)->ran.store(true,std::memory_order_release);vTaskDelete(nullptr);};
+    check(xTaskCreate(idle,"thm-q-terminal-order",4096,&witness,tskIDLE_PRIORITY,nullptr)==pdPASS&&
+          signal_owner_display(owner)&&domain.advance(approval,present)==T::owner_terminal&&
+          !witness.ran.load(std::memory_order_acquire)&&reads==terminal_reads&&published==1,
+          "settled terminal advance neither waits nor dispatches");
+    std::uint32_t received{};
+    check(xTaskNotifyWait(0,UINT32_MAX,&received,0)==pdTRUE&&(received&owner_display_bit)!=0&&
+          domain.turn(true,present)==T::owner_terminal&&!root.owner_available()&&root.inhibited(),
+          "post-terminal notification not consumed and root cannot revive");
+    std::puts("THERMION_SDK_ASYNC_TERMINAL_PROGRESS_WITNESS worker_live=1 owner_yield=1 exact_drain=1 peer_eof=1 no_dispatch=1 settled_nonblocking=1");
+    return n;
+}
 }

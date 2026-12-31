@@ -196,6 +196,12 @@ def main():
         raise RuntimeError("actual exact asynchronous completion readiness failed")
     if "THERMION_PREVIEW_TERMINAL ticket=drained worker=released min_untouched_stack_bytes=unavailable" not in async_ready.stdout.splitlines():
         raise RuntimeError("actual owner-local terminal report absent")
+    async_terminal=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_terminal_progress"),
+                                timeout=12,capture_output=True,text=True)
+    print(async_terminal.stdout,end="")
+    print(async_terminal.stderr,end="",file=sys.stderr)
+    if async_terminal.returncode or "THERMION_SDK_ASYNC_TERMINAL_PROGRESS 9/9" not in async_terminal.stdout.splitlines() or "THERMION_SDK_ASYNC_TERMINAL_PROGRESS_WITNESS worker_live=1 owner_yield=1 exact_drain=1 peer_eof=1 no_dispatch=1 settled_nonblocking=1" not in async_terminal.stdout.splitlines():
+        raise RuntimeError("actual owner-terminal worker progression failed")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)
     print(async_preview.stdout,end="")

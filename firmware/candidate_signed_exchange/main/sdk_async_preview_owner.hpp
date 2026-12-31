@@ -146,7 +146,16 @@ public:
     // Not an SDK scheduler/latency bound, no new producer or external grant.
     template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance(Local&& local,Present&& present) noexcept {
         if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current())return SdkAsyncPreviewTurn::foreign;
-        if(owner_terminal_)return handle({},false,std::forward<Present>(present));
+        if(owner_terminal_){
+            // Root is irreversibly retired. No notification dispatch or
+            // local approval callback, even while worker cleanup remains.
+            // Do not starve the lower-priority worker when a caller keeps
+            // advancing. A ready exact diagnostic is drained first; one
+            // scheduler tick only while the worker can still progress.
+            if(worker_live()&&!preview_.completion_ready()&&!preview_.completion_rejected())
+                vTaskDelay(1);
+            return handle({},false,std::forward<Present>(present));
+        }
         auto event=loop_.try_advance();
         if(retired_){
             if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting)

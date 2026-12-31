@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 655,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "a862d765d24c7b2c951f1abbd0e68d8d55aca10b",
+  "input_content_tree": "90c2fc2819b07e9e839a741e353299ad71f085b8",
+  "branch": "integration/rev655",
+  "previous_verified": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TERMINAL-PRESENTATION-REV654-VERIFIED.json",
+  "previous_verified_commit": "2218b0bb5e27ace5aae621969a2b4d496281b540",
+  "owner_instruction": "2026-12-31 explicit continuation: next three real verified revisions Rev653–655; stop only after third verified revision.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "next_executable_action": "WF-10 / WF-12 / WF-15 / INT-344-B: verify exact Rev655 native, actual SDK Linux terminal progression and retained C3 link; stop at owner third verified revision only after evidence.",
+  "expected_isolated_units": 87,
+  "prior_main_ci": {
+    "main_confirmation": "a862d765d24c7b2c951f1abbd0e68d8d55aca10b",
+    "source": "2218b0bb5e27ace5aae621969a2b4d496281b540",
+    "main_run_snapshot": [
+      {
+        "id": 52904175487,
+        "name": "Documentation consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52904175499,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52904175492,
+        "name": "Independent review preparation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52904175484,
+        "name": "Development workflow consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52904175697,
+        "name": "Neutral specification consistency",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52904175555,
+        "name": "Software actual SDK TLS runtime",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "defect": "A root terminal disposition bypassed all finite waits. A higher-priority owner repeatedly advancing could starve the idle-priority worker of cleanup scheduling, retaining an exact pending result and socket after input loss.",
+  "design": "In the owner-terminal advance path only, drain a ready/rejected diagnostic immediately; when the worker is still live and no exact result is ready, allow one SDK tick scheduling opportunity, with no root dispatch or approval call. The settled terminal path and nonblocking turn remain nonblocking. No worker handle, fresh credit or restart.",
+  "tests_planned": [
+    "Actual single-core SDK Linux separate terminal progression case 9/9: real peer and pending read, terminal input loss while worker live, prior owner alone drives progress with no fixture wait; EOF and exact stale drain; queued terminal display not consumed, lower-priority witness not scheduled on settled return.",
+    "Exact native 5319 per profile unchanged; retained C3 link, selected exclusion, compiler frames/resource identities; no target execution."
+  ],
+  "limitations": [
+    "One tick scheduling opportunity is not a wall-time or cleanup deadline guarantee, no observation of actual C3 task execution or reaping.",
+    "No selected registration, external peer, physical/field/product or release admission; retained qualification ELF not deliverable."
+  ],
+  "expected_native_checks": 5319,
+  "local_focused": {
+    "source_review": "Terminal-only path uses worker live state and exact readiness/rejection predicates; no root dispatch/local approval. One vTaskDelay(1) only when live and not ready; separate nonblocking turn unchanged. Actual scheduler witness required in SDK CI."
+  }
+}
