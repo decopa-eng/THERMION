@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-20: exact Rev675 verification; retained-input 40/40, package 77/77, inventory 10/10, native 5339/5339 each, isolated and selected ESP32-C3 target link; explicit owner checkpoint after Rev675.",
+    "priority": "PAUSED_BY_OWNER after verified Rev675 (four real revisions Rev672–675). On explicit resume, Rev676 / WF-20: preserve the complete ordered generated partition metadata and verify every entry, alignment, label, bounds and non-overlap; bind the single factory app slot and exact companion table observation without adding an installable companion payload. Preserve no device geometry, write, OTA, physical, acceptance or release claim. No new revision started.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,22 +85382,22 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-20: exact Rev675 verification; retained-input 40/40, package 77/77, inventory 10/10, native 5339/5339 each, isolated and selected ESP32-C3 target link; explicit owner checkpoint after Rev675.",
+    "next": "PAUSED_BY_OWNER after verified Rev675 (four real revisions Rev672–675). On explicit resume, Rev676 / WF-20: preserve the complete ordered generated partition metadata and verify every entry, alignment, label, bounds and non-overlap; bind the single factory app slot and exact companion table observation without adding an installable companion payload. Preserve no device geometry, write, OTA, physical, acceptance or release claim. No new revision started.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 675,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675.json",
-      "latest_verified_revision": 674,
-      "latest_verified_commit": "62cddfbbc7aae9233e77ecba8bbfeab58dad085c",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-SOURCE-LICENSE-OBSERVATION-TABLE-REV674-VERIFIED.json",
+      "latest_verified_revision": 675,
+      "latest_verified_commit": "41590c2a15080c26e730df9472989a7b304b1db4",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json",
       "active_phases": [
         "WF-13",
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-20: exact Rev675 verification; retained-input 40/40, package 77/77, inventory 10/10, native 5339/5339 each, isolated and selected ESP32-C3 target link; explicit owner checkpoint after Rev675.",
+      "next_executable_action": "PAUSED_BY_OWNER after verified Rev675 (four real revisions Rev672–675). On explicit resume, Rev676 / WF-20: preserve the complete ordered generated partition metadata and verify every entry, alignment, label, bounds and non-overlap; bind the single factory app slot and exact companion table observation without adding an installable companion payload. Preserve no device geometry, write, OTA, physical, acceptance or release claim. No new revision started.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85416,7 +85416,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-SOURCE-LICENSE-OBSERVATION-TABLE-REV674-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "41590c2a15080c26e730df9472989a7b304b1db4",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85479,19 +85479,19 @@
       },
       "candidate_input_commit": "431645bcdda7713cee6351a19716197f428f99c7",
       "selected_runtime": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 675,
-        "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 674,
-          "commit": "62cddfbbc7aae9233e77ecba8bbfeab58dad085c",
-          "receipt": "spec/review/CANDIDATE-SELECTED-SOURCE-LICENSE-OBSERVATION-TABLE-REV674-VERIFIED.json",
+          "revision": 675,
+          "commit": "41590c2a15080c26e730df9472989a7b304b1db4",
+          "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json",
           "image_bytes": 665152,
-          "image_sha256": "6b56e14666ac9f5baf3475b43ece73df8aa6e78906c6cdea956c92b4e8e587c3",
+          "image_sha256": "f2a49ee81711cac585acd7f7dc3d274e874304aaf358c3815c9d50af95d678c7",
           "elf_bytes": 14028116,
-          "elf_sha256": "8faca93d97e136cd519e65d19cd941671b7858cf60708c1906c32686e3a0d290",
+          "elf_sha256": "51aa9eb79201abb8344cc7dd58771b7d4f5310b0e86a3cb1c52d615ad2058916",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85518,9 +85518,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 209911,
+            "bytes": 210353,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "eb1520a4789f56bb4ab92394a03c50f4119a9c0827d4f9ee6a05ce6fc99c73c5"
+            "sha256": "8c07a0bf0cf4b6c2ace1cec4f178a211169200c2a2b967467853ecffdcbcb144"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85534,6 +85534,16 @@
             },
             "network_transport_admitted": false,
             "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
+            "payload_witness": {
+              "gzip_bytes": 1224,
+              "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+              "load_address": 1007215204,
+              "raw_bytes": 2527,
+              "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+              "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
+              "segment_index": 0,
+              "segment_offset": 57924
+            },
             "raw_bytes": 2527,
             "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
             "runtime_executed": false,
@@ -85617,9 +85627,9 @@
             "actual_app_integrity_recomputed": true,
             "allocated_span_union_recomputed": true,
             "app_bytes": 665152,
-            "archive_bytes": 2571419,
+            "archive_bytes": 2571861,
             "archive_created": true,
-            "archive_sha256": "44f722c4f16fc9b32a3432c911d60833b5d9910ecca58c4ccc93b7c3841b2e4b",
+            "archive_sha256": "3ec07bd21fb0f7547b36583cc98a7ef45b051d7ec28f5e88a65a5a2419c962a0",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -85628,17 +85638,18 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "49b75605f9da8ea69af91d5bf7836b0b232cefe2492227107fb62404afedc7bb",
-              "SHA256SUMS": "e758dd25fa113f61086847a02c8845a7aabe40751705fceb38365de68fede642",
-              "selected-app.bin": "6b56e14666ac9f5baf3475b43ece73df8aa6e78906c6cdea956c92b4e8e587c3",
-              "selected-dependency-inventory.json": "999fee2f3fa9e112afacac5867c38f8a4e002f24454f26008c8d7a45242e74d3",
-              "selected-quarantine-manifest.json": "eb1520a4789f56bb4ab92394a03c50f4119a9c0827d4f9ee6a05ce6fc99c73c5"
+              "SHA256SUMS": "bef4bd489364aeb5a1a715a73da5b72e0786af4d3e75eea5f1e979f3c1e46fbe",
+              "selected-app.bin": "f2a49ee81711cac585acd7f7dc3d274e874304aaf358c3815c9d50af95d678c7",
+              "selected-dependency-inventory.json": "1733e7954eb22b215766a1a8d42568777e5254dc593b04cdc77be17aca5ff209",
+              "selected-quarantine-manifest.json": "8c07a0bf0cf4b6c2ace1cec4f178a211169200c2a2b967467853ecffdcbcb144"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "62cddfbbc7aae9233e77ecba8bbfeab58dad085c"
+            "source_commit": "41590c2a15080c26e730df9472989a7b304b1db4",
+            "static_web_payload_recomputed": true
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -87414,8 +87425,8 @@
       },
       "selected_dependency_inventory": {
         "status": "VERIFIED_SCOPED",
-        "revision": 674,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SOURCE-LICENSE-OBSERVATION-TABLE-REV674-VERIFIED.json",
+        "revision": 675,
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json",
         "archive_input_count": 75,
         "artifact_uploaded": false,
         "bytes": 1694576,
@@ -87431,19 +87442,19 @@
         "path": "selected-dependency-inventory.json",
         "scope": "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
         "sdk_component_count": 57,
-        "sha256": "999fee2f3fa9e112afacac5867c38f8a4e002f24454f26008c8d7a45242e74d3",
+        "sha256": "1733e7954eb22b215766a1a8d42568777e5254dc593b04cdc77be17aca5ff209",
         "unique_compile_sources": 937
       },
       "selected_quarantine_package": {
         "status": "VERIFIED_SCOPED",
-        "revision": 674,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SOURCE-LICENSE-OBSERVATION-TABLE-REV674-VERIFIED.json",
+        "revision": 675,
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json",
         "actual_app_integrity_recomputed": true,
         "allocated_span_union_recomputed": true,
         "app_bytes": 665152,
-        "archive_bytes": 2571419,
+        "archive_bytes": 2571861,
         "archive_created": true,
-        "archive_sha256": "44f722c4f16fc9b32a3432c911d60833b5d9910ecca58c4ccc93b7c3841b2e4b",
+        "archive_sha256": "3ec07bd21fb0f7547b36583cc98a7ef45b051d7ec28f5e88a65a5a2419c962a0",
         "artifact_uploaded": false,
         "build_manifest_inventory_binding_checked": true,
         "device_compatibility_verified": false,
@@ -87452,17 +87463,18 @@
         "linker_gap_disposition_recomputed": true,
         "member_sha256": {
           "README.txt": "49b75605f9da8ea69af91d5bf7836b0b232cefe2492227107fb62404afedc7bb",
-          "SHA256SUMS": "e758dd25fa113f61086847a02c8845a7aabe40751705fceb38365de68fede642",
-          "selected-app.bin": "6b56e14666ac9f5baf3475b43ece73df8aa6e78906c6cdea956c92b4e8e587c3",
-          "selected-dependency-inventory.json": "999fee2f3fa9e112afacac5867c38f8a4e002f24454f26008c8d7a45242e74d3",
-          "selected-quarantine-manifest.json": "eb1520a4789f56bb4ab92394a03c50f4119a9c0827d4f9ee6a05ce6fc99c73c5"
+          "SHA256SUMS": "bef4bd489364aeb5a1a715a73da5b72e0786af4d3e75eea5f1e979f3c1e46fbe",
+          "selected-app.bin": "f2a49ee81711cac585acd7f7dc3d274e874304aaf358c3815c9d50af95d678c7",
+          "selected-dependency-inventory.json": "1733e7954eb22b215766a1a8d42568777e5254dc593b04cdc77be17aca5ff209",
+          "selected-quarantine-manifest.json": "8c07a0bf0cf4b6c2ace1cec4f178a211169200c2a2b967467853ecffdcbcb144"
         },
         "ota_admitted": false,
         "product_acceptance": false,
         "release_authorized": false,
         "runtime_executed": false,
         "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-        "source_commit": "62cddfbbc7aae9233e77ecba8bbfeab58dad085c"
+        "source_commit": "41590c2a15080c26e730df9472989a7b304b1db4",
+        "static_web_payload_recomputed": true
       },
       "owner_pause_after_rev661": {
         "status": "STOP_AT_EXPLICIT_OWNER_CHECKPOINT",
@@ -87479,8 +87491,8 @@
       },
       "selected_retained_input_evidence": {
         "status": "VERIFIED_SCOPED",
-        "revision": 674,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SOURCE-LICENSE-OBSERVATION-TABLE-REV674-VERIFIED.json",
+        "revision": 675,
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json",
         "allocated_sections": {
           ".dram0.bss": {
             "address": 1070115552,
@@ -93641,7 +93653,7 @@
         },
         "compile_output_unavailable_count": 0,
         "complete_sbom": false,
-        "elf_sha256": "8faca93d97e136cd519e65d19cd941671b7858cf60708c1906c32686e3a0d290",
+        "elf_sha256": "51aa9eb79201abb8344cc7dd58771b7d4f5310b0e86a3cb1c52d615ad2058916",
         "historical_name_ambiguous_or_missing_rows": 20,
         "license_conclusion": "NOASSERTION",
         "license_review_complete": false,
@@ -93654,9 +93666,9 @@
         "retained_components_with_source_license_tags": 47,
         "retained_components_without_license_observations": 38,
         "retained_direct_objects": 0,
-        "retained_rows_sha256": "6d2ae8cca79fb14d05b4e168ee2a84fc0c5b717876475e18b0a00b9ae249f7b0",
+        "retained_rows_sha256": "c18b18031d7335b660df855a91f86544039db7331f85763ff612c67e85387526",
         "sbom_components": 75,
-        "sbom_components_sha256": "cf2ad4444e7804eb1f75997bb4eaab3606078ca4facc2c585be2fabafbf47f71",
+        "sbom_components_sha256": "58116b026db4398d8d97bd505c1a121a99fef631af901aec7da17cd86e2989ad",
         "scope": "SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
         "source_license_declaration_count": 299,
         "source_license_observation_count": 408,
@@ -93952,13 +93964,13 @@
       },
       "selected_linker_gap_disposition": {
         "status": "VERIFIED_SCOPED",
-        "revision": 674,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SOURCE-LICENSE-OBSERVATION-TABLE-REV674-VERIFIED.json",
+        "revision": 675,
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json",
         "scope": "PARTIAL_ELF_ALLOCATED_GAP_LD_FILL_DISPOSITION",
-        "tested_commit": "62cddfbbc7aae9233e77ecba8bbfeab58dad085c",
+        "tested_commit": "41590c2a15080c26e730df9472989a7b304b1db4",
         "physical_operation_authorized": false,
         "release_authorized": false,
-        "observation": "Exact real C3 selected ELF: 14 positive SHF_ALLOC sections, 364 explicit fill rows, 561394 B fill, 560673 B NOBITS, 0 B conflict and 0 B unexplained. Source revision 674; exact retained-input 40/40 and package 70/70 checks. Section-address observations, not physical storage usage.",
+        "observation": "Exact real C3 selected ELF: 14 positive SHF_ALLOC sections, 364 explicit fill rows, 561394 B fill, 560673 B NOBITS, 0 B conflict and 0 B unexplained. Source revision 675; exact retained-input 40/40 and package 77/77 checks. Section-address observations, not physical storage usage.",
         "section_count": 14,
         "fill_rows": 364,
         "explicit_fill_bytes": 561394,
@@ -93979,14 +93991,15 @@
         "next_single_revision": 672
       },
       "owner_resume_rev672": {
-        "status": "IN_PROGRESS",
+        "status": "COMPLETED",
         "input_revision": 671,
         "verification_target": 675,
         "count_failed_or_docs_only": false,
         "completed": [
           672,
           673,
-          674
+          674,
+          675
         ]
       },
       "selected_toolchain_license_routing": {
@@ -94020,13 +94033,39 @@
         "tested_commit": "62cddfbbc7aae9233e77ecba8bbfeab58dad085c"
       },
       "selected_static_preview_payload_binding": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 675,
-        "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATIC-PREVIEW-PAYLOAD-BINDING-REV675-VERIFIED.json",
         "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
         "physical_operation_authorized": false,
         "release_authorized": false,
-        "observation": "Bind static web preview manifest evidence to the actual selected app BIN: exact DROM segment and offset, unique bounded gzip stream, bounded decompression without trailer, and independently recomputed compressed/raw SHA-256 and sizes. Refuse rehashed payload or offset drift, preserve no runtime, network, installation or release admission. Version manifest schema 2 explicitly; prior packages retain their exact older verifier and receipts."
+        "observation": "Exact C3 BIN static web preview recomputed from one actual DROM gzip stream with bounded canonical gzip/UTF-8 validation, exact segment offset and compressed/raw SHA-256. Manifest schema 2; prior packages retain their exact earlier verifier. Real target focused checks retained-input 40/40, package 77/77, inventory 10/10; source observations 408 (299 nonempty), 89 toolchain files, 461 retained occurrences, NOASSERTION. Four real revisions complete; stop at owner checkpoint.",
+        "tested_commit": "41590c2a15080c26e730df9472989a7b304b1db4",
+        "payload_witness": {
+          "gzip_bytes": 1224,
+          "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+          "load_address": 1007215204,
+          "raw_bytes": 2527,
+          "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+          "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
+          "segment_index": 0,
+          "segment_offset": 57924
+        },
+        "manifest_schema_version": 2,
+        "actual_app_payload_recomputed": true
+      },
+      "owner_pause_after_rev675": {
+        "status": "STOP_AT_EXPLICIT_OWNER_CHECKPOINT",
+        "input_revision": 671,
+        "verification_target": 675,
+        "completed": [
+          672,
+          673,
+          674,
+          675
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 676
       }
     },
     "historical_integration_through_rev360": {
