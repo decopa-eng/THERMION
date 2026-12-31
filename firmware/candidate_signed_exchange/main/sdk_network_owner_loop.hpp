@@ -40,10 +40,16 @@ public:
     [[nodiscard]] bool owns_current(Root const& root) const noexcept {
         return task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root);
     }
+    // Co-owned lanes must check this before entering their own handler,
+    // not after a refused reentrant dispatch.
+    [[nodiscard]] bool dispatch_available(Root const& root) const noexcept {
+        return owns_current(root)&&loop_.dispatch_available();
+    }
     // Same task and root as the actual notification dispatcher. No
     // status read from a foreign task, no extra wake or notification take.
-    [[nodiscard]] bool take_local_read(Root const& root,std::uint64_t id) noexcept {
-        return owns_current(root)&&loop_.take_local_read(root,id);
+    template<class Consume>
+    [[nodiscard]] bool consume_local_read(Root const& root,std::uint64_t id,Consume&& consume) noexcept {
+        return owns_current(root)&&loop_.consume_local_read(root,id,static_cast<Consume&&>(consume));
     }
     // Only the bound serialized task may stage or post a read. Failed
     // notification delivery destroys the request; never retry implicitly.
@@ -65,7 +71,8 @@ public:
     }
     // Boot and qualification must not block waiting for a missing event.
     [[nodiscard]] NetworkOwnerEventResult try_advance() noexcept {
-        if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};
+        if(!task_||task_!=xTaskGetCurrentTaskHandle()||!loop_.dispatch_available())return {};
+        // In particular, a reentrant sink cannot consume a queued STOP.
         return loop_.dispatch_notifications(take(0));
     }
     // One bounded owner turn, with at most one notification wait.

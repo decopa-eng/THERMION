@@ -44,10 +44,29 @@ public:
         return thm::plan_web_preview({admitted?thm::WebAdmission::admitted:thm::WebAdmission::denied,
             method,thm::WebRoute::preview,encoding_present,encoding});
     }
-    // Consume the explicit one-use identity from the exact serialized owner.
-    // Call only in that requested quiet turn (after actual notification dispatch), and
-    // consume the immutable response before any subsequent owner event.
-    // Approval alone, a raw root or a foreign task cannot admit a read.
+private:
+    template<class Owner,class Method>
+    [[nodiscard]] SelectedStatusDelivery deliver_local_status(Owner& owner,bool local_approval,
+        std::uint64_t id,Method&& method,SelectedStatusSink sink) noexcept {
+        using D=SelectedStatusDelivery;
+        auto result=D::refused;
+        (void)owner.consume_local_read(*this,id,[&]() noexcept {
+            if(!local_approval)return;
+            const auto state=selected_status(*this);
+            if(!selected_status_report(state))return;
+            const SelectedStatusResponse response(state,method(),true);
+            // Sink failure is not retryable. Never report a contradictory
+            // root disposition as successful local publication.
+            result=sink(response)&&selected_status(*this)==state?D::delivered:D::sink_failed;
+        });
+        // Close only after leaving the non-reentrant owner consumer.
+        if(result==D::sink_failed)close();
+        return result;
+    }
+public:
+    // Exact owner identity plus explicit grant; construct and expose the
+    // representation only within its synchronous guarded sink invocation.
+    // The compact result exposes delivery disposition, not status content.
     template<class Owner> requires (
 #ifdef ESP_PLATFORM
         std::is_same_v<Owner,SdkNetworkOwnerLoop<SelectedRuntimeRoot>>
@@ -55,21 +74,20 @@ public:
         std::is_same_v<Owner,NetworkOwnerLoop<SelectedRuntimeRoot>>
 #endif
         )
-    [[nodiscard]] SelectedStatusResponse local_status_api(Owner& owner,bool local_approval,WebMethod method,std::uint64_t id=0) const noexcept {
-        const bool admitted=owner.take_local_read(*this,id)&&local_approval;
-        return SelectedStatusResponse{admitted?selected_status(*this):SelectedStatus::owner_invalid,
-                                      method,admitted};
+    [[nodiscard]] SelectedStatusDelivery local_status_api(Owner& owner,bool local_approval,
+        WebMethod method,std::uint64_t id,SelectedStatusSink sink) noexcept {
+        return deliver_local_status(owner,local_approval,id,[&]() noexcept{return method;},sink);
     }
-    // Complete local envelope only, not a listening route. Invalid and
-    // unsupported requests consume the single owner opportunity too.
-    template<class Owner> requires requires(SelectedRuntimeRoot const& self,Owner& owner) {
-        self.local_status_api(owner,true,WebMethod::get);
+    // Exact complete envelope only, not a listening route. Malformed and
+    // unsupported requests consume the same grant; no pre-admission parsing.
+    template<class Owner> requires requires(SelectedRuntimeRoot& self,Owner& owner) {
+        self.local_status_api(owner,true,WebMethod::get,1,SelectedStatusSink{});
     }
-    [[nodiscard]] SelectedStatusResponse local_status_request(Owner& owner,bool local_approval,
-        std::string_view wire,std::uint64_t id=0) const noexcept {
-        const bool admitted=owner.take_local_read(*this,id)&&local_approval;
-        if(!admitted)return SelectedStatusResponse{SelectedStatus::owner_invalid,WebMethod::invalid,false};
-        return SelectedStatusResponse{selected_status(*this),selected_status_request_method(wire),true};
+    [[nodiscard]] SelectedStatusDelivery local_status_request(Owner& owner,bool local_approval,
+        std::string_view wire,std::uint64_t id,SelectedStatusSink sink) noexcept {
+        return deliver_local_status(owner,local_approval,id,[&]() noexcept{
+            return selected_status_request_method(wire);
+        },sink);
     }
     // Reuse the qualified unavailable-provider implementations. This is
     // a negative admission check, not board detection or electrical proof.

@@ -241,6 +241,8 @@ def main():
     print(proc.stderr,end="",file=sys.stderr)
     if proc.returncode or "THERMION_SDK_SELECTED_BOOT PASS" not in proc.stdout:
         raise RuntimeError("selected runtime boot failed")
+    if "THERMION_SDK_SELECTED_STATUS_DELIVERY_WITNESS borrowed=1 exact_once=1 reentry_refused=1 stop_preserved=1 failed_sink_retired=1" not in proc.stdout.splitlines():
+        raise RuntimeError("selected synchronous borrowed status delivery missing")
     if "THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1" not in proc.stdout.splitlines():
         raise RuntimeError("selected exact status identity and notification priority evidence missing")
     if "THERMION_SDK_SELECTED_INPUT_LOSS PASS" not in proc.stdout:

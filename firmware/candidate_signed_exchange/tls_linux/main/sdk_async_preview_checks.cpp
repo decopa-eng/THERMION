@@ -1,3 +1,4 @@
+#include "../../selected_status_fixture.hpp"
 #include "sdk_async_preview_checks.hpp"
 #include "sdk_async_preview_owner.hpp"
 #include "sdk_async_preview_entry.hpp"
@@ -648,8 +649,9 @@ unsigned sdk_async_preview_entry_checks(bool approved){
     const auto refused=SdkAsyncPreviewTurnResult{};
     constexpr std::string_view get_wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
     constexpr std::string_view head_wire="HEAD /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
-    const auto refused_status=[](SelectedStatusResponse const& r) noexcept {
-        return r.status()==403&&!r.content_length()&&r.body().empty();
+    const auto refused_status=[](SelectedStatusObservation const& r) noexcept {
+        return r.delivery==SelectedStatusDelivery::refused&&r.calls==0&&
+            r.status()==403&&!r.content_length()&&r.body().empty();
     };
     const SdkAsyncPreviewTerminalDiagnostic sentinel{AsyncPreviewTicketDisposition::rejected,
         SdkAsyncWorkerDisposition::uncertain,42};
@@ -679,7 +681,7 @@ unsigned sdk_async_preview_entry_checks(bool approved){
                 thm_async_target_domain_turn([]() noexcept -> bool {std::abort();})==SdkAsyncPreviewTurnResult{}&&
                 !thm_async_target_domain_diagnostic(out)&&out==before&&
                 thm_async_target_domain_present()==SdkAsyncTerminalPresentation::unavailable&&
-                thm_selected_status_request_probe(f.root,f.loop,true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()==403;
+                capture_status_probe(f.root,f.loop,true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()==403;
             f.denied.store(denied,std::memory_order_relaxed);
             f.done.store(true,std::memory_order_release);
             vTaskDelete(nullptr);
@@ -716,7 +718,7 @@ unsigned sdk_async_preview_entry_checks(bool approved){
               thm_async_target_domain_present()==P::published,"denied startup owner-local truthful report");
         check(run_foreign()&&!thm_async_target_domain_arm(root,loop,true,now(),now()+3000000),
               "foreign and duplicate denied after refused startup");
-        check(refused_status(thm_selected_status_request_probe(root,loop,true,get_wire)),
+        check(refused_status(capture_status_probe(root,loop,true,get_wire)),
               "uncertain startup cleanup cannot admit local status");
         std::puts("THERMION_SDK_ASYNC_ENTRY_DENIED_WITNESS one_shot=1 uncertain=1 no_task=1 foreign_refused=1");
         return n;
@@ -739,8 +741,8 @@ unsigned sdk_async_preview_entry_checks(bool approved){
         if(result.turn!=T::priority&&result.turn!=T::idle)::thm::qualification::test_diagnostic::abort_at();
     }while(result.turn!=T::idle);
     check(reads>0&&result.cleanup==Handoff::not_applicable,"live gate and first bounded preview command");
-    check(refused_status(root.local_status_api(loop,true,WebMethod::get))&&
-          refused_status(thm_selected_status_request_probe(root,loop,true,get_wire)),
+    check(refused_status(capture_status_api(root,loop,true,WebMethod::get))&&
+          refused_status(capture_status_probe(root,loop,true,get_wire)),
           "active preview consumes the otherwise quiet read opportunity");
     check(signal_owner_stop(owner)&&signal_owner_display(owner)&&
           thm_async_target_domain_turn(nullptr)==refused,"null callback cannot consume queued STOP");
@@ -749,7 +751,7 @@ unsigned sdk_async_preview_entry_checks(bool approved){
           root.inhibited()&&root.owner_available(),"STOP priority propagates live worker disposition");
     check(thm_async_target_domain_diagnostic(diagnostic)&&diagnostic.ticket==AsyncPreviewTicketDisposition::pending&&
           diagnostic.worker==SdkAsyncWorkerDisposition::pending,"STOP preserves exact outstanding ticket");
-    check(refused_status(thm_selected_status_request_probe(root,loop,true,get_wire)),
+    check(refused_status(capture_status_probe(root,loop,true,get_wire)),
           "cleanup pending refuses local status without draining worker");
     const auto stopped_reads=reads;
     const auto limit=now()+3000000;
@@ -766,44 +768,62 @@ unsigned sdk_async_preview_entry_checks(bool approved){
     check(run_foreign()&&!thm_async_target_domain_arm(root,loop,true,now(),now()+3000000),
           "foreign and duplicate denied after release");
     SdkNetworkOwnerLoop wrong_loop(root,owner,20000,100000);
-    check(refused_status(thm_selected_status_request_probe(wrong_root,loop,true,get_wire))&&
-          refused_status(thm_selected_status_request_probe(root,wrong_loop,true,get_wire)),
+    check(refused_status(capture_status_probe(wrong_root,loop,true,get_wire))&&
+          refused_status(capture_status_probe(root,wrong_loop,true,get_wire)),
           "released domain still requires exact root and loop binding");
     std::uint64_t status_id{};
     {
         std::size_t length{};
         bool get_ok{};
         {
-            const auto get=thm_selected_status_request_probe(root,loop,true,get_wire,++status_id);
-            length=get.content_length();
-            get_ok=get.status()==200&&get.projection()==SelectedStatus::stale&&
-                !get.body().empty()&&get.body().size()==length;
+            struct Context {
+                SelectedRuntimeRoot& root;
+                SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop;
+                std::uint64_t id;
+                std::string_view wire;
+                std::size_t length{};
+                unsigned calls{};
+            } context{root,loop,++status_id,get_wire};
+            const SelectedStatusSink sink{&context,[](void* opaque,SelectedStatusResponse const& get) noexcept {
+                auto& c=*static_cast<Context*>(opaque);++c.calls;
+                c.length=get.content_length();
+                // A reentrant domain turn cannot consume priority events,
+                // call approval or run the retired lane handler.
+                return get.status()==200&&get.projection()==SelectedStatus::stale&&
+                    !get.body().empty()&&get.body().size()==c.length&&
+                    thm_async_target_domain_turn([]() noexcept -> bool {std::abort();})==SdkAsyncPreviewTurnResult{}&&
+                    thm_selected_status_request_probe(c.root,c.loop,true,c.wire,c.id,SelectedStatusSink{})==
+                        SelectedStatusDelivery::refused;
+            }};
+            get_ok=thm_selected_status_request_probe(root,loop,true,get_wire,status_id,sink)==SelectedStatusDelivery::delivered&&
+                context.calls==1;
+            length=context.length;
         }
-        const auto head=thm_selected_status_request_probe(root,loop,true,head_wire,++status_id);
+        const auto head=capture_status_probe(root,loop,true,head_wire,++status_id);
         check(get_ok&&head.status()==200&&head.projection()==SelectedStatus::stale&&
               head.content_length()==length&&head.body().empty(),
               "released preview exposes only fresh owner-local stale-witness projection");
     }
-    check(refused_status(thm_selected_status_request_probe(root,loop,false,get_wire,++status_id))&&
-          thm_selected_status_request_probe(root,loop,true,"GET /status",++status_id).status()==400&&
-          thm_selected_status_request_probe(root,loop,true,get_wire,++status_id).status()==200,
+    check(refused_status(capture_status_probe(root,loop,false,get_wire,++status_id))&&
+          capture_status_probe(root,loop,true,"GET /status",++status_id).status()==400&&
+          capture_status_probe(root,loop,true,get_wire,++status_id).status()==200,
           "denied and malformed requests cannot replace a new bounded read");
     // A pre-existing quiet read must not survive a later queued priority
     // STOP. Even after release, the status probe must dispatch that STOP
     // first, refuse this request, and require a new quiet owner turn.
     check(loop.try_advance().network.state==NetworkLoopState::waiting&&signal_owner_stop(owner)&&
-          refused_status(thm_selected_status_request_probe(root,loop,true,get_wire,++status_id))&&
+          refused_status(capture_status_probe(root,loop,true,get_wire,++status_id))&&
           root.inhibited()&&root.owner_available()&&
-          refused_status(root.local_status_api(loop,true,WebMethod::get))&&
+          refused_status(capture_status_api(root,loop,true,WebMethod::get))&&
           loop.try_advance().network.state==NetworkLoopState::serviced&&
-          thm_selected_status_request_probe(root,loop,true,get_wire,++status_id).projection()==SelectedStatus::stale,
+          capture_status_probe(root,loop,true,get_wire,++status_id).projection()==SelectedStatus::stale,
           "new STOP supersedes previously quiet request opportunity");
     check(signal_owner_input_loss(owner)&&
-          refused_status(thm_selected_status_request_probe(root,loop,true,get_wire,++status_id))&&
+          refused_status(capture_status_probe(root,loop,true,get_wire,++status_id))&&
           (result=thm_async_target_domain_turn(never)).turn==T::owner_terminal&&
           result.cleanup==Handoff::released&&!result.needs_cleanup_turn()&&!root.owner_available(),
           "terminal root remains distinct from web retirement");
-    check(signal_owner_display(owner)&&refused_status(thm_selected_status_request_probe(root,loop,true,get_wire,++status_id))&&
+    check(signal_owner_display(owner)&&refused_status(capture_status_probe(root,loop,true,get_wire,++status_id))&&
           thm_async_target_domain_turn(never)==result&&
           thm_async_target_domain_turn(nullptr)==refused&&reads==stopped_reads,
           "settled terminal entry nonblocking and no approval");

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-20-02",
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; existing THERMION contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 694,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "e32d7236832f595ac580f6b2c7f17ec7f6107328",
+  "input_content_tree": "befd9cfc2caec35f920b596f1eb93a0f0417e330",
+  "branch": "integration/rev694-selected-status-synchronous-delivery",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693-VERIFIED.json",
+  "previous_verified_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
+  "owner_instruction": "Complete at most four genuine verified revisions from Rev692 through Rev696, then stop; physical/field/USB Flasher excluded.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/network_owner_loop.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_entry.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp",
+    "firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp",
+    "firmware/candidate_signed_exchange/main/selected_runtime.hpp",
+    "firmware/candidate_signed_exchange/main/selected_status.hpp",
+    "firmware/candidate_signed_exchange/native_tests.cpp",
+    "firmware/candidate_signed_exchange/selected_status_fixture.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "change": "Replace by-value selected status authority with guarded exact same-turn delivery; consume the one-use grant, refuse reentrant notification take, retire on sink failure, preserve STOP and no external transport.",
+  "next_executable_action": "Rev694 / WF-12/WF-15 / INT-344-B: verify Replace by-value selected status authority with guarded exact same-turn delivery; consume the one-use grant, refuse reentrant notification take, retire on sink failure, preserve STOP and no external transport. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
+  "expected_isolated_units": 87,
+  "local_focused": {
+    "status": "Focused C++ owner guard and host template syntax passed; Python syntax, policy, diff checks passed; full exact CI required."
+  },
+  "prior_main_ci": {
+    "head": "e32d7236832f595ac580f6b2c7f17ec7f6107328",
+    "status": "See exact GitHub workflow records; source verification retained in previous receipt."
+  }
+}

@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Continue owner-authorized sequence: Rev694 / WF-12/WF-15 / INT-344-B: replace by-value status response with guarded same-owner-turn synchronous delivery; consume identity exactly once, reject reentry and retire on sink failure; no external transport, device or release claims.",
+    "priority": "Rev694 / WF-12/WF-15 / INT-344-B: verify Replace by-value selected status authority with guarded exact same-turn delivery; consume the one-use grant, refuse reentrant notification take, retire on sink failure, preserve STOP and no external transport. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 693,
+    "revision": 694,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Continue owner-authorized sequence: Rev694 / WF-12/WF-15 / INT-344-B: replace by-value status response with guarded same-owner-turn synchronous delivery; consume identity exactly once, reject reentry and retire on sink failure; no external transport, device or release claims.",
+    "next": "Rev694 / WF-12/WF-15 / INT-344-B: verify Replace by-value selected status authority with guarded exact same-turn delivery; consume the one-use grant, refuse reentrant notification take, retire on sink failure, preserve STOP and no external transport. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 693,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693.json",
+      "candidate_revision": 694,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-SYNCHRONOUS-DELIVERY-REV694.json",
       "latest_verified_revision": 693,
       "latest_verified_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Continue owner-authorized sequence: Rev694 / WF-12/WF-15 / INT-344-B: replace by-value status response with guarded same-owner-turn synchronous delivery; consume identity exactly once, reject reentry and retire on sink failure; no external transport, device or release claims.",
+      "next_executable_action": "Rev694 / WF-12/WF-15 / INT-344-B: verify Replace by-value selected status authority with guarded exact same-turn delivery; consume the one-use grant, refuse reentrant notification take, retire on sink failure, preserve STOP and no external transport. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5411,
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85485,7 +85485,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "05fe41823451b30042a9a6e2b7e335b373da3d42",
+      "candidate_input_commit": "e32d7236832f595ac580f6b2c7f17ec7f6107328",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 693,
@@ -104612,14 +104612,13 @@
         "next_single_revision": 693
       },
       "owner_resume_rev693_to_rev696": {
-        "status": "IN_PROGRESS",
         "input_revision": 692,
         "verification_target": 696,
         "completed": [
           693
         ],
         "count_failed_or_docs_only": false,
-        "next_single_revision": 694
+        "status": "IN_PROGRESS"
       },
       "selected_status_notification_identity": {
         "revision": 693,

@@ -55,10 +55,10 @@ inline constexpr std::size_t selected_status_request_limit=64;
     if(wire=="HEAD")return WebMethod::head;
     return WebMethod::unsupported;
 }
-// Synchronous local web/API qualification response, NOT a network route,
-// wire/parser, session, permission or durable snapshot. Only the root can
-// mint one; callers must consume it in the same serialized owner turn
-// and request a new response after any event. No user data, heap or I/O.
+// Non-copyable borrowed response of a synchronous local web/API sink.
+// NOT a network route, wire/parser, session, permission or durable snapshot.
+// Only the root can mint one and it never leaves the guarded owner call.
+// A trusted sink must not retain a pointer, view or invoke raw root APIs.
 // Even with an observed denial, transport/API admission remains unavailable.
 class SelectedRuntimeRoot;
 class SelectedStatusResponse final {
@@ -88,10 +88,10 @@ class SelectedStatusResponse final {
 #undef THM_SELECTED_STATUS_JSON_PREFIX
     }
 public:
-    // A refusal may be minted without any root observation or owner grant.
-    [[nodiscard]] static constexpr SelectedStatusResponse denied() noexcept {
-        return SelectedStatusResponse{SelectedStatus::owner_invalid,WebMethod::invalid,false};
-    }
+    SelectedStatusResponse(SelectedStatusResponse const&)=delete;
+    SelectedStatusResponse& operator=(SelectedStatusResponse const&)=delete;
+    SelectedStatusResponse(SelectedStatusResponse&&)=delete;
+    SelectedStatusResponse& operator=(SelectedStatusResponse&&)=delete;
     [[nodiscard]] constexpr unsigned status() const noexcept{return code_;}
     [[nodiscard]] constexpr SelectedStatus projection() const noexcept{return state_;}
     [[nodiscard]] constexpr std::string_view body() const noexcept{return body_?representation():std::string_view{};}
@@ -101,4 +101,15 @@ public:
     [[nodiscard]] constexpr std::string_view allow() const noexcept{return code_==405?"GET, HEAD":"";}
 };
 static_assert(sizeof(SelectedStatusResponse)<=8,"do not store/copy a second presentation buffer");
+// A delivery result is deliberately not a reusable status capability or
+// a physical/network acknowledgement. The callback gets borrowed bytes
+// only in its original synchronous owner turn. It is trusted and non-reentrant.
+enum class SelectedStatusDelivery : std::uint8_t { refused, delivered, sink_failed };
+struct SelectedStatusSink {
+    void* context{};
+    bool (*present)(void*,SelectedStatusResponse const&) noexcept{};
+    [[nodiscard]] bool operator()(SelectedStatusResponse const& response) const noexcept {
+        return present&&present(context,response);
+    }
+};
 }

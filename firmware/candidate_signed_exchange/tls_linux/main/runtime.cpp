@@ -1,3 +1,4 @@
+#include "../../selected_status_fixture.hpp"
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
@@ -346,8 +347,8 @@ extern "C" void app_main(){
         // The actual SDK profile must never bypass task identity through the
         // generic host loop. This constraint is checked at compile time.
         static_assert([]<class Owner>() constexpr {
-            return !requires(SelectedRuntimeRoot const& root,Owner& owner) {
-                root.local_status_api(owner,true,thm::WebMethod::get);
+            return !requires(SelectedRuntimeRoot& root,Owner& owner) {
+                root.local_status_api(owner,true,thm::WebMethod::get,1,SelectedStatusSink{});
             };
         }.template operator()<NetworkOwnerLoop<SelectedRuntimeRoot>>());
         SdkNetworkOwnerLoop wrong_task(selected,nullptr,1000,5000);
@@ -375,7 +376,7 @@ extern "C" void app_main(){
            denied.status()!=403||!denied.chunk(0,512).empty())
             fail("selected static web preview");
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
-        const auto emit_status=[](SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
+        const auto emit_status=[](SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
                                   SelectedStatus expected,char const* label) noexcept {
             std::uint64_t id{};
             const auto read=[&](bool approved,std::string_view wire) noexcept {
@@ -384,7 +385,7 @@ extern "C" void app_main(){
                 if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting||
                    event.network.wake||!selected_runtime_event_ok(event))
                     fail("selected status quiet owner turn");
-                return thm_selected_status_request_probe(root,owner,approved,wire,id);
+                return capture_status_probe(root,owner,approved,wire,id);
             };
             constexpr std::string_view get_wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
             constexpr std::string_view head_wire="HEAD /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
@@ -401,28 +402,40 @@ extern "C" void app_main(){
                 fail("selected unsupported status");
             const auto invalid=read(true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n");
             if(invalid.status()!=400||!invalid.body().empty()||
-               thm_selected_status_request_probe(root,owner,true,get_wire,id).status()!=403)
+               capture_status_probe(root,owner,true,get_wire,id).status()!=403)
                 fail("selected malformed status envelope");
             // Publish the GET body in the very turn which admitted it.
             // Retain only HEAD metadata for the comparison across turns.
-            const auto get=read(true,get_wire);
-            if(get.status()!=200||get.projection()!=expected||get.content_type()!="application/json"||
-               get.cache_control()!="no-store"||get.body().empty()||get.body().size()>512||
-               get.content_length()!=get.body().size()||head_length!=get.content_length())
-                fail("selected shared status API");
-            std::printf("THERMION_SDK_SELECTED_STATUS_JSON %s %.*s\n",label,
-                        static_cast<int>(get.body().size()),get.body().data());
-            if(thm_selected_status_request_probe(root,owner,true,get_wire,id).status()!=403)
+            if(!owner.request_local_read(root,++id)||
+               owner.try_advance().network.state!=NetworkLoopState::waiting)
+                fail("selected GET publication turn");
+            struct GetContext {
+                SelectedStatus expected;
+                std::size_t length;
+                char const* label;
+                unsigned calls{};
+            } context{expected,head_length,label};
+            const SelectedStatusSink sink{&context,[](void* opaque,SelectedStatusResponse const& get) noexcept {
+                auto& c=*static_cast<GetContext*>(opaque);++c.calls;
+                if(get.status()!=200||get.projection()!=c.expected||get.content_type()!="application/json"||
+                   get.cache_control()!="no-store"||get.body().empty()||get.body().size()>512||
+                   get.content_length()!=get.body().size()||c.length!=get.content_length())return false;
+                return std::printf("THERMION_SDK_SELECTED_STATUS_JSON %s %.*s\n",c.label,
+                    static_cast<int>(get.body().size()),get.body().data())>=0&&std::fflush(stdout)==0;
+            }};
+            if(thm_selected_status_request_probe(root,owner,true,get_wire,id,sink)!=SelectedStatusDelivery::delivered||
+               context.calls!=1)fail("selected shared status sink");
+            if(capture_status_probe(root,owner,true,get_wire,id).status()!=403)
                 fail("selected status repeated read");
         };
-        if(selected.local_status_api(wrong_task,true,thm::WebMethod::get).status()!=403)
+        if(capture_status_api(selected,wrong_task,true,thm::WebMethod::get).status()!=403)
             fail("selected status foreign task");
         emit_status(selected,loop,SelectedStatus::mock_denial_observed,"observed");
         static SelectedRuntimeRoot never_observed;
         if(never_observed.local_stop()!=thm::LocalStopStatus::delivered_mock)
             fail("selected unavailable status STOP");
         SdkNetworkOwnerLoop never_loop(never_observed,task,1000,5000);
-        if(never_observed.local_status_api(never_loop,true,thm::WebMethod::get).status()!=403||
+        if(capture_status_api(never_observed,never_loop,true,thm::WebMethod::get).status()!=403||
            never_loop.try_advance().network.state!=NetworkLoopState::serviced)
             fail("selected status uninitialized owner");
         emit_status(never_observed,never_loop,SelectedStatus::unavailable,"unavailable");
@@ -451,7 +464,7 @@ extern "C" void app_main(){
               !=SelectedOwnerDisposition::keep_running||evidence_root.thermal_denial_observed()||
            selected_web_preview_size(evidence_root)||selected_runtime_publish(evidence_root,selected_runtime_boot_report)||
            !signal_owner_display(task))fail("selected evidence invalidation");
-        if(evidence_root.local_status_api(evidence_loop,true,thm::WebMethod::get).status()!=403)
+        if(capture_status_api(evidence_root,evidence_loop,true,thm::WebMethod::get).status()!=403)
             fail("selected status STOP invalidation");
         if(selected_runtime_publish(evidence_root,selected_runtime_unavailable_report))
             fail("selected stale cannot report never-observed evidence");
@@ -469,7 +482,7 @@ extern "C" void app_main(){
         if(evidence_loop.try_advance().network.state!=NetworkLoopState::waiting)
             fail("selected status closing quiet turn");
         evidence_root.close();
-        const auto closed_status=evidence_root.local_status_api(evidence_loop,true,thm::WebMethod::get);
+        const auto closed_status=capture_status_api(evidence_root,evidence_loop,true,thm::WebMethod::get);
         if(closed_status.status()!=403||!closed_status.body().empty()||closed_status.content_length()||
            selected_runtime_publish(evidence_root,selected_runtime_stale_report))
             fail("retired status publication");
@@ -483,12 +496,12 @@ extern "C" void app_main(){
                 fail("selected status identity setup");
             constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
             const auto denied=[&](std::uint64_t id){
-                return thm_selected_status_request_probe(read_root,read_loop,true,wire,id).status()==403;
+                return capture_status_probe(read_root,read_loop,true,wire,id).status()==403;
             };
             if(!post(owner_status_read_bit)||read_loop.try_advance().network.state!=NetworkLoopState::waiting||
                !denied(1)||!read_loop.request_local_read(read_root,1)||
                read_loop.advance().network.state!=NetworkLoopState::waiting||
-               thm_selected_status_request_probe(read_root,read_loop,true,wire,1).status()!=200||!denied(1))
+               capture_status_probe(read_root,read_loop,true,wire,1).status()!=200||!denied(1))
                 fail("selected actual status notification one-use");
             if(!read_loop.request_local_read(read_root,2)||!read_loop.request_local_read(read_root,3)||
                read_loop.try_advance().network.state!=NetworkLoopState::waiting||!denied(2)||!denied(3)||
@@ -506,9 +519,51 @@ extern "C" void app_main(){
             if(invalid_read.try_advance().network.state!=NetworkLoopState::serviced||
                !invalid_read.request_local_read(invalid_read_root,1)||!post(16U|owner_status_read_bit)||
                invalid_read.try_advance().network.state!=NetworkLoopState::notification_invalid||
-               thm_selected_status_request_probe(invalid_read_root,invalid_read,true,wire,1).status()!=403)
+               capture_status_probe(invalid_read_root,invalid_read,true,wire,1).status()!=403)
                 fail("selected status invalid notification precedence");
         }
+        // Real SDK notification slot: reentry must not take a STOP
+        // queued while the trusted synchronous sink was executing.
+        {
+            static SelectedRuntimeRoot sink_root;
+            SdkNetworkOwnerLoop sink_loop(sink_root,task,1000,5000);
+            if(sink_root.local_stop()!=thm::LocalStopStatus::delivered_mock||
+               sink_loop.try_advance().network.state!=NetworkLoopState::serviced||
+               !sink_loop.request_local_read(sink_root,1)||
+               sink_loop.try_advance().network.state!=NetworkLoopState::waiting)
+                fail("selected status sink setup");
+            struct SinkContext {
+                SelectedRuntimeRoot& root;
+                SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner;
+                TaskHandle_t task;
+                unsigned calls{};
+            } context{sink_root,sink_loop,task};
+            const SelectedStatusSink sink{&context,[](void* opaque,SelectedStatusResponse const& response) noexcept {
+                auto& c=*static_cast<SinkContext*>(opaque);++c.calls;
+                return response.status()==200&&!response.body().empty()&&signal_owner_stop(c.task)&&
+                    c.owner.try_advance().network.state==NetworkLoopState::invalid&&
+                    c.owner.advance().network.state==NetworkLoopState::invalid&&
+                    !c.owner.request_local_read(c.root,2)&&
+                    capture_status_api(c.root,c.owner,true,thm::WebMethod::get,1).calls==0;
+            }};
+            constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+            if(thm_selected_status_request_probe(sink_root,sink_loop,true,wire,1,sink)!=SelectedStatusDelivery::delivered||
+               context.calls!=1||!sink_loop.try_advance().stop||
+               sink_loop.try_advance().network.state!=NetworkLoopState::serviced||
+               thm_selected_status_request_probe(sink_root,sink_loop,true,wire,1,sink)!=SelectedStatusDelivery::refused||
+               context.calls!=1||!sink_loop.request_local_read(sink_root,2)||
+               sink_loop.try_advance().network.state!=NetworkLoopState::waiting)
+                fail("selected status nonreentrant sink");
+            const SelectedStatusSink failure{&context,[](void* opaque,SelectedStatusResponse const&) noexcept {
+                ++static_cast<SinkContext*>(opaque)->calls;return false;
+            }};
+            if(thm_selected_status_request_probe(sink_root,sink_loop,true,wire,2,failure)!=SelectedStatusDelivery::sink_failed||
+               sink_root.owner_available()||!sink_root.inhibited()||context.calls!=2||
+               thm_selected_status_request_probe(sink_root,sink_loop,true,wire,2,sink)!=SelectedStatusDelivery::refused||
+               context.calls!=2)
+                fail("selected status sink failure retirement");
+        }
+        std::puts("THERMION_SDK_SELECTED_STATUS_DELIVERY_WITNESS borrowed=1 exact_once=1 reentry_refused=1 stop_preserved=1 failed_sink_retired=1");
         std::puts("THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1");
         std::puts("THERMION_SDK_SELECTED_STATUS_RETAINED_ENTRY PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_REQUEST_ENVELOPE PASS");

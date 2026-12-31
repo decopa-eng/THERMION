@@ -62,13 +62,20 @@ public:
         if(!id||id<=last_read_id_||failed_||input_lost_||notification_invalid_)return false;
         last_read_id_=id;pending_read_id_=id;return true;
     }
-    [[nodiscard]] bool take_local_read(Root const& root,std::uint64_t id) noexcept {
+    // The trusted synchronous consumer runs under the same non-reentrant
+    // owner guard as dispatch. Burn before invoking it; even a failed sink
+    // cannot retry or expose a grant on a later turn.
+    template<class Consume>
+    [[nodiscard]] bool consume_local_read(Root const& root,std::uint64_t id,Consume&& consume) noexcept {
         if(!owns(root)||busy_)return false;
         const bool ready=id&&id==granted_read_id_&&initialized_&&!failed_&&!input_lost_&&
             !notification_invalid_&&!display_pending_&&!wake_;
         discard_local_read();
-        return ready;
+        if(!ready)return false;
+        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
+        consume();return true;
     }
+    [[nodiscard]] bool dispatch_available() const noexcept{return !busy_;}
     void discard_local_read() noexcept {pending_read_id_=0;granted_read_id_=0;}
     [[nodiscard]] bool local_read_granted() const noexcept{return granted_read_id_!=0;}
     NetworkOwnerLoop(NetworkOwnerLoop const&)=delete;

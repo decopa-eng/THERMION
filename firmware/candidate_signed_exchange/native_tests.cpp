@@ -1,3 +1,4 @@
+#include "selected_status_fixture.hpp"
 #include "fixture_abort.hpp"
 #include "signed_http_exchange.hpp"
 #include "owned_loopback_exchange.hpp"
@@ -6653,7 +6654,7 @@ void application_wifi_setup_tests(){
             if(!fault){
                 check(selected.thermal_denial_observed(),
                       "selected boot executes actual unconfigured thermal denial chain");
-                check(selected.local_status_api(loop,true,thm::WebMethod::get).status()==403,
+                check(capture_status_api(selected,loop,true,thm::WebMethod::get).status()==403,
                       "display event grants no status read");
                 std::uint64_t read_id{};
                 const auto stage_read=[&]() noexcept {
@@ -6663,44 +6664,44 @@ void application_wifi_setup_tests(){
                     return staged&&read_event.network.state==NetworkLoopState::waiting;
                 };
                 const auto read_status=[&](bool approved,thm::WebMethod method) noexcept {
-                    if(!stage_read())return SelectedStatusResponse::denied();
-                    return selected.local_status_api(loop,approved,method,read_id);
+                    if(!stage_read())return SelectedStatusObservation{};
+                    return capture_status_api(selected,loop,approved,method,read_id);
                 };
                 (void)loop.dispatch_notifications(0);
-                check(selected.local_status_api(loop,true,thm::WebMethod::get,1).status()==403,
+                check(capture_status_api(selected,loop,true,thm::WebMethod::get,1).status()==403,
                       "ordinary quiet owner turn grants no implicit identity");
                 (void)loop.dispatch_notifications(owner_status_read_bit);
-                check(selected.local_status_api(loop,true,thm::WebMethod::get,1).status()==403,
+                check(capture_status_api(selected,loop,true,thm::WebMethod::get,1).status()==403,
                       "naked status notification cannot grant a read");
                 check(loop.stage_local_read(selected,++read_id)&&loop.stage_local_read(selected,++read_id),
                       "new explicit identity supersedes pending request");
                 (void)loop.dispatch_notifications(owner_status_read_bit);
-                check(selected.local_status_api(loop,true,thm::WebMethod::get,read_id-1).status()==403&&
-                      selected.local_status_api(loop,true,thm::WebMethod::get,read_id).status()==403,
+                check(capture_status_api(selected,loop,true,thm::WebMethod::get,read_id-1).status()==403&&
+                      capture_status_api(selected,loop,true,thm::WebMethod::get,read_id).status()==403,
                       "mismatched identity destroys superseding grant");
                 check(loop.stage_local_read(selected,++read_id)&&!loop.stage_local_read(selected,read_id),
                       "replayed identity cancels pending work");
                 (void)loop.dispatch_notifications(owner_status_read_bit);
-                check(selected.local_status_api(loop,true,thm::WebMethod::get,read_id).status()==403,
+                check(capture_status_api(selected,loop,true,thm::WebMethod::get,read_id).status()==403,
                       "cancelled replay cannot be dispatched");
                 check(loop.stage_local_read(selected,++read_id),"stage before coalesced work");
                 (void)loop.dispatch_notifications(owner_status_read_bit|owner_work_bit);
                 (void)loop.dispatch_notifications(owner_status_read_bit);
-                check(selected.local_status_api(loop,true,thm::WebMethod::get,read_id).status()==403,
+                check(capture_status_api(selected,loop,true,thm::WebMethod::get,read_id).status()==403,
                       "coalesced work destroys pending status");
                 const auto status_get=read_status(true,thm::WebMethod::get);
-                check(selected.local_status_api(loop,true,thm::WebMethod::get,read_id).status()==403,
+                check(capture_status_api(selected,loop,true,thm::WebMethod::get,read_id).status()==403,
                       "quiet owner status read is one-use");
                 SelectedRuntimeRoot foreign_root;
                 NetworkOwnerLoop foreign_loop(foreign_root,1000,5000);
-                check(stage_read()&&foreign_root.local_status_api(loop,true,thm::WebMethod::get,read_id).status()==403&&
-                      selected.local_status_api(foreign_loop,true,thm::WebMethod::get,read_id).status()==403&&
-                      selected.local_status_api(loop,true,thm::WebMethod::head,read_id).status()==200,
+                check(stage_read()&&capture_status_api(foreign_root,loop,true,thm::WebMethod::get,read_id).status()==403&&
+                      capture_status_api(selected,foreign_loop,true,thm::WebMethod::get,read_id).status()==403&&
+                      capture_status_api(selected,loop,true,thm::WebMethod::head,read_id).status()==200,
                       "foreign owner/root cannot read or consume matching opportunity");
                 const auto status_head=read_status(true,thm::WebMethod::head);
                 const auto read_request=[&](bool approved,std::string_view wire) noexcept {
-                    if(!stage_read())return SelectedStatusResponse::denied();
-                    return selected.local_status_request(loop,approved,wire,read_id);
+                    if(!stage_read())return SelectedStatusObservation{};
+                    return capture_status_request(selected,loop,approved,wire,read_id);
                 };
                 constexpr std::string_view get_wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
                 constexpr std::string_view head_wire="HEAD /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
@@ -6728,7 +6729,7 @@ void application_wifi_setup_tests(){
                 for(const auto wire:malformed){
                     const auto bad=read_request(true,wire);
                     check(bad.status()==400&&!bad.content_length()&&bad.body().empty()&&
-                          selected.local_status_request(loop,true,get_wire,read_id).status()==403,
+                          capture_status_request(selected,loop,true,get_wire,read_id).status()==403,
                           "malformed complete status envelope refuses and consumes opportunity");
                 }
                 std::array<char,selected_status_request_limit+1> oversized{};
@@ -6817,9 +6818,9 @@ void application_wifi_setup_tests(){
                       "local STOP never emits a presentation");
                 check(!selected.thermal_denial_observed(),
                       "local STOP clears prior thermal evaluation");
-                check(selected.local_status_api(loop,true,thm::WebMethod::get).status()==403,
+                check(capture_status_api(selected,loop,true,thm::WebMethod::get).status()==403,
                       "STOP invalidates the earlier quiet read opportunity");
-                check(selected.local_status_request(loop,true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()==403,
+                check(capture_status_request(selected,loop,true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()==403,
                       "STOP invalidates a bounded request before parsing");
                 check(!selected_web_preview_size(selected)&&
                       selected.local_web_preview(true,thm::WebMethod::head,false,{}).status()==403&&
@@ -6853,7 +6854,7 @@ void application_wifi_setup_tests(){
                 const auto retired=selected.local_web_preview(true,thm::WebMethod::get,false,{});
                 check(retired.status()==403&&!retired.content_length()&&retired.chunk(0,512).empty()&&
                       !selected_web_preview_size(selected),"retired owner refuses new local preview");
-                const auto closed_status=selected.local_status_api(loop,true,thm::WebMethod::get);
+                const auto closed_status=capture_status_api(selected,loop,true,thm::WebMethod::get);
                 check(closed_status.status()==403&&closed_status.body().empty()&&
                       !closed_status.content_length()&&
                       !selected_runtime_publish(selected,selected_runtime_stale_report),
@@ -7001,13 +7002,13 @@ void application_wifi_setup_tests(){
               provider_root.inhibited()&&provider_root.providers_unavailable(),
               "logical STOP does not create any provider capability");
         NetworkOwnerLoop provider_loop(provider_root,1000,5000);
-        check(provider_root.local_status_api(provider_loop,true,thm::WebMethod::get).status()==403,
+        check(capture_status_api(provider_root,provider_loop,true,thm::WebMethod::get).status()==403,
               "uninitialized owner cannot admit a status read");
         check(provider_loop.dispatch().state==NetworkLoopState::serviced,
               "live selected owner produces initial turn");
         const bool provider_status_staged=provider_loop.stage_local_read(provider_root,1);
         (void)provider_loop.dispatch_notifications(owner_status_read_bit);
-        const auto never_observed=provider_root.local_status_api(provider_loop,true,thm::WebMethod::get,1);
+        const auto never_observed=capture_status_api(provider_root,provider_loop,true,thm::WebMethod::get,1);
         check(provider_status_staged&&never_observed.status()==200&&never_observed.projection()==SelectedStatus::unavailable&&
               never_observed.body().find("\"thermal\":\"unavailable\"")!=std::string_view::npos&&
               never_observed.body().find("\"preview\":\"unavailable\"")!=std::string_view::npos&&
@@ -7023,7 +7024,7 @@ void application_wifi_setup_tests(){
               "unevaluated selected owner publishes unavailable evidence, never a preview grant");
         (void)provider_loop.dispatch_notifications(0);
         provider_root.close();
-        check(provider_root.local_status_api(provider_loop,true,thm::WebMethod::get).status()==403,
+        check(capture_status_api(provider_root,provider_loop,true,thm::WebMethod::get).status()==403,
               "retirement vetoes even an unconsumed quiet read");
         check(provider_root.providers_unavailable()&&provider_root.inhibited()&&!provider_root.owner_available(),
               "retirement never grants provider capability or live owner");
@@ -7033,6 +7034,50 @@ void application_wifi_setup_tests(){
             [&]() noexcept {++turns;return stale;},sink);
         check(boot==SelectedBootStatus::stop_not_observed&&!posts&&!turns&&reports==1,
               "closed selected owner cannot restart or post startup work");
+    }
+    {
+        // Exact synchronous borrowed delivery; no response can escape
+        // the production API by value and the owner refuses callback reentry.
+        static_assert(!std::is_copy_constructible_v<SelectedStatusResponse>);
+        static_assert(!std::is_move_constructible_v<SelectedStatusResponse>);
+        SelectedRuntimeRoot root;
+        NetworkOwnerLoop loop(root,1000,5000);
+        (void)loop.local_stop();(void)loop.dispatch();
+        struct SinkContext {
+            SelectedRuntimeRoot& root;
+            NetworkOwnerLoop<SelectedRuntimeRoot>& loop;
+            unsigned calls{};
+            bool reentry_refused{};
+        } context{root,loop};
+        const SelectedStatusSink sink{&context,[](void* p,SelectedStatusResponse const& response) noexcept {
+            auto& c=*static_cast<SinkContext*>(p);++c.calls;
+            c.reentry_refused=c.loop.dispatch_notifications(0).network.state==NetworkLoopState::invalid&&
+                c.loop.local_stop()==thm::LocalStopStatus::unavailable&&
+                !c.loop.stage_local_read(c.root,2)&&
+                capture_status_api(c.root,c.loop,true,thm::WebMethod::get,1).calls==0;
+            return response.status()==200&&!response.body().empty();
+        }};
+        check(loop.stage_local_read(root,1),"stage exact local sink");
+        (void)loop.dispatch_notifications(owner_status_read_bit);
+        check(root.local_status_api(loop,true,thm::WebMethod::get,1,sink)==SelectedStatusDelivery::delivered&&
+              context.calls==1&&context.reentry_refused&&root.owner_available(),
+              "same-turn sink under owner reentry guard");
+        check(root.local_status_api(loop,true,thm::WebMethod::get,1,sink)==SelectedStatusDelivery::refused&&
+              context.calls==1,"delivery receipt cannot replay sink");
+        check(loop.stage_local_read(root,2),"stage rejected approval");
+        (void)loop.dispatch_notifications(owner_status_read_bit);
+        check(root.local_status_api(loop,false,thm::WebMethod::get,2,sink)==SelectedStatusDelivery::refused&&
+              context.calls==1,"denied approval never calls sink");
+        check(loop.stage_local_read(root,3),"stage failing sink");
+        (void)loop.dispatch_notifications(owner_status_read_bit);
+        const SelectedStatusSink failure{&context,[](void* p,SelectedStatusResponse const&) noexcept {
+            ++static_cast<SinkContext*>(p)->calls;return false;
+        }};
+        check(root.local_status_api(loop,true,thm::WebMethod::get,3,failure)==SelectedStatusDelivery::sink_failed&&
+              context.calls==2&&!root.owner_available()&&root.inhibited(),
+              "failed borrowed sink retires root without retry");
+        check(root.local_status_api(loop,true,thm::WebMethod::get,3,sink)==SelectedStatusDelivery::refused&&
+              context.calls==2,"retired sink cannot publish stale response");
     }
     {
         // Pending status work must be destroyed at every priority and
@@ -7045,7 +7090,7 @@ void application_wifi_setup_tests(){
             const auto priority=loop.dispatch_notifications(bit|owner_status_read_bit);
             (void)loop.dispatch_notifications(0);
             (void)loop.dispatch_notifications(owner_status_read_bit);
-            check(root.local_status_api(loop,true,thm::WebMethod::get,1).status()==403&&
+            check(capture_status_api(root,loop,true,thm::WebMethod::get,1).status()==403&&
                   !loop.stage_local_read(root,1),
                   "priority/terminal notification destroys pending status and rejects replay");
             if(bit==owner_stop_bit)check(priority.stop.has_value(),"STOP outranks status");

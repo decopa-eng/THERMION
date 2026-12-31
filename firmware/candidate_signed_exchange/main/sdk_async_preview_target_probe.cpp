@@ -62,17 +62,17 @@ extern "C" [[gnu::used,gnu::noipa]] SdkAsyncPreviewTurnResult thm_async_target_t
     return bridge.turn(approval,TargetPublisher{root});
 }
 #endif
-extern "C" [[gnu::used,gnu::noinline]] SelectedStatusResponse thm_selected_status_request_probe(
-    SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
-    bool local,std::string_view complete_request,std::uint64_t id) noexcept {
+extern "C" [[gnu::used,gnu::noinline]] SelectedStatusDelivery thm_selected_status_request_probe(
+    SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
+    bool local,std::string_view complete_request,std::uint64_t id,SelectedStatusSink sink) noexcept {
     const auto owner=target_domain_owner.load(std::memory_order_acquire);
-    if(!owner)return root.local_status_request(loop,local,complete_request,id);
+    if(!owner)return root.local_status_request(loop,local,complete_request,id,sink);
     // Once the isolated domain has claimed its owner, even a separate
     // local root/loop cannot bypass its cleanup or terminal disposition.
-    if(owner!=xTaskGetCurrentTaskHandle())return SelectedStatusResponse::denied();
+    if(owner!=xTaskGetCurrentTaskHandle())return SelectedStatusDelivery::refused;
     auto& slot=target_domain_slot();
-    if(!slot)return SelectedStatusResponse::denied();
-    return slot->status_request(root,loop,local,complete_request,id,TargetPublisher{root});
+    if(!slot)return SelectedStatusDelivery::refused;
+    return slot->status_request(root,loop,local,complete_request,id,sink,TargetPublisher{root});
 }
 extern "C" [[gnu::used,gnu::noinline]] bool thm_async_target_domain_arm(
     SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,

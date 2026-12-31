@@ -10,9 +10,9 @@ namespace thm::qualification {
 // Standalone owner-local quiet turns are usable only before domain claim;
 // a claimed domain enforces exact ownership, released cleanup and a fresh
 // priority dispatch. No new task, listener, network buffer, or authority.
-extern "C" [[nodiscard]] SelectedStatusResponse thm_selected_status_request_probe(
-    SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
-    bool local,std::string_view complete_request,std::uint64_t id=0) noexcept;
+extern "C" [[nodiscard]] SelectedStatusDelivery thm_selected_status_request_probe(
+    SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
+    bool local,std::string_view complete_request,std::uint64_t id,SelectedStatusSink sink) noexcept;
 extern "C" [[nodiscard]] bool thm_async_target_domain_arm(
     SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
     bool local,std::uint64_t start,std::uint64_t cutoff) noexcept;
