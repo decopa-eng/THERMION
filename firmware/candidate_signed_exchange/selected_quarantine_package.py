@@ -228,7 +228,7 @@ def validate_build_manifest(m,inv,app):
         return isinstance(value,dict) and integer(value.get("bytes")) and digest(value.get("sha256"))
     def relative(name):
         return isinstance(name,str) and "\\" not in name and all(x not in ("",".","..") for x in name.split("/"))
-    if type(m.get("schema_version")) is not int or m["schema_version"]!=4 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
+    if type(m.get("schema_version")) is not int or m["schema_version"]!=5 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
         raise ValueError("selected manifest profile")
     # These are the reviewed workflow pins, not a device compatibility claim.
     if m.get("sdk")!={"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
@@ -506,7 +506,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "source_commit":commit,"archive_bytes":len(raw),"archive_sha256":sha(raw),
             "member_sha256":{name:sha(entries[name]) for name in NAMES},
             "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
-            "actual_app_integrity_recomputed":True,"generated_slot_metadata_checked":True,
+            "actual_app_integrity_recomputed":True,"app_virtual_segment_layout_recomputed":True,"generated_slot_metadata_checked":True,
             "generated_partition_table_recomputed":True,"app_flash_declarations_recomputed":True,
             "build_manifest_inventory_binding_checked":True,"allocated_span_union_recomputed":True,
             "linker_gap_disposition_recomputed":True,

@@ -71,7 +71,7 @@ class PackageTests(unittest.TestCase):
                       "linked_code_attribution_complete":False,"source_license_observations":{},"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
-                "schema_version":4,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
+                "schema_version":5,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
                 "sdk":{"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
                        "container":"espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
                        "compiler_version":"15.2.0","target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
@@ -523,6 +523,52 @@ class PackageTests(unittest.TestCase):
     def test_refuse_legacy_manifest_without_flash_declarations(self):
         self.m["schema_version"]=3
         self.m.pop("generated_flash_parameters")
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def reseal_app_header_field(self, offset, value):
+        prefix=bytearray(self.real_app[:-32])
+        struct.pack_into("<I",prefix,offset,value)
+        self.rebind_app_bytes(bytes(prefix)+hashlib.sha256(prefix).digest())
+
+    def test_actual_app_virtual_segment_layout(self):
+        result=self.create()
+        layout=self.m["image_identity"]["app_segment_layout"]
+        self.assertTrue(result["app_virtual_segment_layout_recomputed"])
+        self.assertIn(layout["entry_region"],("IRAM","IROM"))
+        self.assertEqual(len(layout["segments"]),self.real_app[1])
+        self.assertFalse(layout["physical_alias_overlap_checked"])
+
+    def test_rehashed_entrypoint_in_drom_data(self):
+        self.reseal_app_header_field(4,self.m["image_identity"]["app_segment_layout"]["segments"][0]["load_address"])
+        with self.assertRaisesRegex(ValueError,"entrypoint outside loaded code"):self.create()
+
+    def test_rehashed_segment_outside_virtual_range(self):
+        seg=next(s for s in self.m["image_identity"]["app_segment_layout"]["segments"][1:] if s["bytes"]>0)
+        self.reseal_app_header_field(seg["header_offset"],0x80000000)
+        with self.assertRaisesRegex(ValueError,"segment virtual range"):self.create()
+
+    def test_rehashed_overlapping_virtual_segment(self):
+        layout=self.m["image_identity"]["app_segment_layout"]["segments"]
+        first=layout[0]
+        seg=next(s for s in layout[1:] if 0<s["bytes"]<=first["bytes"])
+        self.reseal_app_header_field(seg["header_offset"],first["load_address"])
+        with self.assertRaisesRegex(ValueError,"overlapping virtual segments"):self.create()
+
+    def test_rehashed_nonzero_padding_segment(self):
+        seg=next(s for s in self.m["image_identity"]["app_segment_layout"]["segments"][1:]
+                 if s["region"]!="PADDING" and any(self.real_app[s["payload_offset"]:s["payload_offset"]+s["bytes"]]))
+        self.reseal_app_header_field(seg["header_offset"],0)
+        with self.assertRaisesRegex(ValueError,"nonzero padding segment"):self.create()
+
+    def test_rebound_false_segment_digest(self):
+        self.m["image_identity"]["app_segment_layout"]["segments"][0]["payload_sha256"]="0"*64
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"recomputed image identity mismatch"):self.create()
+
+    def test_refuse_legacy_manifest_without_segment_layout(self):
+        self.m["schema_version"]=4
+        self.m["image_identity"].pop("app_segment_layout")
         self.write_inputs()
         with self.assertRaises(ValueError):self.create()
 

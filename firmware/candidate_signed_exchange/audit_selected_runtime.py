@@ -292,7 +292,7 @@ inventory_evidence={**artifact(inventory_path),
     "linked_code_attribution_complete":False,"artifact_uploaded":False}
 print("THERMION_SELECTED_DEPENDENCY_INVENTORY "+json.dumps(inventory_evidence,sort_keys=True))
 manifest={
-    "schema_version":4,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+    "schema_version":5,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
     "dependency_inventory":inventory_evidence,
     "source_commit":source_commit,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
     "sdk":{"commit":sdk_commit,"container":sdk_image,"compiler_version":compiler_version,
@@ -366,7 +366,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "elf_bytes":elf.stat().st_size,"elf_sha256":digest(elf),
     "image_bytes":binary.stat().st_size,"image_sha256":digest(binary),
     "generated_partition_fit":fit,"generated_flash_parameters":flash_parameters,
-    "image_identity":image_identity,"image_identity_refusals":image_refusals,
+    "image_identity":image_identity,"app_segment_layout":image_identity["app_segment_layout"],"image_identity_refusals":image_refusals,
     "quarantine_manifest":manifest_evidence["file"],
     "dependency_inventory":inventory_evidence,
     "quarantine_package":package_evidence,

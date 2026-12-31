@@ -7,6 +7,67 @@ from esptool.util import FatalError
 from esptool import __version__ as esptool_version
 from esptool.bin_image import LoadFirmwareImage
 
+# Selected ESP32-C3 app virtual address classes. Deliberately no mapping
+# of RAM aliases to physical SRAM, no device geometry or execute proof.
+# The mapped-flash windows are the same C3 range used for the DROM asset;
+# linked RTC data is permitted in its own small virtual window.
+_C3_LOAD_WINDOWS = (
+    ("DROM", 0x3c000000, 0x3c800000),
+    ("DRAM", 0x3fc80000, 0x3fce0000),
+    ("IRAM", 0x4037c000, 0x403e0000),
+    ("IROM", 0x42000000, 0x42800000),
+    ("RTC", 0x50000000, 0x50002000),
+)
+
+
+def audit_segment_layout(app, image):
+    """Observe actual SDK-parsed segments and reject unsafe/ambiguous metadata.
+
+    Cross-check the parsed record bytes in their actual image offsets, classify
+    only virtual intervals, and require the entrypoint in a loaded code-class
+    interval. This is not proof of executable instructions, boot, physical RAM
+    alias separation or device compatibility.
+    """
+    segments = image.segments
+    if not 1 <= len(segments) <= 16 or app[1] != len(segments):
+        raise ValueError("selected app segment inventory")
+    pos, intervals, rows = 24, [], []
+    for index, segment in enumerate(segments):
+        addr, size = segment.addr, len(segment.data)
+        if (segment.file_offs != pos or pos + 8 + size > image.data_length - 1
+                or struct.unpack_from("<II", app, pos) != (addr, size)
+                or app[pos+8:pos+8+size] != segment.data):
+            raise ValueError("selected app segment file bounds")
+        stop = addr + size
+        if addr == 0:
+            if any(segment.data):
+                raise ValueError("selected app nonzero padding segment")
+            region = "PADDING"
+        else:
+            region = next((name for name, low, high in _C3_LOAD_WINDOWS
+                           if low <= addr < stop <= high), None)
+            if region is None:
+                raise ValueError("selected app segment virtual range")
+            if any(addr < end and start < stop for start, end, _ in intervals):
+                raise ValueError("selected app overlapping virtual segments")
+            intervals.append((addr, stop, region))
+        rows.append({"index": index, "header_offset": pos, "payload_offset": pos+8,
+                     "load_address": addr, "bytes": size, "region": region,
+                     "payload_sha256": hashlib.sha256(segment.data).hexdigest()})
+        pos += 8 + size
+    if ((pos + 16) // 16) * 16 != image.data_length or any(app[pos:image.data_length-1]):
+        raise ValueError("selected app noncanonical checksum padding")
+    entry = image.entrypoint
+    entry_regions = [region for start, stop, region in intervals if start <= entry < stop]
+    if entry % 2 or len(entry_regions) != 1 or entry_regions[0] not in ("IRAM", "IROM"):
+        raise ValueError("selected app entrypoint outside loaded code")
+    return {"scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
+            "segments": rows, "entrypoint": entry, "entry_region": entry_regions[0],
+            "virtual_overlap_checked": True, "physical_alias_overlap_checked": False,
+            "executable_instructions_verified": False, "device_compatibility_verified": False,
+            "runtime_executed": False, "write_authorized": False}
+
+
 def audit_image_identity(data, elf_sha256):
     # Use the SDK-installed image parser, not a second firmware parser or
     # a successful image-info exit code (invalid checksums can be printed).
@@ -40,8 +101,10 @@ def audit_image_identity(data, elf_sha256):
         raise ValueError("selected application descriptor project name")
     if desc[144:176].hex() != elf_sha256:
         raise ValueError("selected image ELF identity")
+    layout = audit_segment_layout(data, image)
     return {
         "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
+        "app_segment_layout": layout,
         "esptool_version": esptool_version, "chip_id": image.chip_id,
         "segment_count": len(image.segments), "entrypoint": image.entrypoint,
         "checksum": image.checksum, "checksum_matches": True,
