@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10 / WF-12 / WF-15 / INT-344-B: verify exact Rev655 native, actual SDK Linux terminal progression and retained C3 link; stop at owner third verified revision only after evidence.",
+    "priority": "OWNER CHECKPOINT AFTER REV655: three verified firmware revisions 653–655 completed; stop until explicit continuation. Next single Rev656 / WF-12 / WF-13 / WF-15 / INT-344-B: validate and implement bounded disposition handoff from retired isolated preview to its local operator-facing qualification lifecycle, distinguishing an unresolved terminal ticket from a completed cleanup without repolling or granting reuse; preserve selected/external/physical/product/release gates. Then reassess remaining selected integration, passive resource evidence and offline quarantined package preparation.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10 / WF-12 / WF-15 / INT-344-B: verify exact Rev655 native, actual SDK Linux terminal progression and retained C3 link; stop at owner third verified revision only after evidence.",
+    "next": "OWNER CHECKPOINT AFTER REV655: three verified firmware revisions 653–655 completed; stop until explicit continuation. Next single Rev656 / WF-12 / WF-13 / WF-15 / INT-344-B: validate and implement bounded disposition handoff from retired isolated preview to its local operator-facing qualification lifecycle, distinguishing an unresolved terminal ticket from a completed cleanup without repolling or granting reuse; preserve selected/external/physical/product/release gates. Then reassess remaining selected integration, passive resource evidence and offline quarantined package preparation.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 655,
       "candidate_receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655.json",
-      "latest_verified_revision": 654,
-      "latest_verified_commit": "2218b0bb5e27ace5aae621969a2b4d496281b540",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TERMINAL-PRESENTATION-REV654-VERIFIED.json",
+      "latest_verified_revision": 655,
+      "latest_verified_commit": "53d62dffc877d07f4fa183a875787dbbdc0908ea",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10 / WF-12 / WF-15 / INT-344-B: verify exact Rev655 native, actual SDK Linux terminal progression and retained C3 link; stop at owner third verified revision only after evidence.",
+      "next_executable_action": "OWNER CHECKPOINT AFTER REV655: three verified firmware revisions 653–655 completed; stop until explicit continuation. Next single Rev656 / WF-12 / WF-13 / WF-15 / INT-344-B: validate and implement bounded disposition handoff from retired isolated preview to its local operator-facing qualification lifecycle, distinguishing an unresolved terminal ticket from a completed cleanup without repolling or granting reuse; preserve selected/external/physical/product/release gates. Then reassess remaining selected integration, passive resource evidence and offline quarantined package preparation.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5319,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 654,
-        "sdk_linux_evidence_commit": "2218b0bb5e27ace5aae621969a2b4d496281b540",
+        "sdk_linux_evidence_revision": 655,
+        "sdk_linux_evidence_commit": "53d62dffc877d07f4fa183a875787dbbdc0908ea",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TERMINAL-PRESENTATION-REV654-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "53d62dffc877d07f4fa183a875787dbbdc0908ea",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "a862d765d24c7b2c951f1abbd0e68d8d55aca10b",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 654,
-        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TERMINAL-PRESENTATION-REV654-VERIFIED.json",
+        "revision": 655,
+        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 654,
-          "commit": "2218b0bb5e27ace5aae621969a2b4d496281b540",
-          "receipt": "spec/review/CANDIDATE-SDK-ASYNC-PREVIEW-TERMINAL-PRESENTATION-REV654-VERIFIED.json",
+          "revision": 655,
+          "commit": "53d62dffc877d07f4fa183a875787dbbdc0908ea",
+          "receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json",
           "image_bytes": 664576,
-          "image_sha256": "c3733ca75a2445b538bd2853ad95fa96a67a22e87e5e9e64b8ae5b1134b87705",
+          "image_sha256": "1a23c5c71b4d09c83e5d6ddde3c66ec21b9a22b6f172f33236bcd47a3208faa0",
           "elf_bytes": 14026288,
-          "elf_sha256": "ff35ab217bd3e7e0bc577007a0d8248b6dc61d55e490501896305f60b307efb0",
+          "elf_sha256": "a1d5e618d4c840b70e5fc2a73bfd283c9636cff19b3def728ac6fa53c635b81f",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 17075,
+            "bytes": 17074,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "5413a02e100fb3e0f5727674a4a23b0a3060824e72f65053b4ca50fd3db85f76"
+            "sha256": "cab1e359c4800cc7b544464a75df230301c4d4160094a03a45f36068fcf65be0"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -87244,6 +87244,42 @@
         },
         "sdk_async_ready_checks": "33/33",
         "sdk_terminal_diagnostic_witness": "owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1"
+      },
+      "sdk_async_preview_terminal_progress": {
+        "revision": 655,
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json",
+        "scope": "ISOLATED_LOCAL_NON_ACTUATING_SDK_AND_C3_LINK",
+        "physical_operation_authorized": false,
+        "external_network_admitted": false,
+        "commit": "53d62dffc877d07f4fa183a875787dbbdc0908ea",
+        "native_checks_per_profile": 5319,
+        "sdk_linux": "9/9",
+        "retained_target_storage_bytes": {
+          "preview_composition_slot": 1232,
+          "worker_channel_domain": 1160,
+          "worker_stack": 4096,
+          "worker_tcb": 96
+        },
+        "retained_target_section_delta": {
+          ".dram0.bss": 6600,
+          ".dram0.data": 0,
+          ".flash.rodata": 808,
+          ".flash.text": 14856,
+          ".iram0.text": 0
+        },
+        "sdk_async_ready_checks": "33/33",
+        "sdk_terminal_diagnostic_witness": "owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1"
+      },
+      "owner_pause_after_rev655": {
+        "status": "OWNER_CHECKPOINT_PENDING_EXPLICIT_CONTINUATION",
+        "completed_revisions": [
+          653,
+          654,
+          655
+        ],
+        "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json",
+        "next": "OWNER CHECKPOINT AFTER REV655: three verified firmware revisions 653–655 completed; stop until explicit continuation. Next single Rev656 / WF-12 / WF-13 / WF-15 / INT-344-B: validate and implement bounded disposition handoff from retired isolated preview to its local operator-facing qualification lifecycle, distinguishing an unresolved terminal ticket from a completed cleanup without repolling or granting reuse; preserve selected/external/physical/product/release gates. Then reassess remaining selected integration, passive resource evidence and offline quarantined package preparation."
       }
     },
     "historical_integration_through_rev360": {
