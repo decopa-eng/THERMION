@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned SDK contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 682,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "ff88297e72580a498cecae32ad6aea2d45961c74",
+  "input_content_tree": "e4364cf93d19ede2c11ed212c43a171161ca042b",
+  "branch": "integration/rev682-selected-local-build-recovery",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-CLEAN-REPRODUCIBILITY-REV681-VERIFIED.json",
+  "previous_verified_commit": "ef8a125cce256afa58542cda08a10c5ef1924c8c",
+  "owner_instruction": "Explicit owner continuation: one real verified revision Rev682, then stop. Count no failures or documentation-only commits.",
+  "changes": [
+    ".github/workflows/software-signed-exchange.yml",
+    "firmware/candidate_signed_exchange/README.md",
+    "firmware/candidate_signed_exchange/selected_build.py",
+    "firmware/candidate_signed_exchange/test_selected_build.py",
+    "tools/check_current_execution.cjs"
+  ],
+  "change": "Shared host selected C3 build driver: export and verify exact committed blobs, explicit pinned SDK/registry acquisition separate from network-disabled fresh fixture and selected build; public recover requires exact externally trusted source and archive digest, pinned cached lock/component and local image, exclusive new workspace and atomic no-overwrite publication after canonical audit. Qualification invokes actual recover CLI for second clean independent build, compares eight outputs, and retains bridge qualification. User/recovery instructions; source-exposed technical self-review, no target operation, upload, installation or release.",
+  "next_executable_action": "WF-20: exact Rev682 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev682.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5339,
+  "local_focused": {
+    "status": "PARTIAL_PASS_LOCAL",
+    "build_driver_tests": "11/11 PASS (first local run 10/11 due to incorrect expected command index in test; corrected and all passed)",
+    "reproducibility_comparator_tests": "8/8 PASS",
+    "workflow_shell_yaml_syntax": "PASS",
+    "actual_prior_committed_stage": "483 exact blobs; untracked candidate excluded",
+    "actual_c3_public_recovery": "PENDING_CI",
+    "package_tests": "NOT_RUN_LOCAL: actual C3 fixtures required"
+  },
+  "expected_focused_tests": {
+    "fit": 11,
+    "inventory": 10,
+    "retained": 40,
+    "package": 111
+  },
+  "prior_main_ci": {
+    "head": "ff88297e72580a498cecae32ad6aea2d45961c74",
+    "runs": [
+      {
+        "id": 52977478670,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 959,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478670/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478670/logs",
+        "workflow_id": 467518377,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74"
+      },
+      {
+        "id": 52977478852,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 1228,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478852/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478852/logs",
+        "workflow_id": 467548968,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74"
+      },
+      {
+        "id": 52977478728,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 1413,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478728/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478728/logs",
+        "workflow_id": 467542317,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74"
+      },
+      {
+        "id": 52977478642,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 1120,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478642/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478642/logs",
+        "workflow_id": 467553630,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74"
+      },
+      {
+        "id": 52977478702,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 483,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478702/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/52977478702/logs",
+        "workflow_id": 469922785,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 164028238891,
+        "name": "plan-consistency",
+        "run_id": 52977478670,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164028241127,
+        "name": "neutral-specification",
+        "run_id": 52977478852,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164028239394,
+        "name": "docs-consistency",
+        "run_id": 52977478728,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164028238752,
+        "name": "review-preparation",
+        "run_id": 52977478642,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164028239047,
+        "name": "isolated-link",
+        "run_id": 52977478702,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164028239406,
+        "name": "native (OFF)",
+        "run_id": 52977478702,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164028239461,
+        "name": "native (ON)",
+        "run_id": 52977478702,
+        "head_sha": "ff88297e72580a498cecae32ad6aea2d45961c74",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      }
+    ],
+    "status": "VERIFIED_EXACT_MAIN"
+  }
+}

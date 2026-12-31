@@ -269,3 +269,78 @@ Rev478: retain terminal OTA journal record, require independent archival and act
 The isolated candidate accepts the existing 410-byte binary Ed25519 archive proof (346-byte canonical message plus 64-byte signature), not a new network operation. The local maintenance caller must supply the exact 410-byte prior cache snapshot and the incoming proof separately. Truncated, oversized and zero incoming receipts are refused before observation or NVS access. A first installation requires an externally provisioned 410-byte all-zero `thm_local/ota_archive/ack` blob; absence, wrong length or corruption is not initialization permission. The SDK receiver requires a nonzero independently provisioned archive key distinct from the firmware verification key and a nonzero device domain. Existing fresh signed boot observation, local health/flash authority and exact cache comparison remain mandatory. No target provisioning, automatic repair, network delivery, signing key installation or physical acceptance is authorized by this contract. A later receipt may replace only an authentic same-domain strictly older generation or match the exact existing receipt.
 
 Rev486 closes the SDK composition gap: the generic `BootConfirmationOwner` remains injectable for isolated software tests, but actual `SdkBootConfirmation` retirement is private to the configured `SdkOtaArchiveReceiver`. It constructs the signed verifier from the existing NVS acknowledgement and the same separately configured archive domain/key as import. No raw `BootRetirementAuthority` is accepted at the SDK boundary. The receiver denies reentrant import/retirement on the same instance; external exclusive maintenance ownership and trusted key provisioning remain deployment obligations.
+
+## Selected C3 local quarantine evidence recovery (Rev682)
+
+The shared `selected_build.py` is the CI and local entrypoint for the
+non-actuating selected ESP32-C3 evidence profile. It is **not an installer,
+flasher, device recovery procedure, OTA package, release, or product
+acceptance**. Do not connect hardware or use these bytes for installation.
+Local evidence recovery means rebuilding the quarantined archive from the
+exact previously verified source and comparing its trusted archive identity.
+
+Prerequisites: trusted local Linux/POSIX host and directory, Python 3 with the
+standard library, Git and Docker using the local Unix socket
+`/var/run/docker.sock`. Use a clean, trusted checkout of the exact tested
+commit (Rev682 or later containing this driver). Provide the full
+`tested_commit` and `target.quarantine_package.archive_sha256` from the
+corresponding trusted GitHub **verified** receipt. Do not substitute a branch
+name, a digest from an untrusted package, or the later documentation/main
+commit unless that exact commit has its own matching confirmation.
+
+Initial acquisition (requires network, uses the pinned SDK image and exact
+registry component; no device operation). Run from the trusted checkout,
+setting `SOURCE` to the full tested commit and `EXPECTED_ZIP_SHA256` to the
+matching trusted digest. Choose new absolute paths outside the checkout in
+a trusted existing directory:
+
+```sh
+python3 -B firmware/candidate_signed_exchange/selected_build.py prepare \
+  --expected-source "$SOURCE" --workspace "$HOME/thermion-cache-1"
+```
+
+This stages only the required committed source blobs, resolves the pinned
+dependency and validates the complete dependency tree and lock. The cache
+project path is printed in `THERMION_SELECTED_BUILD_CACHE`; it is also
+`$HOME/thermion-cache-1/resolver/firmware/candidate_signed_exchange`.
+Keep that local cache and the exact Docker image available. Do not modify
+them. No app build is required by prepare.
+
+Recovery (no network acquisition or image pulls; both fixture and selected
+app build run with Docker network disabled and fresh committed source, exact
+dependency and SDK pins, fixed epoch and identical container path):
+
+```sh
+python3 -B firmware/candidate_signed_exchange/selected_build.py recover \
+  --expected-source "$SOURCE" --expected-sha256 "$EXPECTED_ZIP_SHA256" \
+  --dependency-project "$HOME/thermion-cache-1/resolver/firmware/candidate_signed_exchange" \
+  --workspace "$HOME/thermion-recovery-1"
+```
+
+On success the new workspace contains `selected-quarantine-evidence.zip`.
+The complete selected audit (including canonical archive/manifest/inventory
+semantics) runs in the pinned SDK before publication. The driver compares
+the exact externally supplied source and SHA-256, publishes atomically with
+no replacement and checks the published bytes. Intermediate fixture,
+selected build and logs stay in the private workspace for investigation;
+they are not additional installable deliverables. A successful recovery
+does not authenticate an untrusted receipt, guarantee cross-path/cross-SDK
+reproducibility, or authorize a device, flash, OTA, eFuse, upload or release.
+
+If the driver refuses a source, cache, image, workspace, audit or digest,
+do not override the pin or use any partial output. Inspect the local logs
+(`fixture/driver-container.log`, `selected/driver-container.log`, and the
+audit logs when available). Verify the expected commit and digest against
+the authoritative receipt, obtain the correct pinned cache and image if
+needed, then retry using a **new** workspace. Existing workspaces are never
+reused or overwritten. The driver is designed for trusted local directories,
+not hostile shared filesystems; root-owned container intermediates may
+require the local host administrator to clean up after review.
+
+Qualification (CI uses this very same command): `qualify --expected-source
+"$SOURCE" --workspace NEW_ABSOLUTE_DIRECTORY` explicitly acquires the pinned
+inputs, produces the first clean candidate, invokes the real public recover
+command for the second independent offline build against the first digest,
+compares the eight complete outputs, and links the existing uncalled bridge
+qualification ELF. Qualification establishes build evidence only, not a
+release or external trusted identity. No binaries leave the local workspace.

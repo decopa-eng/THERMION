@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev681 (one authorized revision). On explicit resume, Rev682 / WF-20: provide a reusable guarded local build/recovery entrypoint for exact approved-source non-actuating selected quarantine evidence. Extract the duplicated CI-only staging/build procedure into a shared executable offline-capable driver, require pinned SDK and dependency inputs with explicit no-overwrite/evidence-only output, exercise the same path in CI and document how to reproduce and verify the candidate from an exact source receipt without upload, installation, physical operation or release. No new revision started.",
+    "priority": "WF-20: exact Rev682 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev682.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85336,7 +85336,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 681,
+    "revision": 682,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev681 (one authorized revision). On explicit resume, Rev682 / WF-20: provide a reusable guarded local build/recovery entrypoint for exact approved-source non-actuating selected quarantine evidence. Extract the duplicated CI-only staging/build procedure into a shared executable offline-capable driver, require pinned SDK and dependency inputs with explicit no-overwrite/evidence-only output, exercise the same path in CI and document how to reproduce and verify the candidate from an exact source receipt without upload, installation, physical operation or release. No new revision started.",
+    "next": "WF-20: exact Rev682 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev682.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 681,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-CLEAN-REPRODUCIBILITY-REV681.json",
+      "candidate_revision": 682,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-BUILD-RECOVERY-REV682.json",
       "latest_verified_revision": 681,
       "latest_verified_commit": "ef8a125cce256afa58542cda08a10c5ef1924c8c",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-CLEAN-REPRODUCIBILITY-REV681-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev681 (one authorized revision). On explicit resume, Rev682 / WF-20: provide a reusable guarded local build/recovery entrypoint for exact approved-source non-actuating selected quarantine evidence. Extract the duplicated CI-only staging/build procedure into a shared executable offline-capable driver, require pinned SDK and dependency inputs with explicit no-overwrite/evidence-only output, exercise the same path in CI and document how to reproduce and verify the candidate from an exact source receipt without upload, installation, physical operation or release. No new revision started.",
+      "next_executable_action": "WF-20: exact Rev682 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev682.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": "ef8a125cce256afa58542cda08a10c5ef1924c8c",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,7 +85477,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "36fc06d32a32858fffcf2bc9b558260632500dac",
+      "candidate_input_commit": "ff88297e72580a498cecae32ad6aea2d45961c74",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 681,
@@ -94845,6 +94845,23 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 682
+      },
+      "owner_resume_rev682": {
+        "status": "IN_PROGRESS_EXPLICIT_OWNER_SEQUENCE",
+        "input_revision": 681,
+        "verification_target": 682,
+        "completed": [],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 682
+      },
+      "selected_local_build_recovery": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 682,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-BUILD-RECOVERY-REV682.json",
+        "scope": "SELECTED_LOCAL_BUILD_RECOVERY",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "observation": "Shared host selected C3 build driver: export and verify exact committed blobs, explicit pinned SDK/registry acquisition separate from network-disabled fresh fixture and selected build; public recover requires exact externally trusted source and archive digest, pinned cached lock/component and local image, exclusive new workspace and atomic no-overwrite publication after canonical audit. Qualification invokes actual recover CLI for second clean independent build, compares eight outputs, and retains bridge qualification. User/recovery instructions; source-exposed technical self-review, no target operation, upload, installation or release."
       }
     },
     "historical_integration_through_rev360": {
