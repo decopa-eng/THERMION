@@ -367,11 +367,21 @@ extern "C" void app_main(){
            denied.status()!=403||!denied.chunk(0,512).empty())
             fail("selected static web preview");
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
-        const auto emit_status=[](SelectedRuntimeRoot const& root,SelectedStatus expected,char const* label) noexcept {
-            const auto get=root.local_status_api(true,thm::WebMethod::get);
-            const auto head=root.local_status_api(true,thm::WebMethod::head);
-            const auto denied=root.local_status_api(false,thm::WebMethod::get);
-            const auto write=root.local_status_api(true,thm::WebMethod::unsupported);
+        const auto emit_status=[](SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
+                                  SelectedStatus expected,char const* label) noexcept {
+            const auto read=[&](bool approved,thm::WebMethod method) noexcept {
+                const auto event=owner.try_advance();
+                if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting||
+                   event.network.wake||!selected_runtime_event_ok(event))
+                    fail("selected status quiet owner turn");
+                return root.local_status_api(owner,approved,method);
+            };
+            const auto get=read(true,thm::WebMethod::get);
+            if(root.local_status_api(owner,true,thm::WebMethod::get).status()!=403)
+                fail("selected status repeated read");
+            const auto head=read(true,thm::WebMethod::head);
+            const auto denied=read(false,thm::WebMethod::get);
+            const auto write=read(true,thm::WebMethod::unsupported);
             if(get.status()!=200||get.projection()!=expected||get.content_type()!="application/json"||
                get.cache_control()!="no-store"||get.body().empty()||get.body().size()>512||
                get.content_length()!=get.body().size()||head.status()!=200||
@@ -382,11 +392,17 @@ extern "C" void app_main(){
             std::printf("THERMION_SDK_SELECTED_STATUS_JSON %s %.*s\n",label,
                         static_cast<int>(get.body().size()),get.body().data());
         };
-        emit_status(selected,SelectedStatus::mock_denial_observed,"observed");
+        if(selected.local_status_api(wrong_task,true,thm::WebMethod::get).status()!=403)
+            fail("selected status foreign task");
+        emit_status(selected,loop,SelectedStatus::mock_denial_observed,"observed");
         static SelectedRuntimeRoot never_observed;
         if(never_observed.local_stop()!=thm::LocalStopStatus::delivered_mock)
             fail("selected unavailable status STOP");
-        emit_status(never_observed,SelectedStatus::unavailable,"unavailable");
+        SdkNetworkOwnerLoop never_loop(never_observed,task,1000,5000);
+        if(never_observed.local_status_api(never_loop,true,thm::WebMethod::get).status()!=403||
+           never_loop.try_advance().network.state!=NetworkLoopState::serviced)
+            fail("selected status uninitialized owner");
+        emit_status(never_observed,never_loop,SelectedStatus::unavailable,"unavailable");
         if(!selected_runtime_publish(never_observed,selected_runtime_unavailable_report)||
            selected_runtime_publish(never_observed,selected_runtime_stale_report))
             fail("never-observed local status eligibility");
@@ -412,7 +428,8 @@ extern "C" void app_main(){
               !=SelectedOwnerDisposition::keep_running||evidence_root.thermal_denial_observed()||
            selected_web_preview_size(evidence_root)||selected_runtime_publish(evidence_root,selected_runtime_boot_report)||
            !signal_owner_display(task))fail("selected evidence invalidation");
-        emit_status(evidence_root,SelectedStatus::stale,"stale");
+        if(evidence_root.local_status_api(evidence_loop,true,thm::WebMethod::get).status()!=403)
+            fail("selected status STOP invalidation");
         if(selected_runtime_publish(evidence_root,selected_runtime_unavailable_report))
             fail("selected stale cannot report never-observed evidence");
         const auto first_after_stop=evidence_loop.advance();
@@ -425,11 +442,15 @@ extern "C" void app_main(){
               return token==selected_runtime_stale_report&&selected_runtime_publish(evidence_root,token);
            })!=SelectedOwnerDisposition::keep_running||!evidence_root.owner_available()||
            evidence_root.thermal_denial_observed())fail("selected evidence unavailable publication");
+        emit_status(evidence_root,evidence_loop,SelectedStatus::stale,"stale");
+        if(evidence_loop.try_advance().network.state!=NetworkLoopState::waiting)
+            fail("selected status closing quiet turn");
         evidence_root.close();
-        const auto closed_status=evidence_root.local_status_api(true,thm::WebMethod::get);
+        const auto closed_status=evidence_root.local_status_api(evidence_loop,true,thm::WebMethod::get);
         if(closed_status.status()!=403||!closed_status.body().empty()||closed_status.content_length()||
            selected_runtime_publish(evidence_root,selected_runtime_stale_report))
             fail("retired status publication");
+        std::puts("THERMION_SDK_SELECTED_STATUS_OWNER_GATE PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_PROJECTION PASS");
         std::puts("THERMION_SDK_SELECTED_EVIDENCE_INVALIDATION PASS");
         std::puts("THERMION_SDK_SELECTED_REPORT_SCOPE PASS");

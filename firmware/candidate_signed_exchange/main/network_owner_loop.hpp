@@ -27,9 +27,9 @@ template<class Root> class NetworkOwnerLoop final {
     Root& root_;
     const candidate::NetworkTick active_,monitor_;
     std::optional<candidate::NetworkTick> last_{},wake_{};
-    bool initialized_{},busy_{},failed_{},display_pending_{},input_lost_{},notification_invalid_{};
+    bool initialized_{},busy_{},failed_{},display_pending_{},input_lost_{},notification_invalid_{},local_read_available_{};
     void retire_clock() noexcept {
-        failed_=true;display_pending_=false;wake_.reset();root_.close();
+        failed_=true;display_pending_=false;local_read_available_=false;wake_.reset();root_.close();
     }
     [[nodiscard]] NetworkLoopResult clock_failed() noexcept {
         retire_clock();
@@ -38,6 +38,7 @@ template<class Root> class NetworkOwnerLoop final {
     // The wait path needs only a terminal state, not a discarded full
     // observation. Retire exactly once and preserve terminal precedence.
     [[nodiscard]] NetworkLoopState wait_failure_state() noexcept {
+        local_read_available_=false;
         if(busy_)return NetworkLoopState::invalid;
         if(input_lost_)return NetworkLoopState::input_lost;
         if(notification_invalid_)return NetworkLoopState::notification_invalid;
@@ -50,6 +51,17 @@ public:
     NetworkOwnerLoop(Root& root,candidate::NetworkTick active,candidate::NetworkTick monitor) noexcept:
         root_(root),active_(active),monitor_(monitor){}
     [[nodiscard]] bool owns(Root const& root) const noexcept {return &root_==&root;}
+    // A quiet serialized notification turn is a one-use, owner-local read
+    // opportunity, not network admission. A foreign root cannot consume it.
+    // Every subsequent dispatch, STOP or wait-clock observation invalidates it.
+    [[nodiscard]] bool take_local_read(Root const& root) noexcept {
+        if(!owns(root)||busy_)return false;
+        const bool ready=local_read_available_&&initialized_&&!failed_&&!input_lost_&&
+            !notification_invalid_&&!display_pending_&&!wake_;
+        local_read_available_=false;
+        return ready;
+    }
+    void discard_local_read() noexcept {local_read_available_=false;}
     NetworkOwnerLoop(NetworkOwnerLoop const&)=delete;
     NetworkOwnerLoop& operator=(NetworkOwnerLoop const&)=delete;
     // Local STOP has priority over the timer and even invalid cadence or
@@ -60,7 +72,7 @@ public:
     [[nodiscard]] thm::LocalStopStatus local_stop() noexcept {
         if(busy_||failed_||input_lost_||notification_invalid_)return thm::LocalStopStatus::unavailable;
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
-        initialized_=false;display_pending_=false;wake_.reset();
+        initialized_=false;display_pending_=false;local_read_available_=false;wake_.reset();
         return root_.local_stop();
     }
     // Wait adapter discovered missing time after a waiting result.
@@ -78,6 +90,7 @@ public:
     // Observe the additional clock sample used to compute a wait. A
     // regression between dispatch and wait is terminal too.
     [[nodiscard]] bool observe_wait_clock(std::optional<candidate::NetworkTick> now) noexcept {
+        local_read_available_=false;
         if(busy_||failed_||input_lost_||notification_invalid_)return false;
         if(!now||(last_&&*now<*last_)){(void)wait_failure_state();return false;}
         last_=now;return true;
@@ -94,6 +107,7 @@ public:
         // One named event result on every path, eligible for NRVO.
         // Keep terminal, STOP and display results mutually exclusive.
         NetworkOwnerEventResult result{};
+        local_read_available_=false;
         if(busy_)return result;
         if(input_lost_){result.network.state=NetworkLoopState::input_lost;return result;}
         if(notification_invalid_){result.network.state=NetworkLoopState::notification_invalid;return result;}
@@ -123,7 +137,13 @@ public:
         result.network=dispatch((bits&owner_work_bit)!=0);
         if(result.network.state==NetworkLoopState::clock_failed||result.network.state==NetworkLoopState::invalid)
             display_pending_=false;
-        if(result.network.state!=NetworkLoopState::waiting||!display_pending_)return result;
+        if(result.network.state!=NetworkLoopState::waiting)return result;
+        if(!display_pending_){
+            // Only a quiet owner turn without another scheduled lane can
+            // expose current local status; display and work remain separate.
+            local_read_available_=!result.network.wake;
+            return result;
+        }
         display_pending_=false;
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
         result.display=root_.local_dashboard();
@@ -159,6 +179,7 @@ public:
     // Early timer dispatch is cheap: no root/provider read. Missing or
     // regressed platform time terminates this adapter and closes the root.
     [[nodiscard]] NetworkLoopResult dispatch(bool signaled=false) noexcept {
+        local_read_available_=false;
         if(busy_)return {};
         if(input_lost_)return {NetworkLoopState::input_lost,{},{}};
         if(notification_invalid_)return {NetworkLoopState::notification_invalid,{},{}};

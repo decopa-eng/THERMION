@@ -40,6 +40,11 @@ public:
     [[nodiscard]] bool owns_current(Root const& root) const noexcept {
         return task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root);
     }
+    // Same task and root as the actual notification dispatcher. No
+    // status read from a foreign task, no extra wake or notification take.
+    [[nodiscard]] bool take_local_read(Root const& root) noexcept {
+        return owns_current(root)&&loop_.take_local_read(root);
+    }
     // Boot and qualification must not block waiting for a missing event.
     [[nodiscard]] NetworkOwnerEventResult try_advance() noexcept {
         if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};
@@ -55,6 +60,7 @@ public:
         // on mismatch; an invalid result never enters the wait branch.
         auto result=try_advance();
         if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
+        loop_.discard_local_read();
         TickType_t timeout=portMAX_DELAY;
         if(result.network.wake){
             const auto now=platform_monotonic_tick();

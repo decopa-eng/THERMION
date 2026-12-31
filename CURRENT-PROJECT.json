@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "OWNER CHECKPOINT AFTER REV688: verified one requested revision, stop until explicit continuation. Next single Rev689 / WF-10/WF-11/WF-15 / INT-344-B: reconcile selected network/local composition at the owner-local status-read boundary; validate bounded request/admission and retirement invalidation, without granting a selected listener or external transport. INT-344-C external secure software remains distinct and open. No physical/field/USB Flasher/release.",
+    "priority": "Rev689 / WF-10/WF-11/WF-15 / INT-344-B: exact one-use selected status-read owner gate, native 5376 per profile, SDK Linux 9/9 and browser fixture, selected C3 link/resource/recovery. Continue through verified Rev691 only.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 688,
+    "revision": 689,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "OWNER CHECKPOINT AFTER REV688: verified one requested revision, stop until explicit continuation. Next single Rev689 / WF-10/WF-11/WF-15 / INT-344-B: reconcile selected network/local composition at the owner-local status-read boundary; validate bounded request/admission and retirement invalidation, without granting a selected listener or external transport. INT-344-C external secure software remains distinct and open. No physical/field/USB Flasher/release.",
+    "next": "Rev689 / WF-10/WF-11/WF-15 / INT-344-B: exact one-use selected status-read owner gate, native 5376 per profile, SDK Linux 9/9 and browser fixture, selected C3 link/resource/recovery. Continue through verified Rev691 only.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 688,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688.json",
+      "candidate_revision": 689,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689.json",
       "latest_verified_revision": 688,
       "latest_verified_commit": "1162129de264dc8fa0562e50b44471ddab296374",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "OWNER CHECKPOINT AFTER REV688: verified one requested revision, stop until explicit continuation. Next single Rev689 / WF-10/WF-11/WF-15 / INT-344-B: reconcile selected network/local composition at the owner-local status-read boundary; validate bounded request/admission and retirement invalidation, without granting a selected listener or external transport. INT-344-C external secure software remains distinct and open. No physical/field/USB Flasher/release.",
+      "next_executable_action": "Rev689 / WF-10/WF-11/WF-15 / INT-344-B: exact one-use selected status-read owner gate, native 5376 per profile, SDK Linux 9/9 and browser fixture, selected C3 link/resource/recovery. Continue through verified Rev691 only.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5370,
@@ -85469,14 +85469,14 @@
           "scope": "Exact non-actuating build artifact and package preparation within authorization; no flash or publication permission"
         },
         {
-          "id": "WF-05/WF-16\u201318/WF-21\u201322",
+          "id": "WF-05/WF-16–18/WF-21–22",
           "scope": "Separate feasible device and final acceptance; explicit authorization for physical/release"
         }
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "1162129de264dc8fa0562e50b44471ddab296374",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85485,7 +85485,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "f43489125ff9a489776086c77335b2023dea2db6",
+      "candidate_input_commit": "0d0a149e80f39c6f527db8a52ef4bffe1f5e16cf",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 688,
@@ -87252,7 +87252,7 @@
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev624 fully scoped verified; no Rev625 or subsequent development until explicit owner resume",
-        "resume_action": "OWNER PAUSE AFTER REV624: Rev621\u2013624 fully verified within scoped software evidence; no Rev625 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+        "resume_action": "OWNER PAUSE AFTER REV624: Rev621–624 fully verified within scoped software evidence; no Rev625 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
         "resumed_revision": 625,
         "owner_limit_revision": 626
       },
@@ -87302,7 +87302,7 @@
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev626 fully scoped verified; no Rev627 or subsequent development until explicit owner resume",
-        "resume_action": "OWNER PAUSE AFTER REV626: Rev625\u2013626 fully verified within scoped software evidence; no Rev627 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+        "resume_action": "OWNER PAUSE AFTER REV626: Rev625–626 fully verified within scoped software evidence; no Rev627 or subsequent work authorized in this session. On explicit owner resume, WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web still blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
         "resumed_revision": 627,
         "owner_limit_revision": 628
       },
@@ -87343,7 +87343,7 @@
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev628 fully scoped verified; no Rev629 or subsequent development until explicit owner resume",
-        "resume_action": "OWNER PAUSE AFTER REV628: Rev627\u2013628 fully verified within scoped software evidence; no Rev629 or subsequent work authorized in this session. On explicit owner resume, WF-10 / WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
+        "resume_action": "OWNER PAUSE AFTER REV628: Rev627–628 fully verified within scoped software evidence; no Rev629 or subsequent work authorized in this session. On explicit owner resume, WF-10 / WF-12 / WF-15 / INT-344-B: re-evaluate remaining real integration gaps; target web remains blocked on bounded lwIP TCPIP dispatch/release and trusted TCP descriptor provenance; preserve no external, physical, independent, product or release admission.",
         "resumed_revision": 629,
         "owner_limit_revision": 629
       },
@@ -87571,7 +87571,7 @@
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "date_utc": "2026-12-30",
         "scope": "Rev636 included in explicit assignment and completed; no Rev637 started or authorized in this assignment.",
-        "resume_action": "OWNER PAUSE AFTER REV636: Rev633\u2013636 fully verified within scoped software evidence. Stop; no Rev637 or subsequent work authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: prioritize feasible target web architecture for bounded TCPIP dispatch/release and trusted TCP descriptor provenance using the existing pinned SDK contract review; do not repeat settled signed cutoff work unless a new concrete defect is shown. No hard syscall latency, target web, external, physical, independent, product or release admission.",
+        "resume_action": "OWNER PAUSE AFTER REV636: Rev633–636 fully verified within scoped software evidence. Stop; no Rev637 or subsequent work authorized in this assignment. On explicit owner resume, WF-12 / WF-15 / INT-344-B: prioritize feasible target web architecture for bounded TCPIP dispatch/release and trusted TCP descriptor provenance using the existing pinned SDK contract review; do not repeat settled signed cutoff work unless a new concrete defect is shown. No hard syscall latency, target web, external, physical, independent, product or release admission.",
         "resumed_revision": 637,
         "owner_limit_revision": 638
       },
@@ -88209,7 +88209,7 @@
           655
         ],
         "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-TERMINAL-WORKER-PROGRESS-REV655-VERIFIED.json",
-        "next": "OWNER CHECKPOINT AFTER REV655: three verified firmware revisions 653\u2013655 completed; stop until explicit continuation. Next single Rev656 / WF-12 / WF-13 / WF-15 / INT-344-B: validate and implement bounded disposition handoff from retired isolated preview to its local operator-facing qualification lifecycle, distinguishing an unresolved terminal ticket from a completed cleanup without repolling or granting reuse; preserve selected/external/physical/product/release gates. Then reassess remaining selected integration, passive resource evidence and offline quarantined package preparation."
+        "next": "OWNER CHECKPOINT AFTER REV655: three verified firmware revisions 653–655 completed; stop until explicit continuation. Next single Rev656 / WF-12 / WF-13 / WF-15 / INT-344-B: validate and implement bounded disposition handoff from retired isolated preview to its local operator-facing qualification lifecycle, distinguishing an unresolved terminal ticket from a completed cleanup without repolling or granting reuse; preserve selected/external/physical/product/release gates. Then reassess remaining selected integration, passive resource evidence and offline quarantined package preparation."
       },
       "sdk_async_preview_cleanup_handoff": {
         "revision": 656,
@@ -103499,6 +103499,21 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 689
+      },
+      "owner_resume_rev689_to_rev691": {
+        "status": "EXPLICIT_OWNER_RESUME",
+        "input_revision": 688,
+        "verification_target": 691,
+        "count_failed_or_docs_only": false
+      },
+      "selected_owner_status_read": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689.json",
+        "scope": "OWNER_LOCAL_SYNCHRONOUS_STATUS_READ_ONLY",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "observation": "Bind the selected typed status response to a one-use quiet serialized owner notification turn and exact root/task identity. Revoke on dispatch, STOP, wait/clock failure and retirement; refuse foreign root/task, no-loop, duplicate, or nonquiet reads. No selected listener or external transport."
       }
     },
     "historical_integration_through_rev360": {

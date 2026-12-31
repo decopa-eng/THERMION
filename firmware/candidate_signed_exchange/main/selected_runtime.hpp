@@ -6,6 +6,7 @@
 #include <cstdio>
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
+template<class Root> class SdkNetworkOwnerLoop;
 // First selected runtime profile: deliberately no board configuration,
 // persisted credential, storage, radio, sensor or output provider. The
 // narrow facade cannot start a network operation or grant physical I/O.
@@ -43,10 +44,17 @@ public:
         return thm::plan_web_preview({admitted?thm::WebAdmission::admitted:thm::WebAdmission::denied,
             method,thm::WebRoute::preview,encoding_present,encoding});
     }
-    // Same live typed projection as local presentation; no HTTP ingress.
-    [[nodiscard]] SelectedStatusResponse local_status_api(bool local_approval,WebMethod method) const noexcept {
-        return SelectedStatusResponse{local_approval?selected_status(*this):SelectedStatus::owner_invalid,
-                                      method,local_approval};
+    // Consume the one-use opportunity from the exact serialized owner.
+    // Call only in that quiet turn (after actual notification dispatch), and
+    // consume the immutable response before any subsequent owner event.
+    // Approval alone, a raw root or a foreign task cannot admit a read.
+    template<class Owner> requires (
+        std::is_same_v<Owner,NetworkOwnerLoop<SelectedRuntimeRoot>>||
+        std::is_same_v<Owner,SdkNetworkOwnerLoop<SelectedRuntimeRoot>>)
+    [[nodiscard]] SelectedStatusResponse local_status_api(Owner& owner,bool local_approval,WebMethod method) const noexcept {
+        const bool admitted=owner.take_local_read(*this)&&local_approval;
+        return SelectedStatusResponse{admitted?selected_status(*this):SelectedStatus::owner_invalid,
+                                      method,admitted};
     }
     // Reuse the qualified unavailable-provider implementations. This is
     // a negative admission check, not board detection or electrical proof.
