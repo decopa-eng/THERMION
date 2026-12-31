@@ -7,6 +7,7 @@ import stat
 from pathlib import Path
 import re
 import zipfile
+from selected_image_identity import audit_image_identity
 
 MAX_MANIFEST = 2 * 1024 * 1024
 MAX_INVENTORY = 4 * 1024 * 1024
@@ -169,11 +170,34 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     if not isinstance(commit,str) or not re.fullmatch(r"[0-9a-f]{40}",commit) or commit=="0"*40 or inv.get("source_commit")!=commit:
         raise ValueError("source identity mismatch")
     p=m["app_payload"]; fit=m["generated_partition_fit"]; slot=fit["app_slot"]
-    if p["sha256"]!=sha(app) or p["bytes"]!=len(app) or m["image_identity"]["image_sha256"]!=sha(app):
+    elf=m["companion_evidence"]["linked_elf"]
+    table=m["companion_evidence"]["partition_table"]
+    if type(p["bytes"]) is not int or p["sha256"]!=sha(app) or p["bytes"]!=len(app):
         raise ValueError("app identity mismatch")
-    if not 0<len(app)<=MAX_APP or fit["image_bytes"]!=len(app) or slot["kind"]!=0 or slot["subtype"]!=0 or slot["flags"]!=0 or fit["remaining_app_bytes"]!=slot["size"]-len(app) or len(app)>slot["size"]:
+    # Recompute the same non-authentication witness used by the exact C3
+    # build audit, rather than trusting self-consistent manifest claims.
+    identity=audit_image_identity(app,elf["sha256"])
+    if json.dumps(m["image_identity"],sort_keys=True,separators=(",",":"))!=json.dumps(identity,sort_keys=True,separators=(",",":")):
+        raise ValueError("recomputed image identity mismatch")
+    def number(x):
+        return type(x) is int and 0 < x <= (1 << 32)
+    def aligned(x,alignment):
+        return number(x) and x % alignment == 0
+    capacity=fit["configured_flash_bytes"]; address=fit["configured_table_offset"]
+    if (fit.get("scope")!="GENERATED_BUILD_TABLE_CAPACITY_ONLY"
+        or not aligned(capacity,4096) or not aligned(address,4096)
+        or not aligned(slot["offset"],65536) or not aligned(slot["size"],4096)
+        or address+4096>slot["offset"] or slot["offset"]+slot["size"]>capacity
+        or not 0<len(app)<=MAX_APP or slot["size"]>MAX_APP
+        or type(fit["partition_count"]) is not int or not 1<=fit["partition_count"]<=94
+        or type(fit["image_bytes"]) is not int or fit["image_bytes"]!=len(app)
+        or any(type(slot[k]) is not int or slot[k]!=0 for k in ("kind","subtype","flags"))
+        or type(fit["remaining_app_bytes"]) is not int or fit["remaining_app_bytes"]!=slot["size"]-len(app)
+        or len(app)>slot["size"] or fit["table_bytes"]!=3072 or table["bytes"]!=3072
+        or not isinstance(fit["table_sha256"],str) or not re.fullmatch(r"[0-9a-f]{64}",fit["table_sha256"])
+        or table["sha256"]!=fit["table_sha256"]):
         raise ValueError("not a fitting factory app")
-    if fit.get("device_geometry_verified") is not False or fit.get("ota_admitted") is not False or fit.get("write_authorized") is not False:
+    if any(fit.get(k) is not False for k in ("device_geometry_verified","authenticated","ota_admitted","write_authorized")):
         raise ValueError("fit authority mismatch")
     binding=m["dependency_inventory"]
     if binding["sha256"]!=sha(inventory_raw) or binding["bytes"]!=len(inventory_raw):
@@ -302,6 +326,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "source_commit":commit,"archive_bytes":len(raw),"archive_sha256":sha(raw),
             "member_sha256":{name:sha(entries[name]) for name in NAMES},
             "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
+            "actual_app_integrity_recomputed":True,"generated_slot_metadata_checked":True,
             "artifact_uploaded":False,"flash_authorized":False,"ota_admitted":False,
             "device_compatibility_verified":False,"release_authorized":False,
             "product_acceptance":False,"runtime_executed":False}

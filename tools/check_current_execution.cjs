@@ -84,6 +84,7 @@ function validateCurrentExecution(m, files, load, phaseIds) {
    const permitted=new Set([".github/workflows/software-signed-exchange.yml",
       "firmware/candidate_signed_exchange/audit_selected_runtime.py",
       "firmware/candidate_signed_exchange/selected_image_fit.py",
+      "firmware/candidate_signed_exchange/selected_image_identity.py",
       "firmware/candidate_signed_exchange/test_selected_image_fit.py",
       // Selected C3 build-only inventory; not staged in SDK Linux runtime.
       "firmware/candidate_signed_exchange/selected_dependency_inventory.py",

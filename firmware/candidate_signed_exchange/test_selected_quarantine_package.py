@@ -1,4 +1,7 @@
 import json
+import hashlib
+from selected_image_identity import audit_image_identity
+from selected_image_fit import audit_image_fit
 import subprocess
 import sys
 from pathlib import Path
@@ -8,10 +11,21 @@ import zipfile
 from selected_quarantine_package import (build_archive, verify_archive, sha, FALSE_FLAGS, NAMES)
 
 class PackageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Use the exact CI-local target build once per suite.
+        build=Path(__file__).resolve().parent/"build"
+        cls.real_app=(build/"thm_selected_runtime.bin").read_bytes()
+        cls.elf_identity=sha((build/"thm_selected_runtime.elf").read_bytes())
+        cls.table=(build/"partition_table/partition-table.bin").read_bytes()
+        cls.config=(build.parent/"sdkconfig").read_text()
+
     def setUp(self):
         t=tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup);self.root=Path(t.name)
-        self.app=self.root/"app.bin";self.app.write_bytes(b"quarantine")
+        self.elf_sha=self.elf_identity
+        self.fit=audit_image_fit(self.config,self.table,len(self.real_app))
+        self.app=self.root/"app.bin";self.app.write_bytes(self.real_app)
         self.manifest=self.root/"manifest.json";self.inventory=self.root/"inventory.json"
         self.output=self.root/"package.zip"
         self.inv={"scope":"SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
@@ -19,7 +33,7 @@ class PackageTests(unittest.TestCase):
                   "link_archive_inputs":{"build/lib.a":{"sha256":"d"*64,"bytes":200}},
                   "link_map_sha256":"a"*64,
                   "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
-                      "elf_sha256":"b"*64,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
+                      "elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
                       "retained_inputs":[{"input":"build/lib.a","member":"a.o","archive_occurrence":{"occurrence":1,"payload_offset":100,"sha256":"c"*64,"bytes":10},
                           "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8}}}],"allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2}},"unresolved_map_rows":{},
                       "historical_name_ambiguous_or_missing_rows":0,"resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0,
@@ -32,12 +46,11 @@ class PackageTests(unittest.TestCase):
                       "linked_code_attribution_complete":False,"toolchain_license_file_evidence":{}},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
-                "source_commit":"1"*40,"app_payload":{"bytes":10,"sha256":sha(self.app.read_bytes())},
-                "image_identity":{"image_sha256":sha(self.app.read_bytes()),"embedded_elf_sha256":"b"*64},
-                "companion_evidence":{"linked_elf":{"sha256":"b"*64}},
-                "generated_partition_fit":{"image_bytes":10,"remaining_app_bytes":90,
-                    "app_slot":{"kind":0,"subtype":0,"flags":0,"size":100},
-                    "device_geometry_verified":False,"ota_admitted":False,"write_authorized":False},
+                "source_commit":"1"*40,"app_payload":{"bytes":len(self.real_app),"sha256":sha(self.real_app)},
+                "image_identity":audit_image_identity(self.real_app,self.elf_sha),
+                "companion_evidence":{"linked_elf":{"sha256":self.elf_sha},
+                                      "partition_table":{"sha256":sha(self.table),"bytes":len(self.table)}},
+                "generated_partition_fit":self.fit,
                 **{k:False for k in FALSE_FLAGS}}
         self.row_digest=sha(json.dumps(self.inv["retained_link_evidence"]["retained_inputs"],sort_keys=True,separators=(",",":")).encode())
         self.component_digest=sha(json.dumps(self.inv["sbom_evidence"]["components"],sort_keys=True,separators=(",",":")).encode())
@@ -47,7 +60,7 @@ class PackageTests(unittest.TestCase):
         self.inventory.write_text(json.dumps(self.inv))
         self.m["dependency_inventory"]={"sha256":sha(self.inventory.read_bytes()),
                                         "bytes":self.inventory.stat().st_size,
-                                        "retained_link_evidence":{"elf_sha256":"b"*64,"link_map_sha256":"a"*64,
+                                        "retained_link_evidence":{"elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,
                                             "sbom_components":1,"toolchain_license_file_count":0,"retained_archive_members":1,
                                             "allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2}},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
                                             "matched_archive_count":1,"retained_direct_objects":0,
@@ -233,5 +246,51 @@ class PackageTests(unittest.TestCase):
     def test_symlink(self):
         link=self.root/"link";link.symlink_to(self.app)
         with self.assertRaises(ValueError):build_archive(link,self.manifest,self.inventory,self.output)
+
+    def rebind_app_bytes(self,data):
+        self.app.write_bytes(data)
+        self.m["app_payload"].update(bytes=len(data),sha256=sha(data))
+        self.m["image_identity"]["image_sha256"]=sha(data)
+        self.m["generated_partition_fit"]["image_bytes"]=len(data)
+        self.m["generated_partition_fit"]["remaining_app_bytes"]=self.fit["app_slot"]["size"]-len(data)
+        self.write_inputs()
+
+    def test_rehashed_invalid_image_checksum(self):
+        prefix=bytearray(self.real_app[:-32]);prefix[-1]^=1
+        self.rebind_app_bytes(bytes(prefix)+hashlib.sha256(prefix).digest())
+        with self.assertRaisesRegex(ValueError,"selected image checksum"):self.create()
+
+    def test_rehashed_invalid_image_digest(self):
+        self.rebind_app_bytes(self.real_app[:-1]+bytes([self.real_app[-1]^1]))
+        with self.assertRaisesRegex(ValueError,"selected image validation digest"):self.create()
+
+    def test_rehashed_image_trailer(self):
+        self.rebind_app_bytes(self.real_app+b"\x00")
+        with self.assertRaisesRegex(ValueError,"selected image trailing bytes"):self.create()
+
+    def test_rebound_wrong_companion_elf(self):
+        other=("0" if self.elf_sha[0]!="0" else "1")+self.elf_sha[1:]
+        self.m["companion_evidence"]["linked_elf"]["sha256"]=other
+        self.m["image_identity"]["embedded_elf_sha256"]=other
+        self.inv["retained_link_evidence"]["elf_sha256"]=other
+        self.elf_sha=other;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"selected image ELF identity"):self.create()
+
+    def test_rebound_false_image_witness(self):
+        self.m["image_identity"]["segment_count"]+=1;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"recomputed image identity mismatch"):self.create()
+
+    def test_rebound_slot_outside_geometry(self):
+        self.m["generated_partition_fit"]["app_slot"]["offset"]=self.fit["configured_flash_bytes"]
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"not a fitting factory app"):self.create()
+
+    def test_rebound_table_companion(self):
+        self.m["companion_evidence"]["partition_table"]["sha256"]="0"*64;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"not a fitting factory app"):self.create()
+
+    def test_rebound_boolean_slot_kind(self):
+        self.m["generated_partition_fit"]["app_slot"]["kind"]=False;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"not a fitting factory app"):self.create()
 
 if __name__=="__main__":unittest.main()

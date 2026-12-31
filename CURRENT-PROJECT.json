@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev667. On explicit resume, Rev668 / WF-20: isolate the existing generated application image integrity parser for read-only standalone package verification; recompute actual ESP32-C3 image structure, checksum, appended digest and embedded ELF identity against the manifest, and check generated app-slot bounds; reject rehashed invalid payload mutations. No installation, flash, OTA, or release admission.",
+    "priority": "WF-20 / WF-19: exact Rev668 scoped build-audit verification; retained inputs 28/28, package 39/39, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev667. On explicit resume, Rev668 / WF-20: isolate the existing generated application image integrity parser for read-only standalone package verification; recompute actual ESP32-C3 image structure, checksum, appended digest and embedded ELF identity against the manifest, and check generated app-slot bounds; reject rehashed invalid payload mutations. No installation, flash, OTA, or release admission.",
+    "next": "WF-20 / WF-19: exact Rev668 scoped build-audit verification; retained inputs 28/28, package 39/39, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 667,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667.json",
+      "candidate_revision": 668,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-APP-IDENTITY-REVALIDATION-REV668.json",
       "latest_verified_revision": 667,
       "latest_verified_commit": "84e00c08c854217d6891c988ca854ae5bf83bdb4",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev667. On explicit resume, Rev668 / WF-20: isolate the existing generated application image integrity parser for read-only standalone package verification; recompute actual ESP32-C3 image structure, checksum, appended digest and embedded ELF identity against the manifest, and check generated app-slot bounds; reject rehashed invalid payload mutations. No installation, flash, OTA, or release admission.",
+      "next_executable_action": "WF-20 / WF-19: exact Rev668 scoped build-audit verification; retained inputs 28/28, package 39/39, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": "84e00c08c854217d6891c988ca854ae5bf83bdb4",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,11 +85477,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "3f142bb27fdb23de6d567ab8a191af7ac6f62451",
+      "candidate_input_commit": "5a865b78056d864309d49fc01167d7e6385b7149",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 667,
-        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-ANCHORED-VERIFICATION-REV667-VERIFIED.json",
+        "status": "PENDING_EXACT_CI",
+        "revision": 668,
+        "receipt": "spec/review/CANDIDATE-SELECTED-APP-IDENTITY-REVALIDATION-REV668.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -87721,6 +87721,20 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 668
+      },
+      "owner_resume_rev668_to_rev670": {
+        "status": "EXPLICIT_OWNER_RESUME",
+        "input_revision": 667,
+        "verification_target": 670,
+        "count_failed_or_docs_only": false
+      },
+      "selected_app_identity_revalidation": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 668,
+        "receipt": "spec/review/CANDIDATE-SELECTED-APP-IDENTITY-REVALIDATION-REV668.json",
+        "scope": "QUARANTINE_ACTUAL_APP_INTEGRITY_RECOMPUTATION",
+        "physical_operation_authorized": false,
+        "release_authorized": false
       }
     },
     "historical_integration_through_rev360": {
