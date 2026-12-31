@@ -44,6 +44,22 @@ def union_bytes(intervals):
     return total
 
 
+def uncovered_spans(start, stop, intervals):
+    # Exact complement of positively attributed address spans. Uncovered
+    # bytes are NOT automatically code, padding, or unaccounted runtime RAM.
+    gaps=[]
+    cursor=start
+    for left,right in sorted(intervals):
+        if left<start or right>stop or left>=right:
+            raise ValueError("invalid allocated interval")
+        if left>cursor:
+            gaps.append([cursor,left])
+        cursor=max(cursor,right)
+    if cursor<stop:
+        gaps.append([cursor,stop])
+    return gaps
+
+
 def resolve_input(raw, build, roots):
     path = Path(raw)
     if not path.is_absolute():
@@ -190,14 +206,14 @@ def attribution(map_text, sections, build, roots, archives, inspect_archive, ins
             "archive_occurrence":occurrence if member else None,
             "compile_match":compile_match(occurrence,compiled),
             "sections":{k:{"map_rows":len(v), "map_row_bytes":sum(b-a for a,b in v),
-                            "union_bytes":union_bytes(v)} for k,v in sorted(by_section.items())}})
+                            "union_bytes":union_bytes(v),"map_spans":[[a,b] for a,b in sorted(v)]} for k,v in sorted(by_section.items())}})
     section_rows = {}
     for name, (addr, size) in sorted(sections.items()):
         count = union_bytes(covered[name])
         if count > size:
             raise ValueError("section coverage exceeds ELF section")
         section_rows[name] = {"address":addr, "elf_bytes":size, "attributed_union_bytes":count,
-                              "unattributed_bytes":size-count}
+                              "unattributed_bytes":size-count,"unattributed_spans":uncovered_spans(addr,addr+size,covered[name])}
     if not any(row["sections"].get(".flash.text", row["sections"].get(".text")) for row in rows):
         raise ValueError("no retained text attribution")
     return {"scope":SCOPE,"retained_inputs":rows,"direct_object_evidence":direct,

@@ -29,7 +29,7 @@ class PackageTests(unittest.TestCase):
         self.manifest=self.root/"manifest.json";self.inventory=self.root/"inventory.json"
         self.output=self.root/"package.zip"
         self.inv={"scope":"SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
-                  "source_commit":"1"*40,"schema_version":3,"complete_sbom":False,"license_review_complete":False,
+                  "source_commit":"1"*40,"schema_version":4,"complete_sbom":False,"license_review_complete":False,
                   "compile_commands_sha256":"a"*64,
                   "compile_input_files":{"first_party/firmware/candidate_signed_exchange/main/selected_runtime.cpp":{"sha256":"a"*64,"bytes":20},
                                          "sdk/components/a/a.c":{"sha256":"b"*64,"bytes":20}},
@@ -42,7 +42,7 @@ class PackageTests(unittest.TestCase):
                   "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
                       "elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
                       "retained_inputs":[{"input":"build/lib.a","member":"a.o","archive_occurrence":{"occurrence":1,"payload_offset":100,"sha256":"c"*64,"bytes":10},
-                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8}}}],"allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2}},"unresolved_map_rows":{},
+                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8,"map_spans":[[100,108]]}}}],"allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2,"unattributed_spans":[[108,110]]}},"unresolved_map_rows":{},
                       "historical_name_ambiguous_or_missing_rows":0,"resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0,
                       "source_provenance_scope":"EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION"},
                   "sbom_evidence":{"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE","components":[{"license_concluded":"NOASSERTION","retention":"MATCHED_ALLOCATED_MAP_MEMBER",
@@ -88,7 +88,7 @@ class PackageTests(unittest.TestCase):
                                         "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,"artifact_uploaded":False,
                                         "retained_link_evidence":{"elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,
                                             "sbom_components":1,"toolchain_license_file_count":0,"retained_archive_members":1,
-                                            "allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2}},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
+                                            "allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2,"unattributed_spans":[[108,110]]}},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
                                             "matched_archive_count":1,"retained_direct_objects":0,
                                             "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,
                                             "license_conclusion":"NOASSERTION","retained_rows_sha256":self.row_digest,"sbom_components_sha256":self.component_digest,
@@ -354,5 +354,51 @@ class PackageTests(unittest.TestCase):
     def test_rebound_companion_path(self):
         self.m["companion_evidence"]["linked_elf"]["path"]="other.elf";self.write_inputs()
         with self.assertRaisesRegex(ValueError,"companion artifact identity mismatch"):self.create()
+
+    def rebind_section_summary(self):
+        self.rebind_mutated_inventory()
+        self.m["dependency_inventory"]["retained_link_evidence"]["allocated_sections"]=self.inv["retained_link_evidence"]["allocated_sections"]
+        self.manifest.write_text(json.dumps(self.m))
+
+    def test_rebound_span_outside_elf(self):
+        self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]["map_spans"]=[[103,111]]
+        self.rebind_mutated_inventory()
+        with self.assertRaisesRegex(ValueError,"invalid exact retained map spans"):self.create()
+
+    def test_rebound_false_row_union(self):
+        s=self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]
+        s.update(map_rows=2,map_row_bytes=8,union_bytes=8,map_spans=[[100,104],[102,106]])
+        self.rebind_mutated_inventory()
+        with self.assertRaisesRegex(ValueError,"invalid exact retained map spans"):self.create()
+
+    def test_rebound_false_global_union(self):
+        s=self.inv["retained_link_evidence"]["allocated_sections"][".flash.text"]
+        s.update(attributed_union_bytes=9,unattributed_bytes=1,unattributed_spans=[[109,110]])
+        self.rebind_section_summary()
+        with self.assertRaisesRegex(ValueError,"allocated section union or gap mismatch"):self.create()
+
+    def test_rebound_false_uncovered_span(self):
+        s=self.inv["retained_link_evidence"]["allocated_sections"][".flash.text"]
+        s["unattributed_spans"]=[[100,102]]
+        self.rebind_section_summary()
+        with self.assertRaisesRegex(ValueError,"allocated section union or gap mismatch"):self.create()
+
+    def test_rebound_unsorted_map_spans(self):
+        s=self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]
+        s.update(map_rows=2,map_row_bytes=8,union_bytes=8,map_spans=[[104,108],[100,104]])
+        self.rebind_mutated_inventory()
+        with self.assertRaisesRegex(ValueError,"invalid exact retained map spans"):self.create()
+
+    def test_rebound_resolved_row_wrong_span(self):
+        l=self.inv["retained_link_evidence"];r=l["retained_inputs"][0]
+        detail={"input":r["input"],"member":r["member"],"occurrence":r["archive_occurrence"],
+                "input_section":".text.x","output_section":".flash.text","address":101,"bytes":8,
+                "reason":"UNIQUE_POSITIVE_ALLOCATED_INPUT_SECTION"}
+        l["historical_name_ambiguous_or_missing_rows"]=1;l["resolved_duplicate_rows"]=[detail]
+        self.rebind_mutated_inventory()
+        binding=self.m["dependency_inventory"]["retained_link_evidence"]
+        binding.update(historical_name_ambiguous_or_missing_rows=1,resolved_duplicate_rows=[detail])
+        self.manifest.write_text(json.dumps(self.m))
+        with self.assertRaisesRegex(ValueError,"resolved occurrence span mismatch"):self.create()
 
 if __name__=="__main__":unittest.main()

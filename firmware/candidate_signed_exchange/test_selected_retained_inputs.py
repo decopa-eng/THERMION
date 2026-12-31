@@ -11,7 +11,7 @@ from selected_archive_occurrences import (archive_occurrences, allocated_member_
                                           compile_match, symbol_evidence, member_symbol_evidence,
                                           corroborate_duplicate)
 from selected_retained_inputs import (allocated_sections, attribution, sbom_evidence, toolchain_license_evidence,
-                                      union_bytes, classify_provenance, observed_source_license_tags)
+                                      union_bytes, uncovered_spans, classify_provenance, observed_source_license_tags)
 
 HEADER = "Linker script and memory map\n"
 ELF = """  [ 1] .flash.text PROGBITS 42000000 001000 000040 00 AX 0 0 4
@@ -69,6 +69,20 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual({x["member"] for x in link["retained_inputs"]},{"a.o","b.obj",None})
         self.assertEqual(link["allocated_sections"][".flash.text"]["attributed_union_bytes"],40)
         self.assertEqual(link["allocated_sections"][".flash.text"]["unattributed_bytes"],24)
+
+    def test_exact_map_spans_and_gap(self):
+        link=self.run_map()
+        row=next(r for r in link["retained_inputs"] if r["member"]=="a.o")
+        self.assertEqual(row["sections"][".flash.text"]["map_spans"],
+                         [[0x42000000,0x42000010],[0x42000008,0x42000010]])
+        self.assertEqual(row["sections"][".flash.text"]["map_row_bytes"],24)
+        self.assertEqual(row["sections"][".flash.text"]["union_bytes"],16)
+        self.assertEqual(link["allocated_sections"][".flash.text"]["unattributed_spans"],[[0x42000028,0x42000040]])
+
+    def test_uncovered_spans_overlap_and_empty(self):
+        self.assertEqual(uncovered_spans(0,10,[(1,4),(3,7),(9,10)]),[[0,1],[7,9]])
+        self.assertEqual(uncovered_spans(0,10,[]),[[0,10]])
+        with self.assertRaises(ValueError):uncovered_spans(0,10,[(9,11)])
 
     def test_nonzero_bounds(self):
         out=self.run_map(TEXT.replace(" .text.direct 0x42000020 0x08 direct.o"," .text.direct 0x4200003c 0x08 direct.o"))

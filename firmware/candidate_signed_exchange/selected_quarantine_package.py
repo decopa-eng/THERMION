@@ -68,7 +68,7 @@ def strict_json(raw):
 def validate_retained_semantics(inv, summary):
     """Cross-check structure, not the authenticity of supplied hashes."""
     from collections import defaultdict
-    from selected_retained_inputs import component_license_observations
+    from selected_retained_inputs import component_license_observations, union_bytes, uncovered_spans
     def integer(value, minimum=0):
         return type(value) is int and value >= minimum
     def identity(value):
@@ -81,9 +81,10 @@ def validate_retained_semantics(inv, summary):
     if not sections or set(archives)&set(direct) or any(not identity(x) for x in [*archives.values(),*direct.values()]):
         raise ValueError("invalid retained input identity")
     source_files=inv.get("compile_input_files",{})
-    rows=defaultdict(list); identities=set(); offsets=set(); coverage=defaultdict(int)
+    rows=defaultdict(list); identities=set(); offsets=set(); coverage=defaultdict(list); occurrence_spans={}
     for section in sections.values():
         if (not integer(section.get("address")) or not integer(section.get("elf_bytes"),1)
+            or section["address"]+section["elf_bytes"]>(1 << 32)
             or not integer(section.get("attributed_union_bytes")) or not integer(section.get("unattributed_bytes"))
             or section["attributed_union_bytes"]+section["unattributed_bytes"]!=section["elf_bytes"]):
             raise ValueError("invalid allocated section coverage")
@@ -125,10 +126,43 @@ def validate_retained_semantics(inv, summary):
                 or not integer(v.get("map_row_bytes"),1) or not integer(v.get("union_bytes"),1)
                 or v["union_bytes"]>v["map_row_bytes"] or v["union_bytes"]>sections[name_section]["attributed_union_bytes"]):
                 raise ValueError("invalid retained span accounting")
-            coverage[name_section]+=v["union_bytes"]
+            sec=sections[name_section]; spans=v.get("map_spans")
+            if (not isinstance(spans,list) or len(spans)!=v["map_rows"]
+                or any(not isinstance(span,list) or len(span)!=2
+                       or not all(integer(x) for x in span)
+                       or not sec["address"]<=span[0]<span[1]<=sec["address"]+sec["elf_bytes"] for span in spans)
+                or spans!=sorted(spans)
+                or sum(b-a for a,b in spans)!=v["map_row_bytes"]
+                or union_bytes(spans)!=v["union_bytes"]):
+                raise ValueError("invalid exact retained map spans")
+            coverage[name_section].extend(spans)
+            occurrence_spans[(key,name_section)]={tuple(x) for x in spans}
         rows[name].append(row)
-    if not rows or any(v["attributed_union_bytes"]>coverage[k] for k,v in sections.items()):
+    if not rows:
         raise ValueError("retained span coverage incomplete")
+    for k,v in sections.items():
+        spans=coverage[k]
+        missing=uncovered_spans(v["address"],v["address"]+v["elf_bytes"],spans)
+        if (v["attributed_union_bytes"]!=union_bytes(spans)
+            or v.get("unattributed_spans")!=missing
+            or v["unattributed_bytes"]!=sum(b-a for a,b in missing)):
+            raise ValueError("allocated section union or gap mismatch")
+    # Every previously ambiguous row claimed resolved must be present
+    # in the exact occurrence and section, not just in an aggregate count.
+    resolved_keys=set()
+    for detail in link["resolved_duplicate_rows"]:
+        occ=detail["occurrence"]
+        key=(detail["input"],detail["member"],occ["occurrence"])
+        address=detail["address"]; length=detail["bytes"]; section=detail["output_section"]
+        distinct=(key,section,address,length,detail.get("input_section"))
+        if (not integer(address) or not integer(length,1) or distinct in resolved_keys
+            or detail.get("reason") not in ("UNIQUE_POSITIVE_ALLOCATED_INPUT_SECTION","UNIQUE_OBJECT_MAP_FINAL_ELF_SYMBOL")
+            or (address,address+length) not in occurrence_spans.get((key,section),set())):
+            raise ValueError("resolved occurrence span mismatch")
+        actual=next((r["archive_occurrence"] for r in rows[detail["input"]] if r["member"]==detail["member"] and r["archive_occurrence"]["occurrence"]==occ["occurrence"]),None)
+        if actual!=occ:
+            raise ValueError("resolved occurrence identity mismatch")
+        resolved_keys.add(distinct)
     if set(direct)!=set(n for n in rows if n in direct):
         raise ValueError("direct object retention mismatch")
     if summary.get("matched_archive_count")!=len(set(rows)&set(archives)) or summary.get("retained_direct_objects")!=len(direct):
@@ -296,12 +330,12 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     if inv.get("scope")!="SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE" or any(inv.get(k) is not False for k in ("complete_sbom","license_review_complete","release_authorized","write_authorized","artifact_uploaded")):
         raise ValueError("dependency inventory scope mismatch")
     validate_build_manifest(m,inv,app)
-    # Rev663 inventory schema: bind map, ELF and occurrence identities as well as the
+    # Exact retained-span inventory schema: bind map, ELF and occurrence identities as well as the
     # archive bytes. Do not accept a legacy or promoted SBOM disposition.
     link=inv.get("retained_link_evidence",{})
     sbom=inv.get("sbom_evidence",{})
     summary=binding.get("retained_link_evidence",{})
-    if inv.get("schema_version")!=3 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
+    if inv.get("schema_version")!=4 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
         raise ValueError("retained input evidence scope")
     if link.get("elf_sha256")!=m["image_identity"]["embedded_elf_sha256"] or link.get("elf_sha256")!=m["companion_evidence"]["linked_elf"]["sha256"] or link.get("elf_sha256")!=summary.get("elf_sha256") or link.get("link_map_sha256")!=inv.get("link_map_sha256") or link.get("link_map_sha256")!=summary.get("link_map_sha256"):
         raise ValueError("retained input evidence identity")
@@ -419,7 +453,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "member_sha256":{name:sha(entries[name]) for name in NAMES},
             "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
             "actual_app_integrity_recomputed":True,"generated_slot_metadata_checked":True,
-            "build_manifest_inventory_binding_checked":True,
+            "build_manifest_inventory_binding_checked":True,"allocated_span_union_recomputed":True,
             "artifact_uploaded":False,"flash_authorized":False,"ota_admitted":False,
             "device_compatibility_verified":False,"release_authorized":False,
             "product_acceptance":False,"runtime_executed":False}
