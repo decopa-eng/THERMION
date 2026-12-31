@@ -1,9 +1,9 @@
 import json
 import hashlib
 import struct
-from selected_image_identity import audit_image_identity, audit_static_web_payload
+from selected_image_identity import audit_image_identity, audit_static_web_payload, audit_elf_image_sections, recompute_elf_image_sections
 from selected_image_fit import audit_image_fit, audit_flash_parameters, recompute_partition_fit
-from selected_retained_inputs import recompute_linker_gap
+from selected_retained_inputs import recompute_linker_gap, allocated_section_records
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +18,9 @@ class PackageTests(unittest.TestCase):
         # Use the exact CI-local target build once per suite.
         build=Path(__file__).resolve().parent/"build"
         cls.real_app=(build/"thm_selected_runtime.bin").read_bytes()
-        cls.elf_identity=sha((build/"thm_selected_runtime.elf").read_bytes())
+        cls.real_elf=(build/"thm_selected_runtime.elf").read_bytes()
+        cls.elf_identity=sha(cls.real_elf)
+        cls.elf_records=allocated_section_records(subprocess.check_output(["riscv32-esp-elf-readelf","-SW",str(build/"thm_selected_runtime.elf")],text=True))
         cls.table=(build/"partition_table/partition-table.bin").read_bytes()
         cls.config=(build.parent/"sdkconfig").read_text()
         # Positive fixture uses the exact build-time asset and its actual BIN
@@ -43,9 +45,11 @@ class PackageTests(unittest.TestCase):
         self.app=self.root/"app.bin";self.app.write_bytes(self.real_app)
         self.manifest=self.root/"manifest.json";self.inventory=self.root/"inventory.json"
         self.output=self.root/"package.zip"
-        self.elf_section_row="[ 1] .flash.text PROGBITS 00000064 001000 00000a 00 AX 0 0 4"
-        self.base_section={"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2,"unattributed_spans":[[108,110]],
-                           "linker_gap_evidence":recompute_linker_gap(".flash.text",100,110,self.elf_section_row,[[100,108]],[],[])}
+        self.real_text_address,_,real_row=self.elf_records[".flash.text"]
+        self.real_text_file_offset=int(real_row.split("]",1)[1].split()[3],16)
+        self.elf_section_row=f"[ 1] .flash.text PROGBITS {self.real_text_address:08x} {self.real_text_file_offset:06x} 00000a 00 AX 0 0 4"
+        self.base_section={"address":self.real_text_address,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2,"unattributed_spans":[[self.real_text_address+8,self.real_text_address+10]],
+                           "linker_gap_evidence":recompute_linker_gap(".flash.text",self.real_text_address,self.real_text_address+10,self.elf_section_row,[[self.real_text_address+0,self.real_text_address+8]],[],[])}
         self.inv={"scope":"SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
                   "source_commit":"1"*40,"schema_version":6,"complete_sbom":False,"license_review_complete":False,
                   "compile_commands_sha256":"a"*64,
@@ -60,7 +64,7 @@ class PackageTests(unittest.TestCase):
                   "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
                       "elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
                       "retained_inputs":[{"input":"build/lib.a","member":"a.o","archive_occurrence":{"occurrence":1,"payload_offset":100,"sha256":"c"*64,"bytes":10},
-                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8,"map_spans":[[100,108]]}}}],"allocated_sections":{".flash.text":json.loads(json.dumps(self.base_section))},"unresolved_map_rows":{},
+                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8,"map_spans":[[self.real_text_address+0,self.real_text_address+8]]}}}],"allocated_sections":{".flash.text":json.loads(json.dumps(self.base_section))},"unresolved_map_rows":{},
                       "historical_name_ambiguous_or_missing_rows":0,"resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0,
                       "source_provenance_scope":"EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION"},
                   "sbom_evidence":{"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE","components":[{"license_concluded":"NOASSERTION","retention":"MATCHED_ALLOCATED_MAP_MEMBER",
@@ -71,7 +75,7 @@ class PackageTests(unittest.TestCase):
                       "linked_code_attribution_complete":False,"source_license_observations":{},"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
-                "schema_version":5,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
+                "schema_version":6,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
                 "sdk":{"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
                        "container":"espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
                        "compiler_version":"15.2.0","target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
@@ -88,11 +92,13 @@ class PackageTests(unittest.TestCase):
                     "license_review_complete":False,"license_file_sha256":{"LICENSE":"d"*64}},
                 "source_commit":"1"*40,"app_payload":{"bytes":len(self.real_app),"sha256":sha(self.real_app),"path":"thm_selected_runtime.bin"},
                 "image_identity":audit_image_identity(self.real_app,self.elf_sha),
-                "companion_evidence":{"linked_elf":{"sha256":self.elf_sha,"bytes":1,"path":"thm_selected_runtime.elf"},
+                "companion_evidence":{"linked_elf":{"sha256":self.elf_sha,"bytes":len(self.real_elf),"path":"thm_selected_runtime.elf"},
                                       "partition_table":{"sha256":sha(self.table),"bytes":len(self.table),"path":"partition_table/partition-table.bin"}},
                 "generated_partition_fit":self.fit,
                 "generated_flash_parameters":audit_flash_parameters(self.config,self.real_app,self.fit),
                 **{k:False for k in FALSE_FLAGS}}
+        self.m["elf_image_section_binding"]=recompute_elf_image_sections(self.real_app,self.m["image_identity"]["app_segment_layout"],
+            self.inv["retained_link_evidence"]["allocated_sections"],len(self.real_elf),self.elf_sha)
         self.row_digest=sha(json.dumps(self.inv["retained_link_evidence"]["retained_inputs"],sort_keys=True,separators=(",",":")).encode())
         self.component_digest=sha(json.dumps(self.inv["sbom_evidence"]["components"],sort_keys=True,separators=(",",":")).encode())
         self.write_inputs()
@@ -572,6 +578,65 @@ class PackageTests(unittest.TestCase):
         self.write_inputs()
         with self.assertRaises(ValueError):self.create()
 
+    def actual_elf_sections(self):
+        return {name:{"address":addr,"elf_bytes":size,"linker_gap_evidence":{"elf_section_row":row}}
+                for name,(addr,size,row) in self.elf_records.items()}
+
+    def test_exact_actual_elf_app_bytes(self):
+        witness=audit_elf_image_sections(self.real_app,self.m["image_identity"]["app_segment_layout"],
+            self.actual_elf_sections(),self.real_elf,self.elf_sha)
+        self.assertGreater(witness["file_backed_sections"],1)
+        self.assertGreater(witness["nobits_metadata_sections"],0)
+        self.assertEqual(witness["sections"][".flash.appdesc"]["disposition"],
+                         "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED")
+        self.assertFalse(witness["elf_contents_in_archive"])
+        # Actual exact C3 build splits DRAM section across two app records.
+        dram=witness["sections"][".dram0.data"]
+        self.assertEqual(sum(c["bytes"] for c in dram["app_chunks"]),dram["bytes"])
+        self.assertEqual(len(dram["app_chunks"]),2)
+        self.assertTrue(self.create()["elf_app_section_correlation_recomputed"])
+
+    def test_actual_elf_wrong_file_offset(self):
+        sections=self.actual_elf_sections()
+        row=sections[".flash.text"]["linker_gap_evidence"]["elf_section_row"]
+        fields=row.split("]",1)[1].split()
+        fields[3]="000000"
+        sections[".flash.text"]["linker_gap_evidence"]["elf_section_row"]="[ 1] "+" ".join(fields)
+        with self.assertRaisesRegex(ValueError,"actual linked ELF section differs"):
+            audit_elf_image_sections(self.real_app,self.m["image_identity"]["app_segment_layout"],
+                sections,self.real_elf,self.elf_sha)
+
+    def test_actual_split_dram_gap_refused(self):
+        layout=json.loads(json.dumps(self.m["image_identity"]["app_segment_layout"]))
+        sections=self.actual_elf_sections()
+        dram=sections[".dram0.data"]
+        layout["segments"]=[r for r in layout["segments"] if r["load_address"]!=dram["address"]]
+        with self.assertRaisesRegex(ValueError,"outside contiguous app payload"):
+            recompute_elf_image_sections(self.real_app,layout,sections,len(self.real_elf),self.elf_sha)
+
+    def test_rebound_false_elf_section_payload_hash(self):
+        self.m["elf_image_section_binding"]["sections"][".flash.text"]["app_sha256"]="0"*64
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"recomputed ELF app section binding mismatch"):self.create()
+
+    def test_rebound_elf_section_offset_beyond_companion(self):
+        section=self.inv["retained_link_evidence"]["allocated_sections"][".flash.text"]
+        gap=section["linker_gap_evidence"]
+        gap["elf_section_row"]=self.elf_section_row.replace(f"{self.real_text_file_offset:06x}",f"{len(self.real_elf):x}")
+        self.rebind_section_summary()
+        with self.assertRaisesRegex(ValueError,"ELF file-backed section bounds"):self.create()
+
+    def test_rebound_elf_section_omission(self):
+        self.m["elf_image_section_binding"]["sections"]={}
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"recomputed ELF app section binding mismatch"):self.create()
+
+    def test_refuse_legacy_manifest_without_elf_section_binding(self):
+        self.m["schema_version"]=5
+        self.m.pop("elf_image_section_binding")
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
     def test_rebound_wrong_selected_profile(self):
         self.m["profile"]="PRODUCT_RELEASE";self.write_inputs()
         with self.assertRaisesRegex(ValueError,"selected manifest profile"):self.create()
@@ -614,35 +679,35 @@ class PackageTests(unittest.TestCase):
         self.manifest.write_text(json.dumps(self.m))
 
     def test_rebound_span_outside_elf(self):
-        self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]["map_spans"]=[[103,111]]
+        self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]["map_spans"]=[[self.real_text_address+3,self.real_text_address+11]]
         self.rebind_mutated_inventory()
         with self.assertRaisesRegex(ValueError,"invalid exact retained map spans"):self.create()
 
     def gap_fixture(self, fill_rows=(), unresolved_rows=()):
         section=self.inv["retained_link_evidence"]["allocated_sections"][".flash.text"]
-        section["linker_gap_evidence"]=recompute_linker_gap(".flash.text",100,110,self.elf_section_row,[[100,108]],list(fill_rows),list(unresolved_rows))
+        section["linker_gap_evidence"]=recompute_linker_gap(".flash.text",self.real_text_address,self.real_text_address+10,self.elf_section_row,[[self.real_text_address+0,self.real_text_address+8]],list(fill_rows),list(unresolved_rows))
         self.rebind_section_summary()
         return section["linker_gap_evidence"]
 
     def test_explicit_fill_roundtrip(self):
-        gap=self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}])
+        gap=self.gap_fixture([{"line":8,"span":[self.real_text_address+8,self.real_text_address+10],"raw":f"*fill* 0x{self.real_text_address+8:x} 0x2"}])
         self.assertEqual((gap["explicit_fill_bytes"],gap["unexplained_bytes"]),(2,0))
         self.assertTrue(self.create()["linker_gap_disposition_recomputed"])
 
     def test_rebound_fill_raw_span_drift(self):
-        gap=self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}])
-        gap["fill_rows"][0]["raw"]="*fill* 0x6d 0x1"
+        gap=self.gap_fixture([{"line":8,"span":[self.real_text_address+8,self.real_text_address+10],"raw":f"*fill* 0x{self.real_text_address+8:x} 0x2"}])
+        gap["fill_rows"][0]["raw"]=f"*fill* 0x{self.real_text_address+9:x} 0x1"
         self.rebind_section_summary()
         with self.assertRaisesRegex(ValueError,"invalid explicit linker fill row"):self.create()
 
     def test_rebound_fill_overlaps_member(self):
-        gap=self.gap_fixture([{"line":8,"span":[106,110],"raw":"*fill* 0x6a 0x4"}])
-        gap.update(explicit_fill_spans=[[106,110]],explicit_fill_bytes=4,fill_conflict_bytes=0,fill_conflict_spans=[])
+        gap=self.gap_fixture([{"line":8,"span":[self.real_text_address+6,self.real_text_address+10],"raw":f"*fill* 0x{self.real_text_address+6:x} 0x4"}])
+        gap.update(explicit_fill_spans=[[self.real_text_address+6,self.real_text_address+10]],explicit_fill_bytes=4,fill_conflict_bytes=0,fill_conflict_spans=[])
         self.rebind_section_summary()
         with self.assertRaisesRegex(ValueError,"linker gap disposition mismatch"):self.create()
 
     def test_rebound_false_nobits_disposition(self):
-        gap=self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}])
+        gap=self.gap_fixture([{"line":8,"span":[self.real_text_address+8,self.real_text_address+10],"raw":f"*fill* 0x{self.real_text_address+8:x} 0x2"}])
         gap.update(elf_section_type="NOBITS",non_file_backed_fill_bytes=2,other_fill_bytes=0)
         self.rebind_section_summary()
         with self.assertRaisesRegex(ValueError,"linker gap disposition mismatch"):self.create()
@@ -654,44 +719,44 @@ class PackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"linker gap disposition mismatch"):self.create()
 
     def test_rebound_duplicate_fill_line(self):
-        gap=self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}])
+        gap=self.gap_fixture([{"line":8,"span":[self.real_text_address+8,self.real_text_address+10],"raw":f"*fill* 0x{self.real_text_address+8:x} 0x2"}])
         gap["fill_rows"].append(dict(gap["fill_rows"][0]))
         self.rebind_section_summary()
         with self.assertRaisesRegex(ValueError,"invalid linker gap row bounds or order"):self.create()
 
     def test_rebound_unresolved_count_drift(self):
-        self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}],
-                         [{"line":9,"span":[109,110],"reason":"unresolved_input_path"}])
+        self.gap_fixture([{"line":8,"span":[self.real_text_address+8,self.real_text_address+10],"raw":f"*fill* 0x{self.real_text_address+8:x} 0x2"}],
+                         [{"line":9,"span":[self.real_text_address+9,self.real_text_address+10],"reason":"unresolved_input_path"}])
         with self.assertRaisesRegex(ValueError,"unresolved linker input accounting mismatch"):self.create()
 
     def test_rebound_false_row_union(self):
         s=self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]
-        s.update(map_rows=2,map_row_bytes=8,union_bytes=8,map_spans=[[100,104],[102,106]])
+        s.update(map_rows=2,map_row_bytes=8,union_bytes=8,map_spans=[[self.real_text_address+0,self.real_text_address+4],[self.real_text_address+2,self.real_text_address+6]])
         self.rebind_mutated_inventory()
         with self.assertRaisesRegex(ValueError,"invalid exact retained map spans"):self.create()
 
     def test_rebound_false_global_union(self):
         s=self.inv["retained_link_evidence"]["allocated_sections"][".flash.text"]
-        s.update(attributed_union_bytes=9,unattributed_bytes=1,unattributed_spans=[[109,110]])
+        s.update(attributed_union_bytes=9,unattributed_bytes=1,unattributed_spans=[[self.real_text_address+9,self.real_text_address+10]])
         self.rebind_section_summary()
         with self.assertRaisesRegex(ValueError,"allocated section union or gap mismatch"):self.create()
 
     def test_rebound_false_uncovered_span(self):
         s=self.inv["retained_link_evidence"]["allocated_sections"][".flash.text"]
-        s["unattributed_spans"]=[[100,102]]
+        s["unattributed_spans"]=[[self.real_text_address+0,self.real_text_address+2]]
         self.rebind_section_summary()
         with self.assertRaisesRegex(ValueError,"allocated section union or gap mismatch"):self.create()
 
     def test_rebound_unsorted_map_spans(self):
         s=self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]
-        s.update(map_rows=2,map_row_bytes=8,union_bytes=8,map_spans=[[104,108],[100,104]])
+        s.update(map_rows=2,map_row_bytes=8,union_bytes=8,map_spans=[[self.real_text_address+4,self.real_text_address+8],[self.real_text_address+0,self.real_text_address+4]])
         self.rebind_mutated_inventory()
         with self.assertRaisesRegex(ValueError,"invalid exact retained map spans"):self.create()
 
     def test_rebound_resolved_row_wrong_span(self):
         l=self.inv["retained_link_evidence"];r=l["retained_inputs"][0]
         detail={"input":r["input"],"member":r["member"],"occurrence":r["archive_occurrence"],
-                "input_section":".text.x","output_section":".flash.text","address":101,"bytes":8,
+                "input_section":".text.x","output_section":".flash.text","address":self.real_text_address+1,"bytes":8,
                 "reason":"UNIQUE_POSITIVE_ALLOCATED_INPUT_SECTION"}
         l["historical_name_ambiguous_or_missing_rows"]=1;l["resolved_duplicate_rows"]=[detail]
         self.rebind_mutated_inventory()

@@ -163,3 +163,107 @@ def audit_static_web_payload(app, segment_index, segment_offset, gzip_bytes, raw
             "segment_index":segment_index,"segment_offset":segment_offset,"load_address":address,
             "gzip_bytes":gzip_bytes,"raw_bytes":raw_bytes,
             "gzip_sha256":hashlib.sha256(payload).hexdigest(),"raw_sha256":hashlib.sha256(raw).hexdigest()}
+
+
+def recompute_elf_image_sections(app, layout, sections, elf_size, elf_sha256):
+    """Bind packaged allocated-section metadata to actual app bytes.
+
+    The linked ELF is not an archive member. Its file offsets and NOBITS
+    declarations remain build observations, not independently proven by
+    replaying this witness. Only file-backed app spans are corroborated.
+    """
+    from selected_retained_inputs import SECTION
+    if (type(elf_size) is not int or elf_size <= 0
+            or not isinstance(sections, dict) or not 1 <= len(sections) <= 256
+            or not isinstance(elf_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", elf_sha256)):
+        raise ValueError("invalid ELF section binding inputs")
+    rows, files, loads = {}, [], []
+    for name, section in sorted(sections.items()):
+        row = section.get("linker_gap_evidence", {}).get("elf_section_row")
+        match = SECTION.fullmatch(row) if isinstance(row, str) else None
+        if not match or match[1] != name or "A" not in match[5]:
+            raise ValueError("invalid ELF section binding row")
+        kind, address, size = match[2], int(match[3], 16), int(match[4], 16)
+        # The pinned readelf row is validated above; the fourth whitespace
+        # field after the closing bracket is its file offset.
+        offset = int(row.split("]", 1)[1].split()[3], 16)
+        if (type(section.get("address")) is not int or section["address"] != address
+                or type(section.get("elf_bytes")) is not int or section["elf_bytes"] != size
+                or size <= 0 or address + size > 1 << 32 or offset > elf_size):
+            raise ValueError("invalid ELF section binding bounds")
+        record = {"type": kind, "address": address, "bytes": size, "elf_file_offset": offset}
+        if kind == "NOBITS":
+            record.update(disposition="NOBITS_METADATA_ONLY", app_chunks=[],
+                          app_sha256=None, normalized_elf_sha256=None)
+        elif kind in ("PROGBITS", "INIT_ARRAY", "FINI_ARRAY", "PREINIT_ARRAY"):
+            if offset + size > elf_size or any(offset < end and start < offset+size for start,end in files):
+                raise ValueError("ELF file-backed section bounds or overlap")
+            files.append((offset, offset+size))
+            if any(address < end and start < address+size for start,end in loads):
+                raise ValueError("overlapping ELF file-backed virtual sections")
+            loads.append((address, address+size))
+            # elf2image may split an ELF section into non-adjacent file records
+            # (actual C3 DRAM data spans two contiguous virtual segments).
+            # Walk in virtual address order, requiring exact contiguous cover,
+            # and retain the original file offset of every contributing chunk.
+            cursor, chunks, payload_parts = address, [], []
+            for segment in sorted(layout["segments"], key=lambda s:s["load_address"]):
+                if segment["region"] == "PADDING":
+                    continue
+                low = segment["load_address"]
+                high = low + segment["bytes"]
+                if high <= cursor or low >= address+size:
+                    continue
+                if low > cursor:
+                    raise ValueError("ELF file-backed section outside contiguous app payload")
+                count = min(high, address+size) - cursor
+                app_offset = segment["payload_offset"] + cursor-low
+                part = app[app_offset:app_offset+count]
+                if len(part) != count:
+                    raise ValueError("ELF section app payload bounds")
+                chunks.append({"segment_index":segment["index"],"address":cursor,
+                               "app_file_offset":app_offset,"bytes":count,
+                               "sha256":hashlib.sha256(part).hexdigest()})
+                payload_parts.append(part)
+                cursor += count
+                if cursor == address+size:
+                    break
+            if cursor != address+size:
+                raise ValueError("ELF file-backed section outside contiguous app payload")
+            payload = b"".join(payload_parts)
+            normalized = payload
+            disposition = "EXACT_FILE_BACKED_APP_BYTES"
+            if name == ".flash.appdesc":
+                # The existing pinned C3 converter injects the ELF SHA-256
+                # into the 32-byte descriptor placeholder after linking.
+                if size != 256 or payload[:4] != bytes.fromhex("3254cdab") or payload[144:176].hex() != elf_sha256:
+                    raise ValueError("ELF section app descriptor injection identity")
+                normalized = payload[:144] + bytes(32) + payload[176:]
+                disposition = "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED"
+            record.update(disposition=disposition, app_chunks=chunks,
+                          app_sha256=hashlib.sha256(payload).hexdigest(),
+                          normalized_elf_sha256=hashlib.sha256(normalized).hexdigest())
+        else:
+            raise ValueError("unsupported allocated ELF section type")
+        rows[name] = record
+    if not files:
+        raise ValueError("missing file-backed ELF app section")
+    return {"scope": "FILE_BACKED_ELF_SECTION_TO_APP_BYTES_CORRELATION_ONLY",
+            "sections": rows, "file_backed_bytes": sum(end-start for start,end in files),
+            "file_backed_sections": len(files), "nobits_metadata_sections": len(rows)-len(files),
+            "elf_sha256": elf_sha256, "elf_bytes": elf_size,
+            "elf_contents_in_archive": False, "physical_memory_verified": False,
+            "runtime_executed": False, "write_authorized": False}
+
+
+def audit_elf_image_sections(app, layout, sections, elf, elf_sha256):
+    """At the exact build, compare every file-backed slice to the real ELF."""
+    if type(elf) is not bytes or hashlib.sha256(elf).hexdigest() != elf_sha256:
+        raise ValueError("ELF section binding companion identity")
+    witness = recompute_elf_image_sections(app, layout, sections, len(elf), elf_sha256)
+    for record in witness["sections"].values():
+        if record["normalized_elf_sha256"] is not None:
+            offset, size = record["elf_file_offset"], record["bytes"]
+            if hashlib.sha256(elf[offset:offset+size]).hexdigest() != record["normalized_elf_sha256"]:
+                raise ValueError("actual linked ELF section differs from app bytes")
+    return witness

@@ -2,7 +2,7 @@
 import hashlib,json,os,pathlib,re,shlex,subprocess,sys,tempfile
 from stack_evidence import stack_for_command,object_path
 from selected_image_fit import audit_image_fit, audit_flash_parameters
-from selected_image_identity import audit_image_identity, audit_static_web_payload
+from selected_image_identity import audit_image_identity, audit_static_web_payload, audit_elf_image_sections
 from esptool.bin_image import LoadFirmwareImage  # separate static web segment observation
 
 def check_image_refusals(data, elf_sha256, prefix_bytes):
@@ -229,6 +229,8 @@ dependency_inventory=build_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,source_commit)
 retained_inputs,sbom=build_retained_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,elf,dependency_inventory,"riscv32-esp-elf-readelf","riscv32-esp-elf-ar")
+elf_image_section_binding=audit_elf_image_sections(binary.read_bytes(),image_identity["app_segment_layout"],
+    retained_inputs["allocated_sections"],elf.read_bytes(),linked_elf["sha256"])
 dependency_inventory.update(schema_version=6,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
 from collections import Counter
 def canonical_sha(value):
@@ -292,7 +294,7 @@ inventory_evidence={**artifact(inventory_path),
     "linked_code_attribution_complete":False,"artifact_uploaded":False}
 print("THERMION_SELECTED_DEPENDENCY_INVENTORY "+json.dumps(inventory_evidence,sort_keys=True))
 manifest={
-    "schema_version":5,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+    "schema_version":6,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
     "dependency_inventory":inventory_evidence,
     "source_commit":source_commit,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
     "sdk":{"commit":sdk_commit,"container":sdk_image,"compiler_version":compiler_version,
@@ -307,7 +309,7 @@ manifest={
         "scope":"RESOLVED_COMPONENT_TREE_AND_LICENSE_FILE_OBSERVATIONS_ONLY",
         "complete_sbom":False,"license_review_complete":False},
     "app_payload":app,"companion_evidence":{"linked_elf":linked_elf,"partition_table":table},
-    "image_identity":image_identity,"generated_partition_fit":fit,"generated_flash_parameters":flash_parameters,
+    "image_identity":image_identity,"elf_image_section_binding":elf_image_section_binding,"generated_partition_fit":fit,"generated_flash_parameters":flash_parameters,
     "archive_created":False,"artifact_uploaded":False,"authenticated":False,
     "device_compatibility_verified":False,"write_authorized":False,
     "ota_admitted":False,"runtime_executed":False,"release_authorized":False,
@@ -366,7 +368,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "elf_bytes":elf.stat().st_size,"elf_sha256":digest(elf),
     "image_bytes":binary.stat().st_size,"image_sha256":digest(binary),
     "generated_partition_fit":fit,"generated_flash_parameters":flash_parameters,
-    "image_identity":image_identity,"app_segment_layout":image_identity["app_segment_layout"],"image_identity_refusals":image_refusals,
+    "image_identity":image_identity,"app_segment_layout":image_identity["app_segment_layout"],"elf_image_section_binding":elf_image_section_binding,"image_identity_refusals":image_refusals,
     "quarantine_manifest":manifest_evidence["file"],
     "dependency_inventory":inventory_evidence,
     "quarantine_package":package_evidence,

@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "Rev679 / WF-20: correlate actual linked ELF file-backed allocated section byte ranges to exact selected app virtual segment payloads, including split contiguous DRAM spans and normalized app descriptor hash injection; preserve NOBITS as metadata-only and independently replay app-side evidence in the quarantine verifier. No ELF bytes in the archive or device/release admission.",
+    "priority": "WF-20: exact Rev679 verification; fit 11/11, inventory 10/10, retained 40/40, package 102/102, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85336,7 +85336,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 678,
+    "revision": 679,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev679 / WF-20: correlate actual linked ELF file-backed allocated section byte ranges to exact selected app virtual segment payloads, including split contiguous DRAM spans and normalized app descriptor hash injection; preserve NOBITS as metadata-only and independently replay app-side evidence in the quarantine verifier. No ELF bytes in the archive or device/release admission.",
+    "next": "WF-20: exact Rev679 verification; fit 11/11, inventory 10/10, retained 40/40, package 102/102, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 678,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678.json",
+      "candidate_revision": 679,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-ELF-APP-SECTION-CORRELATION-REV679.json",
       "latest_verified_revision": 678,
       "latest_verified_commit": "33c33c4d00e868f61def1ce0647c9e8ac5773734",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev679 / WF-20: correlate actual linked ELF file-backed allocated section byte ranges to exact selected app virtual segment payloads, including split contiguous DRAM spans and normalized app descriptor hash injection; preserve NOBITS as metadata-only and independently replay app-side evidence in the quarantine verifier. No ELF bytes in the archive or device/release admission.",
+      "next_executable_action": "WF-20: exact Rev679 verification; fit 11/11, inventory 10/10, retained 40/40, package 102/102, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": "33c33c4d00e868f61def1ce0647c9e8ac5773734",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,7 +85477,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "3d0487611e4f7c496083b16068841fd5ff8c27c0",
+      "candidate_input_commit": "7e948e377c0db879f4b7761133c7149bdd77bdf1",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 678,
@@ -94316,6 +94316,15 @@
           "actual_c3_partition_fit_tests": "11/11",
           "actual_c3_image_identity_refusals": "4/4"
         }
+      },
+      "selected_elf_app_section_correlation": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 679,
+        "receipt": "spec/review/CANDIDATE-SELECTED-ELF-APP-SECTION-CORRELATION-REV679.json",
+        "scope": "SELECTED_ELF_APP_SECTION_CORRELATION",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "observation": "Cross-bind every positive file-backed allocated ELF section observed at exact selected C3 build to actual app bytes, including ordered contiguous virtual chunks across split DRAM records and the bounded app-descriptor ELF-hash injection normalization. Replay actual app portions and metadata from the quarantine archive, keeping NOBITS and absent ELF bytes explicitly unverified by replay. Refuse inconsistent offsets, missing chunks or forged section hashes. Manifest schema 6; no device, write, execution or release admission."
       }
     },
     "historical_integration_through_rev360": {

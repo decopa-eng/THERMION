@@ -11,7 +11,7 @@ import stat
 from pathlib import Path
 import re
 import zipfile
-from selected_image_identity import audit_image_identity, audit_static_web_payload
+from selected_image_identity import audit_image_identity, audit_static_web_payload, recompute_elf_image_sections
 
 MAX_MANIFEST = 2 * 1024 * 1024
 MAX_INVENTORY = 4 * 1024 * 1024
@@ -228,7 +228,7 @@ def validate_build_manifest(m,inv,app):
         return isinstance(value,dict) and integer(value.get("bytes")) and digest(value.get("sha256"))
     def relative(name):
         return isinstance(name,str) and "\\" not in name and all(x not in ("",".","..") for x in name.split("/"))
-    if type(m.get("schema_version")) is not int or m["schema_version"]!=5 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
+    if type(m.get("schema_version")) is not int or m["schema_version"]!=6 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
         raise ValueError("selected manifest profile")
     # These are the reviewed workflow pins, not a device compatibility claim.
     if m.get("sdk")!={"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
@@ -442,6 +442,9 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     if summary.get("retained_components_with_license_observations")!=sum(bool(r["license_observations"]["observed_license_paths"]) for r in retained_components) or summary.get("retained_components_without_license_observations")!=sum(not r["license_observations"]["observed_license_paths"] for r in retained_components):
         raise ValueError("component license summary mismatch")
     validate_retained_semantics(inv,summary)
+    section_binding=recompute_elf_image_sections(app,identity["app_segment_layout"],link["allocated_sections"],elf["bytes"],elf["sha256"])
+    if json.dumps(m.get("elf_image_section_binding"),sort_keys=True,separators=(",",":"))!=json.dumps(section_binding,sort_keys=True,separators=(",",":")):
+        raise ValueError("recomputed ELF app section binding mismatch")
     return commit
 
 
@@ -506,7 +509,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "source_commit":commit,"archive_bytes":len(raw),"archive_sha256":sha(raw),
             "member_sha256":{name:sha(entries[name]) for name in NAMES},
             "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
-            "actual_app_integrity_recomputed":True,"app_virtual_segment_layout_recomputed":True,"generated_slot_metadata_checked":True,
+            "actual_app_integrity_recomputed":True,"app_virtual_segment_layout_recomputed":True,"elf_app_section_correlation_recomputed":True,"generated_slot_metadata_checked":True,
             "generated_partition_table_recomputed":True,"app_flash_declarations_recomputed":True,
             "build_manifest_inventory_binding_checked":True,"allocated_span_union_recomputed":True,
             "linker_gap_disposition_recomputed":True,
