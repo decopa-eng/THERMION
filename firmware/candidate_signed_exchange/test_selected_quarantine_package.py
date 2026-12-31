@@ -83,6 +83,7 @@ class PackageTests(unittest.TestCase):
                                         "bytes":self.inventory.stat().st_size,
                                         "scope":self.inv["scope"],"link_map_sha256":self.inv["link_map_sha256"],
                                         "compile_commands":self.inv["compile_command_count"],"unique_compile_sources":len(self.inv["compile_input_files"]),
+                                        "empty_compile_input_files":sorted(k for k,v in self.inv["compile_input_files"].items() if v["bytes"]==0),
                                         "sdk_component_count":len(self.inv["sdk_component_dispositions"]),"archive_input_count":len(self.inv["link_archive_inputs"]),
                                         "license_file_count":len(self.inv["license_file_evidence"]),
                                         "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,"artifact_uploaded":False,
@@ -400,5 +401,17 @@ class PackageTests(unittest.TestCase):
         binding.update(historical_name_ambiguous_or_missing_rows=1,resolved_duplicate_rows=[detail])
         self.manifest.write_text(json.dumps(self.m))
         with self.assertRaisesRegex(ValueError,"resolved occurrence span mismatch"):self.create()
+
+    def test_exact_empty_compile_source(self):
+        self.inv["compile_input_files"]["build/generated_empty.c"]={"bytes":0,"sha256":sha(b"")}
+        self.inv["compile_groups"]["build"]=1
+        self.inv["compile_command_count"]+=1;self.write_inputs()
+        self.assertTrue(self.create()["build_manifest_inventory_binding_checked"])
+
+    def test_false_empty_compile_source_digest(self):
+        self.inv["compile_input_files"]["build/generated_empty.c"]={"bytes":0,"sha256":"1"*64}
+        self.inv["compile_groups"]["build"]=1
+        self.inv["compile_command_count"]+=1;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"invalid compile source inventory"):self.create()
 
 if __name__=="__main__":unittest.main()

@@ -35,7 +35,7 @@
     "firmware/candidate_signed_exchange/audit_selected_runtime.py"
   ],
   "change": "Record exact retained per-occurrence allocated map intervals (including overlap), recompute each row's count/raw bytes/union and output section union in the offline package verifier, reject impossible addresses and inflated rehashed coverage while retaining partial attribution.",
-  "next_executable_action": "WF-20 / WF-19: exact Rev670 scoped build-audit verification; retained inputs 30/30, package 54/54, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
+  "next_executable_action": "WF-20 / WF-19: exact Rev670 scoped build-audit verification; retained inputs 30/30, package 56/56, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
   "expected_isolated_units": 87,
   "expected_native_checks": 5339,
   "local_focused": {
@@ -46,6 +46,15 @@
   "expected_focused_tests": {
     "retained": 30,
     "package": 54,
+    "inventory": 8
+  },
+  "corrective_expectations": {
+    "prior_exact_source": "5614abc073a3def3dea296c31b31bde85984cb69",
+    "failed_workflow": 52940626949,
+    "failed_job": 163905659240,
+    "diagnostic": "invalid compile source inventory: positive-size requirement too strict for legitimate empty compiler input; exact empty SHA only, record observed names",
+    "retained": 30,
+    "package": 56,
     "inventory": 8
   }
 }

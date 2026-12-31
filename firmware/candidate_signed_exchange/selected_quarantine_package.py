@@ -225,8 +225,16 @@ def validate_build_manifest(m,inv,app):
     if inputs["compile_commands_sha256"]!=inv.get("compile_commands_sha256"):
         raise ValueError("compile command digest mismatch")
     sources=inv["compile_input_files"]; groups=inv["compile_groups"]
-    if not sources or any(not relative(k) or not identity(v) or k.split("/")[0] not in ("build","sdk","managed","first_party","toolchain") for k,v in sources.items()):
-        raise ValueError("invalid compile source inventory")
+    if not sources:
+        raise ValueError("missing compile source inventory")
+    for k,v in sources.items():
+        if (not relative(k) or not isinstance(v,dict) or not integer(v.get("bytes"),0)
+            or not digest(v.get("sha256")) or (v["bytes"]==0 and v["sha256"]!=sha(b""))
+            or k.split("/")[0] not in ("build","sdk","managed","first_party","toolchain")):
+            raise ValueError("invalid compile source inventory: "+str(k)[:200])
+    empty=sorted(k for k,v in sources.items() if v["bytes"]==0)
+    if bindings.get("empty_compile_input_files")!=empty:
+        raise ValueError("empty compile source summary mismatch")
     distinct=Counter()
     for source in sources:
         parts=source.split("/")
