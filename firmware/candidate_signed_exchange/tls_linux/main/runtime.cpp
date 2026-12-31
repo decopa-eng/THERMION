@@ -342,6 +342,13 @@ extern "C" void app_main(){
         const auto task=xTaskGetCurrentTaskHandle();
         if(!task)fail("selected SDK task");
         SdkNetworkOwnerLoop loop(selected,task,1000,5000);
+        // The actual SDK profile must never bypass task identity through the
+        // generic host loop. This constraint is checked at compile time.
+        static_assert([]<class Owner>() constexpr {
+            return !requires(SelectedRuntimeRoot const& root,Owner& owner) {
+                root.local_status_api(owner,true,thm::WebMethod::get);
+            };
+        }.template operator()<NetworkOwnerLoop<SelectedRuntimeRoot>>());
         SdkNetworkOwnerLoop wrong_task(selected,nullptr,1000,5000);
         if(wrong_task.advance().network.state!=NetworkLoopState::invalid)
             fail("selected SDK invalid task");

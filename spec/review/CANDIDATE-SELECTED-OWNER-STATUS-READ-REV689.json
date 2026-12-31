@@ -32,7 +32,8 @@
     "firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp",
     "firmware/candidate_signed_exchange/main/selected_runtime.hpp",
     "firmware/candidate_signed_exchange/native_tests.cpp",
-    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp"
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "SDK profile makes raw host-loop status call ill-formed; compile-time negative assertion. Host retains raw serialized fixture."
   ],
   "change": "Bind the selected typed status response to a one-use quiet serialized owner notification turn and exact root/task identity. Revoke on dispatch, STOP, wait/clock failure and retirement; refuse foreign root/task, no-loop, duplicate, or nonquiet reads. No selected listener or external transport.",
   "next_executable_action": "Rev689 / WF-10/WF-11/WF-15 / INT-344-B: exact one-use selected status-read owner gate, native 5376 per profile, SDK Linux 9/9 and browser fixture, selected C3 link/resource/recovery. Continue through verified Rev691 only.",
@@ -56,5 +57,7 @@
       53014552742
     ],
     "status": "All six main workflows successful at exact shared HEAD."
-  }
+  },
+  "prior_candidate_source": "0b8d6e9e3d27244cd21f4f11f9a7f53ee8ceb64e",
+  "source_self_review_correction": "Explicit SDK-only type gate prevents trusted SDK code inadvertently bypassing actual task identity by selecting the generic host overload."
 }

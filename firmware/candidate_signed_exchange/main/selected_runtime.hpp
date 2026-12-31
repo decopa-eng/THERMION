@@ -49,8 +49,12 @@ public:
     // consume the immutable response before any subsequent owner event.
     // Approval alone, a raw root or a foreign task cannot admit a read.
     template<class Owner> requires (
-        std::is_same_v<Owner,NetworkOwnerLoop<SelectedRuntimeRoot>>||
-        std::is_same_v<Owner,SdkNetworkOwnerLoop<SelectedRuntimeRoot>>)
+#ifdef ESP_PLATFORM
+        std::is_same_v<Owner,SdkNetworkOwnerLoop<SelectedRuntimeRoot>>
+#else
+        std::is_same_v<Owner,NetworkOwnerLoop<SelectedRuntimeRoot>>
+#endif
+        )
     [[nodiscard]] SelectedStatusResponse local_status_api(Owner& owner,bool local_approval,WebMethod method) const noexcept {
         const bool admitted=owner.take_local_read(*this)&&local_approval;
         return SelectedStatusResponse{admitted?selected_status(*this):SelectedStatus::owner_invalid,
