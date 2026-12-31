@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-20: verify exact Rev661 deterministic app-only quarantine archive construction, input and membership digests, negative mutation tests, retained C3 link and selected exclusion. Stop after fourth verified revision. No archive upload, install, flash, OTA or release.",
+    "priority": "OWNER CHECKPOINT AFTER REV661: four verified revisions Rev658–Rev661 completed; stop until explicit continuation. Next single Rev662 / WF-20 / WF-19: close concrete retained ELF object/archive member attribution and toolchain license-evidence gaps in the selected build, produce machine-readable SBOM evidence with explicit unresolved attribution/license states, and verify local quarantine package binding again. No complete license/legal review, external transport admission, physical, field, USB Flasher, product or release authority claim.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,22 +85382,22 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-20: verify exact Rev661 deterministic app-only quarantine archive construction, input and membership digests, negative mutation tests, retained C3 link and selected exclusion. Stop after fourth verified revision. No archive upload, install, flash, OTA or release.",
+    "next": "OWNER CHECKPOINT AFTER REV661: four verified revisions Rev658–Rev661 completed; stop until explicit continuation. Next single Rev662 / WF-20 / WF-19: close concrete retained ELF object/archive member attribution and toolchain license-evidence gaps in the selected build, produce machine-readable SBOM evidence with explicit unresolved attribution/license states, and verify local quarantine package binding again. No complete license/legal review, external transport admission, physical, field, USB Flasher, product or release authority claim.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 661,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-PACKAGE-REV661.json",
-      "latest_verified_revision": 660,
-      "latest_verified_commit": "5323461e2516ce49b33cacec204bb6e660a79864",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json",
+      "latest_verified_revision": 661,
+      "latest_verified_commit": "dbc9914053e5bc5699c8ce472845d489c0ee4a9b",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-PACKAGE-REV661-VERIFIED.json",
       "active_phases": [
         "WF-13",
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-20: verify exact Rev661 deterministic app-only quarantine archive construction, input and membership digests, negative mutation tests, retained C3 link and selected exclusion. Stop after fourth verified revision. No archive upload, install, flash, OTA or release.",
+      "next_executable_action": "OWNER CHECKPOINT AFTER REV661: four verified revisions Rev658–Rev661 completed; stop until explicit continuation. Next single Rev662 / WF-20 / WF-19: close concrete retained ELF object/archive member attribution and toolchain license-evidence gaps in the selected build, produce machine-readable SBOM evidence with explicit unresolved attribution/license states, and verify local quarantine package binding again. No complete license/legal review, external transport admission, physical, field, USB Flasher, product or release authority claim.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85416,7 +85416,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-PACKAGE-REV661-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "dbc9914053e5bc5699c8ce472845d489c0ee4a9b",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85480,18 +85480,18 @@
       "candidate_input_commit": "2b6ab279b8e46b3ea8bab22eef1067bdf30dec2c",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 660,
-        "receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json",
+        "revision": 661,
+        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-PACKAGE-REV661-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 660,
-          "commit": "5323461e2516ce49b33cacec204bb6e660a79864",
-          "receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json",
+          "revision": 661,
+          "commit": "dbc9914053e5bc5699c8ce472845d489c0ee4a9b",
+          "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-PACKAGE-REV661-VERIFIED.json",
           "image_bytes": 665152,
-          "image_sha256": "60d6b3d936ea55b4438d699edbcc782a60046ad95739d9fb69cc055bca71ed94",
+          "image_sha256": "cd8725dc9ca7b27914f7b7d76ca58252f61a549121df562fd79c5c3d06670401",
           "elf_bytes": 14028116,
-          "elf_sha256": "75104eff7a02ae70ba79d07e7ca474d9f0a941ce2e777a3ac829022f833609ff",
+          "elf_sha256": "a69e998528468eba2a45a832c4156159f583e36b8e3b88df03fbaa71acb9c9eb",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85520,7 +85520,7 @@
           "quarantine_manifest": {
             "bytes": 17737,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "12e7b9319d545d73ab34cf89cc698421081536f5dddeb30156bcd4d20bd34ea0"
+            "sha256": "aac786aa909e23033367c27bfa6a63eed9acb03fe8a3043ae7cd1ca2c3e9e84b"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85612,6 +85612,28 @@
             "pair_budget_us": 10000,
             "runtime_executed": false,
             "scope": "SDK_SEQUENTIAL_INTERNAL_8BIT_AND_DMA_SUBSET_LINK_ONLY"
+          },
+          "quarantine_package": {
+            "app_bytes": 665152,
+            "archive_bytes": 876684,
+            "archive_created": true,
+            "archive_sha256": "2c0115d1c52fc80820fd74ba834bcd41674dd2cabfc67250d2567f918b7c9c1f",
+            "artifact_uploaded": false,
+            "device_compatibility_verified": false,
+            "flash_authorized": false,
+            "member_sha256": {
+              "README.txt": "0b4d2592203f92d1457c5268cd9cfefc5d2cbff547706d621bbac0e9675916b3",
+              "SHA256SUMS": "f0ae02878aa2e344f1a826a7ff77891266f703d84e93593e60a015b5cb4b0c04",
+              "selected-app.bin": "cd8725dc9ca7b27914f7b7d76ca58252f61a549121df562fd79c5c3d06670401",
+              "selected-dependency-inventory.json": "f8cf98d381b077ec06d2df9457a338616dd73bbd27bbce2514369566524a835c",
+              "selected-quarantine-manifest.json": "aac786aa909e23033367c27bfa6a63eed9acb03fe8a3043ae7cd1ca2c3e9e84b"
+            },
+            "ota_admitted": false,
+            "product_acceptance": false,
+            "release_authorized": false,
+            "runtime_executed": false,
+            "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
+            "source_commit": "dbc9914053e5bc5699c8ce472845d489c0ee4a9b"
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -87387,8 +87409,8 @@
       },
       "selected_dependency_inventory": {
         "status": "VERIFIED_SCOPED",
-        "revision": 660,
-        "receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json",
+        "revision": 661,
+        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-PACKAGE-REV661-VERIFIED.json",
         "archive_input_count": 75,
         "artifact_uploaded": false,
         "bytes": 192120,
@@ -87401,8 +87423,46 @@
         "path": "selected-dependency-inventory.json",
         "scope": "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
         "sdk_component_count": 57,
-        "sha256": "d91ce450ba8203365511b5b07d1b478d8de12d20cec5a085383f6bc59ec7c0ed",
+        "sha256": "f8cf98d381b077ec06d2df9457a338616dd73bbd27bbce2514369566524a835c",
         "unique_compile_sources": 937
+      },
+      "selected_quarantine_package": {
+        "status": "VERIFIED_SCOPED",
+        "revision": 661,
+        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-PACKAGE-REV661-VERIFIED.json",
+        "app_bytes": 665152,
+        "archive_bytes": 876684,
+        "archive_created": true,
+        "archive_sha256": "2c0115d1c52fc80820fd74ba834bcd41674dd2cabfc67250d2567f918b7c9c1f",
+        "artifact_uploaded": false,
+        "device_compatibility_verified": false,
+        "flash_authorized": false,
+        "member_sha256": {
+          "README.txt": "0b4d2592203f92d1457c5268cd9cfefc5d2cbff547706d621bbac0e9675916b3",
+          "SHA256SUMS": "f0ae02878aa2e344f1a826a7ff77891266f703d84e93593e60a015b5cb4b0c04",
+          "selected-app.bin": "cd8725dc9ca7b27914f7b7d76ca58252f61a549121df562fd79c5c3d06670401",
+          "selected-dependency-inventory.json": "f8cf98d381b077ec06d2df9457a338616dd73bbd27bbce2514369566524a835c",
+          "selected-quarantine-manifest.json": "aac786aa909e23033367c27bfa6a63eed9acb03fe8a3043ae7cd1ca2c3e9e84b"
+        },
+        "ota_admitted": false,
+        "product_acceptance": false,
+        "release_authorized": false,
+        "runtime_executed": false,
+        "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
+        "source_commit": "dbc9914053e5bc5699c8ce472845d489c0ee4a9b"
+      },
+      "owner_pause_after_rev661": {
+        "status": "STOP_AT_EXPLICIT_OWNER_CHECKPOINT",
+        "input_revision": 657,
+        "verification_target": 661,
+        "completed": [
+          658,
+          659,
+          660,
+          661
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 662
       }
     },
     "historical_integration_through_rev360": {
