@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-12 / WF-15 / INT-344-B: verify exact selected local evidence-gated preview, truthful unavailable publication after STOP, and retained bridge regression. Continue only after exact CI and controlled main promotion.",
+    "priority": "Rev660 / WF-13 / WF-19 / WF-20: implement exact selected C3 compile-source and linker archive-input inventory with SDK/managed license-file evidence collected from the matched build, attach it to the quarantine manifest and reject missing/out-of-scope inputs. No complete SBOM/legal review, linked code attribution, external admission or physical/release authority claim. Then prepare a verified local-only quarantine evidence package.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-12 / WF-15 / INT-344-B: verify exact selected local evidence-gated preview, truthful unavailable publication after STOP, and retained bridge regression. Continue only after exact CI and controlled main promotion.",
+    "next": "Rev660 / WF-13 / WF-19 / WF-20: implement exact selected C3 compile-source and linker archive-input inventory with SDK/managed license-file evidence collected from the matched build, attach it to the quarantine manifest and reject missing/out-of-scope inputs. No complete SBOM/legal review, linked code attribution, external admission or physical/release authority claim. Then prepare a verified local-only quarantine evidence package.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 659,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659.json",
-      "latest_verified_revision": 658,
-      "latest_verified_commit": "1ff39447323bf81c2817d20197973746f60a1310",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-OWNER-FRAME-REV658-VERIFIED.json",
+      "latest_verified_revision": 659,
+      "latest_verified_commit": "1c33342533fda1276c8b8d5a7179fe06e370c66b",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-12 / WF-15 / INT-344-B: verify exact selected local evidence-gated preview, truthful unavailable publication after STOP, and retained bridge regression. Continue only after exact CI and controlled main promotion.",
+      "next_executable_action": "Rev660 / WF-13 / WF-19 / WF-20: implement exact selected C3 compile-source and linker archive-input inventory with SDK/managed license-file evidence collected from the matched build, attach it to the quarantine manifest and reject missing/out-of-scope inputs. No complete SBOM/legal review, linked code attribution, external admission or physical/release authority claim. Then prepare a verified local-only quarantine evidence package.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 5335,
+        "native_checks_per_profile": 5339,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 658,
-        "sdk_linux_evidence_commit": "1ff39447323bf81c2817d20197973746f60a1310",
+        "sdk_linux_evidence_revision": 659,
+        "sdk_linux_evidence_commit": "1c33342533fda1276c8b8d5a7179fe06e370c66b",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-OWNER-FRAME-REV658-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "1c33342533fda1276c8b8d5a7179fe06e370c66b",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "d2e9d601b2981e5b9832a83820d20cf7ad05e538",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 658,
-        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-OWNER-FRAME-REV658-VERIFIED.json",
+        "revision": 659,
+        "receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 658,
-          "commit": "1ff39447323bf81c2817d20197973746f60a1310",
-          "receipt": "spec/review/CANDIDATE-SDK-ASYNC-OWNER-FRAME-REV658-VERIFIED.json",
-          "image_bytes": 664576,
-          "image_sha256": "faf61c2ba2cc7ed86fffcf4e46055666bff2496b9c3235a61906447af27130f1",
-          "elf_bytes": 14026288,
-          "elf_sha256": "55f7847f274eb54496c3fec7c28c18dffee097edb71c9e0d6d510fd608977ded",
+          "revision": 659,
+          "commit": "1c33342533fda1276c8b8d5a7179fe06e370c66b",
+          "receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json",
+          "image_bytes": 665152,
+          "image_sha256": "5dd1c9b4e910400bbbb056d7c47bbb30f6d1664af91f0176c72d4aa8dd81821d",
+          "elf_bytes": 14028116,
+          "elf_sha256": "174dc1f237bd15068ced2b18642065bf1b1eadd300b24a162399ab1ef3093519",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85510,19 +85510,19 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 664576,
+            "image_bytes": 665152,
             "ota_admitted": false,
             "partition_count": 3,
-            "remaining_app_bytes": 384000,
+            "remaining_app_bytes": 383424,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 17074,
+            "bytes": 17075,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "b015d1b3840a292d88f22b287ab37deade59cb5300145b2f48c0fc23e65911e9"
+            "sha256": "808068b7bc24e50553734bb9ea385ec3d784b9c54e2873244d52beba120d390d"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -87374,6 +87374,18 @@
         "call_chain_bound": false,
         "runtime_measured": false,
         "selected_registered": false
+      },
+      "selected_evidence_presentation": {
+        "status": "VERIFIED_SCOPED",
+        "revision": 659,
+        "receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json",
+        "scope": "LOCAL_ONLY_EVIDENCE_GATED_SELECTED_STATIC_PREVIEW",
+        "native_new_checks": 4,
+        "sdk_marker": "THERMION_SDK_SELECTED_EVIDENCE_INVALIDATION PASS",
+        "api_available": false,
+        "printer_configured": false,
+        "selected_bridge_registered": false,
+        "physical_operation_authorized": false
       }
     },
     "historical_integration_through_rev360": {
