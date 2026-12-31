@@ -19,11 +19,13 @@ class PackageTests(unittest.TestCase):
                   "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
                       "elf_sha256":"b"*64,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
                       "retained_inputs":[{"input":"build/lib.a","member":"a.o","archive_occurrence":{"occurrence":1,"payload_offset":100,"sha256":"c"*64,"bytes":10},
-                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None}}],"allocated_sections":{},"unresolved_map_rows":{},
+                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8}}}],"allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2}},"unresolved_map_rows":{},
                       "historical_name_ambiguous_or_missing_rows":0,"resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0,
                       "source_provenance_scope":"EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION"},
                   "sbom_evidence":{"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE","components":[{"license_concluded":"NOASSERTION","retention":"MATCHED_ALLOCATED_MAP_MEMBER",
-                          "license_observations":{"scope":"OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION","component_families":[],"observed_license_paths":[],"disposition":"NO_COMPONENT_LICENSE_FILE_MATCHED"}}],
+                          "build_input":"build/lib.a","kind":"archive","identity":{"sha256":"d"*64,"bytes":200},
+                          "retained_members":[{"member":"a.o","occurrence":1}],
+                          "license_observations":{"scope":"OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION","component_families":[],"observed_license_paths":[],"observed_source_license_tags":[],"observed_sdk_distribution_license_paths":[],"disposition":"NO_COMPONENT_LICENSE_FILE_MATCHED"}}],
                       "complete_sbom":False,"license_review_complete":False,"toolchain_license_review_complete":False,
                       "linked_code_attribution_complete":False,"toolchain_license_file_evidence":{}},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
@@ -45,7 +47,8 @@ class PackageTests(unittest.TestCase):
                                         "bytes":self.inventory.stat().st_size,
                                         "retained_link_evidence":{"elf_sha256":"b"*64,"link_map_sha256":"a"*64,
                                             "sbom_components":1,"toolchain_license_file_count":0,"retained_archive_members":1,
-                                            "allocated_sections":{},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
+                                            "allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2}},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
+                                            "matched_archive_count":1,"retained_direct_objects":0,
                                             "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,
                                             "license_conclusion":"NOASSERTION","retained_rows_sha256":self.row_digest,"sbom_components_sha256":self.component_digest,
                                             "compile_match_counts":{"NO_EXACT_COMPILE_OUTPUT":1},"historical_name_ambiguous_or_missing_rows":0,
@@ -137,6 +140,45 @@ class PackageTests(unittest.TestCase):
         self.inv["retained_link_evidence"]["retained_inputs"][0]["source_provenance"]={"status":"EXACT_TOOLCHAIN_DISTRIBUTION_ARCHIVE_MEMBER","archive_identity":None}
         self.row_digest=sha(json.dumps(self.inv["retained_link_evidence"]["retained_inputs"],sort_keys=True,separators=(",",":")).encode())
         self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def rebind_mutated_inventory(self):
+        self.row_digest=sha(json.dumps(self.inv["retained_link_evidence"]["retained_inputs"],sort_keys=True,separators=(",",":")).encode())
+        self.component_digest=sha(json.dumps(self.inv["sbom_evidence"]["components"],sort_keys=True,separators=(",",":")).encode())
+        self.write_inputs()
+
+    def test_rebound_wrong_component_member(self):
+        self.inv["sbom_evidence"]["components"][0]["retained_members"][0]["occurrence"]=2
+        self.rebind_mutated_inventory()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_wrong_archive_identity(self):
+        self.inv["sbom_evidence"]["components"][0]["identity"]["sha256"]="e"*64
+        self.rebind_mutated_inventory()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_outside_archive_occurrence(self):
+        self.inv["retained_link_evidence"]["retained_inputs"][0]["archive_occurrence"]["payload_offset"]=195
+        self.rebind_mutated_inventory()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_bad_span_accounting(self):
+        self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]["union_bytes"]=9
+        self.rebind_mutated_inventory()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_wrong_compile_cardinality(self):
+        self.inv["retained_link_evidence"]["retained_inputs"][0]["compile_match"]["candidates"]=[{"source":"sdk/unknown","object":"build/x.o","source_sha256":"a"*64}]
+        self.rebind_mutated_inventory()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_cross_component_license_route(self):
+        self.inv["license_file_evidence"]={"sdk/components/other/LICENSE":{"bytes":7,"sha256":"1"*64}}
+        self.inv["sbom_evidence"]["components"][0]["license_observations"]["observed_license_paths"]=["sdk/components/other/LICENSE"]
+        self.rebind_mutated_inventory()
+        self.m["dependency_inventory"]["retained_link_evidence"]["retained_components_with_license_observations"]=1
+        self.m["dependency_inventory"]["retained_link_evidence"]["retained_components_without_license_observations"]=0
+        self.manifest.write_text(json.dumps(self.m))
         with self.assertRaises(ValueError):self.create()
 
     def test_legacy_inventory(self):

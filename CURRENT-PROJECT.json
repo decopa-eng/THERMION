@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-20 / WF-19: exact Rev665 scoped build-audit verification; native 5339/5339 each, exact isolated and selected C3 links, retained inputs 28/28, package 19/19, inventory 8/8, retained bridge and record checks. Owner authorization through Rev667 only. Account for all retained rows including 53 prior no exact compile-output matches, observe component-specific or source-header evidence and preserve unknowns.",
+    "priority": "WF-20 / WF-19: exact Rev666 scoped build-audit verification; native 5339/5339 each, exact isolated and selected C3 links, retained inputs 28/28, package 25/25, inventory 8/8, retained bridge and record checks. Owner authorization through Rev667 only. Actual selected package passes semantic validation; six recomputed-digest mutation controls reject.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85336,7 +85336,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 665,
+    "revision": 666,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-20 / WF-19: exact Rev665 scoped build-audit verification; native 5339/5339 each, exact isolated and selected C3 links, retained inputs 28/28, package 19/19, inventory 8/8, retained bridge and record checks. Owner authorization through Rev667 only. Account for all retained rows including 53 prior no exact compile-output matches, observe component-specific or source-header evidence and preserve unknowns.",
+    "next": "WF-20 / WF-19: exact Rev666 scoped build-audit verification; native 5339/5339 each, exact isolated and selected C3 links, retained inputs 28/28, package 25/25, inventory 8/8, retained bridge and record checks. Owner authorization through Rev667 only. Actual selected package passes semantic validation; six recomputed-digest mutation controls reject.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 665,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SOURCE-PROVENANCE-REV665.json",
+      "candidate_revision": 666,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-SEMANTIC-VALIDATION-REV666.json",
       "latest_verified_revision": 663,
       "latest_verified_commit": "420a41ca0dc28dc0cab24c506f3368e8915ff7ff",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-ARCHIVE-OCCURRENCES-REV663-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-20 / WF-19: exact Rev665 scoped build-audit verification; native 5339/5339 each, exact isolated and selected C3 links, retained inputs 28/28, package 19/19, inventory 8/8, retained bridge and record checks. Owner authorization through Rev667 only. Account for all retained rows including 53 prior no exact compile-output matches, observe component-specific or source-header evidence and preserve unknowns.",
+      "next_executable_action": "WF-20 / WF-19: exact Rev666 scoped build-audit verification; native 5339/5339 each, exact isolated and selected C3 links, retained inputs 28/28, package 25/25, inventory 8/8, retained bridge and record checks. Owner authorization through Rev667 only. Actual selected package passes semantic validation; six recomputed-digest mutation controls reject.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85477,11 +85477,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "4023e2c9692660c672dc01051f45279ce81c328e",
+      "candidate_input_commit": "75aa8871e536b76c3d9125406a711d781c83abdd",
       "selected_runtime": {
         "status": "PENDING_EXACT_CI",
-        "revision": 665,
-        "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SOURCE-PROVENANCE-REV665.json",
+        "revision": 666,
+        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-SEMANTIC-VALIDATION-REV666.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -87623,6 +87623,14 @@
         "revision": 665,
         "receipt": "spec/review/CANDIDATE-SELECTED-RETAINED-SOURCE-PROVENANCE-REV665.json",
         "scope": "BUILD_ONLY_ARCHIVE_SOURCE_AND_LICENSE_OBSERVATIONS",
+        "physical_operation_authorized": false,
+        "release_authorized": false
+      },
+      "selected_quarantine_semantic_validation": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 666,
+        "receipt": "spec/review/CANDIDATE-SELECTED-QUARANTINE-SEMANTIC-VALIDATION-REV666.json",
+        "scope": "QUARANTINE_INVENTORY_SEMANTIC_VERIFIER",
         "physical_operation_authorized": false,
         "release_authorized": false
       }

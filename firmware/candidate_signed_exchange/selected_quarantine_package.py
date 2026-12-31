@@ -39,6 +39,100 @@ def bounded_read(path, limit):
     return path.read_bytes()
 
 
+def validate_retained_semantics(inv, summary):
+    """Cross-check structure, not the authenticity of supplied hashes."""
+    from collections import defaultdict
+    from selected_retained_inputs import component_license_observations
+    def integer(value, minimum=0):
+        return type(value) is int and value >= minimum
+    def identity(value):
+        return isinstance(value, dict) and integer(value.get("bytes"),1) and isinstance(value.get("sha256"),str) and re.fullmatch(r"[0-9a-f]{64}",value["sha256"])
+    link=inv["retained_link_evidence"]
+    sbom=inv["sbom_evidence"]
+    archives=inv["link_archive_inputs"]
+    direct=link.get("direct_object_evidence",{})
+    sections=link["allocated_sections"]
+    if not sections or set(archives)&set(direct) or any(not identity(x) for x in [*archives.values(),*direct.values()]):
+        raise ValueError("invalid retained input identity")
+    source_files=inv.get("compile_input_files",{})
+    rows=defaultdict(list); identities=set(); offsets=set(); coverage=defaultdict(int)
+    for section in sections.values():
+        if (not integer(section.get("address")) or not integer(section.get("elf_bytes"),1)
+            or not integer(section.get("attributed_union_bytes")) or not integer(section.get("unattributed_bytes"))
+            or section["attributed_union_bytes"]+section["unattributed_bytes"]!=section["elf_bytes"]):
+            raise ValueError("invalid allocated section coverage")
+    for row in link["retained_inputs"]:
+        name=row["input"];member=row["member"];occ=row.get("archive_occurrence")
+        if member is not None:
+            if (not isinstance(member,str) or not member or name not in archives or not identity(occ)
+                or not integer(occ.get("occurrence"),1) or not integer(occ.get("payload_offset"),68)
+                or occ["payload_offset"]+occ["bytes"]>archives[name]["bytes"]):
+                raise ValueError("invalid retained archive occurrence")
+            key=(name,member,occ["occurrence"])
+            at=(name,occ["payload_offset"])
+            if at in offsets:
+                raise ValueError("duplicate retained archive payload offset")
+            offsets.add(at)
+        else:
+            if name not in direct or occ is not None:
+                raise ValueError("invalid retained direct object")
+            key=(name,None,0)
+        if key in identities:
+            raise ValueError("duplicate retained occurrence identity")
+        identities.add(key)
+        match=row["compile_match"];candidates=match["candidates"]
+        status="UNIQUE_EXACT_COMPILE_OUTPUT_BYTES" if len(candidates)==1 else (
+               "AMBIGUOUS_IDENTICAL_COMPILE_OUTPUTS" if candidates else "NO_EXACT_COMPILE_OUTPUT")
+        if match["status"]!=status:
+            raise ValueError("compile match cardinality mismatch")
+        seen=set()
+        for candidate in candidates:
+            src=candidate["source"];obj=candidate["object"]
+            if (src not in source_files or candidate["source_sha256"]!=source_files[src]["sha256"]
+                or not obj.startswith("build/") or (src,obj) in seen):
+                raise ValueError("unbound compile match source")
+            seen.add((src,obj))
+        if not row.get("sections"):
+            raise ValueError("missing retained allocated spans")
+        for name_section,v in row["sections"].items():
+            if (name_section not in sections or not integer(v.get("map_rows"),1)
+                or not integer(v.get("map_row_bytes"),1) or not integer(v.get("union_bytes"),1)
+                or v["union_bytes"]>v["map_row_bytes"] or v["union_bytes"]>sections[name_section]["attributed_union_bytes"]):
+                raise ValueError("invalid retained span accounting")
+            coverage[name_section]+=v["union_bytes"]
+        rows[name].append(row)
+    if not rows or any(v["attributed_union_bytes"]>coverage[k] for k,v in sections.items()):
+        raise ValueError("retained span coverage incomplete")
+    if set(direct)!=set(n for n in rows if n in direct):
+        raise ValueError("direct object retention mismatch")
+    if summary.get("matched_archive_count")!=len(set(rows)&set(archives)) or summary.get("retained_direct_objects")!=len(direct):
+        raise ValueError("retained input count mismatch")
+    components=sbom["components"]
+    if len(components)!=len(archives)+len(direct):
+        raise ValueError("component input count mismatch")
+    seen=set()
+    for component in components:
+        name=component["build_input"]
+        if name in seen or name not in archives and name not in direct:
+            raise ValueError("duplicate or unknown component input")
+        seen.add(name)
+        is_archive=name in archives
+        expected_retention=("MATCHED_ALLOCATED_MAP_MEMBER" if rows[name] else "LOAD_INPUT_RETENTION_UNRESOLVED") if is_archive else "MATCHED_ALLOCATED_MAP_OBJECT"
+        members=[{"member":r["member"],"occurrence":r["archive_occurrence"]["occurrence"]} for r in rows[name]] if is_archive else []
+        if (component["kind"]!=("archive" if is_archive else "direct_object")
+            or component["identity"]!=(archives[name] if is_archive else direct[name])
+            or component["retention"]!=expected_retention or component["retained_members"]!=members):
+            raise ValueError("component retained occurrence mismatch")
+        obs=component["license_observations"]
+        tags=obs["observed_source_license_tags"]
+        tag_map={t["source"]:t for t in tags}
+        actual=component_license_observations(name,rows[name],inv,sbom["toolchain_license_file_evidence"],tag_map)
+        if len(tag_map)!=len(tags) or actual!=obs:
+            raise ValueError("component-specific license routing mismatch")
+    if seen!=set(archives)|set(direct):
+        raise ValueError("component inventory incomplete")
+
+
 def validate_inputs(app, manifest_raw, inventory_raw):
     m=json.loads(manifest_raw)
     inv=json.loads(inventory_raw)
@@ -118,6 +212,7 @@ def validate_inputs(app, manifest_raw, inventory_raw):
         raise ValueError("source or distribution observation summary mismatch")
     if summary.get("retained_components_with_license_observations")!=sum(bool(r["license_observations"]["observed_license_paths"]) for r in retained_components) or summary.get("retained_components_without_license_observations")!=sum(not r["license_observations"]["observed_license_paths"] for r in retained_components):
         raise ValueError("component license summary mismatch")
+    validate_retained_semantics(inv,summary)
     return commit
 
 
