@@ -11,6 +11,7 @@
 #endif
 #if THERMION_SELECTED_BOOT_METRICS
 #include "sdk_resource_sample.hpp"
+#include "selected_boot_metrics.hpp"
 #endif
 namespace {
 // One raw SDK reset-cause observation; not a verified prior fault, boot
@@ -39,14 +40,13 @@ namespace {
 // Both lines carry the same pair elapsed time; never sum their values.
 // Keep the helper separate to measure its compiler frame explicitly.
 [[gnu::noinline]] void report_heap_sample(char const* lane,char const* scope,
-    thm::ResourceSample const& sample,std::uint64_t pair_elapsed) noexcept {
+    thm::ResourceSample const& sample,unsigned elapsed,unsigned pair_elapsed) noexcept {
     std::printf("%s scope=%s phase=inhibited_boot "
                 "free_bytes=%zu allocated_bytes=%zu largest_free_block=%zu "
-                "sum_per_heap_minimum_free_bytes=%zu elapsed_us=%llu pair_elapsed_us=%llu\n",
+                "sum_per_heap_minimum_free_bytes=%zu elapsed_us=%u pair_elapsed_us=%u\n",
                 lane,scope,sample.free_bytes,sample.allocated_bytes,sample.largest_free_block,
                 sample.minimum_free_bytes,
-                static_cast<unsigned long long>(sample.ended_us-sample.began_us),
-                static_cast<unsigned long long>(pair_elapsed));
+                elapsed,pair_elapsed);
 }
 // One sequential diagnostic pair after logical STOP, before idle.
 // DMA is an overlapping subset, not additional memory. The shared 10 ms
@@ -54,14 +54,23 @@ namespace {
 // No partial metrics, extra task, periodic polling or heap-minimum reset.
 [[gnu::noinline]] void report_boot_heap() noexcept {
     thm::HeapPairSample pair{};
-    if(thm::sample_internal_heap_pair(pair,10000)!=thm::HeapPairStatus::sampled){
+    if(thm::sample_internal_heap_pair(pair,thm::qualification::selected_boot_heap_budget_us)!=thm::HeapPairStatus::sampled){
         std::printf("THERMION_SELECTED_HEAP unavailable pair_status=%u status=%u\n",
                     static_cast<unsigned>(pair.status),static_cast<unsigned>(pair.detail));
         return;
     }
-    const auto elapsed=pair.dma.ended_us-pair.internal.began_us;
-    report_heap_sample("THERMION_SELECTED_HEAP","global_internal_8bit",pair.internal,elapsed);
-    report_heap_sample("THERMION_SELECTED_HEAP_DMA","internal_dma_8bit_subset",pair.dma,elapsed);
+    thm::qualification::SelectedBootHeapElapsed elapsed{};
+    if(pair.internal.status!=thm::ResourceSampleStatus::sampled||
+       pair.dma.status!=thm::ResourceSampleStatus::sampled||
+       !thm::qualification::selected_boot_heap_elapsed(pair.internal.began_us,pair.internal.ended_us,
+           pair.dma.began_us,pair.dma.ended_us,elapsed)){
+        std::puts("THERMION_SELECTED_HEAP unavailable invalid_timing");
+        return;
+    }
+    report_heap_sample("THERMION_SELECTED_HEAP","global_internal_8bit",pair.internal,
+                       elapsed.internal_us,elapsed.pair_us);
+    report_heap_sample("THERMION_SELECTED_HEAP_DMA","internal_dma_8bit_subset",pair.dma,
+                       elapsed.dma_us,elapsed.pair_us);
 }
 #endif
 }

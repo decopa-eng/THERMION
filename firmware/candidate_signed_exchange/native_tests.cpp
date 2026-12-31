@@ -20,6 +20,7 @@
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
 #include "selected_runtime.hpp"
+#include "selected_boot_metrics.hpp"
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
 #include "station_trial_driver.hpp"
@@ -8471,8 +8472,36 @@ void web_tcp_worker_cutoff_tests(){
     std::printf("THERMION_WEB_TCP_WORKER_DEFERRED_SEND %s\n",failed==prior_failed?"2/2":"FAILED");
 }
 #include "web_async_preview_tests.hpp"
+void selected_boot_heap_elapsed_tests(){
+    using namespace thm::qualification;
+    SelectedBootHeapElapsed elapsed{};
+    const auto accept=[&](std::uint64_t a,std::uint64_t b,std::uint64_t c,std::uint64_t d,
+                          unsigned x,unsigned y,unsigned total) {
+        return selected_boot_heap_elapsed(a,b,c,d,elapsed)&&
+            elapsed.internal_us==x&&elapsed.dma_us==y&&elapsed.pair_us==total;
+    };
+    const auto refuse=[&](std::uint64_t a,std::uint64_t b,std::uint64_t c,std::uint64_t d) {
+        elapsed={1,2,3};
+        return !selected_boot_heap_elapsed(a,b,c,d,elapsed)&&
+            elapsed.internal_us==0&&elapsed.dma_us==0&&elapsed.pair_us==0;
+    };
+    check(accept(5,5,5,5,0,0,0),"zero-duration sampled pair remains representable");
+    check(accept(100,200,300,10100,100,9800,10000),"exact whole pair budget preserves actual intervals");
+    check(accept(1,4,6,9,3,3,8),"inter-query delay charged against pair, not individual durations");
+    check(accept(1,5001,5001,10001,5000,5000,10000),"adjacent queries at exact budget");
+    check(refuse(2,1,3,4),"internal clock reversal clears entire result");
+    check(refuse(1,3,2,4),"overlapping observations are refused");
+    check(refuse(1,2,4,3),"DMA clock reversal clears entire result");
+    check(refuse(0,1,10000,10001),"inter-query delay over budget is refused");
+    constexpr auto max=std::numeric_limits<std::uint64_t>::max();
+    check(accept(max-10000,max-5000,max-4000,max,5000,4000,10000),"absolute wide clock near limit retains bounded differences");
+    check(refuse(0,1,2,max),"wide overflow-sized duration is refused before narrowing");
+}
 int main(){
 std::setvbuf(stdout,nullptr,_IOLBF,0);
+const auto duration_before=n,duration_failed=failed;
+selected_boot_heap_elapsed_tests();
+std::printf("THERMION_SELECTED_HEAP_ELAPSED %u/%u\n",n-duration_before-(failed-duration_failed),n-duration_before);
 const auto async_before=n,async_failed=failed;
 thm::qualification::async_preview_tests([](bool ok,char const* message){check(ok,message);});
 std::printf("THERMION_WEB_ASYNC_PREVIEW %u/%u\n",n-async_before-(failed-async_failed),n-async_before);
