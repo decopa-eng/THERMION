@@ -2,7 +2,7 @@ import json
 import hashlib
 import struct
 from selected_image_identity import audit_image_identity, audit_static_web_payload
-from selected_image_fit import audit_image_fit
+from selected_image_fit import audit_image_fit, audit_flash_parameters, recompute_partition_fit
 from selected_retained_inputs import recompute_linker_gap
 import subprocess
 import sys
@@ -71,7 +71,7 @@ class PackageTests(unittest.TestCase):
                       "linked_code_attribution_complete":False,"source_license_observations":{},"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
-                "schema_version":3,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
+                "schema_version":4,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
                 "sdk":{"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
                        "container":"espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
                        "compiler_version":"15.2.0","target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
@@ -91,6 +91,7 @@ class PackageTests(unittest.TestCase):
                 "companion_evidence":{"linked_elf":{"sha256":self.elf_sha,"bytes":1,"path":"thm_selected_runtime.elf"},
                                       "partition_table":{"sha256":sha(self.table),"bytes":len(self.table),"path":"partition_table/partition-table.bin"}},
                 "generated_partition_fit":self.fit,
+                "generated_flash_parameters":audit_flash_parameters(self.config,self.real_app,self.fit),
                 **{k:False for k in FALSE_FLAGS}}
         self.row_digest=sha(json.dumps(self.inv["retained_link_evidence"]["retained_inputs"],sort_keys=True,separators=(",",":")).encode())
         self.component_digest=sha(json.dumps(self.inv["sbom_evidence"]["components"],sort_keys=True,separators=(",",":")).encode())
@@ -490,6 +491,38 @@ class PackageTests(unittest.TestCase):
     def test_legacy_manifest_without_complete_partition_witness_refused(self):
         self.m["schema_version"]=2
         self.fit.pop("partition_records")
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_actual_flash_declaration_witness(self):
+        result=self.create()
+        self.assertTrue(result["app_flash_declarations_recomputed"])
+        witness=self.m["generated_flash_parameters"]
+        self.assertEqual(witness["declared_capacity_bytes"],self.fit["configured_flash_bytes"])
+        self.assertIs(witness["device_geometry_verified"],False)
+        self.assertIs(witness["table_offset_corroborated_by_header"],False)
+
+    def test_rebound_config_flash_mode(self):
+        witness=self.m["generated_flash_parameters"]
+        witness["sdkconfig_observation"]["mode"]="dout" if witness["sdkconfig_observation"]["mode"]!="dout" else "dio"
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"differs from sdkconfig"):self.create()
+
+    def test_rebound_valid_larger_table_capacity(self):
+        self.m["generated_partition_fit"]=recompute_partition_fit(
+            self.fit["configured_flash_bytes"]*2,self.fit["configured_table_offset"],
+            self.fit["partition_records"],len(self.real_app))
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"differs from partition capacity"):self.create()
+
+    def test_rebound_false_header_codes(self):
+        self.m["generated_flash_parameters"]["header_codes"]["frequency"]=256
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"recomputed selected app flash declaration mismatch"):self.create()
+
+    def test_refuse_legacy_manifest_without_flash_declarations(self):
+        self.m["schema_version"]=3
+        self.m.pop("generated_flash_parameters")
         self.write_inputs()
         with self.assertRaises(ValueError):self.create()
 

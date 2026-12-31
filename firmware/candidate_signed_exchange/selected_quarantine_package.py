@@ -24,7 +24,7 @@ README = (
     "Selected unconfigured non-actuating profile; no field or device compatibility evidence.\n"
     "Do not install, flash, upload, energize, or apply as an update. The binary is app-only.\n"
     "No bootloader, partition-table binary, external credentials, or USB flasher is included.\n"
-    "Ordered partition metadata is checked against the table digest; factory-slot fit is build geometry only. Device geometry, secure boot, OTA, recovery,\n"
+    "Ordered partition metadata and app header flash declarations are checked; fit and declarations are build evidence only. Device geometry, secure boot, OTA, recovery,\n"
     "license review, independent acceptance, and physical/product qualification remain open.\n"
     "The dependency inventory includes partial allocated-map/member and SBOM evidence; no license conclusion.\n"
     "If already installed unexpectedly, do not operate the device; follow an authorized\n"
@@ -228,7 +228,7 @@ def validate_build_manifest(m,inv,app):
         return isinstance(value,dict) and integer(value.get("bytes")) and digest(value.get("sha256"))
     def relative(name):
         return isinstance(name,str) and "\\" not in name and all(x not in ("",".","..") for x in name.split("/"))
-    if type(m.get("schema_version")) is not int or m["schema_version"]!=3 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
+    if type(m.get("schema_version")) is not int or m["schema_version"]!=4 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
         raise ValueError("selected manifest profile")
     # These are the reviewed workflow pins, not a device compatibility claim.
     if m.get("sdk")!={"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
@@ -345,7 +345,7 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     # The exact generated companion table is not packaged. Recompute its
     # canonical identity and every entry's geometry from ordered metadata,
     # not merely the claimed factory slot and a pair of matching hashes.
-    from selected_image_fit import recompute_partition_fit
+    from selected_image_fit import recompute_partition_fit, recompute_flash_parameters
     try:
         actual_fit=recompute_partition_fit(fit["configured_flash_bytes"],
                                             fit["configured_table_offset"],
@@ -357,6 +357,12 @@ def validate_inputs(app, manifest_raw, inventory_raw):
         or type(table["bytes"]) is not int or table["bytes"]!=actual_fit["table_bytes"]
         or table["sha256"]!=actual_fit["table_sha256"]):
         raise ValueError("not a fitting factory app: partition evidence mismatch")
+    flash=m.get("generated_flash_parameters")
+    if not isinstance(flash,dict):
+        raise ValueError("missing selected app flash declaration")
+    actual_flash=recompute_flash_parameters(app,flash.get("sdkconfig_observation"),actual_fit)
+    if json.dumps(flash,sort_keys=True,separators=(",",":"))!=json.dumps(actual_flash,sort_keys=True,separators=(",",":")):
+        raise ValueError("recomputed selected app flash declaration mismatch")
     binding=m["dependency_inventory"]
     if binding["sha256"]!=sha(inventory_raw) or binding["bytes"]!=len(inventory_raw):
         raise ValueError("dependency inventory identity mismatch")
@@ -501,7 +507,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "member_sha256":{name:sha(entries[name]) for name in NAMES},
             "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
             "actual_app_integrity_recomputed":True,"generated_slot_metadata_checked":True,
-            "generated_partition_table_recomputed":True,
+            "generated_partition_table_recomputed":True,"app_flash_declarations_recomputed":True,
             "build_manifest_inventory_binding_checked":True,"allocated_span_union_recomputed":True,
             "linker_gap_disposition_recomputed":True,
             "static_web_payload_recomputed":True,

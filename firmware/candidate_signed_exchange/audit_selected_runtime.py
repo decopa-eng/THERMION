@@ -1,7 +1,7 @@
 """Separate selected-runtime image evidence; no target execution or flash."""
 import hashlib,json,os,pathlib,re,shlex,subprocess,sys,tempfile
 from stack_evidence import stack_for_command,object_path
-from selected_image_fit import audit_image_fit
+from selected_image_fit import audit_image_fit, audit_flash_parameters
 from selected_image_identity import audit_image_identity, audit_static_web_payload
 from esptool.bin_image import LoadFirmwareImage  # separate static web segment observation
 
@@ -131,6 +131,7 @@ binary=build/"thm_selected_runtime.bin"
 assert elf.is_file() and binary.is_file() and binary.stat().st_size>0
 fit=audit_image_fit(config,(build/"partition_table/partition-table.bin").read_bytes(),binary.stat().st_size)
 image_identity=audit_image_identity(binary.read_bytes(),digest(elf))
+flash_parameters=audit_flash_parameters(config,binary.read_bytes(),fit)
 image_refusals=check_image_refusals(binary.read_bytes(),digest(elf),
                                   image_identity["validated_prefix_bytes"])
 # Recompute the build-time asset in the same pinned SDK environment.
@@ -291,7 +292,7 @@ inventory_evidence={**artifact(inventory_path),
     "linked_code_attribution_complete":False,"artifact_uploaded":False}
 print("THERMION_SELECTED_DEPENDENCY_INVENTORY "+json.dumps(inventory_evidence,sort_keys=True))
 manifest={
-    "schema_version":3,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+    "schema_version":4,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
     "dependency_inventory":inventory_evidence,
     "source_commit":source_commit,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
     "sdk":{"commit":sdk_commit,"container":sdk_image,"compiler_version":compiler_version,
@@ -306,7 +307,7 @@ manifest={
         "scope":"RESOLVED_COMPONENT_TREE_AND_LICENSE_FILE_OBSERVATIONS_ONLY",
         "complete_sbom":False,"license_review_complete":False},
     "app_payload":app,"companion_evidence":{"linked_elf":linked_elf,"partition_table":table},
-    "image_identity":image_identity,"generated_partition_fit":fit,
+    "image_identity":image_identity,"generated_partition_fit":fit,"generated_flash_parameters":flash_parameters,
     "archive_created":False,"artifact_uploaded":False,"authenticated":False,
     "device_compatibility_verified":False,"write_authorized":False,
     "ota_admitted":False,"runtime_executed":False,"release_authorized":False,
@@ -364,7 +365,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
         "call_chain_bound":False,"runtime_high_water_measured":False},
     "elf_bytes":elf.stat().st_size,"elf_sha256":digest(elf),
     "image_bytes":binary.stat().st_size,"image_sha256":digest(binary),
-    "generated_partition_fit":fit,
+    "generated_partition_fit":fit,"generated_flash_parameters":flash_parameters,
     "image_identity":image_identity,"image_identity_refusals":image_refusals,
     "quarantine_manifest":manifest_evidence["file"],
     "dependency_inventory":inventory_evidence,

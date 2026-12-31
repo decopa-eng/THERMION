@@ -2,7 +2,7 @@
 import hashlib
 import struct
 import unittest
-from selected_image_fit import audit_image_fit, recompute_partition_fit
+from selected_image_fit import audit_image_fit, recompute_partition_fit, audit_flash_parameters, recompute_flash_parameters
 
 CONFIG = 'CONFIG_ESPTOOLPY_FLASHSIZE="4MB"\nCONFIG_PARTITION_TABLE_OFFSET=0x8000\n'
 
@@ -79,6 +79,43 @@ class FitTests(unittest.TestCase):
         report=audit_image_fit(CONFIG,table,1)
         self.assertEqual(report["partition_count"],94)
         self.assertEqual(report["table_sha256"],hashlib.sha256(table).hexdigest())
+
+    def test_flash_header_correlated_config(self):
+        config=CONFIG+'CONFIG_ESPTOOLPY_FLASHMODE="dio"\nCONFIG_ESPTOOLPY_FLASHFREQ="80m"\n'
+        fit=audit_image_fit(config,sealed(row()),1)
+        app=bytes([0xe9,1,2,0x2f])+bytes(20)
+        witness=audit_flash_parameters(config,app,fit)
+        self.assertEqual(witness["header_codes"],{"mode":2,"size":2,"frequency":15})
+        self.assertEqual(witness["declared_capacity_bytes"],4<<20)
+        self.assertFalse(witness["device_geometry_verified"])
+        self.assertFalse(witness["table_offset_corroborated_by_header"])
+
+    def test_flash_config_refusals(self):
+        config=CONFIG+'CONFIG_ESPTOOLPY_FLASHMODE="dio"\nCONFIG_ESPTOOLPY_FLASHFREQ="80m"\n'
+        fit=audit_image_fit(config,sealed(row()),1)
+        app=bytes([0xe9,1,2,0x2f])+bytes(20)
+        for bad in (CONFIG,config+'CONFIG_ESPTOOLPY_FLASHMODE=bad\n',
+                    config.replace('"dio"','"qio"'),config.replace('"80m"','"40m"'),
+                    config.replace('"4MB"','"8MB"'),config.replace('"dio"','dio')):
+            with self.subTest(config=bad),self.assertRaises(ValueError):
+                audit_flash_parameters(bad,app,fit)
+
+    def test_flash_header_unknown_codes_refused(self):
+        fit={"configured_flash_bytes":4<<20}
+        obs={"mode":"dio","frequency":"80m","size":"4MB"}
+        for app in (b"",bytes(24),bytes([0xe9,1,4,0x2f])+bytes(20),
+                    bytes([0xe9,1,2,0x2e])+bytes(20),bytes([0xe9,1,2,0xff])+bytes(20)):
+            with self.subTest(app=app),self.assertRaises(ValueError):
+                recompute_flash_parameters(app,obs,fit)
+
+    def test_flash_header_capacity_and_shape_refusals(self):
+        app=bytes([0xe9,1,2,0x2f])+bytes(20)
+        obs={"mode":"dio","frequency":"80m","size":"4MB"}
+        for fit in ({"configured_flash_bytes":8<<20},{"configured_flash_bytes":True},{}):
+            with self.subTest(fit=fit),self.assertRaises(ValueError):
+                recompute_flash_parameters(app,obs,fit)
+        with self.assertRaises(ValueError):
+            recompute_flash_parameters(app,{**obs,"unexpected":True},{"configured_flash_bytes":4<<20})
 
 
 if __name__ == "__main__":

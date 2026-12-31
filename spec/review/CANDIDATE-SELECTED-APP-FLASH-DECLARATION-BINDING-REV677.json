@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned SDK contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 677,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "42bd069762f1c075077f6ce98487f037dbadba2e",
+  "input_content_tree": "9071e1a274223ca775c1815251769a1e23620e99",
+  "branch": "integration/rev677-selected-app-flash-declaration-binding",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-PARTITION-TABLE-WITNESS-REV676-VERIFIED.json",
+  "previous_verified_commit": "e386734b798fabef0b08a1ebc9232dfe459ebd26",
+  "owner_instruction": "Explicit owner continuation: three real verified revisions Rev677–679, stop after Rev679. Count no failures or documentation-only commits.",
+  "changes": [
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/selected_image_fit.py",
+    "firmware/candidate_signed_exchange/selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/test_selected_image_fit.py",
+    "firmware/candidate_signed_exchange/test_selected_quarantine_package.py"
+  ],
+  "change": "Cross-bind actual integrity-checked selected C3 app header SPI mode, frequency and capacity declaration to exact generated sdkconfig observations and ordered partition fit. Refuse unknown codes, ambiguous config or self-consistent contradictory geometry. Manifest schema 4; header cannot prove SDK config contents, table offset, bootloader or device compatibility. No write, OTA, physical or release admission.",
+  "next_executable_action": "WF-20: exact Rev677 verification; fit 11/11, inventory 10/10, retained 40/40, package 88/88, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5339,
+  "local_focused": {
+    "status": "PARTIAL_PASS_LOCAL",
+    "partition_fit_tests": 11,
+    "package_tests": "NOT_RUN_LOCAL: exact selected C3 build and pinned esptool required; exact CI pending",
+    "syntax_check": "PASS"
+  },
+  "expected_focused_tests": {
+    "fit": 11,
+    "inventory": 10,
+    "retained": 40,
+    "package": 88
+  },
+  "prior_main_ci": {
+    "head": "42bd069762f1c075077f6ce98487f037dbadba2e",
+    "runs": [
+      {
+        "id": 52964747552,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52964747533,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52964747613,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52964747652,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52964747609,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 163985995914,
+        "name": "neutral-specification",
+        "run_id": 52964747552,
+        "head_sha": "42bd069762f1c075077f6ce98487f037dbadba2e",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163985995588,
+        "name": "docs-consistency",
+        "run_id": 52964747533,
+        "head_sha": "42bd069762f1c075077f6ce98487f037dbadba2e",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163985996011,
+        "name": "plan-consistency",
+        "run_id": 52964747613,
+        "head_sha": "42bd069762f1c075077f6ce98487f037dbadba2e",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163985996298,
+        "name": "review-preparation",
+        "run_id": 52964747652,
+        "head_sha": "42bd069762f1c075077f6ce98487f037dbadba2e",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163985995929,
+        "name": "native (OFF)",
+        "run_id": 52964747609,
+        "head_sha": "42bd069762f1c075077f6ce98487f037dbadba2e",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163985996201,
+        "name": "isolated-link",
+        "run_id": 52964747609,
+        "head_sha": "42bd069762f1c075077f6ce98487f037dbadba2e",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 163985996248,
+        "name": "native (ON)",
+        "run_id": 52964747609,
+        "head_sha": "42bd069762f1c075077f6ce98487f037dbadba2e",
+        "status": "completed",
+        "conclusion": "success",
+        "exact_checkout_verified": true
+      }
+    ]
+  }
+}

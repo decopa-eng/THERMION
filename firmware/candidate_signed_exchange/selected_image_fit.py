@@ -75,3 +75,60 @@ def audit_image_fit(config, table, image_bytes):
     if report["table_sha256"] != hashlib.sha256(table).hexdigest():
         raise ValueError("generated partition metadata does not reproduce exact table identity")
     return report
+
+
+# ESP app header (pinned C3 image format): the first four bytes contain
+# magic, segment count, SPI mode and size/frequency nibbles. These are
+# declarations, not a measurement of the attached flash or bootloader.
+_FLASH_MODES = {0: "qio", 1: "qout", 2: "dio", 3: "dout"}
+_FLASH_FREQS = {0: "40m", 1: "26m", 2: "20m", 15: "80m"}
+_FLASH_SIZES = {i: f"{1 << i}MB" for i in range(1, 8)}
+_FLASH_CONFIG_KEYS = {"mode": "CONFIG_ESPTOOLPY_FLASHMODE",
+                      "frequency": "CONFIG_ESPTOOLPY_FLASHFREQ",
+                      "size": "CONFIG_ESPTOOLPY_FLASHSIZE"}
+
+
+def recompute_flash_parameters(app, config_observation, fit):
+    """Cross-bind declarations to an already integrity-checked app and table.
+
+    The archive omits sdkconfig and the table binary. Only the mode, frequency
+    and capacity have independent app-header corroboration; neither a supplied
+    sdkconfig digest nor table offset is independently proven by that header.
+    """
+    if type(app) is not bytes or len(app) < 24 or app[0] != 0xe9:
+        raise ValueError("invalid selected app flash header")
+    mode, size, freq = app[2], app[3] >> 4, app[3] & 15
+    if mode not in _FLASH_MODES or size not in _FLASH_SIZES or freq not in _FLASH_FREQS:
+        raise ValueError("unsupported selected app flash declaration")
+    observed = {"mode": _FLASH_MODES[mode], "frequency": _FLASH_FREQS[freq],
+                "size": _FLASH_SIZES[size]}
+    if not isinstance(config_observation, dict) or config_observation != observed:
+        raise ValueError("selected app flash declaration differs from sdkconfig observation")
+    capacity = (1 << size) * 1024 * 1024
+    if (type(fit.get("configured_flash_bytes")) is not int
+            or fit["configured_flash_bytes"] != capacity):
+        raise ValueError("selected app flash declaration differs from partition capacity")
+    return {
+        "scope": "APP_HEADER_DECLARATIONS_CROSS_BOUND_TO_BUILD_OBSERVATIONS_ONLY",
+        "header_codes": {"mode": mode, "frequency": freq, "size": size},
+        "sdkconfig_observation": observed, "declared_capacity_bytes": capacity,
+        "table_offset_corroborated_by_header": False,
+        "sdkconfig_contents_in_archive": False,
+        "bootloader_compatibility_verified": False,
+        "device_geometry_verified": False, "write_authorized": False,
+    }
+
+
+def audit_flash_parameters(config, app, fit):
+    observation = {}
+    for name, key in _FLASH_CONFIG_KEYS.items():
+        # Include malformed duplicate assignments in the count; do not match
+        # only the one well-formed value and silently ignore another.
+        rows = [line for line in config.splitlines() if line.startswith(key + "=")]
+        if len(rows) != 1:
+            raise ValueError("missing or ambiguous sdkconfig flash declaration: " + key)
+        match = re.fullmatch(re.escape(key) + r'="([a-zA-Z0-9]+)"', rows[0])
+        if not match:
+            raise ValueError("malformed sdkconfig flash declaration: " + key)
+        observation[name] = match[1]
+    return recompute_flash_parameters(app, observation, fit)
