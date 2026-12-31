@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-20: exact Rev677 verification; fit 11/11, inventory 10/10, retained 40/40, package 88/88, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
+    "priority": "Rev678 / WF-20: derive an exact ordered virtual-load segment witness from the selected C3 app via the pinned parser, cross-bind file offsets and bytes, reject unsupported or overlapping virtual ranges and entrypoint outside loaded code; distinguish virtual from physical addresses and no compatibility or execution admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,22 +85382,22 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-20: exact Rev677 verification; fit 11/11, inventory 10/10, retained 40/40, package 88/88, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
+    "next": "Rev678 / WF-20: derive an exact ordered virtual-load segment witness from the selected C3 app via the pinned parser, cross-bind file offsets and bytes, reject unsupported or overlapping virtual ranges and entrypoint outside loaded code; distinguish virtual from physical addresses and no compatibility or execution admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 677,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677.json",
-      "latest_verified_revision": 676,
-      "latest_verified_commit": "e386734b798fabef0b08a1ebc9232dfe459ebd26",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PARTITION-TABLE-WITNESS-REV676-VERIFIED.json",
+      "latest_verified_revision": 677,
+      "latest_verified_commit": "b01ed05a035876aefa218fd0fe0ca09959ff4596",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json",
       "active_phases": [
         "WF-13",
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-20: exact Rev677 verification; fit 11/11, inventory 10/10, retained 40/40, package 88/88, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
+      "next_executable_action": "Rev678 / WF-20: derive an exact ordered virtual-load segment witness from the selected C3 app via the pinned parser, cross-bind file offsets and bytes, reject unsupported or overlapping virtual ranges and entrypoint outside loaded code; distinguish virtual from physical addresses and no compatibility or execution admission.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85416,7 +85416,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PARTITION-TABLE-WITNESS-REV676-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "b01ed05a035876aefa218fd0fe0ca09959ff4596",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85480,18 +85480,18 @@
       "candidate_input_commit": "42bd069762f1c075077f6ce98487f037dbadba2e",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 676,
-        "receipt": "spec/review/CANDIDATE-SELECTED-PARTITION-TABLE-WITNESS-REV676-VERIFIED.json",
+        "revision": 677,
+        "receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 676,
-          "commit": "e386734b798fabef0b08a1ebc9232dfe459ebd26",
-          "receipt": "spec/review/CANDIDATE-SELECTED-PARTITION-TABLE-WITNESS-REV676-VERIFIED.json",
+          "revision": 677,
+          "commit": "b01ed05a035876aefa218fd0fe0ca09959ff4596",
+          "receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json",
           "image_bytes": 665152,
-          "image_sha256": "c51e1b1ca83e6f347d44970cd978647d113371f7a3eaacecfdef228d939e67d8",
+          "image_sha256": "360b3c2742069c8389c7b4c7583c239305598c2bd2354c33e29539941d8cbe14",
           "elf_bytes": 14028116,
-          "elf_sha256": "d37978c3b429055faf0d46f057b092d7323fe0e964fa9b723b4f674629a8b8e2",
+          "elf_sha256": "69636d55cb8d2bd7ad3499b1bab1fe4721753b98beae200b4ad067f75ef2507f",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85544,9 +85544,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 210843,
+            "bytes": 211401,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "ca38789432adf7bcd7bf5018cab877a4e3faf07fb947bd5ffe56c5cd6abda7a5"
+            "sha256": "9193ee77915276b9ad301e949fdfeebb5195bc4d61ab212d18dee6d76a3b01ed"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85653,9 +85653,10 @@
             "actual_app_integrity_recomputed": true,
             "allocated_span_union_recomputed": true,
             "app_bytes": 665152,
-            "archive_bytes": 2572422,
+            "app_flash_declarations_recomputed": true,
+            "archive_bytes": 2572995,
             "archive_created": true,
-            "archive_sha256": "fca89da885d5faa849e1860714a25491dda0f76375f2c62015770514c536895d",
+            "archive_sha256": "4254fdce6fe8f581cc2c657d4c5961a735b92fc2a18fe50bf2582713aa655382",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -85664,19 +85665,38 @@
             "generated_slot_metadata_checked": true,
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
-              "README.txt": "7344a365cc02304116d3f65be9e07735130333945c156181aca6213f88e902a8",
-              "SHA256SUMS": "ebbb07c0b83e2b0ccdcc2626c1a08d5202ed326f2baf9a81dbcd7bcc475fdc8d",
-              "selected-app.bin": "c51e1b1ca83e6f347d44970cd978647d113371f7a3eaacecfdef228d939e67d8",
-              "selected-dependency-inventory.json": "ab23e61513d67a5d811b5900bd3a93dd6e2c18169c60bfb5af268aa4fd728c4b",
-              "selected-quarantine-manifest.json": "ca38789432adf7bcd7bf5018cab877a4e3faf07fb947bd5ffe56c5cd6abda7a5"
+              "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
+              "SHA256SUMS": "1e9a9a45182cf5e12b5156d02424137411e507e74db416b2478a8c03dc281adb",
+              "selected-app.bin": "360b3c2742069c8389c7b4c7583c239305598c2bd2354c33e29539941d8cbe14",
+              "selected-dependency-inventory.json": "c53fea1b4b6e5525093ec2961a1dab20e5ddca75ecd6b2c741498ed097c328c0",
+              "selected-quarantine-manifest.json": "9193ee77915276b9ad301e949fdfeebb5195bc4d61ab212d18dee6d76a3b01ed"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "e386734b798fabef0b08a1ebc9232dfe459ebd26",
+            "source_commit": "b01ed05a035876aefa218fd0fe0ca09959ff4596",
             "static_web_payload_recomputed": true
+          },
+          "generated_flash_parameters": {
+            "bootloader_compatibility_verified": false,
+            "declared_capacity_bytes": 2097152,
+            "device_geometry_verified": false,
+            "header_codes": {
+              "frequency": 15,
+              "mode": 2,
+              "size": 1
+            },
+            "scope": "APP_HEADER_DECLARATIONS_CROSS_BOUND_TO_BUILD_OBSERVATIONS_ONLY",
+            "sdkconfig_contents_in_archive": false,
+            "sdkconfig_observation": {
+              "frequency": "80m",
+              "mode": "dio",
+              "size": "2MB"
+            },
+            "table_offset_corroborated_by_header": false,
+            "write_authorized": false
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -94178,18 +94198,33 @@
         "status": "IN_PROGRESS_EXPLICIT_OWNER_SEQUENCE",
         "input_revision": 676,
         "verification_target": 679,
-        "completed": [],
+        "completed": [
+          677
+        ],
         "count_failed_or_docs_only": false,
-        "next_single_revision": 677
+        "next_single_revision": 678
       },
       "selected_app_flash_declaration_binding": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 677,
-        "receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json",
         "scope": "SELECTED_APP_FLASH_DECLARATION_BINDING",
         "physical_operation_authorized": false,
         "release_authorized": false,
-        "observation": "Cross-bind actual integrity-checked selected C3 app header SPI mode, frequency and capacity declaration to exact generated sdkconfig observations and ordered partition fit. Refuse unknown codes, ambiguous config or self-consistent contradictory geometry. Manifest schema 4; header cannot prove SDK config contents, table offset, bootloader or device compatibility. No write, OTA, physical or release admission."
+        "observation": "Actual selected C3 header codes mode=2 (DIO), frequency=15 (80 MHz), size=1 (2 MiB), exact generated sdkconfig observation and ordered table capacity agree; app header cannot corroborate table offset, original config contents, bootloader, physical flash or device geometry. Manifest schema 4, package recomputes declaration witness; older packages retain exact prior verifiers.",
+        "tested_commit": "b01ed05a035876aefa218fd0fe0ca09959ff4596",
+        "focused_checks": {
+          "status": "PARTIAL_PASS_LOCAL",
+          "partition_fit_tests": 11,
+          "package_tests": "NOT_RUN_LOCAL: exact selected C3 build and pinned esptool required; exact CI pending",
+          "syntax_check": "PASS",
+          "source_whitespace_self_check": "pass",
+          "actual_c3_retained_input_tests": "40/40",
+          "actual_c3_package_tests": "88/88",
+          "actual_c3_inventory_tests": "10/10",
+          "actual_c3_partition_fit_tests": "11/11",
+          "actual_c3_image_identity_refusals": "4/4"
+        }
       }
     },
     "historical_integration_through_rev360": {
