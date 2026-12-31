@@ -31,10 +31,11 @@
     "Eight new real native checks with poisoned outputs: STOP, work, display, malformed, terminal, input loss, invalid cadence and clock failure.",
     "Capture optional actual C3 dispatch_into per-function frame evidence without inferring absent frames equal zero.",
     "Correct frame expansion by retaining the original NRVO-friendly by-value dispatcher and directly reconstructing a trivially destructible exclusively owned result in the same storage (C++ guaranteed prvalue elision; no heap).",
-    "Apply direct storage reuse on clock-failure network result as well; add one poisoned wake/claim clock failure assertion."
+    "Apply direct storage reuse on clock-failure network result as well; add one poisoned wake/claim clock failure assertion.",
+    "Eliminate discarded full wait-clock-failure result: shared compact failure-state helper preserves busy/terminal precedence and exactly-once retirement, owned network result resets stale claims and writes state directly."
   ],
-  "change": "Reuse one exclusively owned event and network observation storage after SDK notification wait or clock failure, with direct prvalue construction and unchanged by-value dispatcher. Preserve priority, no stale observations, original logical STOP, task identity and gates; reject resource regression.",
-  "next_executable_action": "Rev686: confirm corrected same-storage reconstruction, nine new native checks, direct SDK Linux and matched C3 compiler frame/link evidence; preserve initial all-green but regressed source receipt; do not claim runtime stack or product acceptance.",
+  "change": "Reuse one owned event after SDK notification wait through direct prvalue construction, preserve the NRVO dispatcher, and replace discarded wait-clock failure results with a compact state; preserve priority and no stale observations, STOP, task identity and all gates.",
+  "next_executable_action": "Rev686: verify compact wait-failure state and owned result reuse, exact native 5358, SDK Linux and matched C3 static frames. Preserve both previous successful-but-unaccepted source attempts; stop after genuinely justified scoped result.",
   "expected_isolated_units": 87,
   "expected_native_checks": 5358,
   "local_focused": {
@@ -62,5 +63,10 @@
     "commit": "eec6783f2c64f13ab9dbba49292c67a9e01d9f45",
     "receipt": "spec/review/REV686-INTERIM-RESOURCE-REGRESSION.json",
     "status": "CI_PASSED_RESOURCE_REGRESSION_NOT_ACCEPTED"
+  },
+  "second_source_attempt": {
+    "commit": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+    "receipt": "spec/review/REV686-INTERIM-RESOURCE-REGRESSION.json",
+    "status": "CI_PASSED_REGRESSION_REMOVED_NO_STATIC_FRAME_GAIN"
   }
 }

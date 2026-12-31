@@ -342,5 +342,237 @@
   "release_authorized": false,
   "artifact_uploaded": false,
   "write_authorized": false,
-  "ota_admitted": false
+  "ota_admitted": false,
+  "second_source_attempt": {
+    "status": "CI_PASSED_REGRESSION_REMOVED_NO_STATIC_FRAME_GAIN",
+    "tested_commit": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+    "tested_tree": "4118a87633b0116efd87426ff722a3ae979b6435",
+    "workflows": [
+      {
+        "id": 53000639566,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 1135,
+        "workflow_id": 467553630,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639566/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639566/logs",
+        "run_attempt": 1
+      },
+      {
+        "id": 53000639682,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 1428,
+        "workflow_id": 467542317,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639682/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639682/logs",
+        "run_attempt": 1
+      },
+      {
+        "id": 53000639676,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 1243,
+        "workflow_id": 467548968,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639676/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639676/logs",
+        "run_attempt": 1
+      },
+      {
+        "id": 53000639585,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 974,
+        "workflow_id": 467518377,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639585/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639585/logs",
+        "run_attempt": 1
+      },
+      {
+        "id": 53000639570,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 222,
+        "workflow_id": 471609676,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639570/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639570/logs",
+        "run_attempt": 1
+      },
+      {
+        "id": 53000639577,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 494,
+        "workflow_id": 469922785,
+        "jobs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639577/jobs",
+        "logs_url": "https://api.github.com/repos/decopa-eng/THERMION/actions/runs/53000639577/logs",
+        "run_attempt": 1
+      }
+    ],
+    "jobs": [
+      {
+        "id": 164105669714,
+        "name": "review-preparation",
+        "head_sha": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53000639566,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164105669943,
+        "name": "docs-consistency",
+        "head_sha": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53000639682,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164105670085,
+        "name": "neutral-specification",
+        "head_sha": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53000639676,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164105670189,
+        "name": "plan-consistency",
+        "head_sha": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53000639585,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164105670214,
+        "name": "linux-sdk",
+        "head_sha": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53000639570,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164105670105,
+        "name": "isolated-link",
+        "head_sha": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53000639577,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164105670510,
+        "name": "native (ON)",
+        "head_sha": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53000639577,
+        "exact_checkout_verified": true
+      },
+      {
+        "id": 164105670754,
+        "name": "native (OFF)",
+        "head_sha": "28ca7ae0010ad252c769db6e2b66caa4b296e46a",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53000639577,
+        "exact_checkout_verified": true
+      }
+    ],
+    "selected_app_bytes": 665120,
+    "selected_app_delta_bytes": 0,
+    "selected_frame_records": {
+      "NetworkOwnerLoop<Root>::dispatch(bool)": [
+        {
+          "bytes": 208,
+          "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:152:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+        {
+          "bytes": 176,
+          "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:84:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "NetworkOwnerLoop<Root>::dispatch_notifications_into(": [],
+      "SdkNetworkOwnerLoop<Root>::advance()": [
+        {
+          "bytes": 208,
+          "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:52:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+          "kind": "static"
+        }
+      ],
+      "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+      "SelectedRuntimeRoot::providers_unavailable()": [
+        {
+          "bytes": 112,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:49:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+          "kind": "static"
+        }
+      ],
+      "report_boot_heap()": [
+        {
+          "bytes": 128,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+          "kind": "static"
+        }
+      ],
+      "report_boot_reset()": [
+        {
+          "bytes": 16,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:19:24:void {anonymous}::report_boot_reset()",
+          "kind": "static"
+        }
+      ],
+      "report_boot_stack()": [
+        {
+          "bytes": 16,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:27:24:void {anonymous}::report_boot_stack()",
+          "kind": "static"
+        }
+      ],
+      "report_heap_sample(": [
+        {
+          "bytes": 0,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:44:24:void {anonymous}::report_heap_sample(const char*, const thm::ResourceSample&, unsigned int, unsigned int)",
+          "kind": "static"
+        }
+      ],
+      "void app_main()": [
+        {
+          "bytes": 432,
+          "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+          "kind": "static"
+        }
+      ]
+    },
+    "environment": {
+      "compile_commands": 937,
+      "dependency_lock": {
+        "bytes": 518,
+        "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
+      },
+      "epoch": "1798156800",
+      "normalized_compile_commands_sha256": "3fd215274c9548dd8d535ab7d4ea0a8c2e5403ef8cdbb195c556ae397deb5272",
+      "sdk_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+      "sdk_image": "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+      "sdkconfig": {
+        "bytes": 72340,
+        "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
+      }
+    },
+    "decision": "Direct prvalue reconstruction restored baseline image and dispatcher but advance frame remained 208 B. Do not claim optimization; retain source evidence, remove discarded full wait-failure result with compact terminal-state helper."
+  }
 }

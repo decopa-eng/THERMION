@@ -28,9 +28,23 @@ template<class Root> class NetworkOwnerLoop final {
     const candidate::NetworkTick active_,monitor_;
     std::optional<candidate::NetworkTick> last_{},wake_{};
     bool initialized_{},busy_{},failed_{},display_pending_{},input_lost_{},notification_invalid_{};
-    [[nodiscard]] NetworkLoopResult clock_failed() noexcept {
+    void retire_clock() noexcept {
         failed_=true;display_pending_=false;wake_.reset();root_.close();
+    }
+    [[nodiscard]] NetworkLoopResult clock_failed() noexcept {
+        retire_clock();
         return {NetworkLoopState::clock_failed,{},{}};
+    }
+    // The wait path needs only a terminal state, not a discarded full
+    // observation. Retire exactly once and preserve terminal precedence.
+    [[nodiscard]] NetworkLoopState wait_failure_state() noexcept {
+        if(busy_)return NetworkLoopState::invalid;
+        if(input_lost_)return NetworkLoopState::input_lost;
+        if(notification_invalid_)return NetworkLoopState::notification_invalid;
+        if(failed_)return NetworkLoopState::clock_failed;
+        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
+        retire_clock();
+        return NetworkLoopState::clock_failed;
     }
 public:
     NetworkOwnerLoop(Root& root,candidate::NetworkTick active,candidate::NetworkTick monitor) noexcept:
@@ -52,25 +66,20 @@ public:
     // Wait adapter discovered missing time after a waiting result.
     // Terminate rather than sleep on an untrustworthy time source.
     [[nodiscard]] NetworkLoopResult wait_clock_failed() noexcept {
-        if(busy_)return {};
-        if(input_lost_)return {NetworkLoopState::input_lost,{},{}};
-        if(notification_invalid_)return {NetworkLoopState::notification_invalid,{},{}};
-        if(failed_)return {NetworkLoopState::clock_failed,{},{}};
-        struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){busy=true;}~Guard(){busy=false;}} guard(busy_);
-        return clock_failed();
+        return {wait_failure_state(),{},{}};
     }
     // Only the network observation is owned here. A waiting SDK event
-    // has no STOP/display. Construct the terminal observation directly;
-    // never return the stale wake or allocate another large result.
+    // has no STOP/display. Reset stale observations and write only the
+    // compact failure state; never construct another large result.
     void wait_clock_failed_into(NetworkLoopResult& result) noexcept {
-        static_assert(std::is_trivially_destructible_v<NetworkLoopResult>);
-        ::new (static_cast<void*>(&result)) NetworkLoopResult(wait_clock_failed());
+        result.turn.reset();result.wake.reset();
+        result.state=wait_failure_state();
     }
     // Observe the additional clock sample used to compute a wait. A
     // regression between dispatch and wait is terminal too.
     [[nodiscard]] bool observe_wait_clock(std::optional<candidate::NetworkTick> now) noexcept {
         if(busy_||failed_||input_lost_||notification_invalid_)return false;
-        if(!now||(last_&&*now<*last_)){(void)wait_clock_failed();return false;}
+        if(!now||(last_&&*now<*last_)){(void)wait_failure_state();return false;}
         last_=now;return true;
     }
     // Trusted input loss is terminal. Root::close() must assert logical STOP
