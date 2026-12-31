@@ -73,6 +73,7 @@ def check_image_refusals(data, elf_sha256, prefix_bytes):
             "scope": "IN_MEMORY_GENERATED_IMAGE_MUTATIONS_ONLY"}
 
 from selected_dependency_inventory import build_inventory, SCOPE as DEPENDENCY_INVENTORY_SCOPE
+from selected_quarantine_package import build_archive, verify_archive
 import shutil
 
 root=pathlib.Path(sys.argv[1]).resolve()
@@ -305,6 +306,16 @@ manifest={
 manifest_path=build/"selected-quarantine-manifest.json"
 manifest_path.write_text(json.dumps(manifest,sort_keys=True,indent=2)+"\n",encoding="utf-8")
 assert json.loads(manifest_path.read_text(encoding="utf-8"))==manifest
+# Deterministic, local-only app evidence archive. Never upload, flash,
+# generate an OTA package, or add bootloader/partition writes.
+archive_path=build/"selected-quarantine-evidence.zip"
+package_evidence=build_archive(binary,manifest_path,inventory_path,archive_path)
+assert verify_archive(archive_path)==package_evidence
+assert package_evidence["source_commit"]==source_commit
+assert package_evidence["member_sha256"]["selected-app.bin"]==app["sha256"]
+assert package_evidence["member_sha256"]["selected-quarantine-manifest.json"]==digest(manifest_path)
+assert package_evidence["member_sha256"]["selected-dependency-inventory.json"]==inventory_evidence["sha256"]
+print("THERMION_SELECTED_QUARANTINE_PACKAGE "+json.dumps(package_evidence,sort_keys=True))
 manifest_evidence={"file":artifact(manifest_path),"manifest":manifest}
 print("THERMION_SELECTED_QUARANTINE_MANIFEST "+json.dumps(manifest_evidence,sort_keys=True))
 print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
@@ -343,6 +354,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "image_identity":image_identity,"image_identity_refusals":image_refusals,
     "quarantine_manifest":manifest_evidence["file"],
     "dependency_inventory":inventory_evidence,
+    "quarantine_package":package_evidence,
     "dependency_lock_sha256":fixture["dependency_lock_sha256"],
     "fixture_elf_sha256":fixture["elf_sha256"],"sdkconfig_sha256":digest(root/"sdkconfig"),
     "runtime_executed":False,"physical_operation_authorized":False,

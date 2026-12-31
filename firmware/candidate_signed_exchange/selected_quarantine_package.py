@@ -1,0 +1,113 @@
+"""Create and verify a local, non-installable selected app evidence archive."""
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import zipfile
+
+MAX_MANIFEST = 2 * 1024 * 1024
+MAX_INVENTORY = 2 * 1024 * 1024
+MAX_APP = 1024 * 1024  # current verified factory slot policy
+NAMES = ("README.txt", "selected-app.bin", "selected-quarantine-manifest.json",
+         "selected-dependency-inventory.json", "SHA256SUMS")
+README = (
+    "THERMION — QUARANTINED OFFLINE EVIDENCE ONLY\n"
+    "Not a released firmware, installer, flash package, or OTA package.\n"
+    "Selected unconfigured non-actuating profile; no field or device compatibility evidence.\n"
+    "Do not install, flash, upload, energize, or apply as an update. The binary is app-only.\n"
+    "No bootloader, partition table, external credentials, or USB flasher is included.\n"
+    "Factory-slot fit is build geometry only. Device geometry, secure boot, OTA, recovery,\n"
+    "license review, independent acceptance, and physical/product qualification remain open.\n"
+    "If already installed unexpectedly, do not operate the device; follow an authorized\n"
+    "hardware-specific recovery procedure with an approved artifact and operator.\n"
+).encode("utf-8")
+FALSE_FLAGS = ("artifact_uploaded", "authenticated", "device_compatibility_verified",
+               "write_authorized", "ota_admitted", "runtime_executed", "release_authorized",
+               "product_acceptance")
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def bounded_read(path, limit):
+    path=Path(path)
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
+        raise ValueError("refused artifact input")
+    return path.read_bytes()
+
+
+def validate_inputs(app, manifest_raw, inventory_raw):
+    m=json.loads(manifest_raw)
+    inv=json.loads(inventory_raw)
+    if m.get("scope")!="QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY" or m.get("archive_created") is not False:
+        raise ValueError("wrong manifest scope")
+    if any(m.get(k) is not False for k in FALSE_FLAGS):
+        raise ValueError("authorization or acceptance mismatch")
+    commit=m.get("source_commit")
+    if not isinstance(commit,str) or not re.fullmatch(r"[0-9a-f]{40}",commit) or commit=="0"*40 or inv.get("source_commit")!=commit:
+        raise ValueError("source identity mismatch")
+    p=m["app_payload"]; fit=m["generated_partition_fit"]; slot=fit["app_slot"]
+    if p["sha256"]!=sha(app) or p["bytes"]!=len(app) or m["image_identity"]["image_sha256"]!=sha(app):
+        raise ValueError("app identity mismatch")
+    if not 0<len(app)<=MAX_APP or fit["image_bytes"]!=len(app) or slot["kind"]!=0 or slot["subtype"]!=0 or slot["flags"]!=0 or fit["remaining_app_bytes"]!=slot["size"]-len(app) or len(app)>slot["size"]:
+        raise ValueError("not a fitting factory app")
+    if fit.get("device_geometry_verified") is not False or fit.get("ota_admitted") is not False or fit.get("write_authorized") is not False:
+        raise ValueError("fit authority mismatch")
+    binding=m["dependency_inventory"]
+    if binding["sha256"]!=sha(inventory_raw) or binding["bytes"]!=len(inventory_raw):
+        raise ValueError("dependency inventory identity mismatch")
+    if inv.get("scope")!="SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE" or any(inv.get(k) is not False for k in ("complete_sbom","license_review_complete","release_authorized","write_authorized","artifact_uploaded")):
+        raise ValueError("dependency inventory scope mismatch")
+    return commit
+
+
+def sums(entries):
+    return "".join(sha(entries[name])+"  "+name+"\n" for name in NAMES[:-1]).encode("ascii")
+
+
+def build_archive(app_path, manifest_path, inventory_path, output):
+    app=bounded_read(app_path,MAX_APP)
+    manifest=bounded_read(manifest_path,MAX_MANIFEST)
+    inventory=bounded_read(inventory_path,MAX_INVENTORY)
+    validate_inputs(app,manifest,inventory)
+    entries=dict(zip(NAMES[:-1],(README,app,manifest,inventory)))
+    entries[NAMES[-1]]=sums(entries)
+    # Exclusive creation prevents replacing any previous evidence. No
+    # shell, upload, flash, OTA, extraction or deployment operation.
+    with Path(output).open("xb") as sink:
+        with zipfile.ZipFile(sink,"w",compression=zipfile.ZIP_STORED) as archive:
+            for name in NAMES:
+                info=zipfile.ZipInfo(name,(1980,1,1,0,0,0))
+                info.compress_type=zipfile.ZIP_STORED
+                info.create_system=3
+                info.external_attr=0o100644<<16
+                archive.writestr(info,entries[name])
+    return verify_archive(output)
+
+
+def verify_archive(path):
+    limit=len(README)+MAX_APP+MAX_MANIFEST+MAX_INVENTORY+16384
+    raw=bounded_read(path,limit)
+    # Inspect the same byte sequence whose SHA-256 is reported; do not
+    # reopen a path that could have changed between digest and validation.
+    with zipfile.ZipFile(io.BytesIO(raw),"r") as archive:
+        members=archive.infolist()
+        if tuple(i.filename for i in members)!=NAMES:
+            raise ValueError("unexpected, missing, reordered or duplicate archive entries")
+        bounds=(len(README),MAX_APP,MAX_MANIFEST,MAX_INVENTORY,1024)
+        for info,bound in zip(members,bounds):
+            if info.file_size>bound or info.compress_type!=zipfile.ZIP_STORED or info.flag_bits&1 or info.compress_size!=info.file_size or info.external_attr>>16!=0o100644:
+                raise ValueError("archive member outside policy")
+        entries={name:archive.read(name) for name in NAMES}
+    if entries[NAMES[0]]!=README or entries[NAMES[-1]]!=sums(entries):
+        raise ValueError("package instructions or digest list mismatch")
+    commit=validate_inputs(entries[NAMES[1]],entries[NAMES[2]],entries[NAMES[3]])
+    return {"scope":"QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
+            "source_commit":commit,"archive_bytes":len(raw),"archive_sha256":sha(raw),
+            "member_sha256":{name:sha(entries[name]) for name in NAMES},
+            "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
+            "artifact_uploaded":False,"flash_authorized":False,"ota_admitted":False,
+            "device_compatibility_verified":False,"release_authorized":False,
+            "product_acceptance":False,"runtime_executed":False}
