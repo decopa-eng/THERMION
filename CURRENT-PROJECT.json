@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-13 / WF-19 / WF-20: verify exact Rev660 selected build compile and linker archive evidence, license-file inventory and quarantine manifest binding; preserve selected exclusion, no full SBOM/legal or device/release claim. Then prepare local-only quarantine archive.",
+    "priority": "Rev661 / WF-20: create a deterministic local-only quarantined selected app evidence archive from exact BIN, build manifest and dependency inventory, with content/digest validation, negative mutation tests, explicit prohibited install/OTA and recovery disposition; do not upload or release. Verify actual C3 package evidence and stop at fourth verified revision.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,29 +85382,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-13 / WF-19 / WF-20: verify exact Rev660 selected build compile and linker archive evidence, license-file inventory and quarantine manifest binding; preserve selected exclusion, no full SBOM/legal or device/release claim. Then prepare local-only quarantine archive.",
+    "next": "Rev661 / WF-20: create a deterministic local-only quarantined selected app evidence archive from exact BIN, build manifest and dependency inventory, with content/digest validation, negative mutation tests, explicit prohibited install/OTA and recovery disposition; do not upload or release. Verify actual C3 package evidence and stop at fourth verified revision.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 660,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660.json",
-      "latest_verified_revision": 659,
-      "latest_verified_commit": "1c33342533fda1276c8b8d5a7179fe06e370c66b",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json",
+      "latest_verified_revision": 660,
+      "latest_verified_commit": "5323461e2516ce49b33cacec204bb6e660a79864",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json",
       "active_phases": [
         "WF-13",
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-13 / WF-19 / WF-20: verify exact Rev660 selected build compile and linker archive evidence, license-file inventory and quarantine manifest binding; preserve selected exclusion, no full SBOM/legal or device/release claim. Then prepare local-only quarantine archive.",
+      "next_executable_action": "Rev661 / WF-20: create a deterministic local-only quarantined selected app evidence archive from exact BIN, build manifest and dependency inventory, with content/digest validation, negative mutation tests, explicit prohibited install/OTA and recovery disposition; do not upload or release. Verify actual C3 package evidence and stop at fourth verified revision.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 5,
         "native_checks_per_profile": 5339,
         "sdk_linux_cases": 9,
         "sdk_linux_evidence_revision": 659,
         "sdk_linux_evidence_commit": "1c33342533fda1276c8b8d5a7179fe06e370c66b",
-        "sdk_linux_status": "VERIFIED_EXACT_CI",
+        "sdk_linux_status": "REUSED_EXACT_UNCHANGED_SDK_LINUX_INPUTS_BUILD_AUDIT_ONLY",
         "isolated_target_units": 87
       },
       "int_344": {
@@ -85416,7 +85416,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "5323461e2516ce49b33cacec204bb6e660a79864",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85480,18 +85480,18 @@
       "candidate_input_commit": "5d4a4345fcca7759b0babc3995c73b60bcf8f56f",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 659,
-        "receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json",
+        "revision": 660,
+        "receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 659,
-          "commit": "1c33342533fda1276c8b8d5a7179fe06e370c66b",
-          "receipt": "spec/review/CANDIDATE-SELECTED-EVIDENCE-PRESENTATION-REV659-VERIFIED.json",
+          "revision": 660,
+          "commit": "5323461e2516ce49b33cacec204bb6e660a79864",
+          "receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json",
           "image_bytes": 665152,
-          "image_sha256": "5dd1c9b4e910400bbbb056d7c47bbb30f6d1664af91f0176c72d4aa8dd81821d",
+          "image_sha256": "60d6b3d936ea55b4438d699edbcc782a60046ad95739d9fb69cc055bca71ed94",
           "elf_bytes": 14028116,
-          "elf_sha256": "174dc1f237bd15068ced2b18642065bf1b1eadd300b24a162399ab1ef3093519",
+          "elf_sha256": "75104eff7a02ae70ba79d07e7ca474d9f0a941ce2e777a3ac829022f833609ff",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85518,9 +85518,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 17075,
+            "bytes": 17737,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "808068b7bc24e50553734bb9ea385ec3d784b9c54e2873244d52beba120d390d"
+            "sha256": "12e7b9319d545d73ab34cf89cc698421081536f5dddeb30156bcd4d20bd34ea0"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -87384,6 +87384,25 @@
         "printer_configured": false,
         "selected_bridge_registered": false,
         "physical_operation_authorized": false
+      },
+      "selected_dependency_inventory": {
+        "status": "VERIFIED_SCOPED",
+        "revision": 660,
+        "receipt": "spec/review/CANDIDATE-SELECTED-DEPENDENCY-INVENTORY-REV660-VERIFIED.json",
+        "archive_input_count": 75,
+        "artifact_uploaded": false,
+        "bytes": 192120,
+        "compile_commands": 937,
+        "complete_sbom": false,
+        "license_file_count": 18,
+        "license_review_complete": false,
+        "link_map_sha256": "aa15f77c7237af39054ffbc28f365490e14bf9dbd75c9ba9a4af804bb67039b6",
+        "linked_code_attribution_complete": false,
+        "path": "selected-dependency-inventory.json",
+        "scope": "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
+        "sdk_component_count": 57,
+        "sha256": "d91ce450ba8203365511b5b07d1b478d8de12d20cec5a085383f6bc59ec7c0ed",
+        "unique_compile_sources": 937
       }
     },
     "historical_integration_through_rev360": {
