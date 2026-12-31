@@ -6713,8 +6713,11 @@ void application_wifi_setup_tests(){
                       "subsequent STOP invalidates static preview and stale evaluated token");
                 check(selected_local_request(SelectedLocalRequest::presentation,post),
                       "unavailable state can request local presentation without rearm");
-                const auto missing=loop.dispatch_notifications(bits);bits=0;
-                check(selected_runtime_present(selected,missing,[&](char const* token) noexcept {
+                const auto first_after_stop=loop.dispatch_notifications(bits);bits=0;
+                const auto missing=loop.dispatch_notifications(0);
+                check(first_after_stop.network.state==NetworkLoopState::serviced&&
+                      selected_runtime_event_ok(first_after_stop)&&!first_after_stop.display&&
+                      selected_runtime_present(selected,missing,[&](char const* token) noexcept {
                           return token==selected_runtime_unavailable_report;
                       })==SelectedPresentationStatus::presented,
                       "post-STOP presentation explicitly selects unavailable evidence token");

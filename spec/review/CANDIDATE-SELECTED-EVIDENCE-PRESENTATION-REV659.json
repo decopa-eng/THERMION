@@ -113,5 +113,62 @@
   ],
   "local_focused": {
     "scope": "Source technical self-review, Python syntax and whitespace checks. Exact CI pending."
+  },
+  "interim_failure": {
+    "tested_commit": "14a16c7002464e9237794fe532a6dbee50c84533",
+    "tested_tree": "2c68221f9ce264e8942ca531b2ea76925e012ea9",
+    "runs": [
+      {
+        "id": 52921062625,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52921062689,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52921062637,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52921062701,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52921062791,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52921062762,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "failed_jobs": [
+      {
+        "id": 163841010645,
+        "result": "native ON: FAIL post-STOP presentation explicitly selects unavailable evidence token"
+      },
+      {
+        "id": 163841010988,
+        "result": "native OFF: same assertion failure"
+      },
+      {
+        "id": 163841010538,
+        "result": "SDK Linux selected evidence invalidation or unavailable capabilities missing"
+      }
+    ],
+    "root_cause": "STOP resets owner initialization, so a new display notification first services the original network turn and is consumed on the subsequent waiting turn. Initial test failed to observe the required two distinct turns. The candidate implementation and runtime prerequisites are unchanged; correct tests to require network priority and explicit later unavailable presentation."
   }
 }

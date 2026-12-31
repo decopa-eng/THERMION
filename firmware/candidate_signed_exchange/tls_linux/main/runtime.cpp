@@ -387,7 +387,13 @@ extern "C" void app_main(){
               !=SelectedOwnerDisposition::keep_running||evidence_root.thermal_denial_observed()||
            selected_web_preview_size(evidence_root)||selected_runtime_publish(evidence_root,selected_runtime_boot_report)||
            !signal_owner_display(task))fail("selected evidence invalidation");
-        if(selected_runtime_handle_event(evidence_root,evidence_loop.advance(),[&](char const* token) noexcept {
+        const auto first_after_stop=evidence_loop.advance();
+        if(first_after_stop.network.state!=NetworkLoopState::serviced||first_after_stop.display||
+           selected_runtime_handle_event(evidence_root,first_after_stop,[](char const*) noexcept {return false;})
+               !=SelectedOwnerDisposition::keep_running)fail("selected evidence network priority");
+        const auto unavailable_display=evidence_loop.advance();
+        if(!unavailable_display.display||
+           selected_runtime_handle_event(evidence_root,unavailable_display,[&](char const* token) noexcept {
               return token==selected_runtime_unavailable_report&&selected_runtime_publish(evidence_root,token);
            })!=SelectedOwnerDisposition::keep_running||!evidence_root.owner_available()||
            evidence_root.thermal_denial_observed())fail("selected evidence unavailable publication");
