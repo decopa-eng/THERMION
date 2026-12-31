@@ -159,6 +159,97 @@ def validate_retained_semantics(inv, summary):
         raise ValueError("component inventory incomplete")
 
 
+def validate_build_manifest(m,inv,app):
+    """Bind independently observable manifest fields to the inventory.
+    The archive is not proof that the claimed build actually occurred."""
+    from collections import Counter
+    def digest(value):
+        return isinstance(value,str) and re.fullmatch(r"[0-9a-f]{64}",value) is not None
+    def integer(value, minimum=1):
+        return type(value) is int and value>=minimum
+    def identity(value):
+        return isinstance(value,dict) and integer(value.get("bytes")) and digest(value.get("sha256"))
+    def relative(name):
+        return isinstance(name,str) and "\\" not in name and all(x not in ("",".","..") for x in name.split("/"))
+    if type(m.get("schema_version")) is not int or m["schema_version"]!=1 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
+        raise ValueError("selected manifest profile")
+    # These are the reviewed workflow pins, not a device compatibility claim.
+    if m.get("sdk")!={"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
+                      "container":"espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+                      "compiler_version":"15.2.0","target":"esp32c3","language":"gnu++23",
+                      "libc":"picolibc","optimization":"size"}:
+        raise ValueError("selected SDK profile mismatch")
+    for artifact,path in ((m["app_payload"],"thm_selected_runtime.bin"),
+                          (m["companion_evidence"]["linked_elf"],"thm_selected_runtime.elf"),
+                          (m["companion_evidence"]["partition_table"],"partition_table/partition-table.bin")):
+        if not identity(artifact) or artifact.get("path")!=path:
+            raise ValueError("companion artifact identity mismatch")
+    inputs=m["inputs"]; bindings=m["dependency_inventory"]
+    for key in ("sdkconfig_sha256","compile_commands_sha256","dependency_lock_sha256"):
+        if not digest(inputs.get(key)):
+            raise ValueError("build input digest malformed")
+    if inputs["compile_commands_sha256"]!=inv.get("compile_commands_sha256"):
+        raise ValueError("compile command digest mismatch")
+    sources=inv["compile_input_files"]; groups=inv["compile_groups"]
+    if not sources or any(not relative(k) or not identity(v) or k.split("/")[0] not in ("build","sdk","managed","first_party","toolchain") for k,v in sources.items()):
+        raise ValueError("invalid compile source inventory")
+    distinct=Counter()
+    for source in sources:
+        parts=source.split("/")
+        if parts[:2]==["sdk","components"] and len(parts)<4:
+            raise ValueError("invalid SDK component source")
+        group="/".join(parts[:3]) if parts[:2]==["sdk","components"] else parts[0]
+        distinct[group]+=1
+    if (set(groups)!=set(distinct) or any(not integer(n,distinct[k]) for k,n in groups.items())
+        or not integer(inv.get("compile_command_count")) or sum(groups.values())!=inv["compile_command_count"]):
+        raise ValueError("compile group accounting mismatch")
+    first_party={k.removeprefix("first_party/firmware/"):v["sha256"] for k,v in sources.items()
+                 if k.startswith("first_party/firmware/")}
+    if (sum(k.startswith("first_party/") for k in sources)!=len(first_party)
+        or "candidate_signed_exchange/main/selected_runtime.cpp" not in first_party
+        or inputs.get("first_party_source_sha256")!=first_party):
+        raise ValueError("first-party compile source binding mismatch")
+    licenses=inv["license_file_evidence"]
+    if any(not relative(k) or not isinstance(v,dict) or not integer(v.get("bytes"),0) or not digest(v.get("sha256")) for k,v in licenses.items()):
+        raise ValueError("malformed observed license identity")
+    components=inv["sdk_component_dispositions"]
+    component_groups={k.split("/")[2]:n for k,n in groups.items() if k.startswith("sdk/components/")}
+    if not component_groups or set(components)!=set(component_groups):
+        raise ValueError("SDK component accounting mismatch")
+    for k,n in component_groups.items():
+        c=components[k]
+        if (c.get("compile_units")!=n or type(c.get("compile_units")) is not int
+            or type(c.get("component_license_files")) is not int or c["component_license_files"]!=sum(name.startswith("sdk/components/"+k+"/") for name in licenses)
+            or c.get("license_review_complete") is not False):
+            raise ValueError("SDK component disposition mismatch")
+    counts={"compile_commands":inv["compile_command_count"],"unique_compile_sources":len(sources),
+            "sdk_component_count":len(components),"archive_input_count":len(inv["link_archive_inputs"]),
+            "license_file_count":len(licenses)}
+    if (bindings.get("scope")!=inv.get("scope") or bindings.get("link_map_sha256")!=inv.get("link_map_sha256")
+        or any(type(bindings.get(k)) is not int or bindings[k]!=v for k,v in counts.items())
+        or any(bindings.get(k) is not False for k in ("complete_sbom","license_review_complete","linked_code_attribution_complete","artifact_uploaded"))
+        or any(inv.get(k) is not False for k in ("toolchain_license_review_complete","linked_code_attribution_complete","runtime_executed"))):
+        raise ValueError("build inventory summary mismatch")
+    dep=m["dependency_evidence"]
+    if (dep.get("name")!="espressif/libsodium" or dep.get("version")!="1.0.22~1"
+        or not digest(dep.get("component_hash")) or not digest(dep.get("tree_sha256"))
+        or not integer(dep.get("file_count")) or dep.get("scope")!="RESOLVED_COMPONENT_TREE_AND_LICENSE_FILE_OBSERVATIONS_ONLY"
+        or any(dep.get(k) is not False for k in ("complete_sbom","license_review_complete"))
+        or not dep.get("license_file_sha256")
+        or any(not relative(k) or not digest(v) or licenses.get("managed/"+k,{}).get("sha256")!=v
+               for k,v in dep["license_file_sha256"].items())):
+        raise ValueError("managed dependency observation mismatch")
+    preview=inputs["static_web_preview"]
+    if (preview.get("scope")!="STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
+        or any(preview.get(k) is not False for k in ("runtime_executed","network_transport_admitted"))
+        or preview.get("generated_header_path")!="generated/thermion_web/web_asset_data.hpp"
+        or any(not digest(preview.get(k)) for k in ("asset_build_sha256","generated_header_sha256","gzip_sha256","packer_sha256","raw_sha256"))
+        or not integer(preview.get("gzip_bytes")) or not integer(preview.get("raw_bytes")) or preview["gzip_bytes"]>len(app)
+        or set(preview.get("header_sha256",{}))!={"web_asset.hpp","web_response.hpp"}
+        or not all(digest(v) for v in preview["header_sha256"].values())):
+        raise ValueError("selected static preview disposition mismatch")
+
+
 def validate_inputs(app, manifest_raw, inventory_raw):
     m=strict_json(manifest_raw)
     inv=strict_json(inventory_raw)
@@ -204,6 +295,7 @@ def validate_inputs(app, manifest_raw, inventory_raw):
         raise ValueError("dependency inventory identity mismatch")
     if inv.get("scope")!="SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE" or any(inv.get(k) is not False for k in ("complete_sbom","license_review_complete","release_authorized","write_authorized","artifact_uploaded")):
         raise ValueError("dependency inventory scope mismatch")
+    validate_build_manifest(m,inv,app)
     # Rev663 inventory schema: bind map, ELF and occurrence identities as well as the
     # archive bytes. Do not accept a legacy or promoted SBOM disposition.
     link=inv.get("retained_link_evidence",{})
@@ -327,6 +419,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "member_sha256":{name:sha(entries[name]) for name in NAMES},
             "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
             "actual_app_integrity_recomputed":True,"generated_slot_metadata_checked":True,
+            "build_manifest_inventory_binding_checked":True,
             "artifact_uploaded":False,"flash_authorized":False,"ota_admitted":False,
             "device_compatibility_verified":False,"release_authorized":False,
             "product_acceptance":False,"runtime_executed":False}

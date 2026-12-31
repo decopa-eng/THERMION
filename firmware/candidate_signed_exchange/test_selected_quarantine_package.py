@@ -30,6 +30,13 @@ class PackageTests(unittest.TestCase):
         self.output=self.root/"package.zip"
         self.inv={"scope":"SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
                   "source_commit":"1"*40,"schema_version":3,"complete_sbom":False,"license_review_complete":False,
+                  "compile_commands_sha256":"a"*64,
+                  "compile_input_files":{"first_party/firmware/candidate_signed_exchange/main/selected_runtime.cpp":{"sha256":"a"*64,"bytes":20},
+                                         "sdk/components/a/a.c":{"sha256":"b"*64,"bytes":20}},
+                  "compile_groups":{"first_party":1,"sdk/components/a":1},"compile_command_count":2,
+                  "sdk_component_dispositions":{"a":{"compile_units":1,"component_license_files":0,"license_review_complete":False}},
+                  "license_file_evidence":{"managed/LICENSE":{"sha256":"d"*64,"bytes":20}},
+                  "toolchain_license_review_complete":False,"linked_code_attribution_complete":False,"runtime_executed":False,
                   "link_archive_inputs":{"build/lib.a":{"sha256":"d"*64,"bytes":200}},
                   "link_map_sha256":"a"*64,
                   "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
@@ -46,10 +53,24 @@ class PackageTests(unittest.TestCase):
                       "linked_code_attribution_complete":False,"toolchain_license_file_evidence":{}},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
-                "source_commit":"1"*40,"app_payload":{"bytes":len(self.real_app),"sha256":sha(self.real_app)},
+                "schema_version":1,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
+                "sdk":{"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
+                       "container":"espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+                       "compiler_version":"15.2.0","target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
+                "inputs":{"sdkconfig_sha256":"b"*64,"compile_commands_sha256":"a"*64,"dependency_lock_sha256":"c"*64,
+                          "first_party_source_sha256":{"candidate_signed_exchange/main/selected_runtime.cpp":"a"*64},
+                          "static_web_preview":{"scope":"STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY","runtime_executed":False,
+                            "network_transport_admitted":False,"generated_header_path":"generated/thermion_web/web_asset_data.hpp",
+                            "asset_build_sha256":"b"*64,"generated_header_sha256":"b"*64,"gzip_sha256":"b"*64,"packer_sha256":"b"*64,
+                            "raw_sha256":"b"*64,"gzip_bytes":20,"raw_bytes":30,
+                            "header_sha256":{"web_asset.hpp":"c"*64,"web_response.hpp":"c"*64}}},
+                "dependency_evidence":{"name":"espressif/libsodium","version":"1.0.22~1","component_hash":"a"*64,"tree_sha256":"b"*64,
+                    "file_count":1,"scope":"RESOLVED_COMPONENT_TREE_AND_LICENSE_FILE_OBSERVATIONS_ONLY","complete_sbom":False,
+                    "license_review_complete":False,"license_file_sha256":{"LICENSE":"d"*64}},
+                "source_commit":"1"*40,"app_payload":{"bytes":len(self.real_app),"sha256":sha(self.real_app),"path":"thm_selected_runtime.bin"},
                 "image_identity":audit_image_identity(self.real_app,self.elf_sha),
-                "companion_evidence":{"linked_elf":{"sha256":self.elf_sha},
-                                      "partition_table":{"sha256":sha(self.table),"bytes":len(self.table)}},
+                "companion_evidence":{"linked_elf":{"sha256":self.elf_sha,"bytes":1,"path":"thm_selected_runtime.elf"},
+                                      "partition_table":{"sha256":sha(self.table),"bytes":len(self.table),"path":"partition_table/partition-table.bin"}},
                 "generated_partition_fit":self.fit,
                 **{k:False for k in FALSE_FLAGS}}
         self.row_digest=sha(json.dumps(self.inv["retained_link_evidence"]["retained_inputs"],sort_keys=True,separators=(",",":")).encode())
@@ -60,6 +81,11 @@ class PackageTests(unittest.TestCase):
         self.inventory.write_text(json.dumps(self.inv))
         self.m["dependency_inventory"]={"sha256":sha(self.inventory.read_bytes()),
                                         "bytes":self.inventory.stat().st_size,
+                                        "scope":self.inv["scope"],"link_map_sha256":self.inv["link_map_sha256"],
+                                        "compile_commands":self.inv["compile_command_count"],"unique_compile_sources":len(self.inv["compile_input_files"]),
+                                        "sdk_component_count":len(self.inv["sdk_component_dispositions"]),"archive_input_count":len(self.inv["link_archive_inputs"]),
+                                        "license_file_count":len(self.inv["license_file_evidence"]),
+                                        "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,"artifact_uploaded":False,
                                         "retained_link_evidence":{"elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,
                                             "sbom_components":1,"toolchain_license_file_count":0,"retained_archive_members":1,
                                             "allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2}},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
@@ -292,5 +318,41 @@ class PackageTests(unittest.TestCase):
     def test_rebound_boolean_slot_kind(self):
         self.m["generated_partition_fit"]["app_slot"]["kind"]=False;self.write_inputs()
         with self.assertRaisesRegex(ValueError,"not a fitting factory app"):self.create()
+
+    def test_rebound_wrong_selected_profile(self):
+        self.m["profile"]="PRODUCT_RELEASE";self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"selected manifest profile"):self.create()
+
+    def test_rebound_wrong_sdk(self):
+        self.m["sdk"]["target"]="esp32";self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"selected SDK profile mismatch"):self.create()
+
+    def test_rebound_compile_command_hash(self):
+        self.m["inputs"]["compile_commands_sha256"]="c"*64;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"compile command digest mismatch"):self.create()
+
+    def test_rebound_compile_group_mismatch(self):
+        self.inv["compile_groups"]["first_party"]=2;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"compile group accounting mismatch"):self.create()
+
+    def test_rebound_wrong_first_party_hash(self):
+        self.m["inputs"]["first_party_source_sha256"]["candidate_signed_exchange/main/selected_runtime.cpp"]="c"*64;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"first-party compile source binding mismatch"):self.create()
+
+    def test_rebound_wrong_component_count(self):
+        self.inv["sdk_component_dispositions"]["a"]["component_license_files"]=1;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"SDK component disposition mismatch"):self.create()
+
+    def test_rebound_managed_license_drift(self):
+        self.m["dependency_evidence"]["license_file_sha256"]["LICENSE"]="e"*64;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"managed dependency observation mismatch"):self.create()
+
+    def test_rebound_preview_authority(self):
+        self.m["inputs"]["static_web_preview"]["network_transport_admitted"]=True;self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"selected static preview disposition mismatch"):self.create()
+
+    def test_rebound_companion_path(self):
+        self.m["companion_evidence"]["linked_elf"]["path"]="other.elf";self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"companion artifact identity mismatch"):self.create()
 
 if __name__=="__main__":unittest.main()
