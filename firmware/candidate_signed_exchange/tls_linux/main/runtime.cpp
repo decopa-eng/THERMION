@@ -200,8 +200,8 @@ extern "C" void app_main(){
     auto* mode=std::getenv("THM_TLS_CASE");
     if(mode&&(std::strcmp(mode,"async_startup_denied")==0||std::strcmp(mode,"async_startup_revoke")==0)){
         const auto checks=sdk_async_preview_startup_checks(std::strcmp(mode,"async_startup_revoke")==0);
-        std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/5\n",mode,checks);
-        std::fflush(stdout);std::exit(checks==5?0:1);
+        std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/6\n",mode,checks);
+        std::fflush(stdout);std::exit(checks==6?0:1);
     }
     if(mode&&std::strcmp(mode,"async_wake")==0){
         const auto checks=sdk_async_preview_wake_checks();
@@ -215,8 +215,8 @@ extern "C" void app_main(){
     }
     if(mode&&std::strcmp(mode,"async_ready")==0){
         const auto checks=sdk_async_preview_ready_checks();
-        std::printf("THERMION_SDK_ASYNC_READY %u/19\n",checks);
-        std::fflush(stdout);std::exit(checks==19?0:1);
+        std::printf("THERMION_SDK_ASYNC_READY %u/26\n",checks);
+        std::fflush(stdout);std::exit(checks==26?0:1);
     }
     if(mode&&std::strcmp(mode,"async_preview")==0){
         const auto checks=sdk_async_preview_checks(false);
