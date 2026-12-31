@@ -1,5 +1,6 @@
 """Independent Python/OpenSSL loopback server; generated ephemeral test PKI only."""
 import datetime as dt
+import json
 import os
 import pathlib
 import socket
@@ -258,13 +259,41 @@ def main():
     if not previews[0].rsplit("=",1)[1].isdigit() or int(previews[0].rsplit("=",1)[1])<=0:
         raise RuntimeError("selected preview size invalid")
     unavailable=[line for line in lines if line.startswith("THERMION_SELECTED_RUNTIME INHIBITED_WITNESS_UNAVAILABLE ")]
-    if (len(unavailable)!=1 or "thermal=unavailable" not in unavailable[0] or
-            "api=unavailable printer=unconfigured" not in unavailable[0] or
+    if (len(unavailable)!=2 or
+            sum("thermal=stale " in line for line in unavailable)!=1 or
+            sum("thermal=unavailable " in line for line in unavailable)!=1 or
+            any("api=unavailable printer=unconfigured" not in line for line in unavailable) or
             "thermal=mock_denial_observed" not in reports[0] or
             "api=unavailable printer=unconfigured" not in reports[0] or
-            lines.count("THERMION_SELECTED_WEB preview=unavailable transport=unavailable")!=1 or
+            lines.count("THERMION_SELECTED_WEB preview=unavailable transport=unavailable")!=2 or
             "THERMION_SDK_SELECTED_EVIDENCE_INVALIDATION PASS" not in lines):
         raise RuntimeError("selected evidence invalidation or unavailable capabilities missing")
+    # Independently parse actual bounded fixture JSON, then cross-check
+    # all fields against the local publication and known unavailable scope.
+    status_pairs = [line.split(" ", 2)[1:] for line in lines
+                    if line.startswith("THERMION_SDK_SELECTED_STATUS_JSON ")]
+    if len(status_pairs) != 3 or {pair[0] for pair in status_pairs} != {"observed", "unavailable", "stale"}:
+        raise RuntimeError("selected status projection cases missing")
+    invariant = dict(schema=1, scope="selected_local_fixture", logical_stop="asserted_mock",
+                     board="unqualified", sensor="unavailable", temperature=None,
+                     heater="unobserved", fan="unobserved", wifi="unconfigured",
+                     display="disabled", api="unavailable", printer="unconfigured",
+                     transport="unavailable", physical_acceptance="not_verified")
+    for label, payload in status_pairs:
+        thermal = "mock_denial_observed" if label == "observed" else label
+        expected = dict(invariant, thermal=thermal,
+                        preview="static_only" if label == "observed" else "unavailable")
+        value = json.loads(payload)
+        if len(payload.encode("utf-8")) > 512 or value != expected:
+            raise RuntimeError("selected bounded status payload differs: " + label)
+        local = reports[0] if label == "observed" else next(
+            line for line in unavailable if "thermal=" + thermal + " " in line)
+        fields = dict(item.split("=", 1) for item in local.split() if "=" in item)
+        if any(value.get(key) != val for key, val in fields.items()):
+            raise RuntimeError("selected local and API projection differ: " + label)
+    if "THERMION_SDK_SELECTED_STATUS_PROJECTION PASS" not in lines:
+        raise RuntimeError("selected status projection lifecycle not verified")
+    print("THERMION_SDK_SELECTED_STATUS_PROJECTION 3/3")
     for marker in ("THERMION_SDK_SELECTED_EMPTY_NOTIFICATION PASS",
                    "THERMION_SDK_SELECTED_CLOCK_FAILED PASS",
                    "THERMION_SDK_SELECTED_PUBLICATION_FAILURE PASS",

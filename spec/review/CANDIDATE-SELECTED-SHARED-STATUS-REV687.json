@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-20-02",
+    "THM-NR-21-01",
+    "THM-NR-21-02"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; existing THERMION contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 687,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "e52f5510a4b0261b127fa8483e46c73e1e8453fd",
+  "input_content_tree": "b5d9fa91adec6d96ffa988add6fab23888246970",
+  "branch": "integration/rev687-shared-status",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-OWNER-OUTPUT-REUSE-REV686-VERIFIED.json",
+  "previous_verified_commit": "072caf0a3378f3eaf7a85f824a7c1ebc52816ffb",
+  "owner_instruction": "2026-12-31 owner explicit single Rev687 continuation; focus local/web integration, stop after verification. No physical/field/USB Flasher.",
+  "change": "One compact read-only typed selected status projection drives local diagnostic report selection, static preview admission and bounded synchronous GET/HEAD JSON API fixture. Distinguish never-observed mock thermal denial from invalidated (stale) prior denial; owner/provider contradiction refused, STOP clears current evidence, no re-evaluation or authority granted.",
+  "changes": [
+    "SelectedStatus enum and guarded root projection with one bit of historical successful mock denial provenance, never a freshness grant.",
+    "Local report uses exact immutable token and live recheck; distinct stale diagnostic; original static preview remains unavailable after invalidation, no selected transport or browser route.",
+    "SelectedStatusResponse read-only bounded fixed JSON representation, null temperature, explicit nonphysical scope, GET/HEAD length/no-store, deny non-approved/retired/invalid or unsupported method with no body. No heap, network, writes or control.",
+    "Native 12 additional checks; actual SDK Linux selected_boot emits three JSON payloads and local report; Python independent JSON parse and field equality, rejection and STOP/retirement checks. SDK workflow triggers header changes."
+  ],
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5370,
+  "expected_sdk_projection_cases": 3,
+  "local_focused": {
+    "status": "PASS_LOCAL_NATIVE_OFF",
+    "native_checks": "5370/5370",
+    "native_compile": "Workflow strict flags and source lists, workspace existing libsodium 1.0.22 archive; native suite actual linked local execution, no sanitizer, no SDK/C3 runtime evidence.",
+    "python_syntax": "run_runtime.py compiled successfully",
+    "documentation_consistency": "PASS 40/40 negative fixtures; staged continuity consistent before publication",
+    "sdk_linux": "PENDING_EXACT_CI",
+    "C3": "PENDING_EXACT_CI"
+  },
+  "prior_main_ci": {
+    "head": "e52f5510a4b0261b127fa8483e46c73e1e8453fd",
+    "workflows": 6,
+    "jobs": 8,
+    "run_ids": [
+      53004440805,
+      53004440778,
+      53004440846,
+      53004440906,
+      53004440799,
+      53004440964
+    ],
+    "status": "All successful; previous exact main evidence verified at prior checkpoint."
+  },
+  "next_executable_action": "Rev687: verify shared selected typed status across concrete local publication, static preview admission and synchronous local GET/HEAD JSON fixture; exact CI/native/SDK Linux/C3 non-actuating link and scope evidence. Stop at verified Rev687 owner checkpoint; no selected listener, physical, field, USB Flasher or release."
+}

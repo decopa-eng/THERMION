@@ -20,6 +20,7 @@
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
 #include "selected_runtime.hpp"
+#include <tuple>
 #include "selected_boot_metrics.hpp"
 #include "nvs_local_storage.hpp"
 #include "nvs_wifi_profile.hpp"
@@ -6623,6 +6624,7 @@ void application_wifi_setup_tests(){
             };
             if(!fault){
                 check(!selected.thermal_denial_observed(),"default thermal view is not an evaluated denial");
+                check(!selected.thermal_denial_seen(),"initial selected status has no prior denial provenance");
                 check(selected.local_web_preview(true,thm::WebMethod::get,false,{}).status()==403&&
                       !selected_web_preview_size(selected)&&
                       !selected_runtime_publish(selected,selected_runtime_boot_report),
@@ -6651,6 +6653,34 @@ void application_wifi_setup_tests(){
             if(!fault){
                 check(selected.thermal_denial_observed(),
                       "selected boot executes actual unconfigured thermal denial chain");
+                const auto status_get=selected.local_status_api(true,thm::WebMethod::get);
+                const auto status_head=selected.local_status_api(true,thm::WebMethod::head);
+                check(selected.thermal_denial_seen()&&selected_status(selected)==SelectedStatus::mock_denial_observed&&
+                      selected_status_report(status_get.projection())==selected_runtime_boot_report,
+                      "selected local and web status share evaluated provenance");
+                check(status_get.status()==200&&status_get.content_type()=="application/json"&&
+                      status_get.cache_control()=="no-store"&&status_get.body().size()==status_get.content_length()&&
+                      status_get.content_length()>0&&status_get.content_length()<=512&&
+                      status_head.status()==200&&status_head.projection()==status_get.projection()&&
+                      status_head.content_length()==status_get.content_length()&&status_head.body().empty(),
+                      "bounded GET and HEAD status share exact metadata, HEAD never sends a body");
+                check(status_get.body().find("\"temperature\":null")!=std::string_view::npos&&
+                      status_get.body().find("\"thermal\":\"mock_denial_observed\"")!=std::string_view::npos&&
+                      status_get.body().find("\"preview\":\"static_only\"")!=std::string_view::npos&&
+                      status_get.body().find("\"transport\":\"unavailable\"")!=std::string_view::npos&&
+                      status_get.body().find("\"physical_acceptance\":\"not_verified\"")!=std::string_view::npos,
+                      "observed mock denial is not a measured temperature, live transport or physical acceptance");
+                for(const auto& [approved,method,code]:std::array{
+                    std::tuple{false,thm::WebMethod::get,403U},std::tuple{false,thm::WebMethod::unsupported,403U},
+                    std::tuple{true,thm::WebMethod::unsupported,405U},std::tuple{true,thm::WebMethod::invalid,400U},
+                    std::tuple{true,static_cast<thm::WebMethod>(255),400U}}){
+                    const auto denied_status=selected.local_status_api(approved,method);
+                    check(denied_status.status()==code&&denied_status.body().empty()&&
+                          !denied_status.content_length()&&denied_status.content_type().empty()&&
+                          denied_status.cache_control()=="no-store"&&
+                          denied_status.allow()==(code==405?"GET, HEAD":""),
+                          "denied or invalid status response has no representation");
+                }
                 check(!selected_runtime_publish(selected,"THERMION incorrect diagnostic report"),
                       "concrete selected sink refuses foreign report before stdout");
                 check(!selected_runtime_publish(selected,nullptr)&&selected.owner_available()&&selected.inhibited(),
@@ -6708,6 +6738,15 @@ void application_wifi_setup_tests(){
                       "local STOP never emits a presentation");
                 check(!selected.thermal_denial_observed(),
                       "local STOP clears prior thermal evaluation");
+                const auto status_after_stop=selected.local_status_api(true,thm::WebMethod::get);
+                check(selected.thermal_denial_seen()&&status_after_stop.status()==200&&
+                      status_after_stop.projection()==SelectedStatus::stale&&
+                      selected_status_report(status_after_stop.projection())==selected_runtime_stale_report&&
+                      status_after_stop.body().find("\"thermal\":\"stale\"")!=std::string_view::npos&&
+                      status_after_stop.body().find("\"preview\":\"unavailable\"")!=std::string_view::npos&&
+                      status_after_stop.body().find("mock_denial_observed")==std::string_view::npos&&
+                      !selected_runtime_publish(selected,selected_runtime_unavailable_report),
+                      "STOP changes fresh report to stale instead of replaying observed or never-observed status");
                 check(!selected_web_preview_size(selected)&&
                       selected.local_web_preview(true,thm::WebMethod::head,false,{}).status()==403&&
                       !selected_runtime_publish(selected,selected_runtime_boot_report),
@@ -6719,9 +6758,9 @@ void application_wifi_setup_tests(){
                 check(first_after_stop.network.state==NetworkLoopState::serviced&&
                       selected_runtime_event_ok(first_after_stop)&&!first_after_stop.display&&
                       selected_runtime_present(selected,missing,[&](char const* token) noexcept {
-                          return token==selected_runtime_unavailable_report;
+                          return token==selected_runtime_stale_report;
                       })==SelectedPresentationStatus::presented,
-                      "post-STOP presentation explicitly selects unavailable evidence token");
+                      "post-STOP presentation explicitly selects stale evidence token");
             }else check(selected.poll_network_turn().wifi==WifiConnectionState::closed,
                         "failed startup retires root");
             selected.close();
@@ -6731,6 +6770,11 @@ void application_wifi_setup_tests(){
                 const auto retired=selected.local_web_preview(true,thm::WebMethod::get,false,{});
                 check(retired.status()==403&&!retired.content_length()&&retired.chunk(0,512).empty()&&
                       !selected_web_preview_size(selected),"retired owner refuses new local preview");
+                const auto closed_status=selected.local_status_api(true,thm::WebMethod::get);
+                check(closed_status.status()==403&&closed_status.body().empty()&&
+                      !closed_status.content_length()&&
+                      !selected_runtime_publish(selected,selected_runtime_stale_report),
+                      "retired root refuses status and stale token");
             }
         }
         // Every field of a disabled projection must be empty, even a
@@ -6745,6 +6789,7 @@ void application_wifi_setup_tests(){
             bool inhibited() const noexcept{return inhibited_state;}
             bool providers_unavailable() const noexcept{++provider_reads;return unavailable;}
             bool thermal_denial_observed() const noexcept{return true;}
+            bool thermal_denial_seen() const noexcept{return true;}
         } witness;
         NetworkOwnerEventResult valid{};
         valid.network.state=NetworkLoopState::waiting;
@@ -6817,6 +6862,7 @@ void application_wifi_setup_tests(){
             bool inhibited() const noexcept{return stopped;}
             bool providers_unavailable() const noexcept{return unavailable;}
             bool thermal_denial_observed() const noexcept{return true;}
+            bool thermal_denial_seen() const noexcept{return true;}
             void close() noexcept{++closes;live=false;stopped=true;}
         };
         using D=SelectedOwnerDisposition;
@@ -6871,6 +6917,12 @@ void application_wifi_setup_tests(){
         check(provider_root.local_stop()==thm::LocalStopStatus::delivered_mock&&
               provider_root.inhibited()&&provider_root.providers_unavailable(),
               "logical STOP does not create any provider capability");
+        const auto never_observed=provider_root.local_status_api(true,thm::WebMethod::get);
+        check(never_observed.status()==200&&never_observed.projection()==SelectedStatus::unavailable&&
+              never_observed.body().find("\"thermal\":\"unavailable\"")!=std::string_view::npos&&
+              never_observed.body().find("\"preview\":\"unavailable\"")!=std::string_view::npos&&
+              selected_status_report(never_observed.projection())==selected_runtime_unavailable_report,
+              "unevaluated STOP is unavailable, not stale or observed");
         NetworkOwnerLoop provider_loop(provider_root,1000,5000);
         check(provider_loop.dispatch().state==NetworkLoopState::serviced,
               "live selected owner produces initial turn");

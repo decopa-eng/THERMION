@@ -367,6 +367,30 @@ extern "C" void app_main(){
            denied.status()!=403||!denied.chunk(0,512).empty())
             fail("selected static web preview");
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
+        const auto emit_status=[](SelectedRuntimeRoot const& root,SelectedStatus expected,char const* label) noexcept {
+            const auto get=root.local_status_api(true,thm::WebMethod::get);
+            const auto head=root.local_status_api(true,thm::WebMethod::head);
+            const auto denied=root.local_status_api(false,thm::WebMethod::get);
+            const auto write=root.local_status_api(true,thm::WebMethod::unsupported);
+            if(get.status()!=200||get.projection()!=expected||get.content_type()!="application/json"||
+               get.cache_control()!="no-store"||get.body().empty()||get.body().size()>512||
+               get.content_length()!=get.body().size()||head.status()!=200||
+               head.projection()!=expected||head.content_length()!=get.content_length()||!head.body().empty()||
+               denied.status()!=403||!denied.body().empty()||denied.content_length()||
+               write.status()!=405||write.allow()!="GET, HEAD"||!write.body().empty()||write.content_length())
+                fail("selected shared status API");
+            std::printf("THERMION_SDK_SELECTED_STATUS_JSON %s %.*s\n",label,
+                        static_cast<int>(get.body().size()),get.body().data());
+        };
+        emit_status(selected,SelectedStatus::mock_denial_observed,"observed");
+        static SelectedRuntimeRoot never_observed;
+        if(never_observed.local_stop()!=thm::LocalStopStatus::delivered_mock)
+            fail("selected unavailable status STOP");
+        emit_status(never_observed,SelectedStatus::unavailable,"unavailable");
+        if(!selected_runtime_publish(never_observed,selected_runtime_unavailable_report)||
+           selected_runtime_publish(never_observed,selected_runtime_stale_report))
+            fail("never-observed local status eligibility");
+        never_observed.close();
         // Direct calls to the actual shared stdio sink, not a fake callback.
         // A foreign report or null pointer must be refused before any output.
         if(selected_runtime_publish(selected,"THERMION incorrect diagnostic report")||
@@ -382,11 +406,15 @@ extern "C" void app_main(){
             });
         if(evidence_boot!=SelectedBootStatus::ready||!selected_web_preview_size(evidence_root)||
            selected_runtime_publish(evidence_root,selected_runtime_unavailable_report)||
+           selected_runtime_publish(evidence_root,selected_runtime_stale_report)||
            !signal_owner_stop(task))fail("selected evidence setup");
         if(selected_runtime_handle_event(evidence_root,evidence_loop.advance(),[](char const*) noexcept {return false;})
               !=SelectedOwnerDisposition::keep_running||evidence_root.thermal_denial_observed()||
            selected_web_preview_size(evidence_root)||selected_runtime_publish(evidence_root,selected_runtime_boot_report)||
            !signal_owner_display(task))fail("selected evidence invalidation");
+        emit_status(evidence_root,SelectedStatus::stale,"stale");
+        if(selected_runtime_publish(evidence_root,selected_runtime_unavailable_report))
+            fail("selected stale cannot report never-observed evidence");
         const auto first_after_stop=evidence_loop.advance();
         if(first_after_stop.network.state!=NetworkLoopState::serviced||first_after_stop.display||
            selected_runtime_handle_event(evidence_root,first_after_stop,[](char const*) noexcept {return false;})
@@ -394,10 +422,15 @@ extern "C" void app_main(){
         const auto unavailable_display=evidence_loop.advance();
         if(!unavailable_display.display||
            selected_runtime_handle_event(evidence_root,unavailable_display,[&](char const* token) noexcept {
-              return token==selected_runtime_unavailable_report&&selected_runtime_publish(evidence_root,token);
+              return token==selected_runtime_stale_report&&selected_runtime_publish(evidence_root,token);
            })!=SelectedOwnerDisposition::keep_running||!evidence_root.owner_available()||
            evidence_root.thermal_denial_observed())fail("selected evidence unavailable publication");
         evidence_root.close();
+        const auto closed_status=evidence_root.local_status_api(true,thm::WebMethod::get);
+        if(closed_status.status()!=403||!closed_status.body().empty()||closed_status.content_length()||
+           selected_runtime_publish(evidence_root,selected_runtime_stale_report))
+            fail("retired status publication");
+        std::puts("THERMION_SDK_SELECTED_STATUS_PROJECTION PASS");
         std::puts("THERMION_SDK_SELECTED_EVIDENCE_INVALIDATION PASS");
         std::puts("THERMION_SDK_SELECTED_REPORT_SCOPE PASS");
         std::puts("THERMION_SDK_SELECTED_THERMAL_DENIAL PASS");
