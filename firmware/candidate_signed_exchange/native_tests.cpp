@@ -7152,6 +7152,36 @@ void application_wifi_setup_tests(){
                   failed.notify_loss(fail_post)==expected&&attempts==2,
                   "presentation post failure escalates once; loss delivery failure remains explicit");
         }
+        {
+            SelectedLocalInputStream mixed(21);
+            unsigned reads=0,losses=0;
+            auto mixed_post=[&](std::uint32_t bit) noexcept {
+                if(bit==owner_input_loss_bit)++losses;
+                return true;
+            };
+            auto read=[&](std::uint64_t id) noexcept {++reads;return id==2;};
+            check(mixed.presentation(21,1,mixed_post)==S::posted&&
+                  mixed.status(22,2,mixed_post,read)==S::invalid&&reads==0&&
+                  mixed.status(21,1,mixed_post,read)==S::replay&&reads==0,
+                  "status shares presentation session and replay boundary");
+            check(mixed.status(21,2,mixed_post,read)==S::posted&&reads==1&&
+                  mixed.presentation(21,2,mixed_post)==S::replay&&
+                  mixed.presentation(21,3,mixed_post)==S::posted,
+                  "mixed status and presentation advance one contiguous sequence");
+            check(mixed.status(21,5,mixed_post,read)==S::loss_posted&&reads==1&&losses==1&&
+                  mixed.status(21,4,mixed_post,read)==S::loss_posted&&reads==1&&losses==1,
+                  "status gap latches loss without staging a read");
+            for(bool loss_ok:{false,true}){
+                SelectedLocalInputStream failed(21);
+                unsigned attempts=0;
+                auto loss=[&](std::uint32_t bit) noexcept {++attempts;return bit==owner_input_loss_bit&&loss_ok;};
+                auto reject=[](std::uint64_t) noexcept {return false;};
+                const auto expected=loss_ok?S::loss_posted:S::loss_post_failed;
+                check(failed.status(21,1,loss,reject)==expected&&
+                      failed.presentation(21,2,loss)==expected&&attempts==1,
+                      "failed status post latches loss for both request types");
+            }
+        }
         SelectedLocalInputStream explicit_loss(0);
         bits=0;posts=0;
         check(explicit_loss.notify_loss(post)==S::loss_posted&&bits==owner_input_loss_bit&&posts==1,

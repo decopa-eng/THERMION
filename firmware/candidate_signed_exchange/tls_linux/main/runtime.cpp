@@ -522,6 +522,54 @@ extern "C" void app_main(){
                capture_status_probe(invalid_read_root,invalid_read,true,wire,1).status()!=403)
                 fail("selected status invalid notification precedence");
         }
+        // Real owner-local input stream: one sequence for presentation and
+        // status, no extra notification slot, listener or transport.
+        {
+            static SelectedRuntimeRoot mixed_root;
+            SdkNetworkOwnerLoop mixed_loop(mixed_root,task,1000,5000);
+            SelectedLocalInputStream input(31);
+            using S=SelectedInputStatus;
+            using D=SelectedStatusDelivery;
+            constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+            const auto present=[](char const*) noexcept {return true;};
+            if(!input.stop(post)||!mixed_loop.try_advance().stop||
+               !mixed_root.initialize_thermal_denial()||
+               mixed_loop.try_advance().network.state!=NetworkLoopState::serviced||
+               input.presentation(31,1,post)!=S::posted||!mixed_loop.try_advance().display)
+                fail("selected mixed stream setup");
+            SelectedStatusObservation observed;
+            auto read=[&](std::uint64_t session,std::uint64_t seq) noexcept {
+                return selected_runtime_local_status(mixed_root,mixed_loop,input,session,seq,
+                    true,wire,observed.sink(),post,present);
+            };
+            if(read(32,2)!=D::refused||read(31,1)!=D::refused||observed.calls||
+               read(31,2)!=D::delivered||observed.calls!=1||observed.status()!=200||
+               read(31,2)!=D::refused||observed.calls!=1||
+               input.presentation(31,2,post)!=S::replay||
+               input.presentation(31,3,post)!=S::posted||!mixed_loop.try_advance().display)
+                fail("selected mixed stream sequence");
+            if(!input.stop(post)||read(31,4)!=D::refused||observed.calls!=1||
+               mixed_root.thermal_denial_observed()||
+               mixed_loop.try_advance().network.state!=NetworkLoopState::serviced||
+               read(31,6)!=D::refused||observed.calls!=1||mixed_root.owner_available()||
+               read(31,5)!=D::refused)
+                fail("selected mixed stream STOP/gap/loss precedence");
+            static SelectedRuntimeRoot failed_root;
+            SdkNetworkOwnerLoop failed_loop(failed_root,task,1000,5000);
+            SelectedLocalInputStream failed_input(31);
+            if(failed_root.local_stop()!=thm::LocalStopStatus::delivered_mock||
+               failed_loop.try_advance().network.state!=NetworkLoopState::serviced||
+               !failed_loop.request_local_read(failed_root,1))
+                fail("selected mixed failed post setup");
+            // An already burned read identity cannot be staged again;
+            // the loss adapter also fails. No grant or delivery survives.
+            if(selected_runtime_local_status(failed_root,failed_loop,failed_input,31,1,true,wire,
+               observed.sink(),[](std::uint32_t) noexcept {return false;},present)!=D::refused||
+               failed_root.owner_available()||observed.calls!=1)
+                fail("selected mixed failed post retirement");
+            (void)failed_loop.try_advance(); // drain the isolated test slot
+            std::puts("THERMION_SDK_SELECTED_MIXED_INPUT PASS");
+        }
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {

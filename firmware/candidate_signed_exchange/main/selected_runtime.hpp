@@ -172,8 +172,8 @@ template<class Post>
     }
     return false;
 }
-// One serialized, trusted local task-context producer. Presentation is
-// sequenced; STOP and explicit loss are independent of stream metadata.
+// One serialized, trusted local task-context producer. Presentation and
+// status share one contiguous sequence; STOP and explicit loss are independent of stream metadata.
 // No implicit rebind/retry, GPIO, ISR, network peer or thermal authority.
 // A failed loss notification is an explicit unresolved delivery failure;
 // caller must retire its producer and escalate, never claim STOP occurred.
@@ -184,6 +184,18 @@ class SelectedLocalInputStream final {
     const std::uint64_t session_;
     std::uint64_t last_{};
     std::optional<SelectedInputStatus> loss_{};
+    template<class Post,class Submit>
+    [[nodiscard]] SelectedInputStatus sequenced(std::uint64_t session,
+        std::uint64_t sequence,Post&& post,Submit&& submit) noexcept {
+        using S=SelectedInputStatus;
+        if(loss_)return *loss_;
+        if(!session_||session!=session_||!sequence)return S::invalid;
+        if(sequence<=last_)return S::replay;
+        if(sequence-last_!=1)return notify_loss(post);
+        if(!submit(sequence))return notify_loss(post);
+        last_=sequence;
+        return S::posted;
+    }
 public:
     explicit SelectedLocalInputStream(std::uint64_t session) noexcept:session_(session){}
     SelectedLocalInputStream(SelectedLocalInputStream const&)=delete;
@@ -200,15 +212,17 @@ public:
     template<class Post>
     [[nodiscard]] SelectedInputStatus presentation(std::uint64_t session,
         std::uint64_t sequence,Post&& post) noexcept {
-        using S=SelectedInputStatus;
-        if(loss_)return *loss_;
-        if(!session_||session!=session_||!sequence)return S::invalid;
-        if(sequence<=last_)return S::replay;
-        if(sequence-last_!=1)return notify_loss(post);
-        if(!selected_local_request(SelectedLocalRequest::presentation,post))
-            return notify_loss(post);
-        last_=sequence;
-        return S::posted;
+        return sequenced(session,sequence,post,[&](std::uint64_t) noexcept {
+            return selected_local_request(SelectedLocalRequest::presentation,post);
+        });
+    }
+    // Same contiguous session/sequence as presentation. The bound owner
+    // stages and posts the exact read identity, not a naked status bit.
+    // Failure to stage/post is stream loss, never a retryable grant.
+    template<class Post,class Request>
+    [[nodiscard]] SelectedInputStatus status(std::uint64_t session,
+        std::uint64_t sequence,Post&& post,Request&& request) noexcept {
+        return sequenced(session,sequence,post,request);
     }
     template<class Post>
     [[nodiscard]] bool stop(Post&& post) noexcept {
@@ -286,6 +300,38 @@ template<class Root,class Present>
         return refuse();
     }
     return D::keep_running;
+}
+// Trusted serialized owner-local ingress. Both presentation and status
+// consume the same stream sequence. The adapter does not accept transport,
+// retain a request/response, create an additional queue, or wait. A failed
+// loss post retires the root without inventing a delivered loss receipt.
+template<class Owner,class Post,class Present>
+[[nodiscard]] SelectedStatusDelivery selected_runtime_local_status(
+    SelectedRuntimeRoot& root,Owner& owner,SelectedLocalInputStream& input,
+    std::uint64_t session,std::uint64_t sequence,bool local,std::string_view wire,
+    SelectedStatusSink sink,Post&& post,Present&& present) noexcept {
+    using D=SelectedStatusDelivery;
+    using S=SelectedInputStatus;
+    if(!owner.dispatch_available(root)||!root.owner_available()||!root.inhibited())return D::refused;
+    owner.discard_local_read(root);
+    const auto admitted=input.status(session,sequence,post,[&](std::uint64_t id) noexcept {
+        return owner.request_local_read(root,id);
+    });
+    if(admitted==S::invalid||admitted==S::replay)return D::refused;
+    if(admitted==S::loss_post_failed){root.close();return D::refused;}
+    const auto event=owner.try_advance();
+    if(admitted!=S::posted||event.stop||event.display||
+       event.network.state!=NetworkLoopState::waiting||event.network.wake){
+        owner.discard_local_read(root);
+        const auto disposition=selected_runtime_handle_event(root,event,present);
+        if(admitted==S::loss_posted&&disposition!=SelectedOwnerDisposition::input_lost)
+            root.close();
+        return D::refused;
+    }
+    if(!selected_runtime_event_ok(event)||!root.owner_available()||!root.inhibited()){
+        owner.discard_local_read(root);root.close();return D::refused;
+    }
+    return root.local_status_request(owner,local,wire,sequence,sink);
 }
 enum class SelectedBootStatus : std::uint8_t {
     ready, stop_post_failed, stop_not_observed, display_post_failed,

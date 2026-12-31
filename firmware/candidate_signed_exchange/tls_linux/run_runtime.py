@@ -245,6 +245,8 @@ def main():
         raise RuntimeError("selected synchronous borrowed status delivery missing")
     if "THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1" not in proc.stdout.splitlines():
         raise RuntimeError("selected exact status identity and notification priority evidence missing")
+    if "THERMION_SDK_SELECTED_MIXED_INPUT PASS" not in proc.stdout.splitlines():
+        raise RuntimeError("selected mixed input stream evidence missing")
     if "THERMION_SDK_SELECTED_INPUT_LOSS PASS" not in proc.stdout:
         raise RuntimeError("selected runtime input loss missing")
     if "THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS" not in proc.stdout:
