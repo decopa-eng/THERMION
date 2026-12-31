@@ -418,7 +418,15 @@ def component_license_observations(name, retained_rows, inventory, licenses, sou
         elif "gcc" in parts or parts[-1] in ("libgcc.a","libstdc++.a","libsupc++.a"):
             families.add("toolchain/share/licenses/gcc")
     available={**inventory.get("license_file_evidence",{}),**licenses}
-    paths=sorted(k for k in available if any(k.startswith(f+"/") for f in families) and available[k]["bytes"]>0)
+    # A toolchain family directory contains notices for the distribution
+    # as well as unrelated nested language runtimes, dependencies and test
+    # fixtures. Only its immediate notice files are family observations;
+    # retain every nested identity in toolchain_license_file_evidence.
+    def in_family(path, family):
+        if not path.startswith(family+"/"):
+            return False
+        return not family.startswith("toolchain/") or "/" not in path[len(family)+1:]
+    paths=sorted(k for k in available if any(in_family(k,f) for f in families) and available[k]["bytes"]>0)
     exact_sources=sorted({r["compile_match"]["candidates"][0]["source"] for r in retained_rows
                           if r["compile_match"]["status"]=="UNIQUE_EXACT_COMPILE_OUTPUT_BYTES"})
     tags=[source_tags[s] for s in exact_sources if source_tags and s in source_tags

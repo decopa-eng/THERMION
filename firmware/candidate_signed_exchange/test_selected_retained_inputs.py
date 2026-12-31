@@ -230,6 +230,29 @@ class ProvenanceTests(unittest.TestCase):
                              ["MIT OR Apache-2.0"])
             with self.assertRaises(ValueError):
                 observed_source_license_tags("sdk/a.c",{"sha256":"a"*64,"bytes":1},[("sdk",root)])
+    def test_toolchain_direct_notices_not_nested_fixtures(self):
+        archive="toolchain/lib/gcc/riscv32-esp-elf/14/libgcc.a"
+        direct="toolchain/share/licenses/gcc/COPYING.RUNTIME"
+        nested=["toolchain/share/licenses/gcc/gcc/testsuite/LICENSE",
+                "toolchain/share/licenses/gcc/libgo/LICENSE",
+                "toolchain/share/licenses/gcc/zlib/LICENSE"]
+        licenses={k:{"bytes":4,"sha256":"b"*64} for k in [direct,*nested]}
+        inv={"link_archive_inputs":{archive:{"sha256":"a"*64,"bytes":200}}}
+        link={"retained_inputs":[],"direct_object_evidence":{}}
+        result=sbom_evidence(link,inv,licenses)
+        self.assertEqual(result["components"][0]["license_observations"]["observed_license_paths"],[direct])
+        self.assertEqual(result["toolchain_license_file_evidence"],licenses)
+        self.assertEqual(result["components"][0]["license_concluded"],"NOASSERTION")
+
+    def test_toolchain_libc_without_family_marker_remains_unknown(self):
+        archive="toolchain/riscv32-esp-elf/lib/libc.a"
+        licenses={"toolchain/share/licenses/newlib/COPYING":{"bytes":4},
+                  "toolchain/share/licenses/picolibc/COPYING.NEWLIB":{"bytes":4}}
+        result=sbom_evidence({"retained_inputs":[],"direct_object_evidence":{}},
+                             {"link_archive_inputs":{archive:{"bytes":200}}},licenses)
+        self.assertEqual(result["components"][0]["license_observations"]["observed_license_paths"],[])
+        self.assertEqual(result["toolchain_license_file_evidence"],licenses)
+
     def test_sdk_root_not_component_license(self):
         inv={"link_archive_inputs":{"sdk/components/a/lib.a":{"sha256":"a"*64,"bytes":1}},
              "license_file_evidence":{"sdk/LICENSE":{"bytes":1}}}
