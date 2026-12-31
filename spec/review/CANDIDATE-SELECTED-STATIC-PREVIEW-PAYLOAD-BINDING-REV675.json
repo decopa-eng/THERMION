@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned SDK contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 675,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "431645bcdda7713cee6351a19716197f428f99c7",
+  "input_content_tree": "cec0023e226dbf99ada107679cdc506ce97fb510",
+  "branch": "integration/rev675-selected-static-preview-payload-binding",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-SOURCE-LICENSE-OBSERVATION-TABLE-REV674-VERIFIED.json",
+  "previous_verified_commit": "62cddfbbc7aae9233e77ecba8bbfeab58dad085c",
+  "owner_instruction": "Explicit owner resume: four real verified revisions Rev672–675; stop after fourth actual verification or earlier if no feasible work.",
+  "changes": [
+    "firmware/candidate_signed_exchange/selected_image_identity.py",
+    "firmware/candidate_signed_exchange/selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/test_selected_quarantine_package.py"
+  ],
+  "change": "Bind static web preview manifest evidence to the actual selected app BIN: exact DROM segment and offset, unique bounded gzip stream, bounded decompression without trailer, and independently recomputed compressed/raw SHA-256 and sizes. Refuse rehashed payload or offset drift, preserve no runtime, network, installation or release admission. Version manifest schema 2 explicitly; prior packages retain their exact older verifier and receipts.",
+  "next_executable_action": "WF-20: exact Rev675 verification; retained-input 40/40, package 77/77, inventory 10/10, native 5339/5339 each, isolated and selected ESP32-C3 target link; explicit owner checkpoint after Rev675.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5339,
+  "local_focused": {
+    "status": "PARTIAL_PASS_LOCAL",
+    "retained_input_tests": 40,
+    "dependency_inventory_tests": 10,
+    "package_tests": "NOT_RUN_LOCAL: exact C3 generated build and pinned esptool unavailable; exact CI required",
+    "web_source_gzip": "PASS: source raw 2527 B, gzip 1224 B, bounded roundtrip and SHA-256; not a generated BIN test"
+  },
+  "expected_focused_tests": {
+    "retained": 40,
+    "package": 77,
+    "inventory": 10
+  },
+  "prior_main_ci": {
+    "head": "431645bcdda7713cee6351a19716197f428f99c7",
+    "runs": [
+      {
+        "id": 52954314052,
+        "name": "Development workflow consistency",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52954314093,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52954314071,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52954314171,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52954314137,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52954217777,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52954217689,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52954217782,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52954217735,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}

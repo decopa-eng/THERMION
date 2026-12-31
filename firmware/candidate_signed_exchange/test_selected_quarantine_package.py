@@ -1,6 +1,6 @@
 import json
 import hashlib
-from selected_image_identity import audit_image_identity
+from selected_image_identity import audit_image_identity, audit_static_web_payload
 from selected_image_fit import audit_image_fit
 from selected_retained_inputs import recompute_linker_gap
 import subprocess
@@ -20,6 +20,19 @@ class PackageTests(unittest.TestCase):
         cls.elf_identity=sha((build/"thm_selected_runtime.elf").read_bytes())
         cls.table=(build/"partition_table/partition-table.bin").read_bytes()
         cls.config=(build.parent/"sdkconfig").read_text()
+        # Positive fixture uses the exact build-time asset and its actual BIN
+        # segment, not arbitrary matching-looking digest strings.
+        web=build.parent.parent/"web_ui"
+        sys.path.insert(0,str(web))
+        from pack_asset import encode
+        from esptool.bin_image import LoadFirmwareImage
+        raw=(web/"assets/index.html").read_bytes()
+        gzip=encode(raw)
+        image=LoadFirmwareImage("esp32c3",cls.real_app)
+        matches=[(i,s.data.find(gzip)) for i,s in enumerate(image.segments) if gzip in s.data]
+        assert len(matches)==1
+        cls.preview_witness=audit_static_web_payload(cls.real_app,*matches[0],len(gzip),len(raw))
+
 
     def setUp(self):
         t=tempfile.TemporaryDirectory()
@@ -57,7 +70,7 @@ class PackageTests(unittest.TestCase):
                       "linked_code_attribution_complete":False,"source_license_observations":{},"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
-                "schema_version":1,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
+                "schema_version":2,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
                 "sdk":{"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
                        "container":"espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
                        "compiler_version":"15.2.0","target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
@@ -65,8 +78,9 @@ class PackageTests(unittest.TestCase):
                           "first_party_source_sha256":{"candidate_signed_exchange/main/selected_runtime.cpp":"a"*64},
                           "static_web_preview":{"scope":"STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY","runtime_executed":False,
                             "network_transport_admitted":False,"generated_header_path":"generated/thermion_web/web_asset_data.hpp",
-                            "asset_build_sha256":"b"*64,"generated_header_sha256":"b"*64,"gzip_sha256":"b"*64,"packer_sha256":"b"*64,
-                            "raw_sha256":"b"*64,"gzip_bytes":20,"raw_bytes":30,
+                            "asset_build_sha256":"b"*64,"generated_header_sha256":"b"*64,"packer_sha256":"b"*64,
+                            **{k:self.preview_witness[k] for k in ("gzip_sha256","raw_sha256","gzip_bytes","raw_bytes")},
+                            "payload_witness":dict(self.preview_witness),
                             "header_sha256":{"web_asset.hpp":"c"*64,"web_response.hpp":"c"*64}}},
                 "dependency_evidence":{"name":"espressif/libsodium","version":"1.0.22~1","component_hash":"a"*64,"tree_sha256":"b"*64,
                     "file_count":1,"scope":"RESOLVED_COMPONENT_TREE_AND_LICENSE_FILE_OBSERVATIONS_ONLY","complete_sbom":False,
@@ -295,6 +309,47 @@ class PackageTests(unittest.TestCase):
         obs=self.inv["sbom_evidence"]["components"][0]["license_observations"]
         obs["observed_source_license_tags"]=[{**obs["observed_source_license_tags"][0],"observed_spdx_identifiers":["Apache-2.0"]}]
         self.rebind_declaration_fixture()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_legacy_manifest_without_payload_binding_refused(self):
+        self.m["schema_version"]=1
+        self.m["inputs"]["static_web_preview"].pop("payload_witness")
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_actual_static_web_payload_roundtrip(self):
+        result=self.create()
+        self.assertTrue(result["static_web_payload_recomputed"])
+
+    def test_rebound_static_preview_gzip_digest(self):
+        preview=self.m["inputs"]["static_web_preview"]
+        preview["gzip_sha256"]=preview["payload_witness"]["gzip_sha256"]="e"*64
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_static_preview_raw_digest(self):
+        preview=self.m["inputs"]["static_web_preview"]
+        preview["raw_sha256"]=preview["payload_witness"]["raw_sha256"]="e"*64
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_static_preview_wrong_segment_offset(self):
+        self.m["inputs"]["static_web_preview"]["payload_witness"]["segment_offset"]+=1
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_static_preview_gzip_trailer(self):
+        preview=self.m["inputs"]["static_web_preview"]
+        preview["gzip_bytes"]+=1
+        preview["payload_witness"]["gzip_bytes"]=preview["gzip_bytes"]
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_static_preview_decompression_bounds(self):
+        preview=self.m["inputs"]["static_web_preview"]
+        preview["raw_bytes"]=16385
+        preview["payload_witness"]["raw_bytes"]=preview["raw_bytes"]
+        self.write_inputs()
         with self.assertRaises(ValueError):self.create()
 
     def test_expected_identity(self):

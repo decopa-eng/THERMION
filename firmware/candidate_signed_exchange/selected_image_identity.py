@@ -2,6 +2,7 @@
 import hashlib
 import re
 import struct
+import zlib
 from esptool.util import FatalError
 from esptool import __version__ as esptool_version
 from esptool.bin_image import LoadFirmwareImage
@@ -54,3 +55,48 @@ def audit_image_identity(data, elf_sha256):
         "write_authorized": False, "product_acceptance": False,
     }
 
+
+# The preview is intentionally a small static local asset. Bound both
+# compressed and decompressed evidence; never execute or render the content.
+# Keep the limits of the existing firmware/web_ui/pack_asset.py contract.
+MAX_STATIC_WEB_RAW_BYTES = 16 * 1024
+MAX_STATIC_WEB_GZIP_BYTES = 8 * 1024
+
+
+def audit_static_web_payload(app, segment_index, segment_offset, gzip_bytes, raw_bytes):
+    """Recompute the exact compressed preview witness from selected app bytes."""
+    if (type(app) is not bytes or not app
+            or any(type(x) is not int for x in (segment_index,segment_offset,gzip_bytes,raw_bytes))
+            or segment_index<0 or segment_offset<0
+            or not 1<=gzip_bytes<=MAX_STATIC_WEB_GZIP_BYTES or not 1<=raw_bytes<=MAX_STATIC_WEB_RAW_BYTES):
+        raise ValueError("invalid static preview witness bounds")
+    try:
+        image=LoadFirmwareImage("esp32c3",app)
+        segment=image.segments[segment_index]
+    except (FatalError,ValueError,struct.error,IndexError,TypeError) as exc:
+        raise ValueError("invalid static preview segment") from exc
+    stop=segment_offset+gzip_bytes
+    address=segment.addr+segment_offset
+    if stop>len(segment.data) or not 0x3c000000<=segment.addr<=address<address+gzip_bytes<=0x3c800000:
+        raise ValueError("static preview outside selected app DROM")
+    payload=segment.data[segment_offset:stop]
+    # The pinned deterministic packer emits this exact gzip header.
+    if payload[:10]!=bytes.fromhex("1f8b08000000000002ff"):
+        raise ValueError("static preview gzip header mismatch")
+    try:
+        decoder=zlib.decompressobj(31)
+        raw=decoder.decompress(payload,raw_bytes+1)
+    except zlib.error as exc:
+        raise ValueError("invalid static preview gzip stream") from exc
+    if len(raw)!=raw_bytes or not decoder.eof or decoder.unused_data or decoder.unconsumed_tail:
+        raise ValueError("static preview gzip bounds or trailing data mismatch")
+    try:
+        raw.decode("utf-8",errors="strict")
+    except UnicodeDecodeError as exc:
+        raise ValueError("static preview asset is not UTF-8") from exc
+    if sum(seg.data.count(payload) for seg in image.segments)!=1 or any(raw in seg.data for seg in image.segments):
+        raise ValueError("static preview payload uniqueness or raw identity mismatch")
+    return {"scope":"EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
+            "segment_index":segment_index,"segment_offset":segment_offset,"load_address":address,
+            "gzip_bytes":gzip_bytes,"raw_bytes":raw_bytes,
+            "gzip_sha256":hashlib.sha256(payload).hexdigest(),"raw_sha256":hashlib.sha256(raw).hexdigest()}

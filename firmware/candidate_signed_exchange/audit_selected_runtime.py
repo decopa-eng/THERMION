@@ -2,7 +2,7 @@
 import hashlib,json,os,pathlib,re,shlex,subprocess,sys,tempfile
 from stack_evidence import stack_for_command,object_path
 from selected_image_fit import audit_image_fit
-from selected_image_identity import audit_image_identity
+from selected_image_identity import audit_image_identity, audit_static_web_payload
 from esptool.bin_image import LoadFirmwareImage  # separate static web segment observation
 
 def check_image_refusals(data, elf_sha256, prefix_bytes):
@@ -149,11 +149,12 @@ with tempfile.TemporaryDirectory() as tmp:
     generate(web/"assets/index.html",reference)
     assert generated.read_bytes()==reference.read_bytes(),"generated web header mismatch"
 image=LoadFirmwareImage("esp32c3",binary.read_bytes())
-assert sum(segment.data.count(gzip) for segment in image.segments)==1
-assert sum(segment.data.count(gzip) for segment in image.segments
-           if 0x3c000000<=segment.addr<0x3c800000)==1
-assert all(raw not in segment.data for segment in image.segments)
-web_evidence={"scope":"STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY",
+matches=[(i,segment.data.find(gzip)) for i,segment in enumerate(image.segments) if gzip in segment.data]
+assert len(matches)==1
+payload_witness=audit_static_web_payload(binary.read_bytes(),*matches[0],len(gzip),len(raw))
+assert payload_witness["gzip_sha256"]==hashlib.sha256(gzip).hexdigest()
+assert payload_witness["raw_sha256"]==hashlib.sha256(raw).hexdigest()
+web_evidence={"payload_witness":payload_witness,"scope":"STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY",
               "raw_bytes":len(raw),"gzip_bytes":len(gzip),
               "raw_sha256":hashlib.sha256(raw).hexdigest(),
               "gzip_sha256":hashlib.sha256(gzip).hexdigest(),
@@ -290,7 +291,7 @@ inventory_evidence={**artifact(inventory_path),
     "linked_code_attribution_complete":False,"artifact_uploaded":False}
 print("THERMION_SELECTED_DEPENDENCY_INVENTORY "+json.dumps(inventory_evidence,sort_keys=True))
 manifest={
-    "schema_version":1,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+    "schema_version":2,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
     "dependency_inventory":inventory_evidence,
     "source_commit":source_commit,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
     "sdk":{"commit":sdk_commit,"container":sdk_image,"compiler_version":compiler_version,

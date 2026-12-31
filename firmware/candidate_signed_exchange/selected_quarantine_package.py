@@ -7,7 +7,7 @@ import stat
 from pathlib import Path
 import re
 import zipfile
-from selected_image_identity import audit_image_identity
+from selected_image_identity import audit_image_identity, audit_static_web_payload
 
 MAX_MANIFEST = 2 * 1024 * 1024
 MAX_INVENTORY = 4 * 1024 * 1024
@@ -224,7 +224,7 @@ def validate_build_manifest(m,inv,app):
         return isinstance(value,dict) and integer(value.get("bytes")) and digest(value.get("sha256"))
     def relative(name):
         return isinstance(name,str) and "\\" not in name and all(x not in ("",".","..") for x in name.split("/"))
-    if type(m.get("schema_version")) is not int or m["schema_version"]!=1 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
+    if type(m.get("schema_version")) is not int or m["schema_version"]!=2 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
         raise ValueError("selected manifest profile")
     # These are the reviewed workflow pins, not a device compatibility claim.
     if m.get("sdk")!={"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
@@ -309,6 +309,13 @@ def validate_build_manifest(m,inv,app):
         or set(preview.get("header_sha256",{}))!={"web_asset.hpp","web_response.hpp"}
         or not all(digest(v) for v in preview["header_sha256"].values())):
         raise ValueError("selected static preview disposition mismatch")
+
+    witness=preview.get("payload_witness")
+    if not isinstance(witness,dict):
+        raise ValueError("missing selected static preview payload witness")
+    actual=audit_static_web_payload(app,witness["segment_index"],witness["segment_offset"],preview["gzip_bytes"],preview["raw_bytes"])
+    if (witness!=actual or any(preview[k]!=actual[k] for k in ("gzip_bytes","raw_bytes","gzip_sha256","raw_sha256"))):
+        raise ValueError("selected static preview app payload mismatch")
 
 
 def validate_inputs(app, manifest_raw, inventory_raw):
@@ -497,6 +504,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "actual_app_integrity_recomputed":True,"generated_slot_metadata_checked":True,
             "build_manifest_inventory_binding_checked":True,"allocated_span_union_recomputed":True,
             "linker_gap_disposition_recomputed":True,
+            "static_web_payload_recomputed":True,
             "artifact_uploaded":False,"flash_authorized":False,"ota_admitted":False,
             "device_compatibility_verified":False,"release_authorized":False,
             "product_acceptance":False,"runtime_executed":False}
