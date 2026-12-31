@@ -101,7 +101,7 @@
       "WF-11",
       "WF-12"
     ],
-    "priority": "WF-10 / WF-12 / WF-15 / INT-344-B: verify exact Rev657 shared Linux/C3 isolated SDK entry lifecycle, selected exclusion and retained target link; controlled main promotion then stop at explicit one-revision owner checkpoint.",
+    "priority": "OWNER CHECKPOINT AFTER REV657: one verified firmware revision completed; stop until explicit continuation. Next single Rev658 / WF-13 / WF-15 / WF-19 / INT-344-B: reduce the real retained SDK owner advance_impl 720 B compiler frame with bounded active/retired path separation and matched C3 per-function frame/link evidence; keep the exact shared entry, STOP/cleanup and selected exclusion regression. Do not claim whole-call-chain or target runtime stack bounds. Keep external, physical, field, product and release gates closed; reassess selected integration and quarantined package after this scoped optimization.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85383,29 +85383,29 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-10 / WF-12 / WF-15 / INT-344-B: verify exact Rev657 shared Linux/C3 isolated SDK entry lifecycle, selected exclusion and retained target link; controlled main promotion then stop at explicit one-revision owner checkpoint.",
+    "next": "OWNER CHECKPOINT AFTER REV657: one verified firmware revision completed; stop until explicit continuation. Next single Rev658 / WF-13 / WF-15 / WF-19 / INT-344-B: reduce the real retained SDK owner advance_impl 720 B compiler frame with bounded active/retired path separation and matched C3 per-function frame/link evidence; keep the exact shared entry, STOP/cleanup and selected exclusion regression. Do not claim whole-call-chain or target runtime stack bounds. Keep external, physical, field, product and release gates closed; reassess selected integration and quarantined package after this scoped optimization.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 657,
       "candidate_receipt": "spec/review/CANDIDATE-SDK-ASYNC-ENTRY-REV657.json",
-      "latest_verified_revision": 656,
-      "latest_verified_commit": "589307331d73e4cc5b2e2303a2597c38939ffb08",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-CLEANUP-HANDOFF-REV656-VERIFIED.json",
+      "latest_verified_revision": 657,
+      "latest_verified_commit": "e4d0bf1f1ac53f998a356e68afbd31108796cc78",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-ENTRY-REV657-VERIFIED.json",
       "active_phases": [
         "WF-10",
         "WF-11",
         "WF-12",
         "WF-15"
       ],
-      "next_executable_action": "WF-10 / WF-12 / WF-15 / INT-344-B: verify exact Rev657 shared Linux/C3 isolated SDK entry lifecycle, selected exclusion and retained target link; controlled main promotion then stop at explicit one-revision owner checkpoint.",
+      "next_executable_action": "OWNER CHECKPOINT AFTER REV657: one verified firmware revision completed; stop until explicit continuation. Next single Rev658 / WF-13 / WF-15 / WF-19 / INT-344-B: reduce the real retained SDK owner advance_impl 720 B compiler frame with bounded active/retired path separation and matched C3 per-function frame/link evidence; keep the exact shared entry, STOP/cleanup and selected exclusion regression. Do not claim whole-call-chain or target runtime stack bounds. Keep external, physical, field, product and release gates closed; reassess selected integration and quarantined package after this scoped optimization.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5335,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 656,
-        "sdk_linux_evidence_commit": "589307331d73e4cc5b2e2303a2597c38939ffb08",
+        "sdk_linux_evidence_revision": 657,
+        "sdk_linux_evidence_commit": "e4d0bf1f1ac53f998a356e68afbd31108796cc78",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85418,7 +85418,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-CLEANUP-HANDOFF-REV656-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-ENTRY-REV657-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85469,8 +85469,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-15",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "e4d0bf1f1ac53f998a356e68afbd31108796cc78",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85482,18 +85482,18 @@
       "candidate_input_commit": "1e66ce1a2ca33e7e814f8a6dc48f9cae065c8d45",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 656,
-        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-CLEANUP-HANDOFF-REV656-VERIFIED.json",
+        "revision": 657,
+        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-ENTRY-REV657-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 656,
-          "commit": "589307331d73e4cc5b2e2303a2597c38939ffb08",
-          "receipt": "spec/review/CANDIDATE-SDK-ASYNC-CLEANUP-HANDOFF-REV656-VERIFIED.json",
+          "revision": 657,
+          "commit": "e4d0bf1f1ac53f998a356e68afbd31108796cc78",
+          "receipt": "spec/review/CANDIDATE-SDK-ASYNC-ENTRY-REV657-VERIFIED.json",
           "image_bytes": 664576,
-          "image_sha256": "fe9fa4cde8022862c52fa5e3f2257e4feb32aa5e5b11fe44c4cf45883984fa1c",
+          "image_sha256": "673dd9ddb9c02cc6afcf205b8e497461efe18dd0b87bb90e7ae9ba08a1fb625d",
           "elf_bytes": 14026288,
-          "elf_sha256": "d08945a3d6096d60f97c458c56c7424e3b0be02937dc1f07c2ff2edcd9e3a0ea",
+          "elf_sha256": "e1f1de8128783ed66949f8f5ce6b54f72f776c2b865d51cd5f06fec0dfbbd6fb",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85520,9 +85520,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 17075,
+            "bytes": 17074,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "448d467ac346c6b5eebc006f65654a26f74254dfb95dc76b90cd659aaecc0d84"
+            "sha256": "2adcb9ce23050021f43f8a2f5d87a1025366941d66cd949eff8ffba422add679"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -87319,6 +87319,45 @@
         ],
         "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-CLEANUP-HANDOFF-REV656-VERIFIED.json",
         "next": "OWNER CHECKPOINT AFTER REV656: one verified firmware revision completed; stop until explicit continuation. Next single Rev657 / WF-10 / WF-12 / WF-15 / INT-344-B: qualify the full local-only isolated SDK domain entry adapter lifecycle with shared target/Linux entry contract (unarmed/foreign/duplicate refusal, explicit arm, STOP and typed upper cleanup handoff), instead of testing only direct domain calls; preserve no selected activation, external/physical/product/release admission. Reassess selected composition, passive resource evidence and quarantined offline package after adapter verification."
+      },
+      "sdk_async_preview_entry": {
+        "revision": 657,
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SDK-ASYNC-ENTRY-REV657-VERIFIED.json",
+        "scope": "SHARED_ISOLATED_SDK_ENTRY_LINUX_EXECUTION_C3_RETAINED_LINK_ONLY",
+        "commit": "e4d0bf1f1ac53f998a356e68afbd31108796cc78",
+        "physical_operation_authorized": false,
+        "external_network_admitted": false,
+        "selected_registered": false,
+        "entry_cases": {
+          "approved": "19/19",
+          "denied": "10/10"
+        },
+        "entry_witness": "unarmed=1 foreign=1 wrong_root=1 duplicate=1 null=1 stop=1 exact_drain=1 released=1 terminal=1",
+        "entry_denied_witness": "one_shot=1 uncertain=1 no_task=1 foreign_refused=1",
+        "retained_target_storage_bytes": {
+          "entry_claim": 1,
+          "entry_owner": 4,
+          "preview_composition_slot": 1232,
+          "worker_channel_domain": 1160,
+          "worker_stack": 4096,
+          "worker_tcb": 96
+        },
+        "retained_target_section_delta": {
+          ".dram0.bss": 6608,
+          ".dram0.data": 0,
+          ".flash.rodata": 808,
+          ".flash.text": 15166,
+          ".iram0.text": 0
+        }
+      },
+      "owner_pause_after_rev657": {
+        "status": "OWNER_CHECKPOINT_PENDING_EXPLICIT_CONTINUATION",
+        "completed_revisions": [
+          657
+        ],
+        "latest_verified_receipt": "spec/review/CANDIDATE-SDK-ASYNC-ENTRY-REV657-VERIFIED.json",
+        "next": "OWNER CHECKPOINT AFTER REV657: one verified firmware revision completed; stop until explicit continuation. Next single Rev658 / WF-13 / WF-15 / WF-19 / INT-344-B: reduce the real retained SDK owner advance_impl 720 B compiler frame with bounded active/retired path separation and matched C3 per-function frame/link evidence; keep the exact shared entry, STOP/cleanup and selected exclusion regression. Do not claim whole-call-chain or target runtime stack bounds. Keep external, physical, field, product and release gates closed; reassess selected integration and quarantined package after this scoped optimization."
       }
     },
     "historical_integration_through_rev360": {
