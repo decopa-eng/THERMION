@@ -100,7 +100,7 @@ public:
     // The worker and preview must denote the same domain.
     [[nodiscard]] bool arm(bool local_approval,std::uint64_t cutoff) noexcept {
         if(!loop_.owns_current(root_)||bound_||retired_||!worker_.bind())return false;
-        bound_=true;
+        bound_=true;loop_.discard_local_read(root_);
         const auto admission=allowed(local_approval)?WebAdmission::admitted:WebAdmission::denied;
         if(!preview_.prepare_launch(platform_monotonic_tick(),cutoff,admission)||
            !worker_.start(true,cutoff)){
@@ -223,10 +223,37 @@ private:
     }
 public:
     template<class Present> [[nodiscard]] SdkAsyncPreviewTurnResult turn(bool local_approval,Present&& present) noexcept {
-        return handoff(turn_impl(local_approval,std::forward<Present>(present)));
+        const auto result=handoff(turn_impl(local_approval,std::forward<Present>(present)));
+        if(result.turn!=SdkAsyncPreviewTurn::foreign)loop_.discard_local_read(root_);
+        return result;
     }
     template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurnResult advance(Local&& local,Present&& present) noexcept {
-        return handoff(advance_impl(std::forward<Local>(local),std::forward<Present>(present)));
+        const auto result=handoff(advance_impl(std::forward<Local>(local),std::forward<Present>(present)));
+        if(result.turn!=SdkAsyncPreviewTurn::foreign)loop_.discard_local_read(root_);
+        return result;
+    }
+    // The co-owned preview lane consumes its quiet turns too. A new bounded
+    // local request is possible only after exact released cleanup, on the
+    // original owner/root/loop, after a fresh nonblocking priority dispatch.
+    // Never serve an earlier quiet observation, poll a worker, or wait here.
+    template<class Present> [[nodiscard,gnu::noinline]] SelectedStatusResponse status_request(
+        Root const& root,SdkNetworkOwnerLoop<Root>& loop,bool local,std::string_view wire,
+        Present&& present) noexcept {
+        if(&root!=&root_||&loop!=&loop_||!loop_.owns_current(root_)||
+           !bound_||!worker_.owns_current())return SelectedStatusResponse::denied();
+        loop_.discard_local_read(root_);
+        if(!retired_||owner_terminal_||terminal_handoff_!=SdkAsyncCleanupHandoff::released)
+            return SelectedStatusResponse::denied();
+        const auto event=loop_.try_advance();
+        const auto result=handle(event,false,std::forward<Present>(present));
+        if(result!=SdkAsyncPreviewTurn::retired||event.stop||event.display||
+           event.network.state!=NetworkLoopState::waiting||event.network.wake){
+            loop_.discard_local_read(root_);
+            return SelectedStatusResponse::denied();
+        }
+        // Malformed and locally denied requests consume this one-use grant.
+        // The caller must consume the immutable result in this very turn.
+        return root_.local_status_request(loop_,local,wire);
     }
 };
 // One serialized, boot-lifetime qualification domain. Construct the
@@ -253,6 +280,11 @@ public:
     }
     template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurnResult advance(Local&& local,Present&& present) noexcept {
         return bridge_.advance(std::forward<Local>(local),std::forward<Present>(present));
+    }
+    template<class Present> [[nodiscard]] SelectedStatusResponse status_request(
+        Root const& root,SdkNetworkOwnerLoop<Root>& loop,bool local,std::string_view wire,
+        Present&& present) noexcept {
+        return bridge_.status_request(root,loop,local,wire,std::forward<Present>(present));
     }
     [[nodiscard]] std::optional<SdkAsyncPreviewTerminalDiagnostic> terminal_diagnostic() const noexcept {
         return bridge_.terminal_diagnostic();

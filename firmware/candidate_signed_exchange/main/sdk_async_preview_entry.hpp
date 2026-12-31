@@ -7,7 +7,9 @@ namespace thm::qualification {
 // registration, external grant, raw port, handle, or restart.
 // Retained qualification-only local status entry. SDK Linux executes this
 // same function; C3 links it separately but never registers or calls it.
-// No new task, listener, network buffer, or authority.
+// Standalone owner-local quiet turns are usable only before domain claim;
+// a claimed domain enforces exact ownership, released cleanup and a fresh
+// priority dispatch. No new task, listener, network buffer, or authority.
 extern "C" [[nodiscard]] SelectedStatusResponse thm_selected_status_request_probe(
     SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
     bool local,std::string_view complete_request) noexcept;

@@ -210,8 +210,8 @@ def main():
     if "THERMION_SDK_ASYNC_HANDOFF_UPPER_WITNESS result_driven=1 settled_release=1 stable=1 no_dispatch=1" not in async_terminal.stdout.splitlines():
         raise RuntimeError("upper task disposition-driven terminal progression absent")
     for entry_mode,expected,witness in (
-        ("async_entry",19,"THERMION_SDK_ASYNC_ENTRY_WITNESS unarmed=1 foreign=1 wrong_root=1 duplicate=1 null=1 stop=1 exact_drain=1 released=1 terminal=1"),
-        ("async_entry_denied",10,"THERMION_SDK_ASYNC_ENTRY_DENIED_WITNESS one_shot=1 uncertain=1 no_task=1 foreign_refused=1"),
+        ("async_entry",25,"THERMION_SDK_ASYNC_ENTRY_WITNESS unarmed=1 foreign=1 wrong_root=1 duplicate=1 null=1 stop=1 exact_drain=1 released=1 terminal=1"),
+        ("async_entry_denied",11,"THERMION_SDK_ASYNC_ENTRY_DENIED_WITNESS one_shot=1 uncertain=1 no_task=1 foreign_refused=1"),
     ):
         entry=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE=entry_mode),
                              timeout=12,capture_output=True,text=True)
@@ -219,6 +219,8 @@ def main():
         print(entry.stderr,end="",file=sys.stderr)
         if entry.returncode or f"THERMION_SDK_ASYNC_ENTRY_CASE {entry_mode} {expected}/{expected}" not in entry.stdout.splitlines() or witness not in entry.stdout.splitlines():
             raise RuntimeError("shared asynchronous entry lifecycle failed")
+        if entry_mode=="async_entry" and "THERMION_SDK_ASYNC_STATUS_OWNER_WITNESS active_refused=1 cleanup_refused=1 exact_binding=1 released_stale=1 superseded=1 loss_refused=1" not in entry.stdout.splitlines():
+            raise RuntimeError("shared asynchronous status ownership witness absent")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)
     print(async_preview.stdout,end="")

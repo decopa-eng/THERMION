@@ -88,6 +88,10 @@ class SelectedStatusResponse final {
 #undef THM_SELECTED_STATUS_JSON_PREFIX
     }
 public:
+    // A refusal may be minted without any root observation or owner grant.
+    [[nodiscard]] static constexpr SelectedStatusResponse denied() noexcept {
+        return SelectedStatusResponse{SelectedStatus::owner_invalid,WebMethod::invalid,false};
+    }
     [[nodiscard]] constexpr unsigned status() const noexcept{return code_;}
     [[nodiscard]] constexpr SelectedStatus projection() const noexcept{return state_;}
     [[nodiscard]] constexpr std::string_view body() const noexcept{return body_?representation():std::string_view{};}

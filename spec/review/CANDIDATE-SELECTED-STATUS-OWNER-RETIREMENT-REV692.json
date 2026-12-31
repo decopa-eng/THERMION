@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-20-02",
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; existing THERMION contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 692,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "b73bd8b18c614572bcfb60561e6aff4575d9d308",
+  "input_content_tree": "9e9118b8e401f407105447500e9120df1689fbef",
+  "branch": "integration/rev692-selected-status-owner-retirement",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-STATUS-RETAINED-ENTRY-REV691-VERIFIED.json",
+  "previous_verified_commit": "a3b5395c11944cd92fdee3adfe2fe97461e00701",
+  "owner_instruction": "Explicitly continue exactly one real verified revision after Rev691, then stop; physical/field/USB Flasher excluded.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/selected_status.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp",
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_entry.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "change": "Reconcile bounded local status publication with synthetic SDK preview-owner retirement/cleanup and request supersession; fail closed on loss/STOP or unsettled preview ownership. No selected listener or external transport.",
+  "next_executable_action": "Rev692 / WF-10/WF-11/WF-15 / INT-344-B: verify exact owner-local status scope, retirement/cleanup, supersession, loss/STOP; native, actual SDK Linux/browser and selected/retained C3 link/resource checks. Stop after this verified revision.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5391,
+  "expected_sdk_projection_cases": 3,
+  "expected_browser_cases": 23,
+  "local_focused": {
+    "status": "NOT_RUN_LOCAL",
+    "reason": "No local repository checkout or network access to git/gh; exact hosted CI required. Technical source self-review."
+  },
+  "prior_main_ci": {
+    "head": "b73bd8b18c614572bcfb60561e6aff4575d9d308",
+    "workflows": 6,
+    "jobs": 8,
+    "run_ids": [
+      53022241643,
+      53022241655,
+      53022241846,
+      53022241704,
+      53022241634,
+      53022241654
+    ],
+    "job_ids": [
+      164178018760,
+      164178018973,
+      164178019405,
+      164178018820,
+      164178018980,
+      164178019017,
+      164178019185,
+      164178019310
+    ],
+    "native": [
+      5391,
+      5391
+    ],
+    "sdk": "9/9",
+    "shared_status": "3/3",
+    "browser": "23/23",
+    "target": 665424,
+    "status": "All exact main jobs and logs verified successful."
+  },
+  "expected_async_entry_checks": [
+    25,
+    11
+  ],
+  "expected_sdk_owner_status_marker": "THERMION_SDK_ASYNC_STATUS_OWNER_WITNESS active_refused=1 cleanup_refused=1 exact_binding=1 released_stale=1 superseded=1 loss_refused=1"
+}

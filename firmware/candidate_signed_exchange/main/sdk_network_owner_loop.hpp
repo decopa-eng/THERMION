@@ -45,6 +45,11 @@ public:
     [[nodiscard]] bool take_local_read(Root const& root) noexcept {
         return owns_current(root)&&loop_.take_local_read(root);
     }
+    // Other co-owned lanes consume the quiet owner turn even if they
+    // cannot publish. Foreign tasks/roots may not invalidate the grant.
+    void discard_local_read(Root const& root) noexcept {
+        if(owns_current(root))loop_.discard_local_read();
+    }
     // Boot and qualification must not block waiting for a missing event.
     [[nodiscard]] NetworkOwnerEventResult try_advance() noexcept {
         if(!task_||task_!=xTaskGetCurrentTaskHandle())return {};

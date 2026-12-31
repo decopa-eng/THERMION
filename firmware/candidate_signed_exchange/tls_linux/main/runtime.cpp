@@ -226,7 +226,7 @@ extern "C" void app_main(){
     }
     if(mode&&(std::strcmp(mode,"async_entry")==0||std::strcmp(mode,"async_entry_denied")==0)){
         const bool approved=std::strcmp(mode,"async_entry")==0;
-        const auto expected=approved?19u:10u;
+        const auto expected=approved?25u:11u;
         const auto checks=sdk_async_preview_entry_checks(approved);
         std::printf("THERMION_SDK_ASYNC_ENTRY_CASE %s %u/%u\n",mode,checks,expected);
         std::fflush(stdout);std::exit(checks==expected?0:1);

@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev691. On explicit resume, Rev692 / WF-10/WF-11/WF-15 / INT-344-B: reconcile bounded local status publication with preview-owner retirement/cleanup and request supersession in the synthetic SDK owner fixture; verify loss/STOP and no selected listener or external transport. INT-344-C external secure transport/credentials and field acceptance remain separately open. No new revision started.",
+    "priority": "Rev692 / WF-10/WF-11/WF-15 / INT-344-B: verify exact owner-local status scope, retirement/cleanup, supersession, loss/STOP; native, actual SDK Linux/browser and selected/retained C3 link/resource checks. Stop after this verified revision.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 691,
+    "revision": 692,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev691. On explicit resume, Rev692 / WF-10/WF-11/WF-15 / INT-344-B: reconcile bounded local status publication with preview-owner retirement/cleanup and request supersession in the synthetic SDK owner fixture; verify loss/STOP and no selected listener or external transport. INT-344-C external secure transport/credentials and field acceptance remain separately open. No new revision started.",
+    "next": "Rev692 / WF-10/WF-11/WF-15 / INT-344-B: verify exact owner-local status scope, retirement/cleanup, supersession, loss/STOP; native, actual SDK Linux/browser and selected/retained C3 link/resource checks. Stop after this verified revision.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 691,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-RETAINED-ENTRY-REV691.json",
+      "candidate_revision": 692,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-OWNER-RETIREMENT-REV692.json",
       "latest_verified_revision": 691,
       "latest_verified_commit": "a3b5395c11944cd92fdee3adfe2fe97461e00701",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-RETAINED-ENTRY-REV691-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev691. On explicit resume, Rev692 / WF-10/WF-11/WF-15 / INT-344-B: reconcile bounded local status publication with preview-owner retirement/cleanup and request supersession in the synthetic SDK owner fixture; verify loss/STOP and no selected listener or external transport. INT-344-C external secure transport/credentials and field acceptance remain separately open. No new revision started.",
+      "next_executable_action": "Rev692 / WF-10/WF-11/WF-15 / INT-344-B: verify exact owner-local status scope, retirement/cleanup, supersession, loss/STOP; native, actual SDK Linux/browser and selected/retained C3 link/resource checks. Stop after this verified revision.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5391,
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "a3b5395c11944cd92fdee3adfe2fe97461e00701",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85485,7 +85485,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "757e1694bb14ee2473db35f53a782997a648e861",
+      "candidate_input_commit": "b73bd8b18c614572bcfb60561e6aff4575d9d308",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 691,
@@ -104381,6 +104381,16 @@
           "optimization_acceptance": false,
           "decision": "Scoped owner-local software integration and exact C3 static comparison; no runtime performance, physical, legal, independent or product acceptance."
         },
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "selected_listener_registered": false,
+        "external_transport_admitted": false
+      },
+      "selected_status_owner_retirement": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 692,
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-OWNER-RETIREMENT-REV692.json",
+        "observation": "Reconcile bounded local status publication with synthetic SDK preview-owner retirement/cleanup and request supersession; fail closed on loss/STOP or unsettled preview ownership. No selected listener or external transport.",
         "physical_operation_authorized": false,
         "release_authorized": false,
         "selected_listener_registered": false,
