@@ -43,7 +43,7 @@ for command in json.loads((build / "compile_commands.json").read_text()):
     found[rel] = digest(path)
     if rel == "candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp":
         frames = stack_for_command(command,args,build,
-            ("thm_async_target_domain_arm","thm_async_target_domain_turn"))
+            ("thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic"))
         assert not frames["dynamic_unbounded"]
     if rel == "candidate_signed_exchange/main/selected_runtime.cpp":
         undefined = subprocess.check_output(
@@ -55,7 +55,7 @@ elf = build / "thm_retained_preview_bridge.elf"
 assert elf.is_file() and not elf.with_suffix(".bin").exists()
 symbols = subprocess.check_output(
     ["riscv32-esp-elf-nm","-S","-C","--defined-only",str(elf)], text=True)
-for required in ("thm_async_target_domain_arm","thm_async_target_domain_turn",
+for required in ("thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic",
                  "SdkWebWorkerTask::entry(", "SdkWebWorkerTask::start(",
                  "SdkWebWorkerTask::claim_owner(", "SdkWebWorkerOwnerPort::bind(",
                  "WebTcpWorker::turn(", "WebWorkerChannel::submit(",

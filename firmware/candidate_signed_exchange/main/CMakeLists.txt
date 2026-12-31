@@ -103,5 +103,6 @@ endif()
 if(THERMION_RETAINED_PREVIEW_BRIDGE)
     target_link_libraries(${COMPONENT_LIB} INTERFACE
         "-Wl,--undefined=thm_async_target_domain_arm"
-        "-Wl,--undefined=thm_async_target_domain_turn")
+        "-Wl,--undefined=thm_async_target_domain_turn"
+        "-Wl,--undefined=thm_async_target_domain_diagnostic")
 endif()

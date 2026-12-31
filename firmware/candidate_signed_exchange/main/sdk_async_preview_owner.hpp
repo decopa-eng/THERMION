@@ -7,6 +7,13 @@
 #ifdef ESP_PLATFORM
 namespace thm::qualification {
 enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired, foreign, owner_terminal };
+enum class SdkAsyncWorkerDisposition : std::uint8_t { pending, released, uncertain };
+struct SdkAsyncPreviewTerminalDiagnostic {
+    AsyncPreviewTicketDisposition ticket{};
+    SdkAsyncWorkerDisposition worker{SdkAsyncWorkerDisposition::uncertain};
+    std::optional<std::uint32_t> minimum_untouched_stack_bytes{};
+    bool operator==(SdkAsyncPreviewTerminalDiagnostic const&) const noexcept=default;
+};
 // Isolated SDK qualification composition. Root and the two serialized
 // lanes must outlive this bridge. No worker task handle, socket, indefinite
 // preview wait, or selected entry registration. Owner dispatch wins every turn;
@@ -52,6 +59,21 @@ template<class Root> class SdkAsyncPreviewOwner final {
 public:
     SdkAsyncPreviewOwner(SdkAsyncPreviewOwner const&)=delete;
     SdkAsyncPreviewOwner& operator=(SdkAsyncPreviewOwner const&)=delete;
+    // Authorized serialized owner, retired lane only. No poll, consume,
+    // producer, handle, raw ticket or payload; conservative observation
+    // while the worker transitions, not an atomic multi-field snapshot.
+    [[nodiscard]] std::optional<SdkAsyncPreviewTerminalDiagnostic> terminal_diagnostic() const noexcept {
+        if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current()||!retired_)return {};
+        const auto state=worker_.state();
+        SdkAsyncWorkerDisposition disposition=SdkAsyncWorkerDisposition::uncertain;
+        if(state==SdkWebWorkerState::launching||state==SdkWebWorkerState::running)
+            disposition=SdkAsyncWorkerDisposition::pending;
+        else if(state==SdkWebWorkerState::released&&worker_.stop_state()==WebWorkerStop::released)
+            disposition=SdkAsyncWorkerDisposition::released;
+        const auto stack=(state==SdkWebWorkerState::released||state==SdkWebWorkerState::quarantined)?
+            worker_.retirement_stack_free_bytes():std::nullopt;
+        return SdkAsyncPreviewTerminalDiagnostic{preview_.terminal_ticket(),disposition,stack};
+    }
     // One-shot local boot/qualification startup only: task creation is
     // not an owner-turn latency bound. No descriptor is opened here.
     // The later turn path observes readiness without submitting while
@@ -185,6 +207,9 @@ public:
     }
     template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance(Local&& local,Present&& present) noexcept {
         return bridge_.advance(std::forward<Local>(local),std::forward<Present>(present));
+    }
+    [[nodiscard]] std::optional<SdkAsyncPreviewTerminalDiagnostic> terminal_diagnostic() const noexcept {
+        return bridge_.terminal_diagnostic();
     }
     [[nodiscard]] Root const& root() const noexcept {return root_;}
     [[nodiscard]] AsyncWebPreview<SdkWebWorkerOwnerPort> const& preview() const noexcept {return preview_;}

@@ -11,6 +11,7 @@ namespace thm::qualification {
 // retained worker payload. One submit OR one take per turn. Caller owns the
 // clock/admission observation and must refresh it at every turn. The port
 // and this object must outlive all outstanding work; this is one-shot.
+enum class AsyncPreviewTicketDisposition : std::uint8_t { none, pending, rejected, drained };
 enum class AsyncPreviewState : std::uint8_t {
     opening, accepting, reading, headers, body, releasing, stopped
 };
@@ -20,6 +21,7 @@ template<class Port> class AsyncWebPreview final {
     std::uint64_t last_,listener_cutoff_,life_,idle_;
     std::uint64_t peer_start_{},progress_{},scope_{},high_scope_{},accept_start_{},command_start_{};
     std::optional<std::uint64_t> pending_{};
+    AsyncPreviewTicketDisposition terminal_ticket_{};
     WebWorkerObservation observation_{};
     std::array<char,web_preview_request_limit+1> request_{};
     std::size_t request_size_{};
@@ -137,6 +139,14 @@ public:
         if(state_==AsyncPreviewState::stopped)return {};
         return cutoff();
     }
+    // Serialized owner only; no ticket ID, payload, result consumption or
+    // admission. A published but unconsumed exact result is still pending.
+    [[nodiscard]] AsyncPreviewTicketDisposition terminal_ticket() const noexcept {
+        if(state_!=AsyncPreviewState::stopped)return AsyncPreviewTicketDisposition::none;
+        if(pending_)return completion_rejected()?AsyncPreviewTicketDisposition::rejected:
+            AsyncPreviewTicketDisposition::pending;
+        return terminal_ticket_;
+    }
     [[nodiscard]] WebWorkerStop cleanup() const noexcept {return port_.stop_state();}
     void stop() noexcept {stop_now();}
     // Boot-only admission before the SDK task has entered. This checks
@@ -162,8 +172,13 @@ public:
     void turn(std::optional<std::uint64_t> now,WebAdmission admission) noexcept {
         if(state_==AsyncPreviewState::stopped){
             // Drain exact diagnostic only; never consume it as fresh work.
-            if(pending_&&(port_.take(*pending_,now,observation_)||
-                          port_.completion_rejected(*pending_)))pending_.reset();
+            if(pending_){
+                if(port_.take(*pending_,now,observation_)){
+                    terminal_ticket_=AsyncPreviewTicketDisposition::drained;pending_.reset();
+                }else if(port_.completion_rejected(*pending_)){
+                    terminal_ticket_=AsyncPreviewTicketDisposition::rejected;pending_.reset();
+                }
+            }
             return;
         }
         if(!observe_boundary(now,admission))return;

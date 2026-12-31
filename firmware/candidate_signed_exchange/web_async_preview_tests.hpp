@@ -5,7 +5,7 @@
 #include <cstdlib>
 namespace thm::qualification {
 template<class Check> void async_preview_tests(Check check){
-    using S=AsyncPreviewState;using O=WebWorkerOutcome;using Op=WebWorkerOp;
+    using S=AsyncPreviewState;using O=WebWorkerOutcome;using Op=WebWorkerOp;using T=AsyncPreviewTicketDisposition;
     WebWorkerChannel c;
     AsyncWebPreview<WebWorkerChannel> p(c,10,1000,200,100);
     WebWorkerCommand q{};
@@ -66,12 +66,15 @@ template<class Check> void async_preview_tests(Check check){
     claim(Op::accept);p.turn(now++,WebAdmission::denied);
     check(!p.wake_cutoff(),"stopped preview cannot supply live wake");
     check(p.state()==S::stopped&&p.pending()&&c.stop_state()==WebWorkerStop::requested,"revocation while pending requests STOP without waiting");
+    check(p.terminal_ticket()==T::pending,"STOP with outstanding ticket reports pending");
     const WebWorkerResult late{q.ticket,8,O::accepted,0,0,{}};
     if(!c.complete(late))::thm::qualification::test_diagnostic::abort_at();
     check(p.completion_ready()&&p.pending()&&p.port()==0&&p.completed()==2&&
           p.state()==S::stopped,"stopped preview reports only ready diagnostic");
+    check(p.terminal_ticket()==T::pending&&p.pending(),"ready diagnostic snapshot never drains ticket");
     step();
     check(p.state()==S::stopped&&!p.pending()&&!p.completion_ready()&&p.port()==0&&p.completed()==2,"late accept never becomes active");
+    check(p.terminal_ticket()==T::drained,"exact stale observation distinguished from rejection");
     check(c.acknowledge_stop(true)&&p.cleanup()==WebWorkerStop::released,"resource release distinct from STOP");
     for(unsigned mode=0;mode<3;++mode){
         WebWorkerChannel channel;AsyncWebPreview<WebWorkerChannel> other(channel,10,100,9,4);
@@ -142,8 +145,10 @@ template<class Check> void async_preview_tests(Check check){
             check(!other.observe_boundary(tick++,WebAdmission::admitted)&&
                   other.state()==S::stopped&&other.pending(),"priority quarantine boundary cannot consume");
         }
+        check(other.terminal_ticket()==T::rejected&&other.pending(),"exact rejection visible without consuming");
         other.turn(tick++,WebAdmission::admitted);
         other.turn(tick++,WebAdmission::admitted);
+        check(other.terminal_ticket()==T::rejected&&!other.pending(),"rejection retained after diagnostic drain");
         check(!other.pending()&&!other.completion_rejected()&&!other.completion_ready()&&
               other.state()==S::stopped&&other.port()==0&&other.acknowledged()==1&&
               other.completed()==0&&other.cleanup()==WebWorkerStop::uncertain&&

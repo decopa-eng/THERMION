@@ -45,6 +45,15 @@ extern "C" [[gnu::used,gnu::noinline]] bool thm_async_target_domain_arm(
     slot.emplace(root,loop,start,10000000,3000000,2000000);
     return slot->arm(local,cutoff);
 }
+extern "C" [[gnu::used,gnu::noinline]] bool thm_async_target_domain_diagnostic(
+    SdkAsyncPreviewTerminalDiagnostic& out) noexcept {
+    auto& slot=target_domain_slot();
+    if(!slot)return false;
+    const auto observation=slot->terminal_diagnostic();
+    if(!observation)return false;
+    out=*observation;
+    return true;
+}
 extern "C" [[gnu::used,gnu::noinline]] SdkAsyncPreviewTurn thm_async_target_domain_turn(
     bool (*local)() noexcept) noexcept {
     auto& slot=target_domain_slot();

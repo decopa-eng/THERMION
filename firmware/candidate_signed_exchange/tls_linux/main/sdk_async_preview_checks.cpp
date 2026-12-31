@@ -187,6 +187,10 @@ unsigned sdk_async_preview_startup_checks(bool approved){
         check(worker.state()==S::start_failed&&preview.state()==AsyncPreviewState::stopped&&
               preview.cleanup()==WebWorkerStop::uncertain,"denied startup never creates task or claims release");
     }
+    const auto diag=domain.terminal_diagnostic();
+    check(diag&&diag->ticket==AsyncPreviewTicketDisposition::none&&
+          diag->worker==(approved?SdkAsyncWorkerDisposition::released:SdkAsyncWorkerDisposition::uncertain)&&
+          !diag->minimum_untouched_stack_bytes,"owner terminal startup disposition and no Linux target measurement");
     check(!domain.arm(true,now()+3000000)&&!SdkWebWorkerOwnerPort{}.bind()&&
           preview.completed()==0&&!worker.retirement_stack_free_bytes(),"one shot, no fake target measurement");
     return n;
@@ -361,9 +365,11 @@ unsigned sdk_async_preview_ready_checks(){
     check(worker.state()==SdkWebWorkerState::dormant,"unbound destruction leaves dormant singleton untouched");
     static SdkAsyncPreviewDomain domain(root,loop,now(),10000000,3000000,2000000);
     auto const& preview=domain.preview();
+    check(!domain.terminal_diagnostic(),"unbound owner cannot inspect terminal snapshot");
     auto approval=[]() noexcept {return true;};
     check(domain.arm(true,now()+3000000)&&!preview.pending()&&!preview.completion_ready(),
           "arm does not open or publish work");
+    check(!domain.terminal_diagnostic(),"live owner cannot inspect terminal snapshot");
     const auto until=[&](auto condition,auto drive){
         const auto limit=now()+3000000;
         while(!condition()){
@@ -386,6 +392,7 @@ unsigned sdk_async_preview_ready_checks(){
               duplicate.advance(approval,present)==SdkAsyncPreviewTurn::foreign&&
               published==1&&preview.completion_ready()&&worker.state()==SdkWebWorkerState::running,
               "second composition cannot acquire worker or consume root notification");
+        check(!duplicate.terminal_diagnostic(),"unbound duplicate cannot inspect diagnostic");
     }
     check(worker.stop_state()==WebWorkerStop::running&&preview.completion_ready()&&
           published==1,"duplicate destruction cannot stop live owner or clear exact publication");
@@ -428,6 +435,10 @@ unsigned sdk_async_preview_ready_checks(){
     check(domain.advance([&]() noexcept {return ++reads==1;},present)==SdkAsyncPreviewTurn::retired&&
           reads==2&&preview.pending()&&preview.completion_ready()&&preview.port()==0&&
           preview.completed()==0,"second local gate revokes even when no wait is needed");
+    const auto pending=domain.terminal_diagnostic();
+    check(pending&&pending->ticket==AsyncPreviewTicketDisposition::pending&&
+          !pending->minimum_untouched_stack_bytes&&preview.pending()&&preview.completion_ready(),
+          "exact ready terminal observation does not drain or fake target stack");
     check(signal_owner_stop(owner)&&signal_owner_display(owner)&&
           domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
           root.inhibited()&&published==3&&preview.pending()&&preview.completion_ready(),
@@ -443,10 +454,27 @@ unsigned sdk_async_preview_ready_checks(){
           "retired exact result drains without granting peer or response");
     until([&]{return worker.state()==SdkWebWorkerState::released;},[]{});
     check(preview.cleanup()==WebWorkerStop::released&&eof(peer),"actual peer and listener release confirmed");
+    const auto final=domain.terminal_diagnostic();
+    check(final&&final->ticket==AsyncPreviewTicketDisposition::drained&&
+          final->worker==SdkAsyncWorkerDisposition::released&&!final->minimum_untouched_stack_bytes&&
+          domain.terminal_diagnostic()==final&&preview.completed()==0,"passive repeated terminal snapshot");
+    struct ForeignProbe {decltype(domain)* target;std::atomic<bool> observed{};std::atomic<bool> denied{};};
+    ForeignProbe foreign{&domain};
+    auto inspect=[](void* opaque) {
+        auto& f=*static_cast<ForeignProbe*>(opaque);
+        f.denied.store(!f.target->terminal_diagnostic(),std::memory_order_relaxed);
+        f.observed.store(true,std::memory_order_release);vTaskDelete(nullptr);
+    };
+    check(xTaskCreate(inspect,"thm-q-diag-foreign",4096,&foreign,tskIDLE_PRIORITY,nullptr)==pdPASS,
+          "foreign diagnostic witness task created");
+    until([&]{return foreign.observed.load(std::memory_order_acquire);},[]{});
+    check(foreign.denied.load(std::memory_order_relaxed)&&domain.terminal_diagnostic()==final,
+          "foreign task refused, owner snapshot unchanged");
     (void)close(peer);
     check(!domain.arm(true,now()+3000000)&&!SdkWebWorkerOwnerPort{}.bind()&&
           preview.completed()==0&&!preview.completion_ready(),"one shot, no stale response credit");
     std::puts("THERMION_SDK_ASYNC_READY_WITNESS exact=1 non_consuming=1 priority=1 no_block_order=1 double_gate=1 stale=1 released=1");
+    std::puts("THERMION_SDK_ASYNC_DIAGNOSTIC_WITNESS owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1");
     return n;
 }
 }

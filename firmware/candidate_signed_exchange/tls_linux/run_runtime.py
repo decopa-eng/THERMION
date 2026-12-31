@@ -173,9 +173,9 @@ def main():
                                timeout=8,capture_output=True,text=True)
         print(startup.stdout,end="")
         print(startup.stderr,end="",file=sys.stderr)
-        if startup.returncode or f"THERMION_SDK_ASYNC_STARTUP_CASE {startup_mode} 5/5" not in startup.stdout.splitlines():
+        if startup.returncode or f"THERMION_SDK_ASYNC_STARTUP_CASE {startup_mode} 6/6" not in startup.stdout.splitlines():
             raise RuntimeError("actual async owner startup gate failed: "+startup_mode)
-    print("THERMION_SDK_ASYNC_STARTUP_GATES 10/10")
+    print("THERMION_SDK_ASYNC_STARTUP_GATES 12/12")
     async_wake=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_wake"),
                               timeout=8,capture_output=True,text=True)
     print(async_wake.stdout,end="")
@@ -192,7 +192,7 @@ def main():
                             timeout=12,capture_output=True,text=True)
     print(async_ready.stdout,end="")
     print(async_ready.stderr,end="",file=sys.stderr)
-    if async_ready.returncode or "THERMION_SDK_ASYNC_READY 19/19" not in async_ready.stdout.splitlines():
+    if async_ready.returncode or "THERMION_SDK_ASYNC_READY 26/26" not in async_ready.stdout.splitlines() or "THERMION_SDK_ASYNC_DIAGNOSTIC_WITNESS owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1" not in async_ready.stdout.splitlines():
         raise RuntimeError("actual exact asynchronous completion readiness failed")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)
