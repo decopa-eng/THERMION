@@ -33,13 +33,15 @@
     "firmware/candidate_signed_exchange/main/selected_runtime.hpp",
     "firmware/candidate_signed_exchange/selected_metrics_cost.py",
     "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
-    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "firmware/candidate_signed_exchange/test_selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/selected_image_identity.py"
   ],
-  "change": "Carry the trusted boot input session into the selected steady-state SDK owner; stage one bounded identity using the existing status notification and synchronously publish its local projection once. Qualify replay, contention, STOP/stale, gap/loss, invalid or missing notification, unbound grant and sink/loss-post failure. Retain C3 symbol and compiler frame evidence, no external producer, listener, transport or physical admission.",
+  "change": "Carry the trusted boot input session into the selected steady-state SDK owner; stage one bounded identity using the existing status notification and synchronously publish its local projection once. Qualify replay, contention, STOP/stale, gap/loss, invalid or missing notification, unbound grant and sink/loss-post failure. Retain C3 symbol and compiler frame evidence, no external producer, listener, transport or physical admission. Correct the layout-dependent package regression to assert actual contiguous byte coverage and ELF equality; add deterministic split and gap/tamper checks.",
   "next_executable_action": "Rev697 / WF-10/WF-15 / INT-344-B: verify Carry the trusted boot input session into the selected steady-state SDK owner; stage one bounded identity using the existing status notification and synchronously publish its local projection once. Qualify replay, contention, STOP/stale, gap/loss, invalid or missing notification, unbound grant and sink/loss-post failure. Retain C3 symbol and compiler frame evidence, no external producer, listener, transport or physical admission. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; stop at verified Rev697.",
   "expected_isolated_units": 87,
   "local_focused": {
-    "status": "Technical self-review; focused header smoke, Python syntax, boot metrics cost 11/11 and signed/image policy passed; exact hosted source CI required."
+    "status": "Technical self-review; focused header smoke, Python syntax, boot metrics cost 11/11 and signed/image policy passed; exact hosted source CI required. Corrective Python syntax and focused extracted-function synthetic split/gap/tamper test passed; full suite requires actual SDK converter/build and must rerun in CI."
   },
   "prior_main_ci": {
     "head": "5580bf31f6b30e2ceb7ae6d617673d465753fe2f",
@@ -52,5 +54,22 @@
       53040485696,
       53040485704
     ]
-  }
+  },
+  "failed_attempts": [
+    {
+      "commit": "4bf5feb51b9bd14e8f149c04d2922b387ce837b2",
+      "tree": "13d1e7f3b3f9abc91bcf72b32932a0bb9ec787ec",
+      "workflow_run_id": 53041897101,
+      "job_id": 164243090167,
+      "status": "FAILED",
+      "reason": "Selected C3 compile/link and image generation succeeded; existing exact package test test_exact_actual_elf_app_bytes asserted exactly two .dram0.data chunks but converter produced one. 110/111; no verified target qualification.",
+      "other_evidence": {
+        "native_on_off": "5424/5424 each",
+        "sdk_linux": "9/9",
+        "browser": "23/23",
+        "steady_wake": "PASS",
+        "record_consistency": "4/4"
+      }
+    }
+  ]
 }

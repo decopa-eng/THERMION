@@ -203,7 +203,7 @@ def recompute_elf_image_sections(app, layout, sections, elf_size, elf_sha256):
                 raise ValueError("overlapping ELF file-backed virtual sections")
             loads.append((address, address+size))
             # elf2image may split an ELF section into non-adjacent file records
-            # (actual C3 DRAM data spans two contiguous virtual segments).
+            # (DRAM data can span contiguous virtual segments).
             # Walk in virtual address order, requiring exact contiguous cover,
             # and retain the original file offset of every contributing chunk.
             cursor, chunks, payload_parts = address, [], []

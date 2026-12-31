@@ -697,11 +697,46 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(witness["sections"][".flash.appdesc"]["disposition"],
                          "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED")
         self.assertFalse(witness["elf_contents_in_archive"])
-        # Actual exact C3 build splits DRAM section across two app records.
+        # A real image may encode this section in one or several records.
+        # Verify contiguous coverage and exact companion bytes, not the
+        # number of records chosen by the pinned converter.
         dram=witness["sections"][".dram0.data"]
-        self.assertEqual(sum(c["bytes"] for c in dram["app_chunks"]),dram["bytes"])
-        self.assertEqual(len(dram["app_chunks"]),2)
+        cursor=dram["address"]
+        payload=[]
+        self.assertGreater(len(dram["app_chunks"]),0)
+        for chunk in dram["app_chunks"]:
+            self.assertEqual(chunk["address"],cursor)
+            self.assertGreater(chunk["bytes"],0)
+            part=self.real_app[chunk["app_file_offset"]:chunk["app_file_offset"]+chunk["bytes"]]
+            self.assertEqual(len(part),chunk["bytes"])
+            self.assertEqual(hashlib.sha256(part).hexdigest(),chunk["sha256"])
+            payload.append(part)
+            cursor+=chunk["bytes"]
+        self.assertEqual(cursor,dram["address"]+dram["bytes"])
+        self.assertEqual(b"".join(payload),self.real_elf[dram["elf_file_offset"]:dram["elf_file_offset"]+dram["bytes"]])
         self.assertTrue(self.create()["elf_app_section_correlation_recomputed"])
+
+    def test_synthetic_split_elf_app_section(self):
+        # Preserve a deterministic two-record regression even when
+        # this exact build's real DRAM section fits in a single record.
+        addr=0x3fc80000
+        app=b"abcd" + b"separator" + b"efgh"
+        elf=b"abcdefgh"
+        elf_sha=hashlib.sha256(elf).hexdigest()
+        sections={".dram0.data":{"address":addr,"elf_bytes":len(elf),"linker_gap_evidence":{
+            "elf_section_row":"[ 1] .dram0.data PROGBITS 3fc80000 000000 000008 00 WA 0 0 4"}}}
+        layout={"segments":[
+            {"index":0,"region":"DRAM","load_address":addr,"bytes":4,"payload_offset":0},
+            {"index":1,"region":"DRAM","load_address":addr+4,"bytes":4,"payload_offset":13}]}
+        witness=audit_elf_image_sections(app,layout,sections,elf,elf_sha)
+        chunks=witness["sections"][".dram0.data"]["app_chunks"]
+        self.assertEqual([(c["address"],c["app_file_offset"],c["bytes"]) for c in chunks],
+                         [(addr,0,4),(addr+4,13,4)])
+        with self.assertRaisesRegex(ValueError,"actual linked ELF section differs"):
+            audit_elf_image_sections(app[:-1]+b"x",layout,sections,elf,elf_sha)
+        layout["segments"][1]["load_address"]+=1
+        with self.assertRaisesRegex(ValueError,"outside contiguous app payload"):
+            recompute_elf_image_sections(app,layout,sections,len(elf),elf_sha)
 
     def test_actual_elf_wrong_file_offset(self):
         sections=self.actual_elf_sections()
@@ -713,11 +748,13 @@ class PackageTests(unittest.TestCase):
             audit_elf_image_sections(self.real_app,self.m["image_identity"]["app_segment_layout"],
                 sections,self.real_elf,self.elf_sha)
 
-    def test_actual_split_dram_gap_refused(self):
+    def test_actual_dram_gap_refused(self):
         layout=json.loads(json.dumps(self.m["image_identity"]["app_segment_layout"]))
         sections=self.actual_elf_sections()
         dram=sections[".dram0.data"]
-        layout["segments"]=[r for r in layout["segments"] if r["load_address"]!=dram["address"]]
+        covering=next(r for r in layout["segments"] if r["region"]!="PADDING" and
+                      r["load_address"]<=dram["address"]<r["load_address"]+r["bytes"])
+        layout["segments"].remove(covering)
         with self.assertRaisesRegex(ValueError,"outside contiguous app payload"):
             recompute_elf_image_sections(self.real_app,layout,sections,len(self.real_elf),self.elf_sha)
 
