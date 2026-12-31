@@ -271,9 +271,9 @@ def validate_build_manifest(m,inv,app):
         or inputs.get("first_party_source_sha256")!=first_party):
         raise ValueError("first-party compile source binding mismatch")
     licenses=inv["license_file_evidence"]
-    if any(not relative(k) or not isinstance(v,dict) or not integer(v.get("bytes"),0) or not digest(v.get("sha256")) for k,v in licenses.items()):
-        raise ValueError("malformed observed license identity")
+    from selected_dependency_inventory import validate_license_observations
     components=inv["sdk_component_dispositions"]
+    validate_license_observations(licenses,"build_distribution",components)
     component_groups={k.split("/")[2]:n for k,n in groups.items() if k.startswith("sdk/components/")}
     if not component_groups or set(components)!=set(component_groups):
         raise ValueError("SDK component accounting mismatch")
@@ -390,6 +390,12 @@ def validate_inputs(app, manifest_raw, inventory_raw):
             raise ValueError("retained occurrence disposition mismatch")
     if link["historical_name_ambiguous_or_missing_rows"]!=len(link["resolved_duplicate_rows"])+len(link["unresolved_member_rows"]):
         raise ValueError("incomplete previous ambiguity accounting")
+    from selected_dependency_inventory import validate_license_observations
+    toolchain_licenses=sbom["toolchain_license_file_evidence"]
+    validate_license_observations(toolchain_licenses,"toolchain")
+    expected_disposition="OBSERVED_FILES_NO_LICENSE_CONCLUSION" if toolchain_licenses else "NO_LICENSE_FILES_OBSERVED"
+    if sbom.get("toolchain_license_disposition")!=expected_disposition or summary.get("toolchain_license_disposition")!=expected_disposition:
+        raise ValueError("toolchain license observation disposition mismatch")
     available={**inv.get("license_file_evidence",{}),**sbom.get("toolchain_license_file_evidence",{})}
     if link.get("source_provenance_scope")!="EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION" or summary.get("source_provenance_scope")!=link.get("source_provenance_scope"):
         raise ValueError("retained provenance scope mismatch")

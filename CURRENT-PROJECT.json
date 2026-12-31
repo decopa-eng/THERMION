@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-20 / Rev673: validate all observed license file identities and namespace/disposition, including unassociated toolchain distribution files; refuse rehashed malformed or cross-domain records, retain uncertainty.",
+    "priority": "WF-20: exact Rev673 verification; retained-input 39/39, package 67/67, inventory 10/10, native 5339/5339 each, isolated and selected ESP32-C3 target link; explicit owner checkpoint after Rev675.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85336,7 +85336,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 672,
+    "revision": 673,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85382,13 +85382,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-20 / Rev673: validate all observed license file identities and namespace/disposition, including unassociated toolchain distribution files; refuse rehashed malformed or cross-domain records, retain uncertainty.",
+    "next": "WF-20: exact Rev673 verification; retained-input 39/39, package 67/67, inventory 10/10, native 5339/5339 each, isolated and selected ESP32-C3 target link; explicit owner checkpoint after Rev675.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 672,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-TOOLCHAIN-LICENSE-ROUTING-REV672.json",
+      "candidate_revision": 673,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-LICENSE-OBSERVATION-IDENTITY-REV673.json",
       "latest_verified_revision": 672,
       "latest_verified_commit": "82eb61edfae391696ac88dd64ce60f64b147ca68",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-TOOLCHAIN-LICENSE-ROUTING-REV672-VERIFIED.json",
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-20 / Rev673: validate all observed license file identities and namespace/disposition, including unassociated toolchain distribution files; refuse rehashed malformed or cross-domain records, retain uncertainty.",
+      "next_executable_action": "WF-20: exact Rev673 verification; retained-input 39/39, package 67/67, inventory 10/10, native 5339/5339 each, isolated and selected ESP32-C3 target link; explicit owner checkpoint after Rev675.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": "82eb61edfae391696ac88dd64ce60f64b147ca68",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85477,11 +85477,11 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "87334164b5c74eb1dea06413d51f9b50e3f0df1c",
+      "candidate_input_commit": "9c76b98f8180787ec50dbccf25f830ec39fb7915",
       "selected_runtime": {
-        "status": "VERIFIED_SCOPED",
-        "revision": 672,
-        "receipt": "spec/review/CANDIDATE-SELECTED-TOOLCHAIN-LICENSE-ROUTING-REV672-VERIFIED.json",
+        "status": "PENDING_EXACT_CI",
+        "revision": 673,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LICENSE-OBSERVATION-IDENTITY-REV673.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
@@ -93993,6 +93993,15 @@
         "release_authorized": false,
         "observation": "Direct toolchain runtime-family observations exclude nested distribution/test/license fixture paths; two explicit routing tests, real C3 retained-input 39/39 and offline package 63/63. Exact 89 toolchain file identities retained; 461 occurrences (408 exact compile and 53 distribution member observations), NOASSERTION, no legal conclusion.",
         "tested_commit": "82eb61edfae391696ac88dd64ce60f64b147ca68"
+      },
+      "selected_license_observation_identity": {
+        "status": "PENDING_EXACT_CI",
+        "revision": 673,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LICENSE-OBSERVATION-IDENTITY-REV673.json",
+        "scope": "OBSERVED_FILE_IDENTITY_DOMAIN_AND_DISPOSITION_VALIDATION_ONLY",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "observation": "Validate every SDK, managed and toolchain observed license-file identity (also unassociated and zero-byte files): normalized root and basename, exact bytes/SHA-256 shape and empty digest, separate inventory namespaces and matching toolchain observation disposition. Refuse rehashed malformed, foreign or contradictory records; no legal conclusion."
       }
     },
     "historical_integration_through_rev360": {

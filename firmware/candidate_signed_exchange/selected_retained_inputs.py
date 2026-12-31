@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from selected_dependency_inventory import evidence, normalized
+from selected_dependency_inventory import evidence, normalized, validate_license_observations
 
 SCOPE = "SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL"
 # GNU readelf -SW is stable for the pinned GNU toolchain. Only positive-sized
@@ -347,6 +347,7 @@ def toolchain_license_evidence(toolchain):
         if p.is_file() and LICENSE.fullmatch(p.name):
             name = normalized(p,[("toolchain",toolchain)])
             out[name] = evidence(p.resolve(strict=True))
+    validate_license_observations(out,"toolchain")
     return out
 
 

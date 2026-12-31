@@ -1,7 +1,8 @@
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
-from selected_dependency_inventory import compile_inventory, link_archive_inventory, license_files
+from selected_dependency_inventory import compile_inventory, link_archive_inventory, license_files, validate_license_observations
 
 class InventoryTests(unittest.TestCase):
     def setUp(self):
@@ -51,5 +52,26 @@ class InventoryTests(unittest.TestCase):
         (self.sdk/"LICENSE.md").write_text("synthetic")
         (self.sdk/"unrelated.txt").write_text("synthetic")
         self.assertEqual(list(license_files(self.sdk,"sdk")),["sdk/LICENSE.md"])
+
+    def test_observed_license_identity_domains(self):
+        empty={"bytes":0,"sha256":hashlib.sha256(b"").hexdigest()}
+        validate_license_observations({"sdk/LICENSE":empty,"sdk/components/freertos/x/COPYING":empty,
+                                       "managed/libsodium/LICENSE":empty},"build_distribution",{"freertos"})
+        validate_license_observations({"toolchain/share/licenses/gcc/testsuite/LICENSE":empty},"toolchain")
+
+    def test_unassociated_observed_license_refusals(self):
+        identity={"bytes":4,"sha256":"a"*64}
+        for name,record,label in (
+            ("toolchain/share/licenses/gcc/../LICENSE",identity,"toolchain"),
+            ("toolchain/share/licenses/gcc/not-license.txt",identity,"toolchain"),
+            ("sdk/LICENSE",identity,"toolchain"),
+            ("toolchain/LICENSE",identity,"build_distribution"),
+            ("sdk/components/unobserved/LICENSE",identity,"build_distribution"),
+            ("toolchain/LICENSE",{"bytes":True,"sha256":"a"*64},"toolchain"),
+            ("toolchain/LICENSE",{"bytes":0,"sha256":"a"*64},"toolchain"),
+            ("toolchain/LICENSE",{**identity,"license_concluded":"MIT"},"toolchain"),
+        ):
+            with self.subTest(name=name,record=record),self.assertRaises(ValueError):
+                validate_license_observations({name:record},label,{"freertos"})
 
 if __name__=="__main__":unittest.main()

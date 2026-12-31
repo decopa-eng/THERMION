@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned SDK contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 673,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "9c76b98f8180787ec50dbccf25f830ec39fb7915",
+  "input_content_tree": "4120334f9c2096e7a94e5b8ee7dd1087d20d0a14",
+  "branch": "integration/rev673-selected-license-observation-identity",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-TOOLCHAIN-LICENSE-ROUTING-REV672-VERIFIED.json",
+  "previous_verified_commit": "82eb61edfae391696ac88dd64ce60f64b147ca68",
+  "owner_instruction": "Explicit owner resume: four real verified revisions Rev672–675; stop after fourth actual verification or earlier if no feasible work.",
+  "changes": [
+    "firmware/candidate_signed_exchange/selected_dependency_inventory.py",
+    "firmware/candidate_signed_exchange/selected_retained_inputs.py",
+    "firmware/candidate_signed_exchange/selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/test_selected_dependency_inventory.py",
+    "firmware/candidate_signed_exchange/test_selected_quarantine_package.py"
+  ],
+  "change": "Validate every SDK, managed and toolchain observed license-file identity (also unassociated and zero-byte files): normalized root and basename, exact bytes/SHA-256 shape and empty digest, separate inventory namespaces and matching toolchain observation disposition. Refuse rehashed malformed, foreign or contradictory records; no legal conclusion.",
+  "next_executable_action": "WF-20: exact Rev673 verification; retained-input 39/39, package 67/67, inventory 10/10, native 5339/5339 each, isolated and selected ESP32-C3 target link; explicit owner checkpoint after Rev675.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5339,
+  "local_focused": {
+    "status": "PARTIAL_PASS_LOCAL",
+    "retained_input_tests": 39,
+    "dependency_inventory_tests": 10,
+    "package_tests": "NOT_RUN_LOCAL: exact C3 generated build and pinned esptool unavailable; exact CI required"
+  },
+  "expected_focused_tests": {
+    "retained": 39,
+    "package": 67,
+    "inventory": 10
+  },
+  "prior_main_ci": {
+    "head": "9c76b98f8180787ec50dbccf25f830ec39fb7915",
+    "runs": [
+      {
+        "id": 52951968686,
+        "name": "Neutral specification consistency",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52951968703,
+        "name": "Documentation consistency",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52951968754,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52951968642,
+        "name": "Development workflow consistency",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 52951968847,
+        "name": "Independent review preparation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 52951889219,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52951889269,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52951889195,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52951889282,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}

@@ -54,7 +54,7 @@ class PackageTests(unittest.TestCase):
                           "retained_members":[{"member":"a.o","occurrence":1}],
                           "license_observations":{"scope":"OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION","component_families":[],"observed_license_paths":[],"observed_source_license_tags":[],"observed_sdk_distribution_license_paths":[],"disposition":"NO_COMPONENT_LICENSE_FILE_MATCHED"}}],
                       "complete_sbom":False,"license_review_complete":False,"toolchain_license_review_complete":False,
-                      "linked_code_attribution_complete":False,"toolchain_license_file_evidence":{}},
+                      "linked_code_attribution_complete":False,"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
                 "schema_version":1,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
@@ -92,8 +92,9 @@ class PackageTests(unittest.TestCase):
                                         "license_file_count":len(self.inv["license_file_evidence"]),
                                         "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,"artifact_uploaded":False,
                                         "retained_link_evidence":{"elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,
-                                            "sbom_components":1,"toolchain_license_file_count":0,"retained_archive_members":1,
-                                            "allocated_sections":{".flash.text":json.loads(json.dumps(self.base_section))},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
+                                            "sbom_components":1,"toolchain_license_file_count":len(self.inv["sbom_evidence"]["toolchain_license_file_evidence"]),"retained_archive_members":1,
+                                            "allocated_sections":{".flash.text":json.loads(json.dumps(self.base_section))},"unresolved_map_rows":{},"toolchain_license_file_evidence":self.inv["sbom_evidence"]["toolchain_license_file_evidence"],
+                                            "toolchain_license_disposition":self.inv["sbom_evidence"]["toolchain_license_disposition"],
                                             "matched_archive_count":1,"retained_direct_objects":0,
                                             "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,
                                             "license_conclusion":"NOASSERTION","retained_rows_sha256":self.row_digest,"sbom_components_sha256":self.component_digest,
@@ -225,6 +226,32 @@ class PackageTests(unittest.TestCase):
         self.m["dependency_inventory"]["retained_link_evidence"]["retained_components_with_license_observations"]=1
         self.m["dependency_inventory"]["retained_link_evidence"]["retained_components_without_license_observations"]=0
         self.manifest.write_text(json.dumps(self.m))
+        with self.assertRaises(ValueError):self.create()
+
+    def test_unassociated_toolchain_license_observed_roundtrip(self):
+        sbom=self.inv["sbom_evidence"]
+        sbom["toolchain_license_file_evidence"]={"toolchain/share/licenses/gcc/testsuite/LICENSE":{"bytes":1,"sha256":"a"*64}}
+        sbom["toolchain_license_disposition"]="OBSERVED_FILES_NO_LICENSE_CONCLUSION"
+        self.write_inputs()
+        self.create()
+
+    def test_rebound_unassociated_toolchain_license_malformed(self):
+        sbom=self.inv["sbom_evidence"]
+        sbom["toolchain_license_file_evidence"]={"toolchain/share/licenses/gcc/testsuite/LICENSE":{"bytes":True,"sha256":"a"*64}}
+        sbom["toolchain_license_disposition"]="OBSERVED_FILES_NO_LICENSE_CONCLUSION"
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_toolchain_map_namespace_collision(self):
+        sbom=self.inv["sbom_evidence"]
+        sbom["toolchain_license_file_evidence"]={"managed/LICENSE":{"bytes":20,"sha256":"e"*64}}
+        sbom["toolchain_license_disposition"]="OBSERVED_FILES_NO_LICENSE_CONCLUSION"
+        self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_toolchain_disposition_drift(self):
+        self.inv["sbom_evidence"]["toolchain_license_disposition"]="OBSERVED_FILES_NO_LICENSE_CONCLUSION"
+        self.write_inputs()
         with self.assertRaises(ValueError):self.create()
 
     def test_expected_identity(self):
