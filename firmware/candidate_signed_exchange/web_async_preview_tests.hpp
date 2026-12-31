@@ -1,11 +1,32 @@
 #pragma once
 #include "fixture_abort.hpp"
 #include "web_async_preview.hpp"
+#include "sdk_async_terminal_report.hpp"
 #include <string>
 #include <cstdlib>
 namespace thm::qualification {
 template<class Check> void async_preview_tests(Check check){
     using S=AsyncPreviewState;using O=WebWorkerOutcome;using Op=WebWorkerOp;using T=AsyncPreviewTicketDisposition;
+    using W=SdkAsyncWorkerDisposition;
+    const std::array tickets{T::none,T::pending,T::rejected,T::drained};
+    const std::array<std::string_view,4> ticket_names{"none","pending","rejected","drained"};
+    const std::array workers{W::pending,W::released,W::uncertain};
+    const std::array<std::string_view,3> worker_names{"pending","released","uncertain"};
+    for(std::size_t i=0;i<tickets.size();++i)for(std::size_t j=0;j<workers.size();++j){
+        const auto report=SdkAsyncTerminalReport::format({tickets[i],workers[j],{}});
+        const auto expected=std::string("THERMION_PREVIEW_TERMINAL ticket=")+std::string(ticket_names[i])+
+            " worker="+std::string(worker_names[j])+" min_untouched_stack_bytes=unavailable";
+        check(report&&report->text()==expected,"bounded canonical terminal reporter exact dispositions");
+    }
+    const auto zero=SdkAsyncTerminalReport::format({T::drained,W::released,0});
+    check(zero&&zero->text()=="THERMION_PREVIEW_TERMINAL ticket=drained worker=released min_untouched_stack_bytes=0",
+          "observed zero is not unavailable");
+    const auto reserved=SdkAsyncTerminalReport::format({T::rejected,W::uncertain,4096});
+    check(reserved&&reserved->text()=="THERMION_PREVIEW_TERMINAL ticket=rejected worker=uncertain min_untouched_stack_bytes=4096",
+          "observed stack value remains not a release claim");
+    check(!SdkAsyncTerminalReport::format({T::none,W::pending,1}),"live worker cannot present stack measurement");
+    check(!SdkAsyncTerminalReport::format({static_cast<T>(255),W::released,{}}),"invalid ticket format refused");
+    check(!SdkAsyncTerminalReport::format({T::none,static_cast<W>(255),{}}),"invalid worker format refused");
     WebWorkerChannel c;
     AsyncWebPreview<WebWorkerChannel> p(c,10,1000,200,100);
     WebWorkerCommand q{};

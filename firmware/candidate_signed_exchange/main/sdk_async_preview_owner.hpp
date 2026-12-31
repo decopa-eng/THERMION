@@ -3,17 +3,11 @@
 #include "sdk_web_worker_task.hpp"
 #include "selected_runtime.hpp"
 #include "web_async_preview.hpp"
+#include "sdk_async_terminal_report.hpp"
 #include <utility>
 #ifdef ESP_PLATFORM
 namespace thm::qualification {
 enum class SdkAsyncPreviewTurn : std::uint8_t { idle, priority, retired, foreign, owner_terminal };
-enum class SdkAsyncWorkerDisposition : std::uint8_t { pending, released, uncertain };
-struct SdkAsyncPreviewTerminalDiagnostic {
-    AsyncPreviewTicketDisposition ticket{};
-    SdkAsyncWorkerDisposition worker{SdkAsyncWorkerDisposition::uncertain};
-    std::optional<std::uint32_t> minimum_untouched_stack_bytes{};
-    bool operator==(SdkAsyncPreviewTerminalDiagnostic const&) const noexcept=default;
-};
 // Isolated SDK qualification composition. Root and the two serialized
 // lanes must outlive this bridge. No worker task handle, socket, indefinite
 // preview wait, or selected entry registration. Owner dispatch wins every turn;
@@ -73,6 +67,15 @@ public:
         const auto stack=(state==SdkWebWorkerState::released||state==SdkWebWorkerState::quarantined)?
             worker_.retirement_stack_free_bytes():std::nullopt;
         return SdkAsyncPreviewTerminalDiagnostic{preview_.terminal_ticket(),disposition,stack};
+    }
+    // Explicit owner-local presentation only, no implicit root event
+    // dispatch, retry, stale result drain or selected runtime registration.
+    template<class Present> [[nodiscard]] SdkAsyncTerminalPresentation present_terminal(Present&& present) const noexcept {
+        const auto diagnostic=terminal_diagnostic();
+        if(!diagnostic)return SdkAsyncTerminalPresentation::unavailable;
+        const auto report=SdkAsyncTerminalReport::format(*diagnostic);
+        if(!report||!present(*report))return SdkAsyncTerminalPresentation::failed;
+        return SdkAsyncTerminalPresentation::published;
     }
     // One-shot local boot/qualification startup only: task creation is
     // not an owner-turn latency bound. No descriptor is opened here.
@@ -210,6 +213,9 @@ public:
     }
     [[nodiscard]] std::optional<SdkAsyncPreviewTerminalDiagnostic> terminal_diagnostic() const noexcept {
         return bridge_.terminal_diagnostic();
+    }
+    template<class Present> [[nodiscard]] SdkAsyncTerminalPresentation present_terminal(Present&& present) const noexcept {
+        return bridge_.present_terminal(std::forward<Present>(present));
     }
     [[nodiscard]] Root const& root() const noexcept {return root_;}
     [[nodiscard]] AsyncWebPreview<SdkWebWorkerOwnerPort> const& preview() const noexcept {return preview_;}

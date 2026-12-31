@@ -54,6 +54,11 @@ extern "C" [[gnu::used,gnu::noinline]] bool thm_async_target_domain_diagnostic(
     out=*observation;
     return true;
 }
+extern "C" [[gnu::used,gnu::noinline]] SdkAsyncTerminalPresentation thm_async_target_domain_present() noexcept {
+    auto& slot=target_domain_slot();
+    if(!slot)return SdkAsyncTerminalPresentation::unavailable;
+    return slot->present_terminal(sdk_async_terminal_stdout);
+}
 extern "C" [[gnu::used,gnu::noinline]] SdkAsyncPreviewTurn thm_async_target_domain_turn(
     bool (*local)() noexcept) noexcept {
     auto& slot=target_domain_slot();

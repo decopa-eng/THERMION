@@ -192,8 +192,10 @@ def main():
                             timeout=12,capture_output=True,text=True)
     print(async_ready.stdout,end="")
     print(async_ready.stderr,end="",file=sys.stderr)
-    if async_ready.returncode or "THERMION_SDK_ASYNC_READY 26/26" not in async_ready.stdout.splitlines() or "THERMION_SDK_ASYNC_DIAGNOSTIC_WITNESS owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1" not in async_ready.stdout.splitlines():
+    if async_ready.returncode or "THERMION_SDK_ASYNC_READY 33/33" not in async_ready.stdout.splitlines() or "THERMION_SDK_ASYNC_DIAGNOSTIC_WITNESS owner=1 foreign_refused=1 pending=1 drained=1 released=1 linux_stack_unavailable=1" not in async_ready.stdout.splitlines():
         raise RuntimeError("actual exact asynchronous completion readiness failed")
+    if "THERMION_PREVIEW_TERMINAL ticket=drained worker=released min_untouched_stack_bytes=unavailable" not in async_ready.stdout.splitlines():
+        raise RuntimeError("actual owner-local terminal report absent")
     async_preview=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="async_preview"),
                                  timeout=14,capture_output=True,text=True)
     print(async_preview.stdout,end="")

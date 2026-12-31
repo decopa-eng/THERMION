@@ -9,6 +9,8 @@
 #include "freertos/task.h"
 #include <cstdio>
 #include <cerrno>
+#include <fcntl.h>
+#include <unistd.h>
 #include <cstdlib>
 #include <string>
 namespace thm::qualification {
@@ -366,10 +368,17 @@ unsigned sdk_async_preview_ready_checks(){
     static SdkAsyncPreviewDomain domain(root,loop,now(),10000000,3000000,2000000);
     auto const& preview=domain.preview();
     check(!domain.terminal_diagnostic(),"unbound owner cannot inspect terminal snapshot");
+    using Presentation=SdkAsyncTerminalPresentation;
+    unsigned terminal_publishes=0;
+    auto count_terminal=[&](SdkAsyncTerminalReport const&) noexcept {++terminal_publishes;return true;};
+    check(domain.present_terminal(count_terminal)==Presentation::unavailable&&terminal_publishes==0,
+          "unbound presentation does not invoke sink");
     auto approval=[]() noexcept {return true;};
     check(domain.arm(true,now()+3000000)&&!preview.pending()&&!preview.completion_ready(),
           "arm does not open or publish work");
     check(!domain.terminal_diagnostic(),"live owner cannot inspect terminal snapshot");
+    check(domain.present_terminal(count_terminal)==Presentation::unavailable&&terminal_publishes==0,
+          "live presentation does not invoke sink");
     const auto until=[&](auto condition,auto drive){
         const auto limit=now()+3000000;
         while(!condition()){
@@ -439,6 +448,11 @@ unsigned sdk_async_preview_ready_checks(){
     check(pending&&pending->ticket==AsyncPreviewTicketDisposition::pending&&
           !pending->minimum_untouched_stack_bytes&&preview.pending()&&preview.completion_ready(),
           "exact ready terminal observation does not drain or fake target stack");
+    check(domain.present_terminal([&](SdkAsyncTerminalReport const& value) noexcept {
+              ++terminal_publishes;return value.text().starts_with("THERMION_PREVIEW_TERMINAL ticket=pending worker=")&&
+                  value.text().ends_with(" min_untouched_stack_bytes=unavailable");
+          })==Presentation::published&&terminal_publishes==1&&preview.completion_ready(),
+          "pending presentation preserves exact ticket");
     check(signal_owner_stop(owner)&&signal_owner_display(owner)&&
           domain.advance(approval,present)==SdkAsyncPreviewTurn::retired&&
           root.inhibited()&&published==3&&preview.pending()&&preview.completion_ready(),
@@ -458,11 +472,36 @@ unsigned sdk_async_preview_ready_checks(){
     check(final&&final->ticket==AsyncPreviewTicketDisposition::drained&&
           final->worker==SdkAsyncWorkerDisposition::released&&!final->minimum_untouched_stack_bytes&&
           domain.terminal_diagnostic()==final&&preview.completed()==0,"passive repeated terminal snapshot");
-    struct ForeignProbe {decltype(domain)* target;std::atomic<bool> observed{};std::atomic<bool> denied{};};
+    check(domain.present_terminal([&](SdkAsyncTerminalReport const&) noexcept {
+              ++terminal_publishes;return false;
+          })==Presentation::failed&&terminal_publishes==2&&domain.terminal_diagnostic()==final,
+          "failed sink has no drain, root mutation or retry");
+    check(domain.present_terminal(sdk_async_terminal_stdout)==Presentation::published&&
+          domain.terminal_diagnostic()==final,"actual typed local stdout publication");
+    // Actual Linux stream failure, not simulated delivery; fixture alone
+    // restores the captured stream and clears its error indicator.
+    const int fd=::fileno(stdout);
+    const int saved=::dup(fd);
+    const int full=::open("/dev/full",O_WRONLY);
+    if(fd<0||saved<0||full<0||::dup2(full,fd)!=fd||::close(full)!=0)
+        ::thm::qualification::test_diagnostic::abort_at();
+    const auto failed=domain.present_terminal(sdk_async_terminal_stdout);
+    const bool stream_failed=std::ferror(stdout)!=0;
+    if(::dup2(saved,fd)!=fd||::close(saved)!=0)::thm::qualification::test_diagnostic::abort_at();
+    const auto sticky=domain.present_terminal(sdk_async_terminal_stdout);
+    std::clearerr(stdout);
+    check(failed==Presentation::failed&&stream_failed&&sticky==Presentation::failed&&
+          domain.terminal_diagnostic()==final,"actual failed and sticky stream cannot claim publication");
+    struct ForeignProbe {decltype(domain)* target;std::atomic<bool> observed{};std::atomic<bool> denied{};std::atomic<bool> report_denied{};};
     ForeignProbe foreign{&domain};
     auto inspect=[](void* opaque) {
         auto& f=*static_cast<ForeignProbe*>(opaque);
         f.denied.store(!f.target->terminal_diagnostic(),std::memory_order_relaxed);
+        bool called=false;
+        const auto presentation=f.target->present_terminal([&](SdkAsyncTerminalReport const&) noexcept {
+            called=true;return true;
+        });
+        f.report_denied.store(!called&&presentation==Presentation::unavailable,std::memory_order_relaxed);
         f.observed.store(true,std::memory_order_release);vTaskDelete(nullptr);
     };
     check(xTaskCreate(inspect,"thm-q-diag-foreign",4096,&foreign,tskIDLE_PRIORITY,nullptr)==pdPASS,
@@ -470,6 +509,8 @@ unsigned sdk_async_preview_ready_checks(){
     until([&]{return foreign.observed.load(std::memory_order_acquire);},[]{});
     check(foreign.denied.load(std::memory_order_relaxed)&&domain.terminal_diagnostic()==final,
           "foreign task refused, owner snapshot unchanged");
+    check(foreign.report_denied.load(std::memory_order_relaxed)&&terminal_publishes==2,
+          "foreign terminal report sink never invoked");
     (void)close(peer);
     check(!domain.arm(true,now()+3000000)&&!SdkWebWorkerOwnerPort{}.bind()&&
           preview.completed()==0&&!preview.completion_ready(),"one shot, no stale response credit");
