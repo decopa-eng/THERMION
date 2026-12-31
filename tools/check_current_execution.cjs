@@ -85,6 +85,9 @@ function validateCurrentExecution(m, files, load, phaseIds) {
       "firmware/candidate_signed_exchange/audit_selected_runtime.py",
       "firmware/candidate_signed_exchange/selected_image_fit.py",
       "firmware/candidate_signed_exchange/test_selected_image_fit.py",
+      // Selected C3 build-only inventory; not staged in SDK Linux runtime.
+      "firmware/candidate_signed_exchange/selected_dependency_inventory.py",
+      "firmware/candidate_signed_exchange/test_selected_dependency_inventory.py",
       // Build evidence parsers and this documentation-only lineage guard.
       // No shared application code or SDK Linux workflow inputs allowed.
       "firmware/candidate_signed_exchange/stack_evidence.py",

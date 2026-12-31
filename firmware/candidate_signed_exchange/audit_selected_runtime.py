@@ -72,6 +72,9 @@ def check_image_refusals(data, elf_sha256, prefix_bytes):
     return {"passed": len(cases), "total": len(cases),
             "scope": "IN_MEMORY_GENERATED_IMAGE_MUTATIONS_ONLY"}
 
+from selected_dependency_inventory import build_inventory, SCOPE as DEPENDENCY_INVENTORY_SCOPE
+import shutil
+
 root=pathlib.Path(sys.argv[1]).resolve()
 sdk=pathlib.Path(os.environ["IDF_PATH"]).resolve()
 build=root/"build"
@@ -256,8 +259,30 @@ table=artifact(build/"partition_table/partition-table.bin")
 assert app["bytes"]==fit["image_bytes"] and app["sha256"]==image_identity["image_sha256"]
 assert linked_elf["sha256"]==image_identity["embedded_elf_sha256"]
 assert table["bytes"]==fit["table_bytes"] and table["sha256"]==fit["table_sha256"]
+# Collect an exact selected build dependency inventory before reconfiguring
+# to the separately retained bridge; no publication or full SBOM claim.
+compiler_name=shutil.which("riscv32-esp-elf-g++")
+assert compiler_name
+compiler=pathlib.Path(compiler_name).resolve(strict=True)
+dependency_inventory=build_inventory(build,sdk,root.parent.parent,component,
+    compiler.parent.parent,source_commit)
+inventory_path=build/"selected-dependency-inventory.json"
+inventory_path.write_text(json.dumps(dependency_inventory,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+assert json.loads(inventory_path.read_text(encoding="utf-8"))==dependency_inventory
+inventory_evidence={**artifact(inventory_path),
+    "scope":DEPENDENCY_INVENTORY_SCOPE,
+    "compile_commands":dependency_inventory["compile_command_count"],
+    "unique_compile_sources":len(dependency_inventory["compile_input_files"]),
+    "sdk_component_count":len(dependency_inventory["sdk_component_dispositions"]),
+    "archive_input_count":len(dependency_inventory["link_archive_inputs"]),
+    "license_file_count":len(dependency_inventory["license_file_evidence"]),
+    "link_map_sha256":dependency_inventory["link_map_sha256"],
+    "complete_sbom":False,"license_review_complete":False,
+    "linked_code_attribution_complete":False,"artifact_uploaded":False}
+print("THERMION_SELECTED_DEPENDENCY_INVENTORY "+json.dumps(inventory_evidence,sort_keys=True))
 manifest={
     "schema_version":1,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+    "dependency_inventory":inventory_evidence,
     "source_commit":source_commit,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
     "sdk":{"commit":sdk_commit,"container":sdk_image,"compiler_version":compiler_version,
            "target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
@@ -317,6 +342,7 @@ print("THERMION_SELECTED_RUNTIME_LINK "+json.dumps({
     "generated_partition_fit":fit,
     "image_identity":image_identity,"image_identity_refusals":image_refusals,
     "quarantine_manifest":manifest_evidence["file"],
+    "dependency_inventory":inventory_evidence,
     "dependency_lock_sha256":fixture["dependency_lock_sha256"],
     "fixture_elf_sha256":fixture["elf_sha256"],"sdkconfig_sha256":digest(root/"sdkconfig"),
     "runtime_executed":False,"physical_operation_authorized":False,
