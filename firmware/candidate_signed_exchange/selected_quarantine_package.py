@@ -7,7 +7,7 @@ import re
 import zipfile
 
 MAX_MANIFEST = 2 * 1024 * 1024
-MAX_INVENTORY = 2 * 1024 * 1024
+MAX_INVENTORY = 4 * 1024 * 1024
 MAX_APP = 1024 * 1024  # current verified factory slot policy
 NAMES = ("README.txt", "selected-app.bin", "selected-quarantine-manifest.json",
          "selected-dependency-inventory.json", "SHA256SUMS")
@@ -19,6 +19,7 @@ README = (
     "No bootloader, partition table, external credentials, or USB flasher is included.\n"
     "Factory-slot fit is build geometry only. Device geometry, secure boot, OTA, recovery,\n"
     "license review, independent acceptance, and physical/product qualification remain open.\n"
+    "The dependency inventory includes partial allocated-map/member and SBOM evidence; no license conclusion.\n"
     "If already installed unexpectedly, do not operate the device; follow an authorized\n"
     "hardware-specific recovery procedure with an approved artifact and operator.\n"
 ).encode("utf-8")
@@ -60,6 +61,25 @@ def validate_inputs(app, manifest_raw, inventory_raw):
         raise ValueError("dependency inventory identity mismatch")
     if inv.get("scope")!="SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE" or any(inv.get(k) is not False for k in ("complete_sbom","license_review_complete","release_authorized","write_authorized","artifact_uploaded")):
         raise ValueError("dependency inventory scope mismatch")
+    # Rev662 inventory schema: bind map and ELF identities as well as the
+    # archive bytes. Do not accept a legacy or promoted SBOM disposition.
+    link=inv.get("retained_link_evidence",{})
+    sbom=inv.get("sbom_evidence",{})
+    summary=binding.get("retained_link_evidence",{})
+    if inv.get("schema_version")!=2 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
+        raise ValueError("retained input evidence scope")
+    if link.get("elf_sha256")!=m["image_identity"]["embedded_elf_sha256"] or link.get("elf_sha256")!=m["companion_evidence"]["linked_elf"]["sha256"] or link.get("elf_sha256")!=summary.get("elf_sha256") or link.get("link_map_sha256")!=inv.get("link_map_sha256") or link.get("link_map_sha256")!=summary.get("link_map_sha256"):
+        raise ValueError("retained input evidence identity")
+    if any(sbom.get(k) is not False for k in ("complete_sbom","license_review_complete","toolchain_license_review_complete","linked_code_attribution_complete")) or link.get("linked_code_attribution_complete") is not False:
+        raise ValueError("retained input acceptance mismatch")
+    if not sbom.get("components") or any(x.get("license_concluded")!="NOASSERTION" for x in sbom["components"]):
+        raise ValueError("unreviewed license conclusion")
+    if len(sbom["components"])!=summary.get("sbom_components") or len(sbom.get("toolchain_license_file_evidence",{}))!=summary.get("toolchain_license_file_count") or sum(x.get("member") is not None for x in link.get("retained_inputs",[]))!=summary.get("retained_archive_members"):
+        raise ValueError("retained input summary mismatch")
+    if any(summary.get(k)!=link.get(k) for k in ("allocated_sections","unresolved_map_rows")) or summary.get("toolchain_license_file_evidence")!=sbom.get("toolchain_license_file_evidence"):
+        raise ValueError("retained input detail summary mismatch")
+    if any(summary.get(k) is not False for k in ("complete_sbom","license_review_complete","linked_code_attribution_complete")) or summary.get("license_conclusion")!="NOASSERTION":
+        raise ValueError("retained input summary acceptance mismatch")
     return commit
 
 

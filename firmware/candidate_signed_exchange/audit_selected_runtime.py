@@ -74,6 +74,7 @@ def check_image_refusals(data, elf_sha256, prefix_bytes):
 
 from selected_dependency_inventory import build_inventory, SCOPE as DEPENDENCY_INVENTORY_SCOPE
 from selected_quarantine_package import build_archive, verify_archive
+from selected_retained_inputs import build_retained_inventory
 import shutil
 
 root=pathlib.Path(sys.argv[1]).resolve()
@@ -267,11 +268,34 @@ assert compiler_name
 compiler=pathlib.Path(compiler_name).resolve(strict=True)
 dependency_inventory=build_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,source_commit)
+retained_inputs,sbom=build_retained_inventory(build,sdk,root.parent.parent,component,
+    compiler.parent.parent,elf,dependency_inventory,"riscv32-esp-elf-readelf","riscv32-esp-elf-ar")
+dependency_inventory.update(schema_version=2,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
+assert retained_inputs["elf_sha256"]==linked_elf["sha256"]
+retained_summary={
+    "scope":retained_inputs["scope"],
+    "elf_sha256":retained_inputs["elf_sha256"],
+    "link_map_sha256":retained_inputs["link_map_sha256"],
+    "retained_archive_members":sum(r["member"] is not None for r in retained_inputs["retained_inputs"]),
+    "retained_direct_objects":len(retained_inputs["direct_object_evidence"]),
+    "matched_archive_count":len({r["input"] for r in retained_inputs["retained_inputs"] if r["member"] is not None}),
+    "allocated_sections":retained_inputs["allocated_sections"],
+    "unresolved_map_rows":retained_inputs["unresolved_map_rows"],
+    "sbom_components":len(sbom["components"]),
+    "toolchain_license_file_count":len(sbom["toolchain_license_file_evidence"]),
+    "toolchain_license_file_evidence":sbom["toolchain_license_file_evidence"],
+    "toolchain_license_disposition":sbom["toolchain_license_disposition"],
+    "license_conclusion":"NOASSERTION",
+    "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,
+    "artifact_uploaded":False,
+}
+print("THERMION_SELECTED_RETAINED_INPUTS "+json.dumps(retained_summary,sort_keys=True))
 inventory_path=build/"selected-dependency-inventory.json"
 inventory_path.write_text(json.dumps(dependency_inventory,sort_keys=True,indent=2)+"\n",encoding="utf-8")
 assert json.loads(inventory_path.read_text(encoding="utf-8"))==dependency_inventory
 inventory_evidence={**artifact(inventory_path),
     "scope":DEPENDENCY_INVENTORY_SCOPE,
+    "retained_link_evidence":retained_summary,
     "compile_commands":dependency_inventory["compile_command_count"],
     "unique_compile_sources":len(dependency_inventory["compile_input_files"]),
     "sdk_component_count":len(dependency_inventory["sdk_component_dispositions"]),

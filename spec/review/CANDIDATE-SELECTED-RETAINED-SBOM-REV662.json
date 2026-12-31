@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 662,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "ac8c4dd8f2bb86d284b5f26c24818899af4dfb20",
+  "input_content_tree": "84347f1e33aad1f765fc9769e9e56d8192fa7f42",
+  "branch": "integration/rev662",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-QUARANTINE-PACKAGE-REV661-VERIFIED.json",
+  "previous_verified_commit": "dbc9914053e5bc5699c8ce472845d489c0ee4a9b",
+  "owner_instruction": "2026-12-31 explicit continuation: exactly one real verified revision from Rev661; then stop.",
+  "changes": [
+    "firmware/candidate_signed_exchange/selected_retained_inputs.py",
+    "firmware/candidate_signed_exchange/test_selected_retained_inputs.py",
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/test_selected_quarantine_package.py",
+    ".github/workflows/software-signed-exchange.yml",
+    "tools/check_current_execution.cjs"
+  ],
+  "change": "Parse positive allocated ELF output-section map contributions, resolve held archive identity and uniquely listed members, aggregate per-object and per-section union coverage, report unmatched ranges/rows; collect observed toolchain license file identities and custom partial SBOM records (NOASSERTION); bind exact map/ELF identity and evidence summary to selected build manifest and local app-only package. No runtime change or upload.",
+  "next_executable_action": "WF-20 / WF-19: verify exact Rev662 retained allocated ELF map/member attribution, actual archive membership and toolchain license observations, partial machine-readable SBOM evidence, exact inventory/manifest/app archive binding and retained bridge exclusion; controlled main promotion and stop at one-revision owner checkpoint.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5339,
+  "prior_main_ci": {
+    "main_confirmation": "ac8c4dd8f2bb86d284b5f26c24818899af4dfb20",
+    "source": "dbc9914053e5bc5699c8ce472845d489c0ee4a9b",
+    "main_run_snapshot": [
+      {
+        "id": 52924462131,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52924462164,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52924462072,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52924462119,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52924462166,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52924422071,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52924422052,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52924422005,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52924422053,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "local_focused": {
+    "retained_input_tests": "12/12",
+    "package_tests": "15/15",
+    "inventory_tests": "8/8",
+    "actual_host_gnu_ld_map": "pass",
+    "python_syntax": "pass",
+    "git_whitespace": "pass"
+  }
+}

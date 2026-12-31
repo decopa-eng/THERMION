@@ -13,11 +13,19 @@ class PackageTests(unittest.TestCase):
         self.manifest=self.root/"manifest.json";self.inventory=self.root/"inventory.json"
         self.output=self.root/"package.zip"
         self.inv={"scope":"SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
-                  "source_commit":"1"*40,"complete_sbom":False,"license_review_complete":False,
+                  "source_commit":"1"*40,"schema_version":2,"complete_sbom":False,"license_review_complete":False,
+                  "link_map_sha256":"a"*64,
+                  "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
+                      "elf_sha256":"b"*64,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
+                      "retained_inputs":[{"input":"build/lib.a","member":"a.o"}],"allocated_sections":{},"unresolved_map_rows":{}},
+                  "sbom_evidence":{"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE","components":[{"license_concluded":"NOASSERTION"}],
+                      "complete_sbom":False,"license_review_complete":False,"toolchain_license_review_complete":False,
+                      "linked_code_attribution_complete":False,"toolchain_license_file_evidence":{}},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
                 "source_commit":"1"*40,"app_payload":{"bytes":10,"sha256":sha(self.app.read_bytes())},
-                "image_identity":{"image_sha256":sha(self.app.read_bytes())},
+                "image_identity":{"image_sha256":sha(self.app.read_bytes()),"embedded_elf_sha256":"b"*64},
+                "companion_evidence":{"linked_elf":{"sha256":"b"*64}},
                 "generated_partition_fit":{"image_bytes":10,"remaining_app_bytes":90,
                     "app_slot":{"kind":0,"subtype":0,"flags":0,"size":100},
                     "device_geometry_verified":False,"ota_admitted":False,"write_authorized":False},
@@ -27,7 +35,12 @@ class PackageTests(unittest.TestCase):
     def write_inputs(self):
         self.inventory.write_text(json.dumps(self.inv))
         self.m["dependency_inventory"]={"sha256":sha(self.inventory.read_bytes()),
-                                        "bytes":self.inventory.stat().st_size}
+                                        "bytes":self.inventory.stat().st_size,
+                                        "retained_link_evidence":{"elf_sha256":"b"*64,"link_map_sha256":"a"*64,
+                                            "sbom_components":1,"toolchain_license_file_count":0,"retained_archive_members":1,
+                                            "allocated_sections":{},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
+                                            "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,
+                                            "license_conclusion":"NOASSERTION"}}
         self.manifest.write_text(json.dumps(self.m))
 
     def create(self):
@@ -74,6 +87,26 @@ class PackageTests(unittest.TestCase):
         self.create()
         with zipfile.ZipFile(self.output,"a") as z:z.writestr("unexpected.bin",b"bad")
         with self.assertRaises(ValueError):verify_archive(self.output)
+
+    def test_retained_elf_drift(self):
+        self.inv["retained_link_evidence"]["elf_sha256"]="c"*64;self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_sbom_license_promotion(self):
+        self.inv["sbom_evidence"]["components"][0]["license_concluded"]="MIT";self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_sbom_completion_promotion(self):
+        self.inv["sbom_evidence"]["complete_sbom"]=True;self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_retained_detail_drift(self):
+        self.inv["retained_link_evidence"]["allocated_sections"]={".text":{"elf_bytes":20}};self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_legacy_inventory(self):
+        self.inv["schema_version"]=1;self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
 
     def test_symlink(self):
         link=self.root/"link";link.symlink_to(self.app)
