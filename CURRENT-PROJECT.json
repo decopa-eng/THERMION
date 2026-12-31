@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev693 / WF-12/WF-15 / INT-344-B: verify Bind local selected status reads to an explicit one-use owner task/root identity and actual notification; reject replay, naked or coalesced status bits, supersession, STOP, loss and invalid notifications. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
+    "priority": "Continue owner-authorized sequence: Rev694 / WF-12/WF-15 / INT-344-B: replace by-value status response with guarded same-owner-turn synchronous delivery; consume identity exactly once, reject reentry and retire on sink failure; no external transport, device or release claims.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev693 / WF-12/WF-15 / INT-344-B: verify Bind local selected status reads to an explicit one-use owner task/root identity and actual notification; reject replay, naked or coalesced status bits, supersession, STOP, loss and invalid notifications. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
+    "next": "Continue owner-authorized sequence: Rev694 / WF-12/WF-15 / INT-344-B: replace by-value status response with guarded same-owner-turn synchronous delivery; consume identity exactly once, reject reentry and retire on sink failure; no external transport, device or release claims.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 693,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693.json",
-      "latest_verified_revision": 692,
-      "latest_verified_commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-OWNER-RETIREMENT-REV692-VERIFIED.json",
+      "latest_verified_revision": 693,
+      "latest_verified_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev693 / WF-12/WF-15 / INT-344-B: verify Bind local selected status reads to an explicit one-use owner task/root identity and actual notification; reject replay, naked or coalesced status bits, supersession, STOP, loss and invalid notifications. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; owner target Rev696, no physical/field/USB Flasher.",
+      "next_executable_action": "Continue owner-authorized sequence: Rev694 / WF-12/WF-15 / INT-344-B: replace by-value status response with guarded same-owner-turn synchronous delivery; consume identity exactly once, reject reentry and retire on sink failure; no external transport, device or release claims.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 5391,
+        "native_checks_per_profile": 5411,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 692,
-        "sdk_linux_evidence_commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b",
+        "sdk_linux_evidence_revision": 693,
+        "sdk_linux_evidence_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-OWNER-RETIREMENT-REV692-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85488,19 +85488,20 @@
       "candidate_input_commit": "05fe41823451b30042a9a6e2b7e335b373da3d42",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 692,
-        "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-OWNER-RETIREMENT-REV692-VERIFIED.json",
+        "revision": 693,
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 692,
-          "commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b",
-          "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-OWNER-RETIREMENT-REV692-VERIFIED.json",
-          "image_bytes": 665424,
-          "image_sha256": "727c3e34b65f72561250c59edb3ba39f3ec92e335015471d774ea7d1093715d6",
-          "elf_bytes": 13933592,
-          "elf_sha256": "45a5d65f16db83242fd5f699750ded6cb5e8713d6a30742df33b7a7e73576d27",
+          "revision": 693,
+          "commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
+          "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693-VERIFIED.json",
+          "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
+          "image_bytes": 665536,
+          "image_sha256": "2b268a26ec0c9643ea5b722d4b02a4a64826157f43b8c542cca533d798ec8805",
+          "elf_bytes": 13935012,
+          "elf_sha256": "586d036018635a587dc00cfaed5beec3dffbde96782b26b960350300d7f6c580",
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85516,7 +85517,7 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 665424,
+            "image_bytes": 665536,
             "ota_admitted": false,
             "partition_count": 3,
             "partition_records": [
@@ -85545,150 +85546,11 @@
                 "subtype": 0
               }
             ],
-            "remaining_app_bytes": 383152,
+            "remaining_app_bytes": 383040,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
-          },
-          "quarantine_manifest": {
-            "bytes": 223544,
-            "path": "selected-quarantine-manifest.json",
-            "sha256": "f16ee2719475582748ba51d3c694b8ef2fac7eaabe3fcb4bea523c97ff3abaf3"
-          },
-          "static_web_preview": {
-            "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
-            "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
-            "generated_header_sha256": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
-            "gzip_bytes": 1224,
-            "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
-            "header_sha256": {
-              "web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
-              "web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd"
-            },
-            "network_transport_admitted": false,
-            "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
-            "payload_witness": {
-              "gzip_bytes": 1224,
-              "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
-              "load_address": 1007215456,
-              "raw_bytes": 2527,
-              "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
-              "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
-              "segment_index": 0,
-              "segment_offset": 58176
-            },
-            "raw_bytes": 2527,
-            "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
-            "runtime_executed": false,
-            "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
-          },
-          "construction_stack": {
-            "scope": "MATCHED_GCC_PER_FUNCTION_FRAME_EVIDENCE_ONLY",
-            "baseline_revision": 569,
-            "application_constructor_before_bytes": 512,
-            "application_constructor_after_bytes": 480,
-            "application_constructor_delta_bytes": -32,
-            "selected_root_constructor_before_bytes": 608,
-            "selected_root_constructor_after_bytes": null,
-            "selected_root_constructor_record_absent": true,
-            "entry_unit_max_before_bytes": 608,
-            "entry_unit_max_after_bytes": 512,
-            "app_main_before_bytes": 416,
-            "app_main_after_bytes": 432,
-            "owner_advance_before_bytes": 512,
-            "owner_advance_after_bytes": 512,
-            "call_chain_bound": false,
-            "runtime_executed": false,
-            "decision": "Retain scoped candidate: confirmed smaller application constructor and entry-unit maximum, small +96 B image and +16 B app_main tradeoff; no inferred total stack reduction."
-          },
-          "owner_advance_stack": {
-            "scope": "MATCHED_GCC_PER_FUNCTION_FRAME_EVIDENCE_ONLY",
-            "baseline_revision": 570,
-            "owner_advance_before_bytes": 512,
-            "owner_advance_after_bytes": 208,
-            "owner_advance_delta_bytes": -304,
-            "app_main_before_bytes": 432,
-            "app_main_after_bytes": 432,
-            "max_entry_unit_before_bytes": 512,
-            "max_entry_unit_after_bytes": 432,
-            "call_chain_bound": false,
-            "runtime_executed": false
-          },
-          "dispatch_provider_stack": {
-            "scope": "MATCHED_GCC_PER_FUNCTION_FRAME_EVIDENCE_ONLY",
-            "baseline_revision": 572,
-            "dispatch_notifications_before_bytes": 304,
-            "dispatch_notifications_after_bytes": 176,
-            "providers_unavailable_before_bytes": 288,
-            "providers_unavailable_after_bytes": 112,
-            "owner_advance_before_bytes": 208,
-            "owner_advance_after_bytes": 208,
-            "app_main_before_bytes": 432,
-            "app_main_after_bytes": 432,
-            "entry_unit_max_before_bytes": 432,
-            "entry_unit_max_after_bytes": 432,
-            "call_chain_bound": false,
-            "runtime_executed": false
-          },
-          "matched_frames": {
-            "scope": "MATCHED_GCC_PER_FUNCTION_FRAME_EVIDENCE_ONLY",
-            "app_main_bytes": 432,
-            "network_dispatch_bytes": 208,
-            "owner_advance_bytes": 64,
-            "notification_dispatch_bytes": 176,
-            "provider_check_bytes": 112,
-            "call_chain_bound": false,
-            "runtime_executed": false,
-            "tested_revision": 692
-          },
-          "steady_state_handler": {
-            "scope": "SHARED_TARGET_AND_EXECUTED_SDK_LINUX_EVENT_DISPOSITION",
-            "native_new_checks": 7,
-            "prior_terminal_checks_retained": true,
-            "linux_clock_failure_injection": "PASS",
-            "physical_acceptance": false
-          },
-          "boot_heap_report": {
-            "atomic_snapshot": false,
-            "hard_latency_bound": false,
-            "heap_measured": false,
-            "overlapping_pools": true,
-            "pair_budget_us": 10000,
-            "runtime_executed": false,
-            "scope": "SDK_SEQUENTIAL_INTERNAL_8BIT_AND_DMA_SUBSET_LINK_ONLY"
-          },
-          "quarantine_package": {
-            "actual_app_integrity_recomputed": true,
-            "allocated_span_union_recomputed": true,
-            "app_bytes": 665424,
-            "app_flash_declarations_recomputed": true,
-            "app_virtual_segment_layout_recomputed": true,
-            "archive_bytes": 2587400,
-            "archive_created": true,
-            "archive_sha256": "771eab52d2179afa324005d07d41bf0e938d7318608f96d1dc0d6ad5c0881e88",
-            "artifact_uploaded": false,
-            "build_manifest_inventory_binding_checked": true,
-            "device_compatibility_verified": false,
-            "elf_app_section_correlation_recomputed": true,
-            "flash_authorized": false,
-            "generated_partition_table_recomputed": true,
-            "generated_slot_metadata_checked": true,
-            "linker_gap_disposition_recomputed": true,
-            "member_sha256": {
-              "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
-              "SHA256SUMS": "b6ef9ceb61d937f80357fddd688efcfd5b517ccefc8b40841174f0fe432a039d",
-              "selected-app.bin": "727c3e34b65f72561250c59edb3ba39f3ec92e335015471d774ea7d1093715d6",
-              "selected-dependency-inventory.json": "a1852ca065a86b1bebbf44eb060ed2803058a9e657a2f972f7c4e1e339934f98",
-              "selected-quarantine-manifest.json": "f16ee2719475582748ba51d3c694b8ef2fac7eaabe3fcb4bea523c97ff3abaf3"
-            },
-            "ota_admitted": false,
-            "product_acceptance": false,
-            "release_authorized": false,
-            "runtime_executed": false,
-            "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b",
-            "static_web_payload_recomputed": true
           },
           "generated_flash_parameters": {
             "bootloader_compatibility_verified": false,
@@ -85709,6 +85571,99 @@
             "table_offset_corroborated_by_header": false,
             "write_authorized": false
           },
+          "quarantine_manifest": {
+            "bytes": 223544,
+            "path": "selected-quarantine-manifest.json",
+            "sha256": "aa73bbffcc53965badf407bcb13666e0bba474f8a8fb8af25c76b9072f53fc1b"
+          },
+          "image_identity": {
+            "app_segment_layout": {
+              "device_compatibility_verified": false,
+              "entry_region": "IRAM",
+              "entrypoint": 1077413424,
+              "executable_instructions_verified": false,
+              "physical_alias_overlap_checked": false,
+              "runtime_executed": false,
+              "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
+              "segments": [
+                {
+                  "bytes": 129660,
+                  "header_offset": 24,
+                  "index": 0,
+                  "load_address": 1007157280,
+                  "payload_offset": 32,
+                  "payload_sha256": "40e823c6d222f0ac8257399d1d6dea4ea376ac5b070f97b19eb400e43cbc101a",
+                  "region": "DROM"
+                },
+                {
+                  "bytes": 1396,
+                  "header_offset": 129692,
+                  "index": 1,
+                  "load_address": 1070107648,
+                  "payload_offset": 129700,
+                  "payload_sha256": "bad479974ccc06b7fec29d9184fb1bb0e67efab31d578a9cec544108ddfc7011",
+                  "region": "DRAM"
+                },
+                {
+                  "bytes": 492456,
+                  "header_offset": 131096,
+                  "index": 2,
+                  "load_address": 1107296288,
+                  "payload_offset": 131104,
+                  "payload_sha256": "ffaddc02e587572469e1833f0020f4c94f2c3828cb542bd895ec83f81815508f",
+                  "region": "IROM"
+                },
+                {
+                  "bytes": 6504,
+                  "header_offset": 623560,
+                  "index": 3,
+                  "load_address": 1070109044,
+                  "payload_offset": 623568,
+                  "payload_sha256": "efed08e7c4707ca9009172b4dd0018877bd0ce07892cac77e9c57f39190406e5",
+                  "region": "DRAM"
+                },
+                {
+                  "bytes": 35364,
+                  "header_offset": 630072,
+                  "index": 4,
+                  "load_address": 1077411840,
+                  "payload_offset": 630080,
+                  "payload_sha256": "b7abb50ca9732c4aff73d366c8f763fc92f1400c27f85bb0a5f0e56892c39457",
+                  "region": "IRAM"
+                },
+                {
+                  "bytes": 36,
+                  "header_offset": 665444,
+                  "index": 5,
+                  "load_address": 1342177280,
+                  "payload_offset": 665452,
+                  "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
+                  "region": "RTC"
+                }
+              ],
+              "virtual_overlap_checked": true,
+              "write_authorized": false
+            },
+            "authenticated": false,
+            "checksum": 213,
+            "checksum_matches": true,
+            "chip_id": 5,
+            "device_compatibility_verified": false,
+            "elf_identity_matches": true,
+            "embedded_elf_sha256": "586d036018635a587dc00cfaed5beec3dffbde96782b26b960350300d7f6c580",
+            "entrypoint": 1077413424,
+            "esptool_version": "5.6.0",
+            "image_sha256": "2b268a26ec0c9643ea5b722d4b02a4a64826157f43b8c542cca533d798ec8805",
+            "product_acceptance": false,
+            "project_name": "thm_selected_runtime",
+            "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
+            "segment_count": 6,
+            "trailing_bytes": 0,
+            "validated_prefix_bytes": 665504,
+            "validation_digest_matches": true,
+            "validation_sha256": "702900877e514a759ca601962046aab8351d0bbad7be53864b83af49193214f1",
+            "write_authorized": false
+          },
           "app_segment_layout": {
             "device_compatibility_verified": false,
             "entry_region": "IRAM",
@@ -85724,7 +85679,7 @@
                 "index": 0,
                 "load_address": 1007157280,
                 "payload_offset": 32,
-                "payload_sha256": "52126326f04537b9870f8d8b80d2bac61921100ad707990620145675e6d9347d",
+                "payload_sha256": "40e823c6d222f0ac8257399d1d6dea4ea376ac5b070f97b19eb400e43cbc101a",
                 "region": "DROM"
               },
               {
@@ -85733,42 +85688,42 @@
                 "index": 1,
                 "load_address": 1070107648,
                 "payload_offset": 129700,
-                "payload_sha256": "340820009c8878967e321516eb4162e22a7a6fc91f992dcb87e71403e2fd70ca",
+                "payload_sha256": "bad479974ccc06b7fec29d9184fb1bb0e67efab31d578a9cec544108ddfc7011",
                 "region": "DRAM"
               },
               {
-                "bytes": 492356,
+                "bytes": 492456,
                 "header_offset": 131096,
                 "index": 2,
                 "load_address": 1107296288,
                 "payload_offset": 131104,
-                "payload_sha256": "29bc04566375baca7386f23b74e7242ffec3507be37dba94f266c0fcc67b30a0",
+                "payload_sha256": "ffaddc02e587572469e1833f0020f4c94f2c3828cb542bd895ec83f81815508f",
                 "region": "IROM"
               },
               {
                 "bytes": 6504,
-                "header_offset": 623460,
+                "header_offset": 623560,
                 "index": 3,
                 "load_address": 1070109044,
-                "payload_offset": 623468,
-                "payload_sha256": "28cd34629447fc4019dd906746903da5819ac869e7b94cf454a6ff14ae9595d7",
+                "payload_offset": 623568,
+                "payload_sha256": "efed08e7c4707ca9009172b4dd0018877bd0ce07892cac77e9c57f39190406e5",
                 "region": "DRAM"
               },
               {
                 "bytes": 35364,
-                "header_offset": 629972,
+                "header_offset": 630072,
                 "index": 4,
                 "load_address": 1077411840,
-                "payload_offset": 629980,
-                "payload_sha256": "2fdd7a88d04e5c4525444460f79f49b88cd3569601583016175c85943b9f7be8",
+                "payload_offset": 630080,
+                "payload_sha256": "b7abb50ca9732c4aff73d366c8f763fc92f1400c27f85bb0a5f0e56892c39457",
                 "region": "IRAM"
               },
               {
                 "bytes": 36,
-                "header_offset": 665344,
+                "header_offset": 665444,
                 "index": 5,
                 "load_address": 1342177280,
-                "payload_offset": 665352,
+                "payload_offset": 665452,
                 "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "region": "RTC"
               }
@@ -85777,10 +85732,10 @@
             "write_authorized": false
           },
           "elf_image_section_binding": {
-            "elf_bytes": 13933592,
+            "elf_bytes": 13935012,
             "elf_contents_in_archive": false,
-            "elf_sha256": "45a5d65f16db83242fd5f699750ded6cb5e8713d6a30742df33b7a7e73576d27",
-            "file_backed_bytes": 665312,
+            "elf_sha256": "586d036018635a587dc00cfaed5beec3dffbde96782b26b960350300d7f6c580",
+            "file_backed_bytes": 665412,
             "file_backed_sections": 8,
             "nobits_metadata_sections": 7,
             "physical_memory_verified": false,
@@ -85805,21 +85760,21 @@
                     "app_file_offset": 129700,
                     "bytes": 1396,
                     "segment_index": 1,
-                    "sha256": "340820009c8878967e321516eb4162e22a7a6fc91f992dcb87e71403e2fd70ca"
+                    "sha256": "bad479974ccc06b7fec29d9184fb1bb0e67efab31d578a9cec544108ddfc7011"
                   },
                   {
                     "address": 1070109044,
-                    "app_file_offset": 623468,
+                    "app_file_offset": 623568,
                     "bytes": 6504,
                     "segment_index": 3,
-                    "sha256": "28cd34629447fc4019dd906746903da5819ac869e7b94cf454a6ff14ae9595d7"
+                    "sha256": "efed08e7c4707ca9009172b4dd0018877bd0ce07892cac77e9c57f39190406e5"
                   }
                 ],
-                "app_sha256": "98eaae334fd15eec03caf30fdf197451c96310c184c678e08f03ceecb7bf5f9c",
+                "app_sha256": "e054c984cd501d6e9d79c0c91c3abe64930f97aa56d7cc7cc04a7cbdcc309679",
                 "bytes": 7900,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 695296,
-                "normalized_elf_sha256": "98eaae334fd15eec03caf30fdf197451c96310c184c678e08f03ceecb7bf5f9c",
+                "normalized_elf_sha256": "e054c984cd501d6e9d79c0c91c3abe64930f97aa56d7cc7cc04a7cbdcc309679",
                 "type": "PROGBITS"
               },
               ".dram0.dummy": {
@@ -85850,10 +85805,10 @@
                     "app_file_offset": 32,
                     "bytes": 256,
                     "segment_index": 0,
-                    "sha256": "2bb0cc48ba59f843016622f23c5705a5b8a76f38afcd55591f90266986d5b918"
+                    "sha256": "65551c86cd726cb32f5de29439f24bccbbd1f2c8fdf55022c9cc8110579d4c64"
                   }
                 ],
-                "app_sha256": "2bb0cc48ba59f843016622f23c5705a5b8a76f38afcd55591f90266986d5b918",
+                "app_sha256": "65551c86cd726cb32f5de29439f24bccbbd1f2c8fdf55022c9cc8110579d4c64",
                 "bytes": 256,
                 "disposition": "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED",
                 "elf_file_offset": 528416,
@@ -85868,14 +85823,14 @@
                     "app_file_offset": 129416,
                     "bytes": 260,
                     "segment_index": 0,
-                    "sha256": "65d7c9b230a777b7f26669b8cb3026b83ebf8c4bd1f6978dbdd4e3f4a075426b"
+                    "sha256": "b952a46140b74f3ef776b958ffb8356930de541bc8954f5952d0130bbabccffe"
                   }
                 ],
-                "app_sha256": "65d7c9b230a777b7f26669b8cb3026b83ebf8c4bd1f6978dbdd4e3f4a075426b",
+                "app_sha256": "b952a46140b74f3ef776b958ffb8356930de541bc8954f5952d0130bbabccffe",
                 "bytes": 260,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 657800,
-                "normalized_elf_sha256": "65d7c9b230a777b7f26669b8cb3026b83ebf8c4bd1f6978dbdd4e3f4a075426b",
+                "normalized_elf_sha256": "b952a46140b74f3ef776b958ffb8356930de541bc8954f5952d0130bbabccffe",
                 "type": "INIT_ARRAY"
               },
               ".flash.rodata": {
@@ -85886,14 +85841,14 @@
                     "app_file_offset": 288,
                     "bytes": 129128,
                     "segment_index": 0,
-                    "sha256": "d952f9d66908b28cb1d13eee8ac3aa862d7c2ccc663eaf316f903f86fc4b4645"
+                    "sha256": "ad3a68a7df898eed486dc0692948ccf4e550dc66a117109f4931efd1e14ca459"
                   }
                 ],
-                "app_sha256": "d952f9d66908b28cb1d13eee8ac3aa862d7c2ccc663eaf316f903f86fc4b4645",
+                "app_sha256": "ad3a68a7df898eed486dc0692948ccf4e550dc66a117109f4931efd1e14ca459",
                 "bytes": 129128,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 528672,
-                "normalized_elf_sha256": "d952f9d66908b28cb1d13eee8ac3aa862d7c2ccc663eaf316f903f86fc4b4645",
+                "normalized_elf_sha256": "ad3a68a7df898eed486dc0692948ccf4e550dc66a117109f4931efd1e14ca459",
                 "type": "PROGBITS"
               },
               ".flash.tbss": {
@@ -85930,16 +85885,16 @@
                   {
                     "address": 1107296288,
                     "app_file_offset": 131104,
-                    "bytes": 492354,
+                    "bytes": 492454,
                     "segment_index": 2,
-                    "sha256": "0347f9687a5dc7d6a42792da22b8e27ec992516e4bbc5bb5b5b4a37ca5c32522"
+                    "sha256": "c807f889ed1a6d3c35b90288a649ab3d16825a0cfd65fb5f3485cb82b8755c58"
                   }
                 ],
-                "app_sha256": "0347f9687a5dc7d6a42792da22b8e27ec992516e4bbc5bb5b5b4a37ca5c32522",
-                "bytes": 492354,
+                "app_sha256": "c807f889ed1a6d3c35b90288a649ab3d16825a0cfd65fb5f3485cb82b8755c58",
+                "bytes": 492454,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 741408,
-                "normalized_elf_sha256": "0347f9687a5dc7d6a42792da22b8e27ec992516e4bbc5bb5b5b4a37ca5c32522",
+                "normalized_elf_sha256": "c807f889ed1a6d3c35b90288a649ab3d16825a0cfd65fb5f3485cb82b8755c58",
                 "type": "PROGBITS"
               },
               ".flash_rodata_dummy": {
@@ -85957,17 +85912,17 @@
                 "app_chunks": [
                   {
                     "address": 1077411840,
-                    "app_file_offset": 629980,
+                    "app_file_offset": 630080,
                     "bytes": 35362,
                     "segment_index": 4,
-                    "sha256": "0e072fbab815d21b91f01efd338baaefb56ea4a4723425008b36a74858809db8"
+                    "sha256": "791dae6986ab80e9789e288d754e8d81ac646695626d58d92dbb00df09119f80"
                   }
                 ],
-                "app_sha256": "0e072fbab815d21b91f01efd338baaefb56ea4a4723425008b36a74858809db8",
+                "app_sha256": "791dae6986ab80e9789e288d754e8d81ac646695626d58d92dbb00df09119f80",
                 "bytes": 35362,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 704512,
-                "normalized_elf_sha256": "0e072fbab815d21b91f01efd338baaefb56ea4a4723425008b36a74858809db8",
+                "normalized_elf_sha256": "791dae6986ab80e9789e288d754e8d81ac646695626d58d92dbb00df09119f80",
                 "type": "PROGBITS"
               },
               ".iram0.text_end": {
@@ -85985,7 +85940,7 @@
                 "app_chunks": [
                   {
                     "address": 1342177280,
-                    "app_file_offset": 665352,
+                    "app_file_offset": 665452,
                     "bytes": 36,
                     "segment_index": 5,
                     "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
@@ -86011,13 +85966,283 @@
             },
             "write_authorized": false
           },
+          "section_bytes": {
+            ".comment": 47,
+            ".debug_abbrev": 502917,
+            ".debug_aranges": 57304,
+            ".debug_frame": 197484,
+            ".debug_info": 5611262,
+            ".debug_line": 2401011,
+            ".debug_line_str": 8210,
+            ".debug_loc": 2015801,
+            ".debug_loclists": 133143,
+            ".debug_ranges": 206048,
+            ".debug_rnglists": 14703,
+            ".debug_str": 1238822,
+            ".dram0.bss": 15864,
+            ".dram0.data": 7900,
+            ".dram0.dummy": 35840,
+            ".dram0.heap_start": 8,
+            ".flash.appdesc": 256,
+            ".flash.init_array": 260,
+            ".flash.rodata": 129128,
+            ".flash.tbss": 36,
+            ".flash.tdata": 16,
+            ".flash.text": 492454,
+            ".flash_rodata_dummy": 524288,
+            ".iram0.bss": 0,
+            ".iram0.data": 0,
+            ".iram0.end": 0,
+            ".iram0.text": 35362,
+            ".iram0.text_end": 478,
+            ".noinit": 0,
+            ".noload": 4,
+            ".riscv.attributes": 81,
+            ".rtc.force_fast": 0,
+            ".rtc.force_slow": 36,
+            ".rtc.text": 0,
+            ".rtc_noinit": 0,
+            ".rtc_reserved": 24
+          },
+          "entry_stack": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 23,
+            "largest_frames": [
+              {
+                "bytes": 496,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+                "kind": "static"
+              },
+              {
+                "bytes": 208,
+                "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:115:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                "kind": "static"
+              },
+              {
+                "bytes": 208,
+                "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:194:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                "kind": "static"
+              },
+              {
+                "bytes": 128,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+                "kind": "static"
+              },
+              {
+                "bytes": 112,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:77:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "NetworkOwnerLoop<Root>::dispatch(bool)": [
+                {
+                  "bytes": 208,
+                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:194:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                  "kind": "static"
+                }
+              ],
+              "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+                {
+                  "bytes": 208,
+                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:115:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                  "kind": "static"
+                }
+              ],
+              "NetworkOwnerLoop<Root>::dispatch_notifications_into(": [],
+              "SdkNetworkOwnerLoop<Root>::advance()": [],
+              "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+              "SelectedRuntimeRoot::providers_unavailable()": [
+                {
+                  "bytes": 112,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:77:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                  "kind": "static"
+                }
+              ],
+              "report_boot_heap()": [
+                {
+                  "bytes": 128,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+                  "kind": "static"
+                }
+              ],
+              "report_boot_reset()": [
+                {
+                  "bytes": 16,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:19:24:void {anonymous}::report_boot_reset()",
+                  "kind": "static"
+                }
+              ],
+              "report_boot_stack()": [
+                {
+                  "bytes": 16,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:27:24:void {anonymous}::report_boot_stack()",
+                  "kind": "static"
+                }
+              ],
+              "report_heap_sample(": [
+                {
+                  "bytes": 0,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:44:24:void {anonymous}::report_heap_sample(const char*, const thm::ResourceSample&, unsigned int, unsigned int)",
+                  "kind": "static"
+                }
+              ],
+              "void app_main()": [
+                {
+                  "bytes": 496,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "resource_sampler_stack": {
+            "dynamic_bounded": 0,
+            "dynamic_unbounded": 0,
+            "functions": 7,
+            "largest_frames": [
+              {
+                "bytes": 64,
+                "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:9:22:thm::ResourceSampleStatus thm::{anonymous}::sample_heap_at(thm::ResourceSample&, uint32_t, uint64_t, int64_t)",
+                "kind": "static"
+              },
+              {
+                "bytes": 32,
+                "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:49:16:thm::HeapPairStatus thm::{anonymous}::pair_at(thm::HeapPairSample&, uint64_t, int64_t)",
+                "kind": "static"
+              },
+              {
+                "bytes": 32,
+                "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:82:16:thm::HeapPairStatus thm::sample_internal_heap_pair_since(HeapPairSample&, uint64_t, uint64_t)",
+                "kind": "static"
+              },
+              {
+                "bytes": 16,
+                "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:36:16:thm::ResourceSample thm::sample_internal_heap(uint64_t)",
+                "kind": "static"
+              },
+              {
+                "bytes": 16,
+                "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:39:16:thm::ResourceSample thm::sample_internal_dma_heap(uint64_t)",
+                "kind": "static"
+              }
+            ],
+            "matched_function_records": {
+              "pair_at(": [
+                {
+                  "bytes": 32,
+                  "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:49:16:thm::HeapPairStatus thm::{anonymous}::pair_at(thm::HeapPairSample&, uint64_t, int64_t)",
+                  "kind": "static"
+                }
+              ],
+              "pair_failure(": [
+                {
+                  "bytes": 16,
+                  "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:45:34:thm::HeapPairStatus thm::{anonymous}::pair_failure(thm::HeapPairSample&, thm::HeapPairStatus, thm::ResourceSampleStatus)",
+                  "kind": "static"
+                }
+              ],
+              "sample_heap_at(": [
+                {
+                  "bytes": 64,
+                  "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:9:22:thm::ResourceSampleStatus thm::{anonymous}::sample_heap_at(thm::ResourceSample&, uint32_t, uint64_t, int64_t)",
+                  "kind": "static"
+                }
+              ],
+              "thm::sample_internal_heap_pair(": [
+                {
+                  "bytes": 16,
+                  "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:77:16:thm::HeapPairStatus thm::sample_internal_heap_pair(HeapPairSample&, uint64_t)",
+                  "kind": "static"
+                }
+              ],
+              "thm::sample_internal_heap_pair_since(": [
+                {
+                  "bytes": 32,
+                  "function": "/work/firmware/sdk_wifi_probe/sdk_resource_sample.cpp:82:16:thm::HeapPairStatus thm::sample_internal_heap_pair_since(HeapPairSample&, uint64_t, uint64_t)",
+                  "kind": "static"
+                }
+              ]
+            }
+          },
+          "boot_heap_report": {
+            "atomic_snapshot": false,
+            "hard_latency_bound": false,
+            "heap_measured": false,
+            "overlapping_pools": true,
+            "pair_budget_us": 10000,
+            "runtime_executed": false,
+            "scope": "SDK_SEQUENTIAL_INTERNAL_8BIT_AND_DMA_SUBSET_LINK_ONLY"
+          },
+          "static_web_preview": {
+            "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
+            "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
+            "generated_header_sha256": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
+            "gzip_bytes": 1224,
+            "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+            "header_sha256": {
+              "web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
+              "web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd"
+            },
+            "network_transport_admitted": false,
+            "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
+            "payload_witness": {
+              "gzip_bytes": 1224,
+              "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+              "load_address": 1007215456,
+              "raw_bytes": 2527,
+              "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+              "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
+              "segment_index": 0,
+              "segment_offset": 58176
+            },
+            "raw_bytes": 2527,
+            "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+            "runtime_executed": false,
+            "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
+          },
+          "sdkconfig_sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e",
+          "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+          "quarantine_package": {
+            "actual_app_integrity_recomputed": true,
+            "allocated_span_union_recomputed": true,
+            "app_bytes": 665536,
+            "app_flash_declarations_recomputed": true,
+            "app_virtual_segment_layout_recomputed": true,
+            "archive_bytes": 2587336,
+            "archive_created": true,
+            "archive_sha256": "953335604a6052562454124053e84cf71756dff7c1b760b1ae5b3169cb6bc3c0",
+            "artifact_uploaded": false,
+            "build_manifest_inventory_binding_checked": true,
+            "device_compatibility_verified": false,
+            "elf_app_section_correlation_recomputed": true,
+            "flash_authorized": false,
+            "generated_partition_table_recomputed": true,
+            "generated_slot_metadata_checked": true,
+            "linker_gap_disposition_recomputed": true,
+            "member_sha256": {
+              "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
+              "SHA256SUMS": "6ff1ffe6f6870048b6951ca933d236da270dec7bb14c54c5694e2ddb2fa856c1",
+              "selected-app.bin": "2b268a26ec0c9643ea5b722d4b02a4a64826157f43b8c542cca533d798ec8805",
+              "selected-dependency-inventory.json": "4c0b3e4471cd6ceb1b1012790220a05eeac406346b1c71cfbc3fc01c30440472",
+              "selected-quarantine-manifest.json": "aa73bbffcc53965badf407bcb13666e0bba474f8a8fb8af25c76b9072f53fc1b"
+            },
+            "ota_admitted": false,
+            "product_acceptance": false,
+            "release_authorized": false,
+            "runtime_executed": false,
+            "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
+            "source_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
+            "static_web_payload_recomputed": true
+          },
           "boot_metrics_cost": {
             "artifact_uploaded": false,
             "device_metrics_measured": false,
             "disabled": {
               "app": {
-                "bytes": 663984,
-                "sha256": "8c777614a178900e1e1fa790fbe64b693160e8e5bb2ce04c075cc7a9e94fb98e"
+                "bytes": 664080,
+                "sha256": "8fb090f6365273fe366003eebeffa6bba936997d573e5b415948c68a1943e610"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86026,28 +86251,28 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 13916336,
-                "sha256": "e6c7718560ff130fa7a533f067f0d1513bf889bf429e7017e350dd7a378e0a34"
+                "bytes": 13921880,
+                "sha256": "3bd862be3a83f3b7e9afa21040277958975988314b13c5841838384c19ed3dc2"
               },
               "enabled": false,
               "entry_frames": {
                 "dynamic_bounded": 0,
                 "dynamic_unbounded": 0,
-                "functions": 22,
+                "functions": 20,
                 "largest_frames": [
                   {
-                    "bytes": 432,
+                    "bytes": 496,
                     "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
                     "kind": "static"
                   },
                   {
                     "bytes": 208,
-                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:181:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:115:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   },
                   {
-                    "bytes": 176,
-                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:106:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "bytes": 208,
+                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:194:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   },
                   {
@@ -86057,7 +86282,7 @@
                   },
                   {
                     "bytes": 64,
-                    "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:62:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:102:24:bool thm::qualification::SelectedRuntimeRoot::inhibited() const",
                     "kind": "static"
                   }
                 ],
@@ -86071,7 +86296,7 @@
                   ],
                   "void app_main()": [
                     {
-                      "bytes": 432,
+                      "bytes": 496,
                       "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
                       "kind": "static"
                     }
@@ -86094,15 +86319,15 @@
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
                 ".flash.rodata": 128616,
-                ".flash.text": 491414,
+                ".flash.text": 491512,
                 ".iram0.text": 35362
               },
-              "source_commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b"
+              "source_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341"
             },
             "enabled": {
               "app": {
-                "bytes": 665424,
-                "sha256": "727c3e34b65f72561250c59edb3ba39f3ec92e335015471d774ea7d1093715d6"
+                "bytes": 665536,
+                "sha256": "2b268a26ec0c9643ea5b722d4b02a4a64826157f43b8c542cca533d798ec8805"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86111,28 +86336,28 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 13933592,
-                "sha256": "45a5d65f16db83242fd5f699750ded6cb5e8713d6a30742df33b7a7e73576d27"
+                "bytes": 13935012,
+                "sha256": "586d036018635a587dc00cfaed5beec3dffbde96782b26b960350300d7f6c580"
               },
               "enabled": true,
               "entry_frames": {
                 "dynamic_bounded": 0,
                 "dynamic_unbounded": 0,
-                "functions": 25,
+                "functions": 23,
                 "largest_frames": [
                   {
-                    "bytes": 432,
+                    "bytes": 496,
                     "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
                     "kind": "static"
                   },
                   {
                     "bytes": 208,
-                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:181:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:115:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   },
                   {
-                    "bytes": 176,
-                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:106:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "bytes": 208,
+                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:194:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   },
                   {
@@ -86177,7 +86402,7 @@
                   ],
                   "void app_main()": [
                     {
-                      "bytes": 432,
+                      "bytes": 496,
                       "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
                       "kind": "static"
                     }
@@ -86200,17 +86425,17 @@
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
                 ".flash.rodata": 129128,
-                ".flash.text": 492354,
+                ".flash.text": 492454,
                 ".iram0.text": 35362
               },
-              "source_commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b"
+              "source_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341"
             },
-            "enabled_minus_disabled_app_bytes": 1440,
+            "enabled_minus_disabled_app_bytes": 1456,
             "enabled_minus_disabled_section_bytes": {
               ".dram0.bss": 0,
               ".dram0.data": 0,
               ".flash.rodata": 512,
-              ".flash.text": 940,
+              ".flash.text": 942,
               ".iram0.text": 0
             },
             "optimization_acceptance": false,
@@ -86218,390 +86443,70 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b"
+            "source_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341"
           },
           "latest_static_comparison": {
-            "baseline_revision": 691,
-            "baseline_commit": "a3b5395c11944cd92fdee3adfe2fe97461e00701",
-            "baseline_job_id": 164172018281,
-            "same_environment_fields": {
-              "sdk_commit": true,
-              "sdk_image": true,
-              "compiler": true,
-              "epoch": true,
-              "sdkconfig": true,
-              "dependency_lock": true,
-              "normalized_compile_commands_sha256": true,
-              "compile_commands": true
-            },
-            "matched_environment": true,
+            "baseline_revision": 692,
+            "baseline_commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b",
             "selected_app_before_bytes": 665424,
-            "selected_app_after_bytes": 665424,
-            "selected_app_delta_bytes": 0,
+            "selected_app_after_bytes": 665536,
+            "selected_app_delta_bytes": 112,
             "selected_section_delta_bytes": {
+              ".comment": 0,
+              ".debug_abbrev": 108,
+              ".debug_aranges": -16,
+              ".debug_frame": -56,
+              ".debug_info": 571,
+              ".debug_line": 91,
+              ".debug_line_str": 0,
+              ".debug_loc": 395,
+              ".debug_loclists": 0,
+              ".debug_ranges": 80,
+              ".debug_rnglists": 0,
+              ".debug_str": 484,
               ".dram0.bss": 0,
               ".dram0.data": 0,
+              ".dram0.dummy": 0,
+              ".dram0.heap_start": 0,
+              ".flash.appdesc": 0,
+              ".flash.init_array": 0,
               ".flash.rodata": 0,
-              ".flash.text": 0,
-              ".iram0.text": 0
+              ".flash.tbss": 0,
+              ".flash.tdata": 0,
+              ".flash.text": 100,
+              ".flash_rodata_dummy": 0,
+              ".iram0.bss": 0,
+              ".iram0.data": 0,
+              ".iram0.end": 0,
+              ".iram0.text": 0,
+              ".iram0.text_end": 0,
+              ".noinit": 0,
+              ".noload": 0,
+              ".riscv.attributes": 0,
+              ".rtc.force_fast": 0,
+              ".rtc.force_slow": 0,
+              ".rtc.text": 0,
+              ".rtc_noinit": 0,
+              ".rtc_reserved": 0
             },
-            "selected_frame_records_before": {
-              "NetworkOwnerLoop<Root>::dispatch(bool)": [
-                {
-                  "bytes": 208,
-                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:181:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
-                  "kind": "static"
-                }
-              ],
-              "NetworkOwnerLoop<Root>::dispatch_notifications(": [
-                {
-                  "bytes": 176,
-                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:106:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
-                  "kind": "static"
-                }
-              ],
-              "NetworkOwnerLoop<Root>::dispatch_notifications_into(": [],
-              "SdkNetworkOwnerLoop<Root>::advance()": [
-                {
-                  "bytes": 64,
-                  "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:57:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
-                  "kind": "static"
-                }
-              ],
-              "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
-              "SelectedRuntimeRoot::providers_unavailable()": [
-                {
-                  "bytes": 112,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:77:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
-                  "kind": "static"
-                }
-              ],
-              "report_boot_heap()": [
-                {
-                  "bytes": 128,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
-                  "kind": "static"
-                }
-              ],
-              "report_boot_reset()": [
-                {
-                  "bytes": 16,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:19:24:void {anonymous}::report_boot_reset()",
-                  "kind": "static"
-                }
-              ],
-              "report_boot_stack()": [
-                {
-                  "bytes": 16,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:27:24:void {anonymous}::report_boot_stack()",
-                  "kind": "static"
-                }
-              ],
-              "report_heap_sample(": [
-                {
-                  "bytes": 0,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:44:24:void {anonymous}::report_heap_sample(const char*, const thm::ResourceSample&, unsigned int, unsigned int)",
-                  "kind": "static"
-                }
-              ],
-              "void app_main()": [
-                {
-                  "bytes": 432,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
-                  "kind": "static"
-                }
-              ]
-            },
-            "selected_frame_records_after": {
-              "NetworkOwnerLoop<Root>::dispatch(bool)": [
-                {
-                  "bytes": 208,
-                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:181:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
-                  "kind": "static"
-                }
-              ],
-              "NetworkOwnerLoop<Root>::dispatch_notifications(": [
-                {
-                  "bytes": 176,
-                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:106:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
-                  "kind": "static"
-                }
-              ],
-              "NetworkOwnerLoop<Root>::dispatch_notifications_into(": [],
-              "SdkNetworkOwnerLoop<Root>::advance()": [
-                {
-                  "bytes": 64,
-                  "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:62:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
-                  "kind": "static"
-                }
-              ],
-              "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
-              "SelectedRuntimeRoot::providers_unavailable()": [
-                {
-                  "bytes": 112,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:77:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
-                  "kind": "static"
-                }
-              ],
-              "report_boot_heap()": [
-                {
-                  "bytes": 128,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
-                  "kind": "static"
-                }
-              ],
-              "report_boot_reset()": [
-                {
-                  "bytes": 16,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:19:24:void {anonymous}::report_boot_reset()",
-                  "kind": "static"
-                }
-              ],
-              "report_boot_stack()": [
-                {
-                  "bytes": 16,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:27:24:void {anonymous}::report_boot_stack()",
-                  "kind": "static"
-                }
-              ],
-              "report_heap_sample(": [
-                {
-                  "bytes": 0,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:44:24:void {anonymous}::report_heap_sample(const char*, const thm::ResourceSample&, unsigned int, unsigned int)",
-                  "kind": "static"
-                }
-              ],
-              "void app_main()": [
-                {
-                  "bytes": 432,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
-                  "kind": "static"
-                }
-              ]
-            },
-            "matched_frame_sizes": {
-              "NetworkOwnerLoop<Root>::dispatch(bool)": {
-                "before": [
-                  208
-                ],
-                "after": [
-                  208
-                ]
-              },
-              "NetworkOwnerLoop<Root>::dispatch_notifications(": {
-                "before": [
-                  176
-                ],
-                "after": [
-                  176
-                ]
-              },
-              "NetworkOwnerLoop<Root>::dispatch_notifications_into(": {
-                "before": [],
-                "after": []
-              },
-              "SdkNetworkOwnerLoop<Root>::advance()": {
-                "before": [
-                  64
-                ],
-                "after": [
-                  64
-                ]
-              },
-              "SelectedRuntimeRoot::SelectedRuntimeRoot()": {
-                "before": [],
-                "after": []
-              },
-              "SelectedRuntimeRoot::providers_unavailable()": {
-                "before": [
-                  112
-                ],
-                "after": [
-                  112
-                ]
-              },
-              "report_boot_heap()": {
-                "before": [
-                  128
-                ],
-                "after": [
-                  128
-                ]
-              },
-              "report_boot_reset()": {
-                "before": [
-                  16
-                ],
-                "after": [
-                  16
-                ]
-              },
-              "report_boot_stack()": {
-                "before": [
-                  16
-                ],
-                "after": [
-                  16
-                ]
-              },
-              "report_heap_sample(": {
-                "before": [
-                  0
-                ],
-                "after": [
-                  0
-                ]
-              },
-              "void app_main()": {
-                "before": [
-                  432
-                ],
-                "after": [
-                  432
-                ]
-              }
-            },
-            "retained_bridge_sections_before": {
-              ".dram0.bss": 22472,
-              ".dram0.data": 7900,
-              ".flash.rodata": 130000,
-              ".flash.text": 507822,
-              ".iram0.text": 35362
-            },
-            "retained_bridge_sections_after": {
-              ".dram0.bss": 22472,
-              ".dram0.data": 7900,
-              ".flash.rodata": 130000,
-              ".flash.text": 508336,
-              ".iram0.text": 35362
-            },
-            "retained_bridge_section_delta_bytes": {
-              ".dram0.bss": 0,
-              ".dram0.data": 0,
-              ".flash.rodata": 0,
-              ".flash.text": 514,
-              ".iram0.text": 0
-            },
-            "retained_bridge_max_frame_before": 384,
-            "retained_bridge_max_frame_after": 384,
-            "missing_records_inferred_zero": false,
             "runtime_executed": false,
-            "call_chain_bound": false,
             "optimization_acceptance": false,
-            "decision": "Scoped owner-local software integration, retirement and supersession; exact matched C3 static comparison only. No runtime performance, physical, independent, legal or product acceptance.",
-            "selected_debug_section_delta_bytes": {
-              ".debug_info": 32,
-              ".debug_str": 98
-            }
+            "scope": "Matched selected C3 static observations only; no target execution or device metric."
           },
           "shared_status_projection": {
             "cases": "3/3",
-            "json_payloads": {
-              "observed": {
-                "body_bytes": 389,
-                "body_sha256": "7bf7877afdd9bd29410fabd1e467430754437b2a8d686695c2cc65541ab67a7c",
-                "body": {
-                  "schema": 1,
-                  "scope": "selected_local_fixture",
-                  "logical_stop": "asserted_mock",
-                  "board": "unqualified",
-                  "sensor": "unavailable",
-                  "temperature": null,
-                  "heater": "unobserved",
-                  "fan": "unobserved",
-                  "wifi": "unconfigured",
-                  "display": "disabled",
-                  "api": "unavailable",
-                  "printer": "unconfigured",
-                  "transport": "unavailable",
-                  "physical_acceptance": "not_verified",
-                  "thermal": "mock_denial_observed",
-                  "preview": "static_only"
-                }
-              },
-              "unavailable": {
-                "body_bytes": 380,
-                "body_sha256": "0a2da5c2fbc09ead5c3a91fde57340a49be16bf99b9bbb6e5f8201b3ecb51453",
-                "body": {
-                  "schema": 1,
-                  "scope": "selected_local_fixture",
-                  "logical_stop": "asserted_mock",
-                  "board": "unqualified",
-                  "sensor": "unavailable",
-                  "temperature": null,
-                  "heater": "unobserved",
-                  "fan": "unobserved",
-                  "wifi": "unconfigured",
-                  "display": "disabled",
-                  "api": "unavailable",
-                  "printer": "unconfigured",
-                  "transport": "unavailable",
-                  "physical_acceptance": "not_verified",
-                  "thermal": "unavailable",
-                  "preview": "unavailable"
-                }
-              },
-              "stale": {
-                "body_bytes": 374,
-                "body_sha256": "8efdb88bd9119510d1c166f32113a9296418c4edee26490bfde12a8e455087f2",
-                "body": {
-                  "schema": 1,
-                  "scope": "selected_local_fixture",
-                  "logical_stop": "asserted_mock",
-                  "board": "unqualified",
-                  "sensor": "unavailable",
-                  "temperature": null,
-                  "heater": "unobserved",
-                  "fan": "unobserved",
-                  "wifi": "unconfigured",
-                  "display": "disabled",
-                  "api": "unavailable",
-                  "printer": "unconfigured",
-                  "transport": "unavailable",
-                  "physical_acceptance": "not_verified",
-                  "thermal": "stale",
-                  "preview": "unavailable"
-                }
-              }
-            },
-            "actual_local_reports_checked": true,
-            "scope": "SDK_LINUX_SERIALIZED_LOCAL_FIXTURE_NO_STATUS_NETWORK_ROUTE",
-            "no_store": true,
-            "get_head_and_rejected_methods_verified": true,
-            "retired_refused": true,
-            "owner_gate_verified": true,
-            "request_envelope_verified": true,
-            "retained_entry_executed_sdk_linux": true,
-            "owner_retirement_and_supersession_verified": true,
-            "owner_retirement_witness": "THERMION_SDK_ASYNC_STATUS_OWNER_WITNESS active_refused=1 cleanup_refused=1 exact_binding=1 released_stale=1 superseded=1 loss_refused=1"
+            "markers": [
+              "THERMION_SDK_ASYNC_STATUS_OWNER_WITNESS active_refused=1 cleanup_refused=1 exact_binding=1 released_stale=1 superseded=1 loss_refused=1",
+              "THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1",
+              "THERMION_SDK_SELECTED_STATUS_RETAINED_ENTRY PASS",
+              "THERMION_SDK_SELECTED_STATUS_REQUEST_ENVELOPE PASS",
+              "THERMION_SDK_SELECTED_STATUS_OWNER_GATE PASS",
+              "THERMION_SDK_SELECTED_STATUS_PROJECTION PASS",
+              "THERMION_SDK_SELECTED_STATUS_PROJECTION 3/3"
+            ]
           },
           "browser_status": {
             "cases": "23/23",
-            "case_markers": [
-              "observed observed PASS",
-              "unavailable unavailable PASS",
-              "stale stale PASS",
-              "missing_field missing PASS",
-              "missing_response missing PASS",
-              "empty_response missing PASS",
-              "denied missing PASS",
-              "invalid_json invalid PASS",
-              "temperature_zero invalid PASS",
-              "foreign_schema invalid PASS",
-              "contradictory_preview invalid PASS",
-              "unknown_field invalid PASS",
-              "duplicate_key invalid PASS",
-              "injected_markup invalid PASS",
-              "wrong_content_type invalid PASS",
-              "missing_no_store invalid PASS",
-              "oversized_length invalid PASS",
-              "oversized_stream invalid PASS",
-              "invalid_utf8 invalid PASS",
-              "mobile stale PASS",
-              "superseded_response stale PASS",
-              "timeout missing PASS",
-              "method_boundary readonly PASS"
-            ],
             "evidence": {
               "scope": "ACTUAL_CHROMIUM_LOOPBACK_SDK_EXACT_CAPTURE_READ_ONLY",
               "browser": "Chrome/158.0.8127.88",
@@ -86619,8 +86524,8 @@
               "external_transport_admitted": false,
               "runtime_device_executed": false
             },
-            "exact_sdk_job": 164187347908,
-            "exact_source_commit": "a0e51f198967fd5320c9dd18569bd31fab1d952b"
+            "exact_sdk_job": 164199925561,
+            "exact_source_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341"
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -104707,11 +104612,25 @@
         "next_single_revision": 693
       },
       "owner_resume_rev693_to_rev696": {
+        "status": "IN_PROGRESS",
         "input_revision": 692,
         "verification_target": 696,
-        "completed": [],
+        "completed": [
+          693
+        ],
         "count_failed_or_docs_only": false,
-        "status": "IN_PROGRESS"
+        "next_single_revision": 694
+      },
+      "selected_status_notification_identity": {
+        "revision": 693,
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SELECTED-STATUS-NOTIFICATION-IDENTITY-REV693-VERIFIED.json",
+        "tested_commit": "00afc9a6642e902dec54c7c3977ef6a2245bf341",
+        "scope": "Bind local selected status reads to an explicit one-use owner task/root identity and actual notification; reject replay, naked or coalesced status bits, supersession, STOP, loss and invalid notifications.",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "selected_listener_registered": false,
+        "external_transport_admitted": false
       }
     },
     "historical_integration_through_rev360": {
