@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev697 / WF-10/WF-15 / INT-344-B: verify Carry the trusted boot input session into the selected steady-state SDK owner; stage one bounded identity using the existing status notification and synchronously publish its local projection once. Qualify replay, contention, STOP/stale, gap/loss, invalid or missing notification, unbound grant and sink/loss-post failure. Retain C3 symbol and compiler frame evidence, no external producer, listener, transport or physical admission. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; stop at verified Rev697.",
+    "priority": "Owner checkpoint Rev697 reached; pause development. Next single concrete Rev698 / WF-10/WF-12/WF-15 / INT-344-B: complete the trusted mixed steady-state ingress by binding sequenced presentation and explicit STOP/loss to the same persistent owner session and existing notification slot; verify coalescence, stale/unavailable projection, cancellation and terminal retirement on the real SDK path, with no external producer/listener/transport or physical admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev697 / WF-10/WF-15 / INT-344-B: verify Carry the trusted boot input session into the selected steady-state SDK owner; stage one bounded identity using the existing status notification and synchronously publish its local projection once. Qualify replay, contention, STOP/stale, gap/loss, invalid or missing notification, unbound grant and sink/loss-post failure. Retain C3 symbol and compiler frame evidence, no external producer, listener, transport or physical admission. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; stop at verified Rev697.",
+    "next": "Owner checkpoint Rev697 reached; pause development. Next single concrete Rev698 / WF-10/WF-12/WF-15 / INT-344-B: complete the trusted mixed steady-state ingress by binding sequenced presentation and explicit STOP/loss to the same persistent owner session and existing notification slot; verify coalescence, stale/unavailable projection, cancellation and terminal retirement on the real SDK path, with no external producer/listener/transport or physical admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 697,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-STEADY-WAKE-REV697.json",
-      "latest_verified_revision": 696,
-      "latest_verified_commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STARTUP-STATUS-REV696-VERIFIED.json",
+      "latest_verified_revision": 697,
+      "latest_verified_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STEADY-WAKE-REV697-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev697 / WF-10/WF-15 / INT-344-B: verify Carry the trusted boot input session into the selected steady-state SDK owner; stage one bounded identity using the existing status notification and synchronously publish its local projection once. Qualify replay, contention, STOP/stale, gap/loss, invalid or missing notification, unbound grant and sink/loss-post failure. Retain C3 symbol and compiler frame evidence, no external producer, listener, transport or physical admission. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; stop at verified Rev697.",
+      "next_executable_action": "Owner checkpoint Rev697 reached; pause development. Next single concrete Rev698 / WF-10/WF-12/WF-15 / INT-344-B: complete the trusted mixed steady-state ingress by binding sequenced presentation and explicit STOP/loss to the same persistent owner session and existing notification slot; verify coalescence, stale/unavailable projection, cancellation and terminal retirement on the real SDK path, with no external producer/listener/transport or physical admission.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5424,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 696,
-        "sdk_linux_evidence_commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459",
+        "sdk_linux_evidence_revision": 697,
+        "sdk_linux_evidence_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STARTUP-STATUS-REV696-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-STEADY-WAKE-REV697-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85488,20 +85488,20 @@
       "candidate_input_commit": "5580bf31f6b30e2ceb7ae6d617673d465753fe2f",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 696,
-        "receipt": "spec/review/CANDIDATE-SELECTED-STARTUP-STATUS-REV696-VERIFIED.json",
+        "revision": 697,
+        "receipt": "spec/review/CANDIDATE-SELECTED-STEADY-WAKE-REV697-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 696,
-          "commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459",
-          "receipt": "spec/review/CANDIDATE-SELECTED-STARTUP-STATUS-REV696-VERIFIED.json",
+          "revision": 697,
+          "commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645",
+          "receipt": "spec/review/CANDIDATE-SELECTED-STEADY-WAKE-REV697-VERIFIED.json",
           "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
-          "image_bytes": 668640,
-          "image_sha256": "8f266d27341952715146041aa3c94c27e84b8113b47be91ca3da79464a533f13",
-          "elf_bytes": 13966328,
-          "elf_sha256": "4ed3b65580ea220b7e0ce1623069e27749487010b61d44f57897f6b1158204c0",
+          "image_bytes": 691824,
+          "image_sha256": "850fc31215058f0468f3cb0296937e9db32837cd1a1983a10727af8281f5b234",
+          "elf_bytes": 13980536,
+          "elf_sha256": "bf6e4bca392e457b2d7006f83c9780a6d65ce8e47f9c3c0f987dd85188b8a11b",
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85517,7 +85517,7 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 668640,
+            "image_bytes": 691824,
             "ota_admitted": false,
             "partition_count": 3,
             "partition_records": [
@@ -85546,7 +85546,7 @@
                 "subtype": 0
               }
             ],
-            "remaining_app_bytes": 379936,
+            "remaining_app_bytes": 356752,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
@@ -85572,9 +85572,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 223542,
+            "bytes": 224088,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "fe4207dfb24d4b3304e72c3598f95ee222f1e9f4a8b8dd8688294cac07789151"
+            "sha256": "0ec0fac50702e1431837590952b5fc692f326f2e1285c25bcada338d1fb8ae57"
           },
           "image_identity": {
             "app_segment_layout": {
@@ -85587,81 +85587,81 @@
               "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
               "segments": [
                 {
-                  "bytes": 130956,
+                  "bytes": 131052,
                   "header_offset": 24,
                   "index": 0,
                   "load_address": 1007157280,
                   "payload_offset": 32,
-                  "payload_sha256": "44ed9b7e4c138e504c4481c8f20dc4c4906c7a4cd73a08f10dbd266cfe25a3a2",
+                  "payload_sha256": "b63dbb5f083ee835ccd9989c7b767450f3e72d6a091844e56cf048c5445eda72",
                   "region": "DROM"
                 },
                 {
-                  "bytes": 100,
-                  "header_offset": 130988,
+                  "bytes": 7900,
+                  "header_offset": 131084,
                   "index": 1,
                   "load_address": 1070107648,
-                  "payload_offset": 130996,
-                  "payload_sha256": "a2b593f398eafd71229337abd202faa5b34bafac0e453e73618b2d03da973cd0",
-                  "region": "DRAM"
-                },
-                {
-                  "bytes": 494264,
-                  "header_offset": 131096,
-                  "index": 2,
-                  "load_address": 1107296288,
-                  "payload_offset": 131104,
-                  "payload_sha256": "f351381678ae4e1670c201884d8f1e4b0ae036616913e2796e021eb0641a2fc0",
-                  "region": "IROM"
-                },
-                {
-                  "bytes": 7800,
-                  "header_offset": 625368,
-                  "index": 3,
-                  "load_address": 1070107748,
-                  "payload_offset": 625376,
-                  "payload_sha256": "14c33f5fad11cb4d449b1ed6e9e28b794ac63d0d2d40da859ca1f8d8344ed841",
+                  "payload_offset": 131092,
+                  "payload_sha256": "f5ed909c0878775ba12af958b59d36d276f2ea5e3000487c4d2e9202682e13a6",
                   "region": "DRAM"
                 },
                 {
                   "bytes": 35364,
-                  "header_offset": 633176,
-                  "index": 4,
+                  "header_offset": 138992,
+                  "index": 2,
                   "load_address": 1077411840,
-                  "payload_offset": 633184,
-                  "payload_sha256": "031f578ca4ffb382cacd98aa00010cfb36b73cf001a6e2fa763bfb40e7ede406",
+                  "payload_offset": 139000,
+                  "payload_sha256": "0ea84f77ba5282a46e3abaac7723c04bdccf2291935565f12ad0f37c23a71236",
                   "region": "IRAM"
                 },
                 {
                   "bytes": 36,
-                  "header_offset": 668548,
-                  "index": 5,
+                  "header_offset": 174364,
+                  "index": 3,
                   "load_address": 1342177280,
-                  "payload_offset": 668556,
+                  "payload_offset": 174372,
                   "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                   "region": "RTC"
+                },
+                {
+                  "bytes": 22216,
+                  "header_offset": 174408,
+                  "index": 4,
+                  "load_address": 0,
+                  "payload_offset": 174416,
+                  "payload_sha256": "ad1325654004211fac9a06d7a1b5d95df6e5c690be3db7fab596420ac09f9cc6",
+                  "region": "PADDING"
+                },
+                {
+                  "bytes": 495148,
+                  "header_offset": 196632,
+                  "index": 5,
+                  "load_address": 1107296288,
+                  "payload_offset": 196640,
+                  "payload_sha256": "854cdfbefa91f697ac880fa26ec8f51d07de1a67db1a4901b5ee17ad645d51cb",
+                  "region": "IROM"
                 }
               ],
               "virtual_overlap_checked": true,
               "write_authorized": false
             },
             "authenticated": false,
-            "checksum": 119,
+            "checksum": 172,
             "checksum_matches": true,
             "chip_id": 5,
             "device_compatibility_verified": false,
             "elf_identity_matches": true,
-            "embedded_elf_sha256": "4ed3b65580ea220b7e0ce1623069e27749487010b61d44f57897f6b1158204c0",
+            "embedded_elf_sha256": "bf6e4bca392e457b2d7006f83c9780a6d65ce8e47f9c3c0f987dd85188b8a11b",
             "entrypoint": 1077413424,
             "esptool_version": "5.6.0",
-            "image_sha256": "8f266d27341952715146041aa3c94c27e84b8113b47be91ca3da79464a533f13",
+            "image_sha256": "850fc31215058f0468f3cb0296937e9db32837cd1a1983a10727af8281f5b234",
             "product_acceptance": false,
             "project_name": "thm_selected_runtime",
             "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
             "segment_count": 6,
             "trailing_bytes": 0,
-            "validated_prefix_bytes": 668608,
+            "validated_prefix_bytes": 691792,
             "validation_digest_matches": true,
-            "validation_sha256": "1225faeee52e26e982a424b4937a0f60d3000d372746ad51dc7f9b129062c4ce",
+            "validation_sha256": "319dd1c207287b15ed77a03450ea2e5ebb2abaa2c043a478e25677f06e88c44f",
             "write_authorized": false
           },
           "app_segment_layout": {
@@ -85674,68 +85674,68 @@
             "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
             "segments": [
               {
-                "bytes": 130956,
+                "bytes": 131052,
                 "header_offset": 24,
                 "index": 0,
                 "load_address": 1007157280,
                 "payload_offset": 32,
-                "payload_sha256": "44ed9b7e4c138e504c4481c8f20dc4c4906c7a4cd73a08f10dbd266cfe25a3a2",
+                "payload_sha256": "b63dbb5f083ee835ccd9989c7b767450f3e72d6a091844e56cf048c5445eda72",
                 "region": "DROM"
               },
               {
-                "bytes": 100,
-                "header_offset": 130988,
+                "bytes": 7900,
+                "header_offset": 131084,
                 "index": 1,
                 "load_address": 1070107648,
-                "payload_offset": 130996,
-                "payload_sha256": "a2b593f398eafd71229337abd202faa5b34bafac0e453e73618b2d03da973cd0",
-                "region": "DRAM"
-              },
-              {
-                "bytes": 494264,
-                "header_offset": 131096,
-                "index": 2,
-                "load_address": 1107296288,
-                "payload_offset": 131104,
-                "payload_sha256": "f351381678ae4e1670c201884d8f1e4b0ae036616913e2796e021eb0641a2fc0",
-                "region": "IROM"
-              },
-              {
-                "bytes": 7800,
-                "header_offset": 625368,
-                "index": 3,
-                "load_address": 1070107748,
-                "payload_offset": 625376,
-                "payload_sha256": "14c33f5fad11cb4d449b1ed6e9e28b794ac63d0d2d40da859ca1f8d8344ed841",
+                "payload_offset": 131092,
+                "payload_sha256": "f5ed909c0878775ba12af958b59d36d276f2ea5e3000487c4d2e9202682e13a6",
                 "region": "DRAM"
               },
               {
                 "bytes": 35364,
-                "header_offset": 633176,
-                "index": 4,
+                "header_offset": 138992,
+                "index": 2,
                 "load_address": 1077411840,
-                "payload_offset": 633184,
-                "payload_sha256": "031f578ca4ffb382cacd98aa00010cfb36b73cf001a6e2fa763bfb40e7ede406",
+                "payload_offset": 139000,
+                "payload_sha256": "0ea84f77ba5282a46e3abaac7723c04bdccf2291935565f12ad0f37c23a71236",
                 "region": "IRAM"
               },
               {
                 "bytes": 36,
-                "header_offset": 668548,
-                "index": 5,
+                "header_offset": 174364,
+                "index": 3,
                 "load_address": 1342177280,
-                "payload_offset": 668556,
+                "payload_offset": 174372,
                 "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "region": "RTC"
+              },
+              {
+                "bytes": 22216,
+                "header_offset": 174408,
+                "index": 4,
+                "load_address": 0,
+                "payload_offset": 174416,
+                "payload_sha256": "ad1325654004211fac9a06d7a1b5d95df6e5c690be3db7fab596420ac09f9cc6",
+                "region": "PADDING"
+              },
+              {
+                "bytes": 495148,
+                "header_offset": 196632,
+                "index": 5,
+                "load_address": 1107296288,
+                "payload_offset": 196640,
+                "payload_sha256": "854cdfbefa91f697ac880fa26ec8f51d07de1a67db1a4901b5ee17ad645d51cb",
+                "region": "IROM"
               }
             ],
             "virtual_overlap_checked": true,
             "write_authorized": false
           },
           "elf_image_section_binding": {
-            "elf_bytes": 13966328,
+            "elf_bytes": 13980536,
             "elf_contents_in_archive": false,
-            "elf_sha256": "4ed3b65580ea220b7e0ce1623069e27749487010b61d44f57897f6b1158204c0",
-            "file_backed_bytes": 668516,
+            "elf_sha256": "bf6e4bca392e457b2d7006f83c9780a6d65ce8e47f9c3c0f987dd85188b8a11b",
+            "file_backed_bytes": 669498,
             "file_backed_sections": 8,
             "nobits_metadata_sections": 7,
             "physical_memory_verified": false,
@@ -85748,7 +85748,7 @@
                 "app_sha256": null,
                 "bytes": 15864,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 703196,
+                "elf_file_offset": 707292,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
@@ -85757,24 +85757,17 @@
                 "app_chunks": [
                   {
                     "address": 1070107648,
-                    "app_file_offset": 130996,
-                    "bytes": 100,
+                    "app_file_offset": 131092,
+                    "bytes": 7900,
                     "segment_index": 1,
-                    "sha256": "a2b593f398eafd71229337abd202faa5b34bafac0e453e73618b2d03da973cd0"
-                  },
-                  {
-                    "address": 1070107748,
-                    "app_file_offset": 625376,
-                    "bytes": 7800,
-                    "segment_index": 3,
-                    "sha256": "14c33f5fad11cb4d449b1ed6e9e28b794ac63d0d2d40da859ca1f8d8344ed841"
+                    "sha256": "f5ed909c0878775ba12af958b59d36d276f2ea5e3000487c4d2e9202682e13a6"
                   }
                 ],
-                "app_sha256": "42677754c6a6ef638199840d6888c0168c020e7babe03731ee977b71a302628c",
+                "app_sha256": "f5ed909c0878775ba12af958b59d36d276f2ea5e3000487c4d2e9202682e13a6",
                 "bytes": 7900,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 695296,
-                "normalized_elf_sha256": "42677754c6a6ef638199840d6888c0168c020e7babe03731ee977b71a302628c",
+                "elf_file_offset": 699392,
+                "normalized_elf_sha256": "f5ed909c0878775ba12af958b59d36d276f2ea5e3000487c4d2e9202682e13a6",
                 "type": "PROGBITS"
               },
               ".dram0.dummy": {
@@ -85783,7 +85776,7 @@
                 "app_sha256": null,
                 "bytes": 35840,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 659456,
+                "elf_file_offset": 663552,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
@@ -85793,7 +85786,7 @@
                 "app_sha256": null,
                 "bytes": 8,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 703196,
+                "elf_file_offset": 707292,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
@@ -85805,10 +85798,10 @@
                     "app_file_offset": 32,
                     "bytes": 256,
                     "segment_index": 0,
-                    "sha256": "0a3a25b240b2a60cccd4d751bae767d23e43322d1654f4cbe39cf28fdbcd8630"
+                    "sha256": "1642ecfbdc59c49b0cef93c6efd1d64fe0d2614ea413ceecefec188b5cdbf7c8"
                   }
                 ],
-                "app_sha256": "0a3a25b240b2a60cccd4d751bae767d23e43322d1654f4cbe39cf28fdbcd8630",
+                "app_sha256": "1642ecfbdc59c49b0cef93c6efd1d64fe0d2614ea413ceecefec188b5cdbf7c8",
                 "bytes": 256,
                 "disposition": "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED",
                 "elf_file_offset": 528416,
@@ -85816,21 +85809,21 @@
                 "type": "PROGBITS"
               },
               ".flash.init_array": {
-                "address": 1007287960,
+                "address": 1007288056,
                 "app_chunks": [
                   {
-                    "address": 1007287960,
-                    "app_file_offset": 130712,
+                    "address": 1007288056,
+                    "app_file_offset": 130808,
                     "bytes": 260,
                     "segment_index": 0,
-                    "sha256": "8b794732f0c20307298ef4d17a351b0e4c1ad7411b55f261e77ccff56f8ef0e4"
+                    "sha256": "8aa99b8c37c2d1690fb2bf86a0590e27416a847be24c9fc434ad026f8c9d1b50"
                   }
                 ],
-                "app_sha256": "8b794732f0c20307298ef4d17a351b0e4c1ad7411b55f261e77ccff56f8ef0e4",
+                "app_sha256": "8aa99b8c37c2d1690fb2bf86a0590e27416a847be24c9fc434ad026f8c9d1b50",
                 "bytes": 260,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 659096,
-                "normalized_elf_sha256": "8b794732f0c20307298ef4d17a351b0e4c1ad7411b55f261e77ccff56f8ef0e4",
+                "elf_file_offset": 659192,
+                "normalized_elf_sha256": "8aa99b8c37c2d1690fb2bf86a0590e27416a847be24c9fc434ad026f8c9d1b50",
                 "type": "INIT_ARRAY"
               },
               ".flash.rodata": {
@@ -85839,34 +85832,34 @@
                   {
                     "address": 1007157536,
                     "app_file_offset": 288,
-                    "bytes": 130424,
+                    "bytes": 130520,
                     "segment_index": 0,
-                    "sha256": "7493917a49d51fcfc301512ad9a582544f78cf3241f1f4e92d99ca4886af81e6"
+                    "sha256": "bf01e1266733d1101adf0f470a6ee4a44c22c971ca60089b402b6e67eda7b0e1"
                   }
                 ],
-                "app_sha256": "7493917a49d51fcfc301512ad9a582544f78cf3241f1f4e92d99ca4886af81e6",
-                "bytes": 130424,
+                "app_sha256": "bf01e1266733d1101adf0f470a6ee4a44c22c971ca60089b402b6e67eda7b0e1",
+                "bytes": 130520,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 528672,
-                "normalized_elf_sha256": "7493917a49d51fcfc301512ad9a582544f78cf3241f1f4e92d99ca4886af81e6",
+                "normalized_elf_sha256": "bf01e1266733d1101adf0f470a6ee4a44c22c971ca60089b402b6e67eda7b0e1",
                 "type": "PROGBITS"
               },
               ".flash.tbss": {
-                "address": 1007288236,
+                "address": 1007288332,
                 "app_chunks": [],
                 "app_sha256": null,
                 "bytes": 36,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 659372,
+                "elf_file_offset": 659468,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
               ".flash.tdata": {
-                "address": 1007288220,
+                "address": 1007288316,
                 "app_chunks": [
                   {
-                    "address": 1007288220,
-                    "app_file_offset": 130972,
+                    "address": 1007288316,
+                    "app_file_offset": 131068,
                     "bytes": 16,
                     "segment_index": 0,
                     "sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07"
@@ -85875,7 +85868,7 @@
                 "app_sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07",
                 "bytes": 16,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 659356,
+                "elf_file_offset": 659452,
                 "normalized_elf_sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07",
                 "type": "PROGBITS"
               },
@@ -85884,17 +85877,17 @@
                 "app_chunks": [
                   {
                     "address": 1107296288,
-                    "app_file_offset": 131104,
-                    "bytes": 494262,
-                    "segment_index": 2,
-                    "sha256": "4aa4e5386559f40e32c3b8df4247be35d20192a85e1b16096b91697bf8f8dc85"
+                    "app_file_offset": 196640,
+                    "bytes": 495148,
+                    "segment_index": 5,
+                    "sha256": "854cdfbefa91f697ac880fa26ec8f51d07de1a67db1a4901b5ee17ad645d51cb"
                   }
                 ],
-                "app_sha256": "4aa4e5386559f40e32c3b8df4247be35d20192a85e1b16096b91697bf8f8dc85",
-                "bytes": 494262,
+                "app_sha256": "854cdfbefa91f697ac880fa26ec8f51d07de1a67db1a4901b5ee17ad645d51cb",
+                "bytes": 495148,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 741408,
-                "normalized_elf_sha256": "4aa4e5386559f40e32c3b8df4247be35d20192a85e1b16096b91697bf8f8dc85",
+                "elf_file_offset": 745504,
+                "normalized_elf_sha256": "854cdfbefa91f697ac880fa26ec8f51d07de1a67db1a4901b5ee17ad645d51cb",
                 "type": "PROGBITS"
               },
               ".flash_rodata_dummy": {
@@ -85912,17 +85905,17 @@
                 "app_chunks": [
                   {
                     "address": 1077411840,
-                    "app_file_offset": 633184,
+                    "app_file_offset": 139000,
                     "bytes": 35362,
-                    "segment_index": 4,
-                    "sha256": "7b71575e36f685ab4511f32d3aa6553f4212728098c60412a44271123eb6d931"
+                    "segment_index": 2,
+                    "sha256": "e37f4bc0719d1e796f0fcccc09fdfe557d4ddd8ebb19659b8d2855f0d6280324"
                   }
                 ],
-                "app_sha256": "7b71575e36f685ab4511f32d3aa6553f4212728098c60412a44271123eb6d931",
+                "app_sha256": "e37f4bc0719d1e796f0fcccc09fdfe557d4ddd8ebb19659b8d2855f0d6280324",
                 "bytes": 35362,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 704512,
-                "normalized_elf_sha256": "7b71575e36f685ab4511f32d3aa6553f4212728098c60412a44271123eb6d931",
+                "elf_file_offset": 708608,
+                "normalized_elf_sha256": "e37f4bc0719d1e796f0fcccc09fdfe557d4ddd8ebb19659b8d2855f0d6280324",
                 "type": "PROGBITS"
               },
               ".iram0.text_end": {
@@ -85931,7 +85924,7 @@
                 "app_sha256": null,
                 "bytes": 478,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 739874,
+                "elf_file_offset": 743970,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
@@ -85940,16 +85933,16 @@
                 "app_chunks": [
                   {
                     "address": 1342177280,
-                    "app_file_offset": 668556,
+                    "app_file_offset": 174372,
                     "bytes": 36,
-                    "segment_index": 5,
+                    "segment_index": 3,
                     "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
                   }
                 ],
                 "app_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "bytes": 36,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 1236992,
+                "elf_file_offset": 1241088,
                 "normalized_elf_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "type": "PROGBITS"
               },
@@ -85959,7 +85952,7 @@
                 "app_sha256": null,
                 "bytes": 24,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 1241064,
+                "elf_file_offset": 1245160,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               }
@@ -85968,27 +85961,27 @@
           },
           "section_bytes": {
             ".comment": 47,
-            ".debug_abbrev": 503026,
-            ".debug_aranges": 57392,
-            ".debug_frame": 197964,
-            ".debug_info": 5620150,
-            ".debug_line": 2405647,
+            ".debug_abbrev": 503129,
+            ".debug_aranges": 57448,
+            ".debug_frame": 198260,
+            ".debug_info": 5623232,
+            ".debug_line": 2407776,
             ".debug_line_str": 8210,
-            ".debug_loc": 2021573,
+            ".debug_loc": 2023318,
             ".debug_loclists": 133143,
-            ".debug_ranges": 206904,
+            ".debug_ranges": 206952,
             ".debug_rnglists": 14703,
-            ".debug_str": 1247189,
+            ".debug_str": 1248738,
             ".dram0.bss": 15864,
             ".dram0.data": 7900,
             ".dram0.dummy": 35840,
             ".dram0.heap_start": 8,
             ".flash.appdesc": 256,
             ".flash.init_array": 260,
-            ".flash.rodata": 130424,
+            ".flash.rodata": 130520,
             ".flash.tbss": 36,
             ".flash.tdata": 16,
-            ".flash.text": 494262,
+            ".flash.text": 495148,
             ".flash_rodata_dummy": 524288,
             ".iram0.bss": 0,
             ".iram0.data": 0,
@@ -86007,21 +86000,21 @@
           "entry_stack": {
             "dynamic_bounded": 0,
             "dynamic_unbounded": 0,
-            "functions": 34,
+            "functions": 41,
             "largest_frames": [
               {
-                "bytes": 496,
-                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
-                "kind": "static"
-              },
-              {
-                "bytes": 384,
+                "bytes": 368,
                 "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:309:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                 "kind": "static"
               },
               {
+                "bytes": 368,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:471:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(Present&&, thm::qualification::SelectedStatusSink) [with Present = app_main()::<lambda(const char*)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                "kind": "static"
+              },
+              {
                 "bytes": 336,
-                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:346:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = app_main()::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, app_main()::<lambda(uint32_t)>, app_main()::<lambda(const char*)>&>(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, app_main()::<lambda(uint32_t)>&&, app_main()::<lambda(const char*)>&, SelectedStatusSink)::<lambda()>; Present = app_main()::<lambda(const char*)>&]",
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:346:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = app_main()::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, app_main()::<lambda(uint32_t)>&, app_main()::<lambda(const char*)>&>(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, app_main()::<lambda(uint32_t)>&, app_main()::<lambda(const char*)>&, SelectedStatusSink)::<lambda()>; Present = app_main()::<lambda(const char*)>&]",
                 "kind": "static"
               },
               {
@@ -86051,7 +86044,27 @@
                 }
               ],
               "NetworkOwnerLoop<Root>::dispatch_notifications_into(": [],
-              "SdkNetworkOwnerLoop<Root>::advance()": [],
+              "SdkNetworkOwnerLoop<Root>::advance()": [
+                {
+                  "bytes": 64,
+                  "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:82:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+                  "kind": "static"
+                }
+              ],
+              "SelectedRuntimeOwnerSession<Owner>::advance(": [
+                {
+                  "bytes": 368,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:471:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(Present&&, thm::qualification::SelectedStatusSink) [with Present = app_main()::<lambda(const char*)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                  "kind": "static"
+                }
+              ],
+              "SelectedRuntimeOwnerSession<Owner>::request_status(": [
+                {
+                  "bytes": 16,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:453:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                  "kind": "static"
+                }
+              ],
               "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
               "SelectedRuntimeRoot::providers_unavailable()": [
                 {
@@ -86095,16 +86108,23 @@
                   "kind": "static"
                 }
               ],
+              "selected_runtime_publish_steady_status(": [
+                {
+                  "bytes": 32,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:498:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
+                  "kind": "static"
+                }
+              ],
               "selected_runtime_startup(": [
                 {
-                  "bytes": 64,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:411:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>; Present = app_main()::<lambda(const char*)>&]",
+                  "bytes": 48,
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:411:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                   "kind": "static"
                 }
               ],
               "void app_main()": [
                 {
-                  "bytes": 496,
+                  "bytes": 192,
                   "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
                   "kind": "static"
                 }
@@ -86204,12 +86224,12 @@
             "payload_witness": {
               "gzip_bytes": 1224,
               "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
-              "load_address": 1007216752,
+              "load_address": 1007216840,
               "raw_bytes": 2527,
               "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
               "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
               "segment_index": 0,
-              "segment_offset": 59472
+              "segment_offset": 59560
             },
             "raw_bytes": 2527,
             "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
@@ -86221,12 +86241,12 @@
           "quarantine_package": {
             "actual_app_integrity_recomputed": true,
             "allocated_span_union_recomputed": true,
-            "app_bytes": 668640,
+            "app_bytes": 691824,
             "app_flash_declarations_recomputed": true,
             "app_virtual_segment_layout_recomputed": true,
-            "archive_bytes": 2591318,
+            "archive_bytes": 2616396,
             "archive_created": true,
-            "archive_sha256": "3bd2b5813734c2e93c11612376555fbae63ae54f08f5007b2d1d444bb0bd1088",
+            "archive_sha256": "c37e8299856f3e7dae06b98e2ea2159880a545c3618c1c8c2f529e167200a79c",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -86237,17 +86257,17 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
-              "SHA256SUMS": "eb9fd22a3a5c1612fc9007ea1bad1c3024b298881529f92f17714095d9dfe4bf",
-              "selected-app.bin": "8f266d27341952715146041aa3c94c27e84b8113b47be91ca3da79464a533f13",
-              "selected-dependency-inventory.json": "9e3dd8df7f9deba7797985264d532d6d686f43c7d9e62efcd967a3b76caa80d6",
-              "selected-quarantine-manifest.json": "fe4207dfb24d4b3304e72c3598f95ee222f1e9f4a8b8dd8688294cac07789151"
+              "SHA256SUMS": "fed8501f363a1eea69fbb6e659e4f12fedc7f64ef56d5dbbd74a2592574864a7",
+              "selected-app.bin": "850fc31215058f0468f3cb0296937e9db32837cd1a1983a10727af8281f5b234",
+              "selected-dependency-inventory.json": "876fcc8af834a691ea984642edc9425f637108da0412c4a9fa7e2d1849239c12",
+              "selected-quarantine-manifest.json": "0ec0fac50702e1431837590952b5fc692f326f2e1285c25bcada338d1fb8ae57"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459",
+            "source_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645",
             "static_web_payload_recomputed": true
           },
           "boot_metrics_cost": {
@@ -86255,8 +86275,8 @@
             "device_metrics_measured": false,
             "disabled": {
               "app": {
-                "bytes": 667184,
-                "sha256": "c735a76a283faa40da4b268a4bcfbdda7285ad6a91572afaf89a95bae0c75859"
+                "bytes": 668144,
+                "sha256": "59e1555883878699c3179fa18b98177e39743d04f2f283ea62d9505e911f51c6"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86265,28 +86285,28 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 13953192,
-                "sha256": "1c8885512b351b681aab205eede56dacfe7928ecf97017016f6784a33073dabb"
+                "bytes": 13963304,
+                "sha256": "8bc52ece81338bb8eb1dba8f8fc6f24faf37390a813b121a8e78d575ffa96579"
               },
               "enabled": false,
               "entry_frames": {
                 "dynamic_bounded": 0,
                 "dynamic_unbounded": 0,
-                "functions": 31,
+                "functions": 38,
                 "largest_frames": [
                   {
-                    "bytes": 496,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
-                    "kind": "static"
-                  },
-                  {
-                    "bytes": 384,
+                    "bytes": 368,
                     "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:309:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                     "kind": "static"
                   },
                   {
+                    "bytes": 368,
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:471:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(Present&&, thm::qualification::SelectedStatusSink) [with Present = app_main()::<lambda(const char*)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                    "kind": "static"
+                  },
+                  {
                     "bytes": 336,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:346:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = app_main()::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, app_main()::<lambda(uint32_t)>, app_main()::<lambda(const char*)>&>(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, app_main()::<lambda(uint32_t)>&&, app_main()::<lambda(const char*)>&, SelectedStatusSink)::<lambda()>; Present = app_main()::<lambda(const char*)>&]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:346:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = app_main()::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, app_main()::<lambda(uint32_t)>&, app_main()::<lambda(const char*)>&>(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, app_main()::<lambda(uint32_t)>&, app_main()::<lambda(const char*)>&, SelectedStatusSink)::<lambda()>; Present = app_main()::<lambda(const char*)>&]",
                     "kind": "static"
                   },
                   {
@@ -86301,6 +86321,20 @@
                   }
                 ],
                 "matched_function_records": {
+                  "SelectedRuntimeOwnerSession<Owner>::advance(": [
+                    {
+                      "bytes": 368,
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:471:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(Present&&, thm::qualification::SelectedStatusSink) [with Present = app_main()::<lambda(const char*)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                      "kind": "static"
+                    }
+                  ],
+                  "SelectedRuntimeOwnerSession<Owner>::request_status(": [
+                    {
+                      "bytes": 16,
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:453:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                      "kind": "static"
+                    }
+                  ],
                   "report_boot_reset()": [
                     {
                       "bytes": 16,
@@ -86315,16 +86349,23 @@
                       "kind": "static"
                     }
                   ],
+                  "selected_runtime_publish_steady_status(": [
+                    {
+                      "bytes": 32,
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:498:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
+                      "kind": "static"
+                    }
+                  ],
                   "selected_runtime_startup(": [
                     {
-                      "bytes": 64,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:411:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>; Present = app_main()::<lambda(const char*)>&]",
+                      "bytes": 48,
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:411:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                       "kind": "static"
                     }
                   ],
                   "void app_main()": [
                     {
-                      "bytes": 496,
+                      "bytes": 192,
                       "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
                       "kind": "static"
                     }
@@ -86346,16 +86387,16 @@
               "sections": {
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
-                ".flash.rodata": 129912,
-                ".flash.text": 493320,
+                ".flash.rodata": 129992,
+                ".flash.text": 494208,
                 ".iram0.text": 35362
               },
-              "source_commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459"
+              "source_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645"
             },
             "enabled": {
               "app": {
-                "bytes": 668640,
-                "sha256": "8f266d27341952715146041aa3c94c27e84b8113b47be91ca3da79464a533f13"
+                "bytes": 691824,
+                "sha256": "850fc31215058f0468f3cb0296937e9db32837cd1a1983a10727af8281f5b234"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86364,28 +86405,28 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 13966328,
-                "sha256": "4ed3b65580ea220b7e0ce1623069e27749487010b61d44f57897f6b1158204c0"
+                "bytes": 13980536,
+                "sha256": "bf6e4bca392e457b2d7006f83c9780a6d65ce8e47f9c3c0f987dd85188b8a11b"
               },
               "enabled": true,
               "entry_frames": {
                 "dynamic_bounded": 0,
                 "dynamic_unbounded": 0,
-                "functions": 34,
+                "functions": 41,
                 "largest_frames": [
                   {
-                    "bytes": 496,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
-                    "kind": "static"
-                  },
-                  {
-                    "bytes": 384,
+                    "bytes": 368,
                     "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:309:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                     "kind": "static"
                   },
                   {
+                    "bytes": 368,
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:471:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(Present&&, thm::qualification::SelectedStatusSink) [with Present = app_main()::<lambda(const char*)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                    "kind": "static"
+                  },
+                  {
                     "bytes": 336,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:346:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = app_main()::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, app_main()::<lambda(uint32_t)>, app_main()::<lambda(const char*)>&>(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, app_main()::<lambda(uint32_t)>&&, app_main()::<lambda(const char*)>&, SelectedStatusSink)::<lambda()>; Present = app_main()::<lambda(const char*)>&]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:346:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = app_main()::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, app_main()::<lambda(uint32_t)>&, app_main()::<lambda(const char*)>&>(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, app_main()::<lambda(uint32_t)>&, app_main()::<lambda(const char*)>&, SelectedStatusSink)::<lambda()>; Present = app_main()::<lambda(const char*)>&]",
                     "kind": "static"
                   },
                   {
@@ -86400,6 +86441,20 @@
                   }
                 ],
                 "matched_function_records": {
+                  "SelectedRuntimeOwnerSession<Owner>::advance(": [
+                    {
+                      "bytes": 368,
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:471:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(Present&&, thm::qualification::SelectedStatusSink) [with Present = app_main()::<lambda(const char*)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                      "kind": "static"
+                    }
+                  ],
+                  "SelectedRuntimeOwnerSession<Owner>::request_status(": [
+                    {
+                      "bytes": 16,
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:453:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                      "kind": "static"
+                    }
+                  ],
                   "report_boot_heap()": [
                     {
                       "bytes": 128,
@@ -86435,16 +86490,23 @@
                       "kind": "static"
                     }
                   ],
+                  "selected_runtime_publish_steady_status(": [
+                    {
+                      "bytes": 32,
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:498:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
+                      "kind": "static"
+                    }
+                  ],
                   "selected_runtime_startup(": [
                     {
-                      "bytes": 64,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:411:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>; Present = app_main()::<lambda(const char*)>&]",
+                      "bytes": 48,
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:411:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                       "kind": "static"
                     }
                   ],
                   "void app_main()": [
                     {
-                      "bytes": 496,
+                      "bytes": 192,
                       "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
                       "kind": "static"
                     }
@@ -86466,18 +86528,18 @@
               "sections": {
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
-                ".flash.rodata": 130424,
-                ".flash.text": 494262,
+                ".flash.rodata": 130520,
+                ".flash.text": 495148,
                 ".iram0.text": 35362
               },
-              "source_commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459"
+              "source_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645"
             },
-            "enabled_minus_disabled_app_bytes": 1456,
+            "enabled_minus_disabled_app_bytes": 23680,
             "enabled_minus_disabled_section_bytes": {
               ".dram0.bss": 0,
               ".dram0.data": 0,
-              ".flash.rodata": 512,
-              ".flash.text": 942,
+              ".flash.rodata": 528,
+              ".flash.text": 940,
               ".iram0.text": 0
             },
             "optimization_acceptance": false,
@@ -86485,37 +86547,37 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459"
+            "source_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645"
           },
           "latest_static_comparison": {
-            "baseline_revision": 695,
-            "baseline_commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
-            "selected_app_before_bytes": 665536,
-            "selected_app_after_bytes": 668640,
-            "selected_app_delta_bytes": 3104,
+            "baseline_revision": 696,
+            "baseline_commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459",
+            "selected_app_before_bytes": 668640,
+            "selected_app_after_bytes": 691824,
+            "selected_app_delta_bytes": 23184,
             "selected_section_delta_bytes": {
               ".comment": 0,
-              ".debug_abbrev": 73,
-              ".debug_aranges": 88,
-              ".debug_frame": 480,
-              ".debug_info": 8450,
-              ".debug_line": 4554,
+              ".debug_abbrev": 103,
+              ".debug_aranges": 56,
+              ".debug_frame": 296,
+              ".debug_info": 3082,
+              ".debug_line": 2129,
               ".debug_line_str": 0,
-              ".debug_loc": 5608,
+              ".debug_loc": 1745,
               ".debug_loclists": 0,
-              ".debug_ranges": 776,
+              ".debug_ranges": 48,
               ".debug_rnglists": 0,
-              ".debug_str": 8138,
+              ".debug_str": 1549,
               ".dram0.bss": 0,
               ".dram0.data": 0,
               ".dram0.dummy": 0,
               ".dram0.heap_start": 0,
               ".flash.appdesc": 0,
               ".flash.init_array": 0,
-              ".flash.rodata": 1296,
+              ".flash.rodata": 96,
               ".flash.tbss": 0,
               ".flash.tdata": 0,
-              ".flash.text": 1800,
+              ".flash.text": 886,
               ".flash_rodata_dummy": 0,
               ".iram0.bss": 0,
               ".iram0.data": 0,
@@ -86541,6 +86603,7 @@
               "THERMION_SDK_ASYNC_STATUS_OWNER_WITNESS active_refused=1 cleanup_refused=1 exact_binding=1 released_stale=1 superseded=1 loss_refused=1",
               "THERMION_SDK_SELECTED_STARTUP_STATUS_FAILURES PASS",
               "THERMION_SDK_SELECTED_MIXED_INPUT PASS",
+              "THERMION_SDK_SELECTED_STEADY_WAKE PASS",
               "THERMION_SDK_SELECTED_STATUS_DELIVERY_WITNESS borrowed=1 exact_once=1 reentry_refused=1 stop_preserved=1 failed_sink_retired=1",
               "THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1",
               "THERMION_SDK_SELECTED_STATUS_RETAINED_ENTRY PASS",
@@ -86569,8 +86632,32 @@
               "external_transport_admitted": false,
               "runtime_device_executed": false
             },
-            "exact_sdk_job": 164232983822,
-            "exact_source_commit": "ae5e02cc1b0641a4aaa98e4d106ab7981dc78459"
+            "exact_sdk_job": 164245385453,
+            "exact_source_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645"
+          },
+          "steady_status": {
+            "exact_count": 1,
+            "projection": {
+              "schema": 1,
+              "scope": "selected_local_fixture",
+              "logical_stop": "asserted_mock",
+              "board": "unqualified",
+              "sensor": "unavailable",
+              "temperature": null,
+              "heater": "unobserved",
+              "fan": "unobserved",
+              "wifi": "unconfigured",
+              "display": "disabled",
+              "api": "unavailable",
+              "printer": "unconfigured",
+              "transport": "unavailable",
+              "physical_acceptance": "not_verified",
+              "thermal": "mock_denial_observed",
+              "preview": "static_only"
+            },
+            "priority_continuity_failure_checks": "PASS",
+            "scope": "ACTUAL_SDK_LINUX_SHARED_SELECTED_STEADY_HANDOFF_ONLY",
+            "runtime_device_executed": false
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -104727,11 +104814,35 @@
         "external_transport_admitted": false
       },
       "owner_resume_rev697": {
-        "status": "IN_PROGRESS",
+        "status": "COMPLETED_EXPLICIT_OWNER_SEQUENCE",
         "input_revision": 696,
         "verification_target": 697,
-        "completed": [],
-        "count_failed_or_docs_only": false
+        "completed": [
+          697
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 698
+      },
+      "owner_pause_after_rev697": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 696,
+        "verification_target": 697,
+        "completed": [
+          697
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 698
+      },
+      "selected_steady_status_wake": {
+        "revision": 697,
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SELECTED-STEADY-WAKE-REV697-VERIFIED.json",
+        "tested_commit": "3b7dc7e4d09b49fa5554de22835a21339bbe2645",
+        "scope": "SELECTED_STEADY_OWNER_STATUS_WAKE",
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "selected_listener_registered": false,
+        "external_transport_admitted": false
       }
     },
     "historical_integration_through_rev360": {
