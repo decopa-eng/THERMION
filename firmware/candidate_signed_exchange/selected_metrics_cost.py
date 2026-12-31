@@ -16,7 +16,7 @@ ENTRY = "/work/firmware/candidate_signed_exchange/main/selected_runtime.cpp"
 SECTIONS = (".flash.text", ".flash.rodata", ".dram0.data", ".dram0.bss", ".iram0.text")
 OPTIONAL = ("report_boot_heap()", "report_heap_sample(", "report_boot_stack()",
             "thm::sample_internal_heap_pair(")
-REQUIRED = ("app_main", "report_boot_reset()", "esp_reset_reason",
+REQUIRED = ("app_main", "selected_runtime_startup", "selected_runtime_publish_status", "report_boot_reset()", "esp_reset_reason",
             "CandidateApplication::local_stop(", "CandidateApplication::local_dashboard(",
             "CandidateApplication::poll_network_turn(", "CandidateApplication::observe_unconfigured_thermal(",
             "thm::MockSafety::evaluate(", "thm::MockOutputGate::observe(",
@@ -74,7 +74,7 @@ def capture(root, enabled):
     require(all(k in sections for k in SECTIONS),"missing static section sizes")
     commands=json.loads((build/"compile_commands.json").read_text())
     normalized, (command,args)=compile_identity(commands,enabled)
-    frames=stack_for_command(command,args,build,("void app_main()", "report_boot_reset()")+
+    frames=stack_for_command(command,args,build,("void app_main()", "selected_runtime_startup(", "selected_runtime_publish_status(", "report_boot_reset()")+
                              (("report_boot_heap()", "report_boot_stack()", "report_heap_sample(") if enabled else ()))
     require(not frames["dynamic_unbounded"],"unbounded entry compiler frames")
     row={"enabled":enabled,"source_commit":os.environ["THERMION_SOURCE_COMMIT"],

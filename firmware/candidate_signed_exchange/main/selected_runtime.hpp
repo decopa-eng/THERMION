@@ -335,7 +335,7 @@ template<class Owner,class Post,class Present>
 }
 enum class SelectedBootStatus : std::uint8_t {
     ready, stop_post_failed, stop_not_observed, display_post_failed,
-    initial_turn_invalid, presentation_invalid, presentation_sink_failed, provider_scope_invalid, thermal_denial_invalid
+    initial_turn_invalid, presentation_invalid, presentation_sink_failed, provider_scope_invalid, thermal_denial_invalid, status_delivery_failed
 };
 // The actual firmware and host/SDK qualification call the same bounded
 // startup sequence. Post must accept local STOP/display/loss bits; Next
@@ -343,14 +343,13 @@ enum class SelectedBootStatus : std::uint8_t {
 // Exactly three dispatches and one diagnostic sink call on success.
 // Sink failure retires the root; no automatic restart or retry.
 template<class Post,class Next,class Present>
-[[nodiscard]] SelectedBootStatus selected_runtime_boot(SelectedRuntimeRoot& root,
-    Post&& post,Next&& next,Present&& present) noexcept {
+[[nodiscard]] SelectedBootStatus selected_runtime_boot_stream(SelectedRuntimeRoot& root,
+    SelectedLocalInputStream& input,Post&& post,Next&& next,Present&& present) noexcept {
     using B=SelectedBootStatus;
     auto refuse=[&](B reason) noexcept {root.close();return reason;};
     // A retired or busy root must never post startup work. Logical STOP
     // remains an inhibition observation, not proof that an owner is live.
     if(!root.owner_available())return B::stop_not_observed;
-    SelectedLocalInputStream input(1);
     if(!input.stop(post))return refuse(B::stop_post_failed);
     {
         const auto event=next();
@@ -382,5 +381,50 @@ template<class Post,class Next,class Present>
     }
     return B::ready;
 }
+// The focused native/SDK fixtures may still exercise the three ordinary
+// boot dispatches in isolation. Real selected startup continues directly
+// into its local read using that same stream instance.
+template<class Post,class Next,class Present>
+[[nodiscard]] SelectedBootStatus selected_runtime_boot(SelectedRuntimeRoot& root,
+    Post&& post,Next&& next,Present&& present) noexcept {
+    SelectedLocalInputStream input(1);
+    return selected_runtime_boot_stream(root,input,post,next,present);
+}
+// Concrete local diagnostic only, with no response buffer, peer, socket,
+// registration or product API claim. The borrowed body cannot escape the
+// synchronous read. Flush failure is a failed delivery, never admission.
+[[nodiscard,gnu::noinline]] inline bool selected_runtime_publish_status(
+    void*,SelectedStatusResponse const& status) noexcept {
+    const auto body=status.body();
+    if(status.status()!=200||status.projection()!=SelectedStatus::mock_denial_observed||
+       status.content_type()!="application/json"||status.cache_control()!="no-store"||
+       body.empty()||body.size()>512||status.content_length()!=body.size()||std::ferror(stdout))
+        return false;
+    return std::printf("THERMION_SELECTED_LOCAL_STATUS %.*s\n",static_cast<int>(body.size()),body.data())>=0&&
+        std::fflush(stdout)==0&&!std::ferror(stdout);
+}
+// Exactly one boot-local presentation (sequence 1) followed by one local
+// status request (sequence 2). No subsequent producer or implicit retry.
+// The selected owner remains logically inhibited throughout all four
+// nonblocking dispatches; failure retires it before metrics or idle.
+template<class Owner,class Post,class Present>
+[[nodiscard,gnu::noinline]] SelectedBootStatus selected_runtime_startup(
+    SelectedRuntimeRoot& root,Owner& owner,Post&& post,Present&& present,
+    SelectedStatusSink sink) noexcept {
+    if(!owner.dispatch_available(root))return SelectedBootStatus::stop_not_observed;
+    SelectedLocalInputStream input(1);
+    const auto boot=selected_runtime_boot_stream(root,input,post,[&]() noexcept {
+        return owner.try_advance();
+    },present);
+    if(boot!=SelectedBootStatus::ready)return boot;
+    constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+    const auto delivery=selected_runtime_local_status(root,owner,input,1,2,true,wire,sink,post,present);
+    if(delivery!=SelectedStatusDelivery::delivered||!root.thermal_denial_observed()||
+       !root.owner_available()||!root.inhibited()){
+        root.close();return SelectedBootStatus::status_delivery_failed;
+    }
+    return SelectedBootStatus::ready;
+}
+
 }
 #endif

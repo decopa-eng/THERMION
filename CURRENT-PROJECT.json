@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Continue owner-authorized sequence: Rev696 / WF-12/WF-15 / INT-344-B: integrate the trusted mixed owner-local status stream in the real selected firmware startup; shared actual Linux SDK execution and C3 link scope, fail closed on STOP, loss or sink failure; no external transport, physical operation or release.",
+    "priority": "Rev696 / WF-12/WF-15 / INT-344-B: verify Integrate the real selected firmware startup with one contiguous owner-local presentation/status sequence and exact synchronous borrowed JSON diagnostic. Share the actual SDK Linux path, reject STOP or failed sink before idle, require normal selected C3 retained symbols and static frame evidence; no selected listener, external transport or physical admission. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; stop at verified Rev696.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 695,
+    "revision": 696,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Continue owner-authorized sequence: Rev696 / WF-12/WF-15 / INT-344-B: integrate the trusted mixed owner-local status stream in the real selected firmware startup; shared actual Linux SDK execution and C3 link scope, fail closed on STOP, loss or sink failure; no external transport, physical operation or release.",
+    "next": "Rev696 / WF-12/WF-15 / INT-344-B: verify Integrate the real selected firmware startup with one contiguous owner-local presentation/status sequence and exact synchronous borrowed JSON diagnostic. Share the actual SDK Linux path, reject STOP or failed sink before idle, require normal selected C3 retained symbols and static frame evidence; no selected listener, external transport or physical admission. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; stop at verified Rev696.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
-      "candidate_revision": 695,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-MIXED-INPUT-REV695.json",
+      "candidate_revision": 696,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-STARTUP-STATUS-REV696.json",
       "latest_verified_revision": 695,
       "latest_verified_commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-MIXED-INPUT-REV695-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Continue owner-authorized sequence: Rev696 / WF-12/WF-15 / INT-344-B: integrate the trusted mixed owner-local status stream in the real selected firmware startup; shared actual Linux SDK execution and C3 link scope, fail closed on STOP, loss or sink failure; no external transport, physical operation or release.",
+      "next_executable_action": "Rev696 / WF-12/WF-15 / INT-344-B: verify Integrate the real selected firmware startup with one contiguous owner-local presentation/status sequence and exact synchronous borrowed JSON diagnostic. Share the actual SDK Linux path, reject STOP or failed sink before idle, require normal selected C3 retained symbols and static frame evidence; no selected listener, external transport or physical admission. Exact hosted native, SDK Linux/browser and selected/retained C3 link checks; stop at verified Rev696.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5424,
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "8849453a0dfcd8afdc8001767dab8402a1581184",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85485,7 +85485,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "da41e4405f32e0c9ba046cfe79ae9108bcc37b90",
+      "candidate_input_commit": "b52087dd0804446154e2764e1fb4a7efc9de0dce",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 695,
@@ -104622,8 +104622,7 @@
           694,
           695
         ],
-        "count_failed_or_docs_only": false,
-        "next_single_revision": 696
+        "count_failed_or_docs_only": false
       },
       "selected_status_notification_identity": {
         "revision": 693,

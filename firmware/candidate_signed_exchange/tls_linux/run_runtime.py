@@ -245,6 +245,17 @@ def main():
         raise RuntimeError("selected synchronous borrowed status delivery missing")
     if "THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1" not in proc.stdout.splitlines():
         raise RuntimeError("selected exact status identity and notification priority evidence missing")
+    boot_status=[line.removeprefix("THERMION_SELECTED_LOCAL_STATUS ") for line in proc.stdout.splitlines()
+                 if line.startswith("THERMION_SELECTED_LOCAL_STATUS ")]
+    if len(boot_status)!=1:
+        raise RuntimeError("selected real startup status must be delivered exactly once")
+    boot_projection=json.loads(boot_status[0])
+    if (boot_projection.get("thermal")!="mock_denial_observed" or
+        boot_projection.get("transport")!="unavailable" or boot_projection.get("logical_stop")!="asserted_mock" or
+        boot_projection.get("physical_acceptance")!="not_verified"):
+        raise RuntimeError("selected real startup status projection invalid")
+    if "THERMION_SDK_SELECTED_STARTUP_STATUS_FAILURES PASS" not in proc.stdout.splitlines():
+        raise RuntimeError("selected real startup failure evidence missing")
     if "THERMION_SDK_SELECTED_MIXED_INPUT PASS" not in proc.stdout.splitlines():
         raise RuntimeError("selected mixed input stream evidence missing")
     if "THERMION_SDK_SELECTED_INPUT_LOSS PASS" not in proc.stdout:

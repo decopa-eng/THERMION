@@ -95,7 +95,7 @@ for c in json.loads((build/"compile_commands.json").read_text()):
     assert any(pathlib.Path(x).name=="riscv32-esp-elf-g++" for x in args[:3])
     found[rel]=digest(p)
     if rel==entry:entry_stack=stack_for_command(c,args,build,
-        ("void app_main()", "report_boot_reset()", "report_boot_heap()", "report_boot_stack()", "report_heap_sample("),
+        ("void app_main()", "selected_runtime_startup(", "selected_runtime_publish_status(", "report_boot_reset()", "report_boot_heap()", "report_boot_stack()", "report_heap_sample("),
         ("SelectedRuntimeRoot::SelectedRuntimeRoot()", "SdkNetworkOwnerLoop<Root>::advance()",
          "NetworkOwnerLoop<Root>::dispatch_notifications(", "NetworkOwnerLoop<Root>::dispatch_notifications_into(",
          "SelectedRuntimeRoot::providers_unavailable()",
@@ -169,7 +169,7 @@ web_evidence={"payload_witness":payload_witness,"scope":"STATIC_PREVIEW_ASSET_IN
               "header_sha256":{p:digest(web/"include"/p) for p in ("web_asset.hpp","web_response.hpp")},
               "network_transport_admitted":False,"runtime_executed":False}
 symbols=subprocess.check_output(["riscv32-esp-elf-nm","-C","--defined-only",str(elf)],text=True)
-for name in ("app_main","CandidateApplication::local_stop(","CandidateApplication::local_dashboard(",
+for name in ("app_main","selected_runtime_startup","selected_runtime_publish_status","CandidateApplication::local_stop(","CandidateApplication::local_dashboard(",
              "CandidateApplication::poll_network_turn(","CandidateApplication::observe_unconfigured_thermal(",
              "thm::MockSensor::snapshot(", "thm::MockSensor::control_snapshot(",
              "thm::MockSafety::evaluate(", "thm::MockOutputGate::observe(",
