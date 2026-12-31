@@ -6620,8 +6620,13 @@ void application_wifi_setup_tests(){
                 ++reports;
                 return fault!=7&&std::string_view{report}==selected_runtime_boot_report;
             };
-            if(!fault)check(!selected.thermal_denial_observed(),
-                            "default thermal view is not an evaluated denial");
+            if(!fault){
+                check(!selected.thermal_denial_observed(),"default thermal view is not an evaluated denial");
+                check(selected.local_web_preview(true,thm::WebMethod::get,false,{}).status()==403&&
+                      !selected_web_preview_size(selected)&&
+                      !selected_runtime_publish(selected,selected_runtime_boot_report),
+                      "unevaluated selected root refuses preview and evaluated report token");
+            }
             const auto status=selected_runtime_boot(selected,post,[&]() noexcept {
                 ++turns;
                 const auto pending=bits;bits=0;
@@ -6702,6 +6707,17 @@ void application_wifi_setup_tests(){
                       "local STOP never emits a presentation");
                 check(!selected.thermal_denial_observed(),
                       "local STOP clears prior thermal evaluation");
+                check(!selected_web_preview_size(selected)&&
+                      selected.local_web_preview(true,thm::WebMethod::head,false,{}).status()==403&&
+                      !selected_runtime_publish(selected,selected_runtime_boot_report),
+                      "subsequent STOP invalidates static preview and stale evaluated token");
+                check(selected_local_request(SelectedLocalRequest::presentation,post),
+                      "unavailable state can request local presentation without rearm");
+                const auto missing=loop.dispatch_notifications(bits);bits=0;
+                check(selected_runtime_present(selected,missing,[&](char const* token) noexcept {
+                          return token==selected_runtime_unavailable_report;
+                      })==SelectedPresentationStatus::presented,
+                      "post-STOP presentation explicitly selects unavailable evidence token");
             }else check(selected.poll_network_turn().wifi==WifiConnectionState::closed,
                         "failed startup retires root");
             selected.close();
@@ -6724,6 +6740,7 @@ void application_wifi_setup_tests(){
             bool owner_available() const noexcept{return live;}
             bool inhibited() const noexcept{return inhibited_state;}
             bool providers_unavailable() const noexcept{++provider_reads;return unavailable;}
+            bool thermal_denial_observed() const noexcept{return true;}
         } witness;
         NetworkOwnerEventResult valid{};
         valid.network.state=NetworkLoopState::waiting;
@@ -6795,6 +6812,7 @@ void application_wifi_setup_tests(){
             bool owner_available() const noexcept{return live;}
             bool inhibited() const noexcept{return stopped;}
             bool providers_unavailable() const noexcept{return unavailable;}
+            bool thermal_denial_observed() const noexcept{return true;}
             void close() noexcept{++closes;live=false;stopped=true;}
         };
         using D=SelectedOwnerDisposition;
@@ -6856,8 +6874,10 @@ void application_wifi_setup_tests(){
         unsigned reports=0,posts=0,turns=0;
         auto sink=[&](char const*) noexcept {++reports;return true;};
         check(stale.display&&provider_root.owner_available()&&
-              selected_runtime_present(provider_root,stale,sink)==SelectedPresentationStatus::presented&&reports==1,
-              "live selected owner can publish its disabled projection");
+              selected_runtime_present(provider_root,stale,[&](char const* token) noexcept {
+                  ++reports;return token==selected_runtime_unavailable_report;
+              })==SelectedPresentationStatus::presented&&reports==1,
+              "unevaluated selected owner publishes unavailable evidence, never a preview grant");
         provider_root.close();
         check(provider_root.providers_unavailable()&&provider_root.inhibited()&&!provider_root.owner_available(),
               "retirement never grants provider capability or live owner");

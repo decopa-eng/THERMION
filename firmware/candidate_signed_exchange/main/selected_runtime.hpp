@@ -38,7 +38,8 @@ public:
     // confer network admission, open a socket or start a transfer.
     [[nodiscard]] thm::WebPreviewPlan local_web_preview(bool local_approval,
         thm::WebMethod method,bool encoding_present,std::string_view encoding) const noexcept {
-        const auto admitted=local_approval&&owner_available()&&inhibited()&&providers_unavailable();
+        const auto admitted=local_approval&&owner_available()&&inhibited()&&
+            thermal_denial_observed()&&providers_unavailable();
         return thm::plan_web_preview({admitted?thm::WebAdmission::admitted:thm::WebAdmission::denied,
             method,thm::WebRoute::preview,encoding_present,encoding});
     }
@@ -85,7 +86,11 @@ public:
 inline constexpr char selected_runtime_boot_report[]=
     "THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED board=unqualified "
     "sensor=unavailable heater=unobserved fan=unobserved wifi=unconfigured "
-    "display=disabled physical_acceptance=not_verified";
+    "display=disabled api=unavailable printer=unconfigured thermal=mock_denial_observed physical_acceptance=not_verified";
+inline constexpr char selected_runtime_unavailable_report[]=
+    "THERMION_SELECTED_RUNTIME INHIBITED_WITNESS_UNAVAILABLE board=unqualified "
+    "sensor=unavailable heater=unobserved fan=unobserved wifi=unconfigured "
+    "display=disabled api=unavailable printer=unconfigured thermal=unavailable physical_acceptance=not_verified";
 // Actual selected diagnostic sink shared by target and SDK Linux.
 // No network transport, physical display or delivery acknowledgement.
 // A buffered or previously latched stream error must not masquerade as
@@ -97,9 +102,21 @@ inline constexpr char selected_runtime_boot_report[]=
     // Do not dereference, copy, compare contents of, or emit caller-supplied text.
     // This pointer identity is a local sink contract, not admission;
     // the fresh root/preview checks below remain mandatory.
-    if(report!=selected_runtime_boot_report)return false;
+    if(report!=selected_runtime_boot_report&&report!=selected_runtime_unavailable_report)return false;
+    if(!root.owner_available()||!root.inhibited()||!root.providers_unavailable()||std::ferror(stdout))
+        return false;
+    const bool evaluated=root.thermal_denial_observed();
+    if(report!=(evaluated?selected_runtime_boot_report:selected_runtime_unavailable_report))return false;
+    if(!evaluated){
+        // A stale/missing evaluation must not publish an admitted static
+        // preview plan or invent a zero byte count. Local inhibition is
+        // still reportable; no automatic thermal reevaluation or rearm.
+        return std::puts(selected_runtime_unavailable_report)>=0&&
+            std::puts("THERMION_SELECTED_WEB preview=unavailable transport=unavailable")>=0&&
+            std::fflush(stdout)==0&&!std::ferror(stdout);
+    }
     const auto bytes=selected_web_preview_size(root);
-    if(!bytes||std::ferror(stdout))return false;
+    if(!bytes)return false;
     return std::puts(selected_runtime_boot_report)>=0&&
         std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0&&
         std::fflush(stdout)==0&&!std::ferror(stdout);
@@ -202,7 +219,8 @@ template<class Root,class Present>
     if(!event.display||!selected_runtime_event_ok(event)||!root.owner_available()||!root.inhibited())
         return P::invalid_event;
     if(!root.providers_unavailable())return P::provider_scope_invalid;
-    return present(selected_runtime_boot_report)?P::presented:P::sink_failed;
+    return present(root.thermal_denial_observed()?selected_runtime_boot_report:
+        selected_runtime_unavailable_report)?P::presented:P::sink_failed;
 }
 // Shared steady-state owner disposition used by the selected target and
 // executable SDK qualification. A terminal event is accepted only when

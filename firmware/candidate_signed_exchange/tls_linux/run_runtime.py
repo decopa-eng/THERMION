@@ -257,6 +257,14 @@ def main():
         raise RuntimeError("selected startup/steady publication differs or terminal path published")
     if not previews[0].rsplit("=",1)[1].isdigit() or int(previews[0].rsplit("=",1)[1])<=0:
         raise RuntimeError("selected preview size invalid")
+    unavailable=[line for line in lines if line.startswith("THERMION_SELECTED_RUNTIME INHIBITED_WITNESS_UNAVAILABLE ")]
+    if (len(unavailable)!=1 or "thermal=unavailable" not in unavailable[0] or
+            "api=unavailable printer=unconfigured" not in unavailable[0] or
+            "thermal=mock_denial_observed" not in reports[0] or
+            "api=unavailable printer=unconfigured" not in reports[0] or
+            lines.count("THERMION_SELECTED_WEB preview=unavailable transport=unavailable")!=1 or
+            "THERMION_SDK_SELECTED_EVIDENCE_INVALIDATION PASS" not in lines):
+        raise RuntimeError("selected evidence invalidation or unavailable capabilities missing")
     for marker in ("THERMION_SDK_SELECTED_EMPTY_NOTIFICATION PASS",
                    "THERMION_SDK_SELECTED_CLOCK_FAILED PASS",
                    "THERMION_SDK_SELECTED_PUBLICATION_FAILURE PASS",

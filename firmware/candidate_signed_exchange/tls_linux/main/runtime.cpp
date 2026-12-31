@@ -372,6 +372,27 @@ extern "C" void app_main(){
         if(selected_runtime_publish(selected,"THERMION incorrect diagnostic report")||
            selected_runtime_publish(selected,nullptr)||!selected.owner_available()||!selected.inhibited())
             fail("selected concrete report scope");
+        // Exact SDK owner STOP invalidates prior evaluated evidence. Use
+        // a separate root to retain the ordinary boot/steady-state tests.
+        static SelectedRuntimeRoot evidence_root;
+        SdkNetworkOwnerLoop evidence_loop(evidence_root,task,1000,5000);
+        const auto evidence_boot=selected_runtime_boot(evidence_root,post,
+            [&]() noexcept {return evidence_loop.try_advance();},[](char const* token) noexcept {
+                return token==selected_runtime_boot_report;
+            });
+        if(evidence_boot!=SelectedBootStatus::ready||!selected_web_preview_size(evidence_root)||
+           selected_runtime_publish(evidence_root,selected_runtime_unavailable_report)||
+           !signal_owner_stop(task))fail("selected evidence setup");
+        if(selected_runtime_handle_event(evidence_root,evidence_loop.advance(),[](char const*) noexcept {return false;})
+              !=SelectedOwnerDisposition::keep_running||evidence_root.thermal_denial_observed()||
+           selected_web_preview_size(evidence_root)||selected_runtime_publish(evidence_root,selected_runtime_boot_report)||
+           !signal_owner_display(task))fail("selected evidence invalidation");
+        if(selected_runtime_handle_event(evidence_root,evidence_loop.advance(),[&](char const* token) noexcept {
+              return token==selected_runtime_unavailable_report&&selected_runtime_publish(evidence_root,token);
+           })!=SelectedOwnerDisposition::keep_running||!evidence_root.owner_available()||
+           evidence_root.thermal_denial_observed())fail("selected evidence unavailable publication");
+        evidence_root.close();
+        std::puts("THERMION_SDK_SELECTED_EVIDENCE_INVALIDATION PASS");
         std::puts("THERMION_SDK_SELECTED_REPORT_SCOPE PASS");
         std::puts("THERMION_SDK_SELECTED_THERMAL_DENIAL PASS");
         std::puts("THERMION_SDK_SELECTED_BOARD_UNAVAILABLE PASS");
