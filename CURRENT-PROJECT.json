@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev689 / WF-10/WF-11/WF-15 / INT-344-B: exact one-use selected status-read owner gate, native 5376 per profile, SDK Linux 9/9 and browser fixture, selected C3 link/resource/recovery. Continue through verified Rev691 only.",
+    "priority": "Rev690 / WF-10/WF-11/WF-15 / INT-344-B: bind complete bounded synthetic local /status GET/HEAD envelope to the verified one-use owner read; reject partial/oversized, foreign host/route, invalid method/header/body/pipeline; execute actual SDK fixture and C3 checks. Continue through Rev691 only.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev689 / WF-10/WF-11/WF-15 / INT-344-B: exact one-use selected status-read owner gate, native 5376 per profile, SDK Linux 9/9 and browser fixture, selected C3 link/resource/recovery. Continue through verified Rev691 only.",
+    "next": "Rev690 / WF-10/WF-11/WF-15 / INT-344-B: bind complete bounded synthetic local /status GET/HEAD envelope to the verified one-use owner read; reject partial/oversized, foreign host/route, invalid method/header/body/pipeline; execute actual SDK fixture and C3 checks. Continue through Rev691 only.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 689,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689.json",
-      "latest_verified_revision": 688,
-      "latest_verified_commit": "1162129de264dc8fa0562e50b44471ddab296374",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
+      "latest_verified_revision": 689,
+      "latest_verified_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev689 / WF-10/WF-11/WF-15 / INT-344-B: exact one-use selected status-read owner gate, native 5376 per profile, SDK Linux 9/9 and browser fixture, selected C3 link/resource/recovery. Continue through verified Rev691 only.",
+      "next_executable_action": "Rev690 / WF-10/WF-11/WF-15 / INT-344-B: bind complete bounded synthetic local /status GET/HEAD envelope to the verified one-use owner read; reject partial/oversized, foreign host/route, invalid method/header/body/pipeline; execute actual SDK fixture and C3 checks. Continue through Rev691 only.",
       "verified_ci": {
         "workflows": 6,
-        "native_checks_per_profile": 5370,
+        "native_checks_per_profile": 5376,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 688,
-        "sdk_linux_evidence_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+        "sdk_linux_evidence_revision": 689,
+        "sdk_linux_evidence_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85488,18 +85488,18 @@
       "candidate_input_commit": "0d0a149e80f39c6f527db8a52ef4bffe1f5e16cf",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 688,
-        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 688,
-          "commit": "1162129de264dc8fa0562e50b44471ddab296374",
-          "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
-          "image_bytes": 665376,
-          "image_sha256": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6",
-          "elf_bytes": 13933360,
-          "elf_sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776",
+          "revision": 689,
+          "commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
+          "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
+          "image_bytes": 665424,
+          "image_sha256": "ecd00f8d224a26ad0f4d60be1a6ec547df496276499b725c412477f1adb6094c",
+          "elf_bytes": 13933476,
+          "elf_sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85516,7 +85516,7 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 665376,
+            "image_bytes": 665424,
             "ota_admitted": false,
             "partition_count": 3,
             "partition_records": [
@@ -85545,16 +85545,16 @@
                 "subtype": 0
               }
             ],
-            "remaining_app_bytes": 383200,
+            "remaining_app_bytes": 383152,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 223543,
+            "bytes": 223544,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
+            "sha256": "f61a41575264f532466e149fb1573a8a4c46610bcb8e64bfa5f17800b2310b52"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85640,7 +85640,7 @@
             "provider_check_bytes": 112,
             "call_chain_bound": false,
             "runtime_executed": false,
-            "tested_revision": 688
+            "tested_revision": 689
           },
           "steady_state_handler": {
             "scope": "SHARED_TARGET_AND_EXECUTED_SDK_LINUX_EVENT_DISPOSITION",
@@ -85661,12 +85661,12 @@
           "quarantine_package": {
             "actual_app_integrity_recomputed": true,
             "allocated_span_union_recomputed": true,
-            "app_bytes": 665376,
+            "app_bytes": 665424,
             "app_flash_declarations_recomputed": true,
             "app_virtual_segment_layout_recomputed": true,
-            "archive_bytes": 2587351,
+            "archive_bytes": 2587400,
             "archive_created": true,
-            "archive_sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823",
+            "archive_sha256": "00e0d2455aab3682a9b82508054755b3d27e3b256eb65cd390a0fdb40592906a",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -85677,17 +85677,17 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
-              "SHA256SUMS": "b1dbc2f9fa236cb5f62ffa1abfd9ce63a517ca8ddc8fa95cfec8db74017dd117",
-              "selected-app.bin": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6",
-              "selected-dependency-inventory.json": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c",
-              "selected-quarantine-manifest.json": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
+              "SHA256SUMS": "65ca0c6a4d895dd660472bfb95e649f09b5e698296bf6877dcbdec1e887a8dc0",
+              "selected-app.bin": "ecd00f8d224a26ad0f4d60be1a6ec547df496276499b725c412477f1adb6094c",
+              "selected-dependency-inventory.json": "5606c485913bc8f7693e2da64902a941b271004521363858d1da2a402d3d2b1e",
+              "selected-quarantine-manifest.json": "f61a41575264f532466e149fb1573a8a4c46610bcb8e64bfa5f17800b2310b52"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+            "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
             "static_web_payload_recomputed": true
           },
           "generated_flash_parameters": {
@@ -85724,7 +85724,7 @@
                 "index": 0,
                 "load_address": 1007157280,
                 "payload_offset": 32,
-                "payload_sha256": "b1f650e6bd77e1f0d7b879510c01b4f75e9d4162630c8785c7b586134e819618",
+                "payload_sha256": "c3bcce5e31b92090b369c98fb9f219d41bba6684dda7bd48699834cb4c1180c4",
                 "region": "DROM"
               },
               {
@@ -85733,42 +85733,42 @@
                 "index": 1,
                 "load_address": 1070107648,
                 "payload_offset": 129700,
-                "payload_sha256": "49b8086a2b0b7f5bf12e08be9aad96770e917e27b564b230dea9cb32cabd5135",
+                "payload_sha256": "340820009c8878967e321516eb4162e22a7a6fc91f992dcb87e71403e2fd70ca",
                 "region": "DRAM"
               },
               {
-                "bytes": 492308,
+                "bytes": 492356,
                 "header_offset": 131096,
                 "index": 2,
                 "load_address": 1107296288,
                 "payload_offset": 131104,
-                "payload_sha256": "9aef54d4f25cbe20f8b106e509ff4db083433314ed16fadcd208919a1e844eba",
+                "payload_sha256": "29bc04566375baca7386f23b74e7242ffec3507be37dba94f266c0fcc67b30a0",
                 "region": "IROM"
               },
               {
                 "bytes": 6504,
-                "header_offset": 623412,
+                "header_offset": 623460,
                 "index": 3,
                 "load_address": 1070109044,
-                "payload_offset": 623420,
-                "payload_sha256": "143591a13be8ce2ed1794a0cff48d035f2a2bd65a843affad3959975030eba0c",
+                "payload_offset": 623468,
+                "payload_sha256": "28cd34629447fc4019dd906746903da5819ac869e7b94cf454a6ff14ae9595d7",
                 "region": "DRAM"
               },
               {
                 "bytes": 35364,
-                "header_offset": 629924,
+                "header_offset": 629972,
                 "index": 4,
                 "load_address": 1077411840,
-                "payload_offset": 629932,
-                "payload_sha256": "cb841829ed4ca0c0b2f0303c16bb69548d601b420097b00d5f8fa4fc37c2bfba",
+                "payload_offset": 629980,
+                "payload_sha256": "2fdd7a88d04e5c4525444460f79f49b88cd3569601583016175c85943b9f7be8",
                 "region": "IRAM"
               },
               {
                 "bytes": 36,
-                "header_offset": 665296,
+                "header_offset": 665344,
                 "index": 5,
                 "load_address": 1342177280,
-                "payload_offset": 665304,
+                "payload_offset": 665352,
                 "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "region": "RTC"
               }
@@ -85777,10 +85777,10 @@
             "write_authorized": false
           },
           "elf_image_section_binding": {
-            "elf_bytes": 13933360,
+            "elf_bytes": 13933476,
             "elf_contents_in_archive": false,
-            "elf_sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776",
-            "file_backed_bytes": 665264,
+            "elf_sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8",
+            "file_backed_bytes": 665312,
             "file_backed_sections": 8,
             "nobits_metadata_sections": 7,
             "physical_memory_verified": false,
@@ -85805,21 +85805,21 @@
                     "app_file_offset": 129700,
                     "bytes": 1396,
                     "segment_index": 1,
-                    "sha256": "49b8086a2b0b7f5bf12e08be9aad96770e917e27b564b230dea9cb32cabd5135"
+                    "sha256": "340820009c8878967e321516eb4162e22a7a6fc91f992dcb87e71403e2fd70ca"
                   },
                   {
                     "address": 1070109044,
-                    "app_file_offset": 623420,
+                    "app_file_offset": 623468,
                     "bytes": 6504,
                     "segment_index": 3,
-                    "sha256": "143591a13be8ce2ed1794a0cff48d035f2a2bd65a843affad3959975030eba0c"
+                    "sha256": "28cd34629447fc4019dd906746903da5819ac869e7b94cf454a6ff14ae9595d7"
                   }
                 ],
-                "app_sha256": "556aac84898c20e2d67359252b59adb0efdc8d1102e35552481cab69d8856ab7",
+                "app_sha256": "98eaae334fd15eec03caf30fdf197451c96310c184c678e08f03ceecb7bf5f9c",
                 "bytes": 7900,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 695296,
-                "normalized_elf_sha256": "556aac84898c20e2d67359252b59adb0efdc8d1102e35552481cab69d8856ab7",
+                "normalized_elf_sha256": "98eaae334fd15eec03caf30fdf197451c96310c184c678e08f03ceecb7bf5f9c",
                 "type": "PROGBITS"
               },
               ".dram0.dummy": {
@@ -85850,10 +85850,10 @@
                     "app_file_offset": 32,
                     "bytes": 256,
                     "segment_index": 0,
-                    "sha256": "783790da01ec476fda081536a8bbf33b73db312174ad9188a75b4c99b036d1c3"
+                    "sha256": "8b853991b5b51588820135a47a60d2e9b1300c5cd63c0f3eff8ea79b736ae4d6"
                   }
                 ],
-                "app_sha256": "783790da01ec476fda081536a8bbf33b73db312174ad9188a75b4c99b036d1c3",
+                "app_sha256": "8b853991b5b51588820135a47a60d2e9b1300c5cd63c0f3eff8ea79b736ae4d6",
                 "bytes": 256,
                 "disposition": "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED",
                 "elf_file_offset": 528416,
@@ -85868,14 +85868,14 @@
                     "app_file_offset": 129416,
                     "bytes": 260,
                     "segment_index": 0,
-                    "sha256": "7cb9d02d58467dba69e5feb7c4e54e01a0620144ce79bfd45430fed213f55b98"
+                    "sha256": "65d7c9b230a777b7f26669b8cb3026b83ebf8c4bd1f6978dbdd4e3f4a075426b"
                   }
                 ],
-                "app_sha256": "7cb9d02d58467dba69e5feb7c4e54e01a0620144ce79bfd45430fed213f55b98",
+                "app_sha256": "65d7c9b230a777b7f26669b8cb3026b83ebf8c4bd1f6978dbdd4e3f4a075426b",
                 "bytes": 260,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 657800,
-                "normalized_elf_sha256": "7cb9d02d58467dba69e5feb7c4e54e01a0620144ce79bfd45430fed213f55b98",
+                "normalized_elf_sha256": "65d7c9b230a777b7f26669b8cb3026b83ebf8c4bd1f6978dbdd4e3f4a075426b",
                 "type": "INIT_ARRAY"
               },
               ".flash.rodata": {
@@ -85886,14 +85886,14 @@
                     "app_file_offset": 288,
                     "bytes": 129128,
                     "segment_index": 0,
-                    "sha256": "a5b2c2ccdd0ba946c4cc9743a79e6a9d2ba9820530ef311e259b4f4a3d0f4421"
+                    "sha256": "d952f9d66908b28cb1d13eee8ac3aa862d7c2ccc663eaf316f903f86fc4b4645"
                   }
                 ],
-                "app_sha256": "a5b2c2ccdd0ba946c4cc9743a79e6a9d2ba9820530ef311e259b4f4a3d0f4421",
+                "app_sha256": "d952f9d66908b28cb1d13eee8ac3aa862d7c2ccc663eaf316f903f86fc4b4645",
                 "bytes": 129128,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 528672,
-                "normalized_elf_sha256": "a5b2c2ccdd0ba946c4cc9743a79e6a9d2ba9820530ef311e259b4f4a3d0f4421",
+                "normalized_elf_sha256": "d952f9d66908b28cb1d13eee8ac3aa862d7c2ccc663eaf316f903f86fc4b4645",
                 "type": "PROGBITS"
               },
               ".flash.tbss": {
@@ -85930,16 +85930,16 @@
                   {
                     "address": 1107296288,
                     "app_file_offset": 131104,
-                    "bytes": 492306,
+                    "bytes": 492354,
                     "segment_index": 2,
-                    "sha256": "1ed39e4025d6fdc0eb1c429ba0c272303a0774d07132058e447466f4249a7a8f"
+                    "sha256": "0347f9687a5dc7d6a42792da22b8e27ec992516e4bbc5bb5b5b4a37ca5c32522"
                   }
                 ],
-                "app_sha256": "1ed39e4025d6fdc0eb1c429ba0c272303a0774d07132058e447466f4249a7a8f",
-                "bytes": 492306,
+                "app_sha256": "0347f9687a5dc7d6a42792da22b8e27ec992516e4bbc5bb5b5b4a37ca5c32522",
+                "bytes": 492354,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 741408,
-                "normalized_elf_sha256": "1ed39e4025d6fdc0eb1c429ba0c272303a0774d07132058e447466f4249a7a8f",
+                "normalized_elf_sha256": "0347f9687a5dc7d6a42792da22b8e27ec992516e4bbc5bb5b5b4a37ca5c32522",
                 "type": "PROGBITS"
               },
               ".flash_rodata_dummy": {
@@ -85957,17 +85957,17 @@
                 "app_chunks": [
                   {
                     "address": 1077411840,
-                    "app_file_offset": 629932,
+                    "app_file_offset": 629980,
                     "bytes": 35362,
                     "segment_index": 4,
-                    "sha256": "ada51e98c5f5d395ecfd61c3d693717d01e681883d595731e08d3121387550e2"
+                    "sha256": "0e072fbab815d21b91f01efd338baaefb56ea4a4723425008b36a74858809db8"
                   }
                 ],
-                "app_sha256": "ada51e98c5f5d395ecfd61c3d693717d01e681883d595731e08d3121387550e2",
+                "app_sha256": "0e072fbab815d21b91f01efd338baaefb56ea4a4723425008b36a74858809db8",
                 "bytes": 35362,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 704512,
-                "normalized_elf_sha256": "ada51e98c5f5d395ecfd61c3d693717d01e681883d595731e08d3121387550e2",
+                "normalized_elf_sha256": "0e072fbab815d21b91f01efd338baaefb56ea4a4723425008b36a74858809db8",
                 "type": "PROGBITS"
               },
               ".iram0.text_end": {
@@ -85985,7 +85985,7 @@
                 "app_chunks": [
                   {
                     "address": 1342177280,
-                    "app_file_offset": 665304,
+                    "app_file_offset": 665352,
                     "bytes": 36,
                     "segment_index": 5,
                     "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
@@ -86016,8 +86016,8 @@
             "device_metrics_measured": false,
             "disabled": {
               "app": {
-                "bytes": 663936,
-                "sha256": "c5fe2f2e0aa563f8b79d26aac8d813b180fc465aa16571dd7f6fb681adcf9771"
+                "bytes": 663984,
+                "sha256": "188d9f3a73d7e2e635a05a9182cedaf5db7b73c3171d6b17e6ef6c9d7a3f742a"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86026,8 +86026,8 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 13916100,
-                "sha256": "8704cfcb4579eeab938d15c818df98f2968d393f9d935e984410fcb060d191c0"
+                "bytes": 13916192,
+                "sha256": "30b2fc7121c7351b42ebed7dacd813c540428d68066eab235896891ccbd3b2a2"
               },
               "enabled": false,
               "entry_frames": {
@@ -86042,22 +86042,22 @@
                   },
                   {
                     "bytes": 208,
-                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:161:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:181:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   },
                   {
                     "bytes": 176,
-                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:93:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:106:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   },
                   {
                     "bytes": 112,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:54:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:66:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
                     "kind": "static"
                   },
                   {
                     "bytes": 64,
-                    "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:52:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:57:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   }
                 ],
@@ -86094,15 +86094,15 @@
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
                 ".flash.rodata": 128616,
-                ".flash.text": 491366,
+                ".flash.text": 491414,
                 ".iram0.text": 35362
               },
-              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
+              "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622"
             },
             "enabled": {
               "app": {
-                "bytes": 665376,
-                "sha256": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6"
+                "bytes": 665424,
+                "sha256": "ecd00f8d224a26ad0f4d60be1a6ec547df496276499b725c412477f1adb6094c"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86111,8 +86111,8 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 13933360,
-                "sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776"
+                "bytes": 13933476,
+                "sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8"
               },
               "enabled": true,
               "entry_frames": {
@@ -86127,12 +86127,12 @@
                   },
                   {
                     "bytes": 208,
-                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:161:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:181:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   },
                   {
                     "bytes": 176,
-                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:93:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                    "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:106:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
                     "kind": "static"
                   },
                   {
@@ -86142,7 +86142,7 @@
                   },
                   {
                     "bytes": 112,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:54:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:66:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
                     "kind": "static"
                   }
                 ],
@@ -86200,10 +86200,10 @@
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
                 ".flash.rodata": 129128,
-                ".flash.text": 492306,
+                ".flash.text": 492354,
                 ".iram0.text": 35362
               },
-              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
+              "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622"
             },
             "enabled_minus_disabled_app_bytes": 1440,
             "enabled_minus_disabled_section_bytes": {
@@ -86218,12 +86218,12 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
+            "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622"
           },
           "latest_static_comparison": {
-            "baseline_revision": 687,
-            "baseline_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
-            "baseline_job_id": 164127715008,
+            "baseline_revision": 688,
+            "baseline_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+            "baseline_job_id": 164146637754,
             "same_environment_fields": {
               "sdk_commit": true,
               "sdk_image": true,
@@ -86235,13 +86235,13 @@
             },
             "matched_environment": true,
             "selected_app_before_bytes": 665376,
-            "selected_app_after_bytes": 665376,
-            "selected_app_delta_bytes": 0,
+            "selected_app_after_bytes": 665424,
+            "selected_app_delta_bytes": 48,
             "selected_section_delta_bytes": {
               ".dram0.bss": 0,
               ".dram0.data": 0,
               ".flash.rodata": 0,
-              ".flash.text": 0,
+              ".flash.text": 48,
               ".iram0.text": 0
             },
             "selected_frame_records_before": {
@@ -86315,14 +86315,14 @@
               "NetworkOwnerLoop<Root>::dispatch(bool)": [
                 {
                   "bytes": 208,
-                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:161:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:181:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
                   "kind": "static"
                 }
               ],
               "NetworkOwnerLoop<Root>::dispatch_notifications(": [
                 {
                   "bytes": 176,
-                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:93:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                  "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:106:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
                   "kind": "static"
                 }
               ],
@@ -86330,7 +86330,7 @@
               "SdkNetworkOwnerLoop<Root>::advance()": [
                 {
                   "bytes": 64,
-                  "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:52:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+                  "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:57:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
                   "kind": "static"
                 }
               ],
@@ -86338,7 +86338,7 @@
               "SelectedRuntimeRoot::providers_unavailable()": [
                 {
                   "bytes": 112,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:54:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:66:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
                   "kind": "static"
                 }
               ],
@@ -86378,17 +86378,13 @@
                 }
               ]
             },
-            "missing_records_inferred_zero": false,
-            "runtime_executed": false,
-            "call_chain_bound": false,
-            "optimization_acceptance": false,
             "matched_frame_sizes": {
-              "SdkNetworkOwnerLoop<Root>::advance()": {
+              "NetworkOwnerLoop<Root>::dispatch(bool)": {
                 "before": [
-                  64
+                  208
                 ],
                 "after": [
-                  64
+                  208
                 ]
               },
               "NetworkOwnerLoop<Root>::dispatch_notifications(": {
@@ -86403,12 +86399,56 @@
                 "before": [],
                 "after": []
               },
-              "NetworkOwnerLoop<Root>::dispatch(bool)": {
+              "SdkNetworkOwnerLoop<Root>::advance()": {
                 "before": [
-                  208
+                  64
                 ],
                 "after": [
-                  208
+                  64
+                ]
+              },
+              "SelectedRuntimeRoot::SelectedRuntimeRoot()": {
+                "before": [],
+                "after": []
+              },
+              "SelectedRuntimeRoot::providers_unavailable()": {
+                "before": [
+                  112
+                ],
+                "after": [
+                  112
+                ]
+              },
+              "report_boot_heap()": {
+                "before": [
+                  128
+                ],
+                "after": [
+                  128
+                ]
+              },
+              "report_boot_reset()": {
+                "before": [
+                  16
+                ],
+                "after": [
+                  16
+                ]
+              },
+              "report_boot_stack()": {
+                "before": [
+                  16
+                ],
+                "after": [
+                  16
+                ]
+              },
+              "report_heap_sample(": {
+                "before": [
+                  0
+                ],
+                "after": [
+                  0
                 ]
               },
               "void app_main()": {
@@ -86420,7 +86460,32 @@
                 ]
               }
             },
-            "decision": "Host-only browser qualification; matching selected-static asset, image size/sections and compiler frame comparison are not runtime or optimization claims. Existing selected C3 scope/fit and deny audits passed."
+            "retained_bridge_sections_before": {
+              ".dram0.bss": 22472,
+              ".dram0.data": 7900,
+              ".flash.rodata": 129936,
+              ".flash.text": 507402,
+              ".iram0.text": 35362
+            },
+            "retained_bridge_sections_after": {
+              ".dram0.bss": 22472,
+              ".dram0.data": 7900,
+              ".flash.rodata": 129936,
+              ".flash.text": 507454,
+              ".iram0.text": 35362
+            },
+            "retained_bridge_section_delta_bytes": {
+              ".dram0.bss": 0,
+              ".dram0.data": 0,
+              ".flash.rodata": 0,
+              ".flash.text": 52,
+              ".iram0.text": 0
+            },
+            "missing_records_inferred_zero": false,
+            "runtime_executed": false,
+            "call_chain_bound": false,
+            "optimization_acceptance": false,
+            "decision": "Scoped owner-local software integration and exact C3 static comparison; no runtime performance, physical, legal, independent or product acceptance."
           },
           "shared_status_projection": {
             "cases": "3/3",
@@ -86496,7 +86561,10 @@
             "scope": "SDK_LINUX_SERIALIZED_LOCAL_FIXTURE_NO_STATUS_NETWORK_ROUTE",
             "no_store": true,
             "get_head_and_rejected_methods_verified": true,
-            "retired_refused": true
+            "retired_refused": true,
+            "owner_gate_verified": true,
+            "request_envelope_verified": false,
+            "retained_entry_executed_sdk_linux": false
           },
           "browser_status": {
             "cases": "23/23",
@@ -86542,8 +86610,8 @@
               "external_transport_admitted": false,
               "runtime_device_executed": false
             },
-            "exact_sdk_job": 164146637737,
-            "exact_source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
+            "exact_sdk_job": 164160024978,
+            "exact_source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622"
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -88319,8 +88387,8 @@
       },
       "selected_dependency_inventory": {
         "status": "VERIFIED_SCOPED",
-        "revision": 688,
-        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
         "archive_input_count": 75,
         "artifact_uploaded": false,
         "bytes": 1696566,
@@ -88331,13 +88399,9 @@
         ],
         "license_file_count": 18,
         "license_review_complete": false,
-        "link_map_sha256": "bf22021f9898bbde7cc2577e4a9d9f5472185adc60944498d03f8090e8c3e853",
+        "link_map_sha256": "34baeea4a07baccfb456a6608a5d890043fe1f071cc9efd550028d3cf1731222",
         "linked_code_attribution_complete": false,
         "path": "selected-dependency-inventory.json",
-        "scope": "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
-        "sdk_component_count": 57,
-        "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c",
-        "unique_compile_sources": 937,
         "retained_link_evidence": {
           "allocated_sections": {
             ".dram0.bss": {
@@ -94340,16 +94404,16 @@
             },
             ".flash.text": {
               "address": 1107296288,
-              "attributed_union_bytes": 492290,
-              "elf_bytes": 492306,
+              "attributed_union_bytes": 492338,
+              "elf_bytes": 492354,
               "linker_gap_evidence": {
-                "elf_section_row": "[15] .flash.text       PROGBITS        42000020 0b5020 078312 00  AX  0   0  2",
+                "elf_section_row": "[15] .flash.text       PROGBITS        42000020 0b5020 078342 00  AX  0   0  2",
                 "elf_section_type": "PROGBITS",
                 "explicit_fill_bytes": 16,
                 "explicit_fill_spans": [
                   [
-                    1107788578,
-                    1107788594
+                    1107788626,
+                    1107788642
                   ]
                 ],
                 "fill_conflict_bytes": 0,
@@ -94357,10 +94421,10 @@
                 "fill_rows": [
                   {
                     "line": 12271,
-                    "raw": "*fill*         0x42078322       0x10",
+                    "raw": "*fill*         0x42078352       0x10",
                     "span": [
-                      1107788578,
-                      1107788594
+                      1107788626,
+                      1107788642
                     ]
                   }
                 ],
@@ -94375,8 +94439,8 @@
               "unattributed_bytes": 16,
               "unattributed_spans": [
                 [
-                  1107788578,
-                  1107788594
+                  1107788626,
+                  1107788642
                 ]
               ]
             },
@@ -94399,17 +94463,17 @@
                 "fill_rows": [
                   {
                     "line": 12281,
-                    "raw": "*fill*         0x3c000020    0x78312",
+                    "raw": "*fill*         0x3c000020    0x78342",
                     "span": [
                       1006632992,
-                      1007125298
+                      1007125346
                     ]
                   },
                   {
                     "line": 12283,
-                    "raw": "*fill*         0x3c078332     0x7cee",
+                    "raw": "*fill*         0x3c078362     0x7cbe",
                     "span": [
-                      1007125298,
+                      1007125346,
                       1007157280
                     ]
                   }
@@ -94557,11 +94621,11 @@
           },
           "compile_output_unavailable_count": 0,
           "complete_sbom": false,
-          "elf_sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776",
+          "elf_sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8",
           "historical_name_ambiguous_or_missing_rows": 20,
           "license_conclusion": "NOASSERTION",
           "license_review_complete": false,
-          "link_map_sha256": "bf22021f9898bbde7cc2577e4a9d9f5472185adc60944498d03f8090e8c3e853",
+          "link_map_sha256": "34baeea4a07baccfb456a6608a5d890043fe1f071cc9efd550028d3cf1731222",
           "linked_code_attribution_complete": false,
           "matched_archive_count": 50,
           "resolved_duplicate_rows": [
@@ -94995,9 +95059,9 @@
           "retained_components_with_source_license_tags": 47,
           "retained_components_without_license_observations": 38,
           "retained_direct_objects": 0,
-          "retained_rows_sha256": "02e8a791c36e22e9d7fd73b3107aba822108806971d992389d0a09ac3d3f4b64",
+          "retained_rows_sha256": "27b673d6870eef490f4a5bc97e31ee14f5f9f579671a19fd14e7c47803cc0378",
           "sbom_components": 75,
-          "sbom_components_sha256": "a1e86a5e738e9f6557d17f76da4fca49bdf5a3d85386678003da76a5820142e0",
+          "sbom_components_sha256": "720e60b92932e3e94535ea5aef5c2342459039883efbc9b6659e2d8f5132a380",
           "scope": "SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
           "source_license_declaration_count": 299,
           "source_license_observation_count": 408,
@@ -95369,20 +95433,24 @@
           },
           "unresolved_map_rows": {},
           "unresolved_member_rows": []
-        }
+        },
+        "scope": "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
+        "sdk_component_count": 57,
+        "sha256": "5606c485913bc8f7693e2da64902a941b271004521363858d1da2a402d3d2b1e",
+        "unique_compile_sources": 937
       },
       "selected_quarantine_package": {
         "status": "VERIFIED_SCOPED",
-        "revision": 688,
-        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
         "actual_app_integrity_recomputed": true,
         "allocated_span_union_recomputed": true,
-        "app_bytes": 665376,
+        "app_bytes": 665424,
         "app_flash_declarations_recomputed": true,
         "app_virtual_segment_layout_recomputed": true,
-        "archive_bytes": 2587351,
+        "archive_bytes": 2587400,
         "archive_created": true,
-        "archive_sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823",
+        "archive_sha256": "00e0d2455aab3682a9b82508054755b3d27e3b256eb65cd390a0fdb40592906a",
         "artifact_uploaded": false,
         "build_manifest_inventory_binding_checked": true,
         "device_compatibility_verified": false,
@@ -95393,17 +95461,17 @@
         "linker_gap_disposition_recomputed": true,
         "member_sha256": {
           "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
-          "SHA256SUMS": "b1dbc2f9fa236cb5f62ffa1abfd9ce63a517ca8ddc8fa95cfec8db74017dd117",
-          "selected-app.bin": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6",
-          "selected-dependency-inventory.json": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c",
-          "selected-quarantine-manifest.json": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
+          "SHA256SUMS": "65ca0c6a4d895dd660472bfb95e649f09b5e698296bf6877dcbdec1e887a8dc0",
+          "selected-app.bin": "ecd00f8d224a26ad0f4d60be1a6ec547df496276499b725c412477f1adb6094c",
+          "selected-dependency-inventory.json": "5606c485913bc8f7693e2da64902a941b271004521363858d1da2a402d3d2b1e",
+          "selected-quarantine-manifest.json": "f61a41575264f532466e149fb1573a8a4c46610bcb8e64bfa5f17800b2310b52"
         },
         "ota_admitted": false,
         "product_acceptance": false,
         "release_authorized": false,
         "runtime_executed": false,
         "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-        "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+        "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
         "static_web_payload_recomputed": true
       },
       "owner_pause_after_rev661": {
@@ -95421,8 +95489,8 @@
       },
       "selected_retained_input_evidence": {
         "status": "VERIFIED_SCOPED",
-        "revision": 688,
-        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
         "allocated_sections": {
           ".dram0.bss": {
             "address": 1070115552,
@@ -101424,16 +101492,16 @@
           },
           ".flash.text": {
             "address": 1107296288,
-            "attributed_union_bytes": 492290,
-            "elf_bytes": 492306,
+            "attributed_union_bytes": 492338,
+            "elf_bytes": 492354,
             "linker_gap_evidence": {
-              "elf_section_row": "[15] .flash.text       PROGBITS        42000020 0b5020 078312 00  AX  0   0  2",
+              "elf_section_row": "[15] .flash.text       PROGBITS        42000020 0b5020 078342 00  AX  0   0  2",
               "elf_section_type": "PROGBITS",
               "explicit_fill_bytes": 16,
               "explicit_fill_spans": [
                 [
-                  1107788578,
-                  1107788594
+                  1107788626,
+                  1107788642
                 ]
               ],
               "fill_conflict_bytes": 0,
@@ -101441,10 +101509,10 @@
               "fill_rows": [
                 {
                   "line": 12271,
-                  "raw": "*fill*         0x42078322       0x10",
+                  "raw": "*fill*         0x42078352       0x10",
                   "span": [
-                    1107788578,
-                    1107788594
+                    1107788626,
+                    1107788642
                   ]
                 }
               ],
@@ -101459,8 +101527,8 @@
             "unattributed_bytes": 16,
             "unattributed_spans": [
               [
-                1107788578,
-                1107788594
+                1107788626,
+                1107788642
               ]
             ]
           },
@@ -101483,17 +101551,17 @@
               "fill_rows": [
                 {
                   "line": 12281,
-                  "raw": "*fill*         0x3c000020    0x78312",
+                  "raw": "*fill*         0x3c000020    0x78342",
                   "span": [
                     1006632992,
-                    1007125298
+                    1007125346
                   ]
                 },
                 {
                   "line": 12283,
-                  "raw": "*fill*         0x3c078332     0x7cee",
+                  "raw": "*fill*         0x3c078362     0x7cbe",
                   "span": [
-                    1007125298,
+                    1007125346,
                     1007157280
                   ]
                 }
@@ -101641,11 +101709,11 @@
         },
         "compile_output_unavailable_count": 0,
         "complete_sbom": false,
-        "elf_sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776",
+        "elf_sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8",
         "historical_name_ambiguous_or_missing_rows": 20,
         "license_conclusion": "NOASSERTION",
         "license_review_complete": false,
-        "link_map_sha256": "bf22021f9898bbde7cc2577e4a9d9f5472185adc60944498d03f8090e8c3e853",
+        "link_map_sha256": "34baeea4a07baccfb456a6608a5d890043fe1f071cc9efd550028d3cf1731222",
         "linked_code_attribution_complete": false,
         "matched_archive_count": 50,
         "retained_archive_members": 461,
@@ -101654,9 +101722,9 @@
         "retained_components_with_source_license_tags": 47,
         "retained_components_without_license_observations": 38,
         "retained_direct_objects": 0,
-        "retained_rows_sha256": "02e8a791c36e22e9d7fd73b3107aba822108806971d992389d0a09ac3d3f4b64",
+        "retained_rows_sha256": "27b673d6870eef490f4a5bc97e31ee14f5f9f579671a19fd14e7c47803cc0378",
         "sbom_components": 75,
-        "sbom_components_sha256": "a1e86a5e738e9f6557d17f76da4fca49bdf5a3d85386678003da76a5820142e0",
+        "sbom_components_sha256": "720e60b92932e3e94535ea5aef5c2342459039883efbc9b6659e2d8f5132a380",
         "scope": "SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
         "source_license_declaration_count": 299,
         "source_license_observation_count": 408,
@@ -102293,27 +102361,14 @@
       },
       "selected_clean_reproducibility": {
         "status": "VERIFIED_SCOPED",
-        "revision": 688,
-        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
         "scope": "SELECTED_CLEAN_REPRODUCIBILITY",
         "physical_operation_authorized": false,
         "release_authorized": false,
         "observation": "Exact Rev685 clean builds matched all eight outputs.",
-        "tested_commit": "1162129de264dc8fa0562e50b44471ddab296374",
-        "focused_checks": {
-          "status": "PARTIAL_PASS_LOCAL",
-          "reproducibility_comparator_tests": "8/8 PASS (synthetic file comparison, per-output divergence, mutation, context, config, path and staged symlink refusals)",
-          "workflow_shell_yaml_syntax": "PASS",
-          "actual_c3_two_builds": "PASS: eight raw output identities, same pinned context",
-          "package_tests": "NOT_RUN_LOCAL: actual C3 fixtures required",
-          "actual_ci_comparator_tests": "8/8",
-          "source_whitespace_self_check": "pass",
-          "actual_c3_retained_input_tests": "40/40",
-          "actual_c3_package_tests": "111/111",
-          "actual_c3_inventory_tests": "10/10",
-          "actual_c3_partition_fit_tests": "11/11",
-          "actual_c3_image_identity_refusals": "4/4"
-        },
+        "tested_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
+        "focused_checks": "8/8",
         "reproducibility": {
           "all_outputs_equal": true,
           "artifact_uploaded": false,
@@ -102333,36 +102388,36 @@
               "locale": "C.UTF-8",
               "outputs": {
                 "app": {
-                  "bytes": 665376,
-                  "sha256": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6"
+                  "bytes": 665424,
+                  "sha256": "ecd00f8d224a26ad0f4d60be1a6ec547df496276499b725c412477f1adb6094c"
                 },
                 "compile_commands": {
                   "bytes": 11675688,
                   "sha256": "6116312a91d8ef216124c4870b20a6fbef6b4d198ef58754bdb47283da10faa9"
                 },
                 "elf": {
-                  "bytes": 13933360,
-                  "sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776"
+                  "bytes": 13933476,
+                  "sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8"
                 },
                 "inventory": {
                   "bytes": 1696566,
-                  "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c"
+                  "sha256": "5606c485913bc8f7693e2da64902a941b271004521363858d1da2a402d3d2b1e"
                 },
                 "manifest": {
-                  "bytes": 223543,
-                  "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
+                  "bytes": 223544,
+                  "sha256": "f61a41575264f532466e149fb1573a8a4c46610bcb8e64bfa5f17800b2310b52"
                 },
                 "map": {
                   "bytes": 7320660,
-                  "sha256": "bf22021f9898bbde7cc2577e4a9d9f5472185adc60944498d03f8090e8c3e853"
+                  "sha256": "34baeea4a07baccfb456a6608a5d890043fe1f071cc9efd550028d3cf1731222"
                 },
                 "partition_table": {
                   "bytes": 3072,
                   "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
                 },
                 "zip": {
-                  "bytes": 2587351,
-                  "sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823"
+                  "bytes": 2587400,
+                  "sha256": "00e0d2455aab3682a9b82508054755b3d27e3b256eb65cd390a0fdb40592906a"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102372,11 +102427,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+              "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
                 "files": 1229,
-                "sha256": "fca0878eb07fc010b20a0453783e2237158804678efcc4d36a71e3f1a66ba842"
+                "sha256": "1abe2af112c2e9acb66462a8cb472aa4580c8b3d173f848a029c43490fc82057"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102396,36 +102451,36 @@
               "locale": "C.UTF-8",
               "outputs": {
                 "app": {
-                  "bytes": 665376,
-                  "sha256": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6"
+                  "bytes": 665424,
+                  "sha256": "ecd00f8d224a26ad0f4d60be1a6ec547df496276499b725c412477f1adb6094c"
                 },
                 "compile_commands": {
                   "bytes": 11675688,
                   "sha256": "6116312a91d8ef216124c4870b20a6fbef6b4d198ef58754bdb47283da10faa9"
                 },
                 "elf": {
-                  "bytes": 13933360,
-                  "sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776"
+                  "bytes": 13933476,
+                  "sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8"
                 },
                 "inventory": {
                   "bytes": 1696566,
-                  "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c"
+                  "sha256": "5606c485913bc8f7693e2da64902a941b271004521363858d1da2a402d3d2b1e"
                 },
                 "manifest": {
-                  "bytes": 223543,
-                  "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
+                  "bytes": 223544,
+                  "sha256": "f61a41575264f532466e149fb1573a8a4c46610bcb8e64bfa5f17800b2310b52"
                 },
                 "map": {
                   "bytes": 7320660,
-                  "sha256": "bf22021f9898bbde7cc2577e4a9d9f5472185adc60944498d03f8090e8c3e853"
+                  "sha256": "34baeea4a07baccfb456a6608a5d890043fe1f071cc9efd550028d3cf1731222"
                 },
                 "partition_table": {
                   "bytes": 3072,
                   "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
                 },
                 "zip": {
-                  "bytes": 2587351,
-                  "sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823"
+                  "bytes": 2587400,
+                  "sha256": "00e0d2455aab3682a9b82508054755b3d27e3b256eb65cd390a0fdb40592906a"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102435,11 +102490,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+              "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
                 "files": 1229,
-                "sha256": "fca0878eb07fc010b20a0453783e2237158804678efcc4d36a71e3f1a66ba842"
+                "sha256": "1abe2af112c2e9acb66462a8cb472aa4580c8b3d173f848a029c43490fc82057"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102460,7 +102515,7 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "TWO_CLEAN_OFFLINE_SELECTED_C3_BUILDS_SAME_CONTAINER_PATH_ONLY",
-          "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
+          "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622"
         }
       },
       "owner_pause_after_rev681": {
@@ -102485,31 +102540,14 @@
       },
       "selected_local_build_recovery": {
         "status": "VERIFIED_SCOPED",
-        "revision": 688,
-        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
         "scope": "SELECTED_LOCAL_BUILD_RECOVERY",
         "physical_operation_authorized": false,
         "release_authorized": false,
         "observation": "Exact Rev685 public local recovery CLI reverified.",
-        "tested_commit": "1162129de264dc8fa0562e50b44471ddab296374",
-        "focused_checks": {
-          "status": "PARTIAL_PASS_LOCAL",
-          "build_driver_tests": "11/11 PASS (first local run 10/11 due to incorrect expected command index in test; corrected and all passed)",
-          "reproducibility_comparator_tests": "8/8 PASS",
-          "workflow_shell_yaml_syntax": "PASS",
-          "actual_prior_committed_stage": "483 exact blobs; untracked candidate excluded",
-          "actual_c3_public_recovery": "PASS: real CLI second clean offline build and anchored exclusive ZIP publication",
-          "package_tests": "NOT_RUN_LOCAL: actual C3 fixtures required",
-          "actual_c3_two_builds": "PASS: eight raw output identities, same pinned context",
-          "actual_ci_comparator_tests": "8/8",
-          "actual_ci_driver_tests": "11/11",
-          "source_whitespace_self_check": "pass",
-          "actual_c3_retained_input_tests": "40/40",
-          "actual_c3_package_tests": "111/111",
-          "actual_c3_inventory_tests": "10/10",
-          "actual_c3_partition_fit_tests": "11/11",
-          "actual_c3_image_identity_refusals": "4/4"
-        },
+        "tested_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
+        "focused_checks": "11/11",
         "reproducibility": {
           "all_outputs_equal": true,
           "artifact_uploaded": false,
@@ -102529,36 +102567,36 @@
               "locale": "C.UTF-8",
               "outputs": {
                 "app": {
-                  "bytes": 665376,
-                  "sha256": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6"
+                  "bytes": 665424,
+                  "sha256": "ecd00f8d224a26ad0f4d60be1a6ec547df496276499b725c412477f1adb6094c"
                 },
                 "compile_commands": {
                   "bytes": 11675688,
                   "sha256": "6116312a91d8ef216124c4870b20a6fbef6b4d198ef58754bdb47283da10faa9"
                 },
                 "elf": {
-                  "bytes": 13933360,
-                  "sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776"
+                  "bytes": 13933476,
+                  "sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8"
                 },
                 "inventory": {
                   "bytes": 1696566,
-                  "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c"
+                  "sha256": "5606c485913bc8f7693e2da64902a941b271004521363858d1da2a402d3d2b1e"
                 },
                 "manifest": {
-                  "bytes": 223543,
-                  "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
+                  "bytes": 223544,
+                  "sha256": "f61a41575264f532466e149fb1573a8a4c46610bcb8e64bfa5f17800b2310b52"
                 },
                 "map": {
                   "bytes": 7320660,
-                  "sha256": "bf22021f9898bbde7cc2577e4a9d9f5472185adc60944498d03f8090e8c3e853"
+                  "sha256": "34baeea4a07baccfb456a6608a5d890043fe1f071cc9efd550028d3cf1731222"
                 },
                 "partition_table": {
                   "bytes": 3072,
                   "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
                 },
                 "zip": {
-                  "bytes": 2587351,
-                  "sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823"
+                  "bytes": 2587400,
+                  "sha256": "00e0d2455aab3682a9b82508054755b3d27e3b256eb65cd390a0fdb40592906a"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102568,11 +102606,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+              "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
                 "files": 1229,
-                "sha256": "fca0878eb07fc010b20a0453783e2237158804678efcc4d36a71e3f1a66ba842"
+                "sha256": "1abe2af112c2e9acb66462a8cb472aa4580c8b3d173f848a029c43490fc82057"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102592,36 +102630,36 @@
               "locale": "C.UTF-8",
               "outputs": {
                 "app": {
-                  "bytes": 665376,
-                  "sha256": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6"
+                  "bytes": 665424,
+                  "sha256": "ecd00f8d224a26ad0f4d60be1a6ec547df496276499b725c412477f1adb6094c"
                 },
                 "compile_commands": {
                   "bytes": 11675688,
                   "sha256": "6116312a91d8ef216124c4870b20a6fbef6b4d198ef58754bdb47283da10faa9"
                 },
                 "elf": {
-                  "bytes": 13933360,
-                  "sha256": "f24270493411768c251aeca7dd57dba416f02bb93358d8e7bfc1b898ff98b776"
+                  "bytes": 13933476,
+                  "sha256": "51e2ec75abb9efbb698cc2441ed65533e02acf00712d1923bfd69971e7843cf8"
                 },
                 "inventory": {
                   "bytes": 1696566,
-                  "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c"
+                  "sha256": "5606c485913bc8f7693e2da64902a941b271004521363858d1da2a402d3d2b1e"
                 },
                 "manifest": {
-                  "bytes": 223543,
-                  "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
+                  "bytes": 223544,
+                  "sha256": "f61a41575264f532466e149fb1573a8a4c46610bcb8e64bfa5f17800b2310b52"
                 },
                 "map": {
                   "bytes": 7320660,
-                  "sha256": "bf22021f9898bbde7cc2577e4a9d9f5472185adc60944498d03f8090e8c3e853"
+                  "sha256": "34baeea4a07baccfb456a6608a5d890043fe1f071cc9efd550028d3cf1731222"
                 },
                 "partition_table": {
                   "bytes": 3072,
                   "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
                 },
                 "zip": {
-                  "bytes": 2587351,
-                  "sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823"
+                  "bytes": 2587400,
+                  "sha256": "00e0d2455aab3682a9b82508054755b3d27e3b256eb65cd390a0fdb40592906a"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102631,11 +102669,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+              "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
                 "files": 1229,
-                "sha256": "fca0878eb07fc010b20a0453783e2237158804678efcc4d36a71e3f1a66ba842"
+                "sha256": "1abe2af112c2e9acb66462a8cb472aa4580c8b3d173f848a029c43490fc82057"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102656,10 +102694,10 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "TWO_CLEAN_OFFLINE_SELECTED_C3_BUILDS_SAME_CONTAINER_PATH_ONLY",
-          "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
+          "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622"
         },
         "driver": {
-          "archive_sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823",
+          "archive_sha256": "00e0d2455aab3682a9b82508054755b3d27e3b256eb65cd390a0fdb40592906a",
           "artifact_uploaded": false,
           "cross_build_outputs_equal": true,
           "dependency": {
@@ -102673,12 +102711,12 @@
           "recovery_build_offline": true,
           "release_authorized": false,
           "runtime_executed": false,
-          "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+          "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
           "staged_committed_blobs": 495
         },
         "recovery": {
-          "archive_bytes": 2587351,
-          "archive_sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823",
+          "archive_bytes": 2587400,
+          "archive_sha256": "00e0d2455aab3682a9b82508054755b3d27e3b256eb65cd390a0fdb40592906a",
           "artifact_uploaded": false,
           "dependency": {
             "component_files": 733,
@@ -102692,7 +102730,7 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "OFFLINE_LOCAL_QUARANTINE_EVIDENCE_RECOVERY_ONLY",
-          "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+          "source_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
           "staged_committed_blobs": 495
         }
       },
@@ -103446,9 +103484,9 @@
       },
       "selected_shared_status": {
         "status": "VERIFIED_SCOPED",
-        "revision": 687,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
-        "tested_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
+        "tested_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
         "scope": "NON_ACTUATING_SYNCHRONOUS_LOCAL_READ_ONLY_STATUS_FIXTURE",
         "projection_cases": "3/3",
         "physical_operation_authorized": false,
@@ -103474,9 +103512,9 @@
       },
       "selected_browser_status": {
         "status": "VERIFIED_SCOPED",
-        "revision": 688,
-        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
-        "tested_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+        "revision": 689,
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
+        "tested_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
         "scope": "ACTUAL_CHROMIUM_LOOPBACK_SDK_EXACT_CAPTURE_READ_ONLY",
         "browser_cases": "23/23",
         "browser": "Chrome/158.0.8127.88",
@@ -103501,19 +103539,292 @@
         "next_single_revision": 689
       },
       "owner_resume_rev689_to_rev691": {
-        "status": "EXPLICIT_OWNER_RESUME",
+        "status": "IN_PROGRESS",
         "input_revision": 688,
         "verification_target": 691,
+        "completed": [
+          689
+        ],
         "count_failed_or_docs_only": false
       },
       "selected_owner_status_read": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 689,
-        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-OWNER-STATUS-READ-REV689-VERIFIED.json",
+        "tested_commit": "a8d86f4e4399547788d24913f1986c225b5b2622",
         "scope": "OWNER_LOCAL_SYNCHRONOUS_STATUS_READ_ONLY",
+        "observation": "Bind the selected typed status response to a one-use quiet serialized owner notification turn and exact root/task identity. Revoke on dispatch, STOP, wait/clock failure and retirement; refuse foreign root/task, no-loop, duplicate, or nonquiet reads. No selected listener or external transport.",
+        "comparison": {
+          "baseline_revision": 688,
+          "baseline_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+          "baseline_job_id": 164146637754,
+          "same_environment_fields": {
+            "sdk_commit": true,
+            "sdk_image": true,
+            "epoch": true,
+            "sdkconfig": true,
+            "dependency_lock": true,
+            "normalized_compile_commands_sha256": true,
+            "compile_commands": true
+          },
+          "matched_environment": true,
+          "selected_app_before_bytes": 665376,
+          "selected_app_after_bytes": 665424,
+          "selected_app_delta_bytes": 48,
+          "selected_section_delta_bytes": {
+            ".dram0.bss": 0,
+            ".dram0.data": 0,
+            ".flash.rodata": 0,
+            ".flash.text": 48,
+            ".iram0.text": 0
+          },
+          "selected_frame_records_before": {
+            "NetworkOwnerLoop<Root>::dispatch(bool)": [
+              {
+                "bytes": 208,
+                "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:161:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                "kind": "static"
+              }
+            ],
+            "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+              {
+                "bytes": 176,
+                "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:93:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                "kind": "static"
+              }
+            ],
+            "NetworkOwnerLoop<Root>::dispatch_notifications_into(": [],
+            "SdkNetworkOwnerLoop<Root>::advance()": [
+              {
+                "bytes": 64,
+                "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:52:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+                "kind": "static"
+              }
+            ],
+            "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+            "SelectedRuntimeRoot::providers_unavailable()": [
+              {
+                "bytes": 112,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:54:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                "kind": "static"
+              }
+            ],
+            "report_boot_heap()": [
+              {
+                "bytes": 128,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+                "kind": "static"
+              }
+            ],
+            "report_boot_reset()": [
+              {
+                "bytes": 16,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:19:24:void {anonymous}::report_boot_reset()",
+                "kind": "static"
+              }
+            ],
+            "report_boot_stack()": [
+              {
+                "bytes": 16,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:27:24:void {anonymous}::report_boot_stack()",
+                "kind": "static"
+              }
+            ],
+            "report_heap_sample(": [
+              {
+                "bytes": 0,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:44:24:void {anonymous}::report_heap_sample(const char*, const thm::ResourceSample&, unsigned int, unsigned int)",
+                "kind": "static"
+              }
+            ],
+            "void app_main()": [
+              {
+                "bytes": 432,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+                "kind": "static"
+              }
+            ]
+          },
+          "selected_frame_records_after": {
+            "NetworkOwnerLoop<Root>::dispatch(bool)": [
+              {
+                "bytes": 208,
+                "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:181:37:thm::qualification::NetworkLoopResult thm::qualification::NetworkOwnerLoop<Root>::dispatch(bool) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                "kind": "static"
+              }
+            ],
+            "NetworkOwnerLoop<Root>::dispatch_notifications(": [
+              {
+                "bytes": 176,
+                "function": "/COMPONENT_MAIN_DIR/network_owner_loop.hpp:106:43:thm::qualification::NetworkOwnerEventResult thm::qualification::NetworkOwnerLoop<Root>::dispatch_notifications(uint32_t) [with Root = thm::qualification::SelectedRuntimeRoot]",
+                "kind": "static"
+              }
+            ],
+            "NetworkOwnerLoop<Root>::dispatch_notifications_into(": [],
+            "SdkNetworkOwnerLoop<Root>::advance()": [
+              {
+                "bytes": 64,
+                "function": "/COMPONENT_MAIN_DIR/sdk_network_owner_loop.hpp:57:43:thm::qualification::NetworkOwnerEventResult thm::qualification::SdkNetworkOwnerLoop<Root>::advance() [with Root = thm::qualification::SelectedRuntimeRoot]",
+                "kind": "static"
+              }
+            ],
+            "SelectedRuntimeRoot::SelectedRuntimeRoot()": [],
+            "SelectedRuntimeRoot::providers_unavailable()": [
+              {
+                "bytes": 112,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:66:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                "kind": "static"
+              }
+            ],
+            "report_boot_heap()": [
+              {
+                "bytes": 128,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:57:24:void {anonymous}::report_boot_heap()",
+                "kind": "static"
+              }
+            ],
+            "report_boot_reset()": [
+              {
+                "bytes": 16,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:19:24:void {anonymous}::report_boot_reset()",
+                "kind": "static"
+              }
+            ],
+            "report_boot_stack()": [
+              {
+                "bytes": 16,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:27:24:void {anonymous}::report_boot_stack()",
+                "kind": "static"
+              }
+            ],
+            "report_heap_sample(": [
+              {
+                "bytes": 0,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:44:24:void {anonymous}::report_heap_sample(const char*, const thm::ResourceSample&, unsigned int, unsigned int)",
+                "kind": "static"
+              }
+            ],
+            "void app_main()": [
+              {
+                "bytes": 432,
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.cpp:84:17:void app_main()",
+                "kind": "static"
+              }
+            ]
+          },
+          "matched_frame_sizes": {
+            "NetworkOwnerLoop<Root>::dispatch(bool)": {
+              "before": [
+                208
+              ],
+              "after": [
+                208
+              ]
+            },
+            "NetworkOwnerLoop<Root>::dispatch_notifications(": {
+              "before": [
+                176
+              ],
+              "after": [
+                176
+              ]
+            },
+            "NetworkOwnerLoop<Root>::dispatch_notifications_into(": {
+              "before": [],
+              "after": []
+            },
+            "SdkNetworkOwnerLoop<Root>::advance()": {
+              "before": [
+                64
+              ],
+              "after": [
+                64
+              ]
+            },
+            "SelectedRuntimeRoot::SelectedRuntimeRoot()": {
+              "before": [],
+              "after": []
+            },
+            "SelectedRuntimeRoot::providers_unavailable()": {
+              "before": [
+                112
+              ],
+              "after": [
+                112
+              ]
+            },
+            "report_boot_heap()": {
+              "before": [
+                128
+              ],
+              "after": [
+                128
+              ]
+            },
+            "report_boot_reset()": {
+              "before": [
+                16
+              ],
+              "after": [
+                16
+              ]
+            },
+            "report_boot_stack()": {
+              "before": [
+                16
+              ],
+              "after": [
+                16
+              ]
+            },
+            "report_heap_sample(": {
+              "before": [
+                0
+              ],
+              "after": [
+                0
+              ]
+            },
+            "void app_main()": {
+              "before": [
+                432
+              ],
+              "after": [
+                432
+              ]
+            }
+          },
+          "retained_bridge_sections_before": {
+            ".dram0.bss": 22472,
+            ".dram0.data": 7900,
+            ".flash.rodata": 129936,
+            ".flash.text": 507402,
+            ".iram0.text": 35362
+          },
+          "retained_bridge_sections_after": {
+            ".dram0.bss": 22472,
+            ".dram0.data": 7900,
+            ".flash.rodata": 129936,
+            ".flash.text": 507454,
+            ".iram0.text": 35362
+          },
+          "retained_bridge_section_delta_bytes": {
+            ".dram0.bss": 0,
+            ".dram0.data": 0,
+            ".flash.rodata": 0,
+            ".flash.text": 52,
+            ".iram0.text": 0
+          },
+          "missing_records_inferred_zero": false,
+          "runtime_executed": false,
+          "call_chain_bound": false,
+          "optimization_acceptance": false,
+          "decision": "Scoped owner-local software integration and exact C3 static comparison; no runtime performance, physical, legal, independent or product acceptance."
+        },
         "physical_operation_authorized": false,
         "release_authorized": false,
-        "observation": "Bind the selected typed status response to a one-use quiet serialized owner notification turn and exact root/task identity. Revoke on dispatch, STOP, wait/clock failure and retirement; refuse foreign root/task, no-loop, duplicate, or nonquiet reads. No selected listener or external transport."
+        "selected_listener_registered": false,
+        "external_transport_admitted": false
       }
     },
     "historical_integration_through_rev360": {
