@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 48/48, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
+    "priority": "WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 50/50, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,7 +85382,7 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 48/48, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
+    "next": "WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 50/50, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 48/48, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
+      "next_executable_action": "WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 50/50, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,

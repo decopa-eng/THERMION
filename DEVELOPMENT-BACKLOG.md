@@ -1,5 +1,7 @@
 # THERMION — Master development backlog
 
+Rev669 real-build corrective attempt: run 52940611373, job 163905606815, exact source 53eb5e03e8915d7450261bb85f27f470bb8fff21, reached generated dependency inventory but rejected valid-source identity shape (positive byte requirement). Permit only exact empty SHA-256 for zero-byte source, bind exact empty input names, add positive/negative controls. Expected 50 package cases; preserve initial failure. WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 50/50, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.
+
 Rev669 corrective source attempt: Rev668 first target job 163903461946 passed 39 package controls but failed in static web evidence audit: NameError for the SDK image parser after extraction. Retain the existing explicit parser import for the distinct segment observation, without modifying runtime code. Reverify exact corrected source; no failed or corrective attempt counted as another revision.
 
 Rev669 index correction: first source CI documentation run 52940091750 failed because active overlay revision remained 667; correct only its live revision pointer. Source code unchanged; retain failure and exact source/record identities.

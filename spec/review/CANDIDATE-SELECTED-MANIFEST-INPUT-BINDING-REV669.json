@@ -32,7 +32,7 @@
     "firmware/candidate_signed_exchange/test_selected_quarantine_package.py"
   ],
   "change": "Close unverified selected profile and build manifest fields with exact pinned SDK/target/profile, normalized compile-input and group accounting, first-party source identity, component observations and explicit false authority. Cross-check companion and dependency evidence; no authenticity or license conclusion.",
-  "next_executable_action": "WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 48/48, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
+  "next_executable_action": "WF-20 / WF-19: exact Rev669 scoped build-audit verification; retained inputs 28/28, package 50/50, inventory 8/8, native 5339/5339 each, exact isolated and selected C3 link, bridge and record checks. Explicit owner authorization through Rev670 only.",
   "expected_isolated_units": 87,
   "expected_native_checks": 5339,
   "local_focused": {
@@ -43,6 +43,15 @@
   "expected_focused_tests": {
     "retained": 28,
     "package": 48,
+    "inventory": 8
+  },
+  "corrective_expectations": {
+    "prior_exact_source": "53eb5e03e8915d7450261bb85f27f470bb8fff21",
+    "failed_workflow": 52940611373,
+    "failed_job": 163905606815,
+    "diagnostic": "invalid compile source inventory: positive-size requirement too strict for legitimate empty compiler input; exact empty SHA only, record observed names",
+    "retained": 28,
+    "package": 50,
     "inventory": 8
   }
 }
