@@ -73,22 +73,31 @@ public:
     // with a later dashboard read (that read can itself observe loss).
     // No display cache, extra polling cadence or provider start.
     [[nodiscard]] NetworkOwnerEventResult dispatch_notifications(std::uint32_t bits) noexcept {
-        // One named event result on every path, eligible for NRVO.
-        // Keep terminal, STOP and display results mutually exclusive.
         NetworkOwnerEventResult result{};
-        if(busy_)return result;
-        if(input_lost_){result.network.state=NetworkLoopState::input_lost;return result;}
-        if(notification_invalid_){result.network.state=NetworkLoopState::notification_invalid;return result;}
+        dispatch_notifications_into(bits,result);
+        return result;
+    }
+    // Caller owns the output for this serialized dispatch. Retire every
+    // previous observation before testing busy, terminal, STOP or time.
+    // The result is not shared with a producer, callback or nested turn.
+    // This avoids a second full event temporary after the SDK wait.
+    void dispatch_notifications_into(std::uint32_t bits,NetworkOwnerEventResult& result) noexcept {
+        result.network.state=NetworkLoopState::invalid;
+        result.network.turn.reset();result.network.wake.reset();
+        result.stop.reset();result.display.reset();
+        if(busy_)return;
+        if(input_lost_){result.network.state=NetworkLoopState::input_lost;return;}
+        if(notification_invalid_){result.network.state=NetworkLoopState::notification_invalid;return;}
         if(bits&owner_input_loss_bit){
             struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
             input_lost_=true;initialized_=false;display_pending_=false;wake_.reset();
             if(!failed_)root_.close();
             result.network.state=NetworkLoopState::input_lost;
-            return result;
+            return;
         }
         // Clock failure already closed the root. Preserve the terminal
         // result before any new STOP, presentation or work dispatch.
-        if(failed_){result.network.state=NetworkLoopState::clock_failed;return result;}
+        if(failed_){result.network.state=NetworkLoopState::clock_failed;return;}
         // The reserved slot is a typed local protocol. Unknown bits are
         // not a timeout or permission to drive known coalesced work.
         // Retire with logical STOP via close(), without a false STOP
@@ -98,14 +107,14 @@ public:
             notification_invalid_=true;initialized_=false;display_pending_=false;wake_.reset();
             root_.close();
             result.network.state=NetworkLoopState::notification_invalid;
-            return result;
+            return;
         }
-        if(bits&owner_stop_bit){result.stop=local_stop();return result;}
+        if(bits&owner_stop_bit){result.stop=local_stop();return;}
         if(bits&owner_display_bit)display_pending_=true;
         result.network=dispatch((bits&owner_work_bit)!=0);
         if(result.network.state==NetworkLoopState::clock_failed||result.network.state==NetworkLoopState::invalid)
             display_pending_=false;
-        if(result.network.state!=NetworkLoopState::waiting||!display_pending_)return result;
+        if(result.network.state!=NetworkLoopState::waiting||!display_pending_)return;
         display_pending_=false;
         struct Guard{bool& busy;explicit Guard(bool& b) noexcept:busy(b){b=true;}~Guard(){busy=false;}} guard(busy_);
         result.display=root_.local_dashboard();
@@ -114,18 +123,18 @@ public:
         // clock retires the root just as it does after network work.
         const auto after=platform_monotonic_tick();
         if(!after||(last_&&*after<*last_)){
-            result.display.reset();result.network=clock_failed();return result;
+            result.display.reset();result.network=clock_failed();return;
         }
         last_=after;
         // Consume the attempted request, not the due network turn. Keep
         // the original now-due wake even if the dashboard observed
         // retirement; the SDK adapter must not wait indefinitely. No
         // automatic display retry or coalesced network claim.
-        if(wake_&&*after>=*wake_){result.display.reset();return result;}
+        if(wake_&&*after>=*wake_){result.display.reset();return;}
         if(result.display->wifi==WifiConnectionState::retired||result.display->wifi==WifiConnectionState::closed){
             initialized_=false;wake_.reset();result.network.wake.reset();
         }
-        return result;
+        return;
     }
     // signaled bypasses the wake only for an explicit owner event/new work.
     // Early timer dispatch is cheap: no root/provider read. Missing or

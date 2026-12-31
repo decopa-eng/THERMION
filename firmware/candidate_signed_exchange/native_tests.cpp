@@ -6957,6 +6957,53 @@ void application_wifi_setup_tests(){
             CandidateLocalDisplay local_dashboard() noexcept {++displays;return {};}
             void close() noexcept {++closes;}
         } witness;
+        // Reused output must never expose the earlier wake/STOP/display/
+        // claim; exercise actual dispatch (including terminal priority)
+        // with all mutually exclusive slots intentionally poisoned.
+        const auto poison=[](NetworkOwnerEventResult& result) noexcept {
+            result.network.state=NetworkLoopState::serviced;
+            result.network.turn.emplace();result.network.wake=123;
+            result.stop=thm::LocalStopStatus::delivered_mock;result.display.emplace();
+        };
+        const auto empty=[](NetworkOwnerEventResult const& result) noexcept {
+            return !result.network.turn&&!result.network.wake&&!result.stop&&!result.display;
+        };
+        LossRoot reused_root;
+        NetworkOwnerLoop reused(reused_root,1000,5000);
+        NetworkOwnerEventResult result{};
+        poison(result);reused.dispatch_notifications_into(owner_stop_bit|owner_display_bit|owner_work_bit,result);
+        check(result.network.state==NetworkLoopState::invalid&&result.stop==thm::LocalStopStatus::delivered_mock&&
+              !result.network.turn&&!result.network.wake&&!result.display&&reused_root.stops==1&&
+              !reused_root.polls&&!reused_root.displays,"owned output removes stale claims before STOP");
+        poison(result);reused.dispatch_notifications_into(0,result);
+        check(result.network.state==NetworkLoopState::serviced&&result.network.turn&&
+              !result.stop&&!result.display&&reused_root.polls==1,"owned output clears prior STOP and display on work");
+        poison(result);reused.dispatch_notifications_into(owner_display_bit,result);
+        check(result.network.state==NetworkLoopState::waiting&&result.display&&
+              !result.stop&&!result.network.turn&&reused_root.displays==1,
+              "owned output keeps explicit display separate from network result");
+        poison(result);reused.dispatch_notifications_into(16U|owner_stop_bit,result);
+        check(result.network.state==NetworkLoopState::notification_invalid&&empty(result)&&reused_root.closes==1&&
+              reused_root.stops==1,"owned output rejects malformed notifications without retaining claims");
+        poison(result);reused.dispatch_notifications_into(owner_stop_bit|owner_display_bit,result);
+        check(result.network.state==NetworkLoopState::notification_invalid&&empty(result)&&reused_root.closes==1,
+              "terminal invalid dispatch clears all reused output");
+        LossRoot loss_root;
+        NetworkOwnerLoop loss_loop(loss_root,2,1);
+        poison(result);loss_loop.dispatch_notifications_into(owner_input_loss_bit|owner_stop_bit|16U,result);
+        check(result.network.state==NetworkLoopState::input_lost&&empty(result)&&loss_root.closes==1&&
+              !loss_root.stops&&!loss_root.polls,"owned output preserves input-loss priority");
+        LossRoot cadence_root;
+        NetworkOwnerLoop cadence_loop(cadence_root,2,1);
+        poison(result);cadence_loop.dispatch_notifications_into(0,result);
+        check(result.network.state==NetworkLoopState::invalid&&empty(result)&&!cadence_root.polls,
+              "invalid cadence returns no stale event");
+        LossRoot clock_root;
+        NetworkOwnerLoop clock_result_loop(clock_root,1,2);
+        (void)clock_result_loop.wait_clock_failed();
+        poison(result);clock_result_loop.dispatch_notifications_into(owner_stop_bit,result);
+        check(result.network.state==NetworkLoopState::clock_failed&&empty(result)&&
+              clock_root.closes==1&&!clock_root.stops,"owned output preserves clock-failure retirement");
         NetworkOwnerLoop invalid(witness,2,1);
         const auto first=invalid.dispatch_notifications(owner_input_loss_bit|owner_stop_bit|owner_work_bit|owner_display_bit);
         const auto again=invalid.dispatch_notifications(owner_input_loss_bit);

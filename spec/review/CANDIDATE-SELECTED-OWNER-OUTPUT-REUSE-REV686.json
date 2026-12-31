@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-13-01",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned SDK contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 686,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "a97ef6f71d975f466bc71e57503ff7aa3720d38d",
+  "input_content_tree": "75e6daa11afc4e74ae5634a1ee33e9f53234462e",
+  "branch": "integration/rev686-owner-output-reuse",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-HEAP-SAMPLER-OWNED-OUTPUT-REV685-VERIFIED.json",
+  "previous_verified_commit": "9dae8078fc312e46a2a403674aeebb473e82f122",
+  "owner_instruction": "Four real verified revisions Rev683–686; stop after Rev686, failures and docs-only do not count. Physical/field/USB Flasher excluded.",
+  "changes": [
+    "Retire all previous event observations before serialized notification dispatch.",
+    "Preserve by-value entry, use owned event after SDK wait for advance and advance_until.",
+    "Eight new real native checks with poisoned outputs: STOP, work, display, malformed, terminal, input loss, invalid cadence and clock failure.",
+    "Capture optional actual C3 dispatch_into per-function frame evidence without inferring absent frames equal zero."
+  ],
+  "change": "Reuse an exclusively owned NetworkOwnerEventResult after actual SDK notification wait instead of constructing and assigning a second full result. Preserve original notification grammar, ready/wake/timeout, caller identity, terminal and STOP priority, and no stale claim/display/turn/wake. No new authority or execution.",
+  "next_executable_action": "Rev686 / WF-13/WF-19/WF-10/WF-11: reuse the serialized SDK owner event result after notification wait; verify notification/STOP/display/input-loss/terminal priority, no stale output, exact native 5357 per profile, direct SDK Linux staging and selected C3 build/resource observations. Stop only after exact verification of Rev686.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5357,
+  "local_focused": {
+    "status": "PARTIAL_PASS_LOCAL",
+    "header_stub": "8/8 owner output and 7/7 fake RTOS wait checks with actual patched headers, minimal dependencies, warnings and UBSan in scratch preflight; not actual SDK/native CI, not independent acceptance.",
+    "documentation_consistency": "PASS pending exact source CI",
+    "C3_measurement": "PENDING_CI"
+  },
+  "expected_focused_tests": {
+    "fit": 11,
+    "inventory": 10,
+    "retained": 40,
+    "package": 111,
+    "metrics_cost": 11,
+    "build_driver": 11,
+    "reproducibility": 8,
+    "boot_elapsed": 10
+  },
+  "prior_main_ci": {
+    "head": "a97ef6f71d975f466bc71e57503ff7aa3720d38d",
+    "status": "Exact prior Rev685 source jobs verified and main nonforce fast-forward/tree confirmed; automatic main reruns evaluated separately."
+  }
+}

@@ -97,7 +97,8 @@ for c in json.loads((build/"compile_commands.json").read_text()):
     if rel==entry:entry_stack=stack_for_command(c,args,build,
         ("void app_main()", "report_boot_reset()", "report_boot_heap()", "report_boot_stack()", "report_heap_sample("),
         ("SelectedRuntimeRoot::SelectedRuntimeRoot()", "SdkNetworkOwnerLoop<Root>::advance()",
-         "NetworkOwnerLoop<Root>::dispatch_notifications(", "SelectedRuntimeRoot::providers_unavailable()",
+         "NetworkOwnerLoop<Root>::dispatch_notifications(", "NetworkOwnerLoop<Root>::dispatch_notifications_into(",
+         "SelectedRuntimeRoot::providers_unavailable()",
          "NetworkOwnerLoop<Root>::dispatch(bool)"))
     if rel==probe:
         obj=object_path(c,args,build)

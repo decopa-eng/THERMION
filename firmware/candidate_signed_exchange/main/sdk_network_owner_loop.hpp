@@ -72,7 +72,7 @@ public:
             timeout=static_cast<TickType_t>(owner_wait_ticks(*now,*result.network.wake,
                 static_cast<std::uint32_t>(configTICK_RATE_HZ),cap));
         }
-        result=loop_.dispatch_notifications(take(timeout));
+        loop_.dispatch_notifications_into(take(timeout),result);
         return result;
     }
     // A trusted co-owned local lane supplies an absolute monotonic wake.
@@ -101,7 +101,7 @@ public:
         static_assert(cap>0&&configTICK_RATE_HZ>0);
         const auto timeout=static_cast<TickType_t>(owner_wait_ticks(*now,upper,
             static_cast<std::uint32_t>(configTICK_RATE_HZ),cap));
-        result=loop_.dispatch_notifications(take(ready()?TickType_t{0}:timeout));
+        loop_.dispatch_notifications_into(take(ready()?TickType_t{0}:timeout),result);
         return result;
     }
 };
