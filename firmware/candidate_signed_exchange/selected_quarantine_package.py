@@ -67,8 +67,9 @@ def strict_json(raw):
 
 def validate_retained_semantics(inv, summary):
     """Cross-check structure, not the authenticity of supplied hashes."""
-    from collections import defaultdict
-    from selected_retained_inputs import component_license_observations, union_bytes, uncovered_spans
+    from collections import Counter, defaultdict
+    from selected_retained_inputs import (component_license_observations, union_bytes, uncovered_spans,
+                                          recompute_linker_gap, UNRESOLVED_INPUT_REASONS)
     def integer(value, minimum=0):
         return type(value) is int and value >= minimum
     def identity(value):
@@ -140,6 +141,7 @@ def validate_retained_semantics(inv, summary):
         rows[name].append(row)
     if not rows:
         raise ValueError("retained span coverage incomplete")
+    gap_lines=set(); unresolved_counts=Counter()
     for k,v in sections.items():
         spans=coverage[k]
         missing=uncovered_spans(v["address"],v["address"]+v["elf_bytes"],spans)
@@ -147,6 +149,23 @@ def validate_retained_semantics(inv, summary):
             or v.get("unattributed_spans")!=missing
             or v["unattributed_bytes"]!=sum(b-a for a,b in missing)):
             raise ValueError("allocated section union or gap mismatch")
+        gap=v.get("linker_gap_evidence")
+        if not isinstance(gap,dict) or not isinstance(gap.get("elf_section_row"),str):
+            raise ValueError("missing exact ELF linker gap evidence")
+        actual=recompute_linker_gap(k,v["address"],v["address"]+v["elf_bytes"],
+                                   gap["elf_section_row"],spans,gap.get("fill_rows"),gap.get("unresolved_input_rows"))
+        if (json.dumps(gap,sort_keys=True,separators=(",",":"))!=json.dumps(actual,sort_keys=True,separators=(",",":"))
+            or actual["explicit_fill_bytes"]+actual["unexplained_bytes"]!=v["unattributed_bytes"]):
+            raise ValueError("linker gap disposition mismatch")
+        for row in [*actual["fill_rows"],*actual["unresolved_input_rows"]]:
+            if row["line"] in gap_lines:
+                raise ValueError("duplicate linker map evidence line")
+            gap_lines.add(row["line"])
+        unresolved_counts.update(row["reason"] for row in actual["unresolved_input_rows"])
+    for reason in UNRESOLVED_INPUT_REASONS:
+        counted=link["unresolved_map_rows"].get(reason,0)
+        if not integer(counted) or (unresolved_counts[reason]>counted if reason=="outside_elf_section" else unresolved_counts[reason]!=counted):
+            raise ValueError("unresolved linker input accounting mismatch")
     # Every previously ambiguous row claimed resolved must be present
     # in the exact occurrence and section, not just in an aggregate count.
     resolved_keys=set()
@@ -343,7 +362,7 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     link=inv.get("retained_link_evidence",{})
     sbom=inv.get("sbom_evidence",{})
     summary=binding.get("retained_link_evidence",{})
-    if inv.get("schema_version")!=4 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
+    if inv.get("schema_version")!=5 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
         raise ValueError("retained input evidence scope")
     if link.get("elf_sha256")!=m["image_identity"]["embedded_elf_sha256"] or link.get("elf_sha256")!=m["companion_evidence"]["linked_elf"]["sha256"] or link.get("elf_sha256")!=summary.get("elf_sha256") or link.get("link_map_sha256")!=inv.get("link_map_sha256") or link.get("link_map_sha256")!=summary.get("link_map_sha256"):
         raise ValueError("retained input evidence identity")
@@ -462,6 +481,7 @@ def verify_archive(path, expected_source=None, expected_sha256=None):
             "app_bytes":len(entries[NAMES[1]]),"archive_created":True,
             "actual_app_integrity_recomputed":True,"generated_slot_metadata_checked":True,
             "build_manifest_inventory_binding_checked":True,"allocated_span_union_recomputed":True,
+            "linker_gap_disposition_recomputed":True,
             "artifact_uploaded":False,"flash_authorized":False,"ota_admitted":False,
             "device_compatibility_verified":False,"release_authorized":False,
             "product_acceptance":False,"runtime_executed":False}

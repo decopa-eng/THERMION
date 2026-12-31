@@ -11,7 +11,8 @@ from selected_archive_occurrences import (archive_occurrences, allocated_member_
                                           compile_match, symbol_evidence, member_symbol_evidence,
                                           corroborate_duplicate)
 from selected_retained_inputs import (allocated_sections, attribution, sbom_evidence, toolchain_license_evidence,
-                                      union_bytes, uncovered_spans, classify_provenance, observed_source_license_tags)
+                                      union_bytes, uncovered_spans, classify_provenance, observed_source_license_tags,
+                                      allocated_section_records, recompute_linker_gap)
 
 HEADER = "Linker script and memory map\n"
 ELF = """  [ 1] .flash.text PROGBITS 42000000 001000 000040 00 AX 0 0 4
@@ -55,7 +56,8 @@ class AttributionTests(unittest.TestCase):
         return self.sections_by_offset.get(occurrence["payload_offset"],set())
 
     def run_map(self,text=TEXT):
-        return attribution(HEADER+text,self.sections,self.build,self.roots,self.archives,self.inspect,self.inspect_sections,self.compiled)
+        return attribution(HEADER+text,self.sections,self.build,self.roots,self.archives,self.inspect,self.inspect_sections,self.compiled,
+                           elf_section_rows={k:v[2] for k,v in allocated_section_records(ELF).items()})
 
     def test_elf_alloc_only(self):
         self.assertEqual(self.sections,{".flash.text":(0x42000000,64),".dram0.bss":(0x3fc80000,16)})
@@ -78,6 +80,48 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(row["sections"][".flash.text"]["map_row_bytes"],24)
         self.assertEqual(row["sections"][".flash.text"]["union_bytes"],16)
         self.assertEqual(link["allocated_sections"][".flash.text"]["unattributed_spans"],[[0x42000028,0x42000040]])
+
+    def test_explicit_fill_and_remaining_unknown(self):
+        sections=self.run_map()["allocated_sections"]
+        text=sections[".flash.text"]["linker_gap_evidence"]
+        bss=sections[".dram0.bss"]["linker_gap_evidence"]
+        self.assertEqual((text["elf_section_type"],text["explicit_fill_bytes"],text["unexplained_bytes"]),("PROGBITS",24,0))
+        self.assertEqual(text["explicit_fill_spans"],[[0x42000028,0x42000040]])
+        self.assertEqual((bss["elf_section_type"],bss["explicit_fill_bytes"],bss["unexplained_bytes"]),("NOBITS",0,12))
+
+    def test_nobits_only_positive_fill_not_section_name(self):
+        text=TEXT.replace(".debug_info 0x0"," *fill* 0x3fc80004 0x4 0000\n.debug_info 0x0")
+        bss=self.run_map(text)["allocated_sections"][".dram0.bss"]["linker_gap_evidence"]
+        self.assertEqual((bss["non_file_backed_fill_bytes"],bss["other_fill_bytes"],bss["unexplained_bytes"]),(4,0,8))
+
+    def test_overlap_union_and_member_conflict(self):
+        text=TEXT.replace(" *fill* 0x42000028 0x18"," *fill* 0x42000024 0x10\n *fill* 0x42000030 0x10\n *fill* 0x42000030 0x10")
+        gap=self.run_map(text)["allocated_sections"][".flash.text"]["linker_gap_evidence"]
+        self.assertEqual((gap["observed_fill_union_bytes"],gap["fill_conflict_bytes"],gap["explicit_fill_bytes"],gap["unexplained_bytes"]),(28,4,24,0))
+        self.assertEqual(gap["fill_conflict_spans"],[[0x42000024,0x42000028]])
+
+    def test_unresolved_input_blocks_explicit_fill(self):
+        text=TEXT.replace(" *fill* 0x42000028 0x18"," .unknown 0x42000030 0x8 absent.o\n *fill* 0x42000028 0x18")
+        gap=self.run_map(text)["allocated_sections"][".flash.text"]["linker_gap_evidence"]
+        self.assertEqual((gap["explicit_fill_bytes"],gap["fill_conflict_bytes"],gap["unexplained_bytes"]),(16,8,8))
+        self.assertEqual(gap["unexplained_spans"],[[0x42000030,0x42000038]])
+
+    def test_malformed_outside_and_zero_fill_not_promoted(self):
+        text=TEXT.replace(" *fill* 0x42000028 0x18"," *fill* 0x42000028 malformed\n *fill* 0x42000030 0x20\n *fill* 0x42000028 0x0\n 0x42000028 . = ALIGN (0x40)")
+        out=self.run_map(text)
+        self.assertEqual(out["unresolved_map_rows"],{"unparsed_linker_fill_row":1,"outside_elf_fill_section":1})
+        gap=out["allocated_sections"][".flash.text"]["linker_gap_evidence"]
+        self.assertEqual((gap["explicit_fill_bytes"],gap["unexplained_bytes"]),(0,24))
+
+    def test_partial_outside_input_blocks_in_bounds_fill(self):
+        text=TEXT.replace(" *fill* 0x42000028 0x18"," .unknown 0x42000038 0x10 absent.o\n *fill* 0x42000028 0x18")
+        gap=self.run_map(text)["allocated_sections"][".flash.text"]["linker_gap_evidence"]
+        self.assertEqual((gap["explicit_fill_bytes"],gap["fill_conflict_bytes"],gap["unexplained_bytes"]),(16,8,8))
+
+    def test_elf_record_replay_rejects_wrong_bounds(self):
+        row=allocated_section_records(ELF)[".flash.text"][2]
+        with self.assertRaisesRegex(ValueError,"invalid ELF gap section record"):
+            recompute_linker_gap(".flash.text",0x42000000,0x42000041,row,[],[],[])
 
     def test_uncovered_spans_overlap_and_empty(self):
         self.assertEqual(uncovered_spans(0,10,[(1,4),(3,7),(9,10)]),[[0,1],[7,9]])

@@ -227,7 +227,7 @@ dependency_inventory=build_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,source_commit)
 retained_inputs,sbom=build_retained_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,elf,dependency_inventory,"riscv32-esp-elf-readelf","riscv32-esp-elf-ar")
-dependency_inventory.update(schema_version=4,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
+dependency_inventory.update(schema_version=5,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
 from collections import Counter
 def canonical_sha(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest()

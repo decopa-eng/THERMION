@@ -2,6 +2,7 @@ import json
 import hashlib
 from selected_image_identity import audit_image_identity
 from selected_image_fit import audit_image_fit
+from selected_retained_inputs import recompute_linker_gap
 import subprocess
 import sys
 from pathlib import Path
@@ -28,8 +29,11 @@ class PackageTests(unittest.TestCase):
         self.app=self.root/"app.bin";self.app.write_bytes(self.real_app)
         self.manifest=self.root/"manifest.json";self.inventory=self.root/"inventory.json"
         self.output=self.root/"package.zip"
+        self.elf_section_row="[ 1] .flash.text PROGBITS 00000064 001000 00000a 00 AX 0 0 4"
+        self.base_section={"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2,"unattributed_spans":[[108,110]],
+                           "linker_gap_evidence":recompute_linker_gap(".flash.text",100,110,self.elf_section_row,[[100,108]],[],[])}
         self.inv={"scope":"SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
-                  "source_commit":"1"*40,"schema_version":4,"complete_sbom":False,"license_review_complete":False,
+                  "source_commit":"1"*40,"schema_version":5,"complete_sbom":False,"license_review_complete":False,
                   "compile_commands_sha256":"a"*64,
                   "compile_input_files":{"first_party/firmware/candidate_signed_exchange/main/selected_runtime.cpp":{"sha256":"a"*64,"bytes":20},
                                          "sdk/components/a/a.c":{"sha256":"b"*64,"bytes":20}},
@@ -42,7 +46,7 @@ class PackageTests(unittest.TestCase):
                   "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
                       "elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
                       "retained_inputs":[{"input":"build/lib.a","member":"a.o","archive_occurrence":{"occurrence":1,"payload_offset":100,"sha256":"c"*64,"bytes":10},
-                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8,"map_spans":[[100,108]]}}}],"allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2,"unattributed_spans":[[108,110]]}},"unresolved_map_rows":{},
+                          "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8,"map_spans":[[100,108]]}}}],"allocated_sections":{".flash.text":json.loads(json.dumps(self.base_section))},"unresolved_map_rows":{},
                       "historical_name_ambiguous_or_missing_rows":0,"resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0,
                       "source_provenance_scope":"EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION"},
                   "sbom_evidence":{"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE","components":[{"license_concluded":"NOASSERTION","retention":"MATCHED_ALLOCATED_MAP_MEMBER",
@@ -89,7 +93,7 @@ class PackageTests(unittest.TestCase):
                                         "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,"artifact_uploaded":False,
                                         "retained_link_evidence":{"elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,
                                             "sbom_components":1,"toolchain_license_file_count":0,"retained_archive_members":1,
-                                            "allocated_sections":{".flash.text":{"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2,"unattributed_spans":[[108,110]]}},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
+                                            "allocated_sections":{".flash.text":json.loads(json.dumps(self.base_section))},"unresolved_map_rows":{},"toolchain_license_file_evidence":{},
                                             "matched_archive_count":1,"retained_direct_objects":0,
                                             "complete_sbom":False,"license_review_complete":False,"linked_code_attribution_complete":False,
                                             "license_conclusion":"NOASSERTION","retained_rows_sha256":self.row_digest,"sbom_components_sha256":self.component_digest,
@@ -365,6 +369,52 @@ class PackageTests(unittest.TestCase):
         self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]["map_spans"]=[[103,111]]
         self.rebind_mutated_inventory()
         with self.assertRaisesRegex(ValueError,"invalid exact retained map spans"):self.create()
+
+    def gap_fixture(self, fill_rows=(), unresolved_rows=()):
+        section=self.inv["retained_link_evidence"]["allocated_sections"][".flash.text"]
+        section["linker_gap_evidence"]=recompute_linker_gap(".flash.text",100,110,self.elf_section_row,[[100,108]],list(fill_rows),list(unresolved_rows))
+        self.rebind_section_summary()
+        return section["linker_gap_evidence"]
+
+    def test_explicit_fill_roundtrip(self):
+        gap=self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}])
+        self.assertEqual((gap["explicit_fill_bytes"],gap["unexplained_bytes"]),(2,0))
+        self.assertTrue(self.create()["linker_gap_disposition_recomputed"])
+
+    def test_rebound_fill_raw_span_drift(self):
+        gap=self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}])
+        gap["fill_rows"][0]["raw"]="*fill* 0x6d 0x1"
+        self.rebind_section_summary()
+        with self.assertRaisesRegex(ValueError,"invalid explicit linker fill row"):self.create()
+
+    def test_rebound_fill_overlaps_member(self):
+        gap=self.gap_fixture([{"line":8,"span":[106,110],"raw":"*fill* 0x6a 0x4"}])
+        gap.update(explicit_fill_spans=[[106,110]],explicit_fill_bytes=4,fill_conflict_bytes=0,fill_conflict_spans=[])
+        self.rebind_section_summary()
+        with self.assertRaisesRegex(ValueError,"linker gap disposition mismatch"):self.create()
+
+    def test_rebound_false_nobits_disposition(self):
+        gap=self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}])
+        gap.update(elf_section_type="NOBITS",non_file_backed_fill_bytes=2,other_fill_bytes=0)
+        self.rebind_section_summary()
+        with self.assertRaisesRegex(ValueError,"linker gap disposition mismatch"):self.create()
+
+    def test_rebound_unexplained_bytes(self):
+        gap=self.gap_fixture()
+        gap.update(unexplained_spans=[],unexplained_bytes=0)
+        self.rebind_section_summary()
+        with self.assertRaisesRegex(ValueError,"linker gap disposition mismatch"):self.create()
+
+    def test_rebound_duplicate_fill_line(self):
+        gap=self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}])
+        gap["fill_rows"].append(dict(gap["fill_rows"][0]))
+        self.rebind_section_summary()
+        with self.assertRaisesRegex(ValueError,"invalid linker gap row bounds or order"):self.create()
+
+    def test_rebound_unresolved_count_drift(self):
+        self.gap_fixture([{"line":8,"span":[108,110],"raw":"*fill* 0x6c 0x2"}],
+                         [{"line":9,"span":[109,110],"reason":"unresolved_input_path"}])
+        with self.assertRaisesRegex(ValueError,"unresolved linker input accounting mismatch"):self.create()
 
     def test_rebound_false_row_union(self):
         s=self.inv["retained_link_evidence"]["retained_inputs"][0]["sections"][".flash.text"]
