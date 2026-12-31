@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -180,6 +182,49 @@ class PackageTests(unittest.TestCase):
         self.m["dependency_inventory"]["retained_link_evidence"]["retained_components_without_license_observations"]=0
         self.manifest.write_text(json.dumps(self.m))
         with self.assertRaises(ValueError):self.create()
+
+    def test_expected_identity(self):
+        result=self.create()
+        self.assertEqual(result,verify_archive(self.output,result["source_commit"],result["archive_sha256"]))
+        for source,digest in (("2"*40,result["archive_sha256"]),(result["source_commit"],"0"*64)):
+            with self.assertRaises(ValueError):verify_archive(self.output,source,digest)
+        with self.assertRaises(ValueError):verify_archive(self.output,result["source_commit"])
+
+    def test_trailing_bytes_refused(self):
+        self.create()
+        with self.output.open("ab") as sink:sink.write(b"unbound trailer")
+        with self.assertRaises(ValueError):verify_archive(self.output)
+
+    def test_archive_comment_refused(self):
+        self.create()
+        with zipfile.ZipFile(self.output,"a") as archive:archive.comment=b"unbound comment"
+        with self.assertRaises(ValueError):verify_archive(self.output)
+
+    def test_duplicate_manifest_json_key_refused(self):
+        raw=self.manifest.read_text()
+        self.manifest.write_text('{"source_commit":"'+("1"*40)+'",'+raw[1:])
+        with self.assertRaises(ValueError):self.create()
+
+    def test_nonfinite_json_refused(self):
+        raw=self.inventory.read_text()
+        self.inventory.write_text('{"unrecognized":NaN,'+raw[1:])
+        self.m["dependency_inventory"]["sha256"]=sha(self.inventory.read_bytes())
+        self.m["dependency_inventory"]["bytes"]=self.inventory.stat().st_size
+        self.manifest.write_text(json.dumps(self.m))
+        with self.assertRaises(ValueError):self.create()
+
+    def test_read_only_cli_anchor(self):
+        result=self.create()
+        script=Path(__file__).with_name("selected_quarantine_package.py")
+        cmd=[sys.executable,str(script),str(self.output),"--expected-source",result["source_commit"],
+             "--expected-sha256",result["archive_sha256"]]
+        success=subprocess.run(cmd,capture_output=True,text=True,check=True)
+        self.assertEqual(json.loads(success.stdout),result)
+        cmd[-1]="0"*64
+        failure=subprocess.run(cmd,capture_output=True,text=True)
+        self.assertNotEqual(failure.returncode,0)
+        self.assertIn("REFUSED",failure.stderr)
+        self.assertEqual(sha(self.output.read_bytes()),result["archive_sha256"])
 
     def test_legacy_inventory(self):
         self.inv["schema_version"]=1;self.write_inputs()

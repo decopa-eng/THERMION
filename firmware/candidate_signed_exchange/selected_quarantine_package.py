@@ -2,6 +2,8 @@
 import hashlib
 import io
 import json
+import os
+import stat
 from pathlib import Path
 import re
 import zipfile
@@ -34,9 +36,32 @@ def sha(data):
 
 def bounded_read(path, limit):
     path=Path(path)
-    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
+    if path.is_symlink():
         raise ValueError("refused artifact input")
-    return path.read_bytes()
+    flags=os.O_RDONLY | getattr(os,"O_BINARY",0) | getattr(os,"O_NOFOLLOW",0) | getattr(os,"O_NONBLOCK",0)
+    with os.fdopen(os.open(path,flags),"rb") as source:
+        before=os.fstat(source.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_size>limit:
+            raise ValueError("refused artifact input")
+        data=source.read(limit+1)
+        after=os.fstat(source.fileno())
+        if (len(data)>limit or len(data)!=before.st_size or
+            (before.st_size,before.st_mtime_ns,before.st_ctime_ns)!=(after.st_size,after.st_mtime_ns,after.st_ctime_ns)):
+            raise ValueError("artifact input changed during read")
+        return data
+
+
+def strict_json(raw):
+    def pairs(items):
+        result={}
+        for key,value in items:
+            if key in result:
+                raise ValueError("duplicate JSON key")
+            result[key]=value
+        return result
+    def invalid_constant(value):
+        raise ValueError("nonfinite JSON value")
+    return json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid_constant)
 
 
 def validate_retained_semantics(inv, summary):
@@ -134,8 +159,8 @@ def validate_retained_semantics(inv, summary):
 
 
 def validate_inputs(app, manifest_raw, inventory_raw):
-    m=json.loads(manifest_raw)
-    inv=json.loads(inventory_raw)
+    m=strict_json(manifest_raw)
+    inv=strict_json(inventory_raw)
     if m.get("scope")!="QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY" or m.get("archive_created") is not False:
         raise ValueError("wrong manifest scope")
     if any(m.get(k) is not False for k in FALSE_FLAGS):
@@ -220,6 +245,18 @@ def sums(entries):
     return "".join(sha(entries[name])+"  "+name+"\n" for name in NAMES[:-1]).encode("ascii")
 
 
+def encode_archive(entries):
+    sink=io.BytesIO()
+    with zipfile.ZipFile(sink,"w",compression=zipfile.ZIP_STORED) as archive:
+        for name in NAMES:
+            info=zipfile.ZipInfo(name,(1980,1,1,0,0,0))
+            info.compress_type=zipfile.ZIP_STORED
+            info.create_system=3
+            info.external_attr=0o100644<<16
+            archive.writestr(info,entries[name])
+    return sink.getvalue()
+
+
 def build_archive(app_path, manifest_path, inventory_path, output):
     app=bounded_read(app_path,MAX_APP)
     manifest=bounded_read(manifest_path,MAX_MANIFEST)
@@ -230,17 +267,17 @@ def build_archive(app_path, manifest_path, inventory_path, output):
     # Exclusive creation prevents replacing any previous evidence. No
     # shell, upload, flash, OTA, extraction or deployment operation.
     with Path(output).open("xb") as sink:
-        with zipfile.ZipFile(sink,"w",compression=zipfile.ZIP_STORED) as archive:
-            for name in NAMES:
-                info=zipfile.ZipInfo(name,(1980,1,1,0,0,0))
-                info.compress_type=zipfile.ZIP_STORED
-                info.create_system=3
-                info.external_attr=0o100644<<16
-                archive.writestr(info,entries[name])
+        sink.write(encode_archive(entries))
     return verify_archive(output)
 
 
-def verify_archive(path):
+def verify_archive(path, expected_source=None, expected_sha256=None):
+    # Callers either supply both trusted identities or neither. An anchor
+    # supplied by the same untrusted archive is not an authentication proof.
+    if (expected_source is None)!=(expected_sha256 is None):
+        raise ValueError("both expected identities required")
+    if expected_source is not None and (not isinstance(expected_source,str) or not re.fullmatch(r"[0-9a-f]{40}",expected_source) or expected_source=="0"*40 or not isinstance(expected_sha256,str) or not re.fullmatch(r"[0-9a-f]{64}",expected_sha256)):
+        raise ValueError("invalid expected identity")
     limit=len(README)+MAX_APP+MAX_MANIFEST+MAX_INVENTORY+16384
     raw=bounded_read(path,limit)
     # Inspect the same byte sequence whose SHA-256 is reported; do not
@@ -256,7 +293,11 @@ def verify_archive(path):
         entries={name:archive.read(name) for name in NAMES}
     if entries[NAMES[0]]!=README or entries[NAMES[-1]]!=sums(entries):
         raise ValueError("package instructions or digest list mismatch")
+    if encode_archive(entries)!=raw:
+        raise ValueError("noncanonical archive encoding")
     commit=validate_inputs(entries[NAMES[1]],entries[NAMES[2]],entries[NAMES[3]])
+    if expected_source is not None and (commit!=expected_source or sha(raw)!=expected_sha256):
+        raise ValueError("expected source or archive digest mismatch")
     return {"scope":"QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
             "source_commit":commit,"archive_bytes":len(raw),"archive_sha256":sha(raw),
             "member_sha256":{name:sha(entries[name]) for name in NAMES},
@@ -264,3 +305,25 @@ def verify_archive(path):
             "artifact_uploaded":False,"flash_authorized":False,"ota_admitted":False,
             "device_compatibility_verified":False,"release_authorized":False,
             "product_acceptance":False,"runtime_executed":False}
+
+
+
+def main():
+    import argparse
+    import sys
+    parser=argparse.ArgumentParser(description="Read-only verification of quarantined evidence; never installs or releases firmware.")
+    parser.add_argument("archive",type=Path)
+    parser.add_argument("--expected-source",required=True,help="Exact source commit from a trusted verification receipt")
+    parser.add_argument("--expected-sha256",required=True,help="Exact archive digest from a trusted verification receipt")
+    args=parser.parse_args()
+    try:
+        result=verify_archive(args.archive,args.expected_source,args.expected_sha256)
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,zipfile.BadZipFile) as exc:
+        print("REFUSED:",str(exc),file=sys.stderr)
+        return 1
+    print(json.dumps(result,sort_keys=True))
+    return 0
+
+
+if __name__=="__main__":
+    raise SystemExit(main())

@@ -357,7 +357,12 @@ assert json.loads(manifest_path.read_text(encoding="utf-8"))==manifest
 # generate an OTA package, or add bootloader/partition writes.
 archive_path=build/"selected-quarantine-evidence.zip"
 package_evidence=build_archive(binary,manifest_path,inventory_path,archive_path)
-assert verify_archive(archive_path)==package_evidence
+assert verify_archive(archive_path,source_commit,package_evidence["archive_sha256"])==package_evidence
+# This is an exact same-build identity witness, not third-party authentication.
+print("THERMION_SELECTED_QUARANTINE_ANCHORED_VERIFY "+json.dumps({
+    "source_commit":source_commit,"archive_sha256":package_evidence["archive_sha256"],
+    "canonical_encoding_verified":True,"expected_identity_verified":True,
+    "physical_operation_authorized":False,"release_authorized":False},sort_keys=True))
 assert package_evidence["source_commit"]==source_commit
 assert package_evidence["member_sha256"]["selected-app.bin"]==app["sha256"]
 assert package_evidence["member_sha256"]["selected-quarantine-manifest.json"]==digest(manifest_path)
