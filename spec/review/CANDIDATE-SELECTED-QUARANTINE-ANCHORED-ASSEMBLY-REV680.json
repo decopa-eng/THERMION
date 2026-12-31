@@ -32,7 +32,7 @@
     "firmware/candidate_signed_exchange/selected_quarantine_package.py",
     "firmware/candidate_signed_exchange/test_selected_quarantine_package.py"
   ],
-  "change": "Provide the bounded public offline assemble command with mandatory externally supplied exact source and archive SHA-256, one snapshot of each regular input, canonical archive semantic replay before any output, POSIX no-follow directory walk and atomic exclusive publication of complete fsynced bytes. Preserve the existing read-only verification CLI and internal build producer. Exercise exact real selected C3 same-build app/manifest/inventory CLI byte parity and failure cases. Trusted local directories only; no cross-build reproducibility, artifact upload, device action or acceptance.",
+  "change": "Provide the bounded public offline assemble command with mandatory externally supplied exact source and archive SHA-256, one snapshot of each regular input, canonical archive semantic replay before any output, POSIX no-follow directory walk and atomic exclusive publication of complete fsynced bytes. Preserve the existing read-only verification CLI and internal build producer. Exercise exact real selected C3 same-build app/manifest/inventory CLI byte parity and failure cases. Trusted local directories only; no cross-build reproducibility, artifact upload, device action or acceptance. Correct initial directory descriptor leak on refusal by validating before fdopen and closing on refusal; retain exact regression evidence.",
   "next_executable_action": "WF-20: exact Rev680 verification; fit 11/11, inventory 10/10, retained 40/40, package 111/111, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit single-revision owner checkpoint after Rev680.",
   "expected_isolated_units": 87,
   "expected_native_checks": 5339,
@@ -41,7 +41,7 @@
     "partition_fit_tests": "NOT_REPEATED_LOCAL_UNCHANGED_FIT_TESTS; exact C3 CI required",
     "package_tests": "NOT_RUN_LOCAL: exact selected C3 build and pinned esptool required; exact CI pending",
     "syntax_check": "PASS",
-    "actual_local_filesystem_groups": "6/6 PASS (bounded snapshot, symlink, bounds, no-overwrite, refusal, fsync cleanup)",
+    "actual_local_filesystem_groups": "7/7 PASS after correction (includes repeated directory/oversized/FIFO refusal: descriptor count 4 -> 4; initial directory refusal count 4 -> 8)",
     "cli_help": "PASS"
   },
   "expected_focused_tests": {
@@ -150,5 +150,20 @@
       }
     ],
     "status": "VERIFIED_EXACT_MAIN"
-  }
+  },
+  "corrective_attempts": [
+    {
+      "superseded_source_commit": "977994fc436636563781dcad42d520e5a4b88388",
+      "superseded_tree": "9a809b7ee4c0eb4097413e360992fe8baca25834",
+      "observed_failure": "Local repeated directory refusal leaked one descriptor per call: count 4 -> 8. No promotion.",
+      "corrective_action": "Validate fstat regular/bounded descriptor before fdopen; close on rejection/transfer failure; repeat invalid input descriptor-count regression in actual package suite. Local after correction: 4 -> 4.",
+      "source_workflow_ids": [
+        52970986280,
+        52970986297,
+        52970986274,
+        52970986289,
+        52970986302
+      ]
+    }
+  ]
 }

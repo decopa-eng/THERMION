@@ -503,10 +503,12 @@ class PackageTests(unittest.TestCase):
         result=self.create();output=self.root/"assembled.zip"
         fifo=self.root/"pipe";os.mkfifo(fifo)
         large=self.root/"large";large.write_bytes(bytes(1024*1024+1))
-        for invalid in (fifo,large,self.root):
+        before=len(os.listdir("/proc/self/fd"))
+        for invalid in (fifo,large,self.root,self.root,self.root):
             with self.subTest(invalid=invalid),self.assertRaises((OSError,ValueError)):
                 self.assemble(result,app=invalid)
             self.assert_no_publication(output)
+        self.assertEqual(len(os.listdir("/proc/self/fd")),before)
 
     def test_legacy_inventory(self):
         self.inv["schema_version"]=1;self.write_inputs()

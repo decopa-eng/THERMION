@@ -94596,7 +94596,7 @@
         "scope": "SELECTED_QUARANTINE_ANCHORED_ASSEMBLY",
         "physical_operation_authorized": false,
         "release_authorized": false,
-        "observation": "Provide the bounded public offline assemble command with mandatory externally supplied exact source and archive SHA-256, one snapshot of each regular input, canonical archive semantic replay before any output, POSIX no-follow directory walk and atomic exclusive publication of complete fsynced bytes. Preserve the existing read-only verification CLI and internal build producer. Exercise exact real selected C3 same-build app/manifest/inventory CLI byte parity and failure cases. Trusted local directories only; no cross-build reproducibility, artifact upload, device action or acceptance."
+        "observation": "Provide the bounded public offline assemble command with mandatory externally supplied exact source and archive SHA-256, one snapshot of each regular input, canonical archive semantic replay before any output, POSIX no-follow directory walk and atomic exclusive publication of complete fsynced bytes. Preserve the existing read-only verification CLI and internal build producer. Exercise exact real selected C3 same-build app/manifest/inventory CLI byte parity and failure cases. Trusted local directories only; no cross-build reproducibility, artifact upload, device action or acceptance. Correct initial directory descriptor leak on refusal by validating before fdopen and closing on refusal; retain exact regression evidence."
       }
     },
     "historical_integration_through_rev360": {

@@ -80,10 +80,17 @@ def strict_parent(path):
 
 
 def read_snapshot(fd,limit):
-    with os.fdopen(fd,"rb") as source:
-        before=os.fstat(source.fileno())
+    # Reject nonregular descriptors before fdopen: fdopen may itself fail
+    # on a directory without transferring/closing the incoming descriptor.
+    try:
+        before=os.fstat(fd)
         if not stat.S_ISREG(before.st_mode) or before.st_size>limit:
             raise ValueError("refused artifact input")
+        source=os.fdopen(fd,"rb")
+    except BaseException:
+        os.close(fd)
+        raise
+    with source:
         data=source.read(limit+1)
         after=os.fstat(source.fileno())
         if (len(data)>limit or len(data)!=before.st_size or
