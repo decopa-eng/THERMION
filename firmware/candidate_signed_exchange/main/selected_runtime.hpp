@@ -60,6 +60,17 @@ public:
         return SelectedStatusResponse{admitted?selected_status(*this):SelectedStatus::owner_invalid,
                                       method,admitted};
     }
+    // Complete local envelope only, not a listening route. Invalid and
+    // unsupported requests consume the single owner opportunity too.
+    template<class Owner> requires requires(SelectedRuntimeRoot const& self,Owner& owner) {
+        self.local_status_api(owner,true,WebMethod::get);
+    }
+    [[nodiscard]] SelectedStatusResponse local_status_request(Owner& owner,bool local_approval,
+        std::string_view wire) const noexcept {
+        const bool admitted=owner.take_local_read(*this)&&local_approval;
+        if(!admitted)return SelectedStatusResponse{SelectedStatus::owner_invalid,WebMethod::invalid,false};
+        return SelectedStatusResponse{selected_status(*this),selected_status_request_method(wire),true};
+    }
     // Reuse the qualified unavailable-provider implementations. This is
     // a negative admission check, not board detection or electrical proof.
     // No raw input is forwarded, even if an inconsistent provider appears.

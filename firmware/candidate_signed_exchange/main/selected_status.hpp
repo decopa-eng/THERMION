@@ -38,6 +38,23 @@ inline constexpr char selected_runtime_stale_report[]=
     default:return nullptr;
     }
 }
+// A complete, bounded synthetic local status request envelope. No
+// general HTTP parser, peer authentication, socket or route registration.
+// Headers, bodies, query strings, partial input and pipelines are refused;
+// only an exact canonical host/path/version and uppercase method token.
+// The owner gate is checked before examining any untrusted request bytes.
+inline constexpr std::size_t selected_status_request_limit=64;
+[[nodiscard]] inline constexpr WebMethod selected_status_request_method(std::string_view wire) noexcept {
+    constexpr std::string_view tail=" /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+    if(wire.size()>selected_status_request_limit||!wire.ends_with(tail))
+        return WebMethod::invalid;
+    wire.remove_suffix(tail.size());
+    if(wire.empty()||wire.size()>16)return WebMethod::invalid;
+    for(char ch:wire)if(ch<'A'||ch>'Z')return WebMethod::invalid;
+    if(wire=="GET")return WebMethod::get;
+    if(wire=="HEAD")return WebMethod::head;
+    return WebMethod::unsupported;
+}
 // Synchronous local web/API qualification response, NOT a network route,
 // wire/parser, session, permission or durable snapshot. Only the root can
 // mint one; callers must consume it in the same serialized owner turn

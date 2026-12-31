@@ -6670,6 +6670,42 @@ void application_wifi_setup_tests(){
                       selected.local_status_api(loop,true,thm::WebMethod::head).status()==200,
                       "foreign owner/root cannot read or consume matching opportunity");
                 const auto status_head=read_status(true,thm::WebMethod::head);
+                const auto read_request=[&](bool approved,std::string_view wire) noexcept {
+                    (void)loop.dispatch_notifications(0);
+                    return selected.local_status_request(loop,approved,wire);
+                };
+                constexpr std::string_view get_wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+                constexpr std::string_view head_wire="HEAD /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+                constexpr std::string_view post_wire="POST /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+                const auto wire_get=read_request(true,get_wire);
+                const auto wire_head=read_request(true,head_wire);
+                check(wire_get.status()==200&&wire_get.body()==status_get.body()&&
+                      wire_head.status()==200&&wire_head.body().empty()&&wire_head.content_length()==wire_get.content_length(),
+                      "canonical bounded request matches the typed GET and HEAD projection");
+                const auto wire_post=read_request(true,post_wire);
+                check(wire_post.status()==405&&wire_post.allow()=="GET, HEAD"&&wire_post.body().empty(),
+                      "canonical unsupported method cannot publish a representation");
+                check(read_request(false,get_wire).status()==403&&read_request(false,post_wire).status()==403,
+                      "unapproved local request has no route or method oracle");
+                constexpr std::array<std::string_view,10> malformed{{
+                    "", "GET /status HTTP/1.1\r\nHost: thermion.local\r\n",
+                    "GET /status?x=1 HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
+                    "GET / HTTP/1.1\r\nHost: thermion.local\r\n\r\n",
+                    "GET /status HTTP/1.1\r\nHost: other.local\r\n\r\n",
+                    "GET /status HTTP/1.0\r\nHost: thermion.local\r\n\r\n",
+                    "GET /status HTTP/1.1\r\nHost: thermion.local\r\nX: x\r\n\r\n",
+                    "GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\nx",
+                    "GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\nGET /",
+                    "Get /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n"}};
+                for(const auto wire:malformed){
+                    const auto bad=read_request(true,wire);
+                    check(bad.status()==400&&!bad.content_length()&&bad.body().empty()&&
+                          selected.local_status_request(loop,true,get_wire).status()==403,
+                          "malformed complete status envelope refuses and consumes opportunity");
+                }
+                std::array<char,selected_status_request_limit+1> oversized{};
+                check(read_request(true,std::string_view{oversized.data(),oversized.size()}).status()==400,
+                      "oversized status request is refused before parsing");
                 check(selected.thermal_denial_seen()&&selected_status(selected)==SelectedStatus::mock_denial_observed&&
                       selected_status_report(status_get.projection())==selected_runtime_boot_report,
                       "selected local and web status share evaluated provenance");
@@ -6755,6 +6791,8 @@ void application_wifi_setup_tests(){
                       "local STOP clears prior thermal evaluation");
                 check(selected.local_status_api(loop,true,thm::WebMethod::get).status()==403,
                       "STOP invalidates the earlier quiet read opportunity");
+                check(selected.local_status_request(loop,true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n").status()==403,
+                      "STOP invalidates a bounded request before parsing");
                 check(!selected_web_preview_size(selected)&&
                       selected.local_web_preview(true,thm::WebMethod::head,false,{}).status()==403&&
                       !selected_runtime_publish(selected,selected_runtime_boot_report),

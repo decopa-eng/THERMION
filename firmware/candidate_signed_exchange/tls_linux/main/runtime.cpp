@@ -376,28 +376,41 @@ extern "C" void app_main(){
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
         const auto emit_status=[](SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
                                   SelectedStatus expected,char const* label) noexcept {
-            const auto read=[&](bool approved,thm::WebMethod method) noexcept {
+            const auto read=[&](bool approved,std::string_view wire) noexcept {
                 const auto event=owner.try_advance();
                 if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting||
                    event.network.wake||!selected_runtime_event_ok(event))
                     fail("selected status quiet owner turn");
-                return root.local_status_api(owner,approved,method);
+                return root.local_status_request(owner,approved,wire);
             };
-            const auto get=read(true,thm::WebMethod::get);
-            if(root.local_status_api(owner,true,thm::WebMethod::get).status()!=403)
-                fail("selected status repeated read");
-            const auto head=read(true,thm::WebMethod::head);
-            const auto denied=read(false,thm::WebMethod::get);
-            const auto write=read(true,thm::WebMethod::unsupported);
+            constexpr std::string_view get_wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+            constexpr std::string_view head_wire="HEAD /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+            constexpr std::string_view write_wire="POST /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+            const auto head=read(true,head_wire);
+            if(head.status()!=200||head.projection()!=expected||!head.content_length()||!head.body().empty())
+                fail("selected shared status HEAD");
+            const auto head_length=head.content_length();
+            const auto denied=read(false,get_wire);
+            if(denied.status()!=403||!denied.body().empty()||denied.content_length())
+                fail("selected denied status");
+            const auto write=read(true,write_wire);
+            if(write.status()!=405||write.allow()!="GET, HEAD"||!write.body().empty()||write.content_length())
+                fail("selected unsupported status");
+            const auto invalid=read(true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n");
+            if(invalid.status()!=400||!invalid.body().empty()||
+               root.local_status_request(owner,true,get_wire).status()!=403)
+                fail("selected malformed status envelope");
+            // Publish the GET body in the very turn which admitted it.
+            // Retain only HEAD metadata for the comparison across turns.
+            const auto get=read(true,get_wire);
             if(get.status()!=200||get.projection()!=expected||get.content_type()!="application/json"||
                get.cache_control()!="no-store"||get.body().empty()||get.body().size()>512||
-               get.content_length()!=get.body().size()||head.status()!=200||
-               head.projection()!=expected||head.content_length()!=get.content_length()||!head.body().empty()||
-               denied.status()!=403||!denied.body().empty()||denied.content_length()||
-               write.status()!=405||write.allow()!="GET, HEAD"||!write.body().empty()||write.content_length())
+               get.content_length()!=get.body().size()||head_length!=get.content_length())
                 fail("selected shared status API");
             std::printf("THERMION_SDK_SELECTED_STATUS_JSON %s %.*s\n",label,
                         static_cast<int>(get.body().size()),get.body().data());
+            if(root.local_status_request(owner,true,get_wire).status()!=403)
+                fail("selected status repeated read");
         };
         if(selected.local_status_api(wrong_task,true,thm::WebMethod::get).status()!=403)
             fail("selected status foreign task");
@@ -457,6 +470,7 @@ extern "C" void app_main(){
         if(closed_status.status()!=403||!closed_status.body().empty()||closed_status.content_length()||
            selected_runtime_publish(evidence_root,selected_runtime_stale_report))
             fail("retired status publication");
+        std::puts("THERMION_SDK_SELECTED_STATUS_REQUEST_ENVELOPE PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_OWNER_GATE PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_PROJECTION PASS");
         std::puts("THERMION_SDK_SELECTED_EVIDENCE_INVALIDATION PASS");
