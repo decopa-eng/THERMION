@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-20: exact Rev678 verification; fit 11/11, inventory 10/10, retained 40/40, package 95/95, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
+    "priority": "Rev679 / WF-20: correlate actual linked ELF file-backed allocated section byte ranges to exact selected app virtual segment payloads, including split contiguous DRAM spans and normalized app descriptor hash injection; preserve NOBITS as metadata-only and independently replay app-side evidence in the quarantine verifier. No ELF bytes in the archive or device/release admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,22 +85382,22 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-20: exact Rev678 verification; fit 11/11, inventory 10/10, retained 40/40, package 95/95, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
+    "next": "Rev679 / WF-20: correlate actual linked ELF file-backed allocated section byte ranges to exact selected app virtual segment payloads, including split contiguous DRAM spans and normalized app descriptor hash injection; preserve NOBITS as metadata-only and independently replay app-side evidence in the quarantine verifier. No ELF bytes in the archive or device/release admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 678,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678.json",
-      "latest_verified_revision": 677,
-      "latest_verified_commit": "b01ed05a035876aefa218fd0fe0ca09959ff4596",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json",
+      "latest_verified_revision": 678,
+      "latest_verified_commit": "33c33c4d00e868f61def1ce0647c9e8ac5773734",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678-VERIFIED.json",
       "active_phases": [
         "WF-13",
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-20: exact Rev678 verification; fit 11/11, inventory 10/10, retained 40/40, package 95/95, native 5339/5339 each, isolated and selected ESP32-C3 target link. Explicit owner checkpoint after Rev679.",
+      "next_executable_action": "Rev679 / WF-20: correlate actual linked ELF file-backed allocated section byte ranges to exact selected app virtual segment payloads, including split contiguous DRAM spans and normalized app descriptor hash injection; preserve NOBITS as metadata-only and independently replay app-side evidence in the quarantine verifier. No ELF bytes in the archive or device/release admission.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5339,
@@ -85416,7 +85416,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85467,8 +85467,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-20",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "33c33c4d00e868f61def1ce0647c9e8ac5773734",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85480,18 +85480,18 @@
       "candidate_input_commit": "3d0487611e4f7c496083b16068841fd5ff8c27c0",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 677,
-        "receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json",
+        "revision": 678,
+        "receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 677,
-          "commit": "b01ed05a035876aefa218fd0fe0ca09959ff4596",
-          "receipt": "spec/review/CANDIDATE-SELECTED-APP-FLASH-DECLARATION-BINDING-REV677-VERIFIED.json",
+          "revision": 678,
+          "commit": "33c33c4d00e868f61def1ce0647c9e8ac5773734",
+          "receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678-VERIFIED.json",
           "image_bytes": 665152,
-          "image_sha256": "360b3c2742069c8389c7b4c7583c239305598c2bd2354c33e29539941d8cbe14",
+          "image_sha256": "3e444e3ceddcd56eceea0e6b015cd0b26240bad2665f97adb6307a449d183a33",
           "elf_bytes": 14028116,
-          "elf_sha256": "69636d55cb8d2bd7ad3499b1bab1fe4721753b98beae200b4ad067f75ef2507f",
+          "elf_sha256": "2d5b745b14596edd7fb7daa27d74c1fc7fdc7df41f5b6840bb1cf90c0c3aec1b",
           "first_party_units": 93,
           "runtime_executed": false,
           "artifact_uploaded": false,
@@ -85544,9 +85544,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 211401,
+            "bytes": 213621,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "9193ee77915276b9ad301e949fdfeebb5195bc4d61ab212d18dee6d76a3b01ed"
+            "sha256": "f1b14f1f985febe553c65a0e349f65edcde94d602c59f1e35dd646ec278a2d92"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85654,9 +85654,10 @@
             "allocated_span_union_recomputed": true,
             "app_bytes": 665152,
             "app_flash_declarations_recomputed": true,
-            "archive_bytes": 2572995,
+            "app_virtual_segment_layout_recomputed": true,
+            "archive_bytes": 2575215,
             "archive_created": true,
-            "archive_sha256": "4254fdce6fe8f581cc2c657d4c5961a735b92fc2a18fe50bf2582713aa655382",
+            "archive_sha256": "7603016155fabe3c3c8429c2f4fdc5e81fdf4e02119d14c26f9d0c562b98cfee",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -85666,17 +85667,17 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
-              "SHA256SUMS": "1e9a9a45182cf5e12b5156d02424137411e507e74db416b2478a8c03dc281adb",
-              "selected-app.bin": "360b3c2742069c8389c7b4c7583c239305598c2bd2354c33e29539941d8cbe14",
-              "selected-dependency-inventory.json": "c53fea1b4b6e5525093ec2961a1dab20e5ddca75ecd6b2c741498ed097c328c0",
-              "selected-quarantine-manifest.json": "9193ee77915276b9ad301e949fdfeebb5195bc4d61ab212d18dee6d76a3b01ed"
+              "SHA256SUMS": "102ce8b8541560470131e239561e6c1a1e590463f437825c495419bea923d093",
+              "selected-app.bin": "3e444e3ceddcd56eceea0e6b015cd0b26240bad2665f97adb6307a449d183a33",
+              "selected-dependency-inventory.json": "03e9a4706d0783993d63fb2b12608d02af597496e4b2ea54d99f14afe2541965",
+              "selected-quarantine-manifest.json": "f1b14f1f985febe553c65a0e349f65edcde94d602c59f1e35dd646ec278a2d92"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "b01ed05a035876aefa218fd0fe0ca09959ff4596",
+            "source_commit": "33c33c4d00e868f61def1ce0647c9e8ac5773734",
             "static_web_payload_recomputed": true
           },
           "generated_flash_parameters": {
@@ -85696,6 +85697,73 @@
               "size": "2MB"
             },
             "table_offset_corroborated_by_header": false,
+            "write_authorized": false
+          },
+          "app_segment_layout": {
+            "device_compatibility_verified": false,
+            "entry_region": "IRAM",
+            "entrypoint": 1077413424,
+            "executable_instructions_verified": false,
+            "physical_alias_overlap_checked": false,
+            "runtime_executed": false,
+            "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
+            "segments": [
+              {
+                "bytes": 129404,
+                "header_offset": 24,
+                "index": 0,
+                "load_address": 1007157280,
+                "payload_offset": 32,
+                "payload_sha256": "227ecdbbdde6e29eb8d05a7eb6103708bef243a0a791a2f33769428580eefffe",
+                "region": "DROM"
+              },
+              {
+                "bytes": 1652,
+                "header_offset": 129436,
+                "index": 1,
+                "load_address": 1070107648,
+                "payload_offset": 129444,
+                "payload_sha256": "8514ad143cee864106aff9697e2bec7272c0663e7db2a6f32647c54dd26c8422",
+                "region": "DRAM"
+              },
+              {
+                "bytes": 492336,
+                "header_offset": 131096,
+                "index": 2,
+                "load_address": 1107296288,
+                "payload_offset": 131104,
+                "payload_sha256": "a853860b705108a792f46421f9eeb7479c25b64db1a9734691cb48fc42da00c8",
+                "region": "IROM"
+              },
+              {
+                "bytes": 6248,
+                "header_offset": 623440,
+                "index": 3,
+                "load_address": 1070109300,
+                "payload_offset": 623448,
+                "payload_sha256": "aa7eb9e91dd401b099caf4f3198799b404de8097807267a27b3a644b1f1b9ec2",
+                "region": "DRAM"
+              },
+              {
+                "bytes": 35364,
+                "header_offset": 629696,
+                "index": 4,
+                "load_address": 1077411840,
+                "payload_offset": 629704,
+                "payload_sha256": "c7bf3ebd872aad611c06d7e3d98f7e8e430ae9d99fcdc70c7e94d5ad557195a5",
+                "region": "IRAM"
+              },
+              {
+                "bytes": 36,
+                "header_offset": 665068,
+                "index": 5,
+                "load_address": 1342177280,
+                "payload_offset": 665076,
+                "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
+                "region": "RTC"
+              }
+            ],
+            "virtual_overlap_checked": true,
             "write_authorized": false
           }
         },
@@ -94199,10 +94267,11 @@
         "input_revision": 676,
         "verification_target": 679,
         "completed": [
-          677
+          677,
+          678
         ],
         "count_failed_or_docs_only": false,
-        "next_single_revision": 678
+        "next_single_revision": 679
       },
       "selected_app_flash_declaration_binding": {
         "status": "VERIFIED_SCOPED",
@@ -94227,13 +94296,26 @@
         }
       },
       "selected_app_virtual_segment_layout": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 678,
-        "receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-APP-VIRTUAL-SEGMENT-LAYOUT-REV678-VERIFIED.json",
         "scope": "SELECTED_APP_VIRTUAL_SEGMENT_LAYOUT",
         "physical_operation_authorized": false,
         "release_authorized": false,
-        "observation": "Derive exact ordered segment file offsets, payload digests and virtual load intervals from pinned SDK-parsed actual selected C3 app; reject unknown or crossing regions, overlap, nonzero padding, incorrect entrypoint and witness drift even for rehashed app bytes. Manifest schema 5. Virtual ranges only, no physical alias, executable instruction, boot or compatibility proof."
+        "observation": "Actual selected C3 app has six ordered validated payload segments (DROM 129404 B, DRAM 1652 B, IROM 492336 B, DRAM 6248 B, IRAM 35364 B and RTC 36 B), all in recognized nonoverlapping virtual ranges; aligned entrypoint 0x40380630 is within loaded IRAM. Each file offset and payload digest recomputed. Rehashed invalid/outside/overlapping/padding cases refused; manifest schema 5. No physical alias separation, execution or device compatibility claim.",
+        "tested_commit": "33c33c4d00e868f61def1ce0647c9e8ac5773734",
+        "focused_checks": {
+          "status": "PARTIAL_PASS_LOCAL",
+          "partition_fit_tests": "NOT_REPEATED_LOCAL_UNCHANGED_FIT_TESTS; exact C3 CI required",
+          "package_tests": "NOT_RUN_LOCAL: exact selected C3 build and pinned esptool required; exact CI pending",
+          "syntax_check": "PASS",
+          "source_whitespace_self_check": "pass",
+          "actual_c3_retained_input_tests": "40/40",
+          "actual_c3_package_tests": "95/95",
+          "actual_c3_inventory_tests": "10/10",
+          "actual_c3_partition_fit_tests": "11/11",
+          "actual_c3_image_identity_refusals": "4/4"
+        }
       }
     },
     "historical_integration_through_rev360": {
