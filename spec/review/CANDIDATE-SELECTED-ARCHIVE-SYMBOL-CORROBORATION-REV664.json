@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 664,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "e165ff15a3d25f9dcc35ea513cb14fed5be90c61",
+  "input_content_tree": "a2635092980b76de786823b1f6b366e1192a88a4",
+  "branch": "integration/rev664-selected-archive-symbol-corroboration",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-ARCHIVE-OCCURRENCES-REV663-VERIFIED.json",
+  "previous_verified_commit": "420a41ca0dc28dc0cab24c506f3368e8915ff7ff",
+  "owner_instruction": "2026-12-31 explicit owner authorization for four real verified revisions Rev664–667; no Rev668 or later.",
+  "changes": [
+    "firmware/candidate_signed_exchange/selected_archive_occurrences.py",
+    "firmware/candidate_signed_exchange/selected_retained_inputs.py",
+    "firmware/candidate_signed_exchange/test_selected_retained_inputs.py"
+  ],
+  "change": "Corroborate ambiguous same-name allocated input sections using zero-offset object symbols, exact map row-start symbol and final ELF address/type/binding; log relocation counts and preserve unresolved ambiguity. No size/order guess and no eFuse operation.",
+  "next_executable_action": "WF-20 / WF-19: exact Rev664 scoped build-audit verification; native 5339/5339 each, exact isolated and selected C3 links, retained inputs 24/24, package 18/18, inventory 8/8, retained bridge and record checks. Owner authorization through Rev667 only. Observe all residual same-name rows on exact C3 map; unique symbol corroboration only, otherwise preserve unresolved.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5339,
+  "prior_main_ci": {
+    "main_confirmation": "e165ff15a3d25f9dcc35ea513cb14fed5be90c61",
+    "source": "420a41ca0dc28dc0cab24c506f3368e8915ff7ff",
+    "main_run_snapshot": [
+      {
+        "id": 52928543008,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52928542999,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52928543094,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52928542977,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52928543028,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "local_focused": {
+    "status": "NOT_RUN",
+    "reason": "Workspace has no local repository; local GitHub network restricted; Python/Ubuntu distribution commands unavailable. Exact hosted CI required; source self-review only."
+  },
+  "prior_candidate_source": null,
+  "expected_focused_tests": {
+    "retained": 24,
+    "package": 18,
+    "inventory": 8
+  }
+}

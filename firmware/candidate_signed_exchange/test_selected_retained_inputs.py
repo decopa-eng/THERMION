@@ -7,7 +7,9 @@ import json
 import unittest
 from pathlib import Path
 from selected_dependency_inventory import evidence
-from selected_archive_occurrences import archive_occurrences, allocated_member_sections, compile_object_index, compile_match
+from selected_archive_occurrences import (archive_occurrences, allocated_member_sections, compile_object_index,
+                                          compile_match, symbol_evidence, member_symbol_evidence,
+                                          corroborate_duplicate)
 from selected_retained_inputs import allocated_sections, attribution, sbom_evidence, toolchain_license_evidence, union_bytes
 
 HEADER = "Linker script and memory map\n"
@@ -151,6 +153,41 @@ class AttributionTests(unittest.TestCase):
         self.assertTrue(all(x["license_concluded"]=="NOASSERTION" for x in sbom["components"]))
         self.assertEqual(next(x for x in sbom["components"] if x["build_input"]==other)["retention"],"LOAD_INPUT_RETENTION_UNRESOLVED")
 
+class SymbolCorroborationTests(unittest.TestCase):
+    def setUp(self):
+        self.final = {"name":"exact", "section":".flash.text", "value":0x42000000,
+                      "bytes":6, "type":"FUNC", "binding":"GLOBAL", "section_index":1}
+        self.object = {**self.final, "section":".iram1.0", "value":0, "section_index":4}
+        self.candidates = [({"occurrence":1}, {"symbols":[self.object],
+                            "relocations_by_target_section":{".iram1.0":2}}),
+                           ({"occurrence":2}, {"symbols":[{**self.object,"name":"other"}],
+                            "relocations_by_target_section":{}})]
+    def run_match(self, names=("exact",), final=None, candidates=None):
+        return corroborate_duplicate(".iram1.0", ".flash.text", 0x42000000, 8,
+              set(names), [self.final] if final is None else final,
+              self.candidates if candidates is None else candidates)
+    def test_unique_symbol_all_three(self):
+        selected, proof = self.run_match()
+        self.assertEqual(selected, 1)
+        self.assertEqual(proof["candidates"][0]["target_section_relocations"], 2)
+    def test_no_map_name_refuses(self):
+        self.assertIsNone(self.run_match(names=())[0])
+    def test_moved_final_symbol_refuses(self):
+        self.assertIsNone(self.run_match(final=[{**self.final,"value":0x42000002}])[0])
+    def test_both_candidates_refuse(self):
+        self.assertIsNone(self.run_match(candidates=[self.candidates[0],
+              ({"occurrence":2}, self.candidates[0][1])])[0])
+    def test_uninspectable_candidate_refuses(self):
+        self.assertIsNone(self.run_match(candidates=[self.candidates[0],({"occurrence":2},None)])[0])
+    def test_readelf_symbol_and_relocation_parsing(self):
+        meta = symbol_evidence("  [ 4] .iram1.0 PROGBITS 00000000 000040 000008 00 AX 0 0 2\n"
+              "  12: 00000000 8 FUNC GLOBAL DEFAULT 4 exact\n"
+              "  13: 00000000 4 FUNC GLOBAL DEFAULT UND external\n"
+              "Relocation section '.rela.iram1.0' at offset 0x48 contains 2 entries:\n")
+        self.assertEqual(len(meta["symbols"]),1)
+        self.assertEqual(meta["symbols"][0]["name"],"exact")
+        self.assertEqual(meta["relocations_by_target_section"],{".iram1.0":2})
+
 class RealArchiveTests(unittest.TestCase):
     def test_real_duplicate_archive_occurrences(self):
         # Test on the actual pinned toolchain in C3 CI, or host GNU tools locally.
@@ -172,6 +209,9 @@ class RealArchiveTests(unittest.TestCase):
             self.assertNotEqual(rows[0]["payload_offset"],rows[1]["payload_offset"])
             self.assertIn(".text.foo",allocated_member_sections(archive,rows[0],readelf))
             self.assertIn(".text.bar",allocated_member_sections(archive,rows[1],readelf))
+            meta=member_symbol_evidence(archive,rows[0],readelf)
+            self.assertTrue(any(s["name"]=="foo" and s["section"]==".text.foo" and s["value"]==0
+                                for s in meta["symbols"]))
             self.assertEqual(rows[0]["sha256"],evidence(root/"a/same.o")["sha256"])
             (root/"compile_commands.json").write_text(json.dumps(cmds))
             roots=[("build",root)]

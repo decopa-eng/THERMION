@@ -99,3 +99,78 @@ def compile_match(occurrence, compiled):
     return {"status":"UNIQUE_EXACT_COMPILE_OUTPUT_BYTES" if len(rows)==1 else
             "AMBIGUOUS_IDENTICAL_COMPILE_OUTPUTS" if rows else "NO_EXACT_COMPILE_OUTPUT",
             "candidates":rows}
+
+
+# Only exact defined, positive function/object symbols in an allocated
+# section are candidates. A section size or archive order is never a proof.
+SECTION_ID = re.compile(r"^\s*\[\s*(\d+)\]\s+(\S+)\s+\S+\s+[0-9a-fA-F]+\s+[0-9a-fA-F]+\s+([0-9a-fA-F]+)\s+[0-9a-fA-F]+\s+([A-Za-z]+)\s+\d+\s+\d+\s+\d+\s*$")
+SYMBOL = re.compile(r"^\s*\d+:\s+([0-9a-fA-F]+)\s+(\d+)\s+(FUNC|OBJECT)\s+(GLOBAL|WEAK|LOCAL)\s+\S+\s+(\d+)\s+(\S+)\s*$")
+RELOCATION = re.compile(r"^Relocation section '(\.rela?\S+)' at offset .* contains (\d+) entr(?:y|ies):$")
+
+
+def symbol_evidence(text):
+    sections = {}
+    symbols = []
+    relocations = {}
+    for line in text.splitlines():
+        if m := SECTION_ID.fullmatch(line):
+            if "A" in m[4] and int(m[3], 16):
+                sections[int(m[1])] = m[2]
+        elif m := RELOCATION.fullmatch(line):
+            key = m[1][5:] if m[1].startswith(".rela") else m[1][4:]
+            relocations[key] = relocations.get(key, 0) + int(m[2])
+    for line in text.splitlines():
+        if m := SYMBOL.fullmatch(line):
+            section = sections.get(int(m[5]))
+            if section and int(m[2]):
+                record = {"name": m[6], "section": section, "section_index": int(m[5]),
+                          "value": int(m[1], 16), "bytes": int(m[2]),
+                          "type": m[3], "binding": m[4]}
+                if record not in symbols:
+                    symbols.append(record)
+    return {"symbols": symbols, "relocations_by_target_section": relocations}
+
+
+def member_symbol_evidence(path, occurrence, readelf):
+    with path.open("rb") as f:
+        f.seek(occurrence["payload_offset"])
+        payload = f.read(occurrence["bytes"])
+    if hashlib.sha256(payload).hexdigest() != occurrence["sha256"]:
+        raise ValueError("archive occurrence identity changed")
+    if not payload.startswith(b"\x7fELF"):
+        return None
+    with tempfile.TemporaryDirectory(prefix="thm-symbol-") as tmp:
+        obj = Path(tmp) / "member.o"
+        obj.write_bytes(payload)
+        return symbol_evidence(subprocess.check_output(
+            [readelf, "-SW", "-sW", "-rW", str(obj)], text=True))
+
+
+def corroborate_duplicate(section, output, address, size, map_names, final_symbols, occurrences):
+    # Require a zero-offset member symbol, its named map symbol at the
+    # row start AND the same defined symbol at that address/output section
+    # in the final ELF. A local symbol is only accepted when the map
+    # explicitly names it. Relocation counts are observations, not proof.
+    by_name = defaultdict(list)
+    for row in final_symbols:
+        if row["section"] == output and row["value"] == address and 0 < row["bytes"] <= size:
+            by_name[row["name"]].append(row)
+    witnesses = []
+    inspectable = all(meta is not None for _, meta in occurrences)
+    for occurrence, meta in occurrences:
+        matches = []
+        if meta is not None:
+            for sym in meta["symbols"]:
+                if sym["section"] != section or sym["value"] != 0 or sym["name"] not in map_names:
+                    continue
+                final = by_name.get(sym["name"], [])
+                if len(final) == 1 and final[0]["type"] == sym["type"] and final[0]["binding"] == sym["binding"]:
+                    matches.append({"object_symbol": sym, "final_symbol": final[0]})
+        witnesses.append({"occurrence": occurrence["occurrence"], "matches": matches,
+                          "inspectable": meta is not None,
+                          "target_section_relocations": None if meta is None else
+                              meta["relocations_by_target_section"].get(section, 0)})
+    matched = [x["occurrence"] for x in witnesses if x["matches"]]
+    return (matched[0] if inspectable and len(matched) == 1 else None,
+            {"map_symbols_at_start": sorted(map_names), "candidates": witnesses,
+             "scope": "OBJECT_ZERO_OFFSET_MAP_AND_FINAL_ELF_SYMBOL_CORROBORATION"})

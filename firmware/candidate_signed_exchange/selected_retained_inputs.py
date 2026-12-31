@@ -1,6 +1,8 @@
 """Selected ELF map attribution evidence, not a complete or legally reviewed SBOM."""
 from collections import Counter, defaultdict
-from selected_archive_occurrences import archive_occurrences, allocated_member_sections, compile_object_index, compile_match
+from selected_archive_occurrences import (archive_occurrences, allocated_member_sections, compile_object_index,
+                                          compile_match, symbol_evidence, member_symbol_evidence,
+                                          corroborate_duplicate)
 from pathlib import Path
 import re
 import subprocess
@@ -49,10 +51,21 @@ def resolve_input(raw, build, roots):
     return normalized(path, roots), path.resolve(strict=True)
 
 
-def attribution(map_text, sections, build, roots, archives, inspect_archive, inspect_sections, compiled):
+def attribution(map_text, sections, build, roots, archives, inspect_archive, inspect_sections, compiled,
+                inspect_symbols=None, final_symbols=()):
     if map_text.count("Linker script and memory map") != 1:
         raise ValueError("missing or ambiguous linker map body")
     body = map_text.split("Linker script and memory map", 1)[1]
+    # Symbols in the actual memory-map body, not the discarded section list.
+    map_symbols = defaultdict(set)
+    output = None
+    for line in body.splitlines():
+        if line and not line[0].isspace():
+            output = line.split()[0]
+        elif output in sections:
+            m = re.fullmatch(r"\s+(0x[0-9a-fA-F]+)\s+([^\s=]+)\s*", line)
+            if m:
+                map_symbols[(output, int(m[1], 16))].add(m[2])
     current = None
     identities = {}
     ignored = Counter()
@@ -64,6 +77,7 @@ def attribution(map_text, sections, build, roots, archives, inspect_archive, ins
     resolved = []
     occurrence_records = {}
     section_cache = {}
+    symbol_cache = {}
     historical_ambiguous = 0
     for line in body.splitlines():
         # GNU ld output section headings start at column zero, unlike
@@ -127,13 +141,31 @@ def attribution(map_text, sections, build, roots, archives, inspect_archive, ins
                         inspectable=False
                     elif input_section in section_cache[ck]:
                         matches.append(occurrence)
-                if not inspectable or len(matches)!=1:
+                corroboration = None
+                chosen = None
+                if inspectable and len(matches) > 1 and inspect_symbols is not None:
+                    observations = []
+                    for candidate in matches:
+                        ck = (name, candidate["payload_offset"])
+                        if ck not in symbol_cache:
+                            symbol_cache[ck] = inspect_symbols(path, candidate)
+                        observations.append((candidate, symbol_cache[ck]))
+                    chosen, corroboration = corroborate_duplicate(
+                        input_section, current, addr, size, map_symbols[(current, addr)],
+                        final_symbols, observations)
+                if inspectable and len(matches) == 1:
+                    occurrence = matches[0]
+                    resolved.append({**detail,"occurrence":occurrence,"reason":"UNIQUE_POSITIVE_ALLOCATED_INPUT_SECTION"})
+                elif chosen is not None:
+                    occurrence = next(row for row in matches if row["occurrence"] == chosen)
+                    resolved.append({**detail,"occurrence":occurrence,
+                                     "reason":"UNIQUE_OBJECT_MAP_FINAL_ELF_SYMBOL","corroboration":corroboration})
+                else:
                     ignored["archive_member_duplicate_unresolved"]+=1
                     details.append({**detail,"reason":"archive_member_duplicate_unresolved",
-                                    "candidates":candidates,"section_matches":[x["occurrence"] for x in matches]})
+                                    "candidates":candidates,"section_matches":[x["occurrence"] for x in matches],
+                                    "corroboration":corroboration})
                     continue
-                occurrence=matches[0]
-                resolved.append({**detail,"occurrence":occurrence,"reason":"UNIQUE_POSITIVE_ALLOCATED_INPUT_SECTION"})
             else:
                 occurrence=candidates[0]
             key = (name, a[2], occurrence["occurrence"])
@@ -255,7 +287,10 @@ def build_retained_inventory(build, sdk, project, managed, toolchain, elf, inven
     compiled,unavailable=compile_object_index(build,roots,inventory)
     link = attribution(map_path.read_text(encoding="utf-8"),sections,build,roots,
                        inventory["link_archive_inputs"],lambda p:archive_occurrences(p,ar),
-                       lambda p,o:allocated_member_sections(p,o,readelf),compiled)
+                       lambda p,o:allocated_member_sections(p,o,readelf),compiled,
+                       lambda p,o:member_symbol_evidence(p,o,readelf),
+                       symbol_evidence(subprocess.check_output(
+                           [readelf,"-SW","-sW",str(elf)],text=True))["symbols"])
     link["compile_output_unavailable_count"]=unavailable
     if not any(row["input"].startswith("build/esp-idf/") for row in link["retained_inputs"]):
         raise ValueError("missing selected SDK retained attribution")
