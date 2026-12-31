@@ -82,6 +82,7 @@ HeapPairStatus sample_internal_heap_pair(HeapPairSample& out,std::uint64_t max_e
 HeapPairStatus sample_internal_heap_pair_since(HeapPairSample& out,
     std::uint64_t anchor_us,std::uint64_t max_elapsed_us) noexcept {
     out={};
+    if(!max_elapsed_us)return out.status;
     const auto begin=esp_timer_get_time();
     if(begin<0||static_cast<std::uint64_t>(begin)<anchor_us){
         out.detail=ResourceSampleStatus::invalid_clock;return out.status=HeapPairStatus::invalid_clock;

@@ -119,7 +119,7 @@ int main(){
               pair.dma.began_us==(good?static_cast<std::uint64_t>(clocks[2]):0U)&&
               pair.dma.ended_us==(good?static_cast<std::uint64_t>(clocks[3]):0U),"separate brackets");
     }
-    for(unsigned mode=0;mode<7;++mode){
+    for(unsigned mode=0;mode<8;++mode){
         reset();pair_mode=true;
         std::uint64_t anchor=90,budget=31;
         P expected=P::sampled;S detail=S::sampled;
@@ -131,6 +131,7 @@ int main(){
         case 4:clocks[0]=-1;expected=P::invalid_clock;detail=S::invalid_clock;expected_calls=1;expected_heap=0;break;
         case 5:anchor=100;budget=21;break;
         case 6:budget=20;expected=P::too_slow;detail=S::too_slow;expected_calls=3;expected_heap=1;break;
+        case 7:budget=0;expected=P::invalid_budget;detail=S::invalid_budget;expected_calls=0;expected_heap=0;break;
         default:break;
         }
         HeapPairSample pair{P::sampled,S::sampled,

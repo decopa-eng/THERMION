@@ -100,7 +100,7 @@
       "WF-13",
       "WF-19"
     ],
-    "priority": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 250/250 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
+    "priority": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 254/254 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85382,7 +85382,7 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 250/250 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
+    "next": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 254/254 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
@@ -85397,7 +85397,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 250/250 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
+      "next_executable_action": "WF-13/WF-19: exact Rev685 direct owned heap sample output and compact diagnostic prefix; native 5349/5349 per profile, SDK-host resource 254/254 each, WF10 SDK object evidence, selected C3 matched build and recovery. Retain exact Rev684 SDK Linux result only with unchanged source/staging manifest proof. Compare actual sampler and report frames. Continue to owner checkpoint Rev686.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5349,
