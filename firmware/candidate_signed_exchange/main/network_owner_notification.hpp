@@ -11,8 +11,11 @@ inline constexpr std::uint32_t owner_display_bit=4U;
 // Trusted local input stream loss, distinct from ordinary STOP. It retires
 // the owner and dominates all coalesced work; never a network peer event.
 inline constexpr std::uint32_t owner_input_loss_bit=8U;
+// Owner-local status identity is staged in the serialized dispatcher;
+// this bit alone has no request identity or admission authority.
+inline constexpr std::uint32_t owner_status_read_bit=32U;
 inline constexpr std::uint32_t owner_notification_mask=owner_work_bit|owner_stop_bit|
-    owner_display_bit|owner_input_loss_bit;
+    owner_display_bit|owner_input_loss_bit|owner_status_read_bit;
 // Keep the finite conversion within its uint32_t arithmetic domain and
 // strictly below the SDK's actual indefinite sentinel. Narrow only after
 // subtracting in the wide domain; a 64-bit sentinel must not wrap.

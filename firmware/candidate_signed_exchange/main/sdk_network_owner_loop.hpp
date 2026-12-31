@@ -42,8 +42,21 @@ public:
     }
     // Same task and root as the actual notification dispatcher. No
     // status read from a foreign task, no extra wake or notification take.
-    [[nodiscard]] bool take_local_read(Root const& root) noexcept {
-        return owns_current(root)&&loop_.take_local_read(root);
+    [[nodiscard]] bool take_local_read(Root const& root,std::uint64_t id) noexcept {
+        return owns_current(root)&&loop_.take_local_read(root,id);
+    }
+    // Only the bound serialized task may stage or post a read. Failed
+    // notification delivery destroys the request; never retry implicitly.
+    [[nodiscard]] bool request_local_read(Root const& root,std::uint64_t id) noexcept {
+        if(!owns_current(root)||!loop_.stage_local_read(root,id))return false;
+        if(xTaskNotify(task_,owner_status_read_bit,eSetBits)==pdPASS)return true;
+        loop_.discard_local_read();return false;
+    }
+    // A request refused by the co-owned lane must not become acceptable
+    // after it retires. Burn the identity without posting or waking.
+    void reject_local_read(Root const& root,std::uint64_t id) noexcept {
+        if(!owns_current(root))return;
+        (void)loop_.stage_local_read(root,id);loop_.discard_local_read();
     }
     // Other co-owned lanes consume the quiet owner turn even if they
     // cannot publish. Foreign tasks/roots may not invalidate the grant.
@@ -64,7 +77,7 @@ public:
         // NRVO). try_advance already checks the task and returns invalid
         // on mismatch; an invalid result never enters the wait branch.
         auto result=try_advance();
-        if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
+        if(result.stop||result.display||loop_.local_read_granted()||result.network.state!=NetworkLoopState::waiting)return result;
         loop_.discard_local_read();
         TickType_t timeout=portMAX_DELAY;
         if(result.network.wake){
@@ -100,7 +113,7 @@ public:
     template<class Ready>
     [[nodiscard]] NetworkOwnerEventResult advance_until(candidate::NetworkTick upper,Ready&& ready) noexcept {
         auto result=try_advance();
-        if(result.stop||result.display||result.network.state!=NetworkLoopState::waiting)return result;
+        if(result.stop||result.display||loop_.local_read_granted()||result.network.state!=NetworkLoopState::waiting)return result;
         const auto now=platform_monotonic_tick();
         if(!loop_.observe_wait_clock(now)||!now){
             loop_.wait_clock_failed_into(result.network);

@@ -377,12 +377,14 @@ extern "C" void app_main(){
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
         const auto emit_status=[](SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
                                   SelectedStatus expected,char const* label) noexcept {
+            std::uint64_t id{};
             const auto read=[&](bool approved,std::string_view wire) noexcept {
+                if(!owner.request_local_read(root,++id))fail("selected status request post");
                 const auto event=owner.try_advance();
                 if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting||
                    event.network.wake||!selected_runtime_event_ok(event))
                     fail("selected status quiet owner turn");
-                return thm_selected_status_request_probe(root,owner,approved,wire);
+                return thm_selected_status_request_probe(root,owner,approved,wire,id);
             };
             constexpr std::string_view get_wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
             constexpr std::string_view head_wire="HEAD /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
@@ -399,7 +401,7 @@ extern "C" void app_main(){
                 fail("selected unsupported status");
             const auto invalid=read(true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n");
             if(invalid.status()!=400||!invalid.body().empty()||
-               thm_selected_status_request_probe(root,owner,true,get_wire).status()!=403)
+               thm_selected_status_request_probe(root,owner,true,get_wire,id).status()!=403)
                 fail("selected malformed status envelope");
             // Publish the GET body in the very turn which admitted it.
             // Retain only HEAD metadata for the comparison across turns.
@@ -410,7 +412,7 @@ extern "C" void app_main(){
                 fail("selected shared status API");
             std::printf("THERMION_SDK_SELECTED_STATUS_JSON %s %.*s\n",label,
                         static_cast<int>(get.body().size()),get.body().data());
-            if(thm_selected_status_request_probe(root,owner,true,get_wire).status()!=403)
+            if(thm_selected_status_request_probe(root,owner,true,get_wire,id).status()!=403)
                 fail("selected status repeated read");
         };
         if(selected.local_status_api(wrong_task,true,thm::WebMethod::get).status()!=403)
@@ -471,6 +473,43 @@ extern "C" void app_main(){
         if(closed_status.status()!=403||!closed_status.body().empty()||closed_status.content_length()||
            selected_runtime_publish(evidence_root,selected_runtime_stale_report))
             fail("retired status publication");
+        // Real notification slot, bounded one-use owner identity. Test
+        // distinct roots to avoid mutating the selected boot witness.
+        {
+            static SelectedRuntimeRoot read_root;
+            SdkNetworkOwnerLoop read_loop(read_root,task,1000,5000);
+            if(read_root.local_stop()!=thm::LocalStopStatus::delivered_mock||
+               read_loop.try_advance().network.state!=NetworkLoopState::serviced)
+                fail("selected status identity setup");
+            constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+            const auto denied=[&](std::uint64_t id){
+                return thm_selected_status_request_probe(read_root,read_loop,true,wire,id).status()==403;
+            };
+            if(!post(owner_status_read_bit)||read_loop.try_advance().network.state!=NetworkLoopState::waiting||
+               !denied(1)||!read_loop.request_local_read(read_root,1)||
+               read_loop.advance().network.state!=NetworkLoopState::waiting||
+               thm_selected_status_request_probe(read_root,read_loop,true,wire,1).status()!=200||!denied(1))
+                fail("selected actual status notification one-use");
+            if(!read_loop.request_local_read(read_root,2)||!read_loop.request_local_read(read_root,3)||
+               read_loop.try_advance().network.state!=NetworkLoopState::waiting||!denied(2)||!denied(3)||
+               !read_loop.request_local_read(read_root,4)||read_loop.request_local_read(read_root,4)||
+               read_loop.try_advance().network.state!=NetworkLoopState::waiting||!denied(4))
+                fail("selected status supersession/replay");
+            if(!read_loop.request_local_read(read_root,5)||!signal_owner_stop(task)||!read_loop.try_advance().stop||
+               !denied(5)||read_loop.try_advance().network.state!=NetworkLoopState::serviced||
+               read_loop.request_local_read(read_root,5)||
+               !read_loop.request_local_read(read_root,6)||!signal_owner_input_loss(task)||
+               read_loop.try_advance().network.state!=NetworkLoopState::input_lost||!denied(6))
+                fail("selected status STOP/loss precedence");
+            static SelectedRuntimeRoot invalid_read_root;
+            SdkNetworkOwnerLoop invalid_read(invalid_read_root,task,1000,5000);
+            if(invalid_read.try_advance().network.state!=NetworkLoopState::serviced||
+               !invalid_read.request_local_read(invalid_read_root,1)||!post(16U|owner_status_read_bit)||
+               invalid_read.try_advance().network.state!=NetworkLoopState::notification_invalid||
+               thm_selected_status_request_probe(invalid_read_root,invalid_read,true,wire,1).status()!=403)
+                fail("selected status invalid notification precedence");
+        }
+        std::puts("THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1");
         std::puts("THERMION_SDK_SELECTED_STATUS_RETAINED_ENTRY PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_REQUEST_ENVELOPE PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_OWNER_GATE PASS");

@@ -237,13 +237,16 @@ public:
     // original owner/root/loop, after a fresh nonblocking priority dispatch.
     // Never serve an earlier quiet observation, poll a worker, or wait here.
     template<class Present> [[nodiscard,gnu::noinline]] SelectedStatusResponse status_request(
-        Root const& root,SdkNetworkOwnerLoop<Root>& loop,bool local,std::string_view wire,
+        Root const& root,SdkNetworkOwnerLoop<Root>& loop,bool local,std::string_view wire,std::uint64_t id,
         Present&& present) noexcept {
         if(&root!=&root_||&loop!=&loop_||!loop_.owns_current(root_)||
            !bound_||!worker_.owns_current())return SelectedStatusResponse::denied();
         loop_.discard_local_read(root_);
-        if(!retired_||owner_terminal_||terminal_handoff_!=SdkAsyncCleanupHandoff::released)
+        if(!retired_||owner_terminal_||terminal_handoff_!=SdkAsyncCleanupHandoff::released){
+            loop_.reject_local_read(root_,id);
             return SelectedStatusResponse::denied();
+        }
+        if(!loop_.request_local_read(root_,id))return SelectedStatusResponse::denied();
         const auto event=loop_.try_advance();
         const auto result=handle(event,false,std::forward<Present>(present));
         if(result!=SdkAsyncPreviewTurn::retired||event.stop||event.display||
@@ -253,7 +256,7 @@ public:
         }
         // Malformed and locally denied requests consume this one-use grant.
         // The caller must consume the immutable result in this very turn.
-        return root_.local_status_request(loop_,local,wire);
+        return root_.local_status_request(loop_,local,wire,id);
     }
 };
 // One serialized, boot-lifetime qualification domain. Construct the
@@ -282,9 +285,9 @@ public:
         return bridge_.advance(std::forward<Local>(local),std::forward<Present>(present));
     }
     template<class Present> [[nodiscard]] SelectedStatusResponse status_request(
-        Root const& root,SdkNetworkOwnerLoop<Root>& loop,bool local,std::string_view wire,
+        Root const& root,SdkNetworkOwnerLoop<Root>& loop,bool local,std::string_view wire,std::uint64_t id,
         Present&& present) noexcept {
-        return bridge_.status_request(root,loop,local,wire,std::forward<Present>(present));
+        return bridge_.status_request(root,loop,local,wire,id,std::forward<Present>(present));
     }
     [[nodiscard]] std::optional<SdkAsyncPreviewTerminalDiagnostic> terminal_diagnostic() const noexcept {
         return bridge_.terminal_diagnostic();

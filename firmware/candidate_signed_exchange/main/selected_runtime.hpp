@@ -44,8 +44,8 @@ public:
         return thm::plan_web_preview({admitted?thm::WebAdmission::admitted:thm::WebAdmission::denied,
             method,thm::WebRoute::preview,encoding_present,encoding});
     }
-    // Consume the one-use opportunity from the exact serialized owner.
-    // Call only in that quiet turn (after actual notification dispatch), and
+    // Consume the explicit one-use identity from the exact serialized owner.
+    // Call only in that requested quiet turn (after actual notification dispatch), and
     // consume the immutable response before any subsequent owner event.
     // Approval alone, a raw root or a foreign task cannot admit a read.
     template<class Owner> requires (
@@ -55,8 +55,8 @@ public:
         std::is_same_v<Owner,NetworkOwnerLoop<SelectedRuntimeRoot>>
 #endif
         )
-    [[nodiscard]] SelectedStatusResponse local_status_api(Owner& owner,bool local_approval,WebMethod method) const noexcept {
-        const bool admitted=owner.take_local_read(*this)&&local_approval;
+    [[nodiscard]] SelectedStatusResponse local_status_api(Owner& owner,bool local_approval,WebMethod method,std::uint64_t id=0) const noexcept {
+        const bool admitted=owner.take_local_read(*this,id)&&local_approval;
         return SelectedStatusResponse{admitted?selected_status(*this):SelectedStatus::owner_invalid,
                                       method,admitted};
     }
@@ -66,8 +66,8 @@ public:
         self.local_status_api(owner,true,WebMethod::get);
     }
     [[nodiscard]] SelectedStatusResponse local_status_request(Owner& owner,bool local_approval,
-        std::string_view wire) const noexcept {
-        const bool admitted=owner.take_local_read(*this)&&local_approval;
+        std::string_view wire,std::uint64_t id=0) const noexcept {
+        const bool admitted=owner.take_local_read(*this,id)&&local_approval;
         if(!admitted)return SelectedStatusResponse{SelectedStatus::owner_invalid,WebMethod::invalid,false};
         return SelectedStatusResponse{selected_status(*this),selected_status_request_method(wire),true};
     }

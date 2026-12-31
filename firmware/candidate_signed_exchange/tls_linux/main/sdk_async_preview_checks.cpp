@@ -769,40 +769,41 @@ unsigned sdk_async_preview_entry_checks(bool approved){
     check(refused_status(thm_selected_status_request_probe(wrong_root,loop,true,get_wire))&&
           refused_status(thm_selected_status_request_probe(root,wrong_loop,true,get_wire)),
           "released domain still requires exact root and loop binding");
+    std::uint64_t status_id{};
     {
         std::size_t length{};
         bool get_ok{};
         {
-            const auto get=thm_selected_status_request_probe(root,loop,true,get_wire);
+            const auto get=thm_selected_status_request_probe(root,loop,true,get_wire,++status_id);
             length=get.content_length();
             get_ok=get.status()==200&&get.projection()==SelectedStatus::stale&&
                 !get.body().empty()&&get.body().size()==length;
         }
-        const auto head=thm_selected_status_request_probe(root,loop,true,head_wire);
+        const auto head=thm_selected_status_request_probe(root,loop,true,head_wire,++status_id);
         check(get_ok&&head.status()==200&&head.projection()==SelectedStatus::stale&&
               head.content_length()==length&&head.body().empty(),
               "released preview exposes only fresh owner-local stale-witness projection");
     }
-    check(refused_status(thm_selected_status_request_probe(root,loop,false,get_wire))&&
-          thm_selected_status_request_probe(root,loop,true,"GET /status").status()==400&&
-          thm_selected_status_request_probe(root,loop,true,get_wire).status()==200,
+    check(refused_status(thm_selected_status_request_probe(root,loop,false,get_wire,++status_id))&&
+          thm_selected_status_request_probe(root,loop,true,"GET /status",++status_id).status()==400&&
+          thm_selected_status_request_probe(root,loop,true,get_wire,++status_id).status()==200,
           "denied and malformed requests cannot replace a new bounded read");
     // A pre-existing quiet read must not survive a later queued priority
     // STOP. Even after release, the status probe must dispatch that STOP
     // first, refuse this request, and require a new quiet owner turn.
     check(loop.try_advance().network.state==NetworkLoopState::waiting&&signal_owner_stop(owner)&&
-          refused_status(thm_selected_status_request_probe(root,loop,true,get_wire))&&
+          refused_status(thm_selected_status_request_probe(root,loop,true,get_wire,++status_id))&&
           root.inhibited()&&root.owner_available()&&
           refused_status(root.local_status_api(loop,true,WebMethod::get))&&
           loop.try_advance().network.state==NetworkLoopState::serviced&&
-          thm_selected_status_request_probe(root,loop,true,get_wire).projection()==SelectedStatus::stale,
+          thm_selected_status_request_probe(root,loop,true,get_wire,++status_id).projection()==SelectedStatus::stale,
           "new STOP supersedes previously quiet request opportunity");
     check(signal_owner_input_loss(owner)&&
-          refused_status(thm_selected_status_request_probe(root,loop,true,get_wire))&&
+          refused_status(thm_selected_status_request_probe(root,loop,true,get_wire,++status_id))&&
           (result=thm_async_target_domain_turn(never)).turn==T::owner_terminal&&
           result.cleanup==Handoff::released&&!result.needs_cleanup_turn()&&!root.owner_available(),
           "terminal root remains distinct from web retirement");
-    check(signal_owner_display(owner)&&refused_status(thm_selected_status_request_probe(root,loop,true,get_wire))&&
+    check(signal_owner_display(owner)&&refused_status(thm_selected_status_request_probe(root,loop,true,get_wire,++status_id))&&
           thm_async_target_domain_turn(never)==result&&
           thm_async_target_domain_turn(nullptr)==refused&&reads==stopped_reads,
           "settled terminal entry nonblocking and no approval");
