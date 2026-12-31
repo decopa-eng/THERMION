@@ -5,6 +5,12 @@ namespace thm::qualification {
 // Shared isolated SDK entry contract, task-context only. The root, loop
 // and their owning task must remain alive for the entire boot. No caller
 // registration, external grant, raw port, handle, or restart.
+// Retained qualification-only local status entry. SDK Linux executes this
+// same function; C3 links it separately but never registers or calls it.
+// No new task, listener, network buffer, or authority.
+extern "C" [[nodiscard]] SelectedStatusResponse thm_selected_status_request_probe(
+    SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
+    bool local,std::string_view complete_request) noexcept;
 extern "C" [[nodiscard]] bool thm_async_target_domain_arm(
     SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
     bool local,std::uint64_t start,std::uint64_t cutoff) noexcept;

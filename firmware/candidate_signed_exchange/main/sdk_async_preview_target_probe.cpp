@@ -62,6 +62,11 @@ extern "C" [[gnu::used,gnu::noipa]] SdkAsyncPreviewTurnResult thm_async_target_t
     return bridge.turn(approval,TargetPublisher{root});
 }
 #endif
+extern "C" [[gnu::used,gnu::noinline]] SelectedStatusResponse thm_selected_status_request_probe(
+    SelectedRuntimeRoot const& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
+    bool local,std::string_view complete_request) noexcept {
+    return root.local_status_request(loop,local,complete_request);
+}
 extern "C" [[gnu::used,gnu::noinline]] bool thm_async_target_domain_arm(
     SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& loop,
     bool local,std::uint64_t start,std::uint64_t cutoff) noexcept {

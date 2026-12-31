@@ -43,9 +43,11 @@ for command in json.loads((build / "compile_commands.json").read_text()):
     found[rel] = digest(path)
     if rel == "candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp":
         frames = stack_for_command(command,args,build,
-            ("thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic","thm_async_target_domain_present",
+            ("thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic","thm_async_target_domain_present","thm_selected_status_request_probe",
              "::advance_impl(", "::advance_active(", "::advance_retired(", "::advance_terminal(",
              "::wait_cleanup_or_completion("))
+        status_frames=frames["matched_function_records"]["thm_selected_status_request_probe"]
+        assert status_frames and all(row["kind"]=="static" for row in status_frames),status_frames
         assert not frames["dynamic_unbounded"]
         # Match all GCC clones; no absent record counts as a zero-byte frame.
         # Rev657 retained probe unit maximum: 720 B (advance_impl).
@@ -59,13 +61,14 @@ for command in json.loads((build / "compile_commands.json").read_text()):
         undefined = subprocess.check_output(
             ["riscv32-esp-elf-nm","-u","-C",str(object_path(command,args,build))], text=True)
         assert not any(x in undefined for x in (
-            "SdkAsyncPreview", "SdkWebWorkerTask", "SdkWebWorkerOwnerPort", "thm_async_target_", "WebTcpWorker"))
+            "SdkAsyncPreview", "SdkWebWorkerTask", "SdkWebWorkerOwnerPort", "thm_async_target_", "WebTcpWorker",
+            "thm_selected_status_request_probe"))
 assert found == selected["first_party"] and frames is not None
 elf = build / "thm_retained_preview_bridge.elf"
 assert elf.is_file() and not elf.with_suffix(".bin").exists()
 symbols = subprocess.check_output(
     ["riscv32-esp-elf-nm","-S","-C","--defined-only",str(elf)], text=True)
-for required in ("thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic","thm_async_target_domain_present",
+for required in ("thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic","thm_async_target_domain_present","thm_selected_status_request_probe",
                  "SdkWebWorkerTask::entry(", "SdkWebWorkerTask::start(",
                  "SdkWebWorkerTask::claim_owner(", "SdkWebWorkerOwnerPort::bind(",
                  "WebTcpWorker::turn(", "WebWorkerChannel::submit(",
@@ -114,6 +117,8 @@ print("THERMION_RETAINED_PREVIEW_BRIDGE_LINK "+json.dumps({
     "static_storage_bytes":storage,"total_named_storage_bytes":sum(storage.values()),
     "section_bytes":{key:sections[key] for key in tracked},"delta_from_selected_bytes":delta,
     "compiler_frames":frames,"selected_entry_references_bridge":False,
+    "status_request_probe_retained":True,"status_request_probe_selected_registered":False,
+    "status_request_probe_executed_on_c3":False,
     "selected_registered":False,"runtime_executed":False,
     "image_created":False,"heap_measured":False,"runtime_stack_measured":False,
     "artifact_uploaded":False,"physical_operation_authorized":False

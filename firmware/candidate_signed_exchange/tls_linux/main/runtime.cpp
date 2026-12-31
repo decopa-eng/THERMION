@@ -2,6 +2,7 @@
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
 #include "sdk_network_owner_loop.hpp"
+#include "sdk_async_preview_entry.hpp"
 #include "selected_runtime.hpp"
 #include "linux_web_preview_checks.hpp"
 #include "sdk_web_worker_checks.hpp"
@@ -381,7 +382,7 @@ extern "C" void app_main(){
                 if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting||
                    event.network.wake||!selected_runtime_event_ok(event))
                     fail("selected status quiet owner turn");
-                return root.local_status_request(owner,approved,wire);
+                return thm_selected_status_request_probe(root,owner,approved,wire);
             };
             constexpr std::string_view get_wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
             constexpr std::string_view head_wire="HEAD /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
@@ -398,7 +399,7 @@ extern "C" void app_main(){
                 fail("selected unsupported status");
             const auto invalid=read(true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n");
             if(invalid.status()!=400||!invalid.body().empty()||
-               root.local_status_request(owner,true,get_wire).status()!=403)
+               thm_selected_status_request_probe(root,owner,true,get_wire).status()!=403)
                 fail("selected malformed status envelope");
             // Publish the GET body in the very turn which admitted it.
             // Retain only HEAD metadata for the comparison across turns.
@@ -409,7 +410,7 @@ extern "C" void app_main(){
                 fail("selected shared status API");
             std::printf("THERMION_SDK_SELECTED_STATUS_JSON %s %.*s\n",label,
                         static_cast<int>(get.body().size()),get.body().data());
-            if(root.local_status_request(owner,true,get_wire).status()!=403)
+            if(thm_selected_status_request_probe(root,owner,true,get_wire).status()!=403)
                 fail("selected status repeated read");
         };
         if(selected.local_status_api(wrong_task,true,thm::WebMethod::get).status()!=403)
@@ -470,6 +471,7 @@ extern "C" void app_main(){
         if(closed_status.status()!=403||!closed_status.body().empty()||closed_status.content_length()||
            selected_runtime_publish(evidence_root,selected_runtime_stale_report))
             fail("retired status publication");
+        std::puts("THERMION_SDK_SELECTED_STATUS_RETAINED_ENTRY PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_REQUEST_ENVELOPE PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_OWNER_GATE PASS");
         std::puts("THERMION_SDK_SELECTED_STATUS_PROJECTION PASS");

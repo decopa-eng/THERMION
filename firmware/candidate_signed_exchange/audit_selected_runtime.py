@@ -186,7 +186,7 @@ for name in ("exchange_fixture()","candidate_signed_fixture()","candidate_update
              "WebTcpWorker::","WebWorkerChannel::","SdkWebWorkerTask::","SdkWebWorkerOwnerPort::",
              "AsyncWebPreview<","SdkAsyncPreviewOwner<","target_worker_stack","target_worker_tcb",
              "target_preview_layout","target_bridge_layout","thm_async_target_arm_probe","thm_async_target_turn_probe",
-             "SdkAsyncPreviewDomain<","target_domain_slot","target_domain_owner","target_domain_claimed","thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic","thm_async_target_domain_present","SdkAsyncTerminalReport::","sdk_async_terminal_stdout(","sdk_async_cleanup_handoff(","SdkAsyncPreviewTurnResult::"):
+             "SdkAsyncPreviewDomain<","target_domain_slot","target_domain_owner","target_domain_claimed","thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic","thm_async_target_domain_present","SdkAsyncTerminalReport::","sdk_async_terminal_stdout(","sdk_async_cleanup_handoff(","SdkAsyncPreviewTurnResult::","thm_selected_status_request_probe"):
     assert name not in symbols,name
 sections={}
 for line in subprocess.check_output(["riscv32-esp-elf-size","-A",str(elf)],text=True).splitlines():

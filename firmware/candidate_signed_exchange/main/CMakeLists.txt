@@ -110,5 +110,6 @@ if(THERMION_RETAINED_PREVIEW_BRIDGE)
         "-Wl,--undefined=thm_async_target_domain_arm"
         "-Wl,--undefined=thm_async_target_domain_turn"
         "-Wl,--undefined=thm_async_target_domain_diagnostic"
-        "-Wl,--undefined=thm_async_target_domain_present")
+        "-Wl,--undefined=thm_async_target_domain_present"
+        "-Wl,--undefined=thm_selected_status_request_probe")
 endif()
