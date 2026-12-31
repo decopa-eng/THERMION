@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev688 / WF-12/WF-15 / INT-344-B: qualify the read-only browser status fixture against exact SDK JSON, visible observed/unavailable/stale, missing/invalid, supersession, timeout and method boundary; exact CI. Preserve immutable firmware asset and all admission gates. Stop after verified Rev688.",
+    "priority": "OWNER CHECKPOINT AFTER REV688: verified one requested revision, stop until explicit continuation. Next single Rev689 / WF-10/WF-11/WF-15 / INT-344-B: reconcile selected network/local composition at the owner-local status-read boundary; validate bounded request/admission and retirement invalidation, without granting a selected listener or external transport. INT-344-C external secure software remains distinct and open. No physical/field/USB Flasher/release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev688 / WF-12/WF-15 / INT-344-B: qualify the read-only browser status fixture against exact SDK JSON, visible observed/unavailable/stale, missing/invalid, supersession, timeout and method boundary; exact CI. Preserve immutable firmware asset and all admission gates. Stop after verified Rev688.",
+    "next": "OWNER CHECKPOINT AFTER REV688: verified one requested revision, stop until explicit continuation. Next single Rev689 / WF-10/WF-11/WF-15 / INT-344-B: reconcile selected network/local composition at the owner-local status-read boundary; validate bounded request/admission and retirement invalidation, without granting a selected listener or external transport. INT-344-C external secure software remains distinct and open. No physical/field/USB Flasher/release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2026-12-31",
       "candidate_revision": 688,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688.json",
-      "latest_verified_revision": 687,
-      "latest_verified_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
+      "latest_verified_revision": 688,
+      "latest_verified_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev688 / WF-12/WF-15 / INT-344-B: qualify the read-only browser status fixture against exact SDK JSON, visible observed/unavailable/stale, missing/invalid, supersession, timeout and method boundary; exact CI. Preserve immutable firmware asset and all admission gates. Stop after verified Rev688.",
+      "next_executable_action": "OWNER CHECKPOINT AFTER REV688: verified one requested revision, stop until explicit continuation. Next single Rev689 / WF-10/WF-11/WF-15 / INT-344-B: reconcile selected network/local composition at the owner-local status-read boundary; validate bounded request/admission and retirement invalidation, without granting a selected listener or external transport. INT-344-C external secure software remains distinct and open. No physical/field/USB Flasher/release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5370,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 687,
-        "sdk_linux_evidence_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+        "sdk_linux_evidence_revision": 688,
+        "sdk_linux_evidence_commit": "1162129de264dc8fa0562e50b44471ddab296374",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85488,14 +85488,14 @@
       "candidate_input_commit": "f43489125ff9a489776086c77335b2023dea2db6",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 687,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
+        "revision": 688,
+        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 687,
-          "commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
-          "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
+          "revision": 688,
+          "commit": "1162129de264dc8fa0562e50b44471ddab296374",
+          "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
           "image_bytes": 665376,
           "image_sha256": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6",
           "elf_bytes": 13933360,
@@ -85554,7 +85554,7 @@
           "quarantine_manifest": {
             "bytes": 223543,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "dc961b8f03bbb2fa53bbd3bf1d407214a89f66c2e092760779017ca3834a2d40"
+            "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
           },
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
@@ -85640,7 +85640,7 @@
             "provider_check_bytes": 112,
             "call_chain_bound": false,
             "runtime_executed": false,
-            "tested_revision": 687
+            "tested_revision": 688
           },
           "steady_state_handler": {
             "scope": "SHARED_TARGET_AND_EXECUTED_SDK_LINUX_EVENT_DISPOSITION",
@@ -85666,7 +85666,7 @@
             "app_virtual_segment_layout_recomputed": true,
             "archive_bytes": 2587351,
             "archive_created": true,
-            "archive_sha256": "185a457025bf3b10bf5a63038a80b639432a1ec466480b70707296e30fd2a1f9",
+            "archive_sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -85677,17 +85677,17 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
-              "SHA256SUMS": "9c1603fb72f49469de2d25a1367ed658e29c60cbd86b4729e4023ce54aea03cf",
+              "SHA256SUMS": "b1dbc2f9fa236cb5f62ffa1abfd9ce63a517ca8ddc8fa95cfec8db74017dd117",
               "selected-app.bin": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6",
-              "selected-dependency-inventory.json": "31508132f1f5fbb44ebe147167c66a985c173867205d1b367ee2a61a522e5658",
-              "selected-quarantine-manifest.json": "dc961b8f03bbb2fa53bbd3bf1d407214a89f66c2e092760779017ca3834a2d40"
+              "selected-dependency-inventory.json": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c",
+              "selected-quarantine-manifest.json": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+            "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
             "static_web_payload_recomputed": true
           },
           "generated_flash_parameters": {
@@ -86097,7 +86097,7 @@
                 ".flash.text": 491366,
                 ".iram0.text": 35362
               },
-              "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2"
+              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
             },
             "enabled": {
               "app": {
@@ -86203,7 +86203,7 @@
                 ".flash.text": 492306,
                 ".iram0.text": 35362
               },
-              "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2"
+              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
             },
             "enabled_minus_disabled_app_bytes": 1440,
             "enabled_minus_disabled_section_bytes": {
@@ -86218,12 +86218,12 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2"
+            "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
           },
           "latest_static_comparison": {
-            "baseline_revision": 686,
-            "baseline_commit": "072caf0a3378f3eaf7a85f824a7c1ebc52816ffb",
-            "baseline_job_id": 164111802999,
+            "baseline_revision": 687,
+            "baseline_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+            "baseline_job_id": 164127715008,
             "same_environment_fields": {
               "sdk_commit": true,
               "sdk_image": true,
@@ -86234,14 +86234,14 @@
               "compile_commands": true
             },
             "matched_environment": true,
-            "selected_app_before_bytes": 665088,
+            "selected_app_before_bytes": 665376,
             "selected_app_after_bytes": 665376,
-            "selected_app_delta_bytes": 288,
+            "selected_app_delta_bytes": 0,
             "selected_section_delta_bytes": {
-              ".dram0.bss": 8,
+              ".dram0.bss": 0,
               ".dram0.data": 0,
-              ".flash.rodata": 240,
-              ".flash.text": 54,
+              ".flash.rodata": 0,
+              ".flash.text": 0,
               ".iram0.text": 0
             },
             "selected_frame_records_before": {
@@ -86271,7 +86271,7 @@
               "SelectedRuntimeRoot::providers_unavailable()": [
                 {
                   "bytes": 112,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:49:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:54:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
                   "kind": "static"
                 }
               ],
@@ -86420,13 +86420,14 @@
                 ]
               }
             },
-            "decision": "Functionality-focused typed projection. Record matched C3 static cost only; no optimization, whole call-chain or target execution claim. Existing C3 scope/fit and deny audits passed."
+            "decision": "Host-only browser qualification; matching selected-static asset, image size/sections and compiler frame comparison are not runtime or optimization claims. Existing selected C3 scope/fit and deny audits passed."
           },
           "shared_status_projection": {
             "cases": "3/3",
             "json_payloads": {
               "observed": {
                 "body_bytes": 389,
+                "body_sha256": "7bf7877afdd9bd29410fabd1e467430754437b2a8d686695c2cc65541ab67a7c",
                 "body": {
                   "schema": 1,
                   "scope": "selected_local_fixture",
@@ -86448,6 +86449,7 @@
               },
               "unavailable": {
                 "body_bytes": 380,
+                "body_sha256": "0a2da5c2fbc09ead5c3a91fde57340a49be16bf99b9bbb6e5f8201b3ecb51453",
                 "body": {
                   "schema": 1,
                   "scope": "selected_local_fixture",
@@ -86469,6 +86471,7 @@
               },
               "stale": {
                 "body_bytes": 374,
+                "body_sha256": "8efdb88bd9119510d1c166f32113a9296418c4edee26490bfde12a8e455087f2",
                 "body": {
                   "schema": 1,
                   "scope": "selected_local_fixture",
@@ -86494,11 +86497,58 @@
             "no_store": true,
             "get_head_and_rejected_methods_verified": true,
             "retired_refused": true
+          },
+          "browser_status": {
+            "cases": "23/23",
+            "case_markers": [
+              "observed observed PASS",
+              "unavailable unavailable PASS",
+              "stale stale PASS",
+              "missing_field missing PASS",
+              "missing_response missing PASS",
+              "empty_response missing PASS",
+              "denied missing PASS",
+              "invalid_json invalid PASS",
+              "temperature_zero invalid PASS",
+              "foreign_schema invalid PASS",
+              "contradictory_preview invalid PASS",
+              "unknown_field invalid PASS",
+              "duplicate_key invalid PASS",
+              "injected_markup invalid PASS",
+              "wrong_content_type invalid PASS",
+              "missing_no_store invalid PASS",
+              "oversized_length invalid PASS",
+              "oversized_stream invalid PASS",
+              "invalid_utf8 invalid PASS",
+              "mobile stale PASS",
+              "superseded_response stale PASS",
+              "timeout missing PASS",
+              "method_boundary readonly PASS"
+            ],
+            "evidence": {
+              "scope": "ACTUAL_CHROMIUM_LOOPBACK_SDK_EXACT_CAPTURE_READ_ONLY",
+              "browser": "Chrome/158.0.8127.88",
+              "cases": 23,
+              "passed": 23,
+              "sdk_payload_sha256": {
+                "observed": "7bf7877afdd9bd29410fabd1e467430754437b2a8d686695c2cc65541ab67a7c",
+                "unavailable": "0a2da5c2fbc09ead5c3a91fde57340a49be16bf99b9bbb6e5f8201b3ecb51453",
+                "stale": "8efdb88bd9119510d1c166f32113a9296418c4edee26490bfde12a8e455087f2"
+              },
+              "desktop_width": 1280,
+              "mobile_width": 390,
+              "selected_listener_registered": false,
+              "selected_asset_modified": false,
+              "external_transport_admitted": false,
+              "runtime_device_executed": false
+            },
+            "exact_sdk_job": 164146637737,
+            "exact_source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
         "boot_heap_report": "VERIFIED_REV586_SHARED_PAIRED_HEAP_FORMAT_LINK_ONLY",
-        "local_presentation": "REV687_SHARED_READ_ONLY_TYPED_STATUS_AND_ACTUAL_SDK_LINUX_PUBLICATION_TARGET_LINK_ONLY",
+        "local_presentation": "REV688_HOST_BROWSER_FIXTURE_REV687_SHARED_STATUS_WITH_ACTUAL_SDK_LINUX_PUBLICATION_TARGET_LINK_ONLY",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "REV581_TERMINAL_CLOCK_FAILURE_NATIVE_VERIFIED_SDK_REGRESSION_TARGET_LINK_ONLY",
@@ -88269,8 +88319,8 @@
       },
       "selected_dependency_inventory": {
         "status": "VERIFIED_SCOPED",
-        "revision": 687,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
+        "revision": 688,
+        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
         "archive_input_count": 75,
         "artifact_uploaded": false,
         "bytes": 1696566,
@@ -88286,7 +88336,7 @@
         "path": "selected-dependency-inventory.json",
         "scope": "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
         "sdk_component_count": 57,
-        "sha256": "31508132f1f5fbb44ebe147167c66a985c173867205d1b367ee2a61a522e5658",
+        "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c",
         "unique_compile_sources": 937,
         "retained_link_evidence": {
           "allocated_sections": {
@@ -95323,8 +95373,8 @@
       },
       "selected_quarantine_package": {
         "status": "VERIFIED_SCOPED",
-        "revision": 687,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
+        "revision": 688,
+        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
         "actual_app_integrity_recomputed": true,
         "allocated_span_union_recomputed": true,
         "app_bytes": 665376,
@@ -95332,7 +95382,7 @@
         "app_virtual_segment_layout_recomputed": true,
         "archive_bytes": 2587351,
         "archive_created": true,
-        "archive_sha256": "185a457025bf3b10bf5a63038a80b639432a1ec466480b70707296e30fd2a1f9",
+        "archive_sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823",
         "artifact_uploaded": false,
         "build_manifest_inventory_binding_checked": true,
         "device_compatibility_verified": false,
@@ -95343,17 +95393,17 @@
         "linker_gap_disposition_recomputed": true,
         "member_sha256": {
           "README.txt": "f9ccb9f59a31ee641b2f08a14ba6cf19821bfe2f286cca2912feae413a736885",
-          "SHA256SUMS": "9c1603fb72f49469de2d25a1367ed658e29c60cbd86b4729e4023ce54aea03cf",
+          "SHA256SUMS": "b1dbc2f9fa236cb5f62ffa1abfd9ce63a517ca8ddc8fa95cfec8db74017dd117",
           "selected-app.bin": "36fe62cfda40d17953441e7b7096027f20ad9e2d69c6a0386908c059197b81c6",
-          "selected-dependency-inventory.json": "31508132f1f5fbb44ebe147167c66a985c173867205d1b367ee2a61a522e5658",
-          "selected-quarantine-manifest.json": "dc961b8f03bbb2fa53bbd3bf1d407214a89f66c2e092760779017ca3834a2d40"
+          "selected-dependency-inventory.json": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c",
+          "selected-quarantine-manifest.json": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
         },
         "ota_admitted": false,
         "product_acceptance": false,
         "release_authorized": false,
         "runtime_executed": false,
         "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-        "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+        "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
         "static_web_payload_recomputed": true
       },
       "owner_pause_after_rev661": {
@@ -95371,8 +95421,8 @@
       },
       "selected_retained_input_evidence": {
         "status": "VERIFIED_SCOPED",
-        "revision": 687,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
+        "revision": 688,
+        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
         "allocated_sections": {
           ".dram0.bss": {
             "address": 1070115552,
@@ -102243,13 +102293,13 @@
       },
       "selected_clean_reproducibility": {
         "status": "VERIFIED_SCOPED",
-        "revision": 687,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
+        "revision": 688,
+        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
         "scope": "SELECTED_CLEAN_REPRODUCIBILITY",
         "physical_operation_authorized": false,
         "release_authorized": false,
         "observation": "Exact Rev685 clean builds matched all eight outputs.",
-        "tested_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+        "tested_commit": "1162129de264dc8fa0562e50b44471ddab296374",
         "focused_checks": {
           "status": "PARTIAL_PASS_LOCAL",
           "reproducibility_comparator_tests": "8/8 PASS (synthetic file comparison, per-output divergence, mutation, context, config, path and staged symlink refusals)",
@@ -102296,11 +102346,11 @@
                 },
                 "inventory": {
                   "bytes": 1696566,
-                  "sha256": "31508132f1f5fbb44ebe147167c66a985c173867205d1b367ee2a61a522e5658"
+                  "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c"
                 },
                 "manifest": {
                   "bytes": 223543,
-                  "sha256": "dc961b8f03bbb2fa53bbd3bf1d407214a89f66c2e092760779017ca3834a2d40"
+                  "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
                 },
                 "map": {
                   "bytes": 7320660,
@@ -102312,7 +102362,7 @@
                 },
                 "zip": {
                   "bytes": 2587351,
-                  "sha256": "185a457025bf3b10bf5a63038a80b639432a1ec466480b70707296e30fd2a1f9"
+                  "sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102322,11 +102372,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
-                "files": 1223,
-                "sha256": "c5fe0fbfb911184bf72bc5b54822c194a688491a8c782607160651a873c93f56"
+                "files": 1229,
+                "sha256": "fca0878eb07fc010b20a0453783e2237158804678efcc4d36a71e3f1a66ba842"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102359,11 +102409,11 @@
                 },
                 "inventory": {
                   "bytes": 1696566,
-                  "sha256": "31508132f1f5fbb44ebe147167c66a985c173867205d1b367ee2a61a522e5658"
+                  "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c"
                 },
                 "manifest": {
                   "bytes": 223543,
-                  "sha256": "dc961b8f03bbb2fa53bbd3bf1d407214a89f66c2e092760779017ca3834a2d40"
+                  "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
                 },
                 "map": {
                   "bytes": 7320660,
@@ -102375,7 +102425,7 @@
                 },
                 "zip": {
                   "bytes": 2587351,
-                  "sha256": "185a457025bf3b10bf5a63038a80b639432a1ec466480b70707296e30fd2a1f9"
+                  "sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102385,11 +102435,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
-                "files": 1223,
-                "sha256": "c5fe0fbfb911184bf72bc5b54822c194a688491a8c782607160651a873c93f56"
+                "files": 1229,
+                "sha256": "fca0878eb07fc010b20a0453783e2237158804678efcc4d36a71e3f1a66ba842"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102410,7 +102460,7 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "TWO_CLEAN_OFFLINE_SELECTED_C3_BUILDS_SAME_CONTAINER_PATH_ONLY",
-          "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2"
+          "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
         }
       },
       "owner_pause_after_rev681": {
@@ -102435,13 +102485,13 @@
       },
       "selected_local_build_recovery": {
         "status": "VERIFIED_SCOPED",
-        "revision": 687,
-        "receipt": "spec/review/CANDIDATE-SELECTED-SHARED-STATUS-REV687-VERIFIED.json",
+        "revision": 688,
+        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
         "scope": "SELECTED_LOCAL_BUILD_RECOVERY",
         "physical_operation_authorized": false,
         "release_authorized": false,
         "observation": "Exact Rev685 public local recovery CLI reverified.",
-        "tested_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+        "tested_commit": "1162129de264dc8fa0562e50b44471ddab296374",
         "focused_checks": {
           "status": "PARTIAL_PASS_LOCAL",
           "build_driver_tests": "11/11 PASS (first local run 10/11 due to incorrect expected command index in test; corrected and all passed)",
@@ -102492,11 +102542,11 @@
                 },
                 "inventory": {
                   "bytes": 1696566,
-                  "sha256": "31508132f1f5fbb44ebe147167c66a985c173867205d1b367ee2a61a522e5658"
+                  "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c"
                 },
                 "manifest": {
                   "bytes": 223543,
-                  "sha256": "dc961b8f03bbb2fa53bbd3bf1d407214a89f66c2e092760779017ca3834a2d40"
+                  "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
                 },
                 "map": {
                   "bytes": 7320660,
@@ -102508,7 +102558,7 @@
                 },
                 "zip": {
                   "bytes": 2587351,
-                  "sha256": "185a457025bf3b10bf5a63038a80b639432a1ec466480b70707296e30fd2a1f9"
+                  "sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102518,11 +102568,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
-                "files": 1223,
-                "sha256": "c5fe0fbfb911184bf72bc5b54822c194a688491a8c782607160651a873c93f56"
+                "files": 1229,
+                "sha256": "fca0878eb07fc010b20a0453783e2237158804678efcc4d36a71e3f1a66ba842"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102555,11 +102605,11 @@
                 },
                 "inventory": {
                   "bytes": 1696566,
-                  "sha256": "31508132f1f5fbb44ebe147167c66a985c173867205d1b367ee2a61a522e5658"
+                  "sha256": "0b35ef1f39992f66085529134e44dc3b95ddb2f81d0999d5114256fa3e366b4c"
                 },
                 "manifest": {
                   "bytes": 223543,
-                  "sha256": "dc961b8f03bbb2fa53bbd3bf1d407214a89f66c2e092760779017ca3834a2d40"
+                  "sha256": "103e3d2b16640cd0ca3bf998e6e2f65b6a4205a70b03f681622d3062c11f5c81"
                 },
                 "map": {
                   "bytes": 7320660,
@@ -102571,7 +102621,7 @@
                 },
                 "zip": {
                   "bytes": 2587351,
-                  "sha256": "185a457025bf3b10bf5a63038a80b639432a1ec466480b70707296e30fd2a1f9"
+                  "sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102581,11 +102631,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
+              "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
-                "files": 1223,
-                "sha256": "c5fe0fbfb911184bf72bc5b54822c194a688491a8c782607160651a873c93f56"
+                "files": 1229,
+                "sha256": "fca0878eb07fc010b20a0453783e2237158804678efcc4d36a71e3f1a66ba842"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102606,10 +102656,10 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "TWO_CLEAN_OFFLINE_SELECTED_C3_BUILDS_SAME_CONTAINER_PATH_ONLY",
-          "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2"
+          "source_commit": "1162129de264dc8fa0562e50b44471ddab296374"
         },
         "driver": {
-          "archive_sha256": "185a457025bf3b10bf5a63038a80b639432a1ec466480b70707296e30fd2a1f9",
+          "archive_sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823",
           "artifact_uploaded": false,
           "cross_build_outputs_equal": true,
           "dependency": {
@@ -102623,12 +102673,12 @@
           "recovery_build_offline": true,
           "release_authorized": false,
           "runtime_executed": false,
-          "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
-          "staged_committed_blobs": 489
+          "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+          "staged_committed_blobs": 495
         },
         "recovery": {
           "archive_bytes": 2587351,
-          "archive_sha256": "185a457025bf3b10bf5a63038a80b639432a1ec466480b70707296e30fd2a1f9",
+          "archive_sha256": "fc5eda0a5ce996afd647cefbf68dcc251b3853c57893dfac830365d093b77823",
           "artifact_uploaded": false,
           "dependency": {
             "component_files": 733,
@@ -102642,8 +102692,8 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "OFFLINE_LOCAL_QUARANTINE_EVIDENCE_RECOVERY_ONLY",
-          "source_commit": "1ca66a1b3b1b12d722eb5a34e1496a82cef02dc2",
-          "staged_committed_blobs": 489
+          "source_commit": "1162129de264dc8fa0562e50b44471ddab296374",
+          "staged_committed_blobs": 495
         }
       },
       "owner_pause_after_rev682": {
@@ -103423,20 +103473,32 @@
         "stop_after_verified": true
       },
       "selected_browser_status": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "revision": 688,
-        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688.json",
+        "receipt": "spec/review/CANDIDATE-SELECTED-BROWSER-STATUS-REV688-VERIFIED.json",
+        "tested_commit": "1162129de264dc8fa0562e50b44471ddab296374",
         "scope": "ACTUAL_CHROMIUM_LOOPBACK_SDK_EXACT_CAPTURE_READ_ONLY",
-        "expected_browser_cases": 23,
-        "selected_listener_registered": false,
-        "external_transport_admitted": false,
+        "browser_cases": "23/23",
+        "browser": "Chrome/158.0.8127.88",
+        "sdk_payload_sha256": {
+          "observed": "7bf7877afdd9bd29410fabd1e467430754437b2a8d686695c2cc65541ab67a7c",
+          "unavailable": "0a2da5c2fbc09ead5c3a91fde57340a49be16bf99b9bbb6e5f8201b3ecb51453",
+          "stale": "8efdb88bd9119510d1c166f32113a9296418c4edee26490bfde12a8e455087f2"
+        },
         "physical_operation_authorized": false,
         "release_authorized": false,
-        "prior_failed_attempt": {
-          "commit": "bc5bfa6ef8401bac986e2c39352349922b854ea4",
-          "sdk_job_id": 164144903225,
-          "reason": "CDP startup timeout; no browser pass"
-        }
+        "selected_listener_registered": false,
+        "external_transport_admitted": false
+      },
+      "owner_pause_after_rev688": {
+        "status": "OWNER_CHECKPOINT_PENDING_EXPLICIT_CONTINUATION",
+        "input_revision": 687,
+        "verification_target": 688,
+        "completed": [
+          688
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 689
       }
     },
     "historical_integration_through_rev360": {
