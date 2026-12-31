@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-04",
+    "THM-NR-19-01"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; pinned public SDK contracts; no reference firmware implementation copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 658,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "d2d417307177f8fa00d8c4a812f01a3352b2ee8c",
+  "input_content_tree": "620c624cc69fcddebb2a132542b08a3451254d63",
+  "branch": "integration/rev658",
+  "previous_verified": "spec/review/CANDIDATE-SDK-ASYNC-ENTRY-REV657-VERIFIED.json",
+  "previous_verified_commit": "e4d0bf1f1ac53f998a356e68afbd31108796cc78",
+  "owner_instruction": "2026-12-31 explicit four verified revisions from live Rev657, stop at Rev661 or earlier genuine blocker.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/sdk_async_preview_owner.hpp",
+    "firmware/candidate_signed_exchange/audit_retained_preview_bridge.py"
+  ],
+  "next_executable_action": "WF-13 / WF-15 / WF-19 / INT-344-B: verify exact Rev658 separated active, retired and terminal owner paths; require retained C3 probe unit maximum below Rev657 720 B, unchanged STOP/cleanup/shared entry/exclusion behavior; continue to next concrete software revision only after exact verification.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5335,
+  "prior_main_ci": {
+    "main_confirmation": "d2d417307177f8fa00d8c4a812f01a3352b2ee8c",
+    "source": "e4d0bf1f1ac53f998a356e68afbd31108796cc78",
+    "main_run_snapshot": [
+      {
+        "id": 52912032939,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52912032776,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52912032695,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52912032715,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52912032721,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52912032748,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52911917123,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52911917094,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52911917055,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52911917061,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "defect": "Rev657 retained C3 probe advance_impl compiler frame 720 B. Active, retired, and terminal paths share large event/wait temporaries.",
+  "design": "Separate active, retired and terminal helper paths and a shared non-consuming finite wait helper. Preserve authorization, callback order, priority, deadline checks and typed handoff; require explicit static frame records and strict unit maximum reduction.",
+  "tests_planned": [
+    "Two native profiles (5335 each), actual SDK Linux 9/9 and shared entry/STOP/cleanup checks, isolated and selected C3 builds plus retained bridge link and matched compiler frame records, all documentation/plan/review/neutral guards."
+  ],
+  "limitations": [
+    "Per-function compiler frame only; no whole-call-chain or runtime stack, CPU, heap or radio bound. No target execution or selected bridge registration.",
+    "No external/physical/field, product, release, flash/OTA or USB Flasher work."
+  ],
+  "local_focused": {
+    "scope": "Source technical self-review, Python syntax and whitespace checks; exact target and Linux evidence pending."
+  }
+}

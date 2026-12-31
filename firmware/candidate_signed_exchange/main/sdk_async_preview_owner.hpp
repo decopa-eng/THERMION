@@ -159,38 +159,42 @@ private:
     // After retirement only a live worker supplies a finite cleanup poll.
     // Return final handoff before restoring the ordinary root wait.
     // Not an SDK scheduler/latency bound, no new producer or external grant.
-    template<class Local,class Present> [[nodiscard]] SdkAsyncPreviewTurn advance_impl(Local&& local,Present&& present) noexcept {
-        if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current())return SdkAsyncPreviewTurn::foreign;
-        if(owner_terminal_){
-            // Root is irreversibly retired. No notification dispatch or
-            // local approval callback, even while worker cleanup remains.
-            // Do not starve the lower-priority worker when a caller keeps
-            // advancing. A ready exact diagnostic is drained first; one
-            // scheduler tick only while the worker can still progress.
-            if(terminal_handoff_==SdkAsyncCleanupHandoff::not_applicable&&worker_live()&&
-               !preview_.completion_ready()&&!preview_.completion_rejected())
-                vTaskDelay(1);
-            return handle({},false,std::forward<Present>(present));
-        }
-        auto event=loop_.try_advance();
-        if(retired_){
-            if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting)
-                return handle(event,false,std::forward<Present>(present));
-            if(terminal_handoff_!=SdkAsyncCleanupHandoff::not_applicable){
-                // The upper task already received final disposition.
-                // Restore ordinary owner wake, without worker polling.
-                event=loop_.advance();
-            }else if(worker_live()){
-                const auto now=platform_monotonic_tick();
-                // Let the root's owner loop classify missing/reversed time.
-                event=loop_.advance_until(now?finite_poll_upper(*now):0,
-                    [&]() noexcept {return preview_.completion_ready()||preview_.completion_rejected();});
-            }
-            // A final worker transition between calls belongs to the
-            // upper task before the ordinary root wait. This is one
-            // bounded observation, even if there is no outstanding ticket.
+    // Keep the large owner event and SDK wait result in distinct bounded
+    // compiler frames. The common wait helper does not change the cutoff,
+    // notification dispatch, or non-consuming readiness predicate.
+    [[nodiscard,gnu::noinline]] NetworkOwnerEventResult wait_cleanup_or_completion(
+        std::uint64_t upper) noexcept {
+        return loop_.advance_until(upper,[&]() noexcept {
+            return preview_.completion_ready()||preview_.completion_rejected();
+        });
+    }
+    template<class Present> [[nodiscard,gnu::noinline]] SdkAsyncPreviewTurn advance_terminal(
+        Present&& present) noexcept {
+        if(terminal_handoff_==SdkAsyncCleanupHandoff::not_applicable&&worker_live()&&
+           !preview_.completion_ready()&&!preview_.completion_rejected())
+            vTaskDelay(1);
+        return handle({},false,std::forward<Present>(present));
+    }
+    template<class Present> [[nodiscard,gnu::noinline]] SdkAsyncPreviewTurn advance_retired(
+        NetworkOwnerEventResult const& event,Present&& present) noexcept {
+        if(event.stop||event.display||event.network.state!=NetworkLoopState::waiting)
             return handle(event,false,std::forward<Present>(present));
+        if(terminal_handoff_!=SdkAsyncCleanupHandoff::not_applicable){
+            // Final handoff was already returned: ordinary owner wake.
+            const auto waited=loop_.advance();
+            return handle(waited,false,std::forward<Present>(present));
         }
+        if(worker_live()){
+            // Let the root owner loop classify missing/reversed time.
+            const auto now=platform_monotonic_tick();
+            const auto waited=wait_cleanup_or_completion(now?finite_poll_upper(*now):0);
+            return handle(waited,false,std::forward<Present>(present));
+        }
+        // Communicate a newly final worker transition before ordinary wait.
+        return handle(event,false,std::forward<Present>(present));
+    }
+    template<class Local,class Present> [[nodiscard,gnu::noinline]] SdkAsyncPreviewTurn advance_active(
+        NetworkOwnerEventResult const& event,Local&& local,Present&& present) noexcept {
         const bool before=local();
         if(!armed_||event.stop||event.display||event.network.state!=NetworkLoopState::waiting||
            (ready_&&!preview_.pending())||!allowed(before))
@@ -199,17 +203,23 @@ private:
         const auto cutoff=preview_.wake_cutoff();
         if(!now||!cutoff||!preview_.observe_boundary(now,WebAdmission::admitted))
             return retire();
-        // Single finite poll quantum; clamp in the wide absolute domain.
-        // Never synthesize an owner work bit or extend the existing cutoff.
         auto upper=std::min(*cutoff,finite_poll_upper(*now));
         if(!ready_)upper=std::min(upper,launch_cutoff_);
         if(upper<=*now)return handle(event,before,std::forward<Present>(present));
-        // Publication is a scheduling hint only. The loop still checks
-        // owner priority and the clock; handle() rechecks local admission
-        // and the original deadlines before any consume or stale drain.
-        event=loop_.advance_until(upper,[&]() noexcept {return preview_.completion_ready()||preview_.completion_rejected();});
+        // The readiness hint cannot consume the completion or supersede
+        // owner events. Reobserve local approval after the finite wait.
+        const auto waited=wait_cleanup_or_completion(upper);
         const bool after=local();
-        return handle(event,before&&after,std::forward<Present>(present));
+        return handle(waited,before&&after,std::forward<Present>(present));
+    }
+    template<class Local,class Present> [[nodiscard,gnu::noinline]] SdkAsyncPreviewTurn advance_impl(
+        Local&& local,Present&& present) noexcept {
+        if(!loop_.owns_current(root_)||!bound_||!worker_.owns_current())return SdkAsyncPreviewTurn::foreign;
+        // Root retirement must not dispatch notifications or call local().
+        if(owner_terminal_)return advance_terminal(std::forward<Present>(present));
+        const auto event=loop_.try_advance();
+        if(retired_)return advance_retired(event,std::forward<Present>(present));
+        return advance_active(event,std::forward<Local>(local),std::forward<Present>(present));
     }
 public:
     template<class Present> [[nodiscard]] SdkAsyncPreviewTurnResult turn(bool local_approval,Present&& present) noexcept {

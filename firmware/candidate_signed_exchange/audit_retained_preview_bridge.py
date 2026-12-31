@@ -43,8 +43,18 @@ for command in json.loads((build / "compile_commands.json").read_text()):
     found[rel] = digest(path)
     if rel == "candidate_signed_exchange/main/sdk_async_preview_target_probe.cpp":
         frames = stack_for_command(command,args,build,
-            ("thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic","thm_async_target_domain_present"))
+            ("thm_async_target_domain_arm","thm_async_target_domain_turn","thm_async_target_domain_diagnostic","thm_async_target_domain_present",
+             "::advance_impl(", "::advance_active(", "::advance_retired(", "::advance_terminal(",
+             "::wait_cleanup_or_completion("))
         assert not frames["dynamic_unbounded"]
+        # Match all GCC clones; no absent record counts as a zero-byte frame.
+        # Rev657 retained probe unit maximum: 720 B (advance_impl).
+        # Require a strict improvement, not just a renamed/moved large frame.
+        assert frames["largest_frames"][0]["bytes"] < 720, frames["largest_frames"]
+        for name in ("::advance_impl(", "::advance_active(", "::advance_retired(",
+                     "::advance_terminal(", "::wait_cleanup_or_completion("):
+            assert all(row["kind"] == "static" and row["bytes"] < 720
+                       for row in frames["matched_function_records"][name]), name
     if rel == "candidate_signed_exchange/main/selected_runtime.cpp":
         undefined = subprocess.check_output(
             ["riscv32-esp-elf-nm","-u","-C",str(object_path(command,args,build))], text=True)
