@@ -33,7 +33,7 @@ class PackageTests(unittest.TestCase):
         self.base_section={"address":100,"elf_bytes":10,"attributed_union_bytes":8,"unattributed_bytes":2,"unattributed_spans":[[108,110]],
                            "linker_gap_evidence":recompute_linker_gap(".flash.text",100,110,self.elf_section_row,[[100,108]],[],[])}
         self.inv={"scope":"SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
-                  "source_commit":"1"*40,"schema_version":5,"complete_sbom":False,"license_review_complete":False,
+                  "source_commit":"1"*40,"schema_version":6,"complete_sbom":False,"license_review_complete":False,
                   "compile_commands_sha256":"a"*64,
                   "compile_input_files":{"first_party/firmware/candidate_signed_exchange/main/selected_runtime.cpp":{"sha256":"a"*64,"bytes":20},
                                          "sdk/components/a/a.c":{"sha256":"b"*64,"bytes":20}},
@@ -54,7 +54,7 @@ class PackageTests(unittest.TestCase):
                           "retained_members":[{"member":"a.o","occurrence":1}],
                           "license_observations":{"scope":"OBSERVED_COMPONENT_LOCATION_OR_MATCHED_SOURCE_NO_LICENSE_CONCLUSION","component_families":[],"observed_license_paths":[],"observed_source_license_tags":[],"observed_sdk_distribution_license_paths":[],"disposition":"NO_COMPONENT_LICENSE_FILE_MATCHED"}}],
                       "complete_sbom":False,"license_review_complete":False,"toolchain_license_review_complete":False,
-                      "linked_code_attribution_complete":False,"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
+                      "linked_code_attribution_complete":False,"source_license_observations":{},"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
                 "schema_version":1,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
@@ -103,6 +103,9 @@ class PackageTests(unittest.TestCase):
                                             "retained_components_with_license_observations":0,"retained_components_without_license_observations":1,
                                             "source_provenance_scope":"EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION",
                                             "source_provenance_counts":{"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT":1},
+                                            "source_license_observation_count":len(self.inv["sbom_evidence"]["source_license_observations"]),
+                                            "source_license_declaration_count":sum(bool(row["observed_spdx_identifiers"]) for row in self.inv["sbom_evidence"]["source_license_observations"].values()),
+                                            "source_license_observations_sha256":sha(json.dumps(self.inv["sbom_evidence"]["source_license_observations"],sort_keys=True,separators=(",",":")).encode()),
                                             "retained_components_with_source_license_tags":0,"retained_components_with_sdk_distribution_license_paths":0}}
         self.manifest.write_text(json.dumps(self.m))
 
@@ -252,6 +255,46 @@ class PackageTests(unittest.TestCase):
     def test_rebound_toolchain_disposition_drift(self):
         self.inv["sbom_evidence"]["toolchain_license_disposition"]="OBSERVED_FILES_NO_LICENSE_CONCLUSION"
         self.write_inputs()
+        with self.assertRaises(ValueError):self.create()
+
+    def source_declaration_fixture(self, tags):
+        from selected_retained_inputs import sbom_evidence, classify_provenance
+        row=self.inv["retained_link_evidence"]["retained_inputs"][0]
+        source="first_party/firmware/candidate_signed_exchange/main/selected_runtime.cpp"
+        row["compile_match"]={"status":"UNIQUE_EXACT_COMPILE_OUTPUT_BYTES","candidates":[{"source":source,"source_sha256":"a"*64,"object":"build/a.o"}]}
+        row["source_provenance"]=classify_provenance(row,self.inv)
+        record={"source":source,"source_sha256":"a"*64,"scope":"EXACT_SOURCE_HEADER_DECLARATION_OBSERVATION_ONLY","observed_spdx_identifiers":tags}
+        self.inv["retained_link_evidence"]["direct_object_evidence"]={}
+        self.inv["sbom_evidence"]=sbom_evidence(self.inv["retained_link_evidence"],self.inv,{}, {source:record})
+        self.rebind_mutated_inventory()
+        return source
+
+    def rebind_declaration_fixture(self):
+        self.rebind_mutated_inventory()
+        summary=self.m["dependency_inventory"]["retained_link_evidence"]
+        summary.update(compile_match_counts={"UNIQUE_EXACT_COMPILE_OUTPUT_BYTES":1},
+                       source_provenance_counts={"EXACT_COMPILED_OBJECT_SOURCE":1},
+                       retained_components_with_source_license_tags=int(bool(self.inv["sbom_evidence"]["components"][0]["license_observations"]["observed_source_license_tags"])))
+        self.manifest.write_text(json.dumps(self.m))
+
+    def test_observed_source_declaration_roundtrip(self):
+        self.source_declaration_fixture(["MIT"])
+        self.rebind_declaration_fixture()
+        self.create()
+
+    def test_rebound_source_declaration_table_omission(self):
+        self.source_declaration_fixture([])
+        self.inv["sbom_evidence"]["source_license_observations"]={}
+        self.rebind_declaration_fixture()
+        with self.assertRaises(ValueError):self.create()
+
+    def test_rebound_component_source_declaration_forgery(self):
+        self.source_declaration_fixture(["MIT"])
+        # Component objects and table share references at build time.
+        # Replace only the component observation while retaining the table.
+        obs=self.inv["sbom_evidence"]["components"][0]["license_observations"]
+        obs["observed_source_license_tags"]=[{**obs["observed_source_license_tags"][0],"observed_spdx_identifiers":["Apache-2.0"]}]
+        self.rebind_declaration_fixture()
         with self.assertRaises(ValueError):self.create()
 
     def test_expected_identity(self):

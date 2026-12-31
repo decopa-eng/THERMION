@@ -69,7 +69,7 @@ def validate_retained_semantics(inv, summary):
     """Cross-check structure, not the authenticity of supplied hashes."""
     from collections import Counter, defaultdict
     from selected_retained_inputs import (component_license_observations, union_bytes, uncovered_spans,
-                                          recompute_linker_gap, UNRESOLVED_INPUT_REASONS)
+                                          recompute_linker_gap, UNRESOLVED_INPUT_REASONS, validate_source_license_observations)
     def integer(value, minimum=0):
         return type(value) is int and value >= minimum
     def identity(value):
@@ -186,6 +186,8 @@ def validate_retained_semantics(inv, summary):
         raise ValueError("direct object retention mismatch")
     if summary.get("matched_archive_count")!=len(set(rows)&set(archives)) or summary.get("retained_direct_objects")!=len(direct):
         raise ValueError("retained input count mismatch")
+    source_tags=sbom["source_license_observations"]
+    validate_source_license_observations(source_tags,link["retained_inputs"],inv)
     components=sbom["components"]
     if len(components)!=len(archives)+len(direct):
         raise ValueError("component input count mismatch")
@@ -203,10 +205,8 @@ def validate_retained_semantics(inv, summary):
             or component["retention"]!=expected_retention or component["retained_members"]!=members):
             raise ValueError("component retained occurrence mismatch")
         obs=component["license_observations"]
-        tags=obs["observed_source_license_tags"]
-        tag_map={t["source"]:t for t in tags}
-        actual=component_license_observations(name,rows[name],inv,sbom["toolchain_license_file_evidence"],tag_map)
-        if len(tag_map)!=len(tags) or actual!=obs:
+        actual=component_license_observations(name,rows[name],inv,sbom["toolchain_license_file_evidence"],source_tags)
+        if actual!=obs:
             raise ValueError("component-specific license routing mismatch")
     if seen!=set(archives)|set(direct):
         raise ValueError("component inventory incomplete")
@@ -362,7 +362,7 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     link=inv.get("retained_link_evidence",{})
     sbom=inv.get("sbom_evidence",{})
     summary=binding.get("retained_link_evidence",{})
-    if inv.get("schema_version")!=5 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
+    if inv.get("schema_version")!=6 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
         raise ValueError("retained input evidence scope")
     if link.get("elf_sha256")!=m["image_identity"]["embedded_elf_sha256"] or link.get("elf_sha256")!=m["companion_evidence"]["linked_elf"]["sha256"] or link.get("elf_sha256")!=summary.get("elf_sha256") or link.get("link_map_sha256")!=inv.get("link_map_sha256") or link.get("link_map_sha256")!=summary.get("link_map_sha256"):
         raise ValueError("retained input evidence identity")
@@ -381,6 +381,15 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     components=sbom["components"]
     def canonical_sha(value):
         return sha(json.dumps(value,sort_keys=True,separators=(",",":")).encode("utf-8"))
+    source_tags=sbom["source_license_observations"]
+    from selected_retained_inputs import validate_source_license_observations
+    validate_source_license_observations(source_tags,rows,inv)
+    if (type(summary.get("source_license_observation_count")) is not int
+        or type(summary.get("source_license_declaration_count")) is not int
+        or summary["source_license_observation_count"]!=len(source_tags)
+        or summary["source_license_declaration_count"]!=sum(bool(row["observed_spdx_identifiers"]) for row in source_tags.values())
+        or summary.get("source_license_observations_sha256")!=canonical_sha(source_tags)):
+        raise ValueError("source license observation summary mismatch")
     for key,value in (("retained_rows_sha256",canonical_sha(rows)),("sbom_components_sha256",canonical_sha(components)),
                       ("compile_match_counts",dict(Counter(r["compile_match"]["status"] for r in rows)))):
         if summary.get(key)!=value:

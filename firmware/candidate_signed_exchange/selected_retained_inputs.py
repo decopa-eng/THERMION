@@ -391,6 +391,29 @@ def observed_source_license_tags(source, identity, roots):
             "scope":"EXACT_SOURCE_HEADER_DECLARATION_OBSERVATION_ONLY"}
 
 
+def validate_source_license_observations(rows, retained_rows, inventory):
+    """Require one exact source-header observation (possibly empty) per
+    uniquely matched retained compile source. The archive cannot prove
+    declaration contents without the original source bytes.
+    """
+    expected={r["compile_match"]["candidates"][0]["source"] for r in retained_rows
+              if r["compile_match"]["status"]=="UNIQUE_EXACT_COMPILE_OUTPUT_BYTES"}
+    if not isinstance(rows,dict) or set(rows)!=expected:
+        raise ValueError("source license observation coverage mismatch")
+    for source,row in rows.items():
+        identity=inventory["compile_input_files"].get(source)
+        if (not identity or not isinstance(row,dict) or set(row)!={"source","source_sha256","scope","observed_spdx_identifiers"}
+                or row["source"]!=source or row["source_sha256"]!=identity["sha256"]
+                or row["scope"]!="EXACT_SOURCE_HEADER_DECLARATION_OBSERVATION_ONLY"):
+            raise ValueError("unbound exact source license observation")
+        tags=row["observed_spdx_identifiers"]
+        if (not isinstance(tags,list) or any(not isinstance(t,str) or not 0<len(t)<=256
+                or t!=t.strip() or any(c in t for c in "*\r\n") for t in tags)
+                or tags!=sorted(set(tags)) or identity["bytes"]==0 and tags):
+            raise ValueError("invalid observed SPDX declaration list")
+
+
+
 def component_license_observations(name, retained_rows, inventory, licenses, source_tags=None):
     families=set()
     # SDK archive directory alone is a component-location observation,
@@ -445,6 +468,8 @@ def component_license_observations(name, retained_rows, inventory, licenses, sou
 def sbom_evidence(link, inventory, licenses, source_tags=None):
     # This is a custom machine-readable inventory, not an SPDX-conformant
     # document, and NOASSERTION is deliberately not a license conclusion.
+    source_tags={} if source_tags is None else source_tags
+    validate_source_license_observations(source_tags,link["retained_inputs"],inventory)
     retained = defaultdict(list)
     for row in link["retained_inputs"]:
         retained[row["input"]].append(row)
@@ -462,6 +487,7 @@ def sbom_evidence(link, inventory, licenses, source_tags=None):
             "license_concluded":"NOASSERTION"})
     return {"scope":"MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE",
             "components":components,
+            "source_license_observations":source_tags,
             "toolchain_license_file_evidence":licenses,
             "toolchain_license_disposition":"OBSERVED_FILES_NO_LICENSE_CONCLUSION" if licenses else "NO_LICENSE_FILES_OBSERVED",
             "complete_sbom":False,"license_review_complete":False,

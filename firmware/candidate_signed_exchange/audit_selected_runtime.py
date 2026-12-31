@@ -227,7 +227,7 @@ dependency_inventory=build_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,source_commit)
 retained_inputs,sbom=build_retained_inventory(build,sdk,root.parent.parent,component,
     compiler.parent.parent,elf,dependency_inventory,"riscv32-esp-elf-readelf","riscv32-esp-elf-ar")
-dependency_inventory.update(schema_version=5,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
+dependency_inventory.update(schema_version=6,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
 from collections import Counter
 def canonical_sha(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest()
@@ -259,6 +259,9 @@ retained_summary={
     "retained_components_with_sdk_distribution_license_paths":sum(bool(r["license_observations"]["observed_sdk_distribution_license_paths"]) for r in retained_components),
     "retained_components_with_license_observations":sum(bool(r["license_observations"]["observed_license_paths"]) for r in retained_components),
     "retained_components_without_license_observations":sum(not r["license_observations"]["observed_license_paths"] for r in retained_components),
+    "source_license_observation_count":len(sbom["source_license_observations"]),
+    "source_license_declaration_count":sum(bool(row["observed_spdx_identifiers"]) for row in sbom["source_license_observations"].values()),
+    "source_license_observations_sha256":canonical_sha(sbom["source_license_observations"]),
     "retained_rows_sha256":canonical_sha(retained_inputs["retained_inputs"]),
     "sbom_components_sha256":canonical_sha(sbom["components"]),
     "sbom_components":len(sbom["components"]),

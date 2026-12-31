@@ -213,6 +213,22 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(next(x for x in sbom["components"] if x["build_input"]==other)["retention"],"LOAD_INPUT_RETENTION_UNRESOLVED")
 
 class ProvenanceTests(unittest.TestCase):
+    def test_source_license_table_coverage_and_declaration_shape(self):
+        from selected_retained_inputs import validate_source_license_observations
+        source="sdk/components/a/a.c"
+        rows=[{"compile_match":{"status":"UNIQUE_EXACT_COMPILE_OUTPUT_BYTES","candidates":[{"source":source}]}}]
+        inventory={"compile_input_files":{source:{"bytes":10,"sha256":"a"*64}}}
+        record={"source":source,"source_sha256":"a"*64,"scope":"EXACT_SOURCE_HEADER_DECLARATION_OBSERVATION_ONLY","observed_spdx_identifiers":[]}
+        validate_source_license_observations({source:record},rows,inventory)
+        validate_source_license_observations({source:{**record,"observed_spdx_identifiers":["MIT","Zlib"]}},rows,inventory)
+        for records in ({},{source:{**record,"observed_spdx_identifiers":"MIT"}},
+                        {source:{**record,"observed_spdx_identifiers":["MIT","MIT"]}},
+                        {source:{**record,"observed_spdx_identifiers":["Zlib","MIT"]}},
+                        {source:{**record,"source_sha256":"b"*64}},
+                        {source:{**record,"observed_spdx_identifiers":["x"*257]}}):
+            with self.subTest(records=records),self.assertRaises(ValueError):
+                validate_source_license_observations(records,rows,inventory)
+
     def test_exact_toolchain_input(self):
         row={"input":"toolchain/lib/libc.a","member":"same.o","compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT"}}
         identity={"sha256":"a"*64,"bytes":200}
