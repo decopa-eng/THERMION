@@ -409,10 +409,9 @@ template<class Post,class Next,class Present>
 // nonblocking dispatches; failure retires it before metrics or idle.
 template<class Owner,class Post,class Present>
 [[nodiscard,gnu::noinline]] SelectedBootStatus selected_runtime_startup(
-    SelectedRuntimeRoot& root,Owner& owner,Post&& post,Present&& present,
+    SelectedRuntimeRoot& root,Owner& owner,SelectedLocalInputStream& input,Post&& post,Present&& present,
     SelectedStatusSink sink) noexcept {
     if(!owner.dispatch_available(root))return SelectedBootStatus::stop_not_observed;
-    SelectedLocalInputStream input(1);
     const auto boot=selected_runtime_boot_stream(root,input,post,[&]() noexcept {
         return owner.try_advance();
     },present);
@@ -424,6 +423,87 @@ template<class Owner,class Post,class Present>
         root.close();return SelectedBootStatus::status_delivery_failed;
     }
     return SelectedBootStatus::ready;
+}
+
+// The same serialized task owns the input session from startup through
+// steady state. One pending identity, no retained envelope/sink, extra
+// queue, task, timer, registration, peer or physical input producer.
+template<class Owner> class SelectedRuntimeOwnerSession final {
+    SelectedRuntimeRoot& root_;
+    Owner& owner_;
+    SelectedLocalInputStream input_{1};
+    std::uint64_t pending_{};
+    bool started_{},ready_{},loss_pending_{};
+public:
+    SelectedRuntimeOwnerSession(SelectedRuntimeRoot& root,Owner& owner) noexcept:root_(root),owner_(owner){}
+    SelectedRuntimeOwnerSession(SelectedRuntimeOwnerSession const&)=delete;
+    SelectedRuntimeOwnerSession& operator=(SelectedRuntimeOwnerSession const&)=delete;
+    template<class Post,class Present>
+    [[nodiscard]] SelectedBootStatus startup(Post&& post,Present&& present,SelectedStatusSink sink) noexcept {
+        if(started_||!owner_.dispatch_available(root_))return SelectedBootStatus::stop_not_observed;
+        started_=true;
+        const auto result=selected_runtime_startup(root_,owner_,input_,post,present,sink);
+        ready_=result==SelectedBootStatus::ready;
+        return result;
+    }
+    // Only the bound owner task can submit a contiguous local read. The
+    // actual notification post must succeed; a second pending request
+    // cannot replace the first or advance the stream. No implicit retry.
+    template<class Post>
+    [[nodiscard,gnu::noinline]] SelectedInputStatus request_status(
+        std::uint64_t session,std::uint64_t sequence,Post&& post) noexcept {
+        using S=SelectedInputStatus;
+        if(!ready_||!owner_.dispatch_available(root_)||!root_.owner_available()||
+           !root_.inhibited()||pending_||loss_pending_)return S::invalid;
+        owner_.discard_local_read(root_);
+        const auto result=input_.status(session,sequence,post,[&](std::uint64_t id) noexcept {
+            return owner_.request_local_read(root_,id);
+        });
+        if(result==S::posted)pending_=sequence;
+        if(result==S::loss_posted)loss_pending_=true;
+        if(result==S::loss_post_failed){ready_=false;root_.close();}
+        return result;
+    }
+    // Consume the staged identity in the same notification turn or
+    // discard it on priority/terminal events. The bounded local path
+    // never blocks waiting for its own missing notification.
+    template<class Present>
+    [[nodiscard,gnu::noinline]] SelectedOwnerDisposition advance(Present&& present,SelectedStatusSink sink) noexcept {
+        using D=SelectedOwnerDisposition;
+        if(!owner_.dispatch_available(root_)||!ready_||!root_.owner_available()||!root_.inhibited())return D::refused;
+        const auto id=pending_;
+        const bool loss=loss_pending_;
+        pending_=0;loss_pending_=false;
+        const auto event=(id||loss)?owner_.try_advance():owner_.advance();
+        if(id&&!event.stop&&!event.display&&event.network.state==NetworkLoopState::waiting&&
+           !event.network.wake&&selected_runtime_event_ok(event)&&root_.owner_available()&&root_.inhibited()){
+            constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+            if(root_.local_status_request(owner_,true,wire,id,sink)==SelectedStatusDelivery::delivered)
+                return D::keep_running;
+            owner_.discard_local_read(root_);root_.close();ready_=false;return D::refused;
+        }
+        // No staged identity means no publication, even if a naked or
+        // unrelated notification produced a grant. STOP/loss/invalid bits
+        // reuse the actual owner priority semantics, never the sink.
+        owner_.discard_local_read(root_);
+        const auto disposition=selected_runtime_handle_event(root_,event,present);
+        if(loss&&disposition!=D::input_lost){root_.close();ready_=false;return D::refused;}
+        if(disposition!=D::keep_running)ready_=false;
+        return disposition;
+    }
+};
+// The separate marker distinguishes the one steady-state handoff
+// diagnostic from startup. Valid stale/unavailable projections are
+// truthful diagnostics, not evidence of enabled hardware or transport.
+[[nodiscard,gnu::noinline]] inline bool selected_runtime_publish_steady_status(
+    void*,SelectedStatusResponse const& status) noexcept {
+    const auto body=status.body();
+    if(status.status()!=200||!selected_status_report(status.projection())||
+       status.content_type()!="application/json"||status.cache_control()!="no-store"||
+       body.empty()||body.size()>512||status.content_length()!=body.size()||std::ferror(stdout))
+        return false;
+    return std::printf("THERMION_SELECTED_STEADY_STATUS %.*s\n",static_cast<int>(body.size()),body.data())>=0&&
+        std::fflush(stdout)==0&&!std::ferror(stdout);
 }
 
 }

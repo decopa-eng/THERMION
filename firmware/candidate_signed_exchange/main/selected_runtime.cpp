@@ -79,8 +79,8 @@ namespace {
 // Separate, explicitly selected non-actuating image. No fixture main,
 // GPIO, station initialization, NVS initialization, key or OTA mutation.
 // No external producers are admitted yet. The only initial requests are
-// boot-local logical STOP, presentation and one synchronous local status read; subsequently the owner
-// blocks rather than spins. This is not a Panda Breath release image.
+// boot-local logical STOP, presentation and status, followed by one
+// explicitly staged steady-state handoff diagnostic; then the owner blocks. This is not a Panda Breath release image.
 extern "C" void app_main(){
     using namespace thm::qualification;
     // Boot-lifetime storage instead of putting the full root on the task stack.
@@ -90,12 +90,14 @@ extern "C" void app_main(){
     auto present=[&](char const* report) noexcept {
         return selected_runtime_publish(root,report);
     };
-    const auto boot=selected_runtime_startup(root,loop,[&](std::uint32_t bits) noexcept {
+    SelectedRuntimeOwnerSession session(root,loop);
+    auto post=[&](std::uint32_t bits) noexcept {
         if(bits==owner_stop_bit)return signal_owner_stop(task);
         if(bits==owner_display_bit)return signal_owner_display(task);
         if(bits==owner_input_loss_bit)return signal_owner_input_loss(task);
         return false;
-    },present,SelectedStatusSink{nullptr,selected_runtime_publish_status});
+    };
+    const auto boot=session.startup(post,present,SelectedStatusSink{nullptr,selected_runtime_publish_status});
     if(boot!=SelectedBootStatus::ready){
         // The shared startup sequence has already retired the root.
         std::printf("THERMION_SELECTED_RUNTIME REFUSED boot=%u\n",static_cast<unsigned>(boot));
@@ -107,9 +109,13 @@ extern "C" void app_main(){
     report_boot_heap();
     report_boot_stack();
 #endif
+    // A single owner-local handoff wake, not a periodic producer or a
+    // new admission. The first normal turn uses the same input sequence.
+    if(session.request_status(1,3,post)!=SelectedInputStatus::posted){
+        root.close();std::puts("THERMION_SELECTED_RUNTIME REFUSED handoff");return;
+    }
     for(;;){
-        const auto event=loop.advance();
-        switch(selected_runtime_handle_event(root,event,present)){
+        switch(session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})){
         case SelectedOwnerDisposition::keep_running:break;
         case SelectedOwnerDisposition::input_lost:
             std::puts("THERMION_SELECTED_RUNTIME INPUT_LOST");return;

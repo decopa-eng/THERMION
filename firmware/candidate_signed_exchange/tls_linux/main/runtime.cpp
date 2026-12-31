@@ -253,21 +253,148 @@ void disable_nvs(TestPrinterAnchor& anchor,PrinterTrustProfile const& profile){
     using B=SelectedBootStatus;
     static SelectedRuntimeRoot sink_failed,stopped;
     SdkNetworkOwnerLoop sink_failed_loop(sink_failed,task,1000,5000),stopped_loop(stopped,task,1000,5000);
+    SelectedLocalInputStream sink_input(1),stopped_input(1);
     unsigned calls=0;
     const SelectedStatusSink fail_sink{&calls,[](void* opaque,SelectedStatusResponse const&) noexcept {
         ++*static_cast<unsigned*>(opaque);return false;
     }};
     const auto present=[](char const*) noexcept {return true;};
-    if(selected_runtime_startup(sink_failed,sink_failed_loop,post,present,fail_sink)!=B::status_delivery_failed||
+    if(selected_runtime_startup(sink_failed,sink_failed_loop,sink_input,post,present,fail_sink)!=B::status_delivery_failed||
        calls!=1||sink_failed.owner_available()||!sink_failed.inhibited())
         fail("selected real startup failed sink");
     // Posting STOP from the presentation callback simulates a
     // queued trusted local STOP before the final read dispatch.
     auto stop_present=[&](char const*) noexcept {return signal_owner_stop(task);};
-    if(selected_runtime_startup(stopped,stopped_loop,post,stop_present,fail_sink)!=B::status_delivery_failed||
+    if(selected_runtime_startup(stopped,stopped_loop,stopped_input,post,stop_present,fail_sink)!=B::status_delivery_failed||
        calls!=1||stopped.owner_available()||!stopped.inhibited())
         fail("selected real startup STOP supersession");
     std::puts("THERMION_SDK_SELECTED_STARTUP_STATUS_FAILURES PASS");
+}
+
+
+// Exercise the actual startup-to-steady handoff with the same SDK task,
+// root, input stream and production sinks. Keep qualification locals out
+// of the shared app_main frame.
+[[gnu::noinline]] SelectedBootStatus selected_startup_handoff(SelectedRuntimeRoot& root,
+    SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,TaskHandle_t task) noexcept {
+    SelectedRuntimeOwnerSession session(root,owner);
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[&](char const* report) noexcept {return selected_runtime_publish(root,report);};
+    const auto boot=session.startup(post,present,SelectedStatusSink{nullptr,selected_runtime_publish_status});
+    if(boot==SelectedBootStatus::ready&&
+       (session.request_status(1,3,post)!=SelectedInputStatus::posted||
+        session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})!=
+            SelectedOwnerDisposition::keep_running))fail("selected steady handoff");
+    return boot;
+}
+template<std::uint32_t Priority>
+[[gnu::noinline]] void selected_steady_priority_check(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;
+    static SelectedRuntimeRoot root;
+    SdkNetworkOwnerLoop owner(root,task,1000,5000);
+    SelectedRuntimeOwnerSession session(root,owner);
+    SelectedStatusObservation observed;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[](char const*) noexcept {return true;};
+    constexpr auto terminal=Priority==owner_input_loss_bit?D::input_lost:D::notification_invalid;
+    if(session.startup(post,present,observed.sink())!=SelectedBootStatus::ready||
+       session.request_status(1,3,post)!=S::posted||!post(Priority)||
+       session.advance(present,observed.sink())!=terminal||observed.calls!=1||
+       root.owner_available()||!root.inhibited()||
+       session.request_status(1,4,post)!=S::invalid||
+       session.advance(present,observed.sink())!=D::refused)
+        fail("selected steady priority retirement");
+}
+[[gnu::noinline]] void selected_steady_failure_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[](char const*) noexcept {return true;};
+    {
+        static SelectedRuntimeRoot missing;
+        SdkNetworkOwnerLoop missing_owner(missing,task,1000,5000);
+        SelectedRuntimeOwnerSession missing_session(missing,missing_owner);
+        SelectedStatusObservation missing_observed;
+        if(missing_session.startup(post,present,missing_observed.sink())!=B::ready||
+           missing_session.request_status(1,3,post)!=S::posted||
+           missing_owner.try_advance().network.state!=NetworkLoopState::waiting||
+           missing_session.advance(present,missing_observed.sink())!=D::refused||
+           missing_observed.calls!=1||missing.owner_available()||!missing.inhibited())
+            fail("selected steady missing notification");
+    }
+    {
+        static SelectedRuntimeRoot failed;
+        SdkNetworkOwnerLoop failed_owner(failed,task,1000,5000);
+        SelectedRuntimeOwnerSession failed_session(failed,failed_owner);
+        SelectedStatusObservation failed_observed;
+        if(failed_session.startup(post,present,failed_observed.sink())!=B::ready||
+           failed_session.request_status(1,4,[](std::uint32_t) noexcept {return false;})!=S::loss_post_failed||
+           failed_session.advance(present,failed_observed.sink())!=D::refused||
+           failed_observed.calls!=1||failed.owner_available()||!failed.inhibited())
+            fail("selected steady failed loss post");
+    }
+    {
+        static SelectedRuntimeRoot sink_failed;
+        SdkNetworkOwnerLoop sink_owner(sink_failed,task,1000,5000);
+        SelectedRuntimeOwnerSession sink_session(sink_failed,sink_owner);
+        SelectedStatusObservation sink_observed;
+        if(sink_session.startup(post,present,sink_observed.sink())!=B::ready||
+           !sink_owner.request_local_read(sink_failed,3)||
+           sink_session.advance(present,sink_observed.sink())!=D::keep_running||sink_observed.calls!=1||
+           capture_status_probe(sink_failed,sink_owner,true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n",3).status()!=403||
+           sink_session.request_status(1,3,post)!=S::loss_posted||
+           sink_session.advance(present,sink_observed.sink())!=D::input_lost||
+           sink_failed.owner_available())
+            fail("selected steady unbound grant refusal");
+    }
+    {
+        static SelectedRuntimeRoot failed_delivery;
+        SdkNetworkOwnerLoop delivery_owner(failed_delivery,task,1000,5000);
+        SelectedRuntimeOwnerSession delivery_session(failed_delivery,delivery_owner);
+        SelectedStatusObservation sink_observed;
+        unsigned failed_calls=0;
+        const SelectedStatusSink fail_sink{&failed_calls,[](void* context,SelectedStatusResponse const&) noexcept {
+            ++*static_cast<unsigned*>(context);return false;
+        }};
+        if(delivery_session.startup(post,present,sink_observed.sink())!=B::ready||
+           delivery_session.request_status(1,3,post)!=S::posted||
+           delivery_session.advance(present,fail_sink)!=D::refused||failed_calls!=1||
+           failed_delivery.owner_available()||!failed_delivery.inhibited()||
+           delivery_session.advance(present,fail_sink)!=D::refused||failed_calls!=1)
+            fail("selected steady failed sink retirement");
+    }
+}
+[[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    static SelectedRuntimeRoot root;
+    SdkNetworkOwnerLoop owner(root,task,1000,5000);
+    SelectedRuntimeOwnerSession session(root,owner);
+    SelectedStatusObservation observed;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[](char const*) noexcept {return true;};
+    if(session.request_status(1,1,post)!=S::invalid||
+       session.startup(post,present,observed.sink())!=B::ready||
+       session.startup(post,present,observed.sink())==B::ready||observed.calls!=1||
+       session.request_status(2,3,post)!=S::invalid||session.request_status(1,2,post)!=S::replay||
+       session.request_status(1,3,post)!=S::posted||session.request_status(1,4,post)!=S::invalid||
+       session.advance(present,observed.sink())!=D::keep_running||observed.calls!=2||
+       observed.projection()!=SelectedStatus::mock_denial_observed||
+       session.request_status(1,3,post)!=S::replay)
+        fail("selected steady continuity and one pending identity");
+    if(session.request_status(1,4,post)!=S::posted||!post(owner_stop_bit)||
+       session.advance(present,observed.sink())!=D::keep_running||observed.calls!=2||
+       root.thermal_denial_observed()||
+       session.advance(present,observed.sink())!=D::keep_running||
+       session.request_status(1,5,post)!=S::posted||
+       session.advance(present,observed.sink())!=D::keep_running||observed.calls!=3||
+       observed.projection()!=SelectedStatus::stale||
+       session.request_status(1,7,post)!=S::loss_posted||
+       session.advance(present,observed.sink())!=D::input_lost||observed.calls!=3||
+       root.owner_available()||!root.inhibited()||session.request_status(1,6,post)!=S::invalid)
+        fail("selected steady STOP/stale/gap priority");
+    selected_steady_priority_check<owner_input_loss_bit>(task);
+    selected_steady_priority_check<16U>(task);
+    selected_steady_failure_checks(task);
+    std::puts("THERMION_SDK_SELECTED_STEADY_WAKE PASS");
 }
 
 }
@@ -433,9 +560,7 @@ extern "C" void app_main(){
         auto post=[&](std::uint32_t value) noexcept {
             return xTaskNotify(task,value,eSetBits)==pdPASS;
         };
-        const auto boot=selected_runtime_startup(selected,loop,post,[&](char const* report) noexcept {
-            return selected_runtime_publish(selected,report);
-        },SelectedStatusSink{nullptr,selected_runtime_publish_status});
+        const auto boot=selected_startup_handoff(selected,loop,task);
         const auto idle=loop.try_advance();
         if(boot!=SelectedBootStatus::ready||!selected.inhibited()||
            idle.network.state!=NetworkLoopState::waiting||!selected_runtime_event_ok(idle))
@@ -504,7 +629,7 @@ extern "C" void app_main(){
         };
         if(capture_status_api(selected,wrong_task,true,thm::WebMethod::get).status()!=403)
             fail("selected status foreign task");
-        emit_status(selected,loop,SelectedStatus::mock_denial_observed,"observed",2);
+        emit_status(selected,loop,SelectedStatus::mock_denial_observed,"observed",3);
         static SelectedRuntimeRoot never_observed;
         if(never_observed.local_stop()!=thm::LocalStopStatus::delivered_mock)
             fail("selected unavailable status STOP");
@@ -598,6 +723,7 @@ extern "C" void app_main(){
         }
         selected_startup_failure_checks(task);
         selected_mixed_input_checks(task);
+        selected_steady_wake_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {

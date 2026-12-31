@@ -254,6 +254,12 @@ def main():
         boot_projection.get("transport")!="unavailable" or boot_projection.get("logical_stop")!="asserted_mock" or
         boot_projection.get("physical_acceptance")!="not_verified"):
         raise RuntimeError("selected real startup status projection invalid")
+    steady=[line.removeprefix("THERMION_SELECTED_STEADY_STATUS ") for line in proc.stdout.splitlines()
+            if line.startswith("THERMION_SELECTED_STEADY_STATUS ")]
+    if len(steady)!=1 or json.loads(steady[0])!=boot_projection:
+        raise RuntimeError("selected steady handoff status missing or contradictory")
+    if "THERMION_SDK_SELECTED_STEADY_WAKE PASS" not in proc.stdout.splitlines():
+        raise RuntimeError("selected steady wake priority/continuity evidence missing")
     if "THERMION_SDK_SELECTED_STARTUP_STATUS_FAILURES PASS" not in proc.stdout.splitlines():
         raise RuntimeError("selected real startup failure evidence missing")
     if "THERMION_SDK_SELECTED_MIXED_INPUT PASS" not in proc.stdout.splitlines():
