@@ -108,7 +108,7 @@ idf_component_register(SRCS "runtime.cpp" "product_preferences.cpp" "${CAND}/nvs
     "${FW}/host/components/thm_local_ui/include"
     "${FW}/host/components/thm_config/include"
     "${FW}/candidate_sodium/main"
-    PRIV_REQUIRES esp-tls mbedtls nvs_flash freertos)
+    PRIV_REQUIRES esp-tls mbedtls nvs_flash freertos esp_partition)
 target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror)
 target_link_libraries(${COMPONENT_LIB} PRIVATE "${SODIUM}/lib/libsodium.a")
 include("${CAND}/asset_build.cmake")

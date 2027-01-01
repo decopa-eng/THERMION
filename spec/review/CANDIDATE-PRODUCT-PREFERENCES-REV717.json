@@ -33,7 +33,8 @@
     "Use existing NvsLocalStorage and MockConfig with SelectedLocalPanel for schema/CAS/readback, partition reopen and fresh serialized owner per request.",
     "Separate accepted, confirmed durable snapshot, and local notification; stale, invalid, before/after interruption, lost notification, missing provider, foreign domain, corrupt schema and explicit recovery; bounded local/web parity.",
     "Only explicit SDK fixture view can request passive display detail; exact scope, canonical response, bounded loopback fixture and no credentials; default embedded target remains read-only with no listener. Fault history preserved and not restored as live safety evidence.",
-    "Bind notified to actual bounded local presentation console sink completion; exact console delivery sequence checked against web outcomes, with suppressed delivery separately visible."
+    "Bind notified to actual bounded local presentation console sink completion; exact console delivery sequence checked against web outcomes, with suppressed delivery separately visible.",
+    "Bind the exact generated SDK Linux partition table via pinned host-only emulation API in a fresh fixture directory. No production partition mapping or device path."
   ],
   "feature_manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
   "expected_connectivity_checks": 31,
@@ -56,7 +57,16 @@
     "head": "2d9e91153fb267700687a84f8c39aa5d5bd4f920",
     "status": "Rev716 source 6/6 workflows, 8/8 jobs; record 4/4; scoped only"
   },
-  "failed_attempts": [],
+  "failed_attempts": [
+    {
+      "source_commit": "9c299c8624e4d794ccce7cf9de01ef1391efe87c",
+      "sdk_run_id": 53187822976,
+      "sdk_job_id": 164706035321,
+      "conclusion": "failure",
+      "observed": "Original SDK regression 9/9 and all prior browser status cases passed; new preference fixture failed nvs_flash_init_partition on hosted browser runner outside SDK build container. Pinned partition_linux.c defaults to build-container absolute partition table path.",
+      "correction": "Use only pinned SDK Linux host emulation API with exact generated partition table copied into private fixture directory, temporary emulated dump only, cleanup; explicit real local presentation sink delivery."
+    }
+  ],
   "product_roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
   "product_scope_proposal": "spec/PRODUCT-FIRMWARE-REV717.md",
   "roadmap_packet": "PF-02",

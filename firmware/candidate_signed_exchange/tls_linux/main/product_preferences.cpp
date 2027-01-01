@@ -3,6 +3,7 @@
 #include "selected_local_presentation.hpp"
 #include "thm/mock_config.hpp"
 #include "nvs_flash.h"
+#include "esp_private/partition_linux.h"
 #include <array>
 #include <charconv>
 #include <cstdio>
@@ -20,6 +21,15 @@ constexpr std::uint64_t domain=17;
 }
 void check(bool ok,char const* why){if(!ok)fail(why);}
 void seed(){
+    // Pinned SDK Linux private emulation API only. The browser harness
+    // copies the actual generated partition table into the private fixture
+    // cwd; BUILD_DIR embedded at compile time belongs to the CI container.
+    auto* mapping=esp_partition_get_file_mmap_ctrl_input();
+    constexpr char table[]="partition-table.bin";
+    check(mapping&&mapping->flash_file_name[0]=='\0'&&mapping->partition_file_name[0]=='\0'&&
+          mapping->flash_file_size==0&&sizeof(table)<=sizeof(mapping->partition_file_name),"mapping input");
+    std::memcpy(mapping->partition_file_name,table,sizeof table);
+    mapping->remove_dump=true;
     check(nvs_flash_init_partition("thm_local")==ESP_OK,"init");
     nvs_handle_t h{};
     check(nvs_open_from_partition("thm_local","records",NVS_READONLY,&h)==ESP_ERR_NVS_NOT_FOUND,"not empty");
@@ -135,7 +145,10 @@ void response(Command c,bool valid,Injection inj,bool unavailable,bool wrong_dom
             const auto n=std::fread(bytes,1,sizeof bytes,in);
             check(!std::ferror(in)&&std::fclose(in)==0&&unlink("preference.request")==0,"request");
             std::string_view s(bytes,n);
-            if(s=="stop"){check(nvs_flash_deinit_partition("thm_local")==ESP_OK,"cleanup");std::exit(0);}
+            if(s=="stop"){
+                check(nvs_flash_deinit_partition("thm_local")==ESP_OK&&esp_partition_file_munmap()==ESP_OK,"cleanup");
+                std::exit(0);
+            }
             Injection inj=Injection::none;bool unavailable=false,wrong_domain=false;
             // Private test fault lane: never constructed from HTTP input.
             if(s.starts_with("before ")){inj=Injection::before;s.remove_prefix(7);}

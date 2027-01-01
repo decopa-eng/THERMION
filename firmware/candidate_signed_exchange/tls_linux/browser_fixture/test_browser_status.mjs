@@ -8,7 +8,7 @@ import {gunzipSync} from "node:zlib";
 import {createServer} from "node:http";
 import {readFile, mkdtemp, rm, open, stat, writeFile, rename, unlink} from "node:fs/promises";
 import {tmpdir} from "node:os";
-import {join} from "node:path";
+import {join, dirname} from "node:path";
 import {setTimeout as delay} from "node:timers/promises";
 import {decodeStatus, readStatusResponse, StatusError} from "./status_model.mjs";
 
@@ -139,9 +139,14 @@ async function ownerResponse(item){
 }
 // Explicitly isolated host fixture. The selected target has no route.
 let prefDir,prefChild,prefExit,prefBusy=false,prefFault="",prefEnabled=false;
-const prefOutcomes=[];
+const prefOutcomes=[];let prefPartition;
 async function startPrefs(){
   prefDir=await mkdtemp(join(tmpdir(),"thermion-pref-"));
+  const tablePath=join(dirname(argv[1]),"partition_table","partition-table.bin");
+  const size=(await stat(tablePath)).size;assert(size>0&&size<=4096,"generated partition table bound");
+  const table=await readFile(tablePath);assert.equal(table.length,size);
+  await writeFile(join(prefDir,"partition-table.bin"),table,{flag:"wx"});
+  prefPartition={bytes:size,sha256:sha(table),source:"exact SDK build partition table"};
   const out=await open(join(prefDir,"out"),"wx"),err=await open(join(prefDir,"err"),"wx");
   try{
     prefChild=spawn(argv[1],[],{cwd:prefDir,stdio:["ignore",out.fd,err.fd],env:{PATH:process.env.PATH||"/usr/bin:/bin",LC_ALL:"C",THM_TLS_CASE:"product_preferences",GCOV_PREFIX:join(prefDir,"gcov"),GCOV_PREFIX_STRIP:"1"}});
@@ -500,7 +505,7 @@ try {
   async function turn(label,operation,expected,accepted,durable,notified,generation,detail,disabled){
     const before=prefOutcomes.length;
     await evaluate(operation);
-    await until(()=>prefOutcomes.length===before+1,label+" owner result");
+    await until(()=>{assert.deepEqual(fixtureErrors,[],label+" fixture refusal");return prefOutcomes.length===before+1;},label+" owner result");
     await until(async()=>{const v=await pref();return v.state.includes("Kabul")&&v.disabled===disabled?v:null;},label+" rendering");
     const result=prefOutcomes.at(-1);
     assert.deepEqual([result.state,result.accepted,result.durable,result.notified,result.generation,result.detail],[expected,accepted,durable,notified,generation,detail],label);
@@ -539,7 +544,7 @@ try {
   prefFault="corrupt_schema";await turn("invalid_persisted_schema",load,"unavailable",false,false,false,null,null,true);
   await turn("no_automatic_repair",load,"unavailable",false,false,false,null,null,true);
   await stopPrefs();prefEnabled=false;
-  console.log("THERMION_PRODUCT_PREFERENCES_EVIDENCE "+JSON.stringify({scope:"SDK_LINUX_EMULATED_NVS_ONLY",cases:20,passed:20,owner_outcomes:prefOutcomes,owner_restart:"NVS_DEINIT_INIT_AND_FRESH_OWNER_PER_REQUEST",fault_history_unchanged:true,device_write:false,operational_intent:false,selected_listener_registered:false}));
+  console.log("THERMION_PRODUCT_PREFERENCES_EVIDENCE "+JSON.stringify({scope:"SDK_LINUX_EMULATED_NVS_ONLY",partition_table:prefPartition,cases:20,passed:20,owner_outcomes:prefOutcomes,owner_restart:"NVS_DEINIT_INIT_AND_FRESH_OWNER_PER_REQUEST",fault_history_unchanged:true,device_write:false,operational_intent:false,selected_listener_registered:false}));
   assert.deepEqual(fixtureErrors,[],"SDK owner fixture errors");
   assert(["observed","unavailable","stale"].every(x=>ownerOutcomes.some(y=>y.state===x)),"real owner outcome coverage");
   const total=cases.length+11;
