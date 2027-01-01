@@ -37,7 +37,7 @@
   "expected_isolated_units": 87,
   "expected_native_checks": 5424,
   "local_focused": {
-    "status": "Python syntax, selected metrics cost 11/11, signed/image policy identity, diff self-review passed. Real SDK/C3 pending."
+    "status": "Python syntax, selected metrics cost 11/11, signed/image policy identity, diff self-review passed. Real SDK/C3 pending. New SDK fixture corrected after first exact CI failure; production change unchanged."
   },
   "prior_main_ci": {
     "head": "3cbe017a4510beb2cdfd3da59e9d03401d567eb5",
@@ -104,5 +104,17 @@
         "conclusion": "success"
       }
     ]
-  }
+  },
+  "failed_attempts": [
+    {
+      "commit": "69b1d0d94ea9d28736510916b15f41a7a92d8f68",
+      "tree": "cbe59c64375c90d53180f9c51ce9a0d7d29b88e7",
+      "run_id": 53124243211,
+      "job_id": 164506205613,
+      "conclusion": "failure",
+      "failure_marker": "THERMION_TLS_FAIL selected dispatch borrowing, STOP, empty port and retirement",
+      "diagnosis": "New regression fixture omitted the required owner observation refresh after real STOP. STOP explicitly resets initialized/wake/grant; before the next read an ordinary owner turn must refresh the network observation. No production authority or STOP/dispatch code changed by correction. Split checks into phases to isolate later failures.",
+      "disposition": "Correct fixture and repeat exact CI; first attempt never promoted or counted."
+    }
+  ]
 }

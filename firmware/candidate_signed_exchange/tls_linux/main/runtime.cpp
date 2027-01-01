@@ -895,16 +895,23 @@ template<std::uint32_t Priority>
     if(session.request_presentation(1,5,post)!=S::posted||
        session.advance(mutable_sink,status.sink())!=D::keep_running||mutable_sink.own!=1||calls!=1||
        session.request_presentation(1,6,post)!=S::posted||
-       session.advance(Mutable{calls},status.sink())!=D::keep_running||calls!=2||mutable_sink.own!=1||
-       session.request_presentation(1,7,post)!=S::posted||!post(owner_stop_bit)||
-       session.advance(mutable_sink,status.sink())!=D::keep_running||calls!=2||
-       session.request_status(1,8,thm::WebMethod::head,post)!=S::posted||
+       session.advance(Mutable{calls},status.sink())!=D::keep_running||calls!=2||mutable_sink.own!=1)
+        fail("selected dispatch original mutable and temporary borrowing");
+    // STOP invalidates the previous network observation. Reestablish the
+    // quiet owner turn before staging a read: the existing one-shot grant
+    // deliberately refuses a read on the first serviced turn after STOP.
+    if(session.request_presentation(1,7,post)!=S::posted||!post(owner_stop_bit)||
+       session.advance(mutable_sink,status.sink())!=D::keep_running||calls!=2||root.thermal_denial_observed()||
+       session.advance(mutable_sink,status.sink())!=D::keep_running||calls!=2)
+        fail("selected dispatch STOP priority and observation refresh");
+    if(session.request_status(1,8,thm::WebMethod::head,post)!=S::posted||
        session.advance(empty,status.sink())!=D::keep_running||status.calls!=3||
-       status.projection()!=SelectedStatus::stale||
-       session.request_presentation(1,9,post)!=S::posted||
+       status.projection()!=SelectedStatus::stale)
+        fail("selected dispatch null presentation port does not suppress read");
+    if(session.request_presentation(1,9,post)!=S::posted||
        session.advance(empty,status.sink())!=D::refused||root.owner_available()||!root.inhibited()||
        owner.dispatch_available(root)||session.advance(mutable_sink,status.sink())!=D::refused||calls!=2)
-        fail("selected dispatch borrowing, STOP, empty port and retirement");
+        fail("selected dispatch empty port refusal and retirement");
     std::puts("THERMION_SDK_SELECTED_PRESENTATION_DISPATCH PASS");
 }
 
