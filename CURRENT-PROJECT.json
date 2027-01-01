@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev711 / RM-02 / WF-09/WF-12/WF-15: verify software-only selected local presentation, bounded navigation, two existing passive preferences and explicit persistence outcomes in non-actuating fixtures; exact native/SDK/selected link and fit; one revision then stop. No device, external or operational changes.",
+    "priority": "PAUSED_BY_OWNER at verified Rev711 / RM-02. On explicit resume, Rev712 / RM-03 / WF-12/WF-15: integrate coherent selected non-actuating application composition and explicit feature manifest, with permitted status, identity, diagnostics, local/browser presentation, preferences and honest provider unavailability; no control activation, external transport, credentials, physical/field work, USB Flasher, flash/OTA, independent/product acceptance or release. No Rev712 started.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev711 / RM-02 / WF-09/WF-12/WF-15: verify software-only selected local presentation, bounded navigation, two existing passive preferences and explicit persistence outcomes in non-actuating fixtures; exact native/SDK/selected link and fit; one revision then stop. No device, external or operational changes.",
+    "next": "PAUSED_BY_OWNER at verified Rev711 / RM-02. On explicit resume, Rev712 / RM-03 / WF-12/WF-15: integrate coherent selected non-actuating application composition and explicit feature manifest, with permitted status, identity, diagnostics, local/browser presentation, preferences and honest provider unavailability; no control activation, external transport, credentials, physical/field work, USB Flasher, flash/OTA, independent/product acceptance or release. No Rev712 started.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
       "candidate_revision": 711,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711.json",
-      "latest_verified_revision": 710,
-      "latest_verified_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
+      "latest_verified_revision": 711,
+      "latest_verified_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev711 / RM-02 / WF-09/WF-12/WF-15: verify software-only selected local presentation, bounded navigation, two existing passive preferences and explicit persistence outcomes in non-actuating fixtures; exact native/SDK/selected link and fit; one revision then stop. No device, external or operational changes.",
+      "next_executable_action": "PAUSED_BY_OWNER at verified Rev711 / RM-02. On explicit resume, Rev712 / RM-03 / WF-12/WF-15: integrate coherent selected non-actuating application composition and explicit feature manifest, with permitted status, identity, diagnostics, local/browser presentation, preferences and honest provider unavailability; no control activation, external transport, credentials, physical/field work, USB Flasher, flash/OTA, independent/product acceptance or release. No Rev712 started.",
       "verified_ci": {
-        "workflows": 11,
-        "native_checks_per_profile": 5424,
+        "workflows": 6,
+        "native_checks_per_profile": 5461,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 710,
-        "sdk_linux_evidence_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+        "sdk_linux_evidence_revision": 711,
+        "sdk_linux_evidence_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85496,20 +85496,20 @@
       "candidate_input_commit": "7517d75e12e085a2cf982ef7b9ae316a0b570028",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 710,
-        "receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
+        "revision": 711,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 710,
-          "commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
-          "receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
+          "revision": 711,
+          "commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9",
+          "receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711-VERIFIED.json",
           "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
-          "image_bytes": 694368,
-          "image_sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
-          "elf_bytes": 14064540,
-          "elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
+          "image_bytes": 695008,
+          "image_sha256": "0fde353798beef2b0f9087a98af8f43f4f91ae64bb093a03679331b003316027",
+          "elf_bytes": 14070000,
+          "elf_sha256": "c466a287bdf90215dd73897a7f13195b3b1ee73990c3aa95431e53e74d56a70e",
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85525,7 +85525,7 @@
             "configured_flash_bytes": 2097152,
             "configured_table_offset": 32768,
             "device_geometry_verified": false,
-            "image_bytes": 694368,
+            "image_bytes": 695008,
             "ota_admitted": false,
             "partition_count": 3,
             "partition_records": [
@@ -85554,7 +85554,7 @@
                 "subtype": 0
               }
             ],
-            "remaining_app_bytes": 354208,
+            "remaining_app_bytes": 353568,
             "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
             "table_bytes": 3072,
             "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
@@ -85582,7 +85582,7 @@
           "quarantine_manifest": {
             "bytes": 226306,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "995acc16c0c35d7801ff3681a9abb16589451aeb91be21cd38c21aa208cd4e75"
+            "sha256": "1c8792962b9077e251794fc602e0dda73cc021461e7a627ca59c82839e9f9b4a"
           },
           "image_identity": {
             "app_segment_layout": {
@@ -85595,57 +85595,57 @@
               "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
               "segments": [
                 {
-                  "bytes": 135516,
+                  "bytes": 136476,
                   "header_offset": 24,
                   "index": 0,
                   "load_address": 1007157280,
                   "payload_offset": 32,
-                  "payload_sha256": "1a80bc55564491d0a22a2cbe1a247ed2ce22fd470fb8118ab689589529e93d39",
+                  "payload_sha256": "7f22fcdb41803276e8cdcb7c4a8acc8bc123b0d6a6d7474543a9d829d3c01d88",
                   "region": "DROM"
                 },
                 {
                   "bytes": 7900,
-                  "header_offset": 135548,
+                  "header_offset": 136508,
                   "index": 1,
                   "load_address": 1070107648,
-                  "payload_offset": 135556,
-                  "payload_sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d",
+                  "payload_offset": 136516,
+                  "payload_sha256": "630aadb24a1bbe4578dbf107c6369aa20aed06649fe1e2ab0ba519b3aae7e70e",
                   "region": "DRAM"
                 },
                 {
                   "bytes": 35364,
-                  "header_offset": 143456,
+                  "header_offset": 144416,
                   "index": 2,
                   "load_address": 1077411840,
-                  "payload_offset": 143464,
-                  "payload_sha256": "504f333cfe5d96e8fbdd3df458ad11c1a616808d6828d7e285ca386cd16928b7",
+                  "payload_offset": 144424,
+                  "payload_sha256": "5f98adfcf4762f31a02909b1c5113d2eee0dc1e1395cb2562b373e1b58068eea",
                   "region": "IRAM"
                 },
                 {
                   "bytes": 36,
-                  "header_offset": 178828,
+                  "header_offset": 179788,
                   "index": 3,
                   "load_address": 1342177280,
-                  "payload_offset": 178836,
+                  "payload_offset": 179796,
                   "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                   "region": "RTC"
                 },
                 {
-                  "bytes": 17752,
-                  "header_offset": 178872,
+                  "bytes": 16792,
+                  "header_offset": 179832,
                   "index": 4,
                   "load_address": 0,
-                  "payload_offset": 178880,
-                  "payload_sha256": "c36bbe3c45ba7461044aa1bd45c414858a4d26bdca04c685620532ebc1786840",
+                  "payload_offset": 179840,
+                  "payload_sha256": "ebcb371f327a6ac34e32dd8128b6e9d778f5a773438b9df7a0db67653230e911",
                   "region": "PADDING"
                 },
                 {
-                  "bytes": 497680,
+                  "bytes": 498328,
                   "header_offset": 196632,
                   "index": 5,
                   "load_address": 1107296288,
                   "payload_offset": 196640,
-                  "payload_sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030",
+                  "payload_sha256": "59ec4a54302b112e12602bdaf26b9c7c5807cb502e78b1cb6974e8ffa7ac9ac7",
                   "region": "IROM"
                 }
               ],
@@ -85653,23 +85653,23 @@
               "write_authorized": false
             },
             "authenticated": false,
-            "checksum": 45,
+            "checksum": 50,
             "checksum_matches": true,
             "chip_id": 5,
             "device_compatibility_verified": false,
             "elf_identity_matches": true,
-            "embedded_elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
+            "embedded_elf_sha256": "c466a287bdf90215dd73897a7f13195b3b1ee73990c3aa95431e53e74d56a70e",
             "entrypoint": 1077413424,
             "esptool_version": "5.6.0",
-            "image_sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
+            "image_sha256": "0fde353798beef2b0f9087a98af8f43f4f91ae64bb093a03679331b003316027",
             "product_acceptance": false,
             "project_name": "thm_selected_runtime",
             "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
             "segment_count": 6,
             "trailing_bytes": 0,
-            "validated_prefix_bytes": 694336,
+            "validated_prefix_bytes": 694976,
             "validation_digest_matches": true,
-            "validation_sha256": "23348608392398f0fa83c0aa82be572c29eaa2d44880163142b5e2115c6633ef",
+            "validation_sha256": "5f4d54288752c62dae198fab823db4b27f771ee4d15413ba745cb9c5f7a80a3c",
             "write_authorized": false
           },
           "app_segment_layout": {
@@ -85682,57 +85682,57 @@
             "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
             "segments": [
               {
-                "bytes": 135516,
+                "bytes": 136476,
                 "header_offset": 24,
                 "index": 0,
                 "load_address": 1007157280,
                 "payload_offset": 32,
-                "payload_sha256": "1a80bc55564491d0a22a2cbe1a247ed2ce22fd470fb8118ab689589529e93d39",
+                "payload_sha256": "7f22fcdb41803276e8cdcb7c4a8acc8bc123b0d6a6d7474543a9d829d3c01d88",
                 "region": "DROM"
               },
               {
                 "bytes": 7900,
-                "header_offset": 135548,
+                "header_offset": 136508,
                 "index": 1,
                 "load_address": 1070107648,
-                "payload_offset": 135556,
-                "payload_sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d",
+                "payload_offset": 136516,
+                "payload_sha256": "630aadb24a1bbe4578dbf107c6369aa20aed06649fe1e2ab0ba519b3aae7e70e",
                 "region": "DRAM"
               },
               {
                 "bytes": 35364,
-                "header_offset": 143456,
+                "header_offset": 144416,
                 "index": 2,
                 "load_address": 1077411840,
-                "payload_offset": 143464,
-                "payload_sha256": "504f333cfe5d96e8fbdd3df458ad11c1a616808d6828d7e285ca386cd16928b7",
+                "payload_offset": 144424,
+                "payload_sha256": "5f98adfcf4762f31a02909b1c5113d2eee0dc1e1395cb2562b373e1b58068eea",
                 "region": "IRAM"
               },
               {
                 "bytes": 36,
-                "header_offset": 178828,
+                "header_offset": 179788,
                 "index": 3,
                 "load_address": 1342177280,
-                "payload_offset": 178836,
+                "payload_offset": 179796,
                 "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "region": "RTC"
               },
               {
-                "bytes": 17752,
-                "header_offset": 178872,
+                "bytes": 16792,
+                "header_offset": 179832,
                 "index": 4,
                 "load_address": 0,
-                "payload_offset": 178880,
-                "payload_sha256": "c36bbe3c45ba7461044aa1bd45c414858a4d26bdca04c685620532ebc1786840",
+                "payload_offset": 179840,
+                "payload_sha256": "ebcb371f327a6ac34e32dd8128b6e9d778f5a773438b9df7a0db67653230e911",
                 "region": "PADDING"
               },
               {
-                "bytes": 497680,
+                "bytes": 498328,
                 "header_offset": 196632,
                 "index": 5,
                 "load_address": 1107296288,
                 "payload_offset": 196640,
-                "payload_sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030",
+                "payload_sha256": "59ec4a54302b112e12602bdaf26b9c7c5807cb502e78b1cb6974e8ffa7ac9ac7",
                 "region": "IROM"
               }
             ],
@@ -85740,10 +85740,10 @@
             "write_authorized": false
           },
           "elf_image_section_binding": {
-            "elf_bytes": 14064540,
+            "elf_bytes": 14070000,
             "elf_contents_in_archive": false,
-            "elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
-            "file_backed_bytes": 676494,
+            "elf_sha256": "c466a287bdf90215dd73897a7f13195b3b1ee73990c3aa95431e53e74d56a70e",
+            "file_backed_bytes": 678100,
             "file_backed_sections": 8,
             "nobits_metadata_sections": 7,
             "physical_memory_verified": false,
@@ -85765,17 +85765,17 @@
                 "app_chunks": [
                   {
                     "address": 1070107648,
-                    "app_file_offset": 135556,
+                    "app_file_offset": 136516,
                     "bytes": 7900,
                     "segment_index": 1,
-                    "sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d"
+                    "sha256": "630aadb24a1bbe4578dbf107c6369aa20aed06649fe1e2ab0ba519b3aae7e70e"
                   }
                 ],
-                "app_sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d",
+                "app_sha256": "630aadb24a1bbe4578dbf107c6369aa20aed06649fe1e2ab0ba519b3aae7e70e",
                 "bytes": 7900,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 703488,
-                "normalized_elf_sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d",
+                "normalized_elf_sha256": "630aadb24a1bbe4578dbf107c6369aa20aed06649fe1e2ab0ba519b3aae7e70e",
                 "type": "PROGBITS"
               },
               ".dram0.dummy": {
@@ -85806,10 +85806,10 @@
                     "app_file_offset": 32,
                     "bytes": 256,
                     "segment_index": 0,
-                    "sha256": "e4e4787d947bf01c76d50e103ced0434163b9016ac489fc60c86e7ec81173723"
+                    "sha256": "4158ee6ea97d6917a1b19097cf7e03d33f1c9aaacdbb31d647f870ee81707c5b"
                   }
                 ],
-                "app_sha256": "e4e4787d947bf01c76d50e103ced0434163b9016ac489fc60c86e7ec81173723",
+                "app_sha256": "4158ee6ea97d6917a1b19097cf7e03d33f1c9aaacdbb31d647f870ee81707c5b",
                 "bytes": 256,
                 "disposition": "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED",
                 "elf_file_offset": 528416,
@@ -85817,21 +85817,21 @@
                 "type": "PROGBITS"
               },
               ".flash.init_array": {
-                "address": 1007292520,
+                "address": 1007293480,
                 "app_chunks": [
                   {
-                    "address": 1007292520,
-                    "app_file_offset": 135272,
+                    "address": 1007293480,
+                    "app_file_offset": 136232,
                     "bytes": 260,
                     "segment_index": 0,
-                    "sha256": "c55ba5c31df6125d6366beeae5e3c17ffae5154ca3b320354fbeca3743330761"
+                    "sha256": "164556e817b85f7631be603dfdffd0dc0348c59cf799d0e7ed9db383f969a793"
                   }
                 ],
-                "app_sha256": "c55ba5c31df6125d6366beeae5e3c17ffae5154ca3b320354fbeca3743330761",
+                "app_sha256": "164556e817b85f7631be603dfdffd0dc0348c59cf799d0e7ed9db383f969a793",
                 "bytes": 260,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 663656,
-                "normalized_elf_sha256": "c55ba5c31df6125d6366beeae5e3c17ffae5154ca3b320354fbeca3743330761",
+                "elf_file_offset": 664616,
+                "normalized_elf_sha256": "164556e817b85f7631be603dfdffd0dc0348c59cf799d0e7ed9db383f969a793",
                 "type": "INIT_ARRAY"
               },
               ".flash.rodata": {
@@ -85840,34 +85840,34 @@
                   {
                     "address": 1007157536,
                     "app_file_offset": 288,
-                    "bytes": 134984,
+                    "bytes": 135944,
                     "segment_index": 0,
-                    "sha256": "9b55902284c6175de6f90938f2e21308efe2816d2759a6535cfff9edfa047db6"
+                    "sha256": "1aec75174c9ca364cedf0b17540a4a79900f33efd1943667b0ef7b9b29f287fe"
                   }
                 ],
-                "app_sha256": "9b55902284c6175de6f90938f2e21308efe2816d2759a6535cfff9edfa047db6",
-                "bytes": 134984,
+                "app_sha256": "1aec75174c9ca364cedf0b17540a4a79900f33efd1943667b0ef7b9b29f287fe",
+                "bytes": 135944,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 528672,
-                "normalized_elf_sha256": "9b55902284c6175de6f90938f2e21308efe2816d2759a6535cfff9edfa047db6",
+                "normalized_elf_sha256": "1aec75174c9ca364cedf0b17540a4a79900f33efd1943667b0ef7b9b29f287fe",
                 "type": "PROGBITS"
               },
               ".flash.tbss": {
-                "address": 1007292796,
+                "address": 1007293756,
                 "app_chunks": [],
                 "app_sha256": null,
                 "bytes": 36,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 663932,
+                "elf_file_offset": 664892,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
               ".flash.tdata": {
-                "address": 1007292780,
+                "address": 1007293740,
                 "app_chunks": [
                   {
-                    "address": 1007292780,
-                    "app_file_offset": 135532,
+                    "address": 1007293740,
+                    "app_file_offset": 136492,
                     "bytes": 16,
                     "segment_index": 0,
                     "sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07"
@@ -85876,7 +85876,7 @@
                 "app_sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07",
                 "bytes": 16,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 663916,
+                "elf_file_offset": 664876,
                 "normalized_elf_sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07",
                 "type": "PROGBITS"
               },
@@ -85886,16 +85886,16 @@
                   {
                     "address": 1107296288,
                     "app_file_offset": 196640,
-                    "bytes": 497680,
+                    "bytes": 498326,
                     "segment_index": 5,
-                    "sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030"
+                    "sha256": "39ce96e487c450b05361414c0ebcd2fae9255bd8965cc3cd7e2a15508ad7600c"
                   }
                 ],
-                "app_sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030",
-                "bytes": 497680,
+                "app_sha256": "39ce96e487c450b05361414c0ebcd2fae9255bd8965cc3cd7e2a15508ad7600c",
+                "bytes": 498326,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 749600,
-                "normalized_elf_sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030",
+                "normalized_elf_sha256": "39ce96e487c450b05361414c0ebcd2fae9255bd8965cc3cd7e2a15508ad7600c",
                 "type": "PROGBITS"
               },
               ".flash_rodata_dummy": {
@@ -85913,17 +85913,17 @@
                 "app_chunks": [
                   {
                     "address": 1077411840,
-                    "app_file_offset": 143464,
+                    "app_file_offset": 144424,
                     "bytes": 35362,
                     "segment_index": 2,
-                    "sha256": "3d6a9071842403e605d0d63d4fb73c43d4a04ff130b4b05827acd9811d62c251"
+                    "sha256": "e6da9762f1f5566c7ae880eed1a9b5e5a33afc7cb13a62948fd87f118564a11d"
                   }
                 ],
-                "app_sha256": "3d6a9071842403e605d0d63d4fb73c43d4a04ff130b4b05827acd9811d62c251",
+                "app_sha256": "e6da9762f1f5566c7ae880eed1a9b5e5a33afc7cb13a62948fd87f118564a11d",
                 "bytes": 35362,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 712704,
-                "normalized_elf_sha256": "3d6a9071842403e605d0d63d4fb73c43d4a04ff130b4b05827acd9811d62c251",
+                "normalized_elf_sha256": "e6da9762f1f5566c7ae880eed1a9b5e5a33afc7cb13a62948fd87f118564a11d",
                 "type": "PROGBITS"
               },
               ".iram0.text_end": {
@@ -85941,7 +85941,7 @@
                 "app_chunks": [
                   {
                     "address": 1342177280,
-                    "app_file_offset": 178836,
+                    "app_file_offset": 179796,
                     "bytes": 36,
                     "segment_index": 3,
                     "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
@@ -85969,27 +85969,27 @@
           },
           "section_bytes": {
             ".comment": 47,
-            ".debug_abbrev": 503446,
-            ".debug_aranges": 57576,
-            ".debug_frame": 198880,
-            ".debug_info": 5646714,
-            ".debug_line": 2415445,
+            ".debug_abbrev": 503458,
+            ".debug_aranges": 57592,
+            ".debug_frame": 198960,
+            ".debug_info": 5648421,
+            ".debug_line": 2416426,
             ".debug_line_str": 8210,
-            ".debug_loc": 2034744,
+            ".debug_loc": 2035704,
             ".debug_loclists": 133143,
-            ".debug_ranges": 208768,
+            ".debug_ranges": 208872,
             ".debug_rnglists": 14703,
-            ".debug_str": 1275238,
+            ".debug_str": 1276575,
             ".dram0.bss": 15864,
             ".dram0.data": 7900,
             ".dram0.dummy": 35840,
             ".dram0.heap_start": 8,
             ".flash.appdesc": 256,
             ".flash.init_array": 260,
-            ".flash.rodata": 134984,
+            ".flash.rodata": 135944,
             ".flash.tbss": 36,
             ".flash.tdata": 16,
-            ".flash.text": 497680,
+            ".flash.text": 498326,
             ".flash_rodata_dummy": 524288,
             ".iram0.bss": 0,
             ".iram0.data": 0,
@@ -86008,21 +86008,21 @@
           "entry_stack": {
             "dynamic_bounded": 0,
             "dynamic_unbounded": 0,
-            "functions": 57,
+            "functions": 59,
             "largest_frames": [
               {
                 "bytes": 400,
-                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:623:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:633:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                 "kind": "static"
               },
               {
                 "bytes": 368,
-                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:333:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:343:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
                 "kind": "static"
               },
               {
                 "bytes": 336,
-                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:370:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)> >(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&&, SelectedStatusSink)::<lambda()>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
+                "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:380:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)> >(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&&, SelectedStatusSink)::<lambda()>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
                 "kind": "static"
               },
               {
@@ -86062,14 +86062,14 @@
               "SelectedRuntimeOwnerSession<Owner>::advance(": [
                 {
                   "bytes": 400,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:623:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:633:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                   "kind": "static"
                 }
               ],
               "SelectedRuntimeOwnerSession<Owner>::request_status(": [
                 {
                   "bytes": 48,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:547:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, thm::WebMethod, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:557:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, thm::WebMethod, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                   "kind": "static"
                 }
               ],
@@ -86077,7 +86077,7 @@
               "SelectedRuntimeRoot::providers_unavailable()": [
                 {
                   "bytes": 112,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:119:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:120:24:bool thm::qualification::SelectedRuntimeRoot::providers_unavailable() const",
                   "kind": "static"
                 }
               ],
@@ -86112,35 +86112,35 @@
               "selected_runtime_handoff(": [
                 {
                   "bytes": 96,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:695:34:bool thm::qualification::selected_runtime_handoff(SelectedRuntimeOwnerSession<Owner>&, Post&&, Present&&, SelectedStatusSink, SelectedPreviewSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:705:34:bool thm::qualification::selected_runtime_handoff(SelectedRuntimeOwnerSession<Owner>&, Post&&, Present&&, SelectedStatusSink, SelectedPreviewSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                   "kind": "static"
                 }
               ],
               "selected_runtime_publish_status(": [
                 {
                   "bytes": 32,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:420:41:bool thm::qualification::selected_runtime_publish_status(void*, const SelectedStatusResponse&)",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:430:41:bool thm::qualification::selected_runtime_publish_status(void*, const SelectedStatusResponse&)",
                   "kind": "static"
                 }
               ],
               "selected_runtime_publish_steady_preview(": [
                 {
                   "bytes": 32,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:726:41:bool thm::qualification::selected_runtime_publish_steady_preview(void*, const SelectedPreviewMetadata&)",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:736:41:bool thm::qualification::selected_runtime_publish_steady_preview(void*, const SelectedPreviewMetadata&)",
                   "kind": "static"
                 }
               ],
               "selected_runtime_publish_steady_status(": [
                 {
                   "bytes": 32,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:679:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:689:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
                   "kind": "static"
                 }
               ],
               "selected_runtime_startup(": [
                 {
                   "bytes": 80,
-                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:435:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>]",
+                  "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:445:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>]",
                   "kind": "static"
                 }
               ],
@@ -86246,12 +86246,12 @@
             "payload_witness": {
               "gzip_bytes": 5587,
               "gzip_sha256": "279fef96b840760e3638cc7c479fd7bd716cfd9e50e4a6d3df90d58ebc81a0b1",
-              "load_address": 1007216952,
+              "load_address": 1007217908,
               "raw_bytes": 15824,
               "raw_sha256": "83ff564ee0a3af764b652c4660f39f6c9941e8cf4f85c727aec5d2c707ec0b5b",
               "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
               "segment_index": 0,
-              "segment_offset": 59672
+              "segment_offset": 60628
             },
             "raw_bytes": 15824,
             "raw_sha256": "83ff564ee0a3af764b652c4660f39f6c9941e8cf4f85c727aec5d2c707ec0b5b",
@@ -86263,12 +86263,12 @@
           "quarantine_package": {
             "actual_app_integrity_recomputed": true,
             "allocated_span_union_recomputed": true,
-            "app_bytes": 694368,
+            "app_bytes": 695008,
             "app_flash_declarations_recomputed": true,
             "app_virtual_segment_layout_recomputed": true,
-            "archive_bytes": 4040067,
+            "archive_bytes": 4040972,
             "archive_created": true,
-            "archive_sha256": "702bc2f127ffb5fc87a4adcbcc2340d98884717f67793a9a3658046cc9c92ac3",
+            "archive_sha256": "ac4277b3be47558ca1c1a20186da832f3ce3401cee3c76fa0dff363e56a108cb",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -86279,32 +86279,32 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f0b3612f03d8f1e53ceb400670c7e3f799c12f74eb063e4162c97af0a2ad3da8",
-              "SHA256SUMS": "3a74d9bb093aab07e725ad7807b6fffe8eae6dd7c7ad2cd082775fc9fafc563b",
-              "selected-app.bin": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
-              "selected-build-inputs.spdx.json": "2563ef29a3d8ecf71dae32f8c6cc0421c4a78f7395aed62eca7f0592dda62e70",
-              "selected-dependency-inventory.json": "92d5374938f8587a5a0f596895703d756209218e972a09e59b621fd9d81f887c",
-              "selected-quarantine-manifest.json": "995acc16c0c35d7801ff3681a9abb16589451aeb91be21cd38c21aa208cd4e75"
+              "SHA256SUMS": "ce0b105e014bf691dcc325da53609e2b38a480df4f25e697098dbeaa617bd4de",
+              "selected-app.bin": "0fde353798beef2b0f9087a98af8f43f4f91ae64bb093a03679331b003316027",
+              "selected-build-inputs.spdx.json": "105a487a4db1d09622b18a3226e90b99bc74f674a6c71e9cf034a967e47434bf",
+              "selected-dependency-inventory.json": "89b9f5b29e8419b0a7a7a8c1614cf55aa519482a7b92eee84ff1f9404a2e84bc",
+              "selected-quarantine-manifest.json": "1c8792962b9077e251794fc602e0dda73cc021461e7a627ca59c82839e9f9b4a"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+            "source_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9",
             "spdx_export": {
-              "app_sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
+              "app_sha256": "0fde353798beef2b0f9087a98af8f43f4f91ae64bb093a03679331b003316027",
               "archive_input_count": 75,
               "artifact_uploaded": false,
               "bytes": 1361997,
               "complete_sbom": false,
-              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-a6137964aeac0ed3b7a5de430a3007dc1241ac559deeca611abceeeb1e001ded",
-              "elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
+              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-5ef42209ffd7e3bdcb76e7105300468772607ba2c48df93a4d85690f6931cda0",
+              "elf_sha256": "c466a287bdf90215dd73897a7f13195b3b1ee73990c3aa95431e53e74d56a70e",
               "files_analyzed": false,
-              "inventory_sha256": "92d5374938f8587a5a0f596895703d756209218e972a09e59b621fd9d81f887c",
+              "inventory_sha256": "89b9f5b29e8419b0a7a7a8c1614cf55aa519482a7b92eee84ff1f9404a2e84bc",
               "license_review_complete": false,
-              "link_map_sha256": "065eb9c4dbc15e9da7daace4109554749f380b2ac04ffe896e693d4847e42cc1",
+              "link_map_sha256": "544d99959e1ef38597bb88b570d373050519c06764b387e4defb92f46d351da2",
               "linked_code_attribution_complete": false,
-              "load_preamble_observations_sha256": "84718b2a46b50da7018a27f42d77cff6bbd3f4dfcae0434515c2ea0e115d3e02",
+              "load_preamble_observations_sha256": "e4a9d32afac0109b7732dc60c861e17d8640b4fd526383def36ca1ab0cca0f3c",
               "package_count": 537,
               "path": "selected-build-inputs.spdx.json",
               "relationship_count": 998,
@@ -86312,8 +86312,8 @@
               "retained_archive_member_count": 461,
               "retained_direct_object_count": 0,
               "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-              "sha256": "2563ef29a3d8ecf71dae32f8c6cc0421c4a78f7395aed62eca7f0592dda62e70",
-              "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+              "sha256": "105a487a4db1d09622b18a3226e90b99bc74f674a6c71e9cf034a967e47434bf",
+              "source_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9",
               "source_license_observation_count": 408,
               "spdx_version": "SPDX-2.3",
               "unresolved_archive_retention_count": 25,
@@ -86327,8 +86327,8 @@
             "device_metrics_measured": false,
             "disabled": {
               "app": {
-                "bytes": 693424,
-                "sha256": "b83ce773a08f4d465a6ff4df9e9706eb216932a77d4456203e42541f5f51d3ee"
+                "bytes": 694064,
+                "sha256": "55c7821507a08fca156c0700200a3b098483eb7ae10f73c66d8bd500a4cba04d"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86337,28 +86337,28 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 14047328,
-                "sha256": "1fd91a19b8109977d8e20bbfe4ebf18d892f11ab8845f1b52699388a9f3af94c"
+                "bytes": 14056864,
+                "sha256": "86ee69cff27b458c183437eb17c3101067067c24f498752a85a70760c62fc69d"
               },
               "enabled": false,
               "entry_frames": {
                 "dynamic_bounded": 0,
                 "dynamic_unbounded": 0,
-                "functions": 54,
+                "functions": 56,
                 "largest_frames": [
                   {
                     "bytes": 400,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:623:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:633:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                     "kind": "static"
                   },
                   {
                     "bytes": 368,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:333:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:343:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
                     "kind": "static"
                   },
                   {
                     "bytes": 336,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:370:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)> >(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&&, SelectedStatusSink)::<lambda()>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:380:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)> >(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&&, SelectedStatusSink)::<lambda()>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
                     "kind": "static"
                   },
                   {
@@ -86376,14 +86376,14 @@
                   "SelectedRuntimeOwnerSession<Owner>::advance(": [
                     {
                       "bytes": 400,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:623:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:633:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                       "kind": "static"
                     }
                   ],
                   "SelectedRuntimeOwnerSession<Owner>::request_status(": [
                     {
                       "bytes": 48,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:547:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, thm::WebMethod, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:557:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, thm::WebMethod, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                       "kind": "static"
                     }
                   ],
@@ -86397,35 +86397,35 @@
                   "selected_runtime_handoff(": [
                     {
                       "bytes": 96,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:695:34:bool thm::qualification::selected_runtime_handoff(SelectedRuntimeOwnerSession<Owner>&, Post&&, Present&&, SelectedStatusSink, SelectedPreviewSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:705:34:bool thm::qualification::selected_runtime_handoff(SelectedRuntimeOwnerSession<Owner>&, Post&&, Present&&, SelectedStatusSink, SelectedPreviewSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                       "kind": "static"
                     }
                   ],
                   "selected_runtime_publish_status(": [
                     {
                       "bytes": 32,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:420:41:bool thm::qualification::selected_runtime_publish_status(void*, const SelectedStatusResponse&)",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:430:41:bool thm::qualification::selected_runtime_publish_status(void*, const SelectedStatusResponse&)",
                       "kind": "static"
                     }
                   ],
                   "selected_runtime_publish_steady_preview(": [
                     {
                       "bytes": 32,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:726:41:bool thm::qualification::selected_runtime_publish_steady_preview(void*, const SelectedPreviewMetadata&)",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:736:41:bool thm::qualification::selected_runtime_publish_steady_preview(void*, const SelectedPreviewMetadata&)",
                       "kind": "static"
                     }
                   ],
                   "selected_runtime_publish_steady_status(": [
                     {
                       "bytes": 32,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:679:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:689:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
                       "kind": "static"
                     }
                   ],
                   "selected_runtime_startup(": [
                     {
                       "bytes": 80,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:435:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>]",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:445:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>]",
                       "kind": "static"
                     }
                   ],
@@ -86453,16 +86453,16 @@
               "sections": {
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
-                ".flash.rodata": 134472,
-                ".flash.text": 496736,
+                ".flash.rodata": 135432,
+                ".flash.text": 497382,
                 ".iram0.text": 35362
               },
-              "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6"
+              "source_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9"
             },
             "enabled": {
               "app": {
-                "bytes": 694368,
-                "sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd"
+                "bytes": 695008,
+                "sha256": "0fde353798beef2b0f9087a98af8f43f4f91ae64bb093a03679331b003316027"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86471,28 +86471,28 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 14064540,
-                "sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e"
+                "bytes": 14070000,
+                "sha256": "c466a287bdf90215dd73897a7f13195b3b1ee73990c3aa95431e53e74d56a70e"
               },
               "enabled": true,
               "entry_frames": {
                 "dynamic_bounded": 0,
                 "dynamic_unbounded": 0,
-                "functions": 57,
+                "functions": 59,
                 "largest_frames": [
                   {
                     "bytes": 400,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:623:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:633:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                     "kind": "static"
                   },
                   {
                     "bytes": 368,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:333:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:343:38:thm::qualification::SelectedStatusDelivery thm::qualification::selected_runtime_local_status(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, uint64_t, uint64_t, bool, std::string_view, SelectedStatusSink, Post&&, Present&&) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
                     "kind": "static"
                   },
                   {
                     "bytes": 336,
-                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:370:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)> >(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&&, SelectedStatusSink)::<lambda()>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
+                    "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:380:34:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_boot_stream(SelectedRuntimeRoot&, SelectedLocalInputStream&, Post&&, Next&&, Present&&) [with Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&; Next = selected_runtime_startup<SdkNetworkOwnerLoop<SelectedRuntimeRoot>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)> >(SelectedRuntimeRoot&, SdkNetworkOwnerLoop<SelectedRuntimeRoot>&, SelectedLocalInputStream&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>&&, SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&&, SelectedStatusSink)::<lambda()>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>&]",
                     "kind": "static"
                   },
                   {
@@ -86510,14 +86510,14 @@
                   "SelectedRuntimeOwnerSession<Owner>::advance(": [
                     {
                       "bytes": 400,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:623:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:633:58:thm::qualification::SelectedOwnerDisposition thm::qualification::SelectedRuntimeOwnerSession<Owner>::advance(thm::qualification::SelectedPresentationSink, thm::qualification::SelectedStatusSink, thm::qualification::SelectedPreviewSink) [with Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                       "kind": "static"
                     }
                   ],
                   "SelectedRuntimeOwnerSession<Owner>::request_status(": [
                     {
                       "bytes": 48,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:547:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, thm::WebMethod, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:557:53:thm::qualification::SelectedInputStatus thm::qualification::SelectedRuntimeOwnerSession<Owner>::request_status(uint64_t, uint64_t, thm::WebMethod, Post&&) [with Post = app_main()::<lambda(uint32_t)>&; Owner = thm::qualification::SdkNetworkOwnerLoop<thm::qualification::SelectedRuntimeRoot>]",
                       "kind": "static"
                     }
                   ],
@@ -86552,35 +86552,35 @@
                   "selected_runtime_handoff(": [
                     {
                       "bytes": 96,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:695:34:bool thm::qualification::selected_runtime_handoff(SelectedRuntimeOwnerSession<Owner>&, Post&&, Present&&, SelectedStatusSink, SelectedPreviewSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:705:34:bool thm::qualification::selected_runtime_handoff(SelectedRuntimeOwnerSession<Owner>&, Post&&, Present&&, SelectedStatusSink, SelectedPreviewSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = app_main()::<lambda(uint32_t)>&; Present = app_main()::<lambda(const char*)>&]",
                       "kind": "static"
                     }
                   ],
                   "selected_runtime_publish_status(": [
                     {
                       "bytes": 32,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:420:41:bool thm::qualification::selected_runtime_publish_status(void*, const SelectedStatusResponse&)",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:430:41:bool thm::qualification::selected_runtime_publish_status(void*, const SelectedStatusResponse&)",
                       "kind": "static"
                     }
                   ],
                   "selected_runtime_publish_steady_preview(": [
                     {
                       "bytes": 32,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:726:41:bool thm::qualification::selected_runtime_publish_steady_preview(void*, const SelectedPreviewMetadata&)",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:736:41:bool thm::qualification::selected_runtime_publish_steady_preview(void*, const SelectedPreviewMetadata&)",
                       "kind": "static"
                     }
                   ],
                   "selected_runtime_publish_steady_status(": [
                     {
                       "bytes": 32,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:679:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:689:41:bool thm::qualification::selected_runtime_publish_steady_status(void*, const SelectedStatusResponse&)",
                       "kind": "static"
                     }
                   ],
                   "selected_runtime_startup(": [
                     {
                       "bytes": 80,
-                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:435:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>]",
+                      "function": "/COMPONENT_MAIN_DIR/selected_runtime.hpp:445:48:thm::qualification::SelectedBootStatus thm::qualification::selected_runtime_startup(SelectedRuntimeRoot&, Owner&, SelectedLocalInputStream&, Post&&, Present&&, SelectedStatusSink) [with Owner = SdkNetworkOwnerLoop<SelectedRuntimeRoot>; Post = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_post<app_main()::<lambda(uint32_t)> >(app_main()::<lambda(uint32_t)>&)::<lambda(uint32_t)>; Present = SelectedRuntimeOwnerSession<SdkNetworkOwnerLoop<SelectedRuntimeRoot> >::guard_present<app_main()::<lambda(const char*)> >(app_main()::<lambda(const char*)>&)::<lambda(const char*)>]",
                       "kind": "static"
                     }
                   ],
@@ -86608,11 +86608,11 @@
               "sections": {
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
-                ".flash.rodata": 134984,
-                ".flash.text": 497680,
+                ".flash.rodata": 135944,
+                ".flash.text": 498326,
                 ".iram0.text": 35362
               },
-              "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6"
+              "source_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9"
             },
             "enabled_minus_disabled_app_bytes": 944,
             "enabled_minus_disabled_section_bytes": {
@@ -86627,44 +86627,39 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6"
+            "source_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9"
           },
           "latest_static_comparison": {
-            "baseline_revision": 709,
-            "baseline_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
-            "before_raw_bytes": 2527,
-            "after_raw_bytes": 15824,
-            "before_gzip_bytes": 1224,
-            "after_gzip_bytes": 5587,
-            "delta_gzip_bytes": 4363,
+            "baseline_revision": 710,
+            "baseline_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
             "before_image_bytes": 694368,
-            "after_image_bytes": 694368,
-            "delta_image_bytes": 0,
+            "after_image_bytes": 695008,
+            "delta_image_bytes": 640,
             "before_remaining_app_bytes": 354208,
-            "after_remaining_app_bytes": 354208,
+            "after_remaining_app_bytes": 353568,
             "section_delta_bytes": {
               ".comment": 0,
-              ".debug_abbrev": 0,
-              ".debug_aranges": 0,
-              ".debug_frame": 0,
-              ".debug_info": 4363,
-              ".debug_line": 0,
+              ".debug_abbrev": 12,
+              ".debug_aranges": 16,
+              ".debug_frame": 80,
+              ".debug_info": 1707,
+              ".debug_line": 981,
               ".debug_line_str": 0,
-              ".debug_loc": 0,
+              ".debug_loc": 960,
               ".debug_loclists": 0,
-              ".debug_ranges": 0,
+              ".debug_ranges": 104,
               ".debug_rnglists": 0,
-              ".debug_str": 0,
+              ".debug_str": 1337,
               ".dram0.bss": 0,
               ".dram0.data": 0,
               ".dram0.dummy": 0,
               ".dram0.heap_start": 0,
               ".flash.appdesc": 0,
               ".flash.init_array": 0,
-              ".flash.rodata": 4352,
+              ".flash.rodata": 960,
               ".flash.tbss": 0,
               ".flash.tdata": 0,
-              ".flash.text": 0,
+              ".flash.text": 646,
               ".flash_rodata_dummy": 0,
               ".iram0.bss": 0,
               ".iram0.data": 0,
@@ -86692,7 +86687,7 @@
               "THERMION_SDK_SELECTED_STATUS_JSON stale {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"stale\",\"preview\":\"unavailable\"}"
             ],
             "markers": [
-              "THERMION_SDK_ASYNC_STATUS_OWNER_WITNESS active_refused=1 cleanup_refused=1 exact_binding=1 released_stale=1 superseded=1 loss_refused=1",
+              "THERMION_SDK_SELECTED_LOCAL_PANEL 42/42",
               "THERMION_SDK_SELECTED_STATUS_JSON observed {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"mock_denial_observed\",\"preview\":\"static_only\"}",
               "THERMION_SDK_SELECTED_STATUS_JSON unavailable {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"unavailable\",\"preview\":\"unavailable\"}",
               "THERMION_SDK_SELECTED_STATUS_JSON stale {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"stale\",\"preview\":\"unavailable\"}",
@@ -86781,8 +86776,8 @@
               "THERMION_BROWSER_STATUS_CASE timeout missing PASS",
               "THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS"
             ],
-            "exact_sdk_job": 164608866474,
-            "exact_source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6"
+            "exact_sdk_job": 164620915055,
+            "exact_source_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9"
           },
           "steady_status": {
             "exact_count": 1,
@@ -86808,19 +86803,19 @@
             "runtime_device_executed": false
           },
           "spdx_export": {
-            "app_sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
+            "app_sha256": "0fde353798beef2b0f9087a98af8f43f4f91ae64bb093a03679331b003316027",
             "archive_input_count": 75,
             "artifact_uploaded": false,
             "bytes": 1361997,
             "complete_sbom": false,
-            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-a6137964aeac0ed3b7a5de430a3007dc1241ac559deeca611abceeeb1e001ded",
-            "elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
+            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-5ef42209ffd7e3bdcb76e7105300468772607ba2c48df93a4d85690f6931cda0",
+            "elf_sha256": "c466a287bdf90215dd73897a7f13195b3b1ee73990c3aa95431e53e74d56a70e",
             "files_analyzed": false,
-            "inventory_sha256": "92d5374938f8587a5a0f596895703d756209218e972a09e59b621fd9d81f887c",
+            "inventory_sha256": "89b9f5b29e8419b0a7a7a8c1614cf55aa519482a7b92eee84ff1f9404a2e84bc",
             "license_review_complete": false,
-            "link_map_sha256": "065eb9c4dbc15e9da7daace4109554749f380b2ac04ffe896e693d4847e42cc1",
+            "link_map_sha256": "544d99959e1ef38597bb88b570d373050519c06764b387e4defb92f46d351da2",
             "linked_code_attribution_complete": false,
-            "load_preamble_observations_sha256": "84718b2a46b50da7018a27f42d77cff6bbd3f4dfcae0434515c2ea0e115d3e02",
+            "load_preamble_observations_sha256": "e4a9d32afac0109b7732dc60c861e17d8640b4fd526383def36ca1ab0cca0f3c",
             "package_count": 537,
             "path": "selected-build-inputs.spdx.json",
             "relationship_count": 998,
@@ -86828,17 +86823,33 @@
             "retained_archive_member_count": 461,
             "retained_direct_object_count": 0,
             "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-            "sha256": "2563ef29a3d8ecf71dae32f8c6cc0421c4a78f7395aed62eca7f0592dda62e70",
-            "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+            "sha256": "105a487a4db1d09622b18a3226e90b99bc74f674a6c71e9cf034a967e47434bf",
+            "source_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9",
             "source_license_observation_count": 408,
             "spdx_version": "SPDX-2.3",
             "unresolved_archive_retention_count": 25,
             "unresolved_archive_with_preamble_observation_count": 16
+          },
+          "local_presentation": {
+            "scope": "Software-only local user experience and non-operational preferences in selected non-actuating profile and existing synthetic fixtures.",
+            "pages": [
+              "overview",
+              "identity",
+              "diagnostics",
+              "settings"
+            ],
+            "default_selected_page": "overview",
+            "native_checks_per_profile": "37/37",
+            "sdk_selected_checks": "42/42",
+            "selected_preference_provider": "UNAVAILABLE_UNCONFIGURED",
+            "fixture_preference_provider": "EXISTING_MOCK_CONFIG",
+            "physical_input_or_indicator_executed": false,
+            "selected_persistence_provider_configured": false
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
         "boot_heap_report": "VERIFIED_REV586_SHARED_PAIRED_HEAP_FORMAT_LINK_ONLY",
-        "local_presentation": "REV688_HOST_BROWSER_FIXTURE_REV687_SHARED_STATUS_WITH_ACTUAL_SDK_LINUX_PUBLICATION_TARGET_LINK_ONLY",
+        "local_presentation": "REV711_SELECTED_CONSOLE_SOFTWARE_LOCAL_PRESENTATION_AND_MOCK_PREFERENCES_EXACT_NATIVE_AND_SDK_LINUX",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "REV581_TERMINAL_CLOCK_FAILURE_NATIVE_VERIFIED_SDK_REGRESSION_TARGET_LINK_ONLY",
@@ -105569,7 +105580,7 @@
         "independent_acceptance": false
       },
       "product_completion_roadmap": {
-        "status": "IN_PROGRESS_RM02",
+        "status": "PAUSED_BY_OWNER_AFTER_RM02",
         "owner_direction_date": "2027-01-01",
         "roadmap": "PRODUCT-SOFTWARE-ROADMAP.md",
         "baseline_revision": 709,
@@ -105592,7 +105603,9 @@
           {
             "id": "RM-02",
             "scope": "Software-only local presentation and approved non-operational preferences; hardware and restricted operations separately gated.",
-            "status": "IN_PROGRESS"
+            "status": "VERIFIED_SCOPED",
+            "verified_revision": 711,
+            "verified_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711-VERIFIED.json"
           },
           {
             "id": "RM-03",
@@ -105626,7 +105639,7 @@
         "release_authorized": false,
         "independent_acceptance": false,
         "product_acceptance": false,
-        "next_on_explicit_resume": "RM-02 / Rev711"
+        "next_on_explicit_resume": "RM-03 / Rev712"
       },
       "owner_pause_after_rev709": {
         "status": "PAUSED_BY_OWNER",
@@ -105709,25 +105722,42 @@
         "next_single_revision": 711
       },
       "owner_resume_rev711": {
-        "status": "AUTHORIZED_SINGLE_REVISION",
+        "status": "COMPLETED_EXPLICIT_OWNER_SINGLE_REVISION",
         "scope": "RM-02",
         "stop_after_revision": 711,
         "physical_operation_authorized": false
       },
       "selected_local_presentation": {
         "revision": 711,
-        "status": "PENDING_EXACT_CI",
-        "receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711.json",
-        "local_focused_checks": "37/37",
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711-VERIFIED.json",
+        "tested_commit": "e6f60aea5f88bb4abc789da9ec2a1210f43b14c9",
+        "scope": "Software-only local user experience and non-operational preferences in selected non-actuating profile and existing synthetic fixtures.",
         "pages": [
           "overview",
           "identity",
           "diagnostics",
           "settings"
         ],
+        "default_selected_page": "overview",
+        "native_checks_per_profile": "37/37",
+        "sdk_selected_checks": "42/42",
         "selected_preference_provider": "UNAVAILABLE_UNCONFIGURED",
         "fixture_preference_provider": "EXISTING_MOCK_CONFIG",
+        "physical_input_or_indicator_executed": false,
+        "selected_persistence_provider_configured": false,
+        "local_focused_checks": "37/37",
         "physical_input_or_indicator_authorized": false
+      },
+      "owner_pause_after_rev711": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 710,
+        "verification_target": 711,
+        "completed": [
+          711
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 712
       }
     },
     "historical_integration_through_rev360": {
