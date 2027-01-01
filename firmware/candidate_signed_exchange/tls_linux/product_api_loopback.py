@@ -43,7 +43,7 @@ class Root:
         self.buffer = bytearray()
         self.attempts = self.dispatches = 0
         self.proc = subprocess.Popen([str(binary)], stdin=subprocess.PIPE,
-                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0,
                                      env=dict(os.environ, THM_TLS_CASE="product_api",
                                               THM_PRODUCT_API_BOOT=self.boot))
         try:
@@ -70,13 +70,19 @@ class Root:
             line = line.decode("utf-8", errors="strict")
             if line.startswith(prefix):
                 return line[len(prefix):]
+            if line.startswith("THERMION_PRODUCT_API_SUMMARY"):
+                raise RuntimeError("premature SDK API retirement: "+line)
             if "FAIL" in line or "Abort" in line:
                 raise RuntimeError("SDK API owner failure: " + line)
         raise RuntimeError("SDK API log bound")
 
     def send(self, frame):
-        self.proc.stdin.write(frame + b"\n")
-        self.proc.stdin.flush()
+        try:
+            encoded = frame + b"\n"
+            assert self.proc.stdin.write(encoded) == len(encoded)
+            self.proc.stdin.flush()
+        except OSError as exc:
+            raise RuntimeError("private SDK API pipe write failed") from exc
 
     def request(self, wire, admitted=True):
         assert len(wire) <= LIMIT + 1
@@ -113,7 +119,8 @@ class Root:
         if self.proc.poll() is None:
             self.proc.kill()
             self.proc.wait(timeout=5)
-        self.proc.stdin.close()
+        with contextlib.suppress(OSError):
+            self.proc.stdin.close()
         self.proc.stdout.close()
 
 
@@ -204,7 +211,10 @@ class Gateway:
                     # The parser refuses extra bytes, bodies, version/host
                     # mismatches, and unsupported or stale requests.
                     state["handoff"] += 1
-                    response = self.owner.request(bytes(wire))
+                    try:
+                        response = self.owner.request(bytes(wire))
+                    except OSError as exc:
+                        raise RuntimeError("private SDK API handoff failed") from exc
                     secured.settimeout(max(0.001, deadline-time.monotonic()))
                     secured.sendall(response)
                     # Complete response exactly once. STOP is never routed.

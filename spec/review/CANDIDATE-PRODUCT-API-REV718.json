@@ -35,7 +35,8 @@
     "Reuse canonical selected status method parser and actual selected startup/owner one-shot root status delivery; bounded private handoff and four permitted GET/HEAD route/method combinations only.",
     "Bind per-process synthetic fixture identity and actual selected boot sequence 1 to schema 1 and explicitly unavailable config generation (null); no device identifiers or invented persisted state. Reject stale identity, bad version/host/header/body, mutation and oversized input.",
     "Host-only ephemeral 127.0.0.1 Python TLS gateway with mutual certificate authentication and pinned synthetic read-only leaf; actual SDK process private inherited pipes, one active connection and no external listener. Wrong trust/name/scope, cap, deadline, backlog/cancel, injected allocation failure and owner teardown cases.",
-    "Keep separate original signed exchange and SDK TLS client regressions on exact source. Host gateway does not claim ESP device server, integrated real credential policy, product transport or operational API."
+    "Keep separate original signed exchange and SDK TLS client regressions on exact source. Host gateway does not claim ESP device server, integrated real credential policy, product transport or operational API.",
+    "Use interruption-safe nonblocking Linux pipe descriptor intake with explicit EOF, incomplete/overflow/NUL refusal, fixed deadline and one test-only STOP; keep SDK pipe failures distinct from TLS peer failure."
   ],
   "expected_connectivity_checks": 31,
   "expected_native_checks_per_profile": 5515,
@@ -88,5 +89,14 @@
     "THM-WP-TST-15"
   ],
   "next_executable_action": "Complete exact Rev718 / PF-03 source CI, verify scoped isolated versioned read-only API and secure loopback journey, record and promote to main; pause after verified Rev718. No device/field, USB Flasher, real credentials/peers, selected product listener, independent/product acceptance or release.",
-  "failed_attempts": []
+  "failed_attempts": [
+    {
+      "source_commit": "750b3324ba505d3bdcb24f25b0a11d424a991653",
+      "sdk_run_id": 53192078284,
+      "sdk_job_id": 164719516804,
+      "conclusion": "failure",
+      "observed": "Actual SDK root capability GET and schema passed; second HEAD got no response and cleanup exposed BrokenPipeError. No source promotion.",
+      "correction": "Use bounded nonblocking inherited descriptor read, distinguish EINTR/EAGAIN from EOF, preserve partial-frame refusal and finite idle deadline; private pipe errors no longer absorbed as transport cancellation."
+    }
+  ]
 }

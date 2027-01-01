@@ -22,6 +22,7 @@
 #include "thm/moonraker_observation.hpp"
 #include <array>
 #include <cstdio>
+#include <cerrno>
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
@@ -1060,20 +1061,55 @@ template<std::uint32_t Priority>
     std::array<char,product_api_request_limit+1> request{};
     std::array<char,896> body{};
     std::uint64_t turn=100;
-    unsigned attempts=0,dispatches=0;
+    unsigned attempts=0,dispatches=0,controls=0;
     constexpr char hex[]="0123456789abcdef";
     const auto nibble=[](char c) noexcept -> int {
         if(c>='0'&&c<='9')return c-'0';
         if(c>='a'&&c<='f')return c-'a'+10;
         return -1;
     };
+    // SDK Linux task scheduling can interrupt blocking host stdio reads.
+    // Use the inherited pipe's descriptor directly: EAGAIN/EINTR are not
+    // EOF, and partial frames never dispatch. Fixed idle and frame bounds
+    // ensure a vanished gateway cannot strand the serialized owner.
+    const int flags=::fcntl(STDIN_FILENO,F_GETFL,0);
+    if(flags<0||::fcntl(STDIN_FILENO,F_SETFL,flags|O_NONBLOCK)!=0)
+        fail("product API private pipe setup");
+    const auto read_frame=[&]() noexcept -> std::optional<std::string_view> {
+        const auto start=platform_monotonic_tick();
+        if(!start)fail("product API private clock");
+        std::size_t count=0;
+        while(count<line.size()){
+            const auto now=platform_monotonic_tick();
+            if(!now||*now<*start||*now-*start>=10000000)
+                fail("product API private pipe deadline");
+            char ch{};
+            const auto got=::read(STDIN_FILENO,&ch,1);
+            const int error=errno;
+            if(got==1){
+                if(ch=='\n')return std::string_view(line.data(),count);
+                if(ch=='\0')fail("product API private NUL");
+                line[count++]=ch;continue;
+            }
+            if(got==0){
+                if(count!=0)fail("product API partial EOF");
+                return {};
+            }
+            if(error!=EAGAIN&&error!=EWOULDBLOCK&&error!=EINTR)
+                fail("product API private read");
+            const timespec pause{0,1000000};
+            (void)nanosleep(&pause,nullptr);
+        }
+        fail("product API private frame overflow");
+    };
     // Fixture total lifetime is bounded as well as each individual request.
-    while(attempts<64&&std::fgets(line.data(),static_cast<int>(line.size()),stdin)){
-        std::string_view frame(line.data());
-        if(!frame.ends_with("\n"))fail("product API private frame incomplete");
-        frame.remove_suffix(1);
+    while(attempts<64){
+        const auto input=read_frame();
+        if(!input)break;
+        auto frame=*input;
         if(frame=="Q")break;
         if(frame=="S"){
+            if(++controls!=1)fail("product API duplicate test STOP");
             if(!signal_owner_stop(task)||!owner.try_advance().stop||
                owner.try_advance().network.state!=NetworkLoopState::serviced||
                selected_status(root)!=SelectedStatus::stale)fail("product API local STOP");
