@@ -107452,7 +107452,22 @@
         "target_listener_admitted": false,
         "physical_operation_authorized": false,
         "device_metrics_measured": false,
-        "local_diagnostics": "10/10"
+        "local_diagnostics": "10/10",
+        "source_attempts": [
+          {
+            "commit": "3b3312c59ad03d67681d34afa148233bfe5551d2",
+            "tree": "843f20eb5c434d97c6c91266d9a0593d84f05664",
+            "workflow_run_id": 53203759695,
+            "failed_job_id": 164756618428,
+            "reason": "SDK Linux staged workspace omitted canonical sdk_resource_sample.hpp; compile failed. Stage only that existing contract header and add exact trigger path, no device sampler execution."
+          },
+          {
+            "commit": "93d39f3c583535cf048f458308695e07aa27526f",
+            "tree": "1ebe4186797aa1cc22a43304d8027d871c696bd4",
+            "status": "SUPERSEDED_INCOMPLETE_EXACT_WORKFLOW_PROFILE",
+            "reason": "The correction's changed paths triggered only five of six required workflows; development plan consistency absent. Record failure/correction in canonical project state and trigger exact complete profile on same revision; no new firmware scope."
+          }
+        ]
       }
     },
     "historical_integration_through_rev360": {

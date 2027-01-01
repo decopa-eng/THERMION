@@ -170,6 +170,12 @@
       "workflow_run_id": 53203759695,
       "failed_job_id": 164756618428,
       "reason": "SDK Linux staged workspace omitted canonical sdk_resource_sample.hpp; compile failed. Stage only that existing contract header and add exact trigger path, no device sampler execution."
+    },
+    {
+      "commit": "93d39f3c583535cf048f458308695e07aa27526f",
+      "tree": "1ebe4186797aa1cc22a43304d8027d871c696bd4",
+      "status": "SUPERSEDED_INCOMPLETE_EXACT_WORKFLOW_PROFILE",
+      "reason": "The correction's changed paths triggered only five of six required workflows; development plan consistency absent. Record failure/correction in canonical project state and trigger exact complete profile on same revision; no new firmware scope."
     }
   ],
   "expected_diagnostic_sdk_cases": 10,

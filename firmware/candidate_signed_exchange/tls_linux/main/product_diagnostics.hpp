@@ -1,6 +1,7 @@
 #pragma once
 #include "thm/diagnostic_contracts.hpp"
-// Canonical target sampler data contract; SDK fixture staging copies this header only.
+// Canonical target sampler data contract; the isolated workspace stages only this header.
+// The host fixture supplies explicitly generated values, never invokes the device sampler.
 #include "../../../sdk_wifi_probe/sdk_resource_sample.hpp"
 #include <cstdint>
 #include <optional>
