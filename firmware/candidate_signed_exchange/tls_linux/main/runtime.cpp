@@ -717,7 +717,9 @@ extern "C" void app_main(){
         };
         if(capture_status_api(selected,wrong_task,true,thm::WebMethod::get).status()!=403)
             fail("selected status foreign task");
-        emit_status(selected,loop,SelectedStatus::mock_denial_observed,"observed",3);
+        // Startup-to-steady presentation takes sequence 3; the status read
+        // consumes 4. Start the separate envelope fixture strictly later.
+        emit_status(selected,loop,SelectedStatus::mock_denial_observed,"observed",4);
         static SelectedRuntimeRoot never_observed;
         if(never_observed.local_stop()!=thm::LocalStopStatus::delivered_mock)
             fail("selected unavailable status STOP");

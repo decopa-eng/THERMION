@@ -31,14 +31,15 @@
     "firmware/candidate_signed_exchange/main/selected_runtime.cpp",
     "firmware/candidate_signed_exchange/main/selected_runtime.hpp",
     "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
-    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py",
+    "Correct observed envelope fixture starting identity after handoff; preserve replay refusal."
   ],
-  "change": "Bind sequenced steady presentation to the same contiguous owner-local status input session and one pending observation lane, with explicit metadata-independent STOP and input-loss priority. Missing/foreign presentation, missing STOP or loss and post failure retire without publication or a false acknowledgement. Use real selected startup-to-steady presentation and status handoff, real SDK notification coalescence and stale/terminal checks; no transport or physical admission.",
+  "change": "Bind sequenced steady presentation to the same contiguous owner-local status input session and one pending observation lane, with explicit metadata-independent STOP and input-loss priority. Missing/foreign presentation, missing STOP or loss and post failure retire without publication or a false acknowledgement. Use real selected startup-to-steady presentation and status handoff, real SDK notification coalescence and stale/terminal checks; no transport or physical admission. Correct the separate SDK fixture cursor from 3 to 4 after the new steady handoff; do not weaken monotonic grants.",
   "next_executable_action": "Rev698 / WF-10/WF-12/WF-15 / INT-344-B: verify mixed steady-state presentation/status, explicit STOP/loss priority and retirement on exact hosted native, SDK Linux/browser and selected/retained C3 link. Continue through Rev700 only after exact verified revisions.",
   "expected_isolated_units": 87,
   "expected_native_checks": 5424,
   "local_focused": {
-    "status": "Source-exposed technical self-review, Python compile, selected metrics cost 11/11 and signed/image policy identity, no target runtime or real SDK execution locally. Exact hosted CI required."
+    "status": "Source-exposed technical self-review, Python compile, selected metrics cost 11/11 and signed/image policy identity, no target runtime or real SDK execution locally. Exact hosted CI required. Initial exact SDK failed on outdated fixture cursor; corrected, rerun all required jobs."
   },
   "prior_main_ci": {
     "head": "274b770ed35fe8a41224aa9650b17e39ea0a92c4",
@@ -55,5 +56,15 @@
       53043766179,
       53043766183
     ]
-  }
+  },
+  "failed_attempts": [
+    {
+      "commit": "a521f2d4a42a3d79b12c8b1b437903753fcf1220",
+      "tree": "be93ac9ac9c2a657cede27baba68ffc3e78eae5a",
+      "workflow_run_id": 53080327878,
+      "job_id": 164368317958,
+      "status": "FAILED_EXACT_SDK",
+      "reason": "The handoff now consumes status ID 4; the separate observed envelope fixture still started after ID 3, so request ID 4 correctly failed replay admission. Update fixture start to ID 4, preserving exact monotonic identity and all refusal assertions. Native 5424/5424 in both initial profiles; target still in progress at correction."
+    }
+  ]
 }
