@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import socket
 import ssl
 import subprocess
@@ -27,7 +28,7 @@ def issue(directory, name, start, end):
     run("openssl", "ca", "-batch", "-notext", "-config", "ca.conf", "-in", name+".csr",
         "-out", name+".pem", "-startdate", start.strftime(fmt), "-enddate", end.strftime(fmt), cwd=directory)
 
-def execute(binary, directory, mode):
+def execute(binary, directory, mode, publish=True):
     cert = "expired" if mode == "expired" else "valid"
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.minimum_version = ctx.maximum_version = ssl.TLSVersion.TLSv1_2
@@ -105,8 +106,14 @@ def execute(binary, directory, mode):
             env = dict(os.environ, THM_TLS_CA=str(directory/("other.der" if mode=="ca" else "root.der")),
                        THM_TLS_PORT=str(listener.getsockname()[1]), THM_TLS_CASE=mode, THM_TLS_LAN_IP=address)
             proc = subprocess.run([str(binary)], env=env, timeout=8, capture_output=True, text=True)
-            print(proc.stdout, end="")
-            print(proc.stderr, end="", file=sys.stderr)
+            if publish:
+                print(proc.stdout, end="")
+                print(proc.stderr, end="", file=sys.stderr)
+            else:
+                for line in proc.stdout.splitlines():
+                    print("THERMION_MOON_REPEAT "+line)
+                for line in proc.stderr.splitlines():
+                    print("THERMION_MOON_REPEAT "+line, file=sys.stderr)
             if proc.returncode or "THERMION_TLS_RUNTIME_CASE "+mode+" flags=" not in proc.stdout:
                 raise RuntimeError("client failed: "+mode)
             if mode in ("query","moon") and ("THERMION_TLS_RECOVERY_ROOT_RETIRED PASS" not in proc.stdout or
@@ -123,6 +130,14 @@ def execute(binary, directory, mode):
                                  "THERMION_TLS_COMPLETED_GATE_LOSS PASS" not in proc.stdout or
                                  "THERMION_TLS_PERIODIC_COMPLETION_REFUSAL 2/2 PASS" not in proc.stdout):
                 raise RuntimeError("missing periodic root lifecycle evidence")
+            if mode=="moon":
+                presentation = re.findall(
+                    r"^THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=(\d+) progress_age_us=(\d+) chamber=unsupported$",
+                    proc.stdout, re.MULTILINE)
+                if len(presentation)!=1 or any(int(age)>1000000 for age in presentation[0]):
+                    raise RuntimeError("missing or invalid fixture-only printer presentation")
+                if "THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS" not in proc.stdout.splitlines():
+                    raise RuntimeError("printer presentation did not clear on loss")
             if mode in ("moon","revoked"):
                 expected_marker = ("THERMION_TLS_NVS_ROOT_ADVISORY PASS" if mode=="moon"
                                    else "THERMION_TLS_NVS_POST_RESPONSE_REVOKE PASS")
@@ -245,6 +260,12 @@ def main():
         raise RuntimeError("actual selected local panel journeys absent")
     if "THERMION_SDK_SELECTED_APPLICATION 23/23" not in proc.stdout.splitlines():
         raise RuntimeError("selected application journeys absent")
+    if "THERMION_SDK_SELECTED_CONNECTIVITY 25/25" not in proc.stdout.splitlines():
+        raise RuntimeError("selected connectivity journeys absent")
+    connectivity = "THERMION_SELECTED_CONNECTIVITY wifi=unconfigured transport=unavailable api=unavailable trust=not_admitted printer=unconfigured advisory=unavailable"
+    lines = [line for line in proc.stdout.splitlines() if line.startswith("THERMION_SELECTED_CONNECTIVITY ")]
+    if not lines or any(line != connectivity for line in lines):
+        raise RuntimeError("contradictory selected connectivity publication")
     profile = "THERMION_SELECTED_APPLICATION profile=non_actuating_unconfigured manifest_schema=1 status_schema=1"
     if proc.stdout.splitlines().count(profile) != 1:
         raise RuntimeError("selected boot application identity absent or duplicated")
@@ -421,6 +442,9 @@ subjectAltName=DNS:thermion.test
         issue(directory,"expired",now-dt.timedelta(days=2),now-dt.timedelta(days=1))
         for mode in ("valid","ca","name","expired","query","abrupt","trailing","moon","revoked"):
             execute(binary,directory,mode)
+        for _ in range(2):
+            execute(binary,directory,"moon",publish=False)
+    print("THERMION_SDK_MOON_REPEATS 3/3 PASS")
     print("THERMION_SDK_TLS_RUNTIME 9/9")
 if __name__=="__main__":
     main()

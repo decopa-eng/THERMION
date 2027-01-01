@@ -1,4 +1,4 @@
-# Selected application feature manifest — RM-03
+# Selected application feature manifest — RM-03 / RM-04
 
 Profile: `non_actuating_unconfigured`; manifest schema 1; selected read-only status schema 1.
 The compiled source of truth is [selected_application.hpp](../firmware/candidate_signed_exchange/main/selected_application.hpp).
@@ -28,11 +28,32 @@ Only observed mock denial permits preview metadata, and stale or never-observed 
 does not imply a measurement or a working preview. Invalid status/page refuses projection.
 The application model cannot be supplied with a mock persistence port; fixture preference
 tests remain separate from actual selected composition. The boot/steady selected status JSON
-and the actual web asset are unchanged, and browser qualification remains synthetic loopback.
+is unchanged; RM-04 expands the actual web asset with truthful connectivity and printer details. Browser qualification remains synthetic loopback.
 
 Existing requirement trace: THM-NR-20-02/03, THM-NR-21-01/02/04,
 THM-NR-23-01/02/03, THM-NR-24-01/02/03 and THM-NR-25-03
 ([neutral specification](neutral/BEHAVIORAL-SPECIFICATION.md)).
 The change is scoped to INT-344-B / WF-12 / WF-15; no original task denominator or
 physical/independent/product/release disposition changes. Selected C3 compile/link/fit is
-not actual device execution. RM-04 remains separately scoped.
+not actual device execution. RM-04 extends only the read-only presentation as specified below.
+
+
+## RM-04 — Connectivity and optional advisory presentation
+
+The selected application reports Wi-Fi unconfigured, transport/API unavailable,
+external trust not admitted, printer unconfigured and advisory unavailable.
+Console publication derives the readiness from the same valid selected status;
+the actual embedded asset uses its existing schema-1 status and clears the
+network/printer details on absent or invalid responses. No new routes or
+requests, connection claims, credentials or external listeners are admitted.
+
+The existing isolated synthetic Moonraker fixture is the only advisory provider
+in this slice. Its read-only presentation requires explicit configured fixture
+model/firmware IDs, matching network/source/session and HTTP lane, validated
+activity and progress (integer permille, 0–1000), and local monotonic receipt
+age in microseconds (not printer measurement time). Unknown, missing, stale,
+invalid and unsupported fields cannot masquerade as measurements; chamber is
+unsupported, and loss clears identity and values. The synthetic fixture IDs
+are not real printer identity, compatibility, live trust or selected provider
+evidence. The view cannot supply control authority. Other protocols remain
+optional and unselected. See NR-12-01/02/03, NR-16-01, NR-17-01 and NR-21-02.
