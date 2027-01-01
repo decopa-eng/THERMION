@@ -1,6 +1,6 @@
 # Rev717 / PF-02 — scoped passive preference persistence
 
-Input main `2d9e91153fb267700687a84f8c39aa5d5bd4f920`; [candidate](review/CANDIDATE-PRODUCT-PREFERENCES-REV717.json). **PENDING_EXACT_CI**. No product acceptance.
+Input main `2d9e91153fb267700687a84f8c39aa5d5bd4f920`; [candidate](review/CANDIDATE-PRODUCT-PREFERENCES-REV717.json). **VERIFIED_SCOPED** ([exact verified receipt](review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json)). No product acceptance. Real Chromium preference cases: 20/20; native PF-01 regression 5515/5515 each; SDK TLS 9/9; exact C3 link-only 695120 B. Actual local console deliveries 11/20.
 
 - SDK Linux only isolated flash-emulated `thm_local/records` namespace, pre-seeded canonical THP1 schema 1 and THF1 records. Existing `NvsLocalStorage`, `MockConfig`, `SelectedLocalPanel`: exact generation CAS and complete-record readback. Fresh owner and NVS deinit/init for every operation; this is owner/partition restart, not physical power-cut or process restart.
 - A closed loopback browser harness only relays bounded, canonical preference JSON to the serialized SDK fixture. It cannot address a real device. Explicit fixture URL shows an enabled mock display detail level (0–3); the default embedded page is read-only, target has no route, credential or active storage. No localStorage, retry, safety state, reset, heater/fan/mode, provisioned identity, external endpoint or update authority.

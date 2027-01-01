@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Complete exact Rev717 PF-02 source CI and verified record, then pause; PF-03 only on later explicit resume. No device, field, secrets, actual operating intent, independent or product acceptance, USB Flasher or release.",
+    "priority": "PAUSED_BY_OWNER after verified Rev717 / PF-02. Next single revision on explicit owner resume: Rev718 / PF-03, versioned application API, read-only HTTP and scoped secure isolated loopback service; actual owner-generated state, schema/boot/config identity and bounded invalid/stale/oversized rejection. No target listener/real endpoint, device operation, credentials/peers, physical/field, independent/product acceptance, release or USB Flasher.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Complete exact Rev717 PF-02 source CI and verified record, then pause; PF-03 only on later explicit resume. No device, field, secrets, actual operating intent, independent or product acceptance, USB Flasher or release.",
+    "next": "PAUSED_BY_OWNER after verified Rev717 / PF-02. Next single revision on explicit owner resume: Rev718 / PF-03, versioned application API, read-only HTTP and scoped secure isolated loopback service; actual owner-generated state, schema/boot/config identity and bounded invalid/stale/oversized rejection. No target listener/real endpoint, device operation, credentials/peers, physical/field, independent/product acceptance, release or USB Flasher.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
       "candidate_revision": 717,
       "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717.json",
-      "latest_verified_revision": 716,
-      "latest_verified_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
+      "latest_verified_revision": 717,
+      "latest_verified_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Complete exact Rev717 PF-02 source CI and verified record, then pause; PF-03 only on later explicit resume. No device, field, secrets, actual operating intent, independent or product acceptance, USB Flasher or release.",
+      "next_executable_action": "PAUSED_BY_OWNER after verified Rev717 / PF-02. Next single revision on explicit owner resume: Rev718 / PF-03, versioned application API, read-only HTTP and scoped secure isolated loopback service; actual owner-generated state, schema/boot/config identity and bounded invalid/stale/oversized rejection. No target listener/real endpoint, device operation, credentials/peers, physical/field, independent/product acceptance, release or USB Flasher.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 5,
         "native_checks_per_profile": 5515,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 716,
-        "sdk_linux_evidence_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
+        "sdk_linux_evidence_revision": 717,
+        "sdk_linux_evidence_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85496,20 +85496,20 @@
       "candidate_input_commit": "2d9e91153fb267700687a84f8c39aa5d5bd4f920",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 716,
-        "receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
+        "revision": 717,
+        "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 716,
-          "commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
-          "receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
+          "revision": 717,
+          "commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+          "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
           "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
           "image_bytes": 695120,
-          "image_sha256": "8005f876e20c4d92233944338553fc8be3c87ffeee7b54a0d16b23256cb27165",
-          "elf_bytes": 14078116,
-          "elf_sha256": "9dc324bde595112feec71f2fcc473f891137fb12a05184c055f2ee8e0c171be5",
+          "image_sha256": "6e2da044a4730756d4cc61615f9e3c1cd1392e9d86580b694b687012fb6553d7",
+          "elf_bytes": 14078564,
+          "elf_sha256": "70d6a51fca1f4a7403318b4b8a618c215da69188871fc2b9aeb4ca2a7327848a",
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85580,9 +85580,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 227103,
+            "bytes": 227102,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "9ac78d2ceeddbb627d5868036f5750969b8a625bc5bfe8e1b54e65c8845a2d06"
+            "sha256": "a91058d335c31eabfb0bbc429a5a5c78a68e296038f94c88474ef29b91540022"
           },
           "image_identity": {
             "app_segment_layout": {
@@ -85595,48 +85595,48 @@
               "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
               "segments": [
                 {
-                  "bytes": 138604,
+                  "bytes": 139052,
                   "header_offset": 24,
                   "index": 0,
                   "load_address": 1007157280,
                   "payload_offset": 32,
-                  "payload_sha256": "51df270e51b8e0ea4743f9ee0e312378cf11dd7ad3f56021f6c737e49182e7c1",
+                  "payload_sha256": "60df557e69b309bceb447a23297c3b61a9cc872c230fd116f2bfd9dbea91bb2e",
                   "region": "DROM"
                 },
                 {
                   "bytes": 7900,
-                  "header_offset": 138636,
+                  "header_offset": 139084,
                   "index": 1,
                   "load_address": 1070107648,
-                  "payload_offset": 138644,
-                  "payload_sha256": "a9fe865d849765844369b06b356a15175f6472f65ebacf7d922f905991738161",
+                  "payload_offset": 139092,
+                  "payload_sha256": "c49bc1f06264c0280f23e3625e3ab844afef2c2d6f7f2ed6f3be09874be05756",
                   "region": "DRAM"
                 },
                 {
                   "bytes": 35364,
-                  "header_offset": 146544,
+                  "header_offset": 146992,
                   "index": 2,
                   "load_address": 1077411840,
-                  "payload_offset": 146552,
-                  "payload_sha256": "d520907688fbb7cc385e1f93ddd340b2924c9068244bfef0dec2e183448c6a63",
+                  "payload_offset": 147000,
+                  "payload_sha256": "2828594836664e245cede66b140f073d7ff8203c42ca18bd7dc2c0adb7292114",
                   "region": "IRAM"
                 },
                 {
                   "bytes": 36,
-                  "header_offset": 181916,
+                  "header_offset": 182364,
                   "index": 3,
                   "load_address": 1342177280,
-                  "payload_offset": 181924,
+                  "payload_offset": 182372,
                   "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                   "region": "RTC"
                 },
                 {
-                  "bytes": 14664,
-                  "header_offset": 181960,
+                  "bytes": 14216,
+                  "header_offset": 182408,
                   "index": 4,
                   "load_address": 0,
-                  "payload_offset": 181968,
-                  "payload_sha256": "a2a4bdbbfe7ee046e0049053cf2ea87d31616c5b285993753fd361933a7f469b",
+                  "payload_offset": 182416,
+                  "payload_sha256": "3f677f54a455fc7629907ff5eb53f8067a6e8279be005a41edd2124994a238a1",
                   "region": "PADDING"
                 },
                 {
@@ -85645,7 +85645,7 @@
                   "index": 5,
                   "load_address": 1107296288,
                   "payload_offset": 196640,
-                  "payload_sha256": "3503c41678826cf0ccfe11b3b2701cbf0205cd4ad074f29d3da3b4e398800550",
+                  "payload_sha256": "797490ebbab88b782d6e8865d0fbfc6832c3241571ad63b991f57ea0f5c548b6",
                   "region": "IROM"
                 }
               ],
@@ -85653,15 +85653,15 @@
               "write_authorized": false
             },
             "authenticated": false,
-            "checksum": 160,
+            "checksum": 51,
             "checksum_matches": true,
             "chip_id": 5,
             "device_compatibility_verified": false,
             "elf_identity_matches": true,
-            "embedded_elf_sha256": "9dc324bde595112feec71f2fcc473f891137fb12a05184c055f2ee8e0c171be5",
+            "embedded_elf_sha256": "70d6a51fca1f4a7403318b4b8a618c215da69188871fc2b9aeb4ca2a7327848a",
             "entrypoint": 1077413424,
             "esptool_version": "5.6.0",
-            "image_sha256": "8005f876e20c4d92233944338553fc8be3c87ffeee7b54a0d16b23256cb27165",
+            "image_sha256": "6e2da044a4730756d4cc61615f9e3c1cd1392e9d86580b694b687012fb6553d7",
             "product_acceptance": false,
             "project_name": "thm_selected_runtime",
             "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
@@ -85669,7 +85669,7 @@
             "trailing_bytes": 0,
             "validated_prefix_bytes": 695088,
             "validation_digest_matches": true,
-            "validation_sha256": "6629715ec1fbdf4a42f8e52ebc5b07b60565946b8e2dc7284ba8cda8200d5330",
+            "validation_sha256": "a8ea5ef34b26237e6c7067284f61ef6ad9d3dc418c398ac4ab425d573d63e35d",
             "write_authorized": false
           },
           "app_segment_layout": {
@@ -85682,48 +85682,48 @@
             "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
             "segments": [
               {
-                "bytes": 138604,
+                "bytes": 139052,
                 "header_offset": 24,
                 "index": 0,
                 "load_address": 1007157280,
                 "payload_offset": 32,
-                "payload_sha256": "51df270e51b8e0ea4743f9ee0e312378cf11dd7ad3f56021f6c737e49182e7c1",
+                "payload_sha256": "60df557e69b309bceb447a23297c3b61a9cc872c230fd116f2bfd9dbea91bb2e",
                 "region": "DROM"
               },
               {
                 "bytes": 7900,
-                "header_offset": 138636,
+                "header_offset": 139084,
                 "index": 1,
                 "load_address": 1070107648,
-                "payload_offset": 138644,
-                "payload_sha256": "a9fe865d849765844369b06b356a15175f6472f65ebacf7d922f905991738161",
+                "payload_offset": 139092,
+                "payload_sha256": "c49bc1f06264c0280f23e3625e3ab844afef2c2d6f7f2ed6f3be09874be05756",
                 "region": "DRAM"
               },
               {
                 "bytes": 35364,
-                "header_offset": 146544,
+                "header_offset": 146992,
                 "index": 2,
                 "load_address": 1077411840,
-                "payload_offset": 146552,
-                "payload_sha256": "d520907688fbb7cc385e1f93ddd340b2924c9068244bfef0dec2e183448c6a63",
+                "payload_offset": 147000,
+                "payload_sha256": "2828594836664e245cede66b140f073d7ff8203c42ca18bd7dc2c0adb7292114",
                 "region": "IRAM"
               },
               {
                 "bytes": 36,
-                "header_offset": 181916,
+                "header_offset": 182364,
                 "index": 3,
                 "load_address": 1342177280,
-                "payload_offset": 181924,
+                "payload_offset": 182372,
                 "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "region": "RTC"
               },
               {
-                "bytes": 14664,
-                "header_offset": 181960,
+                "bytes": 14216,
+                "header_offset": 182408,
                 "index": 4,
                 "load_address": 0,
-                "payload_offset": 181968,
-                "payload_sha256": "a2a4bdbbfe7ee046e0049053cf2ea87d31616c5b285993753fd361933a7f469b",
+                "payload_offset": 182416,
+                "payload_sha256": "3f677f54a455fc7629907ff5eb53f8067a6e8279be005a41edd2124994a238a1",
                 "region": "PADDING"
               },
               {
@@ -85732,7 +85732,7 @@
                 "index": 5,
                 "load_address": 1107296288,
                 "payload_offset": 196640,
-                "payload_sha256": "3503c41678826cf0ccfe11b3b2701cbf0205cd4ad074f29d3da3b4e398800550",
+                "payload_sha256": "797490ebbab88b782d6e8865d0fbfc6832c3241571ad63b991f57ea0f5c548b6",
                 "region": "IROM"
               }
             ],
@@ -85740,10 +85740,10 @@
             "write_authorized": false
           },
           "elf_image_section_binding": {
-            "elf_bytes": 14078116,
+            "elf_bytes": 14078564,
             "elf_contents_in_archive": false,
-            "elf_sha256": "9dc324bde595112feec71f2fcc473f891137fb12a05184c055f2ee8e0c171be5",
-            "file_backed_bytes": 680334,
+            "elf_sha256": "70d6a51fca1f4a7403318b4b8a618c215da69188871fc2b9aeb4ca2a7327848a",
+            "file_backed_bytes": 680782,
             "file_backed_sections": 8,
             "nobits_metadata_sections": 7,
             "physical_memory_verified": false,
@@ -85765,17 +85765,17 @@
                 "app_chunks": [
                   {
                     "address": 1070107648,
-                    "app_file_offset": 138644,
+                    "app_file_offset": 139092,
                     "bytes": 7900,
                     "segment_index": 1,
-                    "sha256": "a9fe865d849765844369b06b356a15175f6472f65ebacf7d922f905991738161"
+                    "sha256": "c49bc1f06264c0280f23e3625e3ab844afef2c2d6f7f2ed6f3be09874be05756"
                   }
                 ],
-                "app_sha256": "a9fe865d849765844369b06b356a15175f6472f65ebacf7d922f905991738161",
+                "app_sha256": "c49bc1f06264c0280f23e3625e3ab844afef2c2d6f7f2ed6f3be09874be05756",
                 "bytes": 7900,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 703488,
-                "normalized_elf_sha256": "a9fe865d849765844369b06b356a15175f6472f65ebacf7d922f905991738161",
+                "normalized_elf_sha256": "c49bc1f06264c0280f23e3625e3ab844afef2c2d6f7f2ed6f3be09874be05756",
                 "type": "PROGBITS"
               },
               ".dram0.dummy": {
@@ -85806,10 +85806,10 @@
                     "app_file_offset": 32,
                     "bytes": 256,
                     "segment_index": 0,
-                    "sha256": "e63beea0e417798393da5eb939301145b2bb43e4e30da264f94b2b52027e1111"
+                    "sha256": "8c0e7824a4ec0901be1d538ab72405e2fa67027b7e05ebb5f5c9e33731dd6144"
                   }
                 ],
-                "app_sha256": "e63beea0e417798393da5eb939301145b2bb43e4e30da264f94b2b52027e1111",
+                "app_sha256": "8c0e7824a4ec0901be1d538ab72405e2fa67027b7e05ebb5f5c9e33731dd6144",
                 "bytes": 256,
                 "disposition": "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED",
                 "elf_file_offset": 528416,
@@ -85817,11 +85817,11 @@
                 "type": "PROGBITS"
               },
               ".flash.init_array": {
-                "address": 1007295608,
+                "address": 1007296056,
                 "app_chunks": [
                   {
-                    "address": 1007295608,
-                    "app_file_offset": 138360,
+                    "address": 1007296056,
+                    "app_file_offset": 138808,
                     "bytes": 260,
                     "segment_index": 0,
                     "sha256": "4d0f01aaa6ff43d70d292f7ef71aa55d70ac578177d2b30a68823e521c0752d7"
@@ -85830,7 +85830,7 @@
                 "app_sha256": "4d0f01aaa6ff43d70d292f7ef71aa55d70ac578177d2b30a68823e521c0752d7",
                 "bytes": 260,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 666744,
+                "elf_file_offset": 667192,
                 "normalized_elf_sha256": "4d0f01aaa6ff43d70d292f7ef71aa55d70ac578177d2b30a68823e521c0752d7",
                 "type": "INIT_ARRAY"
               },
@@ -85840,34 +85840,34 @@
                   {
                     "address": 1007157536,
                     "app_file_offset": 288,
-                    "bytes": 138072,
+                    "bytes": 138520,
                     "segment_index": 0,
-                    "sha256": "ec6b559fed853f17349cc955a58c6e7d5e187ccb6cc0f578ba4098b703d8220c"
+                    "sha256": "3ca4acbc52005d6b6e19eb18f380272e9f256db3c26805eb1bbc395974ff03fc"
                   }
                 ],
-                "app_sha256": "ec6b559fed853f17349cc955a58c6e7d5e187ccb6cc0f578ba4098b703d8220c",
-                "bytes": 138072,
+                "app_sha256": "3ca4acbc52005d6b6e19eb18f380272e9f256db3c26805eb1bbc395974ff03fc",
+                "bytes": 138520,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 528672,
-                "normalized_elf_sha256": "ec6b559fed853f17349cc955a58c6e7d5e187ccb6cc0f578ba4098b703d8220c",
+                "normalized_elf_sha256": "3ca4acbc52005d6b6e19eb18f380272e9f256db3c26805eb1bbc395974ff03fc",
                 "type": "PROGBITS"
               },
               ".flash.tbss": {
-                "address": 1007295884,
+                "address": 1007296332,
                 "app_chunks": [],
                 "app_sha256": null,
                 "bytes": 36,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 667020,
+                "elf_file_offset": 667468,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
               ".flash.tdata": {
-                "address": 1007295868,
+                "address": 1007296316,
                 "app_chunks": [
                   {
-                    "address": 1007295868,
-                    "app_file_offset": 138620,
+                    "address": 1007296316,
+                    "app_file_offset": 139068,
                     "bytes": 16,
                     "segment_index": 0,
                     "sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07"
@@ -85876,7 +85876,7 @@
                 "app_sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07",
                 "bytes": 16,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 667004,
+                "elf_file_offset": 667452,
                 "normalized_elf_sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07",
                 "type": "PROGBITS"
               },
@@ -85888,14 +85888,14 @@
                     "app_file_offset": 196640,
                     "bytes": 498432,
                     "segment_index": 5,
-                    "sha256": "3503c41678826cf0ccfe11b3b2701cbf0205cd4ad074f29d3da3b4e398800550"
+                    "sha256": "797490ebbab88b782d6e8865d0fbfc6832c3241571ad63b991f57ea0f5c548b6"
                   }
                 ],
-                "app_sha256": "3503c41678826cf0ccfe11b3b2701cbf0205cd4ad074f29d3da3b4e398800550",
+                "app_sha256": "797490ebbab88b782d6e8865d0fbfc6832c3241571ad63b991f57ea0f5c548b6",
                 "bytes": 498432,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 749600,
-                "normalized_elf_sha256": "3503c41678826cf0ccfe11b3b2701cbf0205cd4ad074f29d3da3b4e398800550",
+                "normalized_elf_sha256": "797490ebbab88b782d6e8865d0fbfc6832c3241571ad63b991f57ea0f5c548b6",
                 "type": "PROGBITS"
               },
               ".flash_rodata_dummy": {
@@ -85913,17 +85913,17 @@
                 "app_chunks": [
                   {
                     "address": 1077411840,
-                    "app_file_offset": 146552,
+                    "app_file_offset": 147000,
                     "bytes": 35362,
                     "segment_index": 2,
-                    "sha256": "890047ef1b2c7a8dc1d90732a7c4a82498523e7b2967595a27a64cc45b91b1f3"
+                    "sha256": "83aabf77319f6d8542b6a597137ce2cfe7044b6a7927be3ca722f369062b38bb"
                   }
                 ],
-                "app_sha256": "890047ef1b2c7a8dc1d90732a7c4a82498523e7b2967595a27a64cc45b91b1f3",
+                "app_sha256": "83aabf77319f6d8542b6a597137ce2cfe7044b6a7927be3ca722f369062b38bb",
                 "bytes": 35362,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 712704,
-                "normalized_elf_sha256": "890047ef1b2c7a8dc1d90732a7c4a82498523e7b2967595a27a64cc45b91b1f3",
+                "normalized_elf_sha256": "83aabf77319f6d8542b6a597137ce2cfe7044b6a7927be3ca722f369062b38bb",
                 "type": "PROGBITS"
               },
               ".iram0.text_end": {
@@ -85941,7 +85941,7 @@
                 "app_chunks": [
                   {
                     "address": 1342177280,
-                    "app_file_offset": 181924,
+                    "app_file_offset": 182372,
                     "bytes": 36,
                     "segment_index": 3,
                     "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
@@ -85972,7 +85972,7 @@
             ".debug_abbrev": 503494,
             ".debug_aranges": 57608,
             ".debug_frame": 199052,
-            ".debug_info": 5652381,
+            ".debug_info": 5652827,
             ".debug_line": 2417172,
             ".debug_line_str": 8210,
             ".debug_loc": 2035808,
@@ -85986,7 +85986,7 @@
             ".dram0.heap_start": 8,
             ".flash.appdesc": 256,
             ".flash.init_array": 260,
-            ".flash.rodata": 138072,
+            ".flash.rodata": 138520,
             ".flash.tbss": 36,
             ".flash.tdata": 16,
             ".flash.text": 498432,
@@ -86234,9 +86234,9 @@
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
             "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
-            "generated_header_sha256": "58e6a07e006b3be0abaf6e9e991839727b71120d94fbbe1c99f4afe63717a5e7",
-            "gzip_bytes": 7035,
-            "gzip_sha256": "fefc7e7e38ade3985bbd5648fce72e67b084fe20a6829e0233f87e9a80f7f8f6",
+            "generated_header_sha256": "6d5e87016f28aff206e5fb2819df3f302ebdefb5eeb9aa4e8ae4b9a8782dc61c",
+            "gzip_bytes": 7481,
+            "gzip_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
             "header_sha256": {
               "web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
               "web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd"
@@ -86244,17 +86244,17 @@
             "network_transport_admitted": false,
             "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
             "payload_witness": {
-              "gzip_bytes": 7035,
-              "gzip_sha256": "fefc7e7e38ade3985bbd5648fce72e67b084fe20a6829e0233f87e9a80f7f8f6",
+              "gzip_bytes": 7481,
+              "gzip_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
               "load_address": 1007218584,
-              "raw_bytes": 16340,
-              "raw_sha256": "358ad4b36e7149cb4292fcd15e940c4ba69809e944b20c327a90425d00fa4ab2",
+              "raw_bytes": 16353,
+              "raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
               "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
               "segment_index": 0,
               "segment_offset": 61304
             },
-            "raw_bytes": 16340,
-            "raw_sha256": "358ad4b36e7149cb4292fcd15e940c4ba69809e944b20c327a90425d00fa4ab2",
+            "raw_bytes": 16353,
+            "raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
             "runtime_executed": false,
             "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
           },
@@ -86266,9 +86266,9 @@
             "app_bytes": 695120,
             "app_flash_declarations_recomputed": true,
             "app_virtual_segment_layout_recomputed": true,
-            "archive_bytes": 4042879,
+            "archive_bytes": 4042878,
             "archive_created": true,
-            "archive_sha256": "ad39623cf7a020a3b9f3b83f2928bdeef7f991d60517ffbdaf0cc705e35bbae8",
+            "archive_sha256": "6574ee4315ec0edc9326987d9621e76ebbcb82f0680396c44ba15ffea7ed10b5",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -86279,32 +86279,32 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f0b3612f03d8f1e53ceb400670c7e3f799c12f74eb063e4162c97af0a2ad3da8",
-              "SHA256SUMS": "cc1128cb1f4d9ad8bba40d44b76e66002abab0f6f2c20282e8e5d50b22fabaab",
-              "selected-app.bin": "8005f876e20c4d92233944338553fc8be3c87ffeee7b54a0d16b23256cb27165",
-              "selected-build-inputs.spdx.json": "1cf8a19d5d2a76990cecf443e304036e126bf5c99e442819b2776e87871b721d",
-              "selected-dependency-inventory.json": "e155e8822ead792ee408cd9eb716f7538f88c9b3215b213147416b214ad83a32",
-              "selected-quarantine-manifest.json": "9ac78d2ceeddbb627d5868036f5750969b8a625bc5bfe8e1b54e65c8845a2d06"
+              "SHA256SUMS": "f7515fa1ae343bebe4a1f9a56e229564e891cb745ae89a11bef68ff6d8f90bbf",
+              "selected-app.bin": "6e2da044a4730756d4cc61615f9e3c1cd1392e9d86580b694b687012fb6553d7",
+              "selected-build-inputs.spdx.json": "c91835b773737e89fdabe02eaad0709a1c8b094d0cb6de3900d17e42bf792b0e",
+              "selected-dependency-inventory.json": "237024e18f62b28dd85f5f612a58380df7cab631a79cc8a9e88be519355bb14d",
+              "selected-quarantine-manifest.json": "a91058d335c31eabfb0bbc429a5a5c78a68e296038f94c88474ef29b91540022"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
+            "source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
             "spdx_export": {
-              "app_sha256": "8005f876e20c4d92233944338553fc8be3c87ffeee7b54a0d16b23256cb27165",
+              "app_sha256": "6e2da044a4730756d4cc61615f9e3c1cd1392e9d86580b694b687012fb6553d7",
               "archive_input_count": 75,
               "artifact_uploaded": false,
               "bytes": 1361997,
               "complete_sbom": false,
-              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-6ffca7af0e31c1811f9418e207268b7601b3f2d9fb226507dc07543fb89cdcc8",
-              "elf_sha256": "9dc324bde595112feec71f2fcc473f891137fb12a05184c055f2ee8e0c171be5",
+              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-c2e6433b0fba53f03b22d8a66263747f17c331738a4b49452d1e1d27b657edd7",
+              "elf_sha256": "70d6a51fca1f4a7403318b4b8a618c215da69188871fc2b9aeb4ca2a7327848a",
               "files_analyzed": false,
-              "inventory_sha256": "e155e8822ead792ee408cd9eb716f7538f88c9b3215b213147416b214ad83a32",
+              "inventory_sha256": "237024e18f62b28dd85f5f612a58380df7cab631a79cc8a9e88be519355bb14d",
               "license_review_complete": false,
-              "link_map_sha256": "0996c22521fc32096fc690f6e16ad9b1165ed91a04d38017e8fdb46120887278",
+              "link_map_sha256": "b9886a9d67402c1a2667b10a0dbd6acb78fd4efe2fde783371545b880d2ad201",
               "linked_code_attribution_complete": false,
-              "load_preamble_observations_sha256": "da4a39926fa2bca8f1d5e5f8518102db54b9bb2490a7c04f73819e094f0f51f9",
+              "load_preamble_observations_sha256": "ea72e0ccae4a10d5e2225f74107c6a6e107385f2aa002e17316379a3441063c6",
               "package_count": 537,
               "path": "selected-build-inputs.spdx.json",
               "relationship_count": 998,
@@ -86312,8 +86312,8 @@
               "retained_archive_member_count": 461,
               "retained_direct_object_count": 0,
               "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-              "sha256": "1cf8a19d5d2a76990cecf443e304036e126bf5c99e442819b2776e87871b721d",
-              "source_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
+              "sha256": "c91835b773737e89fdabe02eaad0709a1c8b094d0cb6de3900d17e42bf792b0e",
+              "source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
               "source_license_observation_count": 408,
               "spdx_version": "SPDX-2.3",
               "unresolved_archive_retention_count": 25,
@@ -86328,7 +86328,7 @@
             "disabled": {
               "app": {
                 "bytes": 694176,
-                "sha256": "c31fe208964758729b4a05e8c0100f6f070d4972a06686207eb06617dd028185"
+                "sha256": "db60e6bc85084e1af47f12c9249f7a5b7e04d13743fa1af166bbf35b65673404"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86337,8 +86337,8 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 14064948,
-                "sha256": "ad9b436cde9b19a9a80fedeb670f997fbe959e4aaa105e0d7850e2b5e1671285"
+                "bytes": 14065392,
+                "sha256": "3b2123bc63678e3b492aef389c73c99aac532ca43f0ffd3dc64ce17337be963b"
               },
               "enabled": false,
               "entry_frames": {
@@ -86453,16 +86453,16 @@
               "sections": {
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
-                ".flash.rodata": 137544,
+                ".flash.rodata": 137992,
                 ".flash.text": 497492,
                 ".iram0.text": 35362
               },
-              "source_commit": "be43336d7333883275b715bb3ba5fb5d7406deec"
+              "source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
             },
             "enabled": {
               "app": {
                 "bytes": 695120,
-                "sha256": "8005f876e20c4d92233944338553fc8be3c87ffeee7b54a0d16b23256cb27165"
+                "sha256": "6e2da044a4730756d4cc61615f9e3c1cd1392e9d86580b694b687012fb6553d7"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86471,8 +86471,8 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 14078116,
-                "sha256": "9dc324bde595112feec71f2fcc473f891137fb12a05184c055f2ee8e0c171be5"
+                "bytes": 14078564,
+                "sha256": "70d6a51fca1f4a7403318b4b8a618c215da69188871fc2b9aeb4ca2a7327848a"
               },
               "enabled": true,
               "entry_frames": {
@@ -86608,11 +86608,11 @@
               "sections": {
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
-                ".flash.rodata": 138072,
+                ".flash.rodata": 138520,
                 ".flash.text": 498432,
                 ".iram0.text": 35362
               },
-              "source_commit": "be43336d7333883275b715bb3ba5fb5d7406deec"
+              "source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
             },
             "enabled_minus_disabled_app_bytes": 944,
             "enabled_minus_disabled_section_bytes": {
@@ -86627,11 +86627,11 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "be43336d7333883275b715bb3ba5fb5d7406deec"
+            "source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
           },
           "latest_static_comparison": {
-            "baseline_revision": 715,
-            "baseline_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662",
+            "baseline_revision": 716,
+            "baseline_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
             "before_image_bytes": 695120,
             "after_image_bytes": 695120,
             "delta_image_bytes": 0,
@@ -86640,7 +86640,7 @@
               ".debug_abbrev": 0,
               ".debug_aranges": 0,
               ".debug_frame": 0,
-              ".debug_info": 1277,
+              ".debug_info": 446,
               ".debug_line": 0,
               ".debug_line_str": 0,
               ".debug_loc": 0,
@@ -86654,7 +86654,7 @@
               ".dram0.heap_start": 0,
               ".flash.appdesc": 0,
               ".flash.init_array": 0,
-              ".flash.rodata": 1280,
+              ".flash.rodata": 448,
               ".flash.tbss": 0,
               ".flash.tdata": 0,
               ".flash.text": 0,
@@ -86675,11 +86675,11 @@
             },
             "before_remaining_app_bytes": 353456,
             "after_remaining_app_bytes": 353456,
-            "before_asset_raw_bytes": 16315,
-            "after_asset_raw_bytes": 16340,
-            "before_asset_gzip_bytes": 5758,
-            "after_asset_gzip_bytes": 7035,
-            "scope": "Exact selected C3 build-only fit and packed asset comparison; not actual hardware RAM/Flash/CPU observation.",
+            "before_asset_raw_bytes": 16340,
+            "after_asset_raw_bytes": 16353,
+            "before_asset_gzip_bytes": 7035,
+            "after_asset_gzip_bytes": 7481,
+            "scope": "Static exact C3 compile/link/fit only; SDK Linux emulated NVS only.",
             "runtime_measured": false,
             "product_acceptance": false
           },
@@ -86691,14 +86691,6 @@
               "THERMION_SDK_SELECTED_STATUS_JSON stale {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"stale\",\"preview\":\"unavailable\"}"
             ],
             "markers": [
-              "THERMION_SDK_SELECTED_STATUS_JSON observed {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"mock_denial_observed\",\"preview\":\"static_only\"}",
-              "THERMION_SDK_SELECTED_STATUS_JSON unavailable {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"unavailable\",\"preview\":\"unavailable\"}",
-              "THERMION_SDK_SELECTED_STATUS_JSON stale {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"stale\",\"preview\":\"unavailable\"}",
-              "THERMION_SDK_SELECTED_STATUS_DELIVERY_WITNESS borrowed=1 exact_once=1 reentry_refused=1 stop_preserved=1 failed_sink_retired=1",
-              "THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1",
-              "THERMION_SDK_SELECTED_STATUS_RETAINED_ENTRY PASS",
-              "THERMION_SDK_SELECTED_STATUS_REQUEST_ENVELOPE PASS",
-              "THERMION_SDK_SELECTED_STATUS_OWNER_GATE PASS",
               "THERMION_SDK_SELECTED_STATUS_PROJECTION PASS",
               "THERMION_SDK_SELECTED_STATUS_PROJECTION 3/3"
             ]
@@ -86739,14 +86731,14 @@
               "THERMION_BROWSER_STATUS_CASE restored_page_refetch stale PASS",
               "THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS"
             ],
-            "exact_sdk_job": 164694580972,
-            "exact_source_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
-            "scope": "ACTUAL_CHROMIUM_LOOPBACK_PACKED_ASSET_FRESH_SDK_OWNER",
+            "exact_sdk_job": 164708055396,
+            "exact_source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+            "scope": "ACTUAL_CHROMIUM_LOOPBACK_EXACT_SELECTED_ASSET_READ_ONLY",
             "browser_evidence": {
               "scope": "ACTUAL_CHROMIUM_LOOPBACK_EXACT_SELECTED_ASSET_READ_ONLY",
               "asset_path": "firmware/web_ui/assets/index.html",
-              "asset_bytes": 16340,
-              "asset_sha256": "358ad4b36e7149cb4292fcd15e940c4ba69809e944b20c327a90425d00fa4ab2",
+              "asset_bytes": 16353,
+              "asset_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
               "asset_exact": true,
               "navigation_cases": 2,
               "lifecycle_cases": 4,
@@ -86767,7 +86759,7 @@
               "runtime_device_executed": false
             },
             "product_ui": {
-              "owner_reads": 28,
+              "owner_reads": 29,
               "owner_states": [
                 "observed",
                 "unavailable",
@@ -86885,11 +86877,15 @@
                 {
                   "state": "stale",
                   "sha256": "8efdb88bd9119510d1c166f32113a9296418c4edee26490bfde12a8e455087f2"
+                },
+                {
+                  "state": "observed",
+                  "sha256": "7bf7877afdd9bd29410fabd1e467430754437b2a8d686695c2cc65541ab67a7c"
                 }
               ],
-              "packed_sha256": "fefc7e7e38ade3985bbd5648fce72e67b084fe20a6829e0233f87e9a80f7f8f6",
-              "packed_bytes": 7035,
-              "raw_sha256": "358ad4b36e7149cb4292fcd15e940c4ba69809e944b20c327a90425d00fa4ab2",
+              "packed_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
+              "packed_bytes": 7481,
+              "raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
               "brand_source_sha256": "76ffc6afae9880bd468cf0b9dd6aaf558922706f1e5f5e3055ca7286049934b9",
               "brand_derivative_sha256": "2ceb5d45c0384f8a5cc99897024e62a5e5df7ffda5813e4c1ae0deae6f769601",
               "logo_decoded": true,
@@ -86922,23 +86918,23 @@
             },
             "scope": "ACTUAL_SDK_LINUX_SHARED_SELECTED_STEADY_HANDOFF_ONLY",
             "runtime_device_executed": false,
-            "tested_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
-            "job_id": 164694580972
+            "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+            "job_id": 164708055396
           },
           "spdx_export": {
-            "app_sha256": "8005f876e20c4d92233944338553fc8be3c87ffeee7b54a0d16b23256cb27165",
+            "app_sha256": "6e2da044a4730756d4cc61615f9e3c1cd1392e9d86580b694b687012fb6553d7",
             "archive_input_count": 75,
             "artifact_uploaded": false,
             "bytes": 1361997,
             "complete_sbom": false,
-            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-6ffca7af0e31c1811f9418e207268b7601b3f2d9fb226507dc07543fb89cdcc8",
-            "elf_sha256": "9dc324bde595112feec71f2fcc473f891137fb12a05184c055f2ee8e0c171be5",
+            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-c2e6433b0fba53f03b22d8a66263747f17c331738a4b49452d1e1d27b657edd7",
+            "elf_sha256": "70d6a51fca1f4a7403318b4b8a618c215da69188871fc2b9aeb4ca2a7327848a",
             "files_analyzed": false,
-            "inventory_sha256": "e155e8822ead792ee408cd9eb716f7538f88c9b3215b213147416b214ad83a32",
+            "inventory_sha256": "237024e18f62b28dd85f5f612a58380df7cab631a79cc8a9e88be519355bb14d",
             "license_review_complete": false,
-            "link_map_sha256": "0996c22521fc32096fc690f6e16ad9b1165ed91a04d38017e8fdb46120887278",
+            "link_map_sha256": "b9886a9d67402c1a2667b10a0dbd6acb78fd4efe2fde783371545b880d2ad201",
             "linked_code_attribution_complete": false,
-            "load_preamble_observations_sha256": "da4a39926fa2bca8f1d5e5f8518102db54b9bb2490a7c04f73819e094f0f51f9",
+            "load_preamble_observations_sha256": "ea72e0ccae4a10d5e2225f74107c6a6e107385f2aa002e17316379a3441063c6",
             "package_count": 537,
             "path": "selected-build-inputs.spdx.json",
             "relationship_count": 998,
@@ -86946,8 +86942,8 @@
             "retained_archive_member_count": 461,
             "retained_direct_object_count": 0,
             "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-            "sha256": "1cf8a19d5d2a76990cecf443e304036e126bf5c99e442819b2776e87871b721d",
-            "source_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
+            "sha256": "c91835b773737e89fdabe02eaad0709a1c8b094d0cb6de3900d17e42bf792b0e",
+            "source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
             "source_license_observation_count": 408,
             "spdx_version": "SPDX-2.3",
             "unresolved_archive_retention_count": 25,
@@ -86972,7 +86968,7 @@
             "job_id": 164694580972
           },
           "selected_application": {
-            "revision": 716,
+            "revision": 717,
             "scope": "selected non-actuating application, manifest and readiness; selected C3 link/fit only",
             "manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
             "rows": 13,
@@ -87005,10 +87001,13 @@
             "selected_listener_registered": false,
             "selected_advisory_provider_configured": false,
             "runtime_device_executed": false,
-            "physical_operation_authorized": false
+            "physical_operation_authorized": false,
+            "status": "VERIFIED_SCOPED",
+            "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
+            "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
           },
           "selected_connectivity": {
-            "revision": 716,
+            "revision": 717,
             "scope": "read-only selected unconfigured connectivity and hardened separate synthetic Moonraker fixture presentation",
             "native_per_profile": "31/31",
             "sdk": "31/31",
@@ -87038,31 +87037,88 @@
               "THERMION_SELECTED_CONNECTIVITY wifi=unconfigured transport=unavailable api=unavailable trust=not_admitted printer=unconfigured advisory=unavailable"
             ],
             "synthetic_printer_presentation": [
-              "THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=34 progress_age_us=34 chamber=unsupported"
+              "THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=29 progress_age_us=29 chamber=unsupported",
+              "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=33 progress_age_us=33 chamber=unsupported",
+              "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=35 progress_age_us=35 chamber=unsupported"
             ],
             "synthetic_loss": [
-              "THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS"
+              "THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS",
+              "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS",
+              "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS"
             ],
             "moon_independent_trials": "3/3",
             "repeat_markers": [
+              "THERMION_MOON_REPEAT I (568540) port: Starting scheduler.",
+              "THERMION_MOON_REPEAT E (568540) esp-tls: Bind [sock=3] to interface zz99 fail",
+              "THERMION_MOON_REPEAT THERMION_TLS_INTERFACE_BIND_REFUSAL PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NVS_PROFILE_REOPEN PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_ROOT_NAME_PREFLIGHT PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_WAITING_GATE_LOSS PASS",
               "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=33 progress_age_us=33 chamber=unsupported",
+              "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_WAKE_HINT PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_APPROVED_SESSION_RESTART PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_PERIODIC_STATUS PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_REPEATED_STATUS PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_SCHEDULED_LOOP PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_CLEANUP_DEADLINE PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_OWNER_TURN PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_COMPLETED_GATE_LOSS PASS",
               "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS",
-              "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=34 progress_age_us=34 chamber=unsupported",
-              "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS"
+              "THERMION_MOON_REPEAT THERMION_TLS_OWNER_PRESENTATION PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_RECOVERY_ROOT_RETIRED PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_PERIODIC_COMPLETION_REFUSAL 2/2 PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NVS_DISABLED_REOPEN PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NVS_ROOT_ADVISORY PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_INTERFACE_BOUND PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_PRIVATE_IPV4 PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_ADVISORY moonraker PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_PRINTER_OWNER moonraker PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_APPLICATION_ROOT moonraker PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_RUNTIME_CASE moon flags=0 PASS",
+              "THERMION_MOON_REPEAT I (569758) port: Starting scheduler.",
+              "THERMION_MOON_REPEAT E (569758) esp-tls: Bind [sock=3] to interface zz99 fail",
+              "THERMION_MOON_REPEAT THERMION_TLS_INTERFACE_BIND_REFUSAL PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NVS_PROFILE_REOPEN PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_ROOT_NAME_PREFLIGHT PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_WAITING_GATE_LOSS PASS",
+              "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=35 progress_age_us=35 chamber=unsupported",
+              "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_WAKE_HINT PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_APPROVED_SESSION_RESTART PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_PERIODIC_STATUS PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_REPEATED_STATUS PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_SCHEDULED_LOOP PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_CLEANUP_DEADLINE PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_OWNER_TURN PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_COMPLETED_GATE_LOSS PASS",
+              "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_OWNER_PRESENTATION PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_RECOVERY_ROOT_RETIRED PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_PERIODIC_COMPLETION_REFUSAL 2/2 PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NVS_DISABLED_REOPEN PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_NVS_ROOT_ADVISORY PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_INTERFACE_BOUND PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_PRIVATE_IPV4 PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_ADVISORY moonraker PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_PRINTER_OWNER moonraker PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_APPLICATION_ROOT moonraker PASS",
+              "THERMION_MOON_REPEAT THERMION_TLS_RUNTIME_CASE moon flags=0 PASS"
             ],
             "selected_real_provider_configured": false,
             "real_external_peer_admitted": false,
             "actual_device_execution": false,
             "hardware_observation": false,
             "control_authority": false,
-            "asset_raw_bytes": 16340,
-            "asset_gzip_bytes": 7035
+            "asset_raw_bytes": 16353,
+            "asset_gzip_bytes": 7481,
+            "status": "VERIFIED_SCOPED",
+            "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
+            "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
           },
           "selected_hardening": {
-            "revision": 716,
-            "scope": "Existing passive status/cache/loss/lease hardening rerun on exact Rev716 UI source; no actual measurements or controls",
-            "tested_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
-            "target_tree": "75dcccf33a8f1bc0b32948689729c0ecb98e2acc",
+            "revision": 717,
+            "scope": "Legacy passive status/cache/loss/lease regression on exact Rev717 source, plus separate passive preference fixture; no device endpoint.",
+            "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+            "target_tree": "dddd657de5b5b16eb45b70cc4a79e990d82b47e7",
             "browser_cases": "32/32",
             "lifecycle_cases": [
               "THERMION_BROWSER_STATUS_CASE display_lease_expiry expired PASS",
@@ -87075,8 +87131,8 @@
             "status_schema_changed": false,
             "connectivity_checks_per_profile": "31/31",
             "sdk_connectivity": "31/31",
-            "asset_raw_bytes": 16340,
-            "asset_gzip_bytes": 7035,
+            "asset_raw_bytes": 16353,
+            "asset_gzip_bytes": 7481,
             "asset_raw_bound": 16384,
             "asset_gzip_bound": 8192,
             "slot_remaining_bytes": 353456,
@@ -87085,31 +87141,33 @@
             "physical_operation_authorized": false,
             "independent_acceptance": false,
             "product_acceptance": false,
-            "release_authorized": false
+            "release_authorized": false,
+            "status": "VERIFIED_SCOPED",
+            "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json"
           },
           "product_ui": {
-            "revision": 716,
-            "scope": "ACTUAL_PACKED_UI_AND_FRESH_SDK_LINUX_OWNER_FIXTURE_READ_ONLY",
+            "revision": 717,
+            "scope": "EXACT_REV717_PACKED_UI_REGRESSION_AND_SEPARATE_PREFERENCE_FIXTURE",
             "status": "VERIFIED_SCOPED",
-            "source_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
-            "source_tree": "75dcccf33a8f1bc0b32948689729c0ecb98e2acc",
-            "receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
+            "source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+            "source_tree": "dddd657de5b5b16eb45b70cc4a79e990d82b47e7",
+            "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
             "plan_packet": "PF-01",
             "pf00_proposed_scope": "spec/PRODUCT-FIRMWARE-REV716.md",
             "asset": {
-              "gzip_bytes": 7035,
-              "gzip_sha256": "fefc7e7e38ade3985bbd5648fce72e67b084fe20a6829e0233f87e9a80f7f8f6",
+              "gzip_bytes": 7481,
+              "gzip_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
               "identity_fallback_stored": false,
               "level": 9,
-              "raw_bytes": 16340,
-              "raw_sha256": "358ad4b36e7149cb4292fcd15e940c4ba69809e944b20c327a90425d00fa4ab2",
+              "raw_bytes": 16353,
+              "raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
               "zlib": "1.3"
             },
             "branding": "assets/branding/embedded-emblem-rev716.json",
-            "sdk_job_id": 164694580972,
+            "sdk_job_id": 164708055396,
             "browser_cases": "32/32",
             "owner_read_evidence": {
-              "owner_reads": 28,
+              "owner_reads": 29,
               "owner_states": [
                 "observed",
                 "unavailable",
@@ -87227,11 +87285,15 @@
                 {
                   "state": "stale",
                   "sha256": "8efdb88bd9119510d1c166f32113a9296418c4edee26490bfde12a8e455087f2"
+                },
+                {
+                  "state": "observed",
+                  "sha256": "7bf7877afdd9bd29410fabd1e467430754437b2a8d686695c2cc65541ab67a7c"
                 }
               ],
-              "packed_sha256": "fefc7e7e38ade3985bbd5648fce72e67b084fe20a6829e0233f87e9a80f7f8f6",
-              "packed_bytes": 7035,
-              "raw_sha256": "358ad4b36e7149cb4292fcd15e940c4ba69809e944b20c327a90425d00fa4ab2",
+              "packed_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
+              "packed_bytes": 7481,
+              "raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
               "brand_source_sha256": "76ffc6afae9880bd468cf0b9dd6aaf558922706f1e5f5e3055ca7286049934b9",
               "brand_derivative_sha256": "2ceb5d45c0384f8a5cc99897024e62a5e5df7ffda5813e4c1ae0deae6f769601",
               "logo_decoded": true,
@@ -87248,6 +87310,243 @@
             "product_acceptance": false,
             "independent_acceptance": false,
             "release_authorized": false
+          },
+          "product_preferences": {
+            "scope": "SDK_LINUX_EMULATED_NVS_ONLY",
+            "partition_table": {
+              "bytes": 3072,
+              "sha256": "d550076d2436800ca6ccbcaab3ed40081efcbba948930f57d059b42052e098cf",
+              "source": "exact SDK build partition table"
+            },
+            "cases": 20,
+            "passed": 20,
+            "owner_outcomes": [
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "loaded",
+                "accepted": false,
+                "durable": true,
+                "notified": true,
+                "generation": 1,
+                "detail": 1
+              },
+              {
+                "command": "save 1 2",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "committed",
+                "accepted": true,
+                "durable": true,
+                "notified": true,
+                "generation": 2,
+                "detail": 2
+              },
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "loaded",
+                "accepted": false,
+                "durable": true,
+                "notified": true,
+                "generation": 2,
+                "detail": 2
+              },
+              {
+                "command": "save 2 2",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "unchanged",
+                "accepted": true,
+                "durable": true,
+                "notified": true,
+                "generation": 2,
+                "detail": 2
+              },
+              {
+                "command": "save 2 3",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "committed",
+                "accepted": true,
+                "durable": true,
+                "notified": true,
+                "generation": 3,
+                "detail": 3
+              },
+              {
+                "command": "save 2 1",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "stale_generation",
+                "accepted": false,
+                "durable": false,
+                "notified": false,
+                "generation": null,
+                "detail": null
+              },
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "loaded",
+                "accepted": false,
+                "durable": true,
+                "notified": true,
+                "generation": 3,
+                "detail": 3
+              },
+              {
+                "command": "before save 3 2",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "uncertain",
+                "accepted": true,
+                "durable": false,
+                "notified": false,
+                "generation": null,
+                "detail": null
+              },
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "loaded",
+                "accepted": false,
+                "durable": true,
+                "notified": true,
+                "generation": 3,
+                "detail": 3
+              },
+              {
+                "command": "after save 3 2",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "uncertain",
+                "accepted": true,
+                "durable": false,
+                "notified": false,
+                "generation": null,
+                "detail": null
+              },
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "loaded",
+                "accepted": false,
+                "durable": true,
+                "notified": true,
+                "generation": 4,
+                "detail": 2
+              },
+              {
+                "command": "lost save 4 1",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "committed",
+                "accepted": true,
+                "durable": true,
+                "notified": false,
+                "generation": 5,
+                "detail": 1
+              },
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "loaded",
+                "accepted": false,
+                "durable": true,
+                "notified": true,
+                "generation": 5,
+                "detail": 1
+              },
+              {
+                "command": "save 5 9",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "invalid_preferences",
+                "accepted": false,
+                "durable": false,
+                "notified": false,
+                "generation": null,
+                "detail": null
+              },
+              {
+                "command": "unavailable",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "unavailable",
+                "accepted": false,
+                "durable": false,
+                "notified": false,
+                "generation": null,
+                "detail": null
+              },
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "loaded",
+                "accepted": false,
+                "durable": true,
+                "notified": true,
+                "generation": 5,
+                "detail": 1
+              },
+              {
+                "command": "wrong_domain",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "unavailable",
+                "accepted": false,
+                "durable": false,
+                "notified": false,
+                "generation": null,
+                "detail": null
+              },
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "loaded",
+                "accepted": false,
+                "durable": true,
+                "notified": true,
+                "generation": 5,
+                "detail": 1
+              },
+              {
+                "command": "corrupt_schema",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "unavailable",
+                "accepted": false,
+                "durable": false,
+                "notified": false,
+                "generation": null,
+                "detail": null
+              },
+              {
+                "command": "read",
+                "schema": 1,
+                "scope": "sdk_nvs_fixture",
+                "state": "unavailable",
+                "accepted": false,
+                "durable": false,
+                "notified": false,
+                "generation": null,
+                "detail": null
+              }
+            ],
+            "owner_restart": "NVS_DEINIT_INIT_AND_FRESH_OWNER_PER_REQUEST",
+            "fault_history_unchanged": true,
+            "device_write": false,
+            "operational_intent": false,
+            "selected_listener_registered": false
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -87263,14 +87562,14 @@
         "image_identity": "VERIFIED_REV587_BUILD_ONLY",
         "quarantine_manifest": "VERIFIED_REV587_BUILD_ONLY",
         "notification_validation": "REV580_EMPTY_NOTIFICATION_ACTUAL_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "static_web_preview": "VERIFIED_REV716_EXACT_PACKED_BRANDED_UI_AND_FRESH_SDK_OWNER_FIXTURE",
+        "static_web_preview": "VERIFIED_REV717_EXACT_PACKED_UI_AND_ISOLATED_SDK_NVS_PREFERENCE_FIXTURE",
         "asset_build": "RELOCATED_RULE_ACTUAL_SDK_LINUX_AND_ESP32C3_GENERATION_VERIFIED",
         "construction_stack": "VERIFIED_REV570_GCC_PER_FUNCTION_FRAMES_ONLY",
         "owner_advance_stack": "VERIFIED_REV572_GCC_PER_FUNCTION_FRAMES_AND_SDK_LINUX_ADAPTER",
         "dispatch_provider_stack": "VERIFIED_REV573_GCC_PER_FUNCTION_FRAMES_AND_SDK_LINUX",
         "steady_state_handler": "VERIFIED_REV582_NATIVE_SDK_LINUX_AND_TARGET_LINK",
         "selected_application": {
-          "revision": 716,
+          "revision": 717,
           "scope": "selected non-actuating application, manifest and readiness; selected C3 link/fit only",
           "manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
           "rows": 13,
@@ -87305,8 +87604,8 @@
           "runtime_device_executed": false,
           "physical_operation_authorized": false,
           "status": "VERIFIED_SCOPED",
-          "receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
-          "tested_commit": "be43336d7333883275b715bb3ba5fb5d7406deec"
+          "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
+          "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
         }
       },
       "station_event_admission": "REV587_NATIVE_VERIFIED_TARGET_LINK_ONLY",
@@ -106232,7 +106531,7 @@
         ]
       },
       "selected_application": {
-        "revision": 716,
+        "revision": 717,
         "scope": "selected non-actuating application, manifest and readiness; selected C3 link/fit only",
         "manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
         "rows": 13,
@@ -106267,8 +106566,8 @@
         "runtime_device_executed": false,
         "physical_operation_authorized": false,
         "status": "VERIFIED_SCOPED",
-        "receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
-        "tested_commit": "be43336d7333883275b715bb3ba5fb5d7406deec"
+        "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
+        "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
       },
       "owner_pause_after_rev712": {
         "status": "PAUSED_BY_OWNER",
@@ -106292,7 +106591,7 @@
         ]
       },
       "selected_connectivity": {
-        "revision": 716,
+        "revision": 717,
         "scope": "read-only selected unconfigured connectivity and hardened separate synthetic Moonraker fixture presentation",
         "native_per_profile": "31/31",
         "sdk": "31/31",
@@ -106322,28 +106621,82 @@
           "THERMION_SELECTED_CONNECTIVITY wifi=unconfigured transport=unavailable api=unavailable trust=not_admitted printer=unconfigured advisory=unavailable"
         ],
         "synthetic_printer_presentation": [
-          "THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=34 progress_age_us=34 chamber=unsupported"
+          "THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=29 progress_age_us=29 chamber=unsupported",
+          "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=33 progress_age_us=33 chamber=unsupported",
+          "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=35 progress_age_us=35 chamber=unsupported"
         ],
         "synthetic_loss": [
-          "THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS"
+          "THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS",
+          "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS",
+          "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS"
         ],
         "moon_independent_trials": "3/3",
         "repeat_markers": [
+          "THERMION_MOON_REPEAT I (568540) port: Starting scheduler.",
+          "THERMION_MOON_REPEAT E (568540) esp-tls: Bind [sock=3] to interface zz99 fail",
+          "THERMION_MOON_REPEAT THERMION_TLS_INTERFACE_BIND_REFUSAL PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NVS_PROFILE_REOPEN PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_ROOT_NAME_PREFLIGHT PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_WAITING_GATE_LOSS PASS",
           "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=33 progress_age_us=33 chamber=unsupported",
+          "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_WAKE_HINT PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_APPROVED_SESSION_RESTART PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_PERIODIC_STATUS PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_REPEATED_STATUS PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_SCHEDULED_LOOP PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_CLEANUP_DEADLINE PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_OWNER_TURN PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_COMPLETED_GATE_LOSS PASS",
           "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS",
-          "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=34 progress_age_us=34 chamber=unsupported",
-          "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS"
+          "THERMION_MOON_REPEAT THERMION_TLS_OWNER_PRESENTATION PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_RECOVERY_ROOT_RETIRED PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_PERIODIC_COMPLETION_REFUSAL 2/2 PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NVS_DISABLED_REOPEN PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NVS_ROOT_ADVISORY PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_INTERFACE_BOUND PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_PRIVATE_IPV4 PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_ADVISORY moonraker PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_PRINTER_OWNER moonraker PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_APPLICATION_ROOT moonraker PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_RUNTIME_CASE moon flags=0 PASS",
+          "THERMION_MOON_REPEAT I (569758) port: Starting scheduler.",
+          "THERMION_MOON_REPEAT E (569758) esp-tls: Bind [sock=3] to interface zz99 fail",
+          "THERMION_MOON_REPEAT THERMION_TLS_INTERFACE_BIND_REFUSAL PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NVS_PROFILE_REOPEN PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_ROOT_NAME_PREFLIGHT PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_WAITING_GATE_LOSS PASS",
+          "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=500 activity_age_us=35 progress_age_us=35 chamber=unsupported",
+          "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_WAKE_HINT PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_APPROVED_SESSION_RESTART PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_PERIODIC_STATUS PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_REPEATED_STATUS PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_SCHEDULED_LOOP PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_CLEANUP_DEADLINE PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NETWORK_OWNER_TURN PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_COMPLETED_GATE_LOSS PASS",
+          "THERMION_MOON_REPEAT THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_OWNER_PRESENTATION PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_RECOVERY_ROOT_RETIRED PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_PERIODIC_COMPLETION_REFUSAL 2/2 PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NVS_DISABLED_REOPEN PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_NVS_ROOT_ADVISORY PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_INTERFACE_BOUND PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_PRIVATE_IPV4 PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_ADVISORY moonraker PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_PRINTER_OWNER moonraker PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_APPLICATION_ROOT moonraker PASS",
+          "THERMION_MOON_REPEAT THERMION_TLS_RUNTIME_CASE moon flags=0 PASS"
         ],
         "selected_real_provider_configured": false,
         "real_external_peer_admitted": false,
         "actual_device_execution": false,
         "hardware_observation": false,
         "control_authority": false,
-        "asset_raw_bytes": 16340,
-        "asset_gzip_bytes": 7035,
+        "asset_raw_bytes": 16353,
+        "asset_gzip_bytes": 7481,
         "status": "VERIFIED_SCOPED",
-        "receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
-        "tested_commit": "be43336d7333883275b715bb3ba5fb5d7406deec"
+        "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
+        "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
       },
       "owner_pause_after_rev713": {
         "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
@@ -106377,10 +106730,10 @@
         "next_single_revision": 715
       },
       "selected_hardening": {
-        "revision": 716,
-        "scope": "Existing passive status/cache/loss/lease hardening rerun on exact Rev716 UI source; no actual measurements or controls",
-        "tested_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
-        "target_tree": "75dcccf33a8f1bc0b32948689729c0ecb98e2acc",
+        "revision": 717,
+        "scope": "Legacy passive status/cache/loss/lease regression on exact Rev717 source, plus separate passive preference fixture; no device endpoint.",
+        "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+        "target_tree": "dddd657de5b5b16eb45b70cc4a79e990d82b47e7",
         "browser_cases": "32/32",
         "lifecycle_cases": [
           "THERMION_BROWSER_STATUS_CASE display_lease_expiry expired PASS",
@@ -106393,8 +106746,8 @@
         "status_schema_changed": false,
         "connectivity_checks_per_profile": "31/31",
         "sdk_connectivity": "31/31",
-        "asset_raw_bytes": 16340,
-        "asset_gzip_bytes": 7035,
+        "asset_raw_bytes": 16353,
+        "asset_gzip_bytes": 7481,
         "asset_raw_bound": 16384,
         "asset_gzip_bound": 8192,
         "slot_remaining_bytes": 353456,
@@ -106405,7 +106758,7 @@
         "product_acceptance": false,
         "release_authorized": false,
         "status": "VERIFIED_SCOPED",
-        "receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json"
+        "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json"
       },
       "owner_resume_rev715": {
         "status": "COMPLETED_EXPLICIT_OWNER_SINGLE_REVISION",
@@ -106443,10 +106796,10 @@
         "release_authorized": false,
         "product_acceptance": false,
         "physical_operation_authorized": false,
-        "historical_baseline_note": "Rev715 frozen scoped artifact preserved; Rev716 UI source is newer and not product accepted or released."
+        "historical_baseline_note": "Rev715 frozen scoped artifact preserved; Rev717 source is newer and not product accepted or released."
       },
       "product_firmware_roadmap": {
-        "status": "PF02_PENDING_EXACT_CI",
+        "status": "PF02_VERIFIED_SCOPED_PAUSED_BY_OWNER",
         "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
         "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
         "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
@@ -106474,8 +106827,8 @@
         },
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
-        "first_on_explicit_resume": "Rev717 / PF-02",
-        "firmware_revision_started": true,
+        "first_on_explicit_resume": "Rev718 / PF-03",
+        "firmware_revision_started": false,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
         "write_authorized": false,
@@ -106486,11 +106839,12 @@
         "current_packet": "PF-02",
         "candidate_revision": 717,
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717.json",
-        "latest_verified_revision": 716,
-        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
+        "latest_verified_revision": 717,
+        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
         "completed_scoped_packets": [
           "PF-00 proposal",
-          "PF-01 fixture UI"
+          "PF-01 fixture UI",
+          "PF-02 isolated SDK NVS preference fixture"
         ],
         "final_product_packets_accepted": []
       },
@@ -106687,13 +107041,279 @@
         "release_authorized": false
       },
       "owner_resume_rev717": {
-        "status": "EXPLICIT_OWNER_SINGLE_REVISION_PENDING",
+        "status": "COMPLETED_EXPLICIT_OWNER_SINGLE_REVISION",
         "input_revision": 716,
         "verification_target": 717,
-        "scope": "PF-02 fixture only",
-        "stop_after_verified": true,
+        "completed": [
+          717
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 718
+      },
+      "product_preferences_rev717": {
+        "revision": 717,
+        "status": "VERIFIED_SCOPED",
+        "scope": "ACTUAL_SDK_LINUX_EMULATED_NVS_PREFERENCE_OWNER_AND_EMBEDDED_BROWSER_FIXTURE",
+        "source_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
+        "source_tree": "dddd657de5b5b16eb45b70cc4a79e990d82b47e7",
+        "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
+        "plan_packet": "PF-02",
+        "sdk_job_id": 164708055396,
+        "browser_cases": "20/20",
+        "notification_deliveries": "11/20",
+        "preference_evidence": {
+          "scope": "SDK_LINUX_EMULATED_NVS_ONLY",
+          "partition_table": {
+            "bytes": 3072,
+            "sha256": "d550076d2436800ca6ccbcaab3ed40081efcbba948930f57d059b42052e098cf",
+            "source": "exact SDK build partition table"
+          },
+          "cases": 20,
+          "passed": 20,
+          "owner_outcomes": [
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "loaded",
+              "accepted": false,
+              "durable": true,
+              "notified": true,
+              "generation": 1,
+              "detail": 1
+            },
+            {
+              "command": "save 1 2",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "committed",
+              "accepted": true,
+              "durable": true,
+              "notified": true,
+              "generation": 2,
+              "detail": 2
+            },
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "loaded",
+              "accepted": false,
+              "durable": true,
+              "notified": true,
+              "generation": 2,
+              "detail": 2
+            },
+            {
+              "command": "save 2 2",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "unchanged",
+              "accepted": true,
+              "durable": true,
+              "notified": true,
+              "generation": 2,
+              "detail": 2
+            },
+            {
+              "command": "save 2 3",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "committed",
+              "accepted": true,
+              "durable": true,
+              "notified": true,
+              "generation": 3,
+              "detail": 3
+            },
+            {
+              "command": "save 2 1",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "stale_generation",
+              "accepted": false,
+              "durable": false,
+              "notified": false,
+              "generation": null,
+              "detail": null
+            },
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "loaded",
+              "accepted": false,
+              "durable": true,
+              "notified": true,
+              "generation": 3,
+              "detail": 3
+            },
+            {
+              "command": "before save 3 2",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "uncertain",
+              "accepted": true,
+              "durable": false,
+              "notified": false,
+              "generation": null,
+              "detail": null
+            },
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "loaded",
+              "accepted": false,
+              "durable": true,
+              "notified": true,
+              "generation": 3,
+              "detail": 3
+            },
+            {
+              "command": "after save 3 2",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "uncertain",
+              "accepted": true,
+              "durable": false,
+              "notified": false,
+              "generation": null,
+              "detail": null
+            },
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "loaded",
+              "accepted": false,
+              "durable": true,
+              "notified": true,
+              "generation": 4,
+              "detail": 2
+            },
+            {
+              "command": "lost save 4 1",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "committed",
+              "accepted": true,
+              "durable": true,
+              "notified": false,
+              "generation": 5,
+              "detail": 1
+            },
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "loaded",
+              "accepted": false,
+              "durable": true,
+              "notified": true,
+              "generation": 5,
+              "detail": 1
+            },
+            {
+              "command": "save 5 9",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "invalid_preferences",
+              "accepted": false,
+              "durable": false,
+              "notified": false,
+              "generation": null,
+              "detail": null
+            },
+            {
+              "command": "unavailable",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "unavailable",
+              "accepted": false,
+              "durable": false,
+              "notified": false,
+              "generation": null,
+              "detail": null
+            },
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "loaded",
+              "accepted": false,
+              "durable": true,
+              "notified": true,
+              "generation": 5,
+              "detail": 1
+            },
+            {
+              "command": "wrong_domain",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "unavailable",
+              "accepted": false,
+              "durable": false,
+              "notified": false,
+              "generation": null,
+              "detail": null
+            },
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "loaded",
+              "accepted": false,
+              "durable": true,
+              "notified": true,
+              "generation": 5,
+              "detail": 1
+            },
+            {
+              "command": "corrupt_schema",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "unavailable",
+              "accepted": false,
+              "durable": false,
+              "notified": false,
+              "generation": null,
+              "detail": null
+            },
+            {
+              "command": "read",
+              "schema": 1,
+              "scope": "sdk_nvs_fixture",
+              "state": "unavailable",
+              "accepted": false,
+              "durable": false,
+              "notified": false,
+              "generation": null,
+              "detail": null
+            }
+          ],
+          "owner_restart": "NVS_DEINIT_INIT_AND_FRESH_OWNER_PER_REQUEST",
+          "fault_history_unchanged": true,
+          "device_write": false,
+          "operational_intent": false,
+          "selected_listener_registered": false
+        },
         "physical_operation_authorized": false,
-        "completed": []
+        "selected_listener_registered": false,
+        "provider_configured": false,
+        "product_acceptance": false,
+        "independent_acceptance": false,
+        "release_authorized": false
+      },
+      "owner_pause_after_rev717": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 716,
+        "verification_target": 717,
+        "completed": [
+          717
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 718
       }
     },
     "historical_integration_through_rev360": {
