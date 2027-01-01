@@ -344,11 +344,19 @@ try {
   await call("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9},session);
   await call("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9},session);
   assert(await evaluate('document.activeElement.id==="refresh" && getComputedStyle(document.activeElement).outlineStyle!=="none"'));
-  const previousOwners=ownerOutcomes.length;scenario=cases[0];
-  await call("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13},session);
-  await call("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13},session);
-  await until(()=>ownerOutcomes.length===previousOwners+1,"keyboard owner read");
+  const previousOwners=ownerOutcomes.length,previousRequests=count();scenario=cases[0];
+  // Use Chromium's native Space activation (button click on keyup). Record
+  // trusted browser events; no script click or synthetic success fallback.
+  await evaluate('window.fixtureKeys=[]; const b=document.getElementById("refresh"); for(const t of ["keydown","keyup","click"])b.addEventListener(t,e=>fixtureKeys.push({type:e.type,trusted:e.isTrusted,key:e.key||""}));true');
+  const space={key:" ",code:"Space",windowsVirtualKeyCode:32,nativeVirtualKeyCode:32};
+  await call("Input.dispatchKeyEvent",{type:"keyDown",...space,text:" ",unmodifiedText:" "},session);
+  await call("Input.dispatchKeyEvent",{type:"keyUp",...space},session);
+  const keys=await evaluate('window.fixtureKeys');
+  assert(keys.some(e=>e.type==="click"&&e.trusted),"native keyboard activation: "+JSON.stringify(keys));
+  await until(()=>{assert.deepEqual(fixtureErrors,[],"keyboard owner fixture refusal");return count()>previousRequests;},"keyboard status request");
+  await until(()=>{assert.deepEqual(fixtureErrors,[],"keyboard owner fixture refusal");return ownerOutcomes.length>previousOwners;},"keyboard owner read");
   checkVisual(await until(async()=>{const s=await snapshot();return s.state==="observed"?s:null;},"keyboard owner render"),"observed");
+  assert.equal(count(),previousRequests+1,"keyboard read count");assert.equal(ownerOutcomes.length,previousOwners+1,"keyboard owner count");
   console.log("THERMION_BROWSER_STATUS_CASE keyboard_owner_refresh observed PASS");
   for(const item of cases.slice(1)) {
     // Establish observed data before negative cases to prove that stale

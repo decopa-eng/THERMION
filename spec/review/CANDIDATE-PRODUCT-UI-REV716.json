@@ -70,6 +70,14 @@
       "conclusion": "failure",
       "observed": "SDK original runtime 9/9 passed; browser harness SDK asset invocation refused output (THERMION_TLS_FAIL product UI fixture output), gcov hardcoded /work path unwritable on host. No browser acceptance.",
       "correction": "Regular file stdout/stderr rather than nonblocking Node pipe, bounded hex chunk writes with exact counts, per-invocation writable GCOV_PREFIX and isolated cwd; actual keyboard Tab focus. Exact new source CI required."
+    },
+    {
+      "source_commit": "94659ce483422c56d49046b62d5fec838ec340af",
+      "sdk_run_id": 53183689146,
+      "sdk_job_id": 164692960083,
+      "conclusion": "failure",
+      "observed": "Regular-file SDK asset delivery and first fresh actual owner response passed real Chromium, desktop navigation passed. Keyboard owner-read check timed out after focus verification.",
+      "correction": "Exercise native Space button keydown/keyup with text and native virtual key identity; observe trusted click and explicitly verify one browser request and owner result. Surface owner fixture errors instead of opaque timeout; no fallback script click."
     }
   ],
   "product_roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",

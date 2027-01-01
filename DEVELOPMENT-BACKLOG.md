@@ -1,5 +1,7 @@
 # THERMION — Master development backlog
 
+Rev716 second interim CI refusal: exact source `94659ce483422c56d49046b62d5fec838ec340af`, SDK job `164692960083`. SDK packed asset and fresh observed read passed actual Chromium; desktop navigation passed; keyboard activation timed out. Exercise actual native Space button activation and trusted browser event, verify one HTTP request and one owner outcome with explicit fixture error reporting. No promotion; exact CI pending.
+
 Rev716 interim CI refusal: exact source `a72d2d0c941015050bed0da3bb5c24f98962b252`, SDK job `164691175545`: original SDK regression passed, new browser fixture asset subprocess refused stdout delivery and reported unwritable gcov build prefix. Correct regular-file delivery, bounded chunk counts and writable isolated profile output; exact CI pending, no promotion or skipped acceptance.
 
 Rev716 / PF-01 explicitly resumed; PENDING_EXACT_CI. [Candidate](spec/review/CANDIDATE-PRODUCT-UI-REV716.json), [scope and original task crosswalk](spec/PRODUCT-FIRMWARE-REV716.md), input main `2b4344a6365b0bef8b3ce42c765ae7d04943aa52`. Actual approved emblem and favicon, packed UI with bounded status-read history, fresh SDK-owner GET, local parity and explicit unavailable control surfaces. No schema or provider admission change; no target listener, device write, physical or release acceptance. Stop on exact verified Rev716; PF-02 later.
