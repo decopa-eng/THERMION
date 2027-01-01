@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-20-02",
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; existing THERMION contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 709,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "f7860869e932526fbd28b320f0ffe3e375da9575",
+  "input_content_tree": "e7fe1f9725e647911abcdacf964ad551bacfa8af",
+  "branch": "integration/rev709-load-preamble",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+  "previous_verified_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+  "owner_instruction": "Owner authorizes 3 real consecutive software revisions 707\u2013709; physical, field, USB Flasher and release excluded. Stop after third exact verified revision.",
+  "changes": [
+    "firmware/candidate_signed_exchange/README.md",
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/selected_build.py",
+    "firmware/candidate_signed_exchange/selected_load_preamble.py",
+    "firmware/candidate_signed_exchange/selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/selected_receipt.py",
+    "firmware/candidate_signed_exchange/selected_retained_inputs.py",
+    "firmware/candidate_signed_exchange/selected_spdx.py",
+    "firmware/candidate_signed_exchange/test_selected_load_preamble.py",
+    "firmware/candidate_signed_exchange/test_selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/test_selected_spdx.py"
+  ],
+  "change": "Preserve bounded exact-map GNU linker archive extraction and positive discarded-section presence witnesses for every normalized selected LOAD archive. Bind to exact source/map, validate inventory and replay witnesses in schema7 archive/SPDX and receipt inspection. Keep positive allocated retention distinct from preamble-only or absent observations; no inferred member occurrence or complete attribution.",
+  "next_executable_action": "Rev709 / WF-20 / INT-344-B: verify exact GNU ld preamble observation pipeline, schema7 inventory/ZIP/SPDX replay, C3 counts and clean reproduction. Stop after third exact verified revision.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5424,
+  "expected_target_counts": [
+    8,
+    11,
+    11,
+    16,
+    11,
+    10,
+    40,
+    12,
+    21,
+    13,
+    124
+  ],
+  "local_focused": {
+    "status": "Host parser 12/12, retained 40/40, dependency 10/10, SPDX 21/21, receipt compatibility and actual GNU ld host smoke passed; test merge and exact CI pending."
+  },
+  "prior_main_ci": {
+    "head": "f7860869e932526fbd28b320f0ffe3e375da9575",
+    "status": "Previous source and record exact verified; prior-main repeat will be confirmed distinct before promotion.",
+    "runs": []
+  },
+  "failed_attempts": []
+}

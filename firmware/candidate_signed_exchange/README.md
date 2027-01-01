@@ -369,6 +369,36 @@ quarantine or installable package. Static ELF sections, app bytes and GCC
 per-function frames are observations, not measured device heap, stack peak,
 latency, execution, optimization acceptance or release authority.
 
+### GNU ld preamble presence evidence (Rev709)
+
+The selected C3 producer now observes the archive-member extraction and
+discarded-input-section records before the GNU ld memory map. It checks
+a single bounded map snapshot against the exact map SHA-256 in the inventory,
+rechecks the unique LOAD archive set and its bytes, and retains at most one
+positive extraction witness and one positive-sized discard witness per archive.
+Repeated LOADs, zero-sized discarded sections and repeated member names do
+not establish a retained occurrence. Unresolved paths, non-LOAD archive
+tokens and malformed observations are reported separately.
+
+Every LOAD archive is classified into positive allocated-map attribution,
+extraction/discard observation with retention unresolved, or no positive
+preamble observation with retention still unresolved. The latter does not
+prove absence of any extraction, discarding or retained code. The number
+of matched retained occurrences and the existing partial SBOM policy do not
+change. No preamble evidence counts towards allocated bytes, physical
+runtime, effective licensing or release.
+
+Inventory schema 7 requires the per-archive witnesses and exact manifest
+summary, and selected SPDX exports their partial dispositions without
+creating new retained members or changing license conclusions. Existing
+inventory-schema-6 evidence remains inspectable as legacy, without the new
+preamble claim; manifest and ZIP schemas remain unchanged. The offline
+verifier structurally replays witness routing, counts, bounds, identities
+and the full partition. The raw map is not in the package; only the pinned
+SDK producer observes it and checks its digest. A trusted receipt anchors
+that digest, summary and clean-build map identity. Self-consistency alone
+does not authenticate recovered evidence.
+
 ### Exact receipt-bound offline verification (Rev707)
 
 Obtain the exact VERIFIED JSON receipt and its SHA-256 separately from a

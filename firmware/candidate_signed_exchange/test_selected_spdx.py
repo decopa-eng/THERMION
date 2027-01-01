@@ -115,6 +115,40 @@ class SelectedSpdxTests(unittest.TestCase):
         self.doc = json.loads(self.raw)
         self.assertEqual(encode(self.doc), self.raw)
 
+    def test_preamble_projection_preserves_unresolved_retention(self):
+        from test_selected_load_preamble import synthetic_preamble_fixture
+        summary=synthetic_preamble_fixture(self.inv)
+        raw,binding=build_spdx(self.app,self.inv,encode(self.inv))
+        self.assertEqual(binding["load_preamble_observations_sha256"],summary["observations_sha256"])
+        self.assertEqual(binding["unresolved_archive_with_preamble_observation_count"],1)
+        self.assertEqual(binding["unresolved_archive_retention_count"],1)
+        self.assertEqual(binding["package_count"],self.summary["package_count"])
+        self.assertEqual(binding["relationship_count"],self.summary["relationship_count"])
+        package=next(p for p in json.loads(raw)["packages"] if p["name"]=="toolchain/lib/libunused.a")
+        info=json.loads(package["sourceInfo"])
+        self.assertEqual(info["retention"],"LOAD_INPUT_RETENTION_UNRESOLVED")
+        self.assertTrue(info["load_preamble"]["extraction_observed"])
+        self.assertFalse(info["load_preamble"]["member_occurrence_inferred"])
+        self.assertEqual(package["licenseConcluded"],"NOASSERTION")
+
+    def test_preamble_projection_requires_schema_and_observations(self):
+        from test_selected_load_preamble import synthetic_preamble_fixture
+        self.inv["schema_version"]=7
+        with self.assertRaisesRegex(ValueError,"missing SBOM preamble"):
+            build_spdx(self.app,self.inv,encode(self.inv))
+        synthetic_preamble_fixture(self.inv)
+        self.inv["schema_version"]=6
+        with self.assertRaisesRegex(ValueError,"legacy SBOM"):
+            build_spdx(self.app,self.inv,encode(self.inv))
+
+    def test_preamble_projection_refuses_promoted_rebound_inventory(self):
+        from test_selected_load_preamble import synthetic_preamble_fixture
+        from selected_load_preamble import DISPOSITIONS
+        synthetic_preamble_fixture(self.inv)
+        self.inv["retained_link_evidence"]["load_preamble"]["archives"]["toolchain/lib/libunused.a"]["disposition"]=DISPOSITIONS[0]
+        with self.assertRaisesRegex(ValueError,"retention disposition promotion"):
+            build_spdx(self.app,self.inv,encode(self.inv))
+
     def assert_refused(self, doc):
         # Update the derived ZIP/manifest-level digest and counts to mimic an
         # attacker who can refresh those self-reported identities. Exact

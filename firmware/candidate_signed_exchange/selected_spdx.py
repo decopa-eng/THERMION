@@ -8,6 +8,7 @@ No network, source-file access, archive extraction or hardware operation.
 """
 from collections import defaultdict
 from selected_retained_inputs import validate_source_license_observations
+from selected_load_preamble import summarize_preamble, DISPOSITIONS
 import hashlib
 import json
 import re
@@ -89,6 +90,14 @@ def build_spdx(app, inv, inventory_raw):
     require(all(old.get(k) is False for k in
                 ("complete_sbom", "license_review_complete", "linked_code_attribution_complete",
                  "toolchain_license_review_complete")), "SBOM evidence scope promotion")
+    preamble = None
+    schema = inv.get("schema_version")
+    require(type(schema) is int and schema in (6, 7), "invalid SBOM inventory schema")
+    if schema == 7:
+        require("load_preamble" in link, "missing SBOM preamble observations")
+        preamble = summarize_preamble(link["load_preamble"], inv, link["retained_inputs"])
+    else:
+        require("load_preamble" not in link, "legacy SBOM cannot claim preamble observations")
     archives = inv["link_archive_inputs"]
     direct = link["direct_object_evidence"]
     require(not set(archives) & set(direct), "SBOM input identity overlap")
@@ -159,7 +168,8 @@ def build_spdx(app, inv, inventory_raw):
                          "elf_sha256": link["elf_sha256"], "link_map_sha256": inv["link_map_sha256"],
                          "unresolved_map_rows": link["unresolved_map_rows"],
                          "unresolved_member_count": len(link["unresolved_member_rows"]),
-                         "complete_sbom": False, "linked_code_attribution_complete": False},
+                         "complete_sbom": False, "linked_code_attribution_complete": False,
+                         **({"load_preamble": preamble} if preamble is not None else {})},
                         {"scope": "OBSERVED_LICENSE_FILES_AND_SOURCE_HEADERS_NOT_EFFECTIVE_LICENSE",
                          "license_file_identities": license_files,
                          "source_license_observation_count": len(source_observations),
@@ -193,6 +203,12 @@ def build_spdx(app, inv, inventory_raw):
                         "identities": {path: license_files[path] for path in sorted(set(observed_paths))}}
         info = {"kind": kind, "input": name, "identity": art, "retention": retention,
                 "retained_member_count": len(members)}
+        if is_archive and preamble is not None:
+            observation = link["load_preamble"]["archives"][name]
+            info["load_preamble"] = {"disposition": observation["disposition"],
+                                     "extraction_observed": observation["extraction"] is not None,
+                                     "positive_discard_observed": observation["positive_discard"] is not None,
+                                     "member_occurrence_inferred": False}
         if not is_archive:
             info.update(source_details(rows[name][0][1]))
         packages.append(package(aid, name, art, info, license_info))
@@ -239,6 +255,9 @@ def build_spdx(app, inv, inventory_raw):
                "files_analyzed": False, "complete_sbom": False, "license_review_complete": False,
                "linked_code_attribution_complete": False, "artifact_uploaded": False,
                "release_authorized": False}
+    if preamble is not None:
+        summary["load_preamble_observations_sha256"] = preamble["observations_sha256"]
+        summary["unresolved_archive_with_preamble_observation_count"] = preamble["disposition_counts"][DISPOSITIONS[1]]
     return raw, summary
 
 

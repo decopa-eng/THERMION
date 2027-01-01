@@ -236,7 +236,10 @@ retained_inputs,sbom=build_retained_inventory(build,sdk,root.parent.parent,compo
     compiler.parent.parent,elf,dependency_inventory,"riscv32-esp-elf-readelf","riscv32-esp-elf-ar")
 elf_image_section_binding=audit_elf_image_sections(binary.read_bytes(),image_identity["app_segment_layout"],
     retained_inputs["allocated_sections"],elf.read_bytes(),linked_elf["sha256"])
-dependency_inventory.update(schema_version=6,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
+dependency_inventory.update(schema_version=7,retained_link_evidence=retained_inputs,sbom_evidence=sbom)
+from selected_load_preamble import summarize_preamble
+load_preamble_summary=summarize_preamble(retained_inputs["load_preamble"],dependency_inventory,retained_inputs["retained_inputs"])
+print("THERMION_SELECTED_LOAD_PREAMBLE "+json.dumps(load_preamble_summary,sort_keys=True))
 from collections import Counter
 def canonical_sha(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest()
@@ -250,6 +253,7 @@ assert retained_inputs["historical_name_ambiguous_or_missing_rows"]==len(retaine
 assert retained_inputs["elf_sha256"]==linked_elf["sha256"]
 retained_summary={
     "scope":retained_inputs["scope"],
+    "load_preamble":load_preamble_summary,
     "elf_sha256":retained_inputs["elf_sha256"],
     "link_map_sha256":retained_inputs["link_map_sha256"],
     "retained_archive_members":sum(r["member"] is not None for r in retained_inputs["retained_inputs"]),

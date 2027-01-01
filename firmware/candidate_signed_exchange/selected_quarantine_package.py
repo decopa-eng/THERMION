@@ -432,7 +432,7 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     link=inv.get("retained_link_evidence",{})
     sbom=inv.get("sbom_evidence",{})
     summary=binding.get("retained_link_evidence",{})
-    if inv.get("schema_version")!=6 or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
+    if type(inv.get("schema_version")) is not int or inv["schema_version"] not in (6,7) or link.get("scope")!="SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL" or sbom.get("scope")!="MACHINE_READABLE_PARTIAL_BUILD_SBOM_EVIDENCE":
         raise ValueError("retained input evidence scope")
     if link.get("elf_sha256")!=m["image_identity"]["embedded_elf_sha256"] or link.get("elf_sha256")!=m["companion_evidence"]["linked_elf"]["sha256"] or link.get("elf_sha256")!=summary.get("elf_sha256") or link.get("link_map_sha256")!=inv.get("link_map_sha256") or link.get("link_map_sha256")!=summary.get("link_map_sha256"):
         raise ValueError("retained input evidence identity")
@@ -500,6 +500,8 @@ def validate_inputs(app, manifest_raw, inventory_raw):
     if summary.get("retained_components_with_license_observations")!=sum(bool(r["license_observations"]["observed_license_paths"]) for r in retained_components) or summary.get("retained_components_without_license_observations")!=sum(not r["license_observations"]["observed_license_paths"] for r in retained_components):
         raise ValueError("component license summary mismatch")
     validate_retained_semantics(inv,summary)
+    from selected_load_preamble import validate_preamble_binding
+    validate_preamble_binding(inv,summary)
     section_binding=recompute_elf_image_sections(app,identity["app_segment_layout"],link["allocated_sections"],elf["bytes"],elf["sha256"])
     if json.dumps(m.get("elf_image_section_binding"),sort_keys=True,separators=(",",":"))!=json.dumps(section_binding,sort_keys=True,separators=(",",":")):
         raise ValueError("recomputed ELF app section binding mismatch")

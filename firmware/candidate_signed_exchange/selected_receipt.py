@@ -147,6 +147,9 @@ def extract_anchor(raw, expected_receipt_sha256):
         outputs.add("notices")
     else:
         require("observed_license_notices" not in target, "historical receipt with unexpected notice scope")
+    if r["revision"] >= 709:
+        from selected_load_preamble import validate_receipt_preamble
+        validate_receipt_preamble(target, source)
     repro, recovery = target["clean_reproducibility"], target["local_recovery"]
     require(repro.get("source_commit") == source and repro.get("all_outputs_equal") is True
             and repro.get("runtime_executed") is False and repro.get("release_authorized") is False

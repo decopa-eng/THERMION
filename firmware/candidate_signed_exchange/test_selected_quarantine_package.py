@@ -149,6 +149,49 @@ class PackageTests(unittest.TestCase):
     def create(self):
         return build_archive(self.app,self.manifest,self.inventory,self.output)
 
+    def add_preamble_fixture(self):
+        from test_selected_load_preamble import synthetic_preamble_fixture
+        summary=synthetic_preamble_fixture(self.inv)
+        self.write_inputs()
+        self.m["dependency_inventory"]["retained_link_evidence"]["load_preamble"]=summary
+        self.manifest.write_text(json.dumps(self.m))
+        return summary
+
+    def test_preamble_bound_real_app_roundtrip(self):
+        # Test-only map witness and actual target BIN from the SDK build.
+        summary=self.add_preamble_fixture()
+        result=self.create()
+        self.assertEqual(result,verify_archive(self.output))
+        self.assertEqual(result["spdx_export"]["load_preamble_observations_sha256"],summary["observations_sha256"])
+        self.assertFalse(result["spdx_export"]["linked_code_attribution_complete"])
+
+    def test_preamble_schema7_requires_observations(self):
+        self.inv["schema_version"]=7
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"missing required preamble evidence"):
+            self.create()
+
+    def test_preamble_schema7_requires_manifest_summary(self):
+        self.add_preamble_fixture()
+        del self.m["dependency_inventory"]["retained_link_evidence"]["load_preamble"]
+        self.manifest.write_text(json.dumps(self.m))
+        with self.assertRaisesRegex(ValueError,"missing required preamble evidence"):
+            self.create()
+
+    def test_preamble_rebound_summary_drift_refused(self):
+        self.add_preamble_fixture()
+        self.m["dependency_inventory"]["retained_link_evidence"]["load_preamble"]["archive_extraction_observed_count"]=0
+        self.manifest.write_text(json.dumps(self.m))
+        with self.assertRaisesRegex(ValueError,"preamble summary mismatch"):
+            self.create()
+
+    def test_preamble_legacy_schema_cannot_claim_new_evidence(self):
+        self.add_preamble_fixture()
+        self.inv["schema_version"]=6
+        self.write_inputs()
+        with self.assertRaisesRegex(ValueError,"legacy inventory cannot claim"):
+            self.create()
+
     def test_roundtrip(self):
         result=self.create()
         self.assertEqual(result,verify_archive(self.output))

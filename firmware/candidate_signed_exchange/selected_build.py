@@ -66,6 +66,7 @@ if [ "$1" = 1 ]; then
   python3 test_selected_image_fit.py
   python3 test_selected_dependency_inventory.py
   python3 test_selected_retained_inputs.py
+  python3 test_selected_load_preamble.py
   python3 test_selected_spdx.py
   python3 test_selected_observed_notices.py
   python3 test_selected_quarantine_package.py

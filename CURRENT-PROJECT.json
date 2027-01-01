@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev709 / WF-20 / INT-344-B: consume bounded GNU linker archive extraction/discarded-section preamble observations for selected LOAD inputs; validate exact map identity and unresolved dispositions without inferring retention or complete SBOM. Stop at third exact verified revision.",
+    "priority": "Rev709 / WF-20 / INT-344-B: verify exact GNU ld preamble observation pipeline, schema7 inventory/ZIP/SPDX replay, C3 counts and clean reproduction. Stop after third exact verified revision.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 708,
+    "revision": 709,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev709 / WF-20 / INT-344-B: consume bounded GNU linker archive extraction/discarded-section preamble observations for selected LOAD inputs; validate exact map identity and unresolved dispositions without inferring retention or complete SBOM. Stop at third exact verified revision.",
+    "next": "Rev709 / WF-20 / INT-344-B: verify exact GNU ld preamble observation pipeline, schema7 inventory/ZIP/SPDX replay, C3 counts and clean reproduction. Stop after third exact verified revision.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
-      "candidate_revision": 708,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708.json",
+      "candidate_revision": 709,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709.json",
       "latest_verified_revision": 708,
       "latest_verified_commit": "79c17702883abfbe385accee0d383b4e35764da4",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev709 / WF-20 / INT-344-B: consume bounded GNU linker archive extraction/discarded-section preamble observations for selected LOAD inputs; validate exact map identity and unresolved dispositions without inferring retention or complete SBOM. Stop at third exact verified revision.",
+      "next_executable_action": "Rev709 / WF-20 / INT-344-B: verify exact GNU ld preamble observation pipeline, schema7 inventory/ZIP/SPDX replay, C3 counts and clean reproduction. Stop after third exact verified revision.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5424,
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "79c17702883abfbe385accee0d383b4e35764da4",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85485,7 +85485,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "5ff5442eed48bfa118c28a22ecc5b831750fad58",
+      "candidate_input_commit": "f7860869e932526fbd28b320f0ffe3e375da9575",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 708,

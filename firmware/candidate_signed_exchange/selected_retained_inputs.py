@@ -8,6 +8,7 @@ import re
 import subprocess
 
 from selected_dependency_inventory import evidence, normalized, validate_license_observations
+from selected_load_preamble import map_snapshot, observe_preamble
 
 SCOPE = "SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL"
 # GNU readelf -SW is stable for the pinned GNU toolchain. Only positive-sized
@@ -499,10 +500,9 @@ def build_retained_inventory(build, sdk, project, managed, toolchain, elf, inven
     records = allocated_section_records(subprocess.check_output([readelf,"-SW",str(elf)],text=True))
     sections = {name: record[:2] for name,record in records.items()}
     map_path=build/"thm_selected_runtime.map"
-    if evidence(map_path)["sha256"] != inventory["link_map_sha256"]:
-        raise ValueError("selected link map identity changed")
+    map_raw=map_snapshot(map_path,inventory["link_map_sha256"])
     compiled,unavailable=compile_object_index(build,roots,inventory)
-    link = attribution(map_path.read_text(encoding="utf-8"),sections,build,roots,
+    link = attribution(map_raw.decode("utf-8"),sections,build,roots,
                        inventory["link_archive_inputs"],lambda p:archive_occurrences(p,ar),
                        lambda p,o:allocated_member_sections(p,o,readelf),compiled,
                        lambda p,o:member_symbol_evidence(p,o,readelf),
@@ -525,4 +525,5 @@ def build_retained_inventory(build, sdk, project, managed, toolchain, elf, inven
     link["source_provenance_scope"]="EXACT_ARCHIVE_DISTRIBUTION_OR_COMPILE_BYTES_NOT_BUILD_OR_LICENSE_CONCLUSION"
     link["elf_sha256"]=evidence(elf)["sha256"]
     link["link_map_sha256"]=inventory["link_map_sha256"]
+    link["load_preamble"]=observe_preamble(map_raw,build,roots,inventory,link["retained_inputs"])
     return link,sbom_evidence(link,inventory,licenses,source_tags)
