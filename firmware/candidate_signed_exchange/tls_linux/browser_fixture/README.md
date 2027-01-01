@@ -1,20 +1,7 @@
-# Rev688: browser projection of selected status
+# Rev710: exact embedded product UI browser qualification
 
-Read-only, host-only qualification fixture. The Linux SDK job captures the
-three real Rev687 status projections and passes their original compact JSON
-bytes to the loopback server and Chromium. Negative responses are test-only
-variants. The selected firmware's immutable static asset, route registration,
-transport admission and device/physical gates are unchanged.
-
-The browser validates the exact scoped schema and bounded no-store response,
-projects unknown/missing/invalid/stale states without retaining old values,
-and cancels superseded or timed-out reads. There are no write controls or
-device routes. The observation is mock logical denial, not physical evidence.
+The loopback fixture serves the selected firmware HTML directly from `firmware/web_ui/assets/index.html`, including its exact inline CSP hashes. Actual SDK Linux projection bytes are used for observed, unavailable and stale inputs; negative variants are test-only. The fixture verifies the responsive product information architecture, explicit unknown/unavailable settings and identity, 25 named cases (including desktop and mobile navigation), and no operational controls or non-GET status requests. It does not register a device listener or establish device/field/product acceptance. The existing separate Rev688 fixture files are retained as historical reference and are not the browser page under test.
 
 Run with Node 22+ and an installed Chromium/Chrome executable:
 `CHROME_BIN=/path/to/chrome node test_browser_status.mjs /path/to/exact-sdk-runtime.log`.
-The SDK log must contain all three actual projection lines and the exact
-SDK projection/runtime success markers. `--model-only` verifies the response
-decoder without a browser and is not browser qualification. The CI step
-requires actual Chromium and reports individually named cases and payload
-SHA-256 values.
+The SDK log must contain all three actual projection lines and the exact SDK projection/runtime success markers. `--model-only` is not browser qualification. CI requires actual Chromium and reports named cases and exact asset/payload SHA-256 values.

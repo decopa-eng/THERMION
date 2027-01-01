@@ -1,5 +1,5 @@
-// Actual browser qualification; SDK payloads are taken from the exact
-// SDK Linux job log. Test-only negative variants are derived from those
+// Actual selected embedded HTML qualification; SDK payloads are taken
+// from the exact SDK Linux job log. Test-only negative variants are derived from those
 // bytes. No device route, credentials, external services or npm packages.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -78,20 +78,27 @@ if (argv[1] === "--model-only") {
 // A closed route table, ephemeral loopback endpoint and immutable captured
 // status bytes. Only this test process can change the current scenario.
 // There is no HTTP management endpoint or connection to any firmware.
-const files = new Map();
-for (const [path,name,type] of [
-  ["/","index.html","text/html; charset=utf-8"],
-  ["/status.css","status.css","text/css; charset=utf-8"],
-  ["/status_model.mjs","status_model.mjs","text/javascript; charset=utf-8"],
-  ["/status_view.mjs","status_view.mjs","text/javascript; charset=utf-8"],
-]) files.set(path,{bytes:await readFile(new URL(name,import.meta.url)),type});
+// Serve the committed embedded asset itself, not the former browser-only page.
+// It is a single file with inline CSS/JS and no external dependencies.
+const assetPath = "../../../web_ui/assets/index.html";
+const asset = await readFile(new URL(assetPath,import.meta.url));
+const html = asset.toString("utf8");
+const style = /<style>([\s\S]*?)<\/style>/.exec(html);
+const script = /<script>([\s\S]*?)<\/script>/.exec(html);
+assert(style&&script,"selected asset must contain inline style and script");
+assert(asset.length<=16384,"selected raw asset bound");
+const cspHash = text=>createHash("sha256").update(text).digest("base64");
+const csp = "default-src 'none'; script-src 'sha256-"+cspHash(script[1])+
+  "'; style-src 'sha256-"+cspHash(style[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+assert(html.includes('content="'+csp+'"'),"embedded CSP does not bind actual inline bytes");
+const files = new Map([["/",{bytes:asset,type:"text/html; charset=utf-8"}]]);
 const requests = [];
 let scenario = cases[0];
 const server = createServer((req,res)=>{
   requests.push({method:req.method,path:req.url,cookie:req.headers.cookie,auth:req.headers.authorization});
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
-  res.setHeader("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+  res.setHeader("Content-Security-Policy",csp+"; frame-ancestors 'none'");
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405,{"Allow":"GET, HEAD","Content-Length":"0"});res.end();return;
   }
@@ -146,19 +153,22 @@ async function until(fn,label,ms=6000){
   throw new Error("timeout: "+label);
 }
 const snapshot = () => evaluate(`(() => {
-  const ids=["summary","detail","thermal","thermal-detail","stop","temperature","sensor","outputs","network","transport","preview","board","display","printer","physical"];
+  const ids=["summary","detail","thermal","thermal-detail","stop","temperature","sensor","outputs","network","transport","preview","board","display","printer","physical","schema","profile","device-identity","firmware","config-identity","ram","cpu","uptime"];
   const values=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).textContent]));
   const visible=ids.every(id=>{const el=document.getElementById(id);const r=el.getBoundingClientRect(),s=getComputedStyle(el);return r.width>0&&r.height>0&&s.visibility==="visible"&&s.display!=="none";});
   return {state:document.getElementById("status").dataset.state,values,visible,
     controls:Array.from(document.querySelectorAll("button,input,select,textarea,a[href],form,[contenteditable]")).map(e=>e.id),
     elements:document.querySelectorAll("img,iframe,object,embed").length,
     width:document.documentElement.scrollWidth,viewport:window.innerWidth,
-    statusRole:document.getElementById("status").getAttribute("role")};
+    statusRole:document.getElementById("status").getAttribute("role"),
+    nav:Array.from(document.querySelectorAll("nav a")).map(a=>({id:a.id,hash:a.hash,current:a.getAttribute("aria-current")})),
+    settingsText:document.getElementById("settings").textContent,
+    settingsControls:document.getElementById("settings").querySelectorAll("input,select,textarea,button,a[href],form,[contenteditable]").length};
 })()`);
 const click = () => evaluate('document.getElementById("refresh").click(); document.getElementById("status").dataset.state');
 const count = ()=>requests.filter(x=>x.method==="GET"&&x.path==="/status").length;
 const expected = {
-  observed:["Mock engelleme gözlendi","Mock engelleme gözlendi","Yalnız statik önizleme"],
+  observed:["Mock engelleme gözlendi","Mock engelleme gözlendi","Gömülü önizleme"],
   unavailable:["Termal kanıt kullanılamıyor","Kullanılamıyor","Kullanılamıyor"],
   stale:["Önceki kanıt geçersiz","Geçersizleşmiş kanıt","Kullanılamıyor"],
   missing:["Durum verisi eksik","Bilinmiyor","Bilinmiyor"],
@@ -171,7 +181,12 @@ function checkVisual(s,state){
   assert.equal(s.values.temperature,"Ölçüm yok");
   assert.equal(s.values.physical,"Fiziksel kabul: doğrulanmadı.");
   assert(s.visible&&s.width<=s.viewport,"hidden or overflowing fields");
-  assert.deepEqual(s.controls,["refresh"],"unexpected control or command affordance");
+  assert.deepEqual(s.controls,["nav-overview","nav-identity","nav-diagnostics","nav-settings","refresh"],"unexpected control or command affordance");
+  assert.deepEqual(s.nav.map(n=>n.hash),["#overview","#identity","#diagnostics","#settings"],"section navigation");
+  assert.equal(s.settingsControls,0,"settings must be read-only");
+  assert(s.settingsText.includes("Kullanılamıyor")&&s.settingsText.includes("Bu panelde sunulmuyor"),"settings availability missing");
+  for(const id of ["device-identity","firmware","config-identity","uptime"])assert.equal(s.values[id],"Bilinmiyor","invented identity");
+  for(const id of ["ram","cpu"])assert.equal(s.values[id],"Ölçüm yok","invented resource measurement");
   assert.equal(s.elements,0,"injected elements");
   assert.equal(s.statusRole,"status");
   if(["observed","unavailable","stale"].includes(state)){
@@ -182,8 +197,22 @@ function checkVisual(s,state){
     assert.equal(s.values.board,"Doğrulanmamış kart");
     assert.equal(s.values.display,"Yerel ekran devre dışı.");
     assert.equal(s.values.printer,"Yapılandırılmadı");
-  }else for(const id of ["stop","outputs","network","board","printer"])assert.equal(s.values[id],"Bilinmiyor");
+    assert.equal(s.values.schema,"1 · Yerel örnek");
+    assert.equal(s.values.profile,"Yapılandırılmamış test profili");
+  }else for(const id of ["stop","outputs","network","board","printer","schema","profile"])assert.equal(s.values[id],"Bilinmiyor");
   if(state!=="observed")assert(!Object.values(s.values).includes("Mock engelleme gözlendi"));
+}
+async function navigation(label){
+  const before=count();
+  for(const section of ["identity","diagnostics","settings","overview"]){
+    await evaluate(`document.getElementById("nav-${section}").click(); true`);
+    const selected=await until(async()=>await evaluate(`location.hash==="#${section}" && document.getElementById("nav-${section}").getAttribute("aria-current")==="location" && document.querySelectorAll("nav [aria-current]").length===1`),label+" "+section);
+    assert(selected);
+    const target=await evaluate(`(() => {const s=document.getElementById("${section}");const r=s.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(s).visibility==="visible"&&r.top<innerHeight&&r.bottom>0})()`);
+    assert(target,"navigation did not reach section "+section);
+  }
+  assert.equal(count(),before,"navigation made a status request");
+  console.log("THERMION_BROWSER_STATUS_CASE "+label+" readonly PASS");
 }
 async function show(item,quiet=false){
   const before=count();scenario=item;
@@ -246,6 +275,7 @@ try {
   await until(()=>count()===1,"initial status request");
   checkVisual(await until(async()=>{const s=await snapshot();return s.state==="observed"?s:null;},"observed"),"observed");
   console.log("THERMION_BROWSER_STATUS_CASE observed observed PASS");
+  await navigation("desktop_navigation");
   for(const item of cases.slice(1)) {
     // Establish observed data before negative cases to prove that stale
     // display is actually cleared, not merely an initially empty screen.
@@ -258,6 +288,7 @@ try {
   // Mobile viewport: verify real CSS sizing and all fields visible.
   await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true},session);
   await show({...cases[2],name:"mobile"});
+  await navigation("mobile_navigation");
   // Delayed old response must never overwrite a newer response.
   const before=count();
   scenario={...cases[0],delay:1200};assert.equal(await click(),"loading");
@@ -278,13 +309,15 @@ try {
   assert(pageRequests.every(r=>r.url.startsWith(origin+"/")&&r.method==="GET"),"foreign browser request or method");
   assert(requests.every(r=>files.has(r.path)||r.path==="/status"||r.path==="/favicon.ico"),"unexpected requested route");
   console.log("THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS");
-  const total=cases.length+4;
+  const total=cases.length+6;
   console.log("THERMION_BROWSER_STATUS_EVIDENCE "+JSON.stringify({
-    scope:"ACTUAL_CHROMIUM_LOOPBACK_SDK_EXACT_CAPTURE_READ_ONLY",
+    scope:"ACTUAL_CHROMIUM_LOOPBACK_EXACT_SELECTED_ASSET_READ_ONLY",
+    asset_path:"firmware/web_ui/assets/index.html",asset_bytes:asset.length,asset_sha256:createHash("sha256").update(asset).digest("hex"),
+    asset_exact:true,navigation_cases:2,
     browser:version.product,cases:total,passed:total,
     sdk_payload_sha256:Object.fromEntries([...payloads].map(([k,v])=>[k,createHash("sha256").update(v).digest("hex")])),
     desktop_width:1280,mobile_width:390,selected_listener_registered:false,
-    selected_asset_modified:false,external_transport_admitted:false,runtime_device_executed:false,
+    selected_asset_modified:true,external_transport_admitted:false,runtime_device_executed:false,
   }));
   console.log("THERMION_BROWSER_STATUS "+total+"/"+total);
 } catch(error) {

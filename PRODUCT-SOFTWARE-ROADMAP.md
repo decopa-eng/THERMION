@@ -1,5 +1,7 @@
 # THERMION — Product-function completion roadmap
 
+**Execution update — 2027-01-01:** Rev710/RM-01 explicitly authorized and in progress; actual embedded asset and browser test submitted, CI pending. Plan baseline below remains historical. Stop after this one revision.
+
 **Owner-directed planning change | 2027-01-01 | Baseline Rev709 | Status: PLAN ONLY — PAUSED_BY_OWNER**
 
 This document supersedes the remaining-work ordering in the earlier software-completion guide and the former proposed Rev710 evidence-replay task. It does not start Rev710, introduce firmware changes, change any technical requirement, or authorize deployment. On future explicit resume, the priority is a demonstrable, coherent product-function outcome rather than another layer of proof around an unchanged qualification fixture.

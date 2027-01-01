@@ -1,4 +1,6 @@
 # Original browser asset fixture — Rev64
+
+Rev710 current implementation (RM-01): original responsive Turkish product-facing read-only overview, identity, diagnostics and settings; one embedded bounded HTML file with inline hashed CSP, strict bounded read-only status projection, explicit missing/invalid/stale state and no write or device-control affordance. Actual browser CI serves this exact asset, not the historical separate preview fixture. No device listener, external transport or product acceptance. The following older revision descriptions are historical; exact candidate CI pending.
 Isolated host-only thm_web_ui candidate. Original static Turkish diagnostic
 preview, no vendor markup/assets, no scripts, forms, remote resources, live
 data, control affordances or simulated successful state. Text wordmark and
