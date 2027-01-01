@@ -243,6 +243,31 @@ def main():
         raise RuntimeError("selected runtime boot failed")
     if "THERMION_SDK_SELECTED_LOCAL_PANEL 42/42" not in proc.stdout.splitlines():
         raise RuntimeError("actual selected local panel journeys absent")
+    if "THERMION_SDK_SELECTED_APPLICATION 23/23" not in proc.stdout.splitlines():
+        raise RuntimeError("selected application journeys absent")
+    profile = "THERMION_SELECTED_APPLICATION profile=non_actuating_unconfigured manifest_schema=1 status_schema=1"
+    if proc.stdout.splitlines().count(profile) != 1:
+        raise RuntimeError("selected boot application identity absent or duplicated")
+    expected_features = (
+        ("identity", 1, "selected", "profile_only"),
+        ("status", 1, "selected", "owner_local_read_only"),
+        ("diagnostics", 1, "selected", "console_mock_observation"),
+        ("local_presentation", 1, "selected", "console_overview_fixture_navigation"),
+        ("embedded_web", 1, "selected", "static_asset_fixture_browser"),
+        ("connectivity_readiness", 1, "selected", "unconfigured_read_only"),
+        ("preferences", 1, "conditional", "unavailable_mock_fixture_only"),
+        ("printer_advisory", 0, "conditional", "unconfigured_no_selected_provider"),
+        ("external_transport", 0, "gated", "unavailable_no_listener_or_credentials"),
+        ("physical_input_indicator", 0, "gated", "unavailable"),
+        ("device_control", 0, "gated", "not_admitted"),
+        ("flash_ota", 0, "gated", "not_admitted"),
+        ("usb_flasher", 0, "omitted", "out_of_scope"),
+    )
+    manifest = [line for line in proc.stdout.splitlines() if line.startswith("THERMION_SELECTED_FEATURE ")]
+    expected_manifest = [f"THERMION_SELECTED_FEATURE id={i} required={r} disposition={d} surface={s}"
+                         for i, r, d, s in expected_features]
+    if manifest != expected_manifest:
+        raise RuntimeError("actual selected feature manifest differs from admitted scope")
     expected_local_pages = (
         "THERMION_SELECTED_LOCAL_PANEL page=overview thermal=mock_denial_observed sensor=unavailable wifi=unconfigured physical=not_verified",
         "THERMION_SELECTED_LOCAL_PANEL page=identity product=THERMION device=unknown firmware=unknown board=unqualified",
@@ -260,7 +285,10 @@ def main():
     if len(boot_status)!=1:
         raise RuntimeError("selected real startup status must be delivered exactly once")
     boot_projection=json.loads(boot_status[0])
-    if (boot_projection.get("thermal")!="mock_denial_observed" or
+    if (boot_projection.get("schema")!=1 or
+        boot_projection.get("wifi")!="unconfigured" or
+        boot_projection.get("printer")!="unconfigured" or
+        boot_projection.get("thermal")!="mock_denial_observed" or
         boot_projection.get("transport")!="unavailable" or boot_projection.get("logical_stop")!="asserted_mock" or
         boot_projection.get("physical_acceptance")!="not_verified"):
         raise RuntimeError("selected real startup status projection invalid")

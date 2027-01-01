@@ -6,6 +6,7 @@
 #include "sdk_async_preview_entry.hpp"
 #include "selected_runtime.hpp"
 #include "../../selected_local_presentation_checks.hpp"
+#include "../../selected_application_checks.hpp"
 #include "linux_web_preview_checks.hpp"
 #include "sdk_web_worker_checks.hpp"
 #include "sdk_async_preview_checks.hpp"
@@ -285,6 +286,8 @@ void disable_nvs(TestPrinterAnchor& anchor,PrinterTrustProfile const& profile){
     if(boot==SelectedBootStatus::ready&&!selected_runtime_handoff(session,post,present,
        SelectedStatusSink{nullptr,selected_runtime_publish_steady_status},
        SelectedPreviewSink{nullptr,selected_runtime_publish_steady_preview}))fail("selected steady handoff");
+    if(boot==SelectedBootStatus::ready&&!selected_runtime_publish_application(root))
+        fail("selected application manifest");
     return boot;
 }
 template<std::uint32_t Priority>
@@ -1149,6 +1152,12 @@ extern "C" void app_main(){
            !selected.owner_available()||!selected.inhibited())fail("selected local settings scope");
         ++panel_checks;
         std::printf("THERMION_SDK_SELECTED_LOCAL_PANEL %u/%u\n",panel_checks,42U);
+        unsigned application_checks=0;
+        application_test::run([&](bool ok,char const* label){
+            if(!ok)fail(label);
+            ++application_checks;
+        });
+        std::printf("THERMION_SDK_SELECTED_APPLICATION %u/%u\n",application_checks,23U);
         const auto emit_status=[](SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
                                   SelectedStatus expected,char const* label,std::uint64_t id=0) noexcept {
             const auto read=[&](bool approved,std::string_view wire) noexcept {

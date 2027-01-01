@@ -116,6 +116,9 @@ extern "C" void app_main(){
     if(!selected_runtime_handoff(session,post,present,steady_sink,preview_sink)){
         std::puts("THERMION_SELECTED_RUNTIME REFUSED handoff");return;
     }
+    if(!selected_runtime_publish_application(root)){
+        root.close();std::puts("THERMION_SELECTED_RUNTIME REFUSED application_manifest");return;
+    }
     for(;;){
         switch(session.advance(present,steady_sink,preview_sink)){
         case SelectedOwnerDisposition::keep_running:break;

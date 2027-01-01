@@ -3,7 +3,7 @@
 #include "thm/mock_board.hpp"
 #include "thm/mock_hal.hpp"
 #include "selected_status.hpp"
-#include "selected_local_presentation.hpp"
+#include "selected_application.hpp"
 #include <cstdio>
 #include <memory>
 #include <type_traits>
@@ -160,39 +160,49 @@ public:
 // A buffered or previously latched stream error must not masquerade as
 // successful publication. Do not clear the stream's error indicator here.
 // Only used in the inhibited local owner, never a control deadline.
-[[nodiscard]] inline bool selected_runtime_publish_local_panel(SelectedRuntimeRoot const& root,
-    SelectedLocalPanel const& panel,SelectedStatus state) noexcept {
-    // The presentation is a software view only. Do not accept caller-supplied
-    // strings or publish an invalid or changed selected status as current.
-    if(std::ferror(stdout)||selected_status(root)!=state)return false;
-    const auto screen=panel.screen(state);
+[[nodiscard]] inline bool selected_runtime_write_local_screen(SelectedLocalScreen const& screen) noexcept {
     return screen.page&&std::printf("THERMION_SELECTED_LOCAL_PANEL page=%s %s %s %s %s\n",
         screen.page,screen.first,screen.second,screen.third,screen.fourth)>=0;
 }
+[[nodiscard]] inline bool selected_runtime_publish_local_panel(SelectedRuntimeRoot const& root,
+    SelectedLocalPanel const& panel,SelectedStatus state) noexcept {
+    // Retain the existing fixture-only panel sink.
+    if(std::ferror(stdout)||selected_status(root)!=state)return false;
+    return selected_runtime_write_local_screen(panel.screen(state));
+}
 [[nodiscard]] inline bool selected_runtime_publish(SelectedRuntimeRoot const& root,
-    char const* report,SelectedLocalPanel const& panel=SelectedLocalPanel{}) noexcept {
+    char const* report) noexcept {
     // Only the exact internally owned report token may reach stdout.
-    // Do not dereference, copy, compare contents of, or emit caller-supplied text.
-    // This pointer identity is a local sink contract, not admission;
-    // the fresh root/preview checks below remain mandatory.
     if(report!=selected_runtime_boot_report&&report!=selected_runtime_unavailable_report&&
        report!=selected_runtime_stale_report)return false;
     if(std::ferror(stdout))return false;
     const auto state=selected_status(root);
-    if(report!=selected_status_report(state))return false;
-    if(state!=SelectedStatus::mock_denial_observed){
-        // A stale/missing evaluation must not publish an admitted static
-        // preview plan or invent a zero byte count. Local inhibition is
-        // still reportable; no automatic thermal reevaluation or rearm.
+    const auto view=selected_application_view(state);
+    if(report!=view.report||!view.local.page)return false;
+    if(!view.static_preview){
         return std::puts(report)>=0&&
             std::puts("THERMION_SELECTED_WEB preview=unavailable transport=unavailable")>=0&&
-            selected_runtime_publish_local_panel(root,panel,state)&&std::fflush(stdout)==0&&!std::ferror(stdout);
+            selected_runtime_write_local_screen(view.local)&&std::fflush(stdout)==0&&!std::ferror(stdout);
     }
     const auto bytes=selected_web_preview_size(root);
     if(!bytes)return false;
-    return std::puts(selected_runtime_boot_report)>=0&&
+    return std::puts(report)>=0&&
         std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0&&
-        selected_runtime_publish_local_panel(root,panel,state)&&std::fflush(stdout)==0&&!std::ferror(stdout);
+        selected_runtime_write_local_screen(view.local)&&std::fflush(stdout)==0&&!std::ferror(stdout);
+}
+// One bounded manifest publication after the actual boot/steady handoff.
+// Static capability scope, not a new live status snapshot or an authority.
+// A retired, contradictory or failed sink cannot publish success.
+[[nodiscard,gnu::noinline]] inline bool selected_runtime_publish_application(SelectedRuntimeRoot const& root) noexcept {
+    if(std::ferror(stdout)||selected_status(root)!=SelectedStatus::mock_denial_observed)return false;
+    if(std::printf("THERMION_SELECTED_APPLICATION profile=%s manifest_schema=%u status_schema=%u\n",
+        selected_application_profile.data(),selected_application_manifest_schema,selected_application_status_schema)<0)return false;
+    for(auto const& feature:selected_application_features){
+        if(std::printf("THERMION_SELECTED_FEATURE id=%s required=%u disposition=%s surface=%s\n",
+            feature.id.data(),feature.required?1U:0U,feature_disposition_name(feature.disposition),feature.surface.data())<0)return false;
+    }
+    return std::fflush(stdout)==0&&!std::ferror(stdout)&&
+        selected_status(root)==SelectedStatus::mock_denial_observed;
 }
 // Only trusted local task-context callers may submit these requests.
 // No raw network work bit, thermal intent or physical input admission.
