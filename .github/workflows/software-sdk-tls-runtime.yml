@@ -134,6 +134,7 @@ on:
       - 'firmware/candidate_signed_exchange/main/*.hpp'
       - 'firmware/candidate_signed_exchange/main/CMakeLists.txt'
       - 'firmware/candidate_signed_exchange/tls_linux/**'
+      - 'firmware/sdk_wifi_probe/sdk_resource_sample.hpp'
       # Receipt-bound delivery requires SDK evidence from the same exact
       # source as changed receipt/package verification.
       - 'firmware/candidate_signed_exchange/selected_receipt.py'
@@ -290,6 +291,7 @@ on:
       - 'firmware/candidate_signed_exchange/main/*.hpp'
       - 'firmware/candidate_signed_exchange/main/CMakeLists.txt'
       - 'firmware/candidate_signed_exchange/tls_linux/**'
+      - 'firmware/sdk_wifi_probe/sdk_resource_sample.hpp'
       # Receipt-bound delivery requires SDK evidence from the same exact
       # source as changed receipt/package verification.
       - 'firmware/candidate_signed_exchange/selected_receipt.py'
@@ -331,6 +333,8 @@ jobs:
           docker pull "$image"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware" "$RUNNER_TEMP/tls-runtime/tools/offline"
           cp -a firmware/candidate_signed_exchange firmware/candidate_signed_target firmware/candidate_sodium firmware/software_candidate firmware/host firmware/network_mock "$RUNNER_TEMP/tls-runtime/firmware/"
+          mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/sdk_wifi_probe"
+          cp -a firmware/sdk_wifi_probe/sdk_resource_sample.hpp "$RUNNER_TEMP/tls-runtime/firmware/sdk_wifi_probe/"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/web_ui"
           cp -a firmware/web_ui/{web_asset.cpp,web_response.cpp,web_wire.cpp,web_transfer.cpp,web_lifecycle.cpp,web_provider.cpp,web_transport.cpp,include,assets,pack_asset.py} "$RUNNER_TEMP/tls-runtime/firmware/web_ui/"
           mkdir -p "$RUNNER_TEMP/tls-runtime/firmware/target_mock/components"

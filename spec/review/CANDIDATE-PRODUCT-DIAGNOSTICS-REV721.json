@@ -163,7 +163,15 @@
     "THM-WP-TST-12"
   ],
   "next_executable_action": "Complete exact Rev721 / PF-06 source CI, verify bounded owner diagnostic history, loss and validity, reset and resource fixture display, actual selected C3 static fit; record and promote. Owner explicitly authorizes Rev721 and then Rev722/PF-07 only; stop after Rev722. No device/field, USB Flasher, actual RAM/CPU/RF measurement, physical or operational change, independent/product acceptance or release.",
-  "failed_attempts": [],
+  "failed_attempts": [
+    {
+      "commit": "3b3312c59ad03d67681d34afa148233bfe5551d2",
+      "tree": "843f20eb5c434d97c6c91266d9a0593d84f05664",
+      "workflow_run_id": 53203759695,
+      "failed_job_id": 164756618428,
+      "reason": "SDK Linux staged workspace omitted canonical sdk_resource_sample.hpp; compile failed. Stage only that existing contract header and add exact trigger path, no device sampler execution."
+    }
+  ],
   "expected_diagnostic_sdk_cases": 10,
   "expected_diagnostic_browser_cases": 19
 }
