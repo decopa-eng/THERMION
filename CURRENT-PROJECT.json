@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev715 / RM-06 software-ready delivery. RM-01\u201306 complete within selected non-actuating scope; no next authorized roadmap software revision. Keep immutable source/package identities and local recovery instructions. New software scope or material defect requires explicit owner direction; remaining qualified specialist, external provider/credentials, physical/field compatibility and measurements, license decision/attribution, formal independent/product acceptance, flash/OTA/eFuse and release gates remain open. USB Flasher excluded.",
+    "priority": "OWNER_DIRECTED_PLAN_RECORDED; PAUSED_BY_OWNER at verified Rev715. On explicit implementation resume: Rev716 / PF-01, reconcile PF-00 scope and deliver the first actual safe fixture user journey with authentic branding and truthful selected status/capabilities. See PRODUCT-FIRMWARE-ROADMAP.md and spec/PRODUCT-FIRMWARE-ROADMAP.json; no product/independent acceptance, external provider operation, physical I/O, device writes, or release authorization. USB Flasher excluded.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,7 +85386,7 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev715 / RM-06 software-ready delivery. RM-01\u201306 complete within selected non-actuating scope; no next authorized roadmap software revision. Keep immutable source/package identities and local recovery instructions. New software scope or material defect requires explicit owner direction; remaining qualified specialist, external provider/credentials, physical/field compatibility and measurements, license decision/attribution, formal independent/product acceptance, flash/OTA/eFuse and release gates remain open. USB Flasher excluded.",
+    "next": "OWNER_DIRECTED_PLAN_RECORDED; PAUSED_BY_OWNER at verified Rev715. On explicit implementation resume: Rev716 / PF-01, reconcile PF-00 scope and deliver the first actual safe fixture user journey with authentic branding and truthful selected status/capabilities. See PRODUCT-FIRMWARE-ROADMAP.md and spec/PRODUCT-FIRMWARE-ROADMAP.json; no product/independent acceptance, external provider operation, physical I/O, device writes, or release authorization. USB Flasher excluded.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev715 / RM-06 software-ready delivery. RM-01\u201306 complete within selected non-actuating scope; no next authorized roadmap software revision. Keep immutable source/package identities and local recovery instructions. New software scope or material defect requires explicit owner direction; remaining qualified specialist, external provider/credentials, physical/field compatibility and measurements, license decision/attribution, formal independent/product acceptance, flash/OTA/eFuse and release gates remain open. USB Flasher excluded.",
+      "next_executable_action": "OWNER_DIRECTED_PLAN_RECORDED; PAUSED_BY_OWNER at verified Rev715. On explicit implementation resume: Rev716 / PF-01, reconcile PF-00 scope and deliver the first actual safe fixture user journey with authentic branding and truthful selected status/capabilities. See PRODUCT-FIRMWARE-ROADMAP.md and spec/PRODUCT-FIRMWARE-ROADMAP.json; no product/independent acceptance, external provider operation, physical I/O, device writes, or release authorization. USB Flasher excluded.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
@@ -113528,7 +113528,8 @@
         "independent_acceptance": false,
         "product_acceptance": false,
         "next_on_explicit_resume": "NO_AUTOMATIC_NEXT_REVISION; explicit new scope required",
-        "delivery_manifest": "spec/review/SOFTWARE-DELIVERY-REV715.json"
+        "delivery_manifest": "spec/review/SOFTWARE-DELIVERY-REV715.json",
+        "superseded_for_future_scheduling_by": "PRODUCT-FIRMWARE-ROADMAP.md (owner-directed plan 01; historical RM-01\u201306 scoped evidence preserved)"
       },
       "owner_pause_after_rev709": {
         "status": "PAUSED_BY_OWNER",
@@ -113917,6 +113918,54 @@
         "release_authorized": false,
         "product_acceptance": false,
         "physical_operation_authorized": false
+      },
+      "product_firmware_roadmap": {
+        "status": "PLAN_REVIEWED_OWNER_DIRECTED_PENDING_IMPLEMENTATION",
+        "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
+        "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
+        "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
+        "review_receipt": "spec/review/PRODUCT-FIRMWARE-ROADMAP-REVIEW.json",
+        "plan_sha256": "381fecda2d46b704b8f2d825bda565362175eb6a399196496da3c50cb60aacd1",
+        "baseline_revision": 715,
+        "baseline_main_commit": "5cfdc5497844c476c3f249963c202418ed66cdd7",
+        "baseline_verified_source": "3faa221d747c1562c9188e35b131c4c4ca87a662",
+        "counts": {
+          "original_requirements": 89,
+          "original_tasks": 342,
+          "original_modules": 33,
+          "original_features": 18,
+          "original_safety_requirements": 14,
+          "original_decisions": 17,
+          "original_ports": 62,
+          "original_workflow_phases": 24,
+          "original_product_tasks_accepted": 0,
+          "independent_dispositions_pending": 249,
+          "physical_p0_open": 5,
+          "optimization_completed": 8,
+          "optimization_total": 16,
+          "scoped_offline_completed": 25,
+          "scoped_offline_total": 25
+        },
+        "review_rounds": 3,
+        "negative_mutations_rejected": 12,
+        "first_on_explicit_resume": "Rev716 / PF-01 with PF-00 reconciliation",
+        "firmware_revision_started": false,
+        "physical_operation_authorized": false,
+        "external_operation_authorized": false,
+        "write_authorized": false,
+        "independent_acceptance": false,
+        "product_acceptance": false,
+        "release_authorized": false,
+        "usb_flasher_in_scope": false
+      },
+      "owner_product_roadmap_after_rev715": {
+        "status": "PAUSED_BY_OWNER",
+        "owner_direction_date": "2027-01-01",
+        "planning_completed_locally": true,
+        "latest_verified_revision": 715,
+        "next_single_revision_on_explicit_resume": 716,
+        "firmware_revision_incremented": false,
+        "count_docs_only_as_revision": false
       }
     },
     "historical_integration_through_rev360": {

@@ -21,6 +21,11 @@ on:
       - 'DEVELOPMENT-BACKLOG.md'
       - 'spec/MODULE-GRAPH.json'
       - 'tools/check_development_workflow.cjs'
+      - 'PRODUCT-FIRMWARE-ROADMAP.md'
+      - 'spec/PRODUCT-FIRMWARE-ROADMAP.json'
+      - 'spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md'
+      - 'spec/review/PRODUCT-FIRMWARE-ROADMAP-REVIEW.json'
+      - 'tools/check_product_firmware_roadmap.py'
       - 'tools/check_product_preflight.cjs'
       - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'tools/check_product_scope_dossier.cjs'
@@ -68,6 +73,11 @@ on:
       - 'DEVELOPMENT-BACKLOG.md'
       - 'spec/MODULE-GRAPH.json'
       - 'tools/check_development_workflow.cjs'
+      - 'PRODUCT-FIRMWARE-ROADMAP.md'
+      - 'spec/PRODUCT-FIRMWARE-ROADMAP.json'
+      - 'spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md'
+      - 'spec/review/PRODUCT-FIRMWARE-ROADMAP-REVIEW.json'
+      - 'tools/check_product_firmware_roadmap.py'
       - 'tools/check_product_preflight.cjs'
       - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'tools/check_product_scope_dossier.cjs'
@@ -107,6 +117,8 @@ jobs:
           fetch-depth: 0
       - name: Validate workflow coverage and gate order
         run: node tools/check_development_workflow.cjs
+      - name: Validate product firmware roadmap and negative plan mutations (offline)
+        run: python3 -B tools/check_product_firmware_roadmap.py all --negative
       - name: Inventory product admission gaps (offline only)
         run: node tools/check_product_preflight.cjs
       - name: Verify pinned draft product scope dossier

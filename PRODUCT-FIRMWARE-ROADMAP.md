@@ -1,0 +1,451 @@
+# THERMION — Usable product firmware roadmap (owner-directed plan 01)
+
+**Status: planning only — Rev715 remains the last verified non-actuating software revision. No Rev716 started.** This plan supersedes RM-01–06 for future prioritization, but preserves their historical scoped evidence and all original requirement/task identities. It does not reclassify a diagnostic/qualification panel as a usable product.
+
+## 1. Exact comparison baseline
+
+- Live main at audit start: `5cfdc5497844c476c3f249963c202418ed66cdd7`, tree `078d1f797b566e6b384dac9d5fb94ae55c24e182`. Exact verified firmware source: `3faa221d747c1562c9188e35b131c4c4ca87a662`. [Rev715 receipt](spec/review/CANDIDATE-SELECTED-DELIVERY-REV715-VERIFIED.json); [delivery manifest](spec/review/SOFTWARE-DELIVERY-REV715.json).
+- Actual selected non-actuating profile compiles 93 first-party units, with exact source-byte hashes checked. Native 5515/5515 per sanitizer profile, SDK Linux 9/9, actual Chromium 31/31, source workflows/jobs 6/8. Selected C3 image 695120 B; generated slot remaining 353456 B. These are original scoped results, not new tests or physical runtime.
+- The actual [selected root](firmware/candidate_signed_exchange/main/selected_runtime.hpp) uses MockBoard/MockHal and immutable unconfigured storage, trust, Wi-Fi and maintenance inputs. Its selected application cannot start a network operation or grant physical I/O. The retained preview bridge and selected status probe are not registered. A compiled source can be garbage-collected or never reach the selected runtime; compiling it does not establish product operation.
+- The [original logo](assets/branding/thermion-logo.webp) is exact owner-approved source (58,178 B), but the embedded asset uses a T and wordmark rather than the actual logo/favicon. Raw HTML is 16,315 of 16,384 B; gzip 5,758 of 8,192 B. An embedded derivative needs genuine size/provenance and contrast verification, not a silent cap change.
+- All 89 neutral NR, 342 original tasks, 33 declared modules, 62 port records, 18 features, 14 SAF, 17 decisions and 24 original workflow phases are covered in the [machine-readable crosswalk](spec/PRODUCT-FIRMWARE-ROADMAP.json) and [human-readable acceptance matrix](spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md). These neutral records remain draft; mapping does not admit actual provider or scope.
+
+## 2. Product functionality gaps
+
+| Area | Rev715 actually selected | Required product outcome / gap |
+| --- | --- | --- |
+| Local thermal core | Mock board/HAL, mock sensor/safety/regulation/fan/heater/modes; no qualified live measurement/output | Independently qualified board/sensing/protection and actual selected local control/modes/user behavior; separate specialist scope PF-09/10/11. No activation instructions in this plan. |
+| User interface | Actual responsive static asset; console overview, read-only fixture; placeholder T | Branded accessible real embedded UI, truthful identity, valid history, user-visible supported settings and fault UX, and actual admitted selected service and controls. PF-01/02/03/08/11. |
+| Configuration | MockConfig plus typed/NVS/durable fixtures; selected provider unavailable | Non-operational fixture and actual admitted durable product preferences, fault history, versioned migration/reset/restore dispositions. PF-02/11. |
+| Wi-Fi + API/service | Wi-Fi unconfigured; selected owner-local read-only GET/HEAD; isolated signed/SDK TLS loopback, no selected listener/trust | First-run setup, readiness/reconnect and actual admitted local service + trust/credential policy. PF-03/04/08/11. No external operation here. |
+| Printers | Four original parsers compiled; synthetic Moonraker only, no selected provider | Owner review selects relevant conditional model/dialect(s), actual compatibility/trust, advisory-only behavior. PF-05/08. |
+| Diagnostics/resources | Console mock/boot and static link; actual runtime metrics unavailable | Bounded truthful diagnostics + qualified actual matched RAM, CPU, Flash, Wi-Fi, stability. PF-06/12. |
+| Update/recovery | Exact quarantined archive and offline recovery; many lifecycle fixtures; no installed/OTA product provider | Actual compatible reviewed firmware identity, offline verification, separately authorized maintenance and recovery. PF-07/09/13. |
+| Production | Non-actuating, unconfigured, no target device execution | One actual admitted selected product composition, no test hooks/mocks as real providers, exact integrated acceptance and freeze. PF-11/12/13/14. |
+
+
+### Complete module inventory
+Source files and selected compiled source paths are recorded per logical module in the JSON; shared files may map to multiple roles. The table records source/fixture evidence only, never a live device claim.
+
+| Module | Selected disposition | Exact compiled source associations | Observed gap | Primary packet |
+| --- | --- | --- | --- | --- |
+| thm_contracts | CONTRACTS_AND_SELECTED_HEADER_SCOPE | 0 | Versioned contracts in host/target/software candidate; actual product contract and feature identity not frozen. | PF-00 |
+| thm_platform | SELECTED_SDK_CLOCK_AND_FIXTURES | 4 | SDK clock, entropy/boot observation and owner loops exist; product timing/context/watchdog/resource budgets not qualified. | PF-06 |
+| thm_board | MOCK_UNQUALIFIED | 1 | Selected MockBoard explicit unqualified descriptor; actual board/variant identity and resource review missing. | PF-09 |
+| thm_hal | MOCK_UNAVAILABLE | 1 | Selected MockHal no qualified actual acquisition, local input/indicator or feedback. | PF-09 |
+| thm_actuator_hal | UNADMITTED_NOT_SELECTED | 0 | Only mock backend source; no actual selected private physical provider; separately qualified. | PF-10 |
+| thm_sensor | MOCK_SELECTED | 1 | MockSensor compiled; selected data null/unavailable; actual calibrated measurement/validity absent. | PF-09 |
+| thm_safety | MOCK_AND_MAINTENANCE_FIXTURE | 2 | MockSafety and maintenance admission compiled; independent qualified actual protection not established. | PF-10 |
+| thm_output_gate | MOCK_SELECTED | 1 | Mock output gate and exclusive mock fixture exist; no real qualified load backend or actual output authority. | PF-10 |
+| thm_regulation | MOCK_SELECTED | 1 | Mock regulation compiled; no admitted actual regulation/plant/limits or target operation. | PF-10 |
+| thm_heater | MOCK_SELECTED | 1 | Mock heater request module; actual control is not admitted. | PF-10 |
+| thm_fan | MOCK_SELECTED | 1 | Mock fan module; qualified capability/feedback, control and cooling absent in selected profile. | PF-10 |
+| thm_modes | MOCK_INTENT_AND_OWNERS | 3 | Mock modes and remote STOP/maintenance owners; no admitted actual mode journey or physical local STOP. | PF-10 |
+| thm_runtime | OWNER_LOOP_SCOPED | 3 | Host/target runtime and selected serialized root/owner loop; full admitted product orchestration not selected. | PF-11 |
+| thm_config | MOCK_PREF_AND_CONFIG_OWNER | 3 | MockConfig, typed maintenance/preference owners and fixture results; selected durable preference unavailable. | PF-02 |
+| thm_storage | SDK_NVS_SOURCE_NOT_CONFIGURED | 9 | NVS local/profile/boot/manifest/journal and lease sources; selected local storage unconfigured, exact product partitions and durable outcomes absent. | PF-02 |
+| thm_wifi | SDK_SOURCE_UNCONFIGURED | 10 | Network status/setup, station driver/lifecycle/events and SDK probes compiled; selected Wi-Fi unconfigured; no actual AP/STA/credential/RF evidence. | PF-04 |
+| thm_tls | ACTUAL_SDK_LINUX_LOOPBACK_ONLY | 1 | Actual SDK TLS fixture and trust failure cases; no admitted selected external trust/endpoint. | PF-03 |
+| thm_http | ISOLATED_TRANSPORT_FIXTURES | 10 | HTTP bounded parser and signed/loopback/socket worker sources; actual device web listener absent. | PF-03 |
+| thm_mqtt | WIRE_AND_LOOPBACK_ONLY | 2 | MQTT message reader/API wire compiled, loopback/mock sources; actual selected MQTT transport not configured. | PF-03 |
+| thm_websocket | WIRE_AND_LOOPBACK_ONLY | 1 | WebSocket API wire compiled, loopback/mock parser source; actual selected WebSocket service not configured. | PF-03 |
+| thm_auth | SIGNATURE_TRUST_FIXTURES | 9 | Signed auth, challenge, peer provisioning and verifier sources; no actual selected credentials or trusted external session. | PF-03 |
+| thm_api | LOCAL_READ_ONLY_SELECTED | 4 | Native/signed API owner and wire source; selected owner-local GET/HEAD only, no product endpoint or mutation. | PF-03 |
+| thm_provisioning | SOURCE_ONLY_NOT_SELECTED | 0 | Wi-Fi setup and preference client sources exist; actual selected first-run provider and BLE selection absent. | PF-04 |
+| thm_printer_common | GROUPED_ADVISORY_NOT_SELECTED | 2 | Provider-neutral contract and candidate printer root; no selected provider/admitted external transport. | PF-05 |
+| thm_printer_bambu | PARSER_COMPILED_NOT_ADMITTED | 1 | Bambu report observation parser and native advisory source; no actual model/dialect/endpoint selected. | PF-05 |
+| thm_printer_klipper | SYNTHETIC_MOONRAKER_ONLY | 1 | Moonraker parser compiled; three synthetic SDK trials only, no real selected provider. | PF-05 |
+| thm_printer_snapmaker | PARSER_COMPILED_NOT_ADMITTED | 2 | Snapmaker status observation/request parser and native advisory source; real provider not selected. | PF-05 |
+| thm_printer_prusa | PARSER_COMPILED_NOT_ADMITTED | 1 | PrusaLink observation parser and native advisory source; real provider not selected. | PF-05 |
+| thm_local_ui | CONSOLE_AND_MOCK_NAVIGATION | 1 | Mock local UI compiled; selected console default overview, fixture four-page navigation; physical input/indicator unavailable. | PF-01 |
+| thm_web_ui | EMBEDDED_STATIC_AND_BROWSER_FIXTURE | 8 | Actual HTML/gzip asset, status projection and worker/probe sources. No real network registration, no original logo/favicons or actual settings/control/data charts. | PF-01 |
+| thm_update | OFFLINE_QUARANTINE_AND_FIXTURES | 8 | Update lease/maintenance/staging/boot/receipt sources; actual OTA/image/boot provider not admitted. | PF-07 |
+| thm_diagnostics | CONSOLE_MOCK_AND_BOOT_LINK | 4 | Mock diagnostics and API mode status compiled; SDK sampler/boot/link only, no real device fault/history/metrics. | PF-06 |
+| thm_app | SELECTED_NON_ACTUATING_ROOT | 2 | SelectedRuntimeRoot with MockBoard/MockHal/unconfigured providers; candidate application and exact 93 compiled units; no actual product composition. | PF-11 |
+
+
+## 3. Execution route and acceptance gates
+
+**Product definition:** an actual, admitted THERMION firmware with required core, selected product features and providers functioning as one coherent product, real embedded user journeys and truthful status. It is not a successful compiler run, mock mode demonstration, branded dashboard or quarantined package. Actual safety/control, board/field, credentials, installation and acceptance remain separately qualified and authorized.
+
+**Parallel in-scope lane:** PF-00–07 and PF-16 can advance as useful software-only outcomes while independent/hardware gates wait. PF-08–15 are gated where applicable; PF-17 is excluded. Dependency order protects real qualification without unnecessarily blocking unrelated software. Conditional providers can be closed only by reviewed explicit non-applicability or appropriate evidence, never fabricated PASS. The original 342 tasks remain unchanged.
+
+| Packet | Deliverable | Primary original tasks | Prerequisites | Lane |
+| --- | --- | --- | --- | --- |
+| PF-00 | Exact baseline, product scope and separation | 14 | — | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-01 | Product-facing web and local UI journey (first implementation Rev716) | 20 | PF-00 | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-02 | Durable non-operational configuration and fault presentation | 13 | PF-00 | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-03 | Versioned application API, read-only HTTP and scoped secure service | 27 | PF-00, PF-01 | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-04 | Wi-Fi first-run setup and readiness lifecycle | 3 | PF-00, PF-02, PF-03 | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-05 | Selected printer advisory product experience | 11 | PF-00, PF-03, PF-04 | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-06 | Passive diagnostics, resource and bounded ownership evidence | 13 | PF-00, PF-01, PF-02, PF-03 | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-07 | Maintenance and offline firmware recovery | 16 | PF-00, PF-02, PF-03 | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-08 | Qualified radio, trust, external service and optional printer admission | 1 | PF-03, PF-04, PF-05, PF-09, PF-15 | SEPARATELY_QUALIFIED_SPECIALIST_AND_OWNER_GATE |
+| PF-09 | Qualified board, sensor, local input and recovery prerequisites | 25 | PF-00, PF-15 | SEPARATELY_QUALIFIED_SPECIALIST_AND_OWNER_GATE |
+| PF-10 | Thermal core, local modes and independent safety qualification | 75 | PF-09 | SEPARATELY_QUALIFIED_SPECIALIST_AND_OWNER_GATE |
+| PF-11 | One actual admitted product composition and user journey integration | 6 | PF-00, PF-01, PF-02, PF-03, PF-04, PF-05, PF-06, PF-07, PF-08, PF-09, PF-10, PF-15 | SEPARATELY_QUALIFIED_SPECIALIST_AND_OWNER_GATE |
+| PF-12 | Integrated acceptance and four-lane product resources | 86 | PF-06, PF-11, PF-15 | SEPARATELY_QUALIFIED_SPECIALIST_AND_OWNER_GATE |
+| PF-13 | Freeze final compatible firmware and recovery delivery | 6 | PF-07, PF-11, PF-12, PF-15 | SEPARATELY_QUALIFIED_SPECIALIST_AND_OWNER_GATE |
+| PF-14 | Controlled release and handover | 1 | PF-13 | SEPARATE_INDEPENDENT_REVIEW_AND_OWNER_GATE |
+| PF-15 | Provenance, security decisions, applicability and independent review | 9 | PF-00 | SEPARATE_INDEPENDENT_REVIEW_AND_OWNER_GATE |
+| PF-16 | Conditional capabilities and residual research | 6 | PF-00 | SOFTWARE_ONLY_NO_DEVICE_OR_EXTERNAL_OPERATION |
+| PF-17 | Owner-excluded USB Flasher ledger | 10 | — | EXCLUDED_BY_OWNER |
+
+
+### Packet definition of done
+
+#### PF-00 — Exact baseline, product scope and separation
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+**Applicability:** Draft planned required/conditional scope only; no selection admission. Can be completed as part of first product feature work.
+
+Deliverables:
+- Draft product capability/provider/contract selection distinct from the Rev715 non-actuating profile; no provider auto-selection.
+- One explicit selected product composition manifest proposal, per-feature applicability, module ownership and excluded operations; exact baseline pins.
+
+Acceptance:
+- All 18 neutral features have proposed disposition and decision routes; required core cannot be silently omitted.
+- Separate simulated, non-actuating target, proposed product and admitted product configurations; unavailable providers cannot turn into mock-success data.
+- Review exact build/ports and ownership impact before implementation; no physical authority implied.
+
+**Excluded operation / claim:** Do not select actual board, safety values, credentials or product admission.
+
+#### PF-01 — Product-facing web and local UI journey (first implementation Rev716)
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+
+Deliverables:
+- Actual embedded asset with approved brand derivative, favicon/identity, responsive navigation, overview, history, settings and fault/diagnostic presentation; stable versioned status/capability contract.
+- End-to-end offline user journey using existing safe local owner and explicit fixture data; meaningful observed/unavailable/stale/rejected states; local/browser parity.
+- Product screen design for temperature, mode, fan, timer, provisioning, printer and maintenance with unadmitted actions visibly unavailable; no operational controls.
+- Include one meaningful non-operational user action through existing safe fixture owner (for example a passive preference with explicit result or navigation/status refresh); PF-02 owns durable persistence qualification, not a fabricated saved state.
+
+Acceptance:
+- Use owner-approved original logo unchanged in source storage and verifiably derived embedded representation; asset included in actual build and browser so no substitute preview.
+- Verify desktop/mobile, keyboard, readable contrast, status/identity, error/loss/stale/cache and excluded capabilities in real Chromium on exact asset.
+- Current raw/gzip limits 16384/8192 B: new actual packed asset must fit or a separately justified, reviewed bound change plus exact C3 partition/resource evidence; no silent relaxation.
+- Every active safe interaction has an exact status/owner outcome in a software fixture; controls requiring unavailable providers remain unavailable. Do not mark live temperature, control, setup or maintenance as product-pass.
+- At least one end-to-end safe interaction produces a real owner outcome in the exact fixture, and unavailable product controls remain disabled, not empty clickable simulations.
+
+**Excluded operation / claim:** No fabricated data, live device listener, credentials, physical control or maintenance action.
+
+#### PF-02 — Durable non-operational configuration and fault presentation
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+
+Deliverables:
+- Reuse typed configuration, preference owner, durable local-service and NVS fixture paths; integrate non-operational preference changes and explicit persistence outcomes in a safe selected/SDK fixture.
+- Versioned schema, restore, rejection, local/web state consistency and bounded fault/history reporting; production persistence and destructive actions separately gated.
+
+Acceptance:
+- Allowed preference round-trip yields separately observed accepted, durable and notified outcomes; invalid, interrupted, stale, reset/restart and lost notification cases preserve valid state or explicit unavailable.
+- No prior transient operational intent restored; schema/identity and fault/privacy behavior verified. Mock persistence never labeled device NVS.
+- Show actual chosen non-operational preference result on the user surface, not just a unit test. Qualified real partition/NVS evidence remains required before production claims.
+
+**Excluded operation / claim:** No on-device flash writes, provisioned secrets, destructive reset, product persistence or operational intent.
+
+#### PF-03 — Versioned application API, read-only HTTP and scoped secure service
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+
+Deliverables:
+- Reuse existing HTTP parser, signed exchange, bounded worker/owner, SDK TLS and status contracts; integrate admitted isolated loopback software journey.
+- Versioned capability/status API and safe non-operational request/response fixtures with explicit authorization and privacy; selected service integration plan, no real endpoint.
+
+Acceptance:
+- Exact local loopback requests return real generated state with matching schema/boot/config identity, not hard-coded physical measurements; invalid/stale/oversized inputs rejected.
+- Scoped authorization, trust failure, cancellation/teardown, backlog and allocation failure tests preserve ownership; no unauthenticated mutation or external control.
+- Report compile versus retained versus invoked; C3 target link and SDK Linux loopback only. No product listener claim until PF-08/PF-11.
+
+**Excluded operation / claim:** No externally reachable service, real credentials or operational commands.
+
+#### PF-04 — Wi-Fi first-run setup and readiness lifecycle
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+
+Deliverables:
+- Integrate existing network owner, Wi-Fi setup/profile, station trial/lifecycle and SDK event fixtures; real first-run UX state model for setup, failure, reconnect, cancellation and restart.
+- Specify AP/STA application selection and optional provisioning only as proposal; no BLE implied.
+
+Acceptance:
+- Isolated software fixture first-run, invalid input, cancellation, loss, reconnect, old-session refusal and persistence failure outcomes visible and separately identified.
+- No secret logged or rendered; stale sessions retire; association/IP/trust/application readiness remain separate; local status continues under service failure.
+- Physical RF/AP/STA and actual credential/provisioning admission require PF-08; no simulated connection represented as actual.
+
+**Excluded operation / claim:** No radio activation, real network setup, live credentials or field access.
+
+#### PF-05 — Selected printer advisory product experience
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+**Applicability:** Applicable selected providers: scoped exact fixture evidence; other providers may complete planning by independently reviewed explicit unselected/conditional disposition, never PASS.
+
+Deliverables:
+- Reuse provider-neutral contracts and four existing parser/adapters; route separately conditioned Bambu, Klipper/Moonraker, Snapmaker and Prusa provider choices.
+- Offline model/firmware/capability, identity, units, stale/missing/loss/error UX; provider-specific fixture compatibility matrix.
+
+Acceptance:
+- For each selected provider, prove exact allowed dialect with authorized fixtures, model/firmware identity and per-field semantics; unsupported fields and no provider remain unavailable.
+- Read-only advisory cannot authorize heat or replace local safety; invalid/missing/stale/duplicate/late/out-of-order fields never become current.
+- Actual model/firmware/transport compatibility and credential admission required in PF-08.
+- Unselected provider families have reviewed conditional disposition, not fake PASS.
+
+**Excluded operation / claim:** No real printer, external peers/credentials or printer-driven operational modes.
+
+#### PF-06 — Passive diagnostics, resource and bounded ownership evidence
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+
+Deliverables:
+- Integrate truthful bounded fault/history, reset reason, resource/status and unavailable metrics presentation; reuse SDK sampling, budget and evidence intake.
+- Exact selected target static fit, passive host/SDK instrumentation and matched software evidence; catalog pending Flash/RAM/CPU/RF measurements.
+
+Acceptance:
+- Show provenance, validity, age, units, diagnostic loss and reset reason; no secret/log overload or implied measured device data.
+- Match source/features/toolchain/workload for comparisons; exact ELF/MAP/BIN and partition capacity; no regression to ownership/teardown, trust or evidence bounds.
+- Retain 8/16 historical optimization evidence, fill remaining only when matching qualified runtime observations are available in PF-12; no guessed latency/CPU/heap figures.
+
+**Excluded operation / claim:** No actual device resource measurements, radio operation or safety behavior claim.
+
+#### PF-07 — Maintenance and offline firmware recovery
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+
+Deliverables:
+- Reuse Rev706–715 archive/receipt/partial SPDX, current update/boot/lease/rollback state-machine fixtures and user/service guide.
+- Read-only maintenance screen, offline exact-image verification, simulated lifecycle and failure outcomes; distinguish staging, selection, boot, confirmation and rollback.
+
+Acceptance:
+- Exact source/tree, image/dependency/partition identity, byte-recovery and notice observations; mismatched, corrupt, wrong-scope and unauthorized artifacts rejected in offline evidence.
+- Lifecycle interruption/repetition/mismatch/outcome fixtures distinguish pending, staged, confirmed and refused without permitting real writes; do not infer secure boot or installed state.
+- Product update/actual recovery compatibility and physical installation/release remain separate PF-09/PF-13/PF-14 gates.
+
+**Excluded operation / claim:** No flash/OTA/eFuse, boot selection on device, release, USB Flasher, destructive operation or uploaded binary.
+
+#### PF-08 — Qualified radio, trust, external service and optional printer admission
+
+**Entry gates:** G-EXTERNAL, G-PHYSICAL, G-INDEPENDENT
+**Applicability:** Required actual service/transport for approved selected WEB/RADIO; optional printer/provider evidence only if selected. Reviewed nonapplicability for optional items never substitutes required service evidence.
+
+Deliverables:
+- Separate actual qualified evidence and owner selection for applicable radio, local network service, credentials/trust and optional printer devices.
+- Qualified field/network evidence for selected model/dialect only; no compulsory all-provider or all-transport selection.
+
+Acceptance:
+- Applicable actual provider/credential/endpoint identity and relevant reviewed security/capability acceptance records exist for exact scope.
+- Selected service availability and loss/recovery, privacy, trust, resource and local independence demonstrated under separately authorized qualified work; no evidence substitution.
+- If no selected printer provider, explicit reviewed unavailability and applicability; no claim of external compatibility from parser/loopback.
+
+**Excluded operation / claim:** Planning gate only; no external connection, physical radio, credentials or field execution authorized here.
+
+#### PF-09 — Qualified board, sensor, local input and recovery prerequisites
+
+**Entry gates:** G-PHYSICAL, G-INDEPENDENT, G-P0-01, G-P0-03, G-P0-04, G-P0-05
+
+Deliverables:
+- Obtain actual qualified board/variant, sensing, metrology, independent protection and boot/recovery evidence; local physical control/indicator and qualified input scope.
+- Maintain exact independent P0 gate records and qualified specialist decisions.
+
+Acceptance:
+- Qualified specialist independently signs actual board/measurement/protection and flash/security/recovery identity evidence covering existing applicable NR and SAF obligations.
+- Unknown identity, capability, calibration or protection remains unavailable and prevents admission.
+- No mock board, sensor, GPIO claims or inferred physical isolation accepted; no actual device action in this plan.
+
+**Excluded operation / claim:** No physical-design or test procedure, GPIO/polarity, numeric limits, installation, eFuse or physical operation.
+
+#### PF-10 — Thermal core, local modes and independent safety qualification
+
+**Entry gates:** G-PHYSICAL, G-INDEPENDENT, G-P0-01, G-P0-02, G-P0-03, G-P0-04
+
+Deliverables:
+- Qualified specialist scope for actual measurement, heater/fan, independent safety, output ownership, local STOP, manual/AUTO/filter/drying/timer behaviors and protective dependencies.
+- Assess existing non-actuating simulation and original module evidence as inputs only; product control implementation/validation deliverables separately governed.
+
+Acceptance:
+- All applicable local thermal/control and 14 SAF requirements receive independent exact-scope qualified evidence including predefined acceptance envelope, real observation and failure dispositions.
+- Every selected mode meets approved behavior and independent protection criteria; unavailable/unsupported modes remain denied; explicit no automatic rearm.
+- No product-output, deadline, physical protection or performance acceptance inferred from host/SDK tests or compile/link.
+
+**Excluded operation / claim:** Planning and evidence disposition only; no implementation or instructions for activation/control chain, tuning, hazardous tests or bypass.
+
+#### PF-11 — One actual admitted product composition and user journey integration
+
+**Entry gates:** G-PRODUCT-BUILD, G-PHYSICAL, G-INDEPENDENT, G-EXTERNAL, G-P0-01, G-P0-02, G-P0-03, G-P0-04, G-P0-05
+**Applicability:** All required and selected actual providers qualified; optional unselected packets may satisfy dependency only by reviewed explicit applicability, not fake success.
+
+Deliverables:
+- Exact owner-admitted selection and product composition separate from non-actuating build; link selected qualified providers and app as one coherent product; complete selected journey from setup to normal operation and unavailable cases.
+- Product controls only for formally admitted selected capabilities; shared real state, configuration and diagnostics, no mock fallback as valid actual data.
+- Freeze the exact admitted pre-acceptance candidate and qualified context BEFORE executing formal acceptance; acceptance later binds identical bytes.
+
+Acceptance:
+- Generated true product module/dependency/profile manifest, exact SDK/lock/toolchain/ELF/MAP/BIN and feature/board identity; inspect actual linked/retained/entry-reachable provider roles and production test-exclusion.
+- Every applicable user journey demonstrated end-to-end on the same exact admitted composition; distinguish selected provider, live observation, requested/accepted/applied/observed/unknown and independent evidence; no unadmitted route.
+- Applicable provider and all relevant gates have reviewed closure; no product-ready assertion from a profile with mock board, unavailable required provider or unqualified control.
+
+**Excluded operation / claim:** No product build or device execution prior to separate admission; no reference code or controls outside qualified scope.
+
+#### PF-12 — Integrated acceptance and four-lane product resources
+
+**Entry gates:** G-PHYSICAL, G-INDEPENDENT, G-ACCEPTANCE-EXECUTION
+**Exit gate evidence:** G-PRODUCT-ACCEPTANCE
+
+Deliverables:
+- Execute only separately authorized, exact integrated acceptance on frozen candidate: 25 AC domains, applicable 89 NR/14 SAF and 342-task registry dispositions; measured Flash/RAM/CPU/Wi-Fi and stability.
+- Resolve measured regression/blocker without disabling safety, trust or required diagnostics; full relevant negative and feature regressions.
+
+Acceptance:
+- No unmatched profile/workloads, no unqualified metric; 16-point optimization ledger retains existing 8/16 and required applicable remaining measurements have reviewer dispositions.
+- All applicable original acceptance objectives traced to exact evidence, reviewed conditional/owner exclusions not counted PASS; independent acceptance recorded by actual reviewer.
+- No required feature left merely simulated/unavailable, no unexplained open critical defects, no product acceptance without every relevant gate.
+
+**Excluded operation / claim:** No self-acceptance, unapproved physical work or invented numbers; no release authorization.
+
+#### PF-13 — Freeze final compatible firmware and recovery delivery
+
+**Entry gates:** G-PRODUCT-ACCEPTANCE, G-INDEPENDENT, G-P0-05
+
+Deliverables:
+- Freeze exact actual admitted source/tree, feature/board identities, build dependencies, ELF/MAP/BIN and hashes with approved compatible packaging and user/service docs.
+- Update exact artifact provenance, license decisions, SBOM/attribution and reproducibility, not only partial Rev715 observations.
+- Prepare the quarantined final package without requiring release authorization in advance; PF-14 alone requests the actual separate publication decision.
+
+Acceptance:
+- Artifact identity, independent review, accepted applicable compatibility and legal/notice dispositions bind identical bytes; any change invalidates affected acceptance.
+- Local recovery verified with approved compatible exact inputs; no speculative address or write plan.
+- Delivery always separates local quarantine from authorization/distribution; USB Flasher omitted.
+
+**Excluded operation / claim:** No device flash/OTA/eFuse or publication; no package release without separate owner/independent decisions.
+
+#### PF-14 — Controlled release and handover
+
+**Entry gates:** G-RELEASE, G-PRODUCT-ACCEPTANCE, G-INDEPENDENT
+
+Deliverables:
+- Separate release decision, signed scope/evidence, authorized artifact publication and handover.
+
+Acceptance:
+- Exact approved bytes and scope only; release record, compatibility limitations, provenance, support and service docs match independently accepted candidate.
+- Absent owner release authorization, retain quarantined local evidence with no release creation or upload.
+
+**Excluded operation / claim:** No release action in this roadmap preparation.
+
+#### PF-15 — Provenance, security decisions, applicability and independent review
+
+**Entry gates:** G-INDEPENDENT
+**Applicability:** Actual independent provider/board/product admission and legal dispositions are still required where applicable. Technical evidence preparation before reviewer is allowed and not independent approval.
+
+Deliverables:
+- Prepare reviewed requirement/risk/threat/selection records, independent decision intake, exact toolchain/dependency/legal/source attribution; 249 historical independent dispositions remain pending.
+- Continue original source-exposed engineering under THM-POL-001/002, never present self review as independent.
+
+Acceptance:
+- 17 original decision IDs retain actual closure evidence or OPEN; effective license/linked attribution and unresolved LOAD evidence either resolved or reviewed explicitly applicable.
+- All 14 SAF, 18 features, 89 NR, 342 tasks and original evidence denominators remain traceable; independent review and product admission not silently granted.
+- Owner and actual reviewer decide selected scope and legal/acceptance boundaries; technical self checks may be prepared before independent decision.
+
+**Excluded operation / claim:** No independent, legal, product or release sign-off by this agent.
+
+#### PF-16 — Conditional capabilities and residual research
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+
+Deliverables:
+- Only selection-driven residual: BLE, optional transport families, extra helper/HA/peer, optional fan feedback, authorized provider evidence, development profile; not automatic requirements.
+- Review any historical residual research only for a material selected requirement.
+
+Acceptance:
+- Each unselected or conditional capability retains original applicability/decision route, no hidden feature addition, no fake PASS.
+- Selected extension has separately reviewed rationale, costs, provenance and gates; production excludes development hooks.
+
+**Excluded operation / claim:** No unselected heating, added physical scope, reference assets or external system operation.
+
+#### PF-17 — Owner-excluded USB Flasher ledger
+
+**Entry gates:** Software-only or excluded scope; does not grant physical authority.
+
+Deliverables:
+- Retain original USB tasks for traceability only; neither Windows USB Flasher nor its installer, device operation, maintenance, packaging or delivery is in this project.
+- Shared firmware image identity stays in PF-07/PF-13 without USB-tool work.
+
+Acceptance:
+- Each USB tool task and USB installation package remains explicitly excluded, not passed or deleted.
+
+**Excluded operation / claim:** No USB Flasher development, testing, device operation, packaging or delivery.
+
+## 4. End-to-end user journeys — acceptance separate from demonstration
+
+| Journey | First work | Exact product evidence | Positive and negative criteria |
+| --- | --- | --- | --- |
+| First run / brand / device identity | PF-01 | PF-11 | Actual asset logo and capability/version/identity, first-run vs configured status, mobile/keyboard. / Missing/wrong identity: explicit unavailable; no fake actual device. |
+| Status and temperature history | PF-01 | PF-11 | Current valid observations distinguish units, identity, age/history and unavailable/stale. / Invalid/missing/lost data clears or marks unavailable; no invented live sensor. |
+| Local controls and operational modes | PF-10 | PF-12 | Only individually admitted selected modes with actual qualified scope, independent protection and truthful request/outcome state. / Unadmitted mode/control unavailable; no unauthorized mutation or physical claim. |
+| Passive preferences and persistence | PF-02 | PF-11 | Valid non-operational preference shows accepted vs durable vs notification and shared readback. / Invalid/interrupted/stale/restart/notification loss truthfully represented. |
+| Wi-Fi setup / reconnect / loss | PF-04 | PF-11 | First-run, configured, failure, reconnect and local continuity; real trust/credentials only admitted. / Loss/replay/invalid setup fails without reporting a fake connection or secret disclosure. |
+| Actual web service and authorization | PF-03 | PF-11 | Authenticated scoped selected service and schema identity, exact permitted read-only/nonoperational behavior. / Invalid/rejected/unauthorized/replayed/missing provider and teardown cases fail closed. |
+| Printer advisory | PF-05 | PF-11 | If selected, known model/firmware/capability and per-field freshness/units; actual qualified provider evidence. / No provider/unsupported/stale/malformed/lost fields unavailable, no control authority. |
+| Faults and diagnostics | PF-06 | PF-12 | Bounded historical/current fault, reset, observation and resource display with provenance. / Invalid/stale/lost data and diagnostic pressure do not confer authority or misstate physical effects. |
+| Update/recovery | PF-07 | PF-13 | Exact compatible candidate and offline verification, distinct maintenance states; formal installation separately authorized. / Wrong identity, unauthorized/corrupt data/refused or interrupted lifecycle remains refused or unavailable, no writes. |
+| Production separation and resource stability | PF-11 | PF-12 | Exact accepted product composition excludes mocks/test hooks, measures applicable resource envelope. / Changed feature/source/identity or unexplained regression invalidates affected acceptance. |
+| Delivery, legal and formal acceptance | PF-13 | PF-14 | Exact authorized bytes, scope, guide, compatibility, traceability/legal and actual independent evidence. / No release on missing authority/changed bytes/partial evidence. |
+
+
+All 11 journeys have explicit offline fixture and actual product acceptance boundaries in the JSON. For operational controls and physical observations only independent qualified and authorized evidence can establish actual behavior. All required features must demonstrate real applicable end-to-end evidence; conditional/unselected ones remain explicitly unavailable.
+
+## 5. Product decisions, safety and release
+
+| Decision | Required decision subject | Route | Actual status |
+| --- | --- | --- | --- |
+| D01 | Board revision, pin/net roles, polarity, variants and peripheral lifecycle | PF-09 | OPEN |
+| D02 | Independent protection, allowable thermal envelope, fault/revoke thresholds and deadline | PF-10 | OPEN |
+| D03 | Monotonic clock, timing, watchdog, interrupt and response budgets | PF-10 | OPEN |
+| D04 | Sensor identities, reference chain, range, calibration, uncertainty and freshness limits | PF-09 | OPEN |
+| D05 | Fan/load capabilities, feedback and protective cooling conditions | PF-10 | OPEN |
+| D06 | Regulation algorithm parameters, plant model, switching and performance envelope | PF-10 | OPEN |
+| D07 | Effective SDK, toolchain, libc, ABI, build roots, dependency lock and test profiles | PF-00 | OPEN |
+| D08 | Control modes, source precedence, session lease, re-arm and associated AUTO policy | PF-10 | OPEN |
+| D09 | Printer models, dialects, supported fields, optional integration scope | PF-05 | OPEN |
+| D10 | Config schema, defaults, migration, durable fault and reset preservation | PF-02 | OPEN |
+| D11 | Authentication, trust roots, credential lifecycle, exposure and provisioning policy | PF-03 | OPEN |
+| D12 | Actual flash/boot identity, layout, rollback, security state and compatible recovery | PF-07 | OPEN |
+| D13 | RF profile, reconnect/scan policy, service and workload envelope | PF-04 | OPEN |
+| D14 | Resource bounds, ownership, queue/parser limits and failure policy | PF-06 | OPEN |
+| D15 | Flash, RAM, CPU and Wi-Fi baseline and acceptance budgets | PF-12 | OPEN |
+| D16 | Original logo asset, local gestures, UI contract and accessibility | PF-01 | OPEN |
+| D17 | Independent reviewer/implementer, allowed inputs, licenses and scope admission | PF-15 | OPEN |
+
+
+| Gate | Required evidence or authorization | Current state |
+| --- | --- | --- |
+| G-PHYSICAL | Separate explicit authorization for physical/device/field work; qualified specialist scope and independent safety review. | OPEN_NOT_AUTHORIZED |
+| G-EXTERNAL | Separate owner policy and explicit admission for real peer, service, radio and credentials; no private secrets in records. | OPEN_NOT_AUTHORIZED |
+| G-INDEPENDENT | Actual independent reviewer/evidence/legal scope, never agent self-review. | OPEN_NOT_AUTHORIZED |
+| G-PRODUCT-BUILD | Owner-approved actual product scope, composition and relevant qualified evidence; selected non-actuating link is not product admission. | OPEN_NOT_AUTHORIZED |
+| G-PRODUCT-ACCEPTANCE | Formal applicable exact integrated product acceptance; no mock/host/static link substitution. | OPEN_NOT_AUTHORIZED |
+| G-RELEASE | Explicit owner release/compatible package authorization only after actual acceptance. | OPEN_NOT_AUTHORIZED |
+| G-P0-01 | THM-WP-P0-01 / THM-OPEN-001 actual board/electrical identity and lifecycle. | OPEN_NOT_AUTHORIZED |
+| G-P0-02 | THM-WP-P0-02 / THM-OPEN-002 qualified heater/fan and protection evidence. | OPEN_NOT_AUTHORIZED |
+| G-P0-03 | THM-WP-P0-03 / THM-OPEN-003 qualified measurement/metrology. | OPEN_NOT_AUTHORIZED |
+| G-P0-04 | THM-WP-P0-04 / THM-OPEN-004 independent protection/electrical safety. | OPEN_NOT_AUTHORIZED |
+| G-P0-05 | THM-WP-P0-05 / THM-OPEN-005 qualified boot/flash/security/recovery identity. | OPEN_NOT_AUTHORIZED |
+| G-WRITE | Actual flash/OTA/eFuse action separately authorized; no writes in plan. | OPEN_NOT_AUTHORIZED |
+| G-ACCEPTANCE-EXECUTION | Separate scope authorization for qualified exact-candidate acceptance evidence collection; not acceptance itself. PF-12 exit records actual independent product acceptance or remains blocked. | OPEN_NOT_AUTHORIZED |
+
+
+All five physical P0 and 14 SAF are open; 249 historical independent dispositions and 41 historical partial evidence gaps remain. Scoped offline evidence 25/25 and matched optimization evidence 8/16 do not mean product success. No original product task is formally accepted (0/342). Rev715 partial SPDX/107 notice observations and 25 unresolved LOAD retention entries must not become effective license or complete attribution claims. No Windows USB Flasher work; the ten USB/REL-08 original tasks are retained only to document owner exclusion, no PASS. Firmware-only offline recovery remains in scope.
+
+## 6. Three actual technical plan reviews
+
+| Review | Actual initial finding | Corrected result |
+| --- | --- | --- |
+| 1 — Coverage, source identity and traceability | Logical port labels are not unique: the 62 records have 57 names. Initial coverage check flagged missing/duplicate and incomplete port contracts/evidence. This was a plan/checker issue, not firmware failure. | Preserved all 62 original numbered verification records and exact provider/profile/consumer/contract/verification fields; validate immutable source/tree and all 93 exact compiled source hashes against Rev715. Bound all original requirements/tasks/modules/features/safety/decisions/workflow IDs.; PASS |
+| 2 — Dependencies, feasibility and safety gates | External qualified radio/service lacked board context and independent-decision route; acceptance as its own prerequisite was circular; release was incorrectly placed before quarantine freeze. | Require qualified board and independent scope before actual external qualification; create distinct acceptance-execution gate and actual acceptance exit, freeze exact pre-acceptance candidate, put release authorization only at publication. Retain optional reviewed nonapplicability and isolate safe local/browser sync and scoped concurrency from physical gates.; PASS |
+| 3 — User journeys, task acceptance and closure tiers | Initial journey check flagged early final evidence for Wi-Fi/printer and missing explicit fixture/product tier criteria, task-specific criteria and requirement-specific remaining evidence. 449 validation flags are structural check findings, not 449 firmware defects. | Route Wi-Fi/printer final integrated evidence through actual product composition; distinguish fixture and actual gates for all 11 journeys, add acceptance evidence/criteria and final packet/gates for all 342 tasks and individual gap evidence for all 89 NR; keep write and physical operations separate.; PASS |
+
+
+Final combined validation: 3/3 technical plan checks passed, 12/12 negative mutations rejected. [Review record](spec/review/PRODUCT-FIRMWARE-ROADMAP-REVIEW.json), [checker](tools/check_product_firmware_roadmap.py). These are same-agent technical checks, never independent review, product acceptance or firmware test results. CI records on the exact GitHub plan commit are the source for hosted validation.
+
+## 7. First next concrete revision
+
+**Rev716 / PF-01, on explicit implementation resume only:** reconcile PF-00 proposed selection in the feature bundle; integrate the actual approved brand and functional product-facing embedded UI with a shared truthful capability/status contract, at least one safe end-to-end software fixture user interaction, and the relevant local/browser presentation. Use original logo source and verified derivative; actual asset, Chromium/SDK/native and selected C3 fit only as needed for changed inputs. A purely cosmetic logo change is not the goal. Do not present unqualified controls, live measurements, network provisioning or actual persistent state as available. PF-02 follows for real safe persistence integration, then PF-03/PF-04 for isolated service/setup work. Actual qualified device/product completion follows gated milestones, not an artificial revision counter.
+
+At each revision: identify exact user goal and related original task/NR, inspect existing code, implement only actual gap, run applicable tests, correct failures, verify exact source, update canonical index/state/backlog, record next action, and stop at owner limit. No repeated evidence-only revisions or needless optimization. No automatic implementation in this planning commit.
