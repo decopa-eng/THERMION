@@ -187,6 +187,19 @@ def main():
     if (printer.returncode or [(x["provider"],x["state"]) for x in printer_states]!=expected or
             "THERMION_PRODUCT_PRINTER_JOURNEY 41/41 PASS" not in printer.stdout.splitlines()):
         raise RuntimeError("SDK printer advisory journey failed")
+    # Real existing bounded MockDiagnostics owner inside isolated SDK Linux;
+    # resource values are explicitly generated structure fixtures, no hardware metrics.
+    diag=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="product_diagnostics"),
+                        timeout=12,capture_output=True,text=True)
+    print(diag.stdout,end="")
+    print(diag.stderr,end="",file=sys.stderr)
+    diagnostics=[json.loads(x.removeprefix("THERMION_PRODUCT_DIAGNOSTICS_STATE ")) for x in diag.stdout.splitlines()
+                 if x.startswith("THERMION_PRODUCT_DIAGNOSTICS_STATE ")]
+    expected_diag=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart"]
+    if (diag.returncode or [x["case"] for x in diagnostics]!=expected_diag or
+            any(x["device_measured"] or x["cpu"]!="unavailable" or x["rf"]!="unavailable" for x in diagnostics) or
+            "THERMION_PRODUCT_DIAGNOSTICS_JOURNEY 10/10 PASS" not in diag.stdout.splitlines()):
+        raise RuntimeError("SDK diagnostics owner journey failed")
     # Actual local response and canonical EOF-framed request/one-shot ownership.
     web=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="preview_loopback"),
                        timeout=12,capture_output=True,text=True)

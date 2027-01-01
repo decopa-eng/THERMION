@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev720 / PF-05. Next single revision on explicit resume: Rev721 / PF-06, passive diagnostics, resource and bounded ownership evidence; expose truthful bounded fault/history/reset/resource states with local provenance, age, validity, units and unavailable metrics, reuse SDK/host instrumentation and exact selected C3 static fit. PF-07 maintenance/offline recovery remains; PF-16 selection-driven only. No actual device/RF measurements, device/field, USB Flasher, credentials/peer, independent/product acceptance or release.",
+    "priority": "Complete exact Rev721 / PF-06 source CI, verify bounded owner diagnostic history, loss and validity, reset and resource fixture display, actual selected C3 static fit; record and promote. Owner explicitly authorizes Rev721 and then Rev722/PF-07 only; stop after Rev722. No device/field, USB Flasher, actual RAM/CPU/RF measurement, physical or operational change, independent/product acceptance or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 720,
+    "revision": 721,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev720 / PF-05. Next single revision on explicit resume: Rev721 / PF-06, passive diagnostics, resource and bounded ownership evidence; expose truthful bounded fault/history/reset/resource states with local provenance, age, validity, units and unavailable metrics, reuse SDK/host instrumentation and exact selected C3 static fit. PF-07 maintenance/offline recovery remains; PF-16 selection-driven only. No actual device/RF measurements, device/field, USB Flasher, credentials/peer, independent/product acceptance or release.",
+    "next": "Complete exact Rev721 / PF-06 source CI, verify bounded owner diagnostic history, loss and validity, reset and resource fixture display, actual selected C3 static fit; record and promote. Owner explicitly authorizes Rev721 and then Rev722/PF-07 only; stop after Rev722. No device/field, USB Flasher, actual RAM/CPU/RF measurement, physical or operational change, independent/product acceptance or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
-      "candidate_revision": 720,
-      "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720.json",
+      "candidate_revision": 721,
+      "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-REV721.json",
       "latest_verified_revision": 720,
       "latest_verified_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
       "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev720 / PF-05. Next single revision on explicit resume: Rev721 / PF-06, passive diagnostics, resource and bounded ownership evidence; expose truthful bounded fault/history/reset/resource states with local provenance, age, validity, units and unavailable metrics, reuse SDK/host instrumentation and exact selected C3 static fit. PF-07 maintenance/offline recovery remains; PF-16 selection-driven only. No actual device/RF measurements, device/field, USB Flasher, credentials/peer, independent/product acceptance or release.",
+      "next_executable_action": "Complete exact Rev721 / PF-06 source CI, verify bounded owner diagnostic history, loss and validity, reset and resource fixture display, actual selected C3 static fit; record and promote. Owner explicitly authorizes Rev721 and then Rev722/PF-07 only; stop after Rev722. No device/field, USB Flasher, actual RAM/CPU/RF measurement, physical or operational change, independent/product acceptance or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85493,7 +85493,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "e2c7052eff126ce7a707adf5657d8fd161f3db6b",
+      "candidate_input_commit": "0d903118ca9c270280b2a331805c75897b57e72a",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 717,
@@ -106799,7 +106799,7 @@
         "historical_baseline_note": "Rev715 frozen scoped artifact preserved; Rev717 source is newer and not product accepted or released."
       },
       "product_firmware_roadmap": {
-        "status": "PF05_VERIFIED_SCOPED_PAUSED_BY_OWNER",
+        "status": "PF06_PENDING_EXACT_CI",
         "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
         "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
         "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
@@ -106828,7 +106828,7 @@
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
         "first_on_explicit_resume": "Rev721 / PF-06",
-        "firmware_revision_started": false,
+        "firmware_revision_started": true,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
         "write_authorized": false,
@@ -106836,9 +106836,9 @@
         "product_acceptance": false,
         "release_authorized": false,
         "usb_flasher_in_scope": false,
-        "current_packet": "PF-05",
-        "candidate_revision": 720,
-        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720.json",
+        "current_packet": "PF-06",
+        "candidate_revision": 721,
+        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-REV721.json",
         "latest_verified_revision": 720,
         "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720-VERIFIED.json",
         "completed_scoped_packets": [
@@ -107435,6 +107435,24 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 721
+      },
+      "owner_resume_rev721": {
+        "status": "AUTHORIZED_TWO_REVISIONS",
+        "input_revision": 720,
+        "verification_target": 721,
+        "stop_after_revision": 722,
+        "count_failed_or_docs_only": false
+      },
+      "product_diagnostics_rev721": {
+        "revision": 721,
+        "status": "PENDING_EXACT_CI",
+        "scope": "ACTUAL_SDK_LINUX_BOUNDED_DIAGNOSTIC_OWNER_AND_CHROMIUM_FIXTURE",
+        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-REV721.json",
+        "plan_packet": "PF-06",
+        "target_listener_admitted": false,
+        "physical_operation_authorized": false,
+        "device_metrics_measured": false,
+        "local_diagnostics": "10/10"
       }
     },
     "historical_integration_through_rev360": {

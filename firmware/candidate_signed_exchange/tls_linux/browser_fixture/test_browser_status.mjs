@@ -38,6 +38,10 @@ const printerJourneys=["waiting","current","duplicate_refused","missing","stale"
 const expectedPrinterStates=[[null,"unselected"],...["bambu","klipper","prusa","snapmaker"].flatMap(p=>printerJourneys.map(s=>[p,s]))];
 assert.deepEqual(printerPayloads.map(x=>{const v=JSON.parse(x);return [v.provider,v.state]}),expectedPrinterStates,"SDK printer journeys");
 assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_PRINTER_JOURNEY 41/41 PASS").length,1);
+const diagnosticPayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_DIAGNOSTICS_STATE ")).map(x=>x.slice("THERMION_PRODUCT_DIAGNOSTICS_STATE ".length));
+const expectedDiagnostic=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart"];
+assert.deepEqual(diagnosticPayloads.map(x=>JSON.parse(x).case),expectedDiagnostic);
+assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_DIAGNOSTICS_JOURNEY 10/10 PASS").length,1);
 const observed = payloads.get("observed");
 const changed = patch => JSON.stringify({...JSON.parse(observed),...patch});
 const missingField = JSON.parse(observed); delete missingField.temperature;
@@ -212,6 +216,11 @@ const printerScript=/<script>([\s\S]*?)<\/script>/.exec(printerText);
 assert(printerStyle&&printerScript);
 const printerCsp="default-src 'none'; script-src 'sha256-"+cspHash(printerScript[1])+"'; style-src 'sha256-"+cspHash(printerStyle[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 let printerEnabled=false,printerBody=printerPayloads[0];
+const diagnosticHtml=await readFile(new URL("./diagnostic_fixture.html",import.meta.url));
+const diagnosticText=diagnosticHtml.toString("utf8"),diagnosticStyle=/<style>([\s\S]*?)<\/style>/.exec(diagnosticText),diagnosticScript=/<script>([\s\S]*?)<\/script>/.exec(diagnosticText);
+assert(diagnosticStyle&&diagnosticScript);
+const diagnosticCsp="default-src 'none'; script-src 'sha256-"+cspHash(diagnosticScript[1])+"'; style-src 'sha256-"+cspHash(diagnosticStyle[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+let diagnosticEnabled=false,diagnosticBody=diagnosticPayloads[0];
 const requests = [];
 let scenario = cases[0];
 const server = createServer(async (req,res)=>{
@@ -219,6 +228,16 @@ const server = createServer(async (req,res)=>{
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Content-Security-Policy",csp+"; frame-ancestors 'none'");
+  if(diagnosticEnabled&&(req.url==="/diagnostics-fixture"||req.url==="/diagnostics-fixture/state")){
+    if(req.method!=="GET"||req.headers.cookie||req.headers.authorization){res.writeHead(405);res.end();return;}
+    if(req.url==="/diagnostics-fixture"){
+      res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Content-Security-Policy":diagnosticCsp,"Content-Length":diagnosticHtml.length});res.end(diagnosticHtml);
+    }else{
+      if(diagnosticBody===null){res.writeHead(404,{"Content-Length":"0"});res.end();return;}
+      res.writeHead(200,{"Content-Type":"application/json","Content-Length":Buffer.byteLength(diagnosticBody)});res.end(diagnosticBody);
+    }
+    return;
+  }
   if(printerEnabled&&(req.url==="/printer-fixture"||req.url==="/printer-fixture/state")){
     if(req.method!=="GET"||req.headers.cookie||req.headers.authorization){res.writeHead(405);res.end();return;}
     if(req.url==="/printer-fixture"){
@@ -648,6 +667,37 @@ try {
   printerEnabled=false;
   console.log("THERMION_BROWSER_PRINTER 50/50 PASS");
   console.log("THERMION_PRODUCT_PRINTER_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_FOUR_PROVIDER_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:41,browser_cases:50,provider_families:["bambu","klipper","prusa","snapmaker"],external_peer:false,device_write:false,physical_acceptance:false,sdk_payload_sha256:printerPayloads.map(x=>sha(Buffer.from(x)))}));
+  diagnosticEnabled=true;
+  const diagnosticStart=requests.length;
+  await call("Page.navigate",{url:origin+"/diagnostics-fixture"},session);
+  await until(()=>evaluate('document.body?.dataset.state==="unavailable"'),"diagnostics first read");
+  const diagnosticCheck=async(body,expected)=>{
+    diagnosticBody=body;await evaluate('document.getElementById("refresh").click()');
+    await until(()=>evaluate('document.body.dataset.state==='+JSON.stringify(expected)),expected);
+    const v=await evaluate('({events:[...document.querySelectorAll("#events li")].map(e=>e.textContent),loss:document.getElementById("loss").textContent,ram:document.getElementById("ram").textContent,ramAge:document.getElementById("ram-age").textContent,flash:document.getElementById("flash").textContent,cpu:document.getElementById("cpu").textContent,reset:document.getElementById("reset").textContent,history:document.getElementById("history").textContent,controls:document.querySelectorAll("form,input,select,textarea,button").length})');
+    assert.equal(v.cpu,"Unavailable");assert.equal(v.controls,1);
+    if(expected==="invalid_wire"){
+      assert.deepEqual(v.events,[]);assert.equal(v.loss,"Loss unknown");for(const k of ["ram","ramAge","flash","reset","history"])assert.equal(v[k],"Unavailable");
+    }else{
+      const d=JSON.parse(body),names={unavailable:"Unavailable",stale:"Expired",invalid:"Invalid",current:"Current fixture observation"};
+      assert.equal(v.history,names[d.history]);
+      assert.deepEqual(v.events,d.events.map(e=>"#"+e.seq+" · "+e.signal+" · mask "+e.reason_mask+" · "+e.age_ticks+" ticks"));
+      assert.equal(v.loss,d.history==="current"?d.evicted+" evicted · "+d.rejected+" rejected":"Loss unknown");
+      assert.equal(v.ram,d.ram_values?d.ram_values.free_bytes+" B free":names[d.ram]);
+      assert.equal(v.ramAge,d.ram_values?d.ram_values.age_us+" µs old · fixture only":"Unavailable");
+      assert.equal(v.flash,d.flash_values?d.flash_values.image_bytes+" / "+d.flash_values.slot_bytes+" B":names[d.flash]);
+      assert.equal(v.reset,d.reset==="unavailable"?"Unavailable":d.reset+" (fixture)");
+    }
+    console.log("THERMION_BROWSER_DIAGNOSTICS_CASE "+expected+" PASS");
+  };
+  for(let i=0;i<diagnosticPayloads.length;i++)await diagnosticCheck(diagnosticPayloads[i],expectedDiagnostic[i]);
+  const currentDiag=JSON.parse(diagnosticPayloads[1]),mut=p=>JSON.stringify({...currentDiag,...p});
+  for(const bad of [null,"{",mut({device_measured:true}),mut({events:[...currentDiag.events,{...currentDiag.events[1],seq:9}]}),mut({ram_values:{...currentDiag.ram_values,minimum_free_bytes:999999}}),mut({flash_values:{...currentDiag.flash_values,remaining_bytes:500}}),diagnosticPayloads[1].replace('"schema":1','"schema":2,"schema":1'),diagnosticPayloads[1]+" ".repeat(4096)])await diagnosticCheck(bad,"invalid_wire");
+  assert.equal(await evaluate('fetch("/diagnostics-fixture/state",{method:"POST",body:"test"}).then(r=>r.status)'),405);
+  assert(requests.slice(diagnosticStart).every(r=>!r.cookie&&!r.auth&&["/diagnostics-fixture","/diagnostics-fixture/state","/favicon.ico"].includes(r.path)));
+  diagnosticEnabled=false;
+  console.log("THERMION_BROWSER_DIAGNOSTICS 19/19 PASS");
+  console.log("THERMION_PRODUCT_DIAGNOSTICS_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_BOUNDED_DIAGNOSTIC_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:10,browser_cases:19,retained_max:8,resource_sample:"GENERATED_STRUCT_FIXTURE_ONLY",cpu_device_measured:false,rf_device_measured:false,installed_flash_observed:false,sdk_payload_sha256:diagnosticPayloads.map(x=>sha(Buffer.from(x)))}));
   assert.deepEqual(fixtureErrors,[],"SDK owner fixture errors");
   assert(["observed","unavailable","stale"].every(x=>ownerOutcomes.some(y=>y.state===x)),"real owner outcome coverage");
   const total=cases.length+11;

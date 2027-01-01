@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THERMION diagnostics fixture</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#101820;color:#eef4f7}*{box-sizing:border-box}body{max-width:1000px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px;margin-bottom:8px}p{color:#bbcbd2}button{background:#163c45;color:#e5feff;border:1px solid #69d5df;border-radius:8px;padding:10px 14px;font:inherit}button:focus-visible{outline:2px solid #ffcf80;outline-offset:3px}.notice{margin:16px 0;padding:12px;border:1px solid #486875;border-radius:10px;color:#bce8ed}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.card{background:#18252e;border:1px solid #314550;padding:16px;border-radius:12px;overflow-wrap:anywhere}.value{font-size:20px;font-weight:700;color:#e7f4f7}.sub{font-size:14px;margin-top:7px}section{margin-top:12px}.events{display:grid;gap:7px;margin-top:12px;padding-left:24px}.events li{padding:6px 4px;color:#dbe4ea}.loss{margin-top:8px;color:#ffcf80}footer{font-size:13px;color:#bdcbd3;margin-top:20px}
+</style></head>
+<body data-state="loading"><header><div><h1>Diagnostics & resources</h1><p>THERMION · local software fixture</p></div><button id="refresh" type="button">Refresh</button></header>
+<div class="notice" id="status" role="status" aria-live="polite">Waiting for diagnostic state</div>
+<div class="grid">
+<article class="card"><h2>RAM · internal 8-bit heap</h2><p class="value" id="ram">Unavailable</p><p class="sub" id="ram-details">No measurement</p><p class="sub" id="ram-age">Unavailable</p></article>
+<article class="card"><h2>Flash · generated slot fit</h2><p class="value" id="flash">Unavailable</p><p class="sub" id="flash-details">No installed device evidence</p></article>
+<article class="card"><h2>CPU & radio</h2><p class="value" id="cpu">Unavailable</p><p class="sub">Actual device workload not measured; RF unavailable.</p></article>
+<article class="card"><h2>Reset reason</h2><p class="value" id="reset">Unavailable</p><p class="sub">Synthetic reset observation, not a diagnosis of hardware.</p></article>
+</div><section class="card"><h2>Bounded fault and event history</h2><p id="history">Unavailable</p><p id="loss" class="loss">Loss unknown</p><ol id="events" class="events"></ol><p class="sub">Capture ages in fixture ticks; reason mask is a mock diagnostic field. Maximum eight retained entries.</p></section>
+<footer>Software-only evidence. No device RAM/CPU/RF measurement, installed flash identity, fault clearance or control authority.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),set=(id,value)=>{$(id).textContent=value};
+const states=["unavailable","current","stale","invalid"],cases=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart"],signals=["startup","stop_observed","fault_observed","gate_denied","storage_uncertain"],names={unavailable:"Unavailable",current:"Current fixture observation",stale:"Expired",invalid:"Invalid"};
+const keys=(obj,list)=>obj!==null&&typeof obj==="object"&&!Array.isArray(obj)&&Object.keys(obj).length===list.length&&list.every(k=>Object.hasOwn(obj,k));
+const uint=n=>Number.isSafeInteger(n)&&n>=0;
+function validate(text){
+ const d=JSON.parse(text);
+ if(JSON.stringify(d)!==text||!keys(d,["schema","scope","case","history","reset","events","evicted","rejected","ram","ram_values","flash","flash_values","cpu","rf","device_measured"])||d.schema!==1||d.scope!=="software_fixture"||!cases.includes(d.case)||!states.includes(d.history)||!states.includes(d.ram)||!states.includes(d.flash)||!["unavailable","power_on","software_reset","watchdog"].includes(d.reset)||d.cpu!=="unavailable"||d.rf!=="unavailable"||d.device_measured!==false||!uint(d.evicted)||!uint(d.rejected)||!Array.isArray(d.events)||d.events.length>8)throw Error("schema");
+ if(d.history!=="current"&&(d.events.length||d.evicted||d.rejected))throw Error("history");
+ for(let i=0;i<d.events.length;i++){const e=d.events[i],p=d.events[i-1];if(!keys(e,["seq","signal","reason_mask","age_ticks"])||!uint(e.seq)||!e.seq||!signals.includes(e.signal)||!uint(e.reason_mask)||e.reason_mask>2097151||(e.signal==="fault_observed")!==(e.reason_mask!==0)||!uint(e.age_ticks)||(p&&(e.seq!==p.seq+1||e.age_ticks>p.age_ticks))||(!p&&e.seq!==d.evicted+1))throw Error("event")}
+ if(d.history==="current"&&!d.events.length&&d.evicted)throw Error("eviction");
+ const r=d.ram_values;
+ if(d.ram==="current"){if(!keys(r,["free_bytes","allocated_bytes","largest_free_block","minimum_free_bytes","age_us"])||!Object.values(r).every(uint)||r.largest_free_block>r.free_bytes||r.minimum_free_bytes>r.free_bytes||!uint(r.free_bytes+r.allocated_bytes)||r.age_us>10000)throw Error("RAM");}else if(r!==null)throw Error("RAM retention");
+ const f=d.flash_values;
+ if(d.flash==="current"){if(!keys(f,["image_bytes","slot_bytes","remaining_bytes"])||!Object.values(f).every(uint)||!f.image_bytes||!f.slot_bytes||f.image_bytes>f.slot_bytes||f.remaining_bytes!==f.slot_bytes-f.image_bytes)throw Error("Flash");}else if(f!==null)throw Error("Flash retention");
+ return d;
+}
+function render(d){
+ $("events").replaceChildren();
+ set("cpu","Unavailable");set("ram","Unavailable");set("ram-details","No measurement");set("ram-age","Unavailable");set("flash","Unavailable");set("flash-details","No installed device evidence");set("reset","Unavailable");set("history","Unavailable");set("loss","Loss unknown");
+ if(!d){set("status","Missing or invalid diagnostic response; previous values cleared.");document.body.dataset.state="invalid_wire";return;}
+ set("status","Software fixture · no device measurements");
+ set("history",names[d.history]);
+ if(d.history==="current"){set("loss",d.evicted+" evicted · "+d.rejected+" rejected");for(const e of d.events){const li=document.createElement("li");li.textContent="#"+e.seq+" · "+e.signal+" · mask "+e.reason_mask+" · "+e.age_ticks+" ticks";$("events").appendChild(li);}}
+ set("ram",names[d.ram]);if(d.ram_values){const r=d.ram_values;set("ram",r.free_bytes+" B free");set("ram-details",r.allocated_bytes+" B allocated · "+r.largest_free_block+" B largest block · "+r.minimum_free_bytes+" B minimum");set("ram-age",r.age_us+" µs old · fixture only");}
+ set("flash",names[d.flash]);if(d.flash_values){const f=d.flash_values;set("flash",f.image_bytes+" / "+f.slot_bytes+" B");set("flash-details",f.remaining_bytes+" B remaining · generated fixture");}
+ set("reset",d.reset==="unavailable"?"Unavailable":d.reset+" (fixture)");document.body.dataset.state=d.case;
+}
+let gen=0,active;
+async function refresh(){const id=++gen;active?.abort();const c=new AbortController();active=c;render(null);document.body.dataset.state="loading";const timer=setTimeout(()=>c.abort(),2000);
+ try{const r=await fetch("/diagnostics-fixture/state",{cache:"no-store",credentials:"omit",redirect:"error",method:"GET",signal:c.signal});if(r.status!==200||r.headers.get("content-type")!=="application/json"||r.headers.get("cache-control")!=="no-store"||!r.body)throw Error("response");
+ const max=4096,length=r.headers.get("content-length");if(length!==null&&(!/^(0|[1-9][0-9]*)$/.test(length)||Number(length)>max))throw Error("length");
+ const reader=r.body.getReader(),bytes=new Uint8Array(max);let n=0;try{for(;;){const {done,value}=await reader.read();if(done)break;if(value.length>max-n)throw Error("size");bytes.set(value,n);n+=value.length;}}finally{try{await reader.cancel()}catch{}reader.releaseLock()}
+ if(length!==null&&Number(length)!==n)throw Error("length");const d=validate(new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes.subarray(0,n)));if(id===gen&&!c.signal.aborted)render(d);
+ }catch{if(id===gen)render(null)}finally{clearTimeout(timer);if(id===gen)active=null}}
+$("refresh").addEventListener("click",refresh);window.addEventListener("pagehide",()=>{++gen;active?.abort();render(null)});window.addEventListener("pageshow",e=>{if(e.persisted)refresh()});refresh();
+</script></body></html>

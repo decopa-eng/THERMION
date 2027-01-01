@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; generated protocol fixture vectors only, no reference firmware or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 721,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-19-01",
+    "THM-NR-19-02",
+    "THM-NR-20-01",
+    "THM-NR-20-02",
+    "THM-NR-20-03"
+  ],
+  "input_commit": "0d903118ca9c270280b2a331805c75897b57e72a",
+  "input_content_tree": "003bf256280670d8879bb4c65292437d0831f273",
+  "branch": "integration/rev721-diagnostics",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720-VERIFIED.json",
+  "previous_verified_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
+  "owner_instruction": "Explicit owner resumed Rev721 / PF-06 and Rev722 / PF-07; stop after exact verified Rev722.",
+  "change": "PF-06 bounded passive diagnostic history and honest resource/reset presentation; reuse original MockDiagnostics and SDK ResourceSample contracts with generated fixture values; exact static selected target fit.",
+  "changes": [
+    "Real existing bounded MockDiagnostics owner inside SDK Linux; fixed history capacity eight, explicit event ages, eviction/rejection, fresh session, stale, contradictory and unavailable states. No arbitrary text, storage writes, new controller or operation.",
+    "Diagnostic RAM from explicitly generated existing SDK ResourceSample contract; independently bounded age/validity, no summation of overlapping pools; generated Flash fixture geometry separately identified and validated; CPU/RF and installed device measurements unavailable. Exact target map/ELF/BIN fit from CI, not fake device telemetry.",
+    "Closed read-only Chromium isolated fixture: canonical bounded JSON, display exact SDK-produced values, no credentials, no selected listener, no mutation; validate invalid payloads and clear previous values."
+  ],
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "expected_product_api_loopback_cases": 32,
+  "expected_wifi_sdk_cases": 16,
+  "expected_wifi_browser_cases": 23,
+  "expected_printer_projection_cases": 12,
+  "expected_printer_sdk_cases": 41,
+  "expected_printer_browser_cases": 50,
+  "local_focused": {
+    "compiler": "MSVC 2022 v17.14.42 C++ latest /W4 /WX",
+    "diagnostics": "10/10 real existing MockDiagnostics and exact new fixture, exit 0",
+    "javascript": "node --check passed",
+    "actual_sdk": "Hosted exact CI required"
+  },
+  "prior_main_ci": {
+    "head": "0d903118ca9c270280b2a331805c75897b57e72a",
+    "source_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
+    "main_workflows": "6/6",
+    "main_jobs": "8/8",
+    "record_workflows": "4/4",
+    "all_jobs_exact_checkout": [
+      {
+        "id": 164750979841,
+        "name": "linux-sdk",
+        "run_id": 53201976253,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750979820,
+        "name": "neutral-specification",
+        "run_id": 53201976270,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750979742,
+        "name": "review-preparation",
+        "run_id": 53201976289,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750979985,
+        "name": "docs-consistency",
+        "run_id": 53201976322,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750980290,
+        "name": "plan-consistency",
+        "run_id": 53201976413,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750979944,
+        "name": "isolated-link",
+        "run_id": 53201976316,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750980149,
+        "name": "native (ON)",
+        "run_id": 53201976316,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750980323,
+        "name": "native (OFF)",
+        "run_id": 53201976316,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750633088,
+        "name": "docs-consistency",
+        "run_id": 53201868255,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750633036,
+        "name": "plan-consistency",
+        "run_id": 53201868182,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750636020,
+        "name": "review-preparation",
+        "run_id": 53201868189,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164750633169,
+        "name": "neutral-specification",
+        "run_id": 53201868268,
+        "exact_checkout": true,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "product_roadmap": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
+  "roadmap_packet": "PF-06",
+  "task_ids": [
+    "THM-WP-DIA-01",
+    "THM-WP-DIA-02",
+    "THM-WP-DIA-03",
+    "THM-WP-DIA-04",
+    "THM-WP-DIA-05",
+    "THM-WP-DIA-06",
+    "THM-WP-DIA-07",
+    "THM-WP-DIA-08",
+    "THM-WP-DIA-09",
+    "THM-WP-DIA-10",
+    "THM-WP-DIA-11",
+    "THM-WP-TST-11",
+    "THM-WP-TST-12"
+  ],
+  "next_executable_action": "Complete exact Rev721 / PF-06 source CI, verify bounded owner diagnostic history, loss and validity, reset and resource fixture display, actual selected C3 static fit; record and promote. Owner explicitly authorizes Rev721 and then Rev722/PF-07 only; stop after Rev722. No device/field, USB Flasher, actual RAM/CPU/RF measurement, physical or operational change, independent/product acceptance or release.",
+  "failed_attempts": [],
+  "expected_diagnostic_sdk_cases": 10,
+  "expected_diagnostic_browser_cases": 19
+}
