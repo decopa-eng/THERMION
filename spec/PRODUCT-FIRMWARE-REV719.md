@@ -1,6 +1,6 @@
 # Rev719 / PF-04 — first-run Wi-Fi and readiness lifecycle
 
-Input main `5d096db9768a4b5d02619198fa539aaa0a786b81`; [candidate](review/CANDIDATE-PRODUCT-WIFI-REV719.json). **PENDING_EXACT_CI** — no product acceptance.
+Input main `5d096db9768a4b5d02619198fa539aaa0a786b81`; [candidate](review/CANDIDATE-PRODUCT-WIFI-REV719.json). **VERIFIED_SCOPED** ([exact receipt](review/CANDIDATE-PRODUCT-WIFI-REV719-VERIFIED.json)) — SDK Wi-Fi lifecycle 16/16, Chromium 23/23, native 5515/5515 per profile, C3 link-only 695120 B. No product acceptance.
 
 ## Scope
 - SDK Linux reuses actual candidate root, local volatile credential slot, station trial driver, bounded station-event collector, Wi-Fi profile/setup owner, actual emulated SDK NVS and SDK task notification owner. Only the explicit isolated event producer and radio port are synthetic; no SDK radio entry point or real endpoint is called. On Linux the queue uses the existing native mutex lane; C3 retains its task-context critical section and adapter.
