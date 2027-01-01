@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Complete exact Rev720 / PF-05 source CI, verify all four separately selected generated protocol fixture owners and isolated browser/local advisory states, record and promote to main, then pause. No real printer/peer/credential, device/field, USB Flasher, selected target listener, independent/product acceptance or release.",
+    "priority": "PAUSED_BY_OWNER after verified Rev720 / PF-05. Next single revision on explicit resume: Rev721 / PF-06, passive diagnostics, resource and bounded ownership evidence; expose truthful bounded fault/history/reset/resource states with local provenance, age, validity, units and unavailable metrics, reuse SDK/host instrumentation and exact selected C3 static fit. PF-07 maintenance/offline recovery remains; PF-16 selection-driven only. No actual device/RF measurements, device/field, USB Flasher, credentials/peer, independent/product acceptance or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Complete exact Rev720 / PF-05 source CI, verify all four separately selected generated protocol fixture owners and isolated browser/local advisory states, record and promote to main, then pause. No real printer/peer/credential, device/field, USB Flasher, selected target listener, independent/product acceptance or release.",
+    "next": "PAUSED_BY_OWNER after verified Rev720 / PF-05. Next single revision on explicit resume: Rev721 / PF-06, passive diagnostics, resource and bounded ownership evidence; expose truthful bounded fault/history/reset/resource states with local provenance, age, validity, units and unavailable metrics, reuse SDK/host instrumentation and exact selected C3 static fit. PF-07 maintenance/offline recovery remains; PF-16 selection-driven only. No actual device/RF measurements, device/field, USB Flasher, credentials/peer, independent/product acceptance or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
       "candidate_revision": 720,
       "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720.json",
-      "latest_verified_revision": 719,
-      "latest_verified_commit": "629085212b907c9402f858ef6fb1d881287badf0",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-WIFI-REV719-VERIFIED.json",
+      "latest_verified_revision": 720,
+      "latest_verified_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Complete exact Rev720 / PF-05 source CI, verify all four separately selected generated protocol fixture owners and isolated browser/local advisory states, record and promote to main, then pause. No real printer/peer/credential, device/field, USB Flasher, selected target listener, independent/product acceptance or release.",
+      "next_executable_action": "PAUSED_BY_OWNER after verified Rev720 / PF-05. Next single revision on explicit resume: Rev721 / PF-06, passive diagnostics, resource and bounded ownership evidence; expose truthful bounded fault/history/reset/resource states with local provenance, age, validity, units and unavailable metrics, reuse SDK/host instrumentation and exact selected C3 static fit. PF-07 maintenance/offline recovery remains; PF-16 selection-driven only. No actual device/RF measurements, device/field, USB Flasher, credentials/peer, independent/product acceptance or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 719,
-        "sdk_linux_evidence_commit": "629085212b907c9402f858ef6fb1d881287badf0",
+        "sdk_linux_evidence_revision": 720,
+        "sdk_linux_evidence_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-WIFI-REV719-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -106799,7 +106799,7 @@
         "historical_baseline_note": "Rev715 frozen scoped artifact preserved; Rev717 source is newer and not product accepted or released."
       },
       "product_firmware_roadmap": {
-        "status": "PF05_PENDING_EXACT_CI",
+        "status": "PF05_VERIFIED_SCOPED_PAUSED_BY_OWNER",
         "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
         "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
         "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
@@ -106827,8 +106827,8 @@
         },
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
-        "first_on_explicit_resume": "Rev720 / PF-05",
-        "firmware_revision_started": true,
+        "first_on_explicit_resume": "Rev721 / PF-06",
+        "firmware_revision_started": false,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
         "write_authorized": false,
@@ -106839,14 +106839,15 @@
         "current_packet": "PF-05",
         "candidate_revision": 720,
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720.json",
-        "latest_verified_revision": 719,
-        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-WIFI-REV719-VERIFIED.json",
+        "latest_verified_revision": 720,
+        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720-VERIFIED.json",
         "completed_scoped_packets": [
           "PF-00 proposal",
           "PF-01 fixture UI",
           "PF-02 isolated SDK NVS preference fixture",
           "PF-03 isolated versioned read-only SDK API and secure host loopback",
-          "PF-04 isolated SDK Wi-Fi first-run readiness lifecycle and Chromium fixture"
+          "PF-04 isolated SDK Wi-Fi first-run readiness lifecycle and Chromium fixture",
+          "PF-05 isolated four provider SDK advisory and Chromium receipt-age fixture"
         ],
         "final_product_packets_accepted": []
       },
@@ -107397,21 +107398,43 @@
         "next_single_revision": 720
       },
       "owner_resume_rev720": {
-        "status": "EXECUTING_EXPLICIT_OWNER_SINGLE_REVISION",
+        "status": "COMPLETED_EXPLICIT_OWNER_SINGLE_REVISION",
         "input_revision": 719,
         "verification_target": 720,
-        "completed": [],
+        "completed": [
+          720
+        ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 721
       },
       "product_printer_rev720": {
         "revision": 720,
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "scope": "ACTUAL_SDK_LINUX_FOUR_PROVIDER_OWNER_GENERATED_FRAMES_AND_READ_ONLY_CHROMIUM",
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720.json",
         "plan_packet": "PF-05",
         "target_listener_admitted": false,
-        "physical_operation_authorized": false
+        "physical_operation_authorized": false,
+        "source_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
+        "source_tree": "bf91426b15b92e56c6a757f97b9c2fafa16608b0",
+        "receipt": "spec/review/CANDIDATE-PRODUCT-PRINTER-REV720-VERIFIED.json",
+        "sdk_job_id": 164745198427,
+        "projection_cases": "12/12",
+        "sdk_cases": "41/41",
+        "browser_cases": "50/50",
+        "target_image_bytes": 695120,
+        "target_image_delta_bytes": 0,
+        "target_remaining_slot_bytes": 353456
+      },
+      "owner_pause_after_rev720": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 719,
+        "verification_target": 720,
+        "completed": [
+          720
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 721
       }
     },
     "historical_integration_through_rev360": {

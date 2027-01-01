@@ -1,6 +1,6 @@
 # Rev720 / PF-05 — read-only printer advisory experience
 
-Input main `e2c7052eff126ce7a707adf5657d8fd161f3db6b`; [candidate](review/CANDIDATE-PRODUCT-PRINTER-REV720.json). **PENDING_EXACT_CI** — no product acceptance.
+Input main `e2c7052eff126ce7a707adf5657d8fd161f3db6b`; [candidate](review/CANDIDATE-PRODUCT-PRINTER-REV720.json). **VERIFIED_SCOPED** ([exact receipt](review/CANDIDATE-PRODUCT-PRINTER-REV720-VERIFIED.json)) — projection 12/12, SDK four provider journeys 41/41, Chromium 50/50, native 5515/5515 per profile, C3 link-only 695120 B. No product acceptance.
 
 ## Root cause and implementation
 
