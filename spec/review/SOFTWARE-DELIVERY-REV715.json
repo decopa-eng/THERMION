@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "revision": 715,
+  "milestone": "RM-06",
+  "status": "VERIFIED_SCOPED_SOFTWARE_READY",
+  "scope": "SELECTED_NON_ACTUATING_UNCONFIGURED_OFFLINE_SOFTWARE_DELIVERY_ONLY",
+  "source_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662",
+  "source_tree": "be65ab42841b554912ed11c795c2142ec61b2e6d",
+  "feature_manifest": {
+    "path": "spec/SELECTED-APPLICATION-FEATURES.md",
+    "sha256": "3da7d71aabfd6600fdfe5a696d3c7db17c95468c9d8928b2b6ce1c748f29e51b",
+    "selected_profile": "non_actuating_unconfigured",
+    "compiled_markers": [
+      "THERMION_SELECTED_FEATURE id=identity required=1 disposition=selected surface=profile_only",
+      "THERMION_SELECTED_FEATURE id=status required=1 disposition=selected surface=owner_local_read_only",
+      "THERMION_SELECTED_FEATURE id=diagnostics required=1 disposition=selected surface=console_mock_observation",
+      "THERMION_SELECTED_FEATURE id=local_presentation required=1 disposition=selected surface=console_overview_fixture_navigation",
+      "THERMION_SELECTED_FEATURE id=embedded_web required=1 disposition=selected surface=static_asset_fixture_browser",
+      "THERMION_SELECTED_FEATURE id=connectivity_readiness required=1 disposition=selected surface=unconfigured_read_only",
+      "THERMION_SELECTED_FEATURE id=preferences required=1 disposition=conditional surface=unavailable_mock_fixture_only",
+      "THERMION_SELECTED_FEATURE id=printer_advisory required=0 disposition=conditional surface=unconfigured_no_selected_provider",
+      "THERMION_SELECTED_FEATURE id=external_transport required=0 disposition=gated surface=unavailable_no_listener_or_credentials",
+      "THERMION_SELECTED_FEATURE id=physical_input_indicator required=0 disposition=gated surface=unavailable",
+      "THERMION_SELECTED_FEATURE id=device_control required=0 disposition=gated surface=not_admitted",
+      "THERMION_SELECTED_FEATURE id=flash_ota required=0 disposition=gated surface=not_admitted",
+      "THERMION_SELECTED_FEATURE id=usb_flasher required=0 disposition=omitted surface=out_of_scope"
+    ]
+  },
+  "verified_receipt": {
+    "path": "spec/review/CANDIDATE-SELECTED-DELIVERY-REV715-VERIFIED.json",
+    "sha256": "8a6eb04deb28a39113c159537f8d0bb1601cb400a296704359e3ab039e0abee8",
+    "bytes": 1096003,
+    "local_anchor_inspection": {
+      "archive_bytes": 4042115,
+      "archive_sha256": "e15951955260a6cc3dc3fb41856ca59b795611995aecc4038eac8e5775cee487",
+      "archive_verified": false,
+      "artifact_uploaded": false,
+      "notices": {
+        "artifact_uploaded": false,
+        "bytes": 2895726,
+        "complete_sbom": false,
+        "effective_license_determined": false,
+        "empty_file_count": 1,
+        "file_count": 107,
+        "file_counts": {
+          "managed": 2,
+          "sdk": 16,
+          "toolchain": 89
+        },
+        "inventory_sha256": "fc5f93c0735c4f530501d921f9e6ddea40e17c76dfc56004bb8ad76665eaf889",
+        "license_review_complete": false,
+        "path": "selected-observed-license-notices.json",
+        "raw_bytes": 2158685,
+        "release_authorized": false,
+        "scope": "SELECTED_OBSERVED_LICENSE_FILE_BYTES_PARTIAL_NO_LICENSE_CONCLUSION",
+        "sha256": "2e95f3c285a3c418671d6c8303492d72656637e70a83dbbbf5b1f580f95e730c",
+        "source_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662"
+      },
+      "notices_verified": false,
+      "physical_operation_authorized": false,
+      "product_acceptance": false,
+      "receipt_anchor_matched": true,
+      "receipt_authenticity_independently_established": false,
+      "receipt_sha256": "8a6eb04deb28a39113c159537f8d0bb1601cb400a296704359e3ab039e0abee8",
+      "release_authorized": false,
+      "revision": 715,
+      "scope": "TRUSTED_RECEIPT_ANCHORED_LOCAL_QUARANTINE_EVIDENCE_ONLY",
+      "source_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662",
+      "tested_tree": "be65ab42841b554912ed11c795c2142ec61b2e6d"
+    }
+  },
+  "ci": {
+    "source_workflows": 6,
+    "jobs": 8,
+    "run_ids": [
+      53177892540,
+      53177892487,
+      53177892463,
+      53177892467,
+      53177892582,
+      53177892488
+    ],
+    "isolated_target_job_id": 164674631218,
+    "sdk_job_id": 164674631240,
+    "native_checks_per_profile": 5515,
+    "sdk_linux": "9/9",
+    "browser": "31/31",
+    "receipt_verifier_local_unittests": "18/18",
+    "clean_outputs_equal": {
+      "app": true,
+      "compile_commands": true,
+      "elf": true,
+      "inventory": true,
+      "manifest": true,
+      "map": true,
+      "notices": true,
+      "partition_table": true,
+      "spdx": true,
+      "zip": true
+    },
+    "public_digest_bound_recovery_ci": {
+      "archive_bytes": 4042115,
+      "archive_sha256": "e15951955260a6cc3dc3fb41856ca59b795611995aecc4038eac8e5775cee487",
+      "artifact_uploaded": false,
+      "dependency": {
+        "component_files": 733,
+        "component_tree_sha256": "4fd7b3e98dfb72d4c91dd1e4fdc3bcce698176a1e7392ba6f0862ac4e6cf94c2",
+        "lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
+      },
+      "expected_identity_verified": true,
+      "local_publication_verified": true,
+      "network_acquisition": false,
+      "physical_operation_authorized": false,
+      "release_authorized": false,
+      "runtime_executed": false,
+      "scope": "OFFLINE_LOCAL_QUARANTINE_EVIDENCE_RECOVERY_ONLY",
+      "source_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662",
+      "staged_committed_blobs": 511
+    }
+  },
+  "build": {
+    "driver": {
+      "archive_sha256": "e15951955260a6cc3dc3fb41856ca59b795611995aecc4038eac8e5775cee487",
+      "artifact_uploaded": false,
+      "cross_build_outputs_equal": true,
+      "dependency": {
+        "component_files": 733,
+        "component_tree_sha256": "4fd7b3e98dfb72d4c91dd1e4fdc3bcce698176a1e7392ba6f0862ac4e6cf94c2",
+        "lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
+      },
+      "physical_operation_authorized": false,
+      "public_recovery_cli_executed": true,
+      "recovered_archive_verified": true,
+      "recovery_build_offline": true,
+      "release_authorized": false,
+      "runtime_executed": false,
+      "source_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662",
+      "staged_committed_blobs": 511
+    },
+    "selected_sdkconfig_sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e",
+    "dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "isolated_units": 87,
+    "selected_units": 93,
+    "image_bytes": 695120,
+    "image_sha256": "746979ae422bb86b32bd0e542d11bcb03e99224a04a372f6af35bf54eac4a665",
+    "elf_sha256": "397560fea9872833c0942ce1163cedbec1f95876a537c271144f3202a23bb74f",
+    "slot_remaining_bytes": 353456,
+    "asset": {
+      "gzip_bytes": 5758,
+      "gzip_sha256": "9b2748aafebfe1e7fadc924ca2d52790f73cf922a539649f3351f3fcb6436eef",
+      "identity_fallback_stored": false,
+      "level": 9,
+      "raw_bytes": 16315,
+      "raw_sha256": "a74042af8a72793905517ef122c14ac2aed1d6206e911d7d852aa395a7e3fbd5",
+      "zlib": "1.3"
+    },
+    "sdk": {
+      "commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+      "compiler_version": "15.2.0",
+      "container": "espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
+      "language": "gnu++23",
+      "libc": "picolibc",
+      "optimization": "size",
+      "target": "esp32c3"
+    }
+  },
+  "package": {
+    "name": "selected-quarantine-evidence.zip",
+    "bytes": 4042115,
+    "sha256": "e15951955260a6cc3dc3fb41856ca59b795611995aecc4038eac8e5775cee487",
+    "members_sha256": {
+      "README.txt": "f0b3612f03d8f1e53ceb400670c7e3f799c12f74eb063e4162c97af0a2ad3da8",
+      "SHA256SUMS": "74e0c55294b3489c5ad9c163a18fbacf1fbd29cbf8a828cfa851b3ce8e6a4c32",
+      "selected-app.bin": "746979ae422bb86b32bd0e542d11bcb03e99224a04a372f6af35bf54eac4a665",
+      "selected-build-inputs.spdx.json": "22df34dc8b87d09adf552ab12d67c811c1a085c89de0b59350beaecba68bf790",
+      "selected-dependency-inventory.json": "fc5f93c0735c4f530501d921f9e6ddea40e17c76dfc56004bb8ad76665eaf889",
+      "selected-quarantine-manifest.json": "885ca3cf2fc3e0aa1a4cc5427705e8e72942f054b3c657a348a7eeeb7f921b64"
+    },
+    "observed_notice_sidecar": {
+      "artifact_uploaded": false,
+      "bytes": 2895726,
+      "complete_sbom": false,
+      "effective_license_determined": false,
+      "empty_file_count": 1,
+      "file_count": 107,
+      "file_counts": {
+        "managed": 2,
+        "sdk": 16,
+        "toolchain": 89
+      },
+      "inventory_sha256": "fc5f93c0735c4f530501d921f9e6ddea40e17c76dfc56004bb8ad76665eaf889",
+      "license_review_complete": false,
+      "path": "selected-observed-license-notices.json",
+      "raw_bytes": 2158685,
+      "release_authorized": false,
+      "scope": "SELECTED_OBSERVED_LICENSE_FILE_BYTES_PARTIAL_NO_LICENSE_CONCLUSION",
+      "sha256": "2e95f3c285a3c418671d6c8303492d72656637e70a83dbbbf5b1f580f95e730c",
+      "source_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662"
+    },
+    "spdx": {
+      "app_sha256": "746979ae422bb86b32bd0e542d11bcb03e99224a04a372f6af35bf54eac4a665",
+      "archive_input_count": 75,
+      "artifact_uploaded": false,
+      "bytes": 1361997,
+      "complete_sbom": false,
+      "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-78a73c2dcf04235d4352e7b0ade0ecedb1adcafccbe1b3f19dff635b6a79ab96",
+      "elf_sha256": "397560fea9872833c0942ce1163cedbec1f95876a537c271144f3202a23bb74f",
+      "files_analyzed": false,
+      "inventory_sha256": "fc5f93c0735c4f530501d921f9e6ddea40e17c76dfc56004bb8ad76665eaf889",
+      "license_review_complete": false,
+      "link_map_sha256": "790aaed8a674871e008cac3116760d8e1751499385df5b3b5d36b01f63b78cec",
+      "linked_code_attribution_complete": false,
+      "load_preamble_observations_sha256": "e620aad28d4380d5309c730f0101449ee7b345a0ae60d11ad694903579371053",
+      "package_count": 537,
+      "path": "selected-build-inputs.spdx.json",
+      "relationship_count": 998,
+      "release_authorized": false,
+      "retained_archive_member_count": 461,
+      "retained_direct_object_count": 0,
+      "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
+      "sha256": "22df34dc8b87d09adf552ab12d67c811c1a085c89de0b59350beaecba68bf790",
+      "source_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662",
+      "source_license_observation_count": 408,
+      "spdx_version": "SPDX-2.3",
+      "unresolved_archive_retention_count": 25,
+      "unresolved_archive_with_preamble_observation_count": 16
+    },
+    "preamble": {
+      "archive_extraction_observed_count": 66,
+      "archive_positive_discard_observed_count": 65,
+      "complete_sbom": false,
+      "disposition_counts": {
+        "EXTRACTION_OR_DISCARD_OBSERVED_RETENTION_UNRESOLVED": 16,
+        "NO_POSITIVE_PREAMBLE_OBSERVATION_RETENTION_UNRESOLVED": 9,
+        "POSITIVE_ALLOCATED_MAP_ATTRIBUTION": 50
+      },
+      "ignored_archive_rows": {
+        "archive_not_in_load_inventory": 0,
+        "malformed_discarded_archive_rows": 0,
+        "malformed_extraction_rows": 0,
+        "unresolved_input_path": 0
+      },
+      "license_review_complete": false,
+      "link_map_sha256": "790aaed8a674871e008cac3116760d8e1751499385df5b3b5d36b01f63b78cec",
+      "linked_code_attribution_complete": false,
+      "load_archive_count": 75,
+      "map_bytes": 7346372,
+      "member_occurrence_inferred": false,
+      "observations_sha256": "e620aad28d4380d5309c730f0101449ee7b345a0ae60d11ad694903579371053",
+      "scope": "SELECTED_GNU_LD_LOAD_PREAMBLE_PRESENCE_ONLY",
+      "source_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662"
+    }
+  },
+  "user_and_recovery_guide": "SOFTWARE-DELIVERY.md",
+  "roadmap_milestones": [
+    {
+      "id": "RM-01",
+      "verified_revision": 710,
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "id": "RM-02",
+      "verified_revision": 711,
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "id": "RM-03",
+      "verified_revision": 712,
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "id": "RM-04",
+      "verified_revision": 713,
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "id": "RM-05",
+      "verified_revision": 714,
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "id": "RM-06",
+      "verified_revision": 715,
+      "status": "VERIFIED_SCOPED"
+    }
+  ],
+  "remaining": {
+    "original_product_tasks_accepted": 0,
+    "original_product_tasks_total": 342,
+    "historical_independent_reviews_pending": 249,
+    "physical_P0_gates_open": 5,
+    "physical_P0_ids": [
+      "THM-WP-P0-01",
+      "THM-WP-P0-02",
+      "THM-WP-P0-03",
+      "THM-WP-P0-04",
+      "THM-WP-P0-05"
+    ],
+    "optimization_evidence_completed": 8,
+    "optimization_evidence_total": 16,
+    "unresolved_LOAD_archive_retention": 25,
+    "exact_linker_map_replay": "DEFERRED_NOT_CLOSED; not required for existing anchored package semantics",
+    "legal_license_and_attribution": "OPEN_PARTIAL_EVIDENCE_ONLY",
+    "actual_device_field_external_provider": "GATED_NOT_VERIFIED",
+    "USB_Flasher": "OWNER_EXCLUDED",
+    "next_single_revision": null
+  },
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; no reference implementation or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "actual_device_execution": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "owner_checkpoint": "PAUSED_BY_OWNER"
+}
