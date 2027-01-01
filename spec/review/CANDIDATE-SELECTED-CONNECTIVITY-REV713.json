@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; no reference implementation or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 713,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-12-01",
+    "THM-NR-12-02",
+    "THM-NR-12-03",
+    "THM-NR-16-01",
+    "THM-NR-17-01",
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-20-02",
+    "THM-NR-21-02",
+    "THM-NR-23-01",
+    "THM-NR-25-03"
+  ],
+  "input_commit": "37723c1dd966f77cfa0ae2169df1c87bc342e380",
+  "input_content_tree": "4e5e3c814bff1d30fb262e8cbfccaf4105b67eeb",
+  "branch": "integration/rev713-readonly-connectivity-fix",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-APPLICATION-REV712-VERIFIED.json",
+  "previous_verified_commit": "fa1c4ca5634772d164acf649d74c8791929fd471",
+  "owner_instruction": "Explicit resume for Rev713 only under RM-04; stop after verified main promotion.",
+  "change": "RM-04: truthful selected connectivity and fixture-only read-only printer information",
+  "changes": [
+    "Selected readiness from valid status; actual console and embedded web presentation explicitly unconfigured, unavailable, external trust not admitted. No status schema change or new authority.",
+    "Synthetic Moonraker presentation validates fixture identity/session, receipt freshness, activity, progress permille and unsupported chamber; loss clears values.",
+    "Correct prior-main SDK Linux Moonraker fixture main-task stack overflow by isolating large roots and independent branch frames; exact repeated fixture runs validate no observed recurrence. No production task stack or control change."
+  ],
+  "feature_manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
+  "expected_connectivity_checks": 25,
+  "expected_native_checks_per_profile": 5509,
+  "expected_browser_cases": 27,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "previous_main_sdk_failure": {
+    "commit": "37723c1dd966f77cfa0ae2169df1c87bc342e380",
+    "run_id": 53166930218,
+    "job_id": 164639977490,
+    "failure": "Main task stack overflow in Moonraker after recovery-root retirement; client failed: moon. Prior exact source CI had passed.",
+    "correction_scope": "SDK Linux test fixture storage and call frames only"
+  },
+  "local_focused": {
+    "compiler": "GNU C++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror",
+    "connectivity": "25/25",
+    "combined": "85/85",
+    "historical_status_model_cases": "21/21 (Rev712 exact historical payloads; not Rev713 browser proof)",
+    "asset_raw_bytes": 15968,
+    "asset_packer_selftest_negative_cases": 3,
+    "scope": "Local model and syntax/packer only; no SDK or physical execution.",
+    "async_preview_corrected": "88/88"
+  },
+  "next_executable_action": "Rev713 / RM-04 / WF-10/WF-11/WF-12/WF-15 / INT-344-B: verify truthful selected connectivity and explicitly synthetic Moonraker presentation, including exact SDK prior-main stack regression and actual embedded browser; selected C3 link/fit only. Stop after exact verified promotion. No external credentials/peers, physical/control, USB Flasher, flash/OTA, independent/product acceptance or release.",
+  "failed_attempts": [
+    {
+      "source_commit": "ecc0cfcd2f4b079a739e897678f1e44eb81521d9",
+      "branch": "integration/rev713-readonly-connectivity",
+      "native_run_id": 53168889071,
+      "native_job_ids": [
+        164646195705,
+        164646195786
+      ],
+      "failure": "Native profiles both 5508/5509 (positive body credit uses original command time); larger asset reaches absolute peer lifetime cap, but prior test expected only idle/listener cap. New connectivity 25/25 in both profiles.",
+      "correction": "Test now checks every accepted body write against minimum of original submission+idle, unchanged absolute peer lifetime, and listener lifetime. No runtime deadline changed; local async preview 88/88.",
+      "sdk_run_id": 53168888885,
+      "sdk_job_id": 164646195959,
+      "sdk": "9/9, connectivity 25/25, Moonraker 3 independent trials, Chromium 27/27 passed at failed candidate but not reused as corrected source proof."
+    }
+  ]
+}

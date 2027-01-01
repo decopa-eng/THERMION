@@ -7,6 +7,7 @@
 #include "selected_runtime.hpp"
 #include "../../selected_local_presentation_checks.hpp"
 #include "../../selected_application_checks.hpp"
+#include "../../selected_connectivity_checks.hpp"
 #include "linux_web_preview_checks.hpp"
 #include "sdk_web_worker_checks.hpp"
 #include "sdk_async_preview_checks.hpp"
@@ -953,71 +954,7 @@ template<std::uint32_t Priority>
     std::puts("THERMION_SDK_SELECTED_STEADY_WAKE PASS");
 }
 
-}
-extern "C" void app_main(){
-    using P=SdkTlsProgress;
-    auto* ca_path=std::getenv("THM_TLS_CA");
-    auto* port_text=std::getenv("THM_TLS_PORT");
-    auto* mode=std::getenv("THM_TLS_CASE");
-    if(mode&&(std::strcmp(mode,"async_startup_denied")==0||std::strcmp(mode,"async_startup_revoke")==0)){
-        const auto checks=sdk_async_preview_startup_checks(std::strcmp(mode,"async_startup_revoke")==0);
-        std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/7\n",mode,checks);
-        std::fflush(stdout);std::exit(checks==7?0:1);
-    }
-    if(mode&&std::strcmp(mode,"async_wake")==0){
-        const auto checks=sdk_async_preview_wake_checks();
-        std::printf("THERMION_SDK_ASYNC_WAKE %u/7\n",checks);
-        std::fflush(stdout);std::exit(checks==7?0:1);
-    }
-    if(mode&&std::strcmp(mode,"async_retirement")==0){
-        const auto checks=sdk_async_preview_retirement_checks();
-        std::printf("THERMION_SDK_ASYNC_RETIREMENT %u/11\n",checks);
-        std::fflush(stdout);std::exit(checks==11?0:1);
-    }
-    if(mode&&std::strcmp(mode,"async_ready")==0){
-        const auto checks=sdk_async_preview_ready_checks();
-        std::printf("THERMION_SDK_ASYNC_READY %u/33\n",checks);
-        std::fflush(stdout);std::exit(checks==33?0:1);
-    }
-    if(mode&&std::strcmp(mode,"async_terminal_progress")==0){
-        const auto checks=sdk_async_preview_terminal_progress_checks();
-        std::printf("THERMION_SDK_ASYNC_TERMINAL_PROGRESS %u/9\n",checks);
-        std::fflush(stdout);std::exit(checks==9?0:1);
-    }
-    if(mode&&(std::strcmp(mode,"async_entry")==0||std::strcmp(mode,"async_entry_denied")==0)){
-        const bool approved=std::strcmp(mode,"async_entry")==0;
-        const auto expected=approved?25u:11u;
-        const auto checks=sdk_async_preview_entry_checks(approved);
-        std::printf("THERMION_SDK_ASYNC_ENTRY_CASE %s %u/%u\n",mode,checks,expected);
-        std::fflush(stdout);std::exit(checks==expected?0:1);
-    }
-    if(mode&&std::strcmp(mode,"async_preview")==0){
-        const auto checks=sdk_async_preview_checks(false);
-        std::printf("THERMION_SDK_ASYNC_PREVIEW %u/17\n",checks);
-        std::fflush(stdout);std::exit(checks==17?0:1);
-    }
-    if(mode&&std::strcmp(mode,"async_owner_stop")==0){
-        const auto checks=sdk_async_preview_checks(true);
-        std::printf("THERMION_SDK_ASYNC_OWNER_STOP %u/8\n",checks);
-        std::fflush(stdout);std::exit(checks==8?0:1);
-    }
-    if(mode&&std::strncmp(mode,"worker_launch_",14)==0){
-        const auto checks=sdk_web_worker_launch_checks(mode);
-        std::printf("THERMION_SDK_WEB_LAUNCH_CASE %s %u/4\n",mode,checks);
-        std::fflush(stdout);std::exit(checks==4?0:1);
-    }
-    if(mode&&std::strcmp(mode,"worker_deadline")==0){
-        const auto checks=sdk_web_worker_task_checks(false);
-        std::printf("THERMION_SDK_WEB_DEADLINE %u/14\n",checks);
-        std::fflush(stdout);std::exit(checks==14?0:1);
-    }
-    if(mode&&std::strcmp(mode,"worker_task")==0){
-        const auto checks=sdk_web_worker_task_checks();
-        std::printf("THERMION_SDK_WEB_TASK %u/14\n",checks);
-        std::fflush(stdout);std::exit(checks==14?0:1);
-    }
-    // Separate real IPv4 loopback fixture; no request listener on external addresses.
-    if(mode&&std::strcmp(mode,"preview_loopback")==0){
+[[gnu::noinline]] void preview_loopback_case(){
         static SelectedRuntimeRoot root;
         const auto task=xTaskGetCurrentTaskHandle();
         if(!task)fail("selected loopback SDK task");
@@ -1096,9 +1033,9 @@ extern "C" void app_main(){
         }
         std::puts("THERMION_SDK_WEB_LOOPBACK 80/80 PASS");
         std::fflush(stdout);std::exit(0);
-    }
-    // No CA, socket, NVS or radio initialization for this profile test.
-    if(mode&&std::strcmp(mode,"selected_boot")==0){
+}
+
+[[gnu::noinline]] void selected_boot_case(){
         static SelectedRuntimeRoot selected;
         const auto task=xTaskGetCurrentTaskHandle();
         if(!task)fail("selected SDK task");
@@ -1158,6 +1095,13 @@ extern "C" void app_main(){
             ++application_checks;
         });
         std::printf("THERMION_SDK_SELECTED_APPLICATION %u/%u\n",application_checks,23U);
+        unsigned connectivity_checks=0;
+        connectivity_test::run([&](bool ok,char const* label){
+            if(!ok)fail(label);
+            ++connectivity_checks;
+        });
+        std::printf("THERMION_SDK_SELECTED_CONNECTIVITY %u/%u\n",connectivity_checks,25U);
+
         const auto emit_status=[](SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
                                   SelectedStatus expected,char const* label,std::uint64_t id=0) noexcept {
             const auto read=[&](bool approved,std::string_view wire) noexcept {
@@ -1573,7 +1517,75 @@ extern "C" void app_main(){
         std::puts("THERMION_SDK_SELECTED_INPUT_LOSS PASS");
         std::puts("THERMION_SDK_SELECTED_BOOT PASS");
         std::fflush(stdout);std::exit(0);
+}
+
+}
+extern "C" void app_main(){
+    using P=SdkTlsProgress;
+    auto* ca_path=std::getenv("THM_TLS_CA");
+    auto* port_text=std::getenv("THM_TLS_PORT");
+    auto* mode=std::getenv("THM_TLS_CASE");
+    if(mode&&(std::strcmp(mode,"async_startup_denied")==0||std::strcmp(mode,"async_startup_revoke")==0)){
+        const auto checks=sdk_async_preview_startup_checks(std::strcmp(mode,"async_startup_revoke")==0);
+        std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/7\n",mode,checks);
+        std::fflush(stdout);std::exit(checks==7?0:1);
     }
+    if(mode&&std::strcmp(mode,"async_wake")==0){
+        const auto checks=sdk_async_preview_wake_checks();
+        std::printf("THERMION_SDK_ASYNC_WAKE %u/7\n",checks);
+        std::fflush(stdout);std::exit(checks==7?0:1);
+    }
+    if(mode&&std::strcmp(mode,"async_retirement")==0){
+        const auto checks=sdk_async_preview_retirement_checks();
+        std::printf("THERMION_SDK_ASYNC_RETIREMENT %u/11\n",checks);
+        std::fflush(stdout);std::exit(checks==11?0:1);
+    }
+    if(mode&&std::strcmp(mode,"async_ready")==0){
+        const auto checks=sdk_async_preview_ready_checks();
+        std::printf("THERMION_SDK_ASYNC_READY %u/33\n",checks);
+        std::fflush(stdout);std::exit(checks==33?0:1);
+    }
+    if(mode&&std::strcmp(mode,"async_terminal_progress")==0){
+        const auto checks=sdk_async_preview_terminal_progress_checks();
+        std::printf("THERMION_SDK_ASYNC_TERMINAL_PROGRESS %u/9\n",checks);
+        std::fflush(stdout);std::exit(checks==9?0:1);
+    }
+    if(mode&&(std::strcmp(mode,"async_entry")==0||std::strcmp(mode,"async_entry_denied")==0)){
+        const bool approved=std::strcmp(mode,"async_entry")==0;
+        const auto expected=approved?25u:11u;
+        const auto checks=sdk_async_preview_entry_checks(approved);
+        std::printf("THERMION_SDK_ASYNC_ENTRY_CASE %s %u/%u\n",mode,checks,expected);
+        std::fflush(stdout);std::exit(checks==expected?0:1);
+    }
+    if(mode&&std::strcmp(mode,"async_preview")==0){
+        const auto checks=sdk_async_preview_checks(false);
+        std::printf("THERMION_SDK_ASYNC_PREVIEW %u/17\n",checks);
+        std::fflush(stdout);std::exit(checks==17?0:1);
+    }
+    if(mode&&std::strcmp(mode,"async_owner_stop")==0){
+        const auto checks=sdk_async_preview_checks(true);
+        std::printf("THERMION_SDK_ASYNC_OWNER_STOP %u/8\n",checks);
+        std::fflush(stdout);std::exit(checks==8?0:1);
+    }
+    if(mode&&std::strncmp(mode,"worker_launch_",14)==0){
+        const auto checks=sdk_web_worker_launch_checks(mode);
+        std::printf("THERMION_SDK_WEB_LAUNCH_CASE %s %u/4\n",mode,checks);
+        std::fflush(stdout);std::exit(checks==4?0:1);
+    }
+    if(mode&&std::strcmp(mode,"worker_deadline")==0){
+        const auto checks=sdk_web_worker_task_checks(false);
+        std::printf("THERMION_SDK_WEB_DEADLINE %u/14\n",checks);
+        std::fflush(stdout);std::exit(checks==14?0:1);
+    }
+    if(mode&&std::strcmp(mode,"worker_task")==0){
+        const auto checks=sdk_web_worker_task_checks();
+        std::printf("THERMION_SDK_WEB_TASK %u/14\n",checks);
+        std::fflush(stdout);std::exit(checks==14?0:1);
+    }
+    // Separate real IPv4 loopback fixture; no request listener on external addresses.
+    if(mode&&std::strcmp(mode,"preview_loopback")==0){preview_loopback_case();return;}
+    // No CA, socket, NVS or radio initialization for this profile test.
+    if(mode&&std::strcmp(mode,"selected_boot")==0){selected_boot_case();return;}
     if(!ca_path||!port_text||!mode)fail("missing fixture");
     char* end{};
     const auto port=std::strtoul(port_text,&end,10);
@@ -1727,8 +1739,9 @@ extern "C" void app_main(){
         };
         {
             RootNetwork f;auto ports=f.ports();if(moon)ports.printer_tls_trust=cancel_trust.port();
-            CandidateApplication canceled({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},
-                                          10000000,1,{}, {},ports);
+            static std::optional<CandidateApplication> cancellation_storage;
+            auto& canceled=cancellation_storage.emplace(thm::MockSafetyConfig{{11,22,{1,2,3},10,2},7,100,200},
+                thm::NumericMockConfig{2,1,100,5},10000000,1,CandidateLocalStorage{},ImageTrustPolicy{},ports);
             if(canceled.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
                canceled.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
                !canceled.select_printer(ports.network,cfg))
@@ -1749,13 +1762,15 @@ extern "C" void app_main(){
                begin_root(canceled,true))
                 fail("root STOP retirement");
             if(moon&&!cancel_trust.retired())fail("STOP grant not retired");
+            cancellation_storage.reset();
         }
         if(moon)for(bool lost:{false,true}){
             RootNetwork canceled_network;auto canceled_ports=canceled_network.ports();
             NvsPrinterTrustAuthority canceled_authority(17,anchor.port());
             canceled_ports.printer_tls_trust=canceled_authority.port();
-            CandidateApplication canceled({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},
-                                          10000000,1,{}, {},canceled_ports);
+            static std::optional<CandidateApplication> periodic_cancellation_storage;
+            auto& canceled=periodic_cancellation_storage.emplace(thm::MockSafetyConfig{{11,22,{1,2,3},10,2},7,100,200},
+                thm::NumericMockConfig{2,1,100,5},10000000,1,CandidateLocalStorage{},ImageTrustPolicy{},canceled_ports);
             if(canceled.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
                canceled.confirm_wifi_setup(1,true)!=WifiSetupResult::committed||
                !canceled.select_printer(canceled_ports.network,cfg)||
@@ -1783,10 +1798,18 @@ extern "C" void app_main(){
                canceled.poll_periodic_printer()!=PeriodicPrinterProgress::refused||
                canceled.printer_view().network)
                 fail("periodic cancellation retirement");
+            periodic_cancellation_storage.reset();
         }
+        {
         RootNetwork f;auto ports=f.ports();RootPreferences prefs;
         if(moon)ports.printer_tls_trust=trust.port();
-        CandidateApplication app({{11,22,{1,2,3},10,2},7,100,200},{2,1,100,5},10000000,1,prefs.ports(),{},ports);
+        static std::optional<CandidateApplication> app_storage;
+        auto& app=app_storage.emplace(thm::MockSafetyConfig{{11,22,{1,2,3},10,2},7,100,200},
+            thm::NumericMockConfig{2,1,100,5},10000000,1,prefs.ports(),ImageTrustPolicy{},ports);
+        struct ResetRoot {
+            std::optional<CandidateApplication>& storage;
+            ~ResetRoot(){storage.reset();}
+        } reset_root{app_storage};
         if(app.select_printer(ports.network,cfg)||
            app.begin_wifi_setup(1,1,20,5000000,true)!=WifiSetupResult::testing||
            app.select_printer(ports.network,cfg)||
@@ -1894,6 +1917,15 @@ extern "C" void app_main(){
            prefs.writes||app.step_printer_http()!=Q::refused)
             fail("root advisory delivery");
         if(moon){
+            const auto displayed=synthetic_moonraker_presentation(view,cfg,root_token,platform_monotonic_tick());
+            if(displayed.state!=AdvisoryDisplayState::current||displayed.fixture_identity!=cfg.source||
+               displayed.activity.value!=pa::PrinterActivity::printing||displayed.progress_permille.value!=500||
+               !displayed.activity.age_us||!displayed.progress_permille.age_us||
+               displayed.chamber!=AdvisoryDisplayState::unsupported)fail("read-only synthetic advisory presentation");
+            std::printf("THERMION_SYNTHETIC_PRINTER_ADVISORY scope=fixture_only provider=moonraker fixture_model_id=11 fixture_firmware_id=22 activity=printing progress_permille=%u activity_age_us=%llu progress_age_us=%llu chamber=unsupported\n",
+                static_cast<unsigned>(*displayed.progress_permille.value),
+                static_cast<unsigned long long>(*displayed.activity.age_us),
+                static_cast<unsigned long long>(*displayed.progress_permille.age_us));
             const auto due=app.next_printer_poll_tick();
             const auto now=platform_monotonic_tick();
             const auto turn=app.poll_network_turn();
@@ -1965,6 +1997,12 @@ extern "C" void app_main(){
         if(lost.wifi!=WifiConnectionState::retired||lost.printer.provider||lost.printer.activity||
            lost.printer.progress_permille||app.printer_view().network||
            app.wifi_setup_state()!=WifiSetupResult::committed)fail("root lost network");
+        if(moon){
+            const auto absent=synthetic_moonraker_presentation(app.printer_view(),cfg,root_token,platform_monotonic_tick());
+            if(absent.state!=AdvisoryDisplayState::unavailable||absent.fixture_identity||
+               absent.activity.value||absent.progress_permille.value)fail("lost advisory still displayed");
+            std::puts("THERMION_SYNTHETIC_PRINTER_ADVISORY_LOSS identity=unavailable activity=unavailable progress=unavailable PASS");
+        }
         f.available=true;
         if(read_owner_display().wifi!=WifiConnectionState::retired||app.wifi_network_port().context)
             fail("root sticky retirement");
@@ -1981,6 +2019,7 @@ extern "C" void app_main(){
            app.local_dashboard().enabled||app.step_printer_http()!=Q::refused)
             fail("root approved recovery retirement");
         std::printf("THERMION_TLS_RECOVERY_ROOT_RETIRED PASS\n");
+        } // retire fixture root before the separate completion-conflict cases
         if(moon){
             // A delivered grant cannot be claimed again even while its
             // durable profile remains enabled. The exact next operation alone may renew.

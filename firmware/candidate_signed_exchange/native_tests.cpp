@@ -23,6 +23,7 @@
 #include "selected_runtime.hpp"
 #include "selected_local_presentation_checks.hpp"
 #include "selected_application_checks.hpp"
+#include "selected_connectivity_checks.hpp"
 #include <tuple>
 #include "selected_boot_metrics.hpp"
 #include "nvs_local_storage.hpp"
@@ -8795,6 +8796,9 @@ std::printf("THERMION_SELECTED_LOCAL_PANEL_CHECKS %u/%u\n",n-panel_before-(faile
 const auto application_before=n,application_failed=failed;
 thm::qualification::application_test::run([](bool ok,char const* message){check(ok,message);});
 std::printf("THERMION_SELECTED_APPLICATION_CHECKS %u/%u\n",n-application_before-(failed-application_failed),n-application_before);
+const auto connectivity_before=n,connectivity_failed=failed;
+thm::qualification::connectivity_test::run([](bool ok,char const* message){check(ok,message);});
+std::printf("THERMION_SELECTED_CONNECTIVITY_CHECKS %u/%u\n",n-connectivity_before-(failed-connectivity_failed),n-connectivity_before);
 const auto duration_before=n,duration_failed=failed;
 selected_boot_heap_elapsed_tests();
 std::printf("THERMION_SELECTED_HEAP_ELAPSED %u/%u\n",n-duration_before-(failed-duration_failed),n-duration_before);

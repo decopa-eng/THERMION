@@ -45,6 +45,8 @@ const cases = [
   make("temperature_zero",changed({temperature:0}),"invalid"),
   make("foreign_schema",changed({schema:2}),"invalid"),
   make("contradictory_preview",changed({thermal:"stale"}),"invalid"),
+  make("forged_printer",changed({printer:"connected"}),"invalid"),
+  make("forged_network",changed({wifi:"connected"}),"invalid"),
   make("unknown_field",changed({command:"heat"}),"invalid"),
   make("duplicate_key",observed.replace('"schema":1','"schema":2,"schema":1'),"invalid"),
   make("injected_markup",changed({thermal:'<img src="/forbidden" onerror="alert(1)">'}),"invalid"),
@@ -153,7 +155,7 @@ async function until(fn,label,ms=6000){
   throw new Error("timeout: "+label);
 }
 const snapshot = () => evaluate(`(() => {
-  const ids=["summary","detail","thermal","thermal-detail","stop","temperature","sensor","outputs","network","transport","preview","board","display","printer","physical","schema","profile","device-identity","firmware","config-identity","ram","cpu","uptime"];
+  const ids=["summary","detail","thermal","thermal-detail","stop","temperature","sensor","outputs","network","transport","preview","board","display","printer","printer-detail","physical","schema","profile","device-identity","firmware","config-identity","ram","cpu","uptime"];
   const values=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).textContent]));
   const visible=ids.every(id=>{const el=document.getElementById(id);const r=el.getBoundingClientRect(),s=getComputedStyle(el);return r.width>0&&r.height>0&&s.visibility==="visible"&&s.display!=="none";});
   return {state:document.getElementById("status").dataset.state,values,visible,
@@ -193,13 +195,18 @@ function checkVisual(s,state){
     assert.equal(s.values.stop,"Mock STOP etkin");
     assert.equal(s.values.outputs,"Gözlenmedi");
     assert.equal(s.values.network,"Yapılandırılmadı");
-    assert.equal(s.values.transport,"API ve taşıma kullanılamıyor.");
+    assert.equal(s.values.transport,"API ve taşıma kullanılamıyor; harici güven onaylanmadı.");
     assert.equal(s.values.board,"Doğrulanmamış kart");
     assert.equal(s.values.display,"Yerel ekran devre dışı.");
     assert.equal(s.values.printer,"Yapılandırılmadı");
+    assert.equal(s.values["printer-detail"],"Sağlayıcı seçilmedi; kimlik, ilerleme ve ölçüm yok.");
     assert.equal(s.values.schema,"1 · Yerel örnek");
     assert.equal(s.values.profile,"Yapılandırılmamış test profili");
-  }else for(const id of ["stop","outputs","network","board","printer","schema","profile"])assert.equal(s.values[id],"Bilinmiyor");
+  }else {
+    for(const id of ["stop","outputs","network","board","printer","schema","profile"])assert.equal(s.values[id],"Bilinmiyor");
+    assert.equal(s.values["printer-detail"],"Kimlik ve bilgi yok.");
+    assert.equal(s.values.transport,"Bağlantı kanıtı yok.");
+  }
   if(state!=="observed")assert(!Object.values(s.values).includes("Mock engelleme gözlendi"));
 }
 async function navigation(label){

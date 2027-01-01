@@ -1,5 +1,6 @@
 #pragma once
 #include "selected_local_presentation.hpp"
+#include "selected_connectivity.hpp"
 #include <array>
 #include <string_view>
 
@@ -57,6 +58,7 @@ struct SelectedApplicationView {
     SelectedLocalScreen local{};
     char const* report{};
     bool static_preview{};
+    SelectedConnectivityReadiness connectivity{};
 };
 [[nodiscard]] inline SelectedApplicationView selected_application_view(
     SelectedStatus state,SelectedLocalPage page=SelectedLocalPage::overview) noexcept {
@@ -66,6 +68,6 @@ struct SelectedApplicationView {
     if(!panel.open(page))return {};
     const auto local=panel.screen(state);
     if(!local.page)return {};
-    return {local,report,state==SelectedStatus::mock_denial_observed};
+    return {local,report,state==SelectedStatus::mock_denial_observed,selected_connectivity_readiness(state)};
 }
 }

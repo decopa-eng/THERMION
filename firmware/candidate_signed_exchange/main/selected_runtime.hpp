@@ -170,6 +170,10 @@ public:
     if(std::ferror(stdout)||selected_status(root)!=state)return false;
     return selected_runtime_write_local_screen(panel.screen(state));
 }
+[[nodiscard]] inline bool selected_runtime_write_connectivity(SelectedConnectivityReadiness const& view) noexcept {
+    return view.wifi&&std::printf("THERMION_SELECTED_CONNECTIVITY wifi=%s transport=%s api=%s trust=%s printer=%s advisory=%s\n",
+        view.wifi,view.transport,view.api,view.trust,view.printer,view.advisory)>=0;
+}
 [[nodiscard]] inline bool selected_runtime_publish(SelectedRuntimeRoot const& root,
     char const* report) noexcept {
     // Only the exact internally owned report token may reach stdout.
@@ -182,13 +186,15 @@ public:
     if(!view.static_preview){
         return std::puts(report)>=0&&
             std::puts("THERMION_SELECTED_WEB preview=unavailable transport=unavailable")>=0&&
-            selected_runtime_write_local_screen(view.local)&&std::fflush(stdout)==0&&!std::ferror(stdout);
+            selected_status(root)==state&&selected_runtime_write_local_screen(view.local)&&
+            selected_runtime_write_connectivity(view.connectivity)&&std::fflush(stdout)==0&&!std::ferror(stdout);
     }
     const auto bytes=selected_web_preview_size(root);
     if(!bytes)return false;
     return std::puts(report)>=0&&
         std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0&&
-        selected_runtime_write_local_screen(view.local)&&std::fflush(stdout)==0&&!std::ferror(stdout);
+        selected_status(root)==state&&selected_runtime_write_local_screen(view.local)&&
+            selected_runtime_write_connectivity(view.connectivity)&&std::fflush(stdout)==0&&!std::ferror(stdout);
 }
 // One bounded manifest publication after the actual boot/steady handoff.
 // Static capability scope, not a new live status snapshot or an authority.

@@ -78,6 +78,7 @@ template<class Check> void async_preview_tests(Check check){
     claim(Op::accept);complete(O::would_block);check(p.state()==S::accepting,"accept backpressure");
     claim(Op::accept);complete(O::accepted,0,{},5);check(p.state()==S::reading,"fresh scope accepted");
     check(p.wake_cutoff()==q.submitted+100,"accepted scope retains original idle cutoff");
+    const auto peer_lifetime_cutoff=q.submitted+200;
     constexpr std::string_view req="GET / HTTP/1.1\r\nHost: thermion.local\r\nAccept-Encoding: gzip\r\n\r\n";
     claim(Op::read);complete(O::accepted,req.size(),req);check(p.state()==S::reading,"complete header still requires EOF");
     claim(Op::read);complete(O::would_block);check(p.state()==S::reading,"no premature HTTP response");
@@ -91,11 +92,15 @@ template<class Check> void async_preview_tests(Check check){
     wire.append(reinterpret_cast<char*>(q.bytes.data()),q.size);complete(O::accepted,q.size);
     check(p.state()==S::body&&p.acknowledged()==0&&wire.starts_with("HTTP/1.1 200"),"full header before body");
     std::string body;
+    bool body_clock_exact=true;
     while(p.state()==S::body){
         claim(Op::write);auto n=std::min(q.size,std::size_t{127});
         body.append(reinterpret_cast<char*>(q.bytes.data()),n);complete(O::accepted,n);
+        // Every acknowledged body write renews idle only from submission;
+        // neither the absolute peer lifetime nor listener lifetime moves.
+        body_clock_exact=body_clock_exact&&p.wake_cutoff()==std::min({q.submitted+100,peer_lifetime_cutoff,std::uint64_t{1010}});
     }
-    check(p.wake_cutoff()==std::min(q.submitted+100,std::uint64_t{1010}),"positive body credit uses original command time");
+    check(body_clock_exact,"positive body credit uses original command time and absolute caps");
     auto asset=web_asset_representation().body;
     check(body.size()==asset.size()&&std::equal(asset.begin(),asset.end(),body.begin(),[](auto a,auto b){return a==static_cast<std::uint8_t>(b);}),"partial writes preserve immutable representation");
     check(p.acknowledged()==asset.size()&&p.completed()==0,"bytes not release witness");

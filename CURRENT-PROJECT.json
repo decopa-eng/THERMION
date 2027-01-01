@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "PAUSED_BY_OWNER at verified Rev712 / RM-03. On explicit resume, Rev713 / RM-04 / WF-10/WF-11/WF-12/WF-15: integrate truthful read-only connectivity readiness and explicitly scoped optional printer advisory presentation using only offline/synthetic providers; no external peer, real credential, physical/control or flash/OTA admission. USB Flasher, independent/product acceptance and release excluded. No Rev713 started.",
+    "priority": "Rev713 / RM-04 / WF-10/WF-11/WF-12/WF-15 / INT-344-B: verify truthful selected connectivity and explicitly synthetic Moonraker presentation, including exact SDK prior-main stack regression and actual embedded browser; selected C3 link/fit only. Stop after exact verified promotion. No external credentials/peers, physical/control, USB Flasher, flash/OTA, independent/product acceptance or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 712,
+    "revision": 713,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER at verified Rev712 / RM-03. On explicit resume, Rev713 / RM-04 / WF-10/WF-11/WF-12/WF-15: integrate truthful read-only connectivity readiness and explicitly scoped optional printer advisory presentation using only offline/synthetic providers; no external peer, real credential, physical/control or flash/OTA admission. USB Flasher, independent/product acceptance and release excluded. No Rev713 started.",
+    "next": "Rev713 / RM-04 / WF-10/WF-11/WF-12/WF-15 / INT-344-B: verify truthful selected connectivity and explicitly synthetic Moonraker presentation, including exact SDK prior-main stack regression and actual embedded browser; selected C3 link/fit only. Stop after exact verified promotion. No external credentials/peers, physical/control, USB Flasher, flash/OTA, independent/product acceptance or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
-      "candidate_revision": 712,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-APPLICATION-REV712.json",
+      "candidate_revision": 713,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-CONNECTIVITY-REV713.json",
       "latest_verified_revision": 712,
       "latest_verified_commit": "fa1c4ca5634772d164acf649d74c8791929fd471",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-APPLICATION-REV712-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER at verified Rev712 / RM-03. On explicit resume, Rev713 / RM-04 / WF-10/WF-11/WF-12/WF-15: integrate truthful read-only connectivity readiness and explicitly scoped optional printer advisory presentation using only offline/synthetic providers; no external peer, real credential, physical/control or flash/OTA admission. USB Flasher, independent/product acceptance and release excluded. No Rev713 started.",
+      "next_executable_action": "Rev713 / RM-04 / WF-10/WF-11/WF-12/WF-15 / INT-344-B: verify truthful selected connectivity and explicitly synthetic Moonraker presentation, including exact SDK prior-main stack regression and actual embedded browser; selected C3 link/fit only. Stop after exact verified promotion. No external credentials/peers, physical/control, USB Flasher, flash/OTA, independent/product acceptance or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5484,
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "fa1c4ca5634772d164acf649d74c8791929fd471",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85493,7 +85493,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "8cc3085332f639c4a9d442bb03f1bc710905053c",
+      "candidate_input_commit": "37723c1dd966f77cfa0ae2169df1c87bc342e380",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 712,
@@ -105562,7 +105562,7 @@
         "independent_acceptance": false
       },
       "product_completion_roadmap": {
-        "status": "PAUSED_BY_OWNER_AFTER_RM03",
+        "status": "RM04_PENDING_EXACT_CI",
         "owner_direction_date": "2027-01-01",
         "roadmap": "PRODUCT-SOFTWARE-ROADMAP.md",
         "baseline_revision": 709,
@@ -105601,7 +105601,9 @@
           {
             "id": "RM-04",
             "scope": "Read-only connectivity readiness and explicitly selected optional advisory presentation using scoped software evidence; external transport/credentials and field admission separate.",
-            "status": "PLANNED_NOT_STARTED"
+            "status": "PENDING_EXACT_CI",
+            "candidate_revision": 713,
+            "candidate_receipt": "spec/review/CANDIDATE-SELECTED-CONNECTIVITY-REV713.json"
           },
           {
             "id": "RM-05",
@@ -105804,6 +105806,15 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 713
+      },
+      "owner_resume_rev713": {
+        "status": "EXPLICIT_OWNER_SINGLE_REVISION_IN_PROGRESS",
+        "input_revision": 712,
+        "verification_target": 713,
+        "stop_after_verified": true,
+        "scope": "RM-04",
+        "physical_operation_authorized": false,
+        "completed": []
       }
     },
     "historical_integration_through_rev360": {
