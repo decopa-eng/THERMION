@@ -260,6 +260,8 @@ def main():
         raise RuntimeError("selected steady handoff status missing or contradictory")
     if "THERMION_SDK_SELECTED_STEADY_WAKE PASS" not in proc.stdout.splitlines():
         raise RuntimeError("selected steady wake priority/continuity evidence missing")
+    if "THERMION_SDK_SELECTED_MIXED_STEADY PASS" not in proc.stdout.splitlines():
+        raise RuntimeError("selected shared steady presentation/STOP/loss evidence missing")
     if "THERMION_SDK_SELECTED_STARTUP_STATUS_FAILURES PASS" not in proc.stdout.splitlines():
         raise RuntimeError("selected real startup failure evidence missing")
     if "THERMION_SDK_SELECTED_MIXED_INPUT PASS" not in proc.stdout.splitlines():
@@ -279,7 +281,7 @@ def main():
     lines=proc.stdout.splitlines()
     reports=[line for line in lines if line.startswith("THERMION_SELECTED_RUNTIME INHIBITED_UNCONFIGURED ")]
     previews=[line for line in lines if line.startswith("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=")]
-    if len(reports)!=2 or reports[0]!=reports[1] or len(previews)!=2 or previews[0]!=previews[1]:
+    if len(reports)!=3 or len(set(reports))!=1 or len(previews)!=3 or len(set(previews))!=1:
         raise RuntimeError("selected startup/steady publication differs or terminal path published")
     if not previews[0].rsplit("=",1)[1].isdigit() or int(previews[0].rsplit("=",1)[1])<=0:
         raise RuntimeError("selected preview size invalid")

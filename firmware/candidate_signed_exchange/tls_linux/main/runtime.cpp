@@ -282,7 +282,9 @@ void disable_nvs(TestPrinterAnchor& anchor,PrinterTrustProfile const& profile){
     const auto present=[&](char const* report) noexcept {return selected_runtime_publish(root,report);};
     const auto boot=session.startup(post,present,SelectedStatusSink{nullptr,selected_runtime_publish_status});
     if(boot==SelectedBootStatus::ready&&
-       (session.request_status(1,3,post)!=SelectedInputStatus::posted||
+       (session.request_presentation(1,3,post)!=SelectedInputStatus::posted||
+        session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})!=SelectedOwnerDisposition::keep_running||
+        session.request_status(1,4,post)!=SelectedInputStatus::posted||
         session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})!=
             SelectedOwnerDisposition::keep_running))fail("selected steady handoff");
     return boot;
@@ -363,6 +365,92 @@ template<std::uint32_t Priority>
             fail("selected steady failed sink retirement");
     }
 }
+// Real notification slot, no extra producer or route. Separate root per
+// terminal scenario; every test observes delivery counts, not physical STOP.
+[[gnu::noinline]] void selected_mixed_steady_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation observation;
+        unsigned presentations=0;char const* report=nullptr;
+        const auto present=[&](char const* value) noexcept {++presentations;report=value;return true;};
+        if(session.request_presentation(1,1,post)!=S::invalid||session.request_stop(post)!=S::invalid||
+           session.request_loss(post)!=S::invalid||
+           session.startup(post,present,observation.sink())!=B::ready||presentations!=1||
+           session.request_presentation(7,3,post)!=S::invalid||session.request_presentation(1,2,post)!=S::replay||
+           session.request_presentation(1,3,post)!=S::posted||session.request_status(1,4,post)!=S::invalid||
+           session.advance(present,observation.sink())!=D::keep_running||presentations!=2||
+           report!=selected_runtime_boot_report||observation.calls!=1||
+           session.request_status(1,4,post)!=S::posted||session.request_presentation(1,5,post)!=S::invalid||
+           session.request_stop(post)!=S::posted||session.request_stop(post)!=S::invalid||
+           session.advance(present,observation.sink())!=D::keep_running||observation.calls!=1||
+           presentations!=2||root.thermal_denial_observed()||
+           session.advance(present,observation.sink())!=D::keep_running||
+           session.request_presentation(1,5,post)!=S::posted||
+           session.advance(present,observation.sink())!=D::keep_running||presentations!=3||
+           report!=selected_runtime_stale_report||
+           session.request_status(1,6,post)!=S::posted||
+           session.advance(present,observation.sink())!=D::keep_running||observation.calls!=2||
+           observation.projection()!=SelectedStatus::stale||
+           session.request_presentation(1,7,post)!=S::posted||session.request_loss(post)!=S::loss_posted||
+           session.request_loss(post)!=S::loss_posted||
+           session.advance(present,observation.sink())!=D::input_lost||presentations!=3||observation.calls!=2||
+           root.owner_available()||!root.inhibited()||session.request_stop(post)!=S::invalid)
+            fail("mixed steady ingress sequence, STOP, loss and stale projection");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation observation;unsigned presentations=0;
+        const auto present=[&](char const*) noexcept {++presentations;return true;};
+        if(session.startup(post,present,observation.sink())!=B::ready||
+           session.request_presentation(1,3,post)!=S::posted||
+           owner.try_advance().display==std::nullopt||
+           session.advance(present,observation.sink())!=D::refused||presentations!=1||
+           observation.calls!=1||root.owner_available()||!root.inhibited())
+            fail("mixed steady missing presentation");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation observation;unsigned presentations=0;
+        const auto present=[&](char const*) noexcept {++presentations;return true;};
+        if(session.startup(post,present,observation.sink())!=B::ready||!post(owner_display_bit)||
+           session.advance(present,observation.sink())!=D::refused||presentations!=1||root.owner_available())
+            fail("mixed steady unbound presentation");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation observation;
+        const auto present=[](char const*) noexcept {return true;};
+        const auto fail_stop=[&](std::uint32_t bits) noexcept {return bits!=owner_stop_bit&&post(bits);};
+        if(session.startup(post,present,observation.sink())!=B::ready||
+           session.request_stop(fail_stop)!=S::loss_posted||
+           session.advance(present,observation.sink())!=D::input_lost||root.owner_available()||
+           observation.calls!=1||!root.inhibited())fail("mixed steady STOP post escalation");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation observation;
+        const auto present=[](char const*) noexcept {return true;};
+        const auto fail_post=[](std::uint32_t) noexcept {return false;};
+        if(session.startup(post,present,observation.sink())!=B::ready||
+           session.request_loss(fail_post)!=S::loss_post_failed||
+           session.advance(present,observation.sink())!=D::refused||root.owner_available()||!root.inhibited())
+            fail("mixed steady loss delivery failure");
+    }
+    std::puts("THERMION_SDK_SELECTED_MIXED_STEADY PASS");
+}
+
 [[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
     using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
     static SelectedRuntimeRoot root;
@@ -724,6 +812,7 @@ extern "C" void app_main(){
         selected_startup_failure_checks(task);
         selected_mixed_input_checks(task);
         selected_steady_wake_checks(task);
+        selected_mixed_steady_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {

@@ -433,7 +433,26 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
     Owner& owner_;
     SelectedLocalInputStream input_{1};
     std::uint64_t pending_{};
-    bool started_{},ready_{},loss_pending_{};
+    bool started_{},ready_{},loss_pending_{},presentation_pending_{},stop_pending_{};
+    [[nodiscard]] bool available() const noexcept {
+        return ready_&&owner_.dispatch_available(root_)&&root_.owner_available()&&root_.inhibited();
+    }
+    [[nodiscard]] bool terminal(NetworkOwnerEventResult const& event) const noexcept {
+        const auto state=event.network.state;
+        return state==NetworkLoopState::input_lost||state==NetworkLoopState::notification_invalid||
+            state==NetworkLoopState::clock_failed;
+    }
+    [[nodiscard]] SelectedOwnerDisposition refuse() noexcept {
+        owner_.discard_local_read(root_);
+        pending_=0;presentation_pending_=stop_pending_=loss_pending_=false;
+        ready_=false;root_.close();return SelectedOwnerDisposition::refused;
+    }
+    [[nodiscard]] SelectedInputStatus record_admission(SelectedInputStatus result) noexcept {
+        using S=SelectedInputStatus;
+        if(result==S::loss_posted)loss_pending_=true;
+        if(result==S::loss_post_failed)(void)refuse();
+        return result;
+    }
 public:
     SelectedRuntimeOwnerSession(SelectedRuntimeRoot& root,Owner& owner) noexcept:root_(root),owner_(owner){}
     SelectedRuntimeOwnerSession(SelectedRuntimeOwnerSession const&)=delete;
@@ -453,16 +472,40 @@ public:
     [[nodiscard,gnu::noinline]] SelectedInputStatus request_status(
         std::uint64_t session,std::uint64_t sequence,Post&& post) noexcept {
         using S=SelectedInputStatus;
-        if(!ready_||!owner_.dispatch_available(root_)||!root_.owner_available()||
-           !root_.inhibited()||pending_||loss_pending_)return S::invalid;
+        if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_)return S::invalid;
         owner_.discard_local_read(root_);
         const auto result=input_.status(session,sequence,post,[&](std::uint64_t id) noexcept {
             return owner_.request_local_read(root_,id);
         });
         if(result==S::posted)pending_=sequence;
-        if(result==S::loss_posted)loss_pending_=true;
-        if(result==S::loss_post_failed){ready_=false;root_.close();}
-        return result;
+        return record_admission(result);
+    }
+    // Presentation uses the very same contiguous sequence and one pending
+    // observation lane. Contention is a refusal, not a consumed sequence.
+    template<class Post>
+    [[nodiscard]] SelectedInputStatus request_presentation(
+        std::uint64_t session,std::uint64_t sequence,Post&& post) noexcept {
+        using S=SelectedInputStatus;
+        if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_)return S::invalid;
+        owner_.discard_local_read(root_);
+        const auto result=input_.presentation(session,sequence,post);
+        if(result==S::posted)presentation_pending_=true;
+        return record_admission(result);
+    }
+    // STOP and explicit loss do not require sequence metadata and may
+    // supersede a pending presentation/read. Failed STOP posting becomes
+    // explicit input loss, not a delivered STOP or an implicit retry.
+    template<class Post>
+    [[nodiscard]] SelectedInputStatus request_stop(Post&& post) noexcept {
+        using S=SelectedInputStatus;
+        if(!available()||stop_pending_||loss_pending_)return S::invalid;
+        if(input_.stop(post)){stop_pending_=true;return S::posted;}
+        return record_admission(input_.notify_loss(post));
+    }
+    template<class Post>
+    [[nodiscard]] SelectedInputStatus request_loss(Post&& post) noexcept {
+        if(!available())return SelectedInputStatus::invalid;
+        return record_admission(input_.notify_loss(post));
     }
     // Consume the staged identity in the same notification turn or
     // discard it on priority/terminal events. The bounded local path
@@ -470,24 +513,29 @@ public:
     template<class Present>
     [[nodiscard,gnu::noinline]] SelectedOwnerDisposition advance(Present&& present,SelectedStatusSink sink) noexcept {
         using D=SelectedOwnerDisposition;
-        if(!owner_.dispatch_available(root_)||!ready_||!root_.owner_available()||!root_.inhibited())return D::refused;
+        if(!available())return D::refused;
         const auto id=pending_;
-        const bool loss=loss_pending_;
-        pending_=0;loss_pending_=false;
-        const auto event=(id||loss)?owner_.try_advance():owner_.advance();
+        const bool loss=loss_pending_,presentation=presentation_pending_,stop=stop_pending_;
+        pending_=0;presentation_pending_=stop_pending_=loss_pending_=false;
+        const auto event=(id||loss||presentation||stop)?owner_.try_advance():owner_.advance();
+        // A lost priority notification, a missing presentation, or an
+        // unbound display bit cannot authorize a publication. Genuine
+        // STOP and terminal events still take precedence over both lanes.
+        if(!terminal(event)&&((loss)||(stop&&!event.stop)||
+           (!event.stop&&(presentation!=bool(event.display)))))return refuse();
         if(id&&!event.stop&&!event.display&&event.network.state==NetworkLoopState::waiting&&
            !event.network.wake&&selected_runtime_event_ok(event)&&root_.owner_available()&&root_.inhibited()){
             constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
             if(root_.local_status_request(owner_,true,wire,id,sink)==SelectedStatusDelivery::delivered)
                 return D::keep_running;
-            owner_.discard_local_read(root_);root_.close();ready_=false;return D::refused;
+            return refuse();
         }
         // No staged identity means no publication, even if a naked or
         // unrelated notification produced a grant. STOP/loss/invalid bits
         // reuse the actual owner priority semantics, never the sink.
         owner_.discard_local_read(root_);
         const auto disposition=selected_runtime_handle_event(root_,event,present);
-        if(loss&&disposition!=D::input_lost){root_.close();ready_=false;return D::refused;}
+        if(loss&&disposition!=D::input_lost)return refuse();
         if(disposition!=D::keep_running)ready_=false;
         return disposition;
     }

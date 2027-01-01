@@ -111,7 +111,10 @@ extern "C" void app_main(){
 #endif
     // A single owner-local handoff wake, not a periodic producer or a
     // new admission. The first normal turn uses the same input sequence.
-    if(session.request_status(1,3,post)!=SelectedInputStatus::posted){
+    const SelectedStatusSink steady_sink{nullptr,selected_runtime_publish_steady_status};
+    if(session.request_presentation(1,3,post)!=SelectedInputStatus::posted||
+       session.advance(present,steady_sink)!=SelectedOwnerDisposition::keep_running||
+       session.request_status(1,4,post)!=SelectedInputStatus::posted){
         root.close();std::puts("THERMION_SELECTED_RUNTIME REFUSED handoff");return;
     }
     for(;;){
