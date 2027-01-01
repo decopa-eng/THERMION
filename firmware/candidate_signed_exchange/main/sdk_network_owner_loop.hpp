@@ -49,7 +49,7 @@ public:
     // Compare immutable binding and actual caller task before any root,
     // worker, or preview access. This is local task identity, not peer auth.
     [[nodiscard]] bool owns_current(Root const& root) const noexcept {
-        return !selected_revoked_&&task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root);
+        return task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root)&&!selected_revoked_;
     }
     // Co-owned lanes must check this before entering their own handler,
     // not after a refused reentrant dispatch.
@@ -82,7 +82,7 @@ public:
     }
     // Boot and qualification must not block waiting for a missing event.
     [[nodiscard]] NetworkOwnerEventResult try_advance() noexcept {
-        if(selected_revoked_||!task_||task_!=xTaskGetCurrentTaskHandle()||!loop_.dispatch_available())return {};
+        if(!task_||task_!=xTaskGetCurrentTaskHandle()||selected_revoked_||!loop_.dispatch_available())return {};
         // In particular, a reentrant sink cannot consume a queued STOP.
         return loop_.dispatch_notifications(take(0));
     }

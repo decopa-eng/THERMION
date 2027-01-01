@@ -284,7 +284,7 @@ void disable_nvs(TestPrinterAnchor& anchor,PrinterTrustProfile const& profile){
     if(boot==SelectedBootStatus::ready&&
        (session.request_presentation(1,3,post)!=SelectedInputStatus::posted||
         session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})!=SelectedOwnerDisposition::keep_running||
-        session.request_status(1,4,post)!=SelectedInputStatus::posted||
+        session.request_status(1,4,thm::WebMethod::get,post)!=SelectedInputStatus::posted||
         session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})!=
             SelectedOwnerDisposition::keep_running))fail("selected steady handoff");
     return boot;
@@ -300,10 +300,10 @@ template<std::uint32_t Priority>
     const auto present=[](char const*) noexcept {return true;};
     constexpr auto terminal=Priority==owner_input_loss_bit?D::input_lost:D::notification_invalid;
     if(session.startup(post,present,observed.sink())!=SelectedBootStatus::ready||
-       session.request_status(1,3,post)!=S::posted||!post(Priority)||
+       session.request_status(1,3,thm::WebMethod::get,post)!=S::posted||!post(Priority)||
        session.advance(present,observed.sink())!=terminal||observed.calls!=1||
        root.owner_available()||!root.inhibited()||
-       session.request_status(1,4,post)!=S::invalid||
+       session.request_status(1,4,thm::WebMethod::get,post)!=S::invalid||
        session.advance(present,observed.sink())!=D::refused)
         fail("selected steady priority retirement");
 }
@@ -317,7 +317,7 @@ template<std::uint32_t Priority>
         SelectedRuntimeOwnerSession missing_session(missing,missing_owner);
         SelectedStatusObservation missing_observed;
         if(missing_session.startup(post,present,missing_observed.sink())!=B::ready||
-           missing_session.request_status(1,3,post)!=S::posted||
+           missing_session.request_status(1,3,thm::WebMethod::get,post)!=S::posted||
            missing_owner.try_advance().network.state!=NetworkLoopState::waiting||
            missing_session.advance(present,missing_observed.sink())!=D::refused||
            missing_observed.calls!=1||missing.owner_available()||!missing.inhibited())
@@ -329,7 +329,7 @@ template<std::uint32_t Priority>
         SelectedRuntimeOwnerSession failed_session(failed,failed_owner);
         SelectedStatusObservation failed_observed;
         if(failed_session.startup(post,present,failed_observed.sink())!=B::ready||
-           failed_session.request_status(1,4,[](std::uint32_t) noexcept {return false;})!=S::loss_post_failed||
+           failed_session.request_status(1,4,thm::WebMethod::get,[](std::uint32_t) noexcept {return false;})!=S::loss_post_failed||
            failed_session.advance(present,failed_observed.sink())!=D::refused||
            failed_observed.calls!=1||failed.owner_available()||!failed.inhibited())
             fail("selected steady failed loss post");
@@ -343,7 +343,7 @@ template<std::uint32_t Priority>
            !sink_owner.request_local_read(sink_failed,3)||
            sink_session.advance(present,sink_observed.sink())!=D::keep_running||sink_observed.calls!=1||
            capture_status_probe(sink_failed,sink_owner,true,"GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n",3).status()!=403||
-           sink_session.request_status(1,3,post)!=S::loss_posted||
+           sink_session.request_status(1,3,thm::WebMethod::get,post)!=S::loss_posted||
            sink_session.advance(present,sink_observed.sink())!=D::input_lost||
            sink_failed.owner_available())
             fail("selected steady unbound grant refusal");
@@ -358,7 +358,7 @@ template<std::uint32_t Priority>
             ++*static_cast<unsigned*>(context);return false;
         }};
         if(delivery_session.startup(post,present,sink_observed.sink())!=B::ready||
-           delivery_session.request_status(1,3,post)!=S::posted||
+           delivery_session.request_status(1,3,thm::WebMethod::get,post)!=S::posted||
            delivery_session.advance(present,fail_sink)!=D::refused||failed_calls!=1||
            failed_delivery.owner_available()||!failed_delivery.inhibited()||
            delivery_session.advance(present,fail_sink)!=D::refused||failed_calls!=1)
@@ -381,10 +381,10 @@ template<std::uint32_t Priority>
            session.request_loss(post)!=S::invalid||
            session.startup(post,present,observation.sink())!=B::ready||presentations!=1||
            session.request_presentation(7,3,post)!=S::invalid||session.request_presentation(1,2,post)!=S::replay||
-           session.request_presentation(1,3,post)!=S::posted||session.request_status(1,4,post)!=S::invalid||
+           session.request_presentation(1,3,post)!=S::posted||session.request_status(1,4,thm::WebMethod::get,post)!=S::invalid||
            session.advance(present,observation.sink())!=D::keep_running||presentations!=2||
            report!=selected_runtime_boot_report||observation.calls!=1||
-           session.request_status(1,4,post)!=S::posted||session.request_presentation(1,5,post)!=S::invalid||
+           session.request_status(1,4,thm::WebMethod::get,post)!=S::posted||session.request_presentation(1,5,post)!=S::invalid||
            session.request_stop(post)!=S::posted||session.request_stop(post)!=S::invalid||
            session.advance(present,observation.sink())!=D::keep_running||observation.calls!=1||
            presentations!=2||root.thermal_denial_observed()||
@@ -392,7 +392,7 @@ template<std::uint32_t Priority>
            session.request_presentation(1,5,post)!=S::posted||
            session.advance(present,observation.sink())!=D::keep_running||presentations!=3||
            report!=selected_runtime_stale_report||
-           session.request_status(1,6,post)!=S::posted||
+           session.request_status(1,6,thm::WebMethod::get,post)!=S::posted||
            session.advance(present,observation.sink())!=D::keep_running||observation.calls!=2||
            observation.projection()!=SelectedStatus::stale||
            session.request_presentation(1,7,post)!=S::posted||session.request_loss(post)!=S::loss_posted||
@@ -466,7 +466,7 @@ template<std::uint32_t Priority>
     const auto nested=[&]() noexcept {
         ++attempts;
         if(session.request_presentation(1,4,post)==S::invalid&&
-           session.request_status(1,4,post)==S::invalid&&
+           session.request_status(1,4,thm::WebMethod::get,post)==S::invalid&&
            session.request_stop(post)==S::invalid&&session.request_loss(post)==S::invalid&&
            session.advance(present,observation.sink())==D::refused&&
            session.startup(post,present,observation.sink())!=B::ready)++denied;
@@ -482,11 +482,11 @@ template<std::uint32_t Priority>
     };
     if(session.advance(nested_present,observation.sink())!=D::keep_running||
        presented!=1||attempts!=2||denied!=2||posts!=before+2||observation.calls!=1||
-       session.request_status(1,4,post)!=S::posted||
+       session.request_status(1,4,thm::WebMethod::get,post)!=S::posted||
        session.advance(present,observation.sink())!=D::keep_running||
        observation.calls!=1||root.thermal_denial_observed()||
        session.advance(present,observation.sink())!=D::keep_running||
-       session.request_status(1,5,post)!=S::posted)fail("selected session reentry presentation preserves queued STOP");
+       session.request_status(1,5,thm::WebMethod::get,post)!=S::posted)fail("selected session reentry presentation preserves queued STOP");
     struct SinkContext {decltype(nested)* callback;unsigned calls{};};
     SinkContext context{&nested};
     const SelectedStatusSink sink{&context,[](void* opaque,SelectedStatusResponse const& response) noexcept {
@@ -530,7 +530,7 @@ template<std::uint32_t Priority>
         const auto fail_post=[](std::uint32_t) noexcept {return false;};
         if(wrong.startup(post,present,observed.sink())==B::ready||!owner.dispatch_available(root)||
            session.startup(post,present,observed.sink())!=B::ready||
-           session.request_status(1,3,post)!=S::posted||
+           session.request_status(1,3,thm::WebMethod::get,post)!=S::posted||
            session.request_loss(fail_post)!=S::loss_post_failed||
            session.advance(present,observed.sink())!=D::refused||!revoked(root,owner)||
            !take_exact(owner_status_read_bit)||observed.calls!=1)
@@ -551,7 +551,7 @@ template<std::uint32_t Priority>
             (void)signal_owner_stop(c.task);return false;
         }};
         if(session.startup(post,present,observed.sink())!=B::ready||
-           session.request_status(1,3,post)!=S::posted||
+           session.request_status(1,3,thm::WebMethod::get,post)!=S::posted||
            session.advance(present,sink)!=D::refused||ctx.calls!=1||!revoked(root,owner)||
            !take_exact(owner_stop_bit)||observed.calls!=1)
             fail("selected session failed sink revocation preserves real STOP bit");
@@ -578,6 +578,87 @@ template<std::uint32_t Priority>
     std::puts("THERMION_SDK_SELECTED_SESSION_REVOCATION PASS");
 }
 
+// Typed read intent is admitted in the persistent session, not a new
+// parser, listener or provider. Inspect HEAD metadata and GET bytes only
+// inside the synchronous owner sink; no borrowed request is retained.
+[[gnu::noinline]] void selected_session_typed_read_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    using M=thm::WebMethod;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[](char const*) noexcept {return true;};
+    const auto no_notification=[]() noexcept {
+        std::uint32_t bits=0;return xTaskNotifyWait(0,UINT32_MAX,&bits,0)!=pdTRUE;
+    };
+    {
+        static SelectedRuntimeRoot root,foreign;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000),wrong_task(root,nullptr,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner),wrong_root(foreign,owner),wrong_binding(root,wrong_task);
+        SelectedStatusObservation startup;
+        struct ReadContext {
+            M method;SelectedStatus expected;unsigned calls{};std::size_t length{};
+            [[nodiscard]] SelectedStatusSink sink() noexcept {
+                return {this,[](void* opaque,SelectedStatusResponse const& r) noexcept {
+                    auto& c=*static_cast<ReadContext*>(opaque);++c.calls;c.length=r.content_length();
+                    return r.status()==200&&r.projection()==c.expected&&r.content_type()=="application/json"&&
+                        r.cache_control()=="no-store"&&r.allow().empty()&&c.length>0&&c.length<=512&&
+                        (c.method==M::head?r.body().empty():r.body().size()==c.length);
+                }};
+            }
+        } head{M::head,SelectedStatus::mock_denial_observed},get{M::get,SelectedStatus::mock_denial_observed},
+          stale{M::get,SelectedStatus::stale};
+        if(session.startup(post,present,startup.sink())!=B::ready||startup.calls!=1||
+           wrong_root.request_status(1,3,M::head,post)!=S::invalid||
+           wrong_binding.request_status(1,3,M::head,post)!=S::invalid||
+           session.request_status(1,9,M::unsupported,post)!=S::invalid||
+           session.request_status(1,3,M::invalid,post)!=S::invalid||
+           session.request_status(1,3,static_cast<M>(255),post)!=S::invalid||
+           session.request_status(2,3,M::head,post)!=S::invalid||!no_notification()||
+           session.request_status(1,3,M::head,post)!=S::posted||
+           session.request_status(1,4,M::get,post)!=S::invalid||
+           session.request_status(1,4,M::unsupported,post)!=S::invalid||
+           session.request_status(2,3,M::get,post)!=S::invalid||
+           session.advance(present,head.sink())!=D::keep_running||head.calls!=1||
+           session.request_status(1,3,M::get,post)!=S::replay||!no_notification()||
+           session.request_status(1,4,M::get,post)!=S::posted||
+           session.advance(present,get.sink())!=D::keep_running||get.calls!=1||head.length!=get.length)
+            fail("selected typed HEAD/GET identity, metadata and refusals");
+        if(session.request_status(1,5,M::head,post)!=S::posted||!post(owner_stop_bit)||
+           session.advance(present,head.sink())!=D::keep_running||head.calls!=1||
+           root.thermal_denial_observed()||
+           session.advance(present,head.sink())!=D::keep_running||
+           session.request_status(1,5,M::get,post)!=S::replay||
+           session.request_status(1,6,M::get,post)!=S::posted||
+           session.advance(present,stale.sink())!=D::keep_running||stale.calls!=1||
+           session.request_status(1,7,M::head,post)!=S::posted||
+           session.request_loss(post)!=S::loss_posted||
+           session.advance(present,head.sink())!=D::input_lost||head.calls!=1||
+           owner.dispatch_available(root)||root.owner_available()||!root.inhibited()||
+           session.request_status(1,8,M::head,post)!=S::invalid)
+            fail("selected typed read STOP/loss priority, no stale method or revival");
+    }
+    {
+        // An already granted lower read is not consumed by invalid methods,
+        // a foreign stream or a replay. Observe only the actual grant.
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation startup;
+        bool consumed=false;
+        if(session.startup(post,present,startup.sink())!=B::ready||
+           !owner.request_local_read(root,3)||owner.try_advance().network.state!=NetworkLoopState::waiting||
+           session.request_status(1,9,M::unsupported,post)!=S::invalid||
+           session.request_status(2,3,M::head,post)!=S::invalid||
+           session.request_status(1,2,M::get,post)!=S::replay||
+           !no_notification()||
+           !owner.consume_local_read(root,3,[&]() noexcept {consumed=true;})||!consumed||
+           owner.consume_local_read(root,3,[]() noexcept {})||
+           session.request_loss(post)!=S::loss_posted||
+           session.advance(present,startup.sink())!=D::input_lost||startup.calls!=1)
+            fail("selected typed refused ingress must not discard lower grant");
+    }
+    std::puts("THERMION_SDK_SELECTED_SESSION_TYPED_READ PASS");
+}
+
 [[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
     using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
     static SelectedRuntimeRoot root;
@@ -586,25 +667,25 @@ template<std::uint32_t Priority>
     SelectedStatusObservation observed;
     const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
     const auto present=[](char const*) noexcept {return true;};
-    if(session.request_status(1,1,post)!=S::invalid||
+    if(session.request_status(1,1,thm::WebMethod::get,post)!=S::invalid||
        session.startup(post,present,observed.sink())!=B::ready||
        session.startup(post,present,observed.sink())==B::ready||observed.calls!=1||
-       session.request_status(2,3,post)!=S::invalid||session.request_status(1,2,post)!=S::replay||
-       session.request_status(1,3,post)!=S::posted||session.request_status(1,4,post)!=S::invalid||
+       session.request_status(2,3,thm::WebMethod::get,post)!=S::invalid||session.request_status(1,2,thm::WebMethod::get,post)!=S::replay||
+       session.request_status(1,3,thm::WebMethod::get,post)!=S::posted||session.request_status(1,4,thm::WebMethod::get,post)!=S::invalid||
        session.advance(present,observed.sink())!=D::keep_running||observed.calls!=2||
        observed.projection()!=SelectedStatus::mock_denial_observed||
-       session.request_status(1,3,post)!=S::replay)
+       session.request_status(1,3,thm::WebMethod::get,post)!=S::replay)
         fail("selected steady continuity and one pending identity");
-    if(session.request_status(1,4,post)!=S::posted||!post(owner_stop_bit)||
+    if(session.request_status(1,4,thm::WebMethod::get,post)!=S::posted||!post(owner_stop_bit)||
        session.advance(present,observed.sink())!=D::keep_running||observed.calls!=2||
        root.thermal_denial_observed()||
        session.advance(present,observed.sink())!=D::keep_running||
-       session.request_status(1,5,post)!=S::posted||
+       session.request_status(1,5,thm::WebMethod::get,post)!=S::posted||
        session.advance(present,observed.sink())!=D::keep_running||observed.calls!=3||
        observed.projection()!=SelectedStatus::stale||
-       session.request_status(1,7,post)!=S::loss_posted||
+       session.request_status(1,7,thm::WebMethod::get,post)!=S::loss_posted||
        session.advance(present,observed.sink())!=D::input_lost||observed.calls!=3||
-       root.owner_available()||!root.inhibited()||session.request_status(1,6,post)!=S::invalid)
+       root.owner_available()||!root.inhibited()||session.request_status(1,6,thm::WebMethod::get,post)!=S::invalid)
         fail("selected steady STOP/stale/gap priority");
     selected_steady_priority_check<owner_input_loss_bit>(task);
     selected_steady_priority_check<16U>(task);
@@ -944,6 +1025,7 @@ extern "C" void app_main(){
         selected_mixed_steady_checks(task);
         selected_session_reentry_checks(task);
         selected_session_revocation_checks(task);
+        selected_session_typed_read_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {

@@ -433,6 +433,7 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
     Owner& owner_;
     SelectedLocalInputStream input_{1};
     std::uint64_t pending_{};
+    WebMethod pending_method_{WebMethod::invalid};
     bool started_{},ready_{},loss_pending_{},presentation_pending_{},stop_pending_{};
     // Keep the entire owner-local operation serialized, including
     // synchronous post and presentation callbacks outside the lower owner
@@ -446,7 +447,7 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
         Operation& operator=(Operation const&)=delete;
     };
     [[nodiscard]] bool available() const noexcept {
-        return !engaged_&&ready_&&owner_.dispatch_available(root_)&&root_.owner_available()&&root_.inhibited();
+        return owner_.dispatch_available(root_)&&!engaged_&&ready_&&root_.owner_available()&&root_.inhibited();
     }
     [[nodiscard]] bool terminal(NetworkOwnerEventResult const& event) const noexcept {
         const auto state=event.network.state;
@@ -457,7 +458,7 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
     // this facade. Leave the notification slot untouched; only a real
     // terminal event may report input loss/clock/invalid protocol.
     [[nodiscard]] bool retire_session() noexcept {
-        pending_=0;presentation_pending_=stop_pending_=loss_pending_=false;
+        pending_=0;pending_method_=WebMethod::invalid;presentation_pending_=stop_pending_=loss_pending_=false;
         ready_=false;
         const bool revoked=owner_.revoke_selected_session(root_);
         if(root_.owner_available()||!root_.inhibited())root_.close();
@@ -478,7 +479,7 @@ public:
     SelectedRuntimeOwnerSession& operator=(SelectedRuntimeOwnerSession const&)=delete;
     template<class Post,class Present>
     [[nodiscard]] SelectedBootStatus startup(Post&& post,Present&& present,SelectedStatusSink sink) noexcept {
-        if(engaged_||started_||!owner_.dispatch_available(root_))return SelectedBootStatus::stop_not_observed;
+        if(!owner_.dispatch_available(root_)||engaged_||started_)return SelectedBootStatus::stop_not_observed;
         Operation operation(engaged_);
         started_=true;
         const auto result=selected_runtime_startup(root_,owner_,input_,post,present,sink);
@@ -486,20 +487,22 @@ public:
         if(!ready_)(void)retire_session();
         return result;
     }
-    // Only the bound owner task can submit a contiguous local read. The
-    // actual notification post must succeed; a second pending request
-    // cannot replace the first or advance the stream. No implicit retry.
+    // Only the bound owner task can submit a contiguous, typed GET/HEAD
+    // read. Reject unsupported methods before staging/posting; retain only
+    // the accepted identity and method, never a borrowed wire or sink.
+    // Foreign/replay refusals do not discard a lower grant: staging the
+    // accepted identity performs the existing grant replacement itself.
     template<class Post>
     [[nodiscard,gnu::noinline]] SelectedInputStatus request_status(
-        std::uint64_t session,std::uint64_t sequence,Post&& post) noexcept {
+        std::uint64_t session,std::uint64_t sequence,WebMethod method,Post&& post) noexcept {
         using S=SelectedInputStatus;
-        if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_)return S::invalid;
+        if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_||
+           (method!=WebMethod::get&&method!=WebMethod::head))return S::invalid;
         Operation operation(engaged_);
-        owner_.discard_local_read(root_);
         const auto result=input_.status(session,sequence,post,[&](std::uint64_t id) noexcept {
             return owner_.request_local_read(root_,id);
         });
-        if(result==S::posted)pending_=sequence;
+        if(result==S::posted){pending_=sequence;pending_method_=method;}
         return record_admission(result);
     }
     // Presentation uses the very same contiguous sequence and one pending
@@ -541,8 +544,9 @@ public:
         if(!available())return D::refused;
         Operation operation(engaged_);
         const auto id=pending_;
+        const auto method=pending_method_;
         const bool loss=loss_pending_,presentation=presentation_pending_,stop=stop_pending_;
-        pending_=0;presentation_pending_=stop_pending_=loss_pending_=false;
+        pending_=0;pending_method_=WebMethod::invalid;presentation_pending_=stop_pending_=loss_pending_=false;
         const auto event=(id||loss||presentation||stop)?owner_.try_advance():owner_.advance();
         // A lost priority notification, a missing presentation, or an
         // unbound display bit cannot authorize a publication. Genuine
@@ -551,8 +555,8 @@ public:
            (!event.stop&&(presentation!=bool(event.display)))))return refuse();
         if(id&&!event.stop&&!event.display&&event.network.state==NetworkLoopState::waiting&&
            !event.network.wake&&selected_runtime_event_ok(event)&&root_.owner_available()&&root_.inhibited()){
-            constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
-            if(root_.local_status_request(owner_,true,wire,id,sink)==SelectedStatusDelivery::delivered)
+            if((method==WebMethod::get||method==WebMethod::head)&&
+               root_.local_status_api(owner_,true,method,id,sink)==SelectedStatusDelivery::delivered)
                 return D::keep_running;
             return refuse();
         }

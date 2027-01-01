@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-20-02",
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; existing THERMION contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 701,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "29b2d0bc2bf6148689969ea62beec2a1b994babb",
+  "input_content_tree": "bca29df1c38cd392491b8bab2d366d2979b8a598",
+  "branch": "integration/rev701-selected-session-typed-read",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-SESSION-REVOCATION-REV700-VERIFIED.json",
+  "previous_verified_commit": "2032838bda4f3eb4f4d7682c5b5d07eda409e17f",
+  "owner_instruction": "Owner explicitly resumes one real verified revision from Rev700 (Rev701 only). Physical/field/USB Flasher excluded; stop after exact Rev701.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp",
+    "firmware/candidate_signed_exchange/main/selected_runtime.cpp",
+    "firmware/candidate_signed_exchange/main/selected_runtime.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "change": "Use explicit WebMethod GET/HEAD intent for persistent selected owner-local status ingress, not a retained wire envelope. Reject unsupported/invalid methods before admission and preserve lower grant on foreign-stream/replay refusal. Compare immutable task/root binding before mutable session/adapter state. Reset the staged method on every consumed or retired turn. Preserve same sequence, single pending read, real STOP/loss priority and revocation. Actual SDK Linux witness checks HEAD metadata/no body, GET parity, foreign root/task binding/stream, unsupported enum, pending method protection, actual lower grant preservation and terminal cancellation. The target continues explicit GET diagnostics; no listener/transport/provider authority.",
+  "next_executable_action": "Rev701 / WF-12/WF-15 / INT-344-B: verify persistent typed GET/HEAD local status intent with native, real SDK Linux/browser and C3 selected link/reproducibility; stop at verified Rev701.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5424,
+  "local_focused": {
+    "status": "Python syntax, selected metrics cost 11/11, signed/image policy identity and source diff self-review passed. Actual SDK and C3 CI pending."
+  },
+  "prior_main_ci": {
+    "head": "29b2d0bc2bf6148689969ea62beec2a1b994babb",
+    "status": "Rev700 exact source 6/6 and 8/8 verified; record/main automatic runs all 10/10 successful, not candidate proof.",
+    "runs": [
+      {
+        "id": 53084527800,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084527847,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084527841,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084527833,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084527834,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084527788,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084502042,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084501987,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084502035,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53084502049,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
