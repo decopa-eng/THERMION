@@ -28,6 +28,7 @@
   "previous_verified_commit": "ac9142b768c669dfbbb0a89203644d2203e2254b",
   "owner_instruction": "Owner explicitly resumes one real verified revision Rev706. Physical/field/USB Flasher excluded; stop after exact Rev706.",
   "changes": [
+    ".github/workflows/software-sdk-tls-runtime.yml",
     "firmware/candidate_signed_exchange/README.md",
     "firmware/candidate_signed_exchange/audit_selected_runtime.py",
     "firmware/candidate_signed_exchange/selected_build.py",
@@ -37,7 +38,7 @@
     "firmware/candidate_signed_exchange/test_selected_quarantine_package.py",
     "firmware/candidate_signed_exchange/test_selected_spdx.py"
   ],
-  "change": "Add deterministic SPDX 2.3 metadata-only projection of selected exact C3 app, every LOAD archive/direct object and each retained archive occurrence with unique structural IDs, SHA-256, observed compile/source/license context and explicit unresolved/partial dispositions. NOASSERTION and filesAnalyzed false; no fabricated SPDX File checksums or effective-license assertions. Schema-7 quarantine manifest and mandatory ZIP member bind the projection; public three-input assembly derives it, verifier recomputes canonical bytes/summary, clean output and local recovery include it. New adversarial projection and package omission/rebinding tests; original runtime and safety unchanged.",
+  "change": "Add deterministic SPDX 2.3 metadata-only projection of selected exact C3 app, every LOAD archive/direct object and each retained archive occurrence with unique structural IDs, SHA-256, observed compile/source/license context and explicit unresolved/partial dispositions. NOASSERTION and filesAnalyzed false; no fabricated SPDX File checksums or effective-license assertions. Schema-7 quarantine manifest and mandatory ZIP member bind the projection; public three-input assembly derives it, verifier recomputes canonical bytes/summary, clean output and local recovery include it. New adversarial projection and package omission/rebinding tests; original runtime and safety unchanged. Tighten standalone projection to require explicit partial flags, exact map identity, complete matched source observation routing and disjoint license namespaces. Extend SDK workflow triggers for selected evidence tools to retain exact same-SHA regression rather than silently reuse old runtime evidence.",
   "next_executable_action": "Rev706 / WF-20 / INT-344-B: verify the exact selected SPDX metadata export, manifest/ZIP reconstruction, omission and drift rejection, deterministic clean local recovery, exact C3 static image and native/SDK/browser regressions. Stop after verified Rev706.",
   "expected_isolated_units": 87,
   "expected_native_checks": 5424,
@@ -48,11 +49,11 @@
     11,
     10,
     40,
-    15,
+    18,
     117
   ],
   "local_focused": {
-    "status": "Local SPDX 15/15, reproducibility 8/8, build driver 11/11, metric cost 11/11, signed/image policy and Python syntax/diff passed. Exact target package and full CI pending."
+    "status": "Local SPDX 15/15, reproducibility 8/8, build driver 11/11, metric cost 11/11, signed/image policy and Python syntax/diff passed. Exact target package and full CI pending. Strict standalone SPDX projection tests now 18/18."
   },
   "prior_main_ci": {
     "head": "f9356929aab5d61b3624702277d08458e15a1b4b",
@@ -119,5 +120,13 @@
         "conclusion": "success"
       }
     ]
-  }
+  },
+  "failed_attempts": [
+    {
+      "commit": "3a31a9b1ac3a42af8b736a28c0888e1ca705120a",
+      "tree": "455d2c376c9932dc33687a84f0b7ecdc5c070fc7",
+      "status": "INCOMPLETE_REQUIRED_CI_COVERAGE",
+      "disposition": "SDK workflow paths initially did not trigger for packaging-only changes; no failed SDK job claimed. Add scoped trigger and repeat exact source CI; first candidate not promoted or counted. Earlier candidate jobs retained in GitHub."
+    }
+  ]
 }

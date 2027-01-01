@@ -12,6 +12,11 @@ on:
       - 'firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp'
       - 'firmware/candidate_signed_exchange/main/network_owner_loop.hpp'
       - 'firmware/candidate_signed_exchange/main/selected_runtime.hpp'
+      # Exact selected firmware candidate evidence revisions keep the
+      # isolated SDK/browser regression on the same tested source SHA.
+      - 'firmware/candidate_signed_exchange/selected_*.py'
+      - 'firmware/candidate_signed_exchange/test_selected_*.py'
+      - 'firmware/candidate_signed_exchange/audit_selected_runtime.py'
       - 'firmware/candidate_signed_exchange/main/selected_status.hpp'
       - 'firmware/candidate_signed_exchange/web_tcp_worker_checks.hpp'
       - 'firmware/candidate_signed_exchange/main/platform_clock.*'
@@ -156,6 +161,11 @@ on:
       - 'firmware/candidate_signed_exchange/main/sdk_network_owner_loop.hpp'
       - 'firmware/candidate_signed_exchange/main/network_owner_loop.hpp'
       - 'firmware/candidate_signed_exchange/main/selected_runtime.hpp'
+      # Exact selected firmware candidate evidence revisions keep the
+      # isolated SDK/browser regression on the same tested source SHA.
+      - 'firmware/candidate_signed_exchange/selected_*.py'
+      - 'firmware/candidate_signed_exchange/test_selected_*.py'
+      - 'firmware/candidate_signed_exchange/audit_selected_runtime.py'
       - 'firmware/candidate_signed_exchange/main/selected_status.hpp'
       - 'firmware/candidate_signed_exchange/web_tcp_worker_checks.hpp'
       - 'firmware/candidate_signed_exchange/main/platform_clock.*'

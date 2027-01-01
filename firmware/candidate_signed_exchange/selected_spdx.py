@@ -7,6 +7,7 @@ retain observation semantics and bind to the authoritative raw inventory.
 No network, source-file access, archive extraction or hardware operation.
 """
 from collections import defaultdict
+from selected_retained_inputs import validate_source_license_observations
 import hashlib
 import json
 import re
@@ -83,9 +84,9 @@ def build_spdx(app, inv, inventory_raw):
     old = inv["sbom_evidence"]
     require(digest(source, 40) and source != "0"*40 and digest(link["elf_sha256"]) and
             digest(inv["link_map_sha256"]) and
-            link.get("link_map_sha256", inv["link_map_sha256"]) == inv["link_map_sha256"],
+            link.get("link_map_sha256") == inv["link_map_sha256"],
             "SBOM source/ELF/map identity")
-    require(all(old.get(k, False) is False for k in
+    require(all(old.get(k) is False for k in
                 ("complete_sbom", "license_review_complete", "linked_code_attribution_complete",
                  "toolchain_license_review_complete")), "SBOM evidence scope promotion")
     archives = inv["link_archive_inputs"]
@@ -123,6 +124,9 @@ def build_spdx(app, inv, inventory_raw):
     require(set(direct) <= set(rows), "SBOM direct object coverage mismatch")
 
     source_observations = old["source_license_observations"]
+    validate_source_license_observations(source_observations,link["retained_inputs"],inv)
+    require(not set(inv["license_file_evidence"]) & set(old["toolchain_license_file_evidence"]),
+            "SBOM license evidence namespace overlap")
     license_files = {**inv["license_file_evidence"], **old["toolchain_license_file_evidence"]}
     for name, record in license_files.items():
         identity(record, allow_empty=True)

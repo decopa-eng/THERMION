@@ -249,6 +249,24 @@ class SelectedSpdxTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_spdx(self.raw, self.app, self.inv, self.inventory_raw, binding)
 
+    def test_refuse_missing_partial_scope(self):
+        inv = copy.deepcopy(self.inv)
+        del inv["sbom_evidence"]["complete_sbom"]
+        with self.assertRaisesRegex(ValueError, "SBOM evidence scope promotion"):
+            build_spdx(self.app, inv, encode(inv))
+
+    def test_refuse_missing_map_identity(self):
+        inv = copy.deepcopy(self.inv)
+        del inv["retained_link_evidence"]["link_map_sha256"]
+        with self.assertRaisesRegex(ValueError, "SBOM source/ELF/map identity"):
+            build_spdx(self.app, inv, encode(inv))
+
+    def test_refuse_missing_exact_source_observation(self):
+        inv = copy.deepcopy(self.inv)
+        inv["sbom_evidence"]["source_license_observations"] = {}
+        with self.assertRaisesRegex(ValueError, "source license observation coverage mismatch"):
+            build_spdx(self.app, inv, encode(inv))
+
     def test_refuse_app_identity_drift(self):
         with self.assertRaises(ValueError):
             validate_spdx(self.raw, self.app + b"changed", self.inv, self.inventory_raw, self.summary)
