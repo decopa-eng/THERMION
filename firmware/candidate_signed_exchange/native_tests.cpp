@@ -21,6 +21,7 @@
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
 #include "selected_runtime.hpp"
+#include "selected_local_presentation_checks.hpp"
 #include <tuple>
 #include "selected_boot_metrics.hpp"
 #include "nvs_local_storage.hpp"
@@ -8787,6 +8788,9 @@ void selected_boot_heap_elapsed_tests(){
 }
 int main(){
 std::setvbuf(stdout,nullptr,_IOLBF,0);
+const auto panel_before=n,panel_failed=failed;
+thm::qualification::local_panel_test::run([](bool ok,char const* message){check(ok,message);});
+std::printf("THERMION_SELECTED_LOCAL_PANEL_CHECKS %u/%u\n",n-panel_before-(failed-panel_failed),n-panel_before);
 const auto duration_before=n,duration_failed=failed;
 selected_boot_heap_elapsed_tests();
 std::printf("THERMION_SELECTED_HEAP_ELAPSED %u/%u\n",n-duration_before-(failed-duration_failed),n-duration_before);

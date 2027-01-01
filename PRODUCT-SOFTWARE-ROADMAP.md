@@ -1,5 +1,7 @@
 # THERMION — Product-function completion roadmap
 
+Rev711 / RM-02 PENDING_EXACT_CI — software-only selected local presentation, four bounded pages, shared read-only status, existing passive preference owner, explicit persistence outcomes. Local focused MSVC test 37/37. Selected production preference provider remains unavailable; no physical input/indicator, control, credentials, external transport, flash/OTA or release. Prior Rev710 remains latest verified. Exact affected native/SDK/target CI pending.
+
 **Execution update — 2027-01-01:** Rev710/RM-01 VERIFIED_SCOPED. The actual embedded UI passed 25/25 Chromium, 9/9 SDK and exact selected C3 link/fit; 11/11 workflows, 14/14 jobs on source. [Receipt](spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json). PAUSED_BY_OWNER; next on explicit resume RM-02 / Rev711. Plan baseline below remains historical.
 
 **Owner-directed planning change | 2027-01-01 | Baseline Rev709 | Status: PLAN ONLY — PAUSED_BY_OWNER**

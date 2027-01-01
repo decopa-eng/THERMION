@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "PAUSED_BY_OWNER at verified Rev710 / RM-01. On explicit resume, Rev711 / RM-02 / WF-09/WF-12/WF-15: integrate coherent software-only local presentation and approved non-operational preferences using the selected model; verify scoped user journeys and affected build/fit. Hardware, control-chain, external transport, credentials, field, USB Flasher and release remain separately gated or excluded. No Rev711 started.",
+    "priority": "Rev711 / RM-02 / WF-09/WF-12/WF-15: verify software-only selected local presentation, bounded navigation, two existing passive preferences and explicit persistence outcomes in non-actuating fixtures; exact native/SDK/selected link and fit; one revision then stop. No device, external or operational changes.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 710,
+    "revision": 711,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER at verified Rev710 / RM-01. On explicit resume, Rev711 / RM-02 / WF-09/WF-12/WF-15: integrate coherent software-only local presentation and approved non-operational preferences using the selected model; verify scoped user journeys and affected build/fit. Hardware, control-chain, external transport, credentials, field, USB Flasher and release remain separately gated or excluded. No Rev711 started.",
+    "next": "Rev711 / RM-02 / WF-09/WF-12/WF-15: verify software-only selected local presentation, bounded navigation, two existing passive preferences and explicit persistence outcomes in non-actuating fixtures; exact native/SDK/selected link and fit; one revision then stop. No device, external or operational changes.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
-      "candidate_revision": 710,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710.json",
+      "candidate_revision": 711,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711.json",
       "latest_verified_revision": 710,
       "latest_verified_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER at verified Rev710 / RM-01. On explicit resume, Rev711 / RM-02 / WF-09/WF-12/WF-15: integrate coherent software-only local presentation and approved non-operational preferences using the selected model; verify scoped user journeys and affected build/fit. Hardware, control-chain, external transport, credentials, field, USB Flasher and release remain separately gated or excluded. No Rev711 started.",
+      "next_executable_action": "Rev711 / RM-02 / WF-09/WF-12/WF-15: verify software-only selected local presentation, bounded navigation, two existing passive preferences and explicit persistence outcomes in non-actuating fixtures; exact native/SDK/selected link and fit; one revision then stop. No device, external or operational changes.",
       "verified_ci": {
         "workflows": 11,
         "native_checks_per_profile": 5424,
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85493,7 +85493,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "581f9b44c41050eb73844077dc9e861909100f63",
+      "candidate_input_commit": "7517d75e12e085a2cf982ef7b9ae316a0b570028",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 710,
@@ -105569,7 +105569,7 @@
         "independent_acceptance": false
       },
       "product_completion_roadmap": {
-        "status": "PAUSED_BY_OWNER_AFTER_RM01",
+        "status": "IN_PROGRESS_RM02",
         "owner_direction_date": "2027-01-01",
         "roadmap": "PRODUCT-SOFTWARE-ROADMAP.md",
         "baseline_revision": 709,
@@ -105592,7 +105592,7 @@
           {
             "id": "RM-02",
             "scope": "Software-only local presentation and approved non-operational preferences; hardware and restricted operations separately gated.",
-            "status": "PLANNED_NOT_STARTED"
+            "status": "IN_PROGRESS"
           },
           {
             "id": "RM-03",
@@ -105707,6 +105707,27 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 711
+      },
+      "owner_resume_rev711": {
+        "status": "AUTHORIZED_SINGLE_REVISION",
+        "scope": "RM-02",
+        "stop_after_revision": 711,
+        "physical_operation_authorized": false
+      },
+      "selected_local_presentation": {
+        "revision": 711,
+        "status": "PENDING_EXACT_CI",
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711.json",
+        "local_focused_checks": "37/37",
+        "pages": [
+          "overview",
+          "identity",
+          "diagnostics",
+          "settings"
+        ],
+        "selected_preference_provider": "UNAVAILABLE_UNCONFIGURED",
+        "fixture_preference_provider": "EXISTING_MOCK_CONFIG",
+        "physical_input_or_indicator_authorized": false
       }
     },
     "historical_integration_through_rev360": {

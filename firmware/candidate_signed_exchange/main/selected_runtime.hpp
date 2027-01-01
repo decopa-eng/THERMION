@@ -3,6 +3,7 @@
 #include "thm/mock_board.hpp"
 #include "thm/mock_hal.hpp"
 #include "selected_status.hpp"
+#include "selected_local_presentation.hpp"
 #include <cstdio>
 #include <memory>
 #include <type_traits>
@@ -159,8 +160,17 @@ public:
 // A buffered or previously latched stream error must not masquerade as
 // successful publication. Do not clear the stream's error indicator here.
 // Only used in the inhibited local owner, never a control deadline.
+[[nodiscard]] inline bool selected_runtime_publish_local_panel(SelectedRuntimeRoot const& root,
+    SelectedLocalPanel const& panel,SelectedStatus state) noexcept {
+    // The presentation is a software view only. Do not accept caller-supplied
+    // strings or publish an invalid or changed selected status as current.
+    if(std::ferror(stdout)||selected_status(root)!=state)return false;
+    const auto screen=panel.screen(state);
+    return screen.page&&std::printf("THERMION_SELECTED_LOCAL_PANEL page=%s %s %s %s %s\n",
+        screen.page,screen.first,screen.second,screen.third,screen.fourth)>=0;
+}
 [[nodiscard]] inline bool selected_runtime_publish(SelectedRuntimeRoot const& root,
-    char const* report) noexcept {
+    char const* report,SelectedLocalPanel const& panel=SelectedLocalPanel{}) noexcept {
     // Only the exact internally owned report token may reach stdout.
     // Do not dereference, copy, compare contents of, or emit caller-supplied text.
     // This pointer identity is a local sink contract, not admission;
@@ -176,13 +186,13 @@ public:
         // still reportable; no automatic thermal reevaluation or rearm.
         return std::puts(report)>=0&&
             std::puts("THERMION_SELECTED_WEB preview=unavailable transport=unavailable")>=0&&
-            std::fflush(stdout)==0&&!std::ferror(stdout);
+            selected_runtime_publish_local_panel(root,panel,state)&&std::fflush(stdout)==0&&!std::ferror(stdout);
     }
     const auto bytes=selected_web_preview_size(root);
     if(!bytes)return false;
     return std::puts(selected_runtime_boot_report)>=0&&
         std::printf("THERMION_SELECTED_WEB preview=static_only transport=unavailable gzip_bytes=%zu\n",*bytes)>=0&&
-        std::fflush(stdout)==0&&!std::ferror(stdout);
+        selected_runtime_publish_local_panel(root,panel,state)&&std::fflush(stdout)==0&&!std::ferror(stdout);
 }
 // Only trusted local task-context callers may submit these requests.
 // No raw network work bit, thermal intent or physical input admission.

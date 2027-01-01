@@ -5,6 +5,7 @@
 #include "sdk_network_owner_loop.hpp"
 #include "sdk_async_preview_entry.hpp"
 #include "selected_runtime.hpp"
+#include "../../selected_local_presentation_checks.hpp"
 #include "linux_web_preview_checks.hpp"
 #include "sdk_web_worker_checks.hpp"
 #include "sdk_async_preview_checks.hpp"
@@ -1128,6 +1129,26 @@ extern "C" void app_main(){
            denied.status()!=403||!denied.chunk(0,512).empty())
             fail("selected static web preview");
         if(!selected.thermal_denial_observed())fail("selected thermal denial");
+        // The exact selected root presents four read-only software pages with
+        // the same status disposition as the web response. No physical input
+        // or persistence provider is admitted into the selected composition.
+        unsigned panel_checks=0;
+        local_panel_test::run([&](bool ok,char const* label){
+            if(!ok)fail(label);
+            ++panel_checks;
+        });
+        SelectedLocalPanel local_panel;
+        constexpr SelectedLocalPage pages[]{SelectedLocalPage::overview,SelectedLocalPage::identity,
+            SelectedLocalPage::diagnostics,SelectedLocalPage::settings};
+        for(auto page:pages){
+            if(!local_panel.open(page)||!selected_runtime_publish_local_panel(selected,local_panel,SelectedStatus::mock_denial_observed))
+                fail("actual selected local page publication");
+            ++panel_checks;
+        }
+        if(local_panel.refresh()!=thm::ConfigStatus::unavailable||local_panel.confirmed()||
+           !selected.owner_available()||!selected.inhibited())fail("selected local settings scope");
+        ++panel_checks;
+        std::printf("THERMION_SDK_SELECTED_LOCAL_PANEL %u/%u\n",panel_checks,42U);
         const auto emit_status=[](SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
                                   SelectedStatus expected,char const* label,std::uint64_t id=0) noexcept {
             const auto read=[&](bool approved,std::string_view wire) noexcept {

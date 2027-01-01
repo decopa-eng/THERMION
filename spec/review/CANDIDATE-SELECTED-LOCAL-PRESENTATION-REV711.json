@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; no reference UI copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 711,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "7517d75e12e085a2cf982ef7b9ae316a0b570028",
+  "input_content_tree": "e1969758de6ec53da73d7c5c561167ec767ec29f",
+  "branch": "integration/rev711-local-presentation",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
+  "previous_verified_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+  "owner_instruction": "Explicit resume for Rev711 only under RM-02; stop after verified promotion.",
+  "changes": [
+    "Selected local presentation: four bounded software navigation pages (overview, identity, diagnostics, settings), shared selected status semantics, truthful unavailable/restricted states.",
+    "Use existing two passive preference fields via existing preference owner; generation-checked edit/save, invalid/rejected/unknown/unchanged/committed outcomes without automatic retry or physical provider.",
+    "Existing selected runtime console presentation and exact native/SDK fixture coverage; no control, external transport, credentials or physical behavior."
+  ],
+  "change": "RM-02 software-only local user experience and passive settings workflow",
+  "next_executable_action": "Rev711 / RM-02 / WF-09/WF-12/WF-15: verify software-only selected local presentation, bounded navigation, two existing passive preferences and explicit persistence outcomes in non-actuating fixtures; exact native/SDK/selected link and fit; one revision then stop. No device, external or operational changes.",
+  "expected_isolated_units": 87,
+  "expected_browser_cases": 25,
+  "local_focused": {
+    "compiler": "MSVC 2022 17.14.42 /std:c++latest /W4 /WX",
+    "actual": "37/37",
+    "exit_code": 0,
+    "scope": "Exact new model and existing MockConfig implementation; synthetic only"
+  },
+  "prior_main_ci": {
+    "head": "7517d75e12e085a2cf982ef7b9ae316a0b570028",
+    "source": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+    "workflows": "12/12",
+    "jobs": "15/15"
+  },
+  "failed_attempts": [],
+  "expected_native_checks_per_profile": 5461,
+  "expected_sdk_local_panel_checks": 42
+}

@@ -241,6 +241,16 @@ def main():
     print(proc.stderr,end="",file=sys.stderr)
     if proc.returncode or "THERMION_SDK_SELECTED_BOOT PASS" not in proc.stdout:
         raise RuntimeError("selected runtime boot failed")
+    if "THERMION_SDK_SELECTED_LOCAL_PANEL 42/42" not in proc.stdout.splitlines():
+        raise RuntimeError("actual selected local panel journeys absent")
+    expected_local_pages = (
+        "THERMION_SELECTED_LOCAL_PANEL page=overview thermal=mock_denial_observed sensor=unavailable wifi=unconfigured physical=not_verified",
+        "THERMION_SELECTED_LOCAL_PANEL page=identity product=THERMION device=unknown firmware=unknown board=unqualified",
+        "THERMION_SELECTED_LOCAL_PANEL page=diagnostics thermal=mock_denial_observed temperature=unavailable outputs=unobserved transport=unavailable",
+        "THERMION_SELECTED_LOCAL_PANEL page=settings preferences=unavailable display_preference=unknown detail=unknown persistence=not_requested",
+    )
+    if any(page not in proc.stdout.splitlines() for page in expected_local_pages):
+        raise RuntimeError("actual selected local panel content absent")
     if "THERMION_SDK_SELECTED_STATUS_DELIVERY_WITNESS borrowed=1 exact_once=1 reentry_refused=1 stop_preserved=1 failed_sink_retired=1" not in proc.stdout.splitlines():
         raise RuntimeError("selected synchronous borrowed status delivery missing")
     if "THERMION_SDK_SELECTED_STATUS_IDENTITY_WITNESS explicit=1 one_use=1 naked_refused=1 replay_refused=1 superseded=1 stop=1 loss=1 invalid=1" not in proc.stdout.splitlines():
