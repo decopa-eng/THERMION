@@ -16,7 +16,7 @@
   "revision": 722,
   "change": "PF-07 read-only maintenance lifecycle presentation through actual original owners and receipt-bound offline firmware recovery handover; no installed-device action.",
   "status": "VERIFIED_SCOPED",
-  "conclusion": "PASS",
+  "conclusion": "success",
   "tested_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
   "tested_tree": "efc708bf7bf1087956c560ec1c397a9478f2d5ca",
   "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722.json",
@@ -122,114 +122,72 @@
   },
   "prior_main_confirmation": {
     "head": "82b3861cd6c05df6815859fa75df8cfc72aa7710",
+    "tree": "67abb13a1f2107e8f02841a6ab90fe9c5b265abe",
     "source_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e",
-    "source_workflows": "6/6",
-    "source_jobs": "8/8",
-    "main_workflows": "5/6",
-    "main_jobs": "7/8",
+    "main_workflows": "6/6",
+    "main_jobs": "8/8",
     "record_workflows": "4/4",
-    "status": "MAIN_AUTOMATIC_TARGET_JOB_PENDING_AT_RECORD_PREPARATION",
-    "successful_main_jobs": [
-      {
-        "id": 164762260100,
-        "name": "native (OFF)",
-        "run_id": 53205537459,
-        "status": "completed",
-        "conclusion": "success",
-        "exact_checkout": true
-      },
-      {
-        "id": 164762260275,
-        "name": "native (ON)",
-        "run_id": 53205537459,
-        "status": "completed",
-        "conclusion": "success",
-        "exact_checkout": true
-      },
+    "all_jobs_exact_checkout": [
       {
         "id": 164762259887,
         "name": "docs-consistency",
         "run_id": 53205537466,
-        "status": "completed",
-        "conclusion": "success",
-        "exact_checkout": true
+        "exact_checkout": true,
+        "conclusion": "success"
       },
       {
         "id": 164762260058,
         "name": "neutral-specification",
         "run_id": 53205537483,
-        "status": "completed",
-        "conclusion": "success",
-        "exact_checkout": true
+        "exact_checkout": true,
+        "conclusion": "success"
       },
       {
         "id": 164762260041,
         "name": "review-preparation",
         "run_id": 53205537557,
-        "status": "completed",
-        "conclusion": "success",
-        "exact_checkout": true
+        "exact_checkout": true,
+        "conclusion": "success"
       },
       {
         "id": 164762259881,
         "name": "linux-sdk",
         "run_id": 53205537563,
-        "status": "completed",
-        "conclusion": "success",
-        "exact_checkout": true
+        "exact_checkout": true,
+        "conclusion": "success"
       },
       {
         "id": 164762259862,
         "name": "plan-consistency",
         "run_id": 53205537514,
-        "status": "completed",
-        "conclusion": "success",
-        "exact_checkout": true
-      }
-    ],
-    "pending_main_jobs": [
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164762260100,
+        "name": "native (OFF)",
+        "run_id": 53205537459,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
+      {
+        "id": 164762260275,
+        "name": "native (ON)",
+        "run_id": 53205537459,
+        "exact_checkout": true,
+        "conclusion": "success"
+      },
       {
         "id": 164762260303,
         "name": "isolated-link",
         "run_id": 53205537459,
-        "status": "in_progress",
-        "conclusion": null
+        "exact_checkout": true,
+        "conclusion": "success"
       }
     ],
-    "record_jobs": [
-      {
-        "id": 164761947655,
-        "run_id": 53205437997,
-        "workflow": "Development workflow consistency",
-        "name": "plan-consistency",
-        "conclusion": "success",
-        "exact_checkout": true
-      },
-      {
-        "id": 164761947597,
-        "run_id": 53205437967,
-        "workflow": "Independent review preparation",
-        "name": "review-preparation",
-        "conclusion": "success",
-        "exact_checkout": true
-      },
-      {
-        "id": 164761947569,
-        "run_id": 53205437987,
-        "workflow": "Neutral specification consistency",
-        "name": "neutral-specification",
-        "conclusion": "success",
-        "exact_checkout": true
-      },
-      {
-        "id": 164761947593,
-        "run_id": 53205438036,
-        "workflow": "Documentation consistency",
-        "name": "docs-consistency",
-        "conclusion": "success",
-        "exact_checkout": true
-      }
-    ]
+    "image_bytes": 695120,
+    "image_sha256": "2ad9cfe4f73d03c80b0130e0992364323e9e23bcbba8e493db3833839412e33a",
+    "source_main_image_identical": true
   },
   "workflows": {
     "total": 6,
@@ -44377,5 +44335,14 @@
     "flash_authorized": false,
     "ota_admitted": false,
     "release_authorized": false
-  }
+  },
+  "record_attempts": [
+    {
+      "commit": "95c2f5448d3b3e1811ac5bce74457689a96df50d",
+      "tree": "4a4774e486e67a8fc89597ec9dc6d52824e45e5c",
+      "workflow_run_id": 53207094285,
+      "job_id": 164767200601,
+      "reason": "Canonical documentation consistency requires verified conclusion \"success\", not \"PASS\". Corrected record field only; exact tested source and firmware results unchanged."
+    }
+  ]
 }

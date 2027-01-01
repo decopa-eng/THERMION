@@ -107555,7 +107555,22 @@
         },
         "archive_sha256": "30b7a6775a909e25369baeb3db07f6b0b3d742638476a05335ea429258a6e4c2",
         "archive_bytes": 4042879,
-        "source_attempts": []
+        "source_attempts": [],
+        "prior_main_confirmation": {
+          "head": "82b3861cd6c05df6815859fa75df8cfc72aa7710",
+          "workflows": "6/6",
+          "jobs": "8/8",
+          "source_main_image_identical": true
+        },
+        "record_attempts": [
+          {
+            "commit": "95c2f5448d3b3e1811ac5bce74457689a96df50d",
+            "tree": "4a4774e486e67a8fc89597ec9dc6d52824e45e5c",
+            "workflow_run_id": 53207094285,
+            "job_id": 164767200601,
+            "reason": "Canonical documentation consistency requires verified conclusion \"success\", not \"PASS\". Corrected record field only; exact tested source and firmware results unchanged."
+          }
+        ]
       },
       "owner_pause_after_rev722": {
         "status": "PAUSED_BY_OWNER",
