@@ -451,6 +451,56 @@ template<std::uint32_t Priority>
     std::puts("THERMION_SDK_SELECTED_MIXED_STEADY PASS");
 }
 
+// A synchronous callback can borrow a projection but cannot recursively
+// enter the same selected session. Actual queued STOP remains pending for
+// the subsequent owner turn; refusal does not become a terminal claim.
+[[gnu::noinline]] void selected_session_reentry_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    static SelectedRuntimeRoot root;
+    SdkNetworkOwnerLoop owner(root,task,1000,5000);
+    SelectedRuntimeOwnerSession session(root,owner);
+    SelectedStatusObservation observation;
+    unsigned posts=0,attempts=0,denied=0,presented=0;
+    const auto post=[&](std::uint32_t bits) noexcept {++posts;return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[](char const*) noexcept {return true;};
+    const auto nested=[&]() noexcept {
+        ++attempts;
+        if(session.request_presentation(1,4,post)==S::invalid&&
+           session.request_status(1,4,post)==S::invalid&&
+           session.request_stop(post)==S::invalid&&session.request_loss(post)==S::invalid&&
+           session.advance(present,observation.sink())==D::refused&&
+           session.startup(post,present,observation.sink())!=B::ready)++denied;
+    };
+    if(session.startup(post,present,observation.sink())!=B::ready)fail("selected session reentry startup");
+    const auto before=posts;
+    const auto nested_post=[&](std::uint32_t bits) noexcept {nested();return post(bits);};
+    if(session.request_presentation(1,3,nested_post)!=S::posted||posts!=before+1||attempts!=1||denied!=1)
+        fail("selected session reentry post isolation");
+    const auto nested_present=[&](char const* report) noexcept {
+        ++presented;nested();
+        return report==selected_runtime_boot_report&&post(owner_stop_bit);
+    };
+    if(session.advance(nested_present,observation.sink())!=D::keep_running||
+       presented!=1||attempts!=2||denied!=2||posts!=before+2||observation.calls!=1||
+       session.request_status(1,4,post)!=S::posted||
+       session.advance(present,observation.sink())!=D::keep_running||
+       observation.calls!=1||root.thermal_denial_observed()||
+       session.advance(present,observation.sink())!=D::keep_running||
+       session.request_status(1,5,post)!=S::posted)fail("selected session reentry presentation preserves queued STOP");
+    struct SinkContext {decltype(nested)* callback;unsigned calls{};};
+    SinkContext context{&nested};
+    const SelectedStatusSink sink{&context,[](void* opaque,SelectedStatusResponse const& response) noexcept {
+        auto& c=*static_cast<SinkContext*>(opaque);++c.calls;(*c.callback)();
+        return response.status()==200&&response.projection()==SelectedStatus::stale;
+    }};
+    if(session.advance(present,sink)!=D::keep_running||context.calls!=1||
+       attempts!=3||denied!=3||!root.owner_available()||!root.inhibited()||
+       session.request_loss(nested_post)!=S::loss_posted||attempts!=4||denied!=4||
+       session.advance(present,observation.sink())!=D::input_lost||root.owner_available()||
+       !root.inhibited()||observation.calls!=1)fail("selected session reentry status and loss");
+    std::puts("THERMION_SDK_SELECTED_SESSION_REENTRY PASS");
+}
+
 [[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
     using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
     static SelectedRuntimeRoot root;
@@ -815,6 +865,7 @@ extern "C" void app_main(){
         selected_mixed_input_checks(task);
         selected_steady_wake_checks(task);
         selected_mixed_steady_checks(task);
+        selected_session_reentry_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {

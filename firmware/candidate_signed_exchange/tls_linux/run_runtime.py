@@ -262,6 +262,8 @@ def main():
         raise RuntimeError("selected steady wake priority/continuity evidence missing")
     if "THERMION_SDK_SELECTED_MIXED_STEADY PASS" not in proc.stdout.splitlines():
         raise RuntimeError("selected shared steady presentation/STOP/loss evidence missing")
+    if "THERMION_SDK_SELECTED_SESSION_REENTRY PASS" not in proc.stdout.splitlines():
+        raise RuntimeError("selected synchronous owner session reentry evidence missing")
     if "THERMION_SDK_SELECTED_STARTUP_STATUS_FAILURES PASS" not in proc.stdout.splitlines():
         raise RuntimeError("selected real startup failure evidence missing")
     if "THERMION_SDK_SELECTED_MIXED_INPUT PASS" not in proc.stdout.splitlines():

@@ -434,8 +434,19 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
     SelectedLocalInputStream input_{1};
     std::uint64_t pending_{};
     bool started_{},ready_{},loss_pending_{},presentation_pending_{},stop_pending_{};
+    // Keep the entire owner-local operation serialized, including
+    // synchronous post and presentation callbacks outside the lower owner
+    // guard. A nested call cannot post, consume, clear or close the session.
+    bool engaged_{};
+    struct Operation {
+        bool& engaged;
+        explicit Operation(bool& flag) noexcept:engaged(flag){engaged=true;}
+        ~Operation(){engaged=false;}
+        Operation(Operation const&)=delete;
+        Operation& operator=(Operation const&)=delete;
+    };
     [[nodiscard]] bool available() const noexcept {
-        return ready_&&owner_.dispatch_available(root_)&&root_.owner_available()&&root_.inhibited();
+        return !engaged_&&ready_&&owner_.dispatch_available(root_)&&root_.owner_available()&&root_.inhibited();
     }
     [[nodiscard]] bool terminal(NetworkOwnerEventResult const& event) const noexcept {
         const auto state=event.network.state;
@@ -459,7 +470,8 @@ public:
     SelectedRuntimeOwnerSession& operator=(SelectedRuntimeOwnerSession const&)=delete;
     template<class Post,class Present>
     [[nodiscard]] SelectedBootStatus startup(Post&& post,Present&& present,SelectedStatusSink sink) noexcept {
-        if(started_||!owner_.dispatch_available(root_))return SelectedBootStatus::stop_not_observed;
+        if(engaged_||started_||!owner_.dispatch_available(root_))return SelectedBootStatus::stop_not_observed;
+        Operation operation(engaged_);
         started_=true;
         const auto result=selected_runtime_startup(root_,owner_,input_,post,present,sink);
         ready_=result==SelectedBootStatus::ready;
@@ -473,6 +485,7 @@ public:
         std::uint64_t session,std::uint64_t sequence,Post&& post) noexcept {
         using S=SelectedInputStatus;
         if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_)return S::invalid;
+        Operation operation(engaged_);
         owner_.discard_local_read(root_);
         const auto result=input_.status(session,sequence,post,[&](std::uint64_t id) noexcept {
             return owner_.request_local_read(root_,id);
@@ -487,6 +500,7 @@ public:
         std::uint64_t session,std::uint64_t sequence,Post&& post) noexcept {
         using S=SelectedInputStatus;
         if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_)return S::invalid;
+        Operation operation(engaged_);
         owner_.discard_local_read(root_);
         const auto result=input_.presentation(session,sequence,post);
         if(result==S::posted)presentation_pending_=true;
@@ -499,12 +513,14 @@ public:
     [[nodiscard]] SelectedInputStatus request_stop(Post&& post) noexcept {
         using S=SelectedInputStatus;
         if(!available()||stop_pending_||loss_pending_)return S::invalid;
+        Operation operation(engaged_);
         if(input_.stop(post)){stop_pending_=true;return S::posted;}
         return record_admission(input_.notify_loss(post));
     }
     template<class Post>
     [[nodiscard]] SelectedInputStatus request_loss(Post&& post) noexcept {
         if(!available())return SelectedInputStatus::invalid;
+        Operation operation(engaged_);
         return record_admission(input_.notify_loss(post));
     }
     // Consume the staged identity in the same notification turn or
@@ -514,6 +530,7 @@ public:
     [[nodiscard,gnu::noinline]] SelectedOwnerDisposition advance(Present&& present,SelectedStatusSink sink) noexcept {
         using D=SelectedOwnerDisposition;
         if(!available())return D::refused;
+        Operation operation(engaged_);
         const auto id=pending_;
         const bool loss=loss_pending_,presentation=presentation_pending_,stop=stop_pending_;
         pending_=0;presentation_pending_=stop_pending_=loss_pending_=false;
