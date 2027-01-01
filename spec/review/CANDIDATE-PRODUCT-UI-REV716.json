@@ -62,7 +62,16 @@
     "head": "2b4344a6365b0bef8b3ce42c765ae7d04943aa52",
     "status": "Plan 01 main documentation workflows 4/4; firmware source Rev715 exact 6/6, 8/8 (historical)."
   },
-  "failed_attempts": [],
+  "failed_attempts": [
+    {
+      "source_commit": "a72d2d0c941015050bed0da3bb5c24f98962b252",
+      "sdk_run_id": 53183124464,
+      "sdk_job_id": 164691175545,
+      "conclusion": "failure",
+      "observed": "SDK original runtime 9/9 passed; browser harness SDK asset invocation refused output (THERMION_TLS_FAIL product UI fixture output), gcov hardcoded /work path unwritable on host. No browser acceptance.",
+      "correction": "Regular file stdout/stderr rather than nonblocking Node pipe, bounded hex chunk writes with exact counts, per-invocation writable GCOV_PREFIX and isolated cwd; actual keyboard Tab focus. Exact new source CI required."
+    }
+  ],
   "product_roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
   "product_scope_proposal": "spec/PRODUCT-FIRMWARE-REV716.md",
   "roadmap_packet": "PF-01",

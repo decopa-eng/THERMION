@@ -1065,14 +1065,20 @@ template<std::uint32_t Priority>
     if(asset){
         const auto plan=root.local_web_preview(true,thm::WebMethod::get,true,"gzip");
         if(plan.status()!=200||!plan.send_body()||plan.content_length()>8192)fail("product UI asset plan");
-        std::printf("THERMION_PRODUCT_UI_GZIP ");
+        if(std::printf("THERMION_PRODUCT_UI_GZIP ")<0)fail("product UI asset header");
+        constexpr char hex[]="0123456789abcdef";
+        std::array<char,1024> encoded{};
         for(std::size_t offset=0;offset<plan.content_length();){
             const auto chunk=plan.chunk(offset,512);
-            if(chunk.empty())fail("product UI empty asset chunk");
-            for(auto byte:chunk)std::printf("%02x",static_cast<unsigned>(byte));
+            if(chunk.empty()||chunk.size()>encoded.size()/2)fail("product UI asset chunk");
+            for(std::size_t i=0;i<chunk.size();++i){
+                encoded[i*2]=hex[chunk[i]>>4];encoded[i*2+1]=hex[chunk[i]&15U];
+            }
+            if(std::fwrite(encoded.data(),1,chunk.size()*2,stdout)!=chunk.size()*2)
+                fail("product UI asset output");
             offset+=chunk.size();
         }
-        std::puts("");
+        if(std::puts("")<0)fail("product UI asset trailer");
     }else{
         constexpr std::uint64_t id=100;
         constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";

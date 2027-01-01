@@ -3,11 +3,10 @@
 // bytes. No device route, credentials, external services or npm packages.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {spawn,execFile} from "node:child_process";
-import {promisify} from "node:util";
+import {spawn} from "node:child_process";
 import {gunzipSync} from "node:zlib";
 import {createServer} from "node:http";
-import {readFile, mkdtemp, rm} from "node:fs/promises";
+import {readFile, mkdtemp, rm, open, stat} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {setTimeout as delay} from "node:timers/promises";
@@ -97,8 +96,27 @@ assert(html.includes('content="'+csp+'"'),"embedded CSP does not bind actual inl
 // Each positive request obtains a new actual owner result. The SDK fixture
 // consumes the one-shot read in the same owner turn and checks local parity.
 // Negative responses are still explicit test variants, not owner outputs.
-const run = promisify(execFile);
-const sdk = async mode => (await run(argv[1],[],{env:{...process.env,THM_TLS_CASE:mode},timeout:1800,maxBuffer:65536})).stdout;
+// SDK Linux console writes must not encounter a nonblocking Node pipe.
+// Keep each execution isolated in regular files with a writable gcov prefix.
+async function sdk(mode){
+  const dir=await mkdtemp(join(tmpdir(),"thermion-owner-"));
+  let out,err;
+  try{
+    out=await open(join(dir,"out"),"wx");err=await open(join(dir,"err"),"wx");
+    const result=await new Promise((resolve,reject)=>{
+      const child=spawn(argv[1],[],{cwd:dir,stdio:["ignore",out.fd,err.fd],env:{PATH:process.env.PATH||"/usr/bin:/bin",LC_ALL:"C",THM_TLS_CASE:mode,GCOV_PREFIX:join(dir,"gcov"),GCOV_PREFIX_STRIP:"1"}});
+      const timer=setTimeout(()=>child.kill("SIGKILL"),1800);
+      child.once("error",e=>{clearTimeout(timer);reject(e)});
+      child.once("exit",(code,signal)=>{clearTimeout(timer);resolve({code,signal})});
+    });
+    await out.close();out=null;await err.close();err=null;
+    assert((await stat(join(dir,"out"))).size<=65536&&(await stat(join(dir,"err"))).size<=65536,"SDK fixture output bound");
+    const diagnostic=await readFile(join(dir,"err"),"utf8");
+    assert.equal(result.code,0,"SDK fixture "+mode+" "+result.signal+" "+diagnostic.slice(0,512));
+    assert(!diagnostic.includes("profiling:"),"SDK fixture gcov path failure");
+    return await readFile(join(dir,"out"),"utf8");
+  }finally{await out?.close();await err?.close();await rm(dir,{recursive:true,force:true,maxRetries:3,retryDelay:100});}
+}
 const one = (output,prefix) => {const found=output.split(/\r?\n/).filter(x=>x.startsWith(prefix));assert.equal(found.length,1,prefix);return found[0].slice(prefix.length)};
 const sha = bytes=>createHash("sha256").update(bytes).digest("hex");
 const packed=Buffer.from(one(await sdk("product_ui_asset"),"THERMION_PRODUCT_UI_GZIP "),"hex");
@@ -322,7 +340,9 @@ try {
   await navigation("desktop_navigation");
   // Keyboard activation, not a scripted click: the safe user action reaches a
   // new SDK owner. Focus indicator must be visible, browser renders outcome.
-  await evaluate('document.getElementById("refresh").focus();true');
+  await evaluate('document.getElementById("nav-settings").focus();true');
+  await call("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9},session);
+  await call("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9},session);
   assert(await evaluate('document.activeElement.id==="refresh" && getComputedStyle(document.activeElement).outlineStyle!=="none"'));
   const previousOwners=ownerOutcomes.length;scenario=cases[0];
   await call("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13},session);
