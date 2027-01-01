@@ -21,12 +21,13 @@ import secrets
 from pathlib import Path
 import re
 import zipfile
+from selected_spdx import PATH as SPDX_PATH, MAX_SBOM, build_spdx, validate_spdx
 
 MAX_MANIFEST = 2 * 1024 * 1024
 MAX_INVENTORY = 4 * 1024 * 1024
 MAX_APP = 1024 * 1024  # current verified factory slot policy
 NAMES = ("README.txt", "selected-app.bin", "selected-quarantine-manifest.json",
-         "selected-dependency-inventory.json", "SHA256SUMS")
+         "selected-dependency-inventory.json", SPDX_PATH, "SHA256SUMS")
 README = (
     "THERMION — QUARANTINED OFFLINE EVIDENCE ONLY\n"
     "Not a released firmware, installer, flash package, or OTA package.\n"
@@ -35,7 +36,8 @@ README = (
     "No bootloader, partition-table binary, external credentials, or USB flasher is included.\n"
     "Ordered partition metadata and app header flash declarations are checked; fit and declarations are build evidence only. Device geometry, secure boot, OTA, recovery,\n"
     "license review, independent acceptance, and physical/product qualification remain open.\n"
-    "The dependency inventory includes partial allocated-map/member and SBOM evidence; no license conclusion.\n"
+    "The dependency inventory and SPDX 2.3 metadata export describe partial build inputs; no complete SBOM or license conclusion.\n"
+    "The SPDX file is generated from the exact inventory and app, not a release or distribution license grant.\n"
     "If already installed unexpectedly, do not operate the device; follow an authorized\n"
     "hardware-specific recovery procedure with an approved artifact and operator.\n"
 ).encode("utf-8")
@@ -282,7 +284,7 @@ def validate_build_manifest(m,inv,app):
         return isinstance(value,dict) and integer(value.get("bytes")) and digest(value.get("sha256"))
     def relative(name):
         return isinstance(name,str) and "\\" not in name and all(x not in ("",".","..") for x in name.split("/"))
-    if type(m.get("schema_version")) is not int or m["schema_version"]!=6 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
+    if type(m.get("schema_version")) is not int or m["schema_version"]!=7 or m.get("profile")!="SELECTED_NON_ACTUATING_RUNTIME":
         raise ValueError("selected manifest profile")
     # These are the reviewed workflow pins, not a device compatibility claim.
     if m.get("sdk")!={"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
@@ -524,7 +526,12 @@ def encoded_inputs(app_path, manifest_path, inventory_path, *, strict=False):
     app=bounded_read(app_path,MAX_APP,strict=strict)
     manifest=bounded_read(manifest_path,MAX_MANIFEST,strict=strict)
     inventory=bounded_read(inventory_path,MAX_INVENTORY,strict=strict)
-    entries=dict(zip(NAMES[:-1],(README,app,manifest,inventory)))
+    # Preserve all existing semantic checks before projecting the inventory.
+    # Public assembly still requires only the original three exact inputs;
+    # the SPDX member is generated, never accepted from an arbitrary path.
+    validate_inputs(app,manifest,inventory)
+    spdx,_=build_spdx(app,strict_json(inventory),inventory)
+    entries=dict(zip(NAMES[:-1],(README,app,manifest,inventory,spdx)))
     entries[NAMES[-1]]=sums(entries)
     return encode_archive(entries)
 
@@ -577,13 +584,13 @@ def assemble_archive(app_path,manifest_path,inventory_path,output,*,expected_sou
 
 def verify_archive(path, expected_source=None, expected_sha256=None):
     expected_identities(expected_source,expected_sha256)
-    limit=len(README)+MAX_APP+MAX_MANIFEST+MAX_INVENTORY+16384
+    limit=len(README)+MAX_APP+MAX_MANIFEST+MAX_INVENTORY+MAX_SBOM+16384
     return verify_archive_bytes(bounded_read(path,limit),expected_source,expected_sha256)
 
 
 def verify_archive_bytes(raw,expected_source=None,expected_sha256=None):
     expected_identities(expected_source,expected_sha256)
-    limit=len(README)+MAX_APP+MAX_MANIFEST+MAX_INVENTORY+16384
+    limit=len(README)+MAX_APP+MAX_MANIFEST+MAX_INVENTORY+MAX_SBOM+16384
     if type(raw) is not bytes or len(raw)>limit:
         raise ValueError("archive outside policy")
     # Inspect the same byte sequence whose SHA-256 is reported; do not
@@ -592,7 +599,7 @@ def verify_archive_bytes(raw,expected_source=None,expected_sha256=None):
         members=archive.infolist()
         if tuple(i.filename for i in members)!=NAMES:
             raise ValueError("unexpected, missing, reordered or duplicate archive entries")
-        bounds=(len(README),MAX_APP,MAX_MANIFEST,MAX_INVENTORY,1024)
+        bounds=(len(README),MAX_APP,MAX_MANIFEST,MAX_INVENTORY,MAX_SBOM,1024)
         for info,bound in zip(members,bounds):
             if info.file_size>bound or info.compress_type!=zipfile.ZIP_STORED or info.flag_bits&1 or info.compress_size!=info.file_size or info.external_attr>>16!=0o100644:
                 raise ValueError("archive member outside policy")
@@ -602,6 +609,11 @@ def verify_archive_bytes(raw,expected_source=None,expected_sha256=None):
     if encode_archive(entries)!=raw:
         raise ValueError("noncanonical archive encoding")
     commit=validate_inputs(entries[NAMES[1]],entries[NAMES[2]],entries[NAMES[3]])
+    # A changed document cannot pass by updating its claimed digest,
+    # manifest and SHA256SUMS together. Rebuild from the validated raw
+    # inventory/app and compare canonical bytes plus the complete binding.
+    spdx=validate_spdx(entries[SPDX_PATH],entries[NAMES[1]],strict_json(entries[NAMES[3]]),
+                       entries[NAMES[3]],strict_json(entries[NAMES[2]]).get("spdx_export"))
     if expected_source is not None and (commit!=expected_source or sha(raw)!=expected_sha256):
         raise ValueError("expected source or archive digest mismatch")
     return {"scope":"QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
@@ -613,6 +625,7 @@ def verify_archive_bytes(raw,expected_source=None,expected_sha256=None):
             "build_manifest_inventory_binding_checked":True,"allocated_span_union_recomputed":True,
             "linker_gap_disposition_recomputed":True,
             "static_web_payload_recomputed":True,
+            "spdx_projection_recomputed":True,"spdx_export":spdx,
             "artifact_uploaded":False,"flash_authorized":False,"ota_admitted":False,
             "device_compatibility_verified":False,"release_authorized":False,
             "product_acceptance":False,"runtime_executed":False}

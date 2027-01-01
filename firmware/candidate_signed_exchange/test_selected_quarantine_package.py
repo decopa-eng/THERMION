@@ -12,7 +12,9 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from selected_quarantine_package import (build_archive, assemble_archive, verify_archive, sha, FALSE_FLAGS, NAMES)
+from selected_quarantine_package import (build_archive, assemble_archive, verify_archive, verify_archive_bytes,
+                                         encode_archive, sums, sha, FALSE_FLAGS, NAMES)
+from selected_spdx import PATH as SPDX_PATH, build_spdx, canonical
 
 class PackageTests(unittest.TestCase):
     @classmethod
@@ -65,6 +67,7 @@ class PackageTests(unittest.TestCase):
                   "link_map_sha256":"a"*64,
                   "retained_link_evidence":{"scope":"SELECTED_ELF_ALLOCATED_MAP_INPUT_ATTRIBUTION_PARTIAL",
                       "elf_sha256":self.elf_sha,"link_map_sha256":"a"*64,"linked_code_attribution_complete":False,
+                      "direct_object_evidence":{},
                       "retained_inputs":[{"input":"build/lib.a","member":"a.o","archive_occurrence":{"occurrence":1,"payload_offset":100,"sha256":"c"*64,"bytes":10},
                           "compile_match":{"status":"NO_EXACT_COMPILE_OUTPUT","candidates":[]},"source_provenance":{"status":"UNKNOWN_SOURCE_NO_EXACT_COMPILE_OUTPUT","archive_identity":None},"sections":{".flash.text":{"map_rows":1,"map_row_bytes":8,"union_bytes":8,"map_spans":[[self.real_text_address+0,self.real_text_address+8]]}}}],"allocated_sections":{".flash.text":json.loads(json.dumps(self.base_section))},"unresolved_map_rows":{},
                       "historical_name_ambiguous_or_missing_rows":0,"resolved_duplicate_rows":[],"unresolved_member_rows":[],"compile_output_unavailable_count":0,
@@ -77,7 +80,7 @@ class PackageTests(unittest.TestCase):
                       "linked_code_attribution_complete":False,"source_license_observations":{},"toolchain_license_file_evidence":{},"toolchain_license_disposition":"NO_LICENSE_FILES_OBSERVED"},
                   "release_authorized":False,"write_authorized":False,"artifact_uploaded":False}
         self.m={"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY","archive_created":False,
-                "schema_version":6,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
+                "schema_version":7,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
                 "sdk":{"commit":"051e4c4eb20346e043cdd47bc388fde75ff8af63",
                        "container":"espressif/idf@sha256:2b4f966c37eaedc19542b0637a5f850b2eff9478d8e858192aa0073d92c2dc91",
                        "compiler_version":"15.2.0","target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
@@ -131,6 +134,16 @@ class PackageTests(unittest.TestCase):
                                             "source_license_declaration_count":sum(bool(row["observed_spdx_identifiers"]) for row in self.inv["sbom_evidence"]["source_license_observations"].values()),
                                             "source_license_observations_sha256":sha(json.dumps(self.inv["sbom_evidence"]["source_license_observations"],sort_keys=True,separators=(",",":")).encode()),
                                             "retained_components_with_source_license_tags":0,"retained_components_with_sdk_distribution_license_paths":0}}
+        # Negative inventory fixtures intentionally violate earlier
+        # semantic checks. Keep their existing binding if they cannot
+        # produce a projection; create() must refuse those inputs first.
+        try:
+            _, binding=build_spdx(self.real_app,self.inv,self.inventory.read_bytes())
+        except (ValueError, KeyError, TypeError, AttributeError):
+            if "spdx_export" not in self.m:
+                raise
+        else:
+            self.m["spdx_export"]=binding
         self.manifest.write_text(json.dumps(self.m))
 
     def create(self):
@@ -142,6 +155,57 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(result["flash_authorized"])
         self.assertFalse(result["ota_admitted"])
         with zipfile.ZipFile(self.output) as z:self.assertEqual(tuple(z.namelist()),NAMES)
+
+    def test_spdx_exact_archive_binding(self):
+        result=self.create()
+        binding=self.m["spdx_export"]
+        self.assertTrue(result["spdx_projection_recomputed"])
+        self.assertEqual(result["spdx_export"],binding)
+        with zipfile.ZipFile(self.output) as z:
+            raw=z.read(SPDX_PATH)
+            self.assertEqual(raw,build_spdx(self.real_app,self.inv,self.inventory.read_bytes())[0])
+            self.assertEqual(result["member_sha256"][SPDX_PATH],sha(raw))
+        self.assertFalse(binding["complete_sbom"])
+        self.assertFalse(binding["license_review_complete"])
+
+    def test_missing_spdx_manifest_binding(self):
+        del self.m["spdx_export"]
+        self.manifest.write_text(json.dumps(self.m))
+        with self.assertRaisesRegex(ValueError,"SBOM manifest binding mismatch"):
+            self.create()
+        self.assertFalse(self.output.exists())
+
+    def test_legacy_schema_six_refused(self):
+        self.m["schema_version"]=6
+        self.manifest.write_text(json.dumps(self.m))
+        with self.assertRaisesRegex(ValueError,"selected manifest profile"):self.create()
+
+    def test_rebound_spdx_package_omission(self):
+        self.create()
+        with zipfile.ZipFile(self.output) as z:
+            entries={name:z.read(name) for name in NAMES}
+        doc=json.loads(entries[SPDX_PATH])
+        omitted=doc["packages"].pop()["SPDXID"]
+        doc["relationships"]=[r for r in doc["relationships"]
+                               if omitted not in (r["spdxElementId"],r["relatedSpdxElement"])]
+        del doc["documentNamespace"]
+        doc["documentNamespace"]="https://spdx.org/spdxdocs/thermion-selected-"+sha(canonical(doc).encode("ascii"))
+        raw=(canonical(doc)+"\n").encode("ascii")
+        manifest=json.loads(entries[NAMES[2]])
+        manifest["spdx_export"].update(sha256=sha(raw),bytes=len(raw),
+            package_count=len(doc["packages"]),relationship_count=len(doc["relationships"]),
+            document_namespace=doc["documentNamespace"],retained_archive_member_count=0)
+        entries[SPDX_PATH]=raw
+        entries[NAMES[2]]=json.dumps(manifest).encode()
+        entries[NAMES[-1]]=sums(entries)
+        with self.assertRaisesRegex(ValueError,"SBOM exact projection mismatch"):
+            verify_archive_bytes(encode_archive(entries))
+
+    def test_rebound_spdx_manifest_digest(self):
+        self.m["spdx_export"]["sha256"]="0"*64
+        self.manifest.write_text(json.dumps(self.m))
+        with self.assertRaisesRegex(ValueError,"SBOM manifest binding mismatch"):
+            self.create()
 
     def test_determinism(self):
         first=self.create()

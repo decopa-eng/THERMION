@@ -12,7 +12,7 @@ import tarfile
 
 from selected_reproducibility import EPOCH, IMAGE, SDK, PROJECT, compare, evidence, require
 from selected_quarantine_package import (bounded_read, expected_identities, publish_local_archive,
-                                         strict_parent, MAX_APP, MAX_MANIFEST, MAX_INVENTORY, README)
+                                         strict_parent, MAX_APP, MAX_MANIFEST, MAX_INVENTORY, MAX_SBOM, README)
 
 # Explicitly the existing CI input closure, never the whole repository.
 STAGE_PATHS = tuple("firmware/" + p for p in (
@@ -63,6 +63,7 @@ if [ "$1" = 1 ]; then
   python3 test_selected_image_fit.py
   python3 test_selected_dependency_inventory.py
   python3 test_selected_retained_inputs.py
+  python3 test_selected_spdx.py
   python3 test_selected_quarantine_package.py
 fi
 python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /work/fixture-link.log | tee /work/selected-link.log
@@ -241,7 +242,7 @@ def publish_recovery(selected, output, source, digest):
         "expected_identity_verified": True, "physical_operation_authorized": False,
         "release_authorized": False}, "archive audit does not match trusted expected identity")
     raw = bounded_read(selected / PROJECT / "build" / ARCHIVE,
-                       len(README) + MAX_APP + MAX_MANIFEST + MAX_INVENTORY + 16384, strict=True)
+                       len(README) + MAX_APP + MAX_MANIFEST + MAX_INVENTORY + MAX_SBOM + 16384, strict=True)
     require(hashlib.sha256(raw).hexdigest() == digest, "recovered archive differs from expected digest")
     publish_local_archive(output, raw)
     require(bounded_read(output, len(raw), strict=True) == raw, "published archive bytes differ")

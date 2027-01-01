@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-20-02",
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; existing THERMION contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 706,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "f9356929aab5d61b3624702277d08458e15a1b4b",
+  "input_content_tree": "7ad3aff89460a9cfa481b208097f3f5987eec0c6",
+  "branch": "integration/rev706-selected-spdx-export",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-PRESENTATION-DISPATCH-REV705-VERIFIED.json",
+  "previous_verified_commit": "ac9142b768c669dfbbb0a89203644d2203e2254b",
+  "owner_instruction": "Owner explicitly resumes one real verified revision Rev706. Physical/field/USB Flasher excluded; stop after exact Rev706.",
+  "changes": [
+    "firmware/candidate_signed_exchange/README.md",
+    "firmware/candidate_signed_exchange/audit_selected_runtime.py",
+    "firmware/candidate_signed_exchange/selected_build.py",
+    "firmware/candidate_signed_exchange/selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/selected_reproducibility.py",
+    "firmware/candidate_signed_exchange/selected_spdx.py",
+    "firmware/candidate_signed_exchange/test_selected_quarantine_package.py",
+    "firmware/candidate_signed_exchange/test_selected_spdx.py"
+  ],
+  "change": "Add deterministic SPDX 2.3 metadata-only projection of selected exact C3 app, every LOAD archive/direct object and each retained archive occurrence with unique structural IDs, SHA-256, observed compile/source/license context and explicit unresolved/partial dispositions. NOASSERTION and filesAnalyzed false; no fabricated SPDX File checksums or effective-license assertions. Schema-7 quarantine manifest and mandatory ZIP member bind the projection; public three-input assembly derives it, verifier recomputes canonical bytes/summary, clean output and local recovery include it. New adversarial projection and package omission/rebinding tests; original runtime and safety unchanged.",
+  "next_executable_action": "Rev706 / WF-20 / INT-344-B: verify the exact selected SPDX metadata export, manifest/ZIP reconstruction, omission and drift rejection, deterministic clean local recovery, exact C3 static image and native/SDK/browser regressions. Stop after verified Rev706.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5424,
+  "expected_target_counts": [
+    8,
+    11,
+    11,
+    11,
+    10,
+    40,
+    15,
+    117
+  ],
+  "local_focused": {
+    "status": "Local SPDX 15/15, reproducibility 8/8, build driver 11/11, metric cost 11/11, signed/image policy and Python syntax/diff passed. Exact target package and full CI pending."
+  },
+  "prior_main_ci": {
+    "head": "f9356929aab5d61b3624702277d08458e15a1b4b",
+    "status": "Previous exact source verified and main confirmed; automatic repeat runs kept distinct.",
+    "runs": [
+      {
+        "id": 53125645454,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53125645642,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 53125645458,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53125645418,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53125645525,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53125645457,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53125618412,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53125618365,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53125618402,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53125618384,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}

@@ -31,6 +31,7 @@ def check_image_refusals(data, elf_sha256, prefix_bytes):
 
 from selected_dependency_inventory import build_inventory, SCOPE as DEPENDENCY_INVENTORY_SCOPE
 from selected_quarantine_package import build_archive, verify_archive
+from selected_spdx import PATH as SPDX_PATH, build_spdx
 from selected_retained_inputs import build_retained_inventory
 import shutil
 
@@ -296,9 +297,15 @@ inventory_evidence={**artifact(inventory_path),
     "complete_sbom":False,"license_review_complete":False,
     "linked_code_attribution_complete":False,"artifact_uploaded":False}
 print("THERMION_SELECTED_DEPENDENCY_INVENTORY "+json.dumps(inventory_evidence,sort_keys=True))
+spdx_raw,spdx_evidence=build_spdx(binary.read_bytes(),dependency_inventory,inventory_path.read_bytes())
+spdx_path=build/SPDX_PATH
+with spdx_path.open("xb") as sink:
+    sink.write(spdx_raw)
+assert artifact(spdx_path)=={k:spdx_evidence[k] for k in ("path","bytes","sha256")}
+print("THERMION_SELECTED_SPDX_EXPORT "+json.dumps(spdx_evidence,sort_keys=True))
 manifest={
-    "schema_version":6,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
-    "dependency_inventory":inventory_evidence,
+    "schema_version":7,"scope":"QUARANTINED_SELECTED_APP_BUILD_MANIFEST_ONLY",
+    "dependency_inventory":inventory_evidence,"spdx_export":spdx_evidence,
     "source_commit":source_commit,"profile":"SELECTED_NON_ACTUATING_RUNTIME",
     "sdk":{"commit":sdk_commit,"container":sdk_image,"compiler_version":compiler_version,
            "target":"esp32c3","language":"gnu++23","libc":"picolibc","optimization":"size"},
@@ -356,6 +363,8 @@ assert package_evidence["source_commit"]==source_commit
 assert package_evidence["member_sha256"]["selected-app.bin"]==app["sha256"]
 assert package_evidence["member_sha256"]["selected-quarantine-manifest.json"]==digest(manifest_path)
 assert package_evidence["member_sha256"]["selected-dependency-inventory.json"]==inventory_evidence["sha256"]
+assert package_evidence["member_sha256"][SPDX_PATH]==spdx_evidence["sha256"]
+assert package_evidence["spdx_projection_recomputed"] and package_evidence["spdx_export"]==spdx_evidence
 print("THERMION_SELECTED_QUARANTINE_PACKAGE "+json.dumps(package_evidence,sort_keys=True))
 manifest_evidence={"file":artifact(manifest_path),"manifest":manifest}
 print("THERMION_SELECTED_QUARANTINE_MANIFEST "+json.dumps(manifest_evidence,sort_keys=True))

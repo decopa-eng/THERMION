@@ -318,6 +318,17 @@ python3 -B firmware/candidate_signed_exchange/selected_build.py recover \
 ```
 
 On success the new workspace contains `selected-quarantine-evidence.zip`.
+The schema-7 archive includes `selected-build-inputs.spdx.json`: deterministic
+SPDX 2.3 JSON metadata for the app, exact LOAD archives/direct objects and
+observed retained archive occurrences, with SHA-256 identities. The selected
+audit also writes the standalone JSON in its private build directory. The
+manifest binds the SPDX document and the verifier projects it again from the
+validated app and raw inventory. The anchored three-input assembly interface
+is unchanged and derives the SPDX member rather than accepting an external
+one. Older archives require the corresponding historical verifier/receipt.
+This is a partial metadata export, with `filesAnalyzed:false` and
+`NOASSERTION` conclusions; source-header declarations and observed license
+file hashes are not effective license or complete dependency evidence.
 The complete selected audit (including canonical archive/manifest/inventory
 semantics) runs in the pinned SDK before publication. The driver compares
 the exact externally supplied source and SHA-256, publishes atomically with
