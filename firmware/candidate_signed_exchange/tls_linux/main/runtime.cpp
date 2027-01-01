@@ -1035,6 +1035,72 @@ template<std::uint32_t Priority>
         std::fflush(stdout);std::exit(0);
 }
 
+// Host browser fixture: one fresh inhibited SDK owner per explicit read.
+// The HTTP harness supplies a fixed case, never peer data or device authority.
+[[gnu::noinline]] void product_ui_case(char const* mode){
+    static SelectedRuntimeRoot root;
+    const auto task=xTaskGetCurrentTaskHandle();
+    SdkNetworkOwnerLoop owner(root,task,1000,5000);
+    const bool unavailable=std::strcmp(mode,"product_ui_unavailable")==0;
+    const bool stale=std::strcmp(mode,"product_ui_stale")==0;
+    const bool asset=std::strcmp(mode,"product_ui_asset")==0;
+    if(!task||(!unavailable&&!stale&&!asset&&std::strcmp(mode,"product_ui_observed")!=0))
+        fail("product UI fixture case");
+    if(unavailable){
+        if(root.local_stop()!=thm::LocalStopStatus::delivered_mock||
+           owner.try_advance().network.state!=NetworkLoopState::serviced)
+            fail("product UI unavailable owner startup");
+    }else{
+        if(selected_startup_handoff(root,owner,task)!=SelectedBootStatus::ready||
+           owner.try_advance().network.state!=NetworkLoopState::waiting)
+            fail("product UI observed owner startup");
+        if(stale){
+            if(!signal_owner_stop(task)||!owner.try_advance().stop||
+               owner.try_advance().network.state!=NetworkLoopState::serviced)
+                fail("product UI stale owner STOP");
+        }
+    }
+    const auto expected=unavailable?SelectedStatus::unavailable:stale?SelectedStatus::stale:SelectedStatus::mock_denial_observed;
+    if(!root.inhibited()||selected_status(root)!=expected)fail("product UI fixture scope");
+    if(asset){
+        const auto plan=root.local_web_preview(true,thm::WebMethod::get,true,"gzip");
+        if(plan.status()!=200||!plan.send_body()||plan.content_length()>8192)fail("product UI asset plan");
+        std::printf("THERMION_PRODUCT_UI_GZIP ");
+        for(std::size_t offset=0;offset<plan.content_length();){
+            const auto chunk=plan.chunk(offset,512);
+            if(chunk.empty())fail("product UI empty asset chunk");
+            for(auto byte:chunk)std::printf("%02x",static_cast<unsigned>(byte));
+            offset+=chunk.size();
+        }
+        std::puts("");
+    }else{
+        constexpr std::uint64_t id=100;
+        constexpr std::string_view wire="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+        if(!owner.request_local_read(root,id)||owner.try_advance().network.state!=NetworkLoopState::waiting)
+            fail("product UI status owner turn");
+        struct Context{SelectedStatus expected;unsigned calls{};} context{expected};
+        const SelectedStatusSink sink{&context,[](void* opaque,SelectedStatusResponse const& response) noexcept {
+            auto& c=*static_cast<Context*>(opaque);++c.calls;
+            return response.status()==200&&response.projection()==c.expected&&
+                response.content_type()=="application/json"&&response.cache_control()=="no-store"&&
+                !response.body().empty()&&response.body().size()<=512&&response.content_length()==response.body().size()&&
+                std::printf("THERMION_PRODUCT_UI_OWNER_JSON %.*s\n",static_cast<int>(response.body().size()),response.body().data())>=0;
+        }};
+        if(thm_selected_status_request_probe(root,owner,true,wire,id,sink)!=SelectedStatusDelivery::delivered||
+           context.calls!=1||thm_selected_status_request_probe(root,owner,true,wire,id,sink)!=SelectedStatusDelivery::refused||context.calls!=1)
+            fail("product UI one-shot owner outcome");
+        SelectedLocalPanel panel;
+        if(!selected_runtime_publish_local_panel(root,panel,expected)||
+           !panel.open(SelectedLocalPage::settings)||panel.refresh()!=thm::ConfigStatus::unavailable||
+           !selected_runtime_publish_local_panel(root,panel,expected)||!root.inhibited())
+            fail("product UI local parity");
+        std::puts("THERMION_PRODUCT_UI_OWNER exact_once=1 replay_refused=1 local_parity=1 inhibited=1");
+    }
+    root.close();
+    if(std::fflush(stdout)!=0||std::ferror(stdout))fail("product UI fixture output");
+    std::exit(0);
+}
+
 [[gnu::noinline]] void selected_boot_case(){
         static SelectedRuntimeRoot selected;
         const auto task=xTaskGetCurrentTaskHandle();
@@ -1525,6 +1591,7 @@ extern "C" void app_main(){
     auto* ca_path=std::getenv("THM_TLS_CA");
     auto* port_text=std::getenv("THM_TLS_PORT");
     auto* mode=std::getenv("THM_TLS_CASE");
+    if(mode&&std::strncmp(mode,"product_ui_",11)==0)product_ui_case(mode);
     if(mode&&(std::strcmp(mode,"async_startup_denied")==0||std::strcmp(mode,"async_startup_revoke")==0)){
         const auto checks=sdk_async_preview_startup_checks(std::strcmp(mode,"async_startup_revoke")==0);
         std::printf("THERMION_SDK_ASYNC_STARTUP_CASE %s %u/7\n",mode,checks);

@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "OWNER_DIRECTED_PLAN_RECORDED; PAUSED_BY_OWNER at verified Rev715. On explicit implementation resume: Rev716 / PF-01, reconcile PF-00 scope and deliver the first actual safe fixture user journey with authentic branding and truthful selected status/capabilities. See PRODUCT-FIRMWARE-ROADMAP.md and spec/PRODUCT-FIRMWARE-ROADMAP.json; no product/independent acceptance, external provider operation, physical I/O, device writes, or release authorization. USB Flasher excluded.",
+    "priority": "Rev716 / PF-01 with PF-00 reconciliation: qualify actual branded embedded asset and read-only fresh SDK owner user journey, exact CI pending. Stop after this revision; PF-02 only on later explicit resume. No physical, external, write, product or release authorization; USB Flasher excluded.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 715,
+    "revision": 716,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "OWNER_DIRECTED_PLAN_RECORDED; PAUSED_BY_OWNER at verified Rev715. On explicit implementation resume: Rev716 / PF-01, reconcile PF-00 scope and deliver the first actual safe fixture user journey with authentic branding and truthful selected status/capabilities. See PRODUCT-FIRMWARE-ROADMAP.md and spec/PRODUCT-FIRMWARE-ROADMAP.json; no product/independent acceptance, external provider operation, physical I/O, device writes, or release authorization. USB Flasher excluded.",
+    "next": "Rev716 / PF-01 with PF-00 reconciliation: qualify actual branded embedded asset and read-only fresh SDK owner user journey, exact CI pending. Stop after this revision; PF-02 only on later explicit resume. No physical, external, write, product or release authorization; USB Flasher excluded.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
-      "candidate_revision": 715,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-DELIVERY-REV715.json",
+      "candidate_revision": 716,
+      "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716.json",
       "latest_verified_revision": 715,
       "latest_verified_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-DELIVERY-REV715-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "OWNER_DIRECTED_PLAN_RECORDED; PAUSED_BY_OWNER at verified Rev715. On explicit implementation resume: Rev716 / PF-01, reconcile PF-00 scope and deliver the first actual safe fixture user journey with authentic branding and truthful selected status/capabilities. See PRODUCT-FIRMWARE-ROADMAP.md and spec/PRODUCT-FIRMWARE-ROADMAP.json; no product/independent acceptance, external provider operation, physical I/O, device writes, or release authorization. USB Flasher excluded.",
+      "next_executable_action": "Rev716 / PF-01 with PF-00 reconciliation: qualify actual branded embedded asset and read-only fresh SDK owner user journey, exact CI pending. Stop after this revision; PF-02 only on later explicit resume. No physical, external, write, product or release authorization; USB Flasher excluded.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "3faa221d747c1562c9188e35b131c4c4ca87a662",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85493,7 +85493,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "aa09109f523f7c6216e3d6b1512dad496888d5ec",
+      "candidate_input_commit": "2b4344a6365b0bef8b3ce42c765ae7d04943aa52",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 715,
@@ -113920,7 +113920,7 @@
         "physical_operation_authorized": false
       },
       "product_firmware_roadmap": {
-        "status": "PLAN_REVIEWED_OWNER_DIRECTED_PENDING_IMPLEMENTATION",
+        "status": "PF01_PENDING_EXACT_CI",
         "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
         "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
         "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
@@ -113949,14 +113949,17 @@
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
         "first_on_explicit_resume": "Rev716 / PF-01 with PF-00 reconciliation",
-        "firmware_revision_started": false,
+        "firmware_revision_started": true,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
         "write_authorized": false,
         "independent_acceptance": false,
         "product_acceptance": false,
         "release_authorized": false,
-        "usb_flasher_in_scope": false
+        "usb_flasher_in_scope": false,
+        "current_packet": "PF-01",
+        "candidate_revision": 716,
+        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-UI-REV716.json"
       },
       "owner_product_roadmap_after_rev715": {
         "status": "PAUSED_BY_OWNER",
@@ -113966,6 +113969,15 @@
         "next_single_revision_on_explicit_resume": 716,
         "firmware_revision_incremented": false,
         "count_docs_only_as_revision": false
+      },
+      "owner_resume_rev716": {
+        "status": "IN_PROGRESS",
+        "input_revision": 715,
+        "verification_target": 716,
+        "scope": "PF-01 and PF-00 proposed selection",
+        "stop_after_verified": true,
+        "physical_operation_authorized": false,
+        "completed": []
       }
     },
     "historical_integration_through_rev360": {

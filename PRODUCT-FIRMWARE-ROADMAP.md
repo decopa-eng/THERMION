@@ -1,5 +1,7 @@
 # THERMION — Usable product firmware roadmap (owner-directed plan 01)
 
+Rev716 / PF-01 explicitly resumed; PENDING_EXACT_CI. [Candidate](spec/review/CANDIDATE-PRODUCT-UI-REV716.json), [scope and original task crosswalk](spec/PRODUCT-FIRMWARE-REV716.md), input main `2b4344a6365b0bef8b3ce42c765ae7d04943aa52`. Actual approved emblem and favicon, packed UI with bounded status-read history, fresh SDK-owner GET, local parity and explicit unavailable control surfaces. No schema or provider admission change; no target listener, device write, physical or release acceptance. Stop on exact verified Rev716; PF-02 later.
+
 **Status: planning only — Rev715 remains the last verified non-actuating software revision. No Rev716 started.** This plan supersedes RM-01–06 for future prioritization, but preserves their historical scoped evidence and all original requirement/task identities. It does not reclassify a diagnostic/qualification panel as a usable product.
 
 ## 1. Exact comparison baseline

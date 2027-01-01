@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "source_path": "assets/branding/thermion-logo.webp",
+  "source_sha256": "76ffc6afae9880bd468cf0b9dd6aaf558922706f1e5f5e3055ca7286049934b9",
+  "source_bytes": 58178,
+  "crop_xyxy": [
+    290,
+    96,
+    964,
+    846
+  ],
+  "width": 72,
+  "height": 80,
+  "resample": "Pillow LANCZOS",
+  "encoding": "WebP RGB quality=55 method=6",
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0",
+  "derivative_sha256": "2ceb5d45c0384f8a5cc99897024e62a5e5df7ffda5813e4c1ae0deae6f769601",
+  "derivative_bytes": 1310,
+  "embedding": "firmware/web_ui/assets/index.html #brand-logo data URI, favicon bound to the same URI; original source unchanged",
+  "scope": "OWNER_APPROVED_EMBLEM_CROP_NOT_NEW_LOGO"
+}

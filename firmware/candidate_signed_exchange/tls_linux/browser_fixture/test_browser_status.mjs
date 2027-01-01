@@ -3,7 +3,9 @@
 // bytes. No device route, credentials, external services or npm packages.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {spawn} from "node:child_process";
+import {spawn,execFile} from "node:child_process";
+import {promisify} from "node:util";
+import {gunzipSync} from "node:zlib";
 import {createServer} from "node:http";
 import {readFile, mkdtemp, rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -12,8 +14,7 @@ import {setTimeout as delay} from "node:timers/promises";
 import {decodeStatus, readStatusResponse, StatusError} from "./status_model.mjs";
 
 const argv = process.argv.slice(2);
-assert(argv.length === 1 || (argv.length === 2 && argv[1] === "--model-only"),
-  "usage: node test_browser_status.mjs SDK_LOG [--model-only]");
+assert(argv.length === 2, "usage: node test_browser_status.mjs SDK_LOG SDK_BINARY|--model-only");
 const log = await readFile(argv[0],"utf8");
 const payloads = new Map();
 const lines = log.split(/\r?\n/);
@@ -34,9 +35,9 @@ const changed = patch => JSON.stringify({...JSON.parse(observed),...patch});
 const missingField = JSON.parse(observed); delete missingField.temperature;
 const make = (name,body,state,options={}) => ({name,body,state,status:200,type:"application/json",cache:"no-store",...options});
 const cases = [
-  make("observed",observed,"observed"),
-  make("unavailable",payloads.get("unavailable"),"unavailable"),
-  make("stale",payloads.get("stale"),"stale"),
+  make("observed",observed,"observed",{owner:true}),
+  make("unavailable",payloads.get("unavailable"),"unavailable",{owner:true}),
+  make("stale",payloads.get("stale"),"stale",{owner:true}),
   make("missing_field",JSON.stringify(missingField),"missing"),
   make("missing_response",null,"missing",{status:404}),
   make("empty_response","","missing"),
@@ -91,12 +92,37 @@ assert(style&&script,"selected asset must contain inline style and script");
 assert(asset.length<=16384,"selected raw asset bound");
 const cspHash = text=>createHash("sha256").update(text).digest("base64");
 const csp = "default-src 'none'; script-src 'sha256-"+cspHash(script[1])+
-  "'; style-src 'sha256-"+cspHash(style[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+  "'; style-src 'sha256-"+cspHash(style[1])+"'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'";
 assert(html.includes('content="'+csp+'"'),"embedded CSP does not bind actual inline bytes");
-const files = new Map([["/",{bytes:asset,type:"text/html; charset=utf-8"}]]);
+// Each positive request obtains a new actual owner result. The SDK fixture
+// consumes the one-shot read in the same owner turn and checks local parity.
+// Negative responses are still explicit test variants, not owner outputs.
+const run = promisify(execFile);
+const sdk = async mode => (await run(argv[1],[],{env:{...process.env,THM_TLS_CASE:mode},timeout:1800,maxBuffer:65536})).stdout;
+const one = (output,prefix) => {const found=output.split(/\r?\n/).filter(x=>x.startsWith(prefix));assert.equal(found.length,1,prefix);return found[0].slice(prefix.length)};
+const sha = bytes=>createHash("sha256").update(bytes).digest("hex");
+const packed=Buffer.from(one(await sdk("product_ui_asset"),"THERMION_PRODUCT_UI_GZIP "),"hex");
+assert(packed.length<=8192&&gunzipSync(packed).equals(asset),"SDK packed asset not exact committed HTML");
+const brandMeta=JSON.parse(await readFile(new URL("../../../../assets/branding/embedded-emblem-rev716.json",import.meta.url)));
+const brandSource=await readFile(new URL("../../../../assets/branding/thermion-logo.webp",import.meta.url));
+assert.equal(sha(brandSource),brandMeta.source_sha256);assert.equal(brandSource.length,brandMeta.source_bytes);
+const brandUri=/id=brand-logo[^>]*src="(data:image\/webp;base64,[A-Za-z0-9+/=]+)"/.exec(html)?.[1];
+assert(brandUri,"owner emblem missing");const brandBytes=Buffer.from(brandUri.split(",")[1],"base64");
+assert.equal(sha(brandBytes),brandMeta.derivative_sha256);assert.equal(brandBytes.length,brandMeta.derivative_bytes);
+const ownerOutcomes=[];const fixtureErrors=[];
+async function ownerResponse(item){
+  const output=await sdk("product_ui_"+item.state);
+  const body=one(output,"THERMION_PRODUCT_UI_OWNER_JSON ");assert.equal(body,payloads.get(item.state),"fresh owner response differs from SDK contract");
+  const thermal=decodeStatus(body).thermal;
+  assert(output.split(/\r?\n/).includes("THERMION_SELECTED_LOCAL_PANEL page=overview thermal="+thermal+" sensor=unavailable wifi=unconfigured physical=not_verified"),"local overview parity");
+  assert(output.includes("THERMION_SELECTED_LOCAL_PANEL page=settings preferences=unavailable display_preference=unknown detail=unknown persistence=not_requested"),"local settings parity");
+  assert.equal(one(output,"THERMION_PRODUCT_UI_OWNER "),"exact_once=1 replay_refused=1 local_parity=1 inhibited=1");
+  ownerOutcomes.push({state:item.state,sha256:sha(body)});return body;
+}
+const files = new Map([["/",{bytes:packed,type:"text/html; charset=utf-8"}]]);
 const requests = [];
 let scenario = cases[0];
-const server = createServer((req,res)=>{
+const server = createServer(async (req,res)=>{
   requests.push({method:req.method,path:req.url,cookie:req.headers.cookie,auth:req.headers.authorization});
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
@@ -105,7 +131,10 @@ const server = createServer((req,res)=>{
     res.writeHead(405,{"Allow":"GET, HEAD","Content-Length":"0"});res.end();return;
   }
   if (req.url === "/status") {
-    const item=scenario;
+    let item=scenario;
+    if(req.method==="GET"&&item.owner&&!item.delay&&item.status===200&&item.cache==="no-store"){
+      try{item={...item,body:await ownerResponse(item)};}catch(e){fixtureErrors.push(String(e));if(!res.destroyed){res.writeHead(503);res.end();}return;}
+    }
     const send=()=>{
       if(res.destroyed)return;
       if(item.cache===null)res.removeHeader("Cache-Control");
@@ -120,7 +149,7 @@ const server = createServer((req,res)=>{
   }
   const file=files.get(req.url);
   if(!file){res.writeHead(404,{"Content-Length":"0"});res.end();return;}
-  res.writeHead(200,{"Content-Type":file.type,"Content-Length":file.bytes.length});
+  res.writeHead(200,{"Content-Type":file.type,"Content-Encoding":"gzip","Content-Length":file.bytes.length});
   res.end(req.method==="HEAD"?undefined:file.bytes);
 });
 await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve);});
@@ -161,6 +190,9 @@ const snapshot = () => evaluate(`(() => {
   return {state:document.getElementById("status").dataset.state,values,visible,
     controls:Array.from(document.querySelectorAll("button,input,select,textarea,a[href],form,[contenteditable]")).map(e=>e.id),
     elements:document.querySelectorAll("img,iframe,object,embed").length,
+    logo:(()=>{const i=document.getElementById("brand-logo"),r=i.getBoundingClientRect();return {complete:i.complete,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight,visible:r.width>0&&r.height>0,icon:document.getElementById("brand-icon").href===i.src}})(),
+    history:document.getElementById("history").textContent,
+    contrast:(()=>{const lin=n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4};const lum=c=>c.match(/\\d+/g).slice(0,3).map(Number).map(lin).reduce((a,n,i)=>a+n*[.2126,.7152,.0722][i],0);return [".note",".value",".disabled","nav a[aria-current]"].map(q=>{let e=document.querySelector(q),f=lum(getComputedStyle(e).color),b;for(let n=e;n;n=n.parentElement){let c=getComputedStyle(n).backgroundColor;if(c!=="rgba(0, 0, 0, 0)"){b=lum(c);break}}return (Math.max(f,b)+.05)/(Math.min(f,b)+.05)})})(),
     width:document.documentElement.scrollWidth,viewport:window.innerWidth,
     statusRole:document.getElementById("status").getAttribute("role"),
     nav:Array.from(document.querySelectorAll("nav a")).map(a=>({id:a.id,hash:a.hash,current:a.getAttribute("aria-current")})),
@@ -190,7 +222,10 @@ function checkVisual(s,state){
   assert(s.settingsText.includes("Kullanılamıyor")&&s.settingsText.includes("Bu panelde sunulmuyor"),"settings availability missing");
   for(const id of ["device-identity","firmware","config-identity","uptime"])assert.equal(s.values[id],"Bilinmiyor","invented identity");
   for(const id of ["ram","cpu"])assert.equal(s.values[id],"Ölçüm yok","invented resource measurement");
-  assert.equal(s.elements,0,"injected elements");
+  assert.equal(s.elements,1,"only approved emblem may render");
+  assert(s.logo.complete&&s.logo.visible&&s.logo.icon&&s.logo.naturalWidth===brandMeta.width&&s.logo.naturalHeight===brandMeta.height,"actual logo/favicon decode");
+  assert(s.contrast.every(c=>c>=4.5),"contrast below WCAG AA for text: "+s.contrast);
+  assert(s.history.split(" · ").length<=3,"history exceeded session bound");
   assert.equal(s.statusRole,"status");
   if(["observed","unavailable","stale"].includes(state)){
     assert.equal(s.values.stop,"Mock STOP etkin");
@@ -285,6 +320,16 @@ try {
   checkVisual(await until(async()=>{const s=await snapshot();return s.state==="observed"?s:null;},"observed"),"observed");
   console.log("THERMION_BROWSER_STATUS_CASE observed observed PASS");
   await navigation("desktop_navigation");
+  // Keyboard activation, not a scripted click: the safe user action reaches a
+  // new SDK owner. Focus indicator must be visible, browser renders outcome.
+  await evaluate('document.getElementById("refresh").focus();true');
+  assert(await evaluate('document.activeElement.id==="refresh" && getComputedStyle(document.activeElement).outlineStyle!=="none"'));
+  const previousOwners=ownerOutcomes.length;scenario=cases[0];
+  await call("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",windowsVirtualKeyCode:13},session);
+  await call("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13},session);
+  await until(()=>ownerOutcomes.length===previousOwners+1,"keyboard owner read");
+  checkVisual(await until(async()=>{const s=await snapshot();return s.state==="observed"?s:null;},"keyboard owner render"),"observed");
+  console.log("THERMION_BROWSER_STATUS_CASE keyboard_owner_refresh observed PASS");
   for(const item of cases.slice(1)) {
     // Establish observed data before negative cases to prove that stale
     // display is actually cleared, not merely an initially empty screen.
@@ -351,10 +396,13 @@ try {
   assert.equal(post.status,405);assert.equal(await post.text(),"");
   assert(requests.every(r=>!r.cookie&&!r.auth),"credential transmitted");
   assert(pageRequests.some(r=>r.url===origin+"/status"&&r.method==="GET"),"browser status request not observed");
-  assert(pageRequests.every(r=>r.url.startsWith(origin+"/")&&r.method==="GET"),"foreign browser request or method");
+  assert(pageRequests.every(r=>(r.url.startsWith(origin+"/")||r.url===brandUri)&&r.method==="GET"),"foreign browser request or method");
   assert(requests.every(r=>files.has(r.path)||r.path==="/status"||r.path==="/favicon.ico"),"unexpected requested route");
   console.log("THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS");
-  const total=cases.length+10;
+  assert.deepEqual(fixtureErrors,[],"SDK owner fixture errors");
+  assert(["observed","unavailable","stale"].every(x=>ownerOutcomes.some(y=>y.state===x)),"real owner outcome coverage");
+  const total=cases.length+11;
+  console.log("THERMION_PRODUCT_UI_EVIDENCE "+JSON.stringify({owner_reads:ownerOutcomes.length,owner_states:[...new Set(ownerOutcomes.map(x=>x.state))],owner_outcomes:ownerOutcomes,packed_sha256:sha(packed),packed_bytes:packed.length,raw_sha256:sha(asset),brand_source_sha256:sha(brandSource),brand_derivative_sha256:sha(brandBytes),logo_decoded:true,favicon_bound:true,keyboard_refresh:true,contrast_aa:true,history_bound:3,local_parity:true,scope:"SDK_LINUX_FIXTURE_ONLY_NO_TARGET_LISTENER"}));
   console.log("THERMION_BROWSER_STATUS_EVIDENCE "+JSON.stringify({
     scope:"ACTUAL_CHROMIUM_LOOPBACK_EXACT_SELECTED_ASSET_READ_ONLY",
     asset_path:"firmware/web_ui/assets/index.html",asset_bytes:asset.length,asset_sha256:createHash("sha256").update(asset).digest("hex"),

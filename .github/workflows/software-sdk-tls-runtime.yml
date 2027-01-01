@@ -363,4 +363,4 @@ jobs:
           export CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           test -x "$CHROME_BIN"
           "$CHROME_BIN" --version
-          node firmware/candidate_signed_exchange/tls_linux/browser_fixture/test_browser_status.mjs "$RUNNER_TEMP/tls-runtime/sdk-runtime.log"
+          node firmware/candidate_signed_exchange/tls_linux/browser_fixture/test_browser_status.mjs "$RUNNER_TEMP/tls-runtime/sdk-runtime.log" "$RUNNER_TEMP/tls-runtime/firmware/candidate_signed_exchange/tls_linux/build/thm_tls_linux.elf"
