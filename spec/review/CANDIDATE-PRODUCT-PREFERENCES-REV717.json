@@ -32,7 +32,8 @@
   "changes": [
     "Use existing NvsLocalStorage and MockConfig with SelectedLocalPanel for schema/CAS/readback, partition reopen and fresh serialized owner per request.",
     "Separate accepted, confirmed durable snapshot, and local notification; stale, invalid, before/after interruption, lost notification, missing provider, foreign domain, corrupt schema and explicit recovery; bounded local/web parity.",
-    "Only explicit SDK fixture view can request passive display detail; exact scope, canonical response, bounded loopback fixture and no credentials; default embedded target remains read-only with no listener. Fault history preserved and not restored as live safety evidence."
+    "Only explicit SDK fixture view can request passive display detail; exact scope, canonical response, bounded loopback fixture and no credentials; default embedded target remains read-only with no listener. Fault history preserved and not restored as live safety evidence.",
+    "Bind notified to actual bounded local presentation console sink completion; exact console delivery sequence checked against web outcomes, with suppressed delivery separately visible."
   ],
   "feature_manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
   "expected_connectivity_checks": 31,
@@ -47,7 +48,8 @@
     "asset_gzip_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
     "asset_local_zlib": "1.4 (hosted exact bytes recorded separately)",
     "syntax": "C++23 strict warning syntax with native NVS declaration stub; JS syntax and deterministic pack passed",
-    "browser_local": "Unavailable: launcher lacks executable; exact hosted SDK/Chromium mandatory"
+    "browser_local": "Unavailable: launcher lacks executable; exact hosted SDK/Chromium mandatory",
+    "native_declaration_stub_owner_turns": "20/20 with explicit mock SDK declaration/storage stub (not actual SDK)"
   },
   "next_executable_action": "Complete exact Rev717 PF-02 source CI and verified record, then pause; PF-03 only on later explicit resume. No device, field, secrets, actual operating intent, independent or product acceptance, USB Flasher or release.",
   "prior_main_ci": {

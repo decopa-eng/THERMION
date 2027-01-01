@@ -176,6 +176,11 @@ async function stopPrefs(){
   }
   const err=await readFile(join(prefDir,"err"),"utf8");
   assert.equal(prefChild.exitCode,0,"preference fixture cleanup "+err.slice(-512));
+  const output=await readFile(join(prefDir,"out"),"utf8");
+  assert(Buffer.byteLength(output)<=65536&&Buffer.byteLength(err)<=65536,"preference fixture console bound");
+  const delivered=output.split(/\r?\n/).filter(x=>x.startsWith("THERMION_PREFERENCE_LOCAL_DELIVERY "));
+  assert.deepEqual(delivered,prefOutcomes.filter(x=>x.notified).map(x=>"THERMION_PREFERENCE_LOCAL_DELIVERY "+x.generation+" "+x.detail+" "+x.state),"actual local notification delivery parity");
+  console.log("THERMION_PRODUCT_PREFERENCE_NOTIFICATION_DELIVERIES "+delivered.length+"/"+prefOutcomes.length);
   await rm(prefDir,{recursive:true,force:true,maxRetries:3,retryDelay:100});prefDir=null;
 }
 const files = new Map([["/",{bytes:packed,type:"text/html; charset=utf-8"}]]);

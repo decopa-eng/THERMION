@@ -93,13 +93,20 @@ void response(Command c,bool valid,Injection inj,bool unavailable,bool wrong_dom
        status!=ConfigStatus::not_committed)record.reset();
     const bool accepted=valid&&c.write&&owner.outcome.accepted;
     const bool durable=record.has_value();
-    const bool notified=durable&&inj!=Injection::notification_loss;
-    if(durable){
+    bool notified=false;
+    if(durable&&inj!=Injection::notification_loss){
         const auto screen=panel.screen(SelectedStatus::mock_denial_observed);
         constexpr char const* detail[]{"detail=0","detail=1","detail=2","detail=3"};
         check(screen.first&&std::strcmp(screen.first,local_preference_field(status))==0&&
               std::strcmp(screen.second,"display_preference=enabled_mock")==0&&
               std::strcmp(screen.third,detail[record->preferences.detail_level])==0,"local parity");
+        // Actual synchronous local presentation delivery to the bounded
+        // SDK fixture console sink. Confirmation of NVS is independent of
+        // delivery; a sink failure or suppressed delivery is not success.
+        const int printed=std::printf("THERMION_PREFERENCE_LOCAL_DELIVERY %llu %u %s\n",
+            static_cast<unsigned long long>(record->generation),
+            static_cast<unsigned>(record->preferences.detail_level),local_preference_field(status)+12);
+        notified=printed>0&&std::fflush(stdout)==0&&!std::ferror(stdout);
     }
     if(opened){
         const auto f=storage.faults();
