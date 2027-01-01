@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Owner checkpoint Rev709 reached: stop development. Next single Rev710 / WF-20 / INT-344-B: close the concrete offline evidence replay gap for the recovered exact linker map, including receipt-bound map bytes and bounded preamble witness reconstruction against selected inventory, without reclassifying unresolved LOAD inputs as retained or unused. Effective-license legal determination, external transport authorization, device/field, USB Flasher, flash/OTA, product, independent acceptance and release remain excluded or gated.",
+    "priority": "PAUSED_BY_OWNER at verified Rev709; product-function roadmap adopted 2027-01-01. No new firmware revision started. On explicit resume, Rev710 / RM-01 / WF-12/WF-15: deliver the actual embedded original responsive read-only product-facing UI with identity, capability/status, diagnostics navigation and truthful settings overview; verify the selected asset using scoped non-actuating software fixtures and affected build/fit checks. No listener, external credentials/peers, device control or physical/field work. Former linker-map evidence replay deferred until a material delivery blocker. See PRODUCT-SOFTWARE-ROADMAP.md.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,7 +85386,7 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Owner checkpoint Rev709 reached: stop development. Next single Rev710 / WF-20 / INT-344-B: close the concrete offline evidence replay gap for the recovered exact linker map, including receipt-bound map bytes and bounded preamble witness reconstruction against selected inventory, without reclassifying unresolved LOAD inputs as retained or unused. Effective-license legal determination, external transport authorization, device/field, USB Flasher, flash/OTA, product, independent acceptance and release remain excluded or gated.",
+    "next": "PAUSED_BY_OWNER at verified Rev709; product-function roadmap adopted 2027-01-01. No new firmware revision started. On explicit resume, Rev710 / RM-01 / WF-12/WF-15: deliver the actual embedded original responsive read-only product-facing UI with identity, capability/status, diagnostics navigation and truthful settings overview; verify the selected asset using scoped non-actuating software fixtures and affected build/fit checks. No listener, external credentials/peers, device control or physical/field work. Former linker-map evidence replay deferred until a material delivery blocker. See PRODUCT-SOFTWARE-ROADMAP.md.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Owner checkpoint Rev709 reached: stop development. Next single Rev710 / WF-20 / INT-344-B: close the concrete offline evidence replay gap for the recovered exact linker map, including receipt-bound map bytes and bounded preamble witness reconstruction against selected inventory, without reclassifying unresolved LOAD inputs as retained or unused. Effective-license legal determination, external transport authorization, device/field, USB Flasher, flash/OTA, product, independent acceptance and release remain excluded or gated.",
+      "next_executable_action": "PAUSED_BY_OWNER at verified Rev709; product-function roadmap adopted 2027-01-01. No new firmware revision started. On explicit resume, Rev710 / RM-01 / WF-12/WF-15: deliver the actual embedded original responsive read-only product-facing UI with identity, capability/status, diagnostics navigation and truthful settings overview; verify the selected asset using scoped non-actuating software fixtures and affected build/fit checks. No listener, external credentials/peers, device control or physical/field work. Former linker-map evidence replay deferred until a material delivery blocker. See PRODUCT-SOFTWARE-ROADMAP.md.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5424,
@@ -85453,24 +85453,32 @@
       },
       "remaining_order": [
         {
-          "id": "WF-10/WF-11/WF-15",
-          "scope": "Scheduled network runtime, explicit event/STOP wake, integrated selected software build; no unsupported provider claimed"
+          "id": "RM-01 / WF-12/WF-15",
+          "scope": "Actual embedded product-facing responsive read-only UI: useful information architecture, truthful status/identity/diagnostics/settings overview; selected asset and affected non-actuating evidence."
         },
         {
-          "id": "WF-12/WF-15",
-          "scope": "Integrate selected local/web presentation and truthful unavailable-provider behavior"
+          "id": "RM-02 / WF-09/WF-12/WF-15",
+          "scope": "Software-only local presentation and approved non-operational preferences; hardware and restricted operations separately gated."
         },
         {
-          "id": "WF-13/WF-19",
-          "scope": "Resource instrumentation and feasible matched software optimization; actual device metrics deferred"
+          "id": "RM-03 / WF-15",
+          "scope": "Coherent selected non-actuating application composition and explicit feature manifest; permitted user journeys and provider unavailability, no control activation."
         },
         {
-          "id": "WF-20",
-          "scope": "Exact non-actuating build artifact and package preparation within authorization; no flash or publication permission"
+          "id": "RM-04 / WF-10/WF-11/WF-12/WF-15",
+          "scope": "Read-only connectivity readiness and explicitly selected optional advisory presentation using scoped software evidence; external transport/credentials and field admission separate."
         },
         {
-          "id": "WF-05/WF-16\u201318/WF-21\u201322",
-          "scope": "Separate feasible device and final acceptance; explicit authorization for physical/release"
+          "id": "RM-05 / WF-13/WF-19",
+          "scope": "Resolve actual product-feature defects and materially affected build/resource fit; avoid standalone micro-optimizations and redundant evidence."
+        },
+        {
+          "id": "RM-06 / WF-20",
+          "scope": "Freeze exact offline software-ready non-actuating candidate, locally verifiable package, dependency observations and accessible delivery/recovery documentation."
+        },
+        {
+          "id": "SEPARATELY_GATED / WF-05/WF-16–18/WF-21–22",
+          "scope": "Qualified specialist physical/control-chain review, device/field, independent/legal/product acceptance and release require separate scope and authority."
         }
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
@@ -105706,6 +105714,63 @@
         "physical_operation_authorized": false,
         "release_authorized": false,
         "independent_acceptance": false
+      },
+      "product_completion_roadmap": {
+        "status": "PLAN_ONLY_PAUSED_BY_OWNER",
+        "owner_direction_date": "2027-01-01",
+        "roadmap": "PRODUCT-SOFTWARE-ROADMAP.md",
+        "baseline_revision": 709,
+        "baseline_main_commit": "47e3d98acef5f72c8f86dae38f69a4e7b877cdbb",
+        "baseline_main_tree": "fcd8c89d6490a2d3c5fc6c1f4d1881334872db37",
+        "baseline_verified_source": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+        "baseline_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
+        "firmware_revision_incremented": false,
+        "candidate_started": false,
+        "priority_rule": "Coherent user-visible permitted product-function outcomes and existing requirement coverage before further evidence-only refinements; no artificial milestones or revision count.",
+        "first_on_explicit_resume": "RM-01 / Rev710",
+        "milestones": [
+          {
+            "id": "RM-01",
+            "scope": "Actual embedded product-facing responsive read-only UI: useful information architecture, truthful status/identity/diagnostics/settings overview; selected asset and affected non-actuating evidence.",
+            "status": "PLANNED_NOT_STARTED"
+          },
+          {
+            "id": "RM-02",
+            "scope": "Software-only local presentation and approved non-operational preferences; hardware and restricted operations separately gated.",
+            "status": "PLANNED_NOT_STARTED"
+          },
+          {
+            "id": "RM-03",
+            "scope": "Coherent selected non-actuating application composition and explicit feature manifest; permitted user journeys and provider unavailability, no control activation.",
+            "status": "PLANNED_NOT_STARTED"
+          },
+          {
+            "id": "RM-04",
+            "scope": "Read-only connectivity readiness and explicitly selected optional advisory presentation using scoped software evidence; external transport/credentials and field admission separate.",
+            "status": "PLANNED_NOT_STARTED"
+          },
+          {
+            "id": "RM-05",
+            "scope": "Resolve actual product-feature defects and materially affected build/resource fit; avoid standalone micro-optimizations and redundant evidence.",
+            "status": "PLANNED_NOT_STARTED"
+          },
+          {
+            "id": "RM-06",
+            "scope": "Freeze exact offline software-ready non-actuating candidate, locally verifiable package, dependency observations and accessible delivery/recovery documentation.",
+            "status": "PLANNED_NOT_STARTED"
+          }
+        ],
+        "deferred_previous_next": {
+          "status": "DEFERRED_NOT_CLOSED",
+          "action": "Owner checkpoint Rev709 reached: stop development. Next single Rev710 / WF-20 / INT-344-B: close the concrete offline evidence replay gap for the recovered exact linker map, including receipt-bound map bytes and bounded preamble witness reconstruction against selected inventory, without reclassifying unresolved LOAD inputs as retained or unused. Effective-license legal determination, external transport authorization, device/field, USB Flasher, flash/OTA, product, independent acceptance and release remain excluded or gated.",
+          "trigger": "Material delivery/verification blocker or required applicable acceptance; no waiver of existing limitations."
+        },
+        "hardware_control_chain": "SEPARATELY_GATED_SPECIALIST_REVIEW",
+        "physical_operation_authorized": false,
+        "external_transport_admitted": false,
+        "release_authorized": false,
+        "independent_acceptance": false,
+        "product_acceptance": false
       },
       "owner_pause_after_rev709": {
         "status": "PAUSED_BY_OWNER",
