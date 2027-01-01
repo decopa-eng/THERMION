@@ -105,7 +105,9 @@ struct Approval {
     }
 };
 struct Wire {
-    std::array<char,2048> bytes{};
+    // Linux test-only capture: packer's 8192-byte maximum gzip plus bounded
+    // framing and one overflow byte so reaching the cap cannot masquerade as EOF.
+    std::array<char,8192+512+1> bytes{};
     std::size_t size{};
     bool eof{};
     [[nodiscard]] std::string_view text() const noexcept{return {bytes.data(),size};}
@@ -744,7 +746,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
         if(!response->ready()||pair.owner->valid()||response->step({scope.connection,2})!=WebStep::ignored||
            approval.reads!=reads||!no_bytes(pair.peer))return refused(passed,__LINE__);
         if(!start_request(*response,scope,pair.peer,body))return refused(passed,__LINE__);
-        for(unsigned n=0;n<16&&response->ready();++n)(void)response->step(scope);
+        for(unsigned n=0;n<64&&response->ready();++n)(void)response->step(scope);
         const auto& wire=read_wire(pair.peer);
         if(!terminal_clean(*response)||response->end()!=WebLifecycleEnd::complete||
            response->acknowledged()!=(body?get.content_length():0)||
@@ -878,7 +880,7 @@ unsigned linux_web_preview_checks(SelectedRuntimeRoot& root) noexcept {
            response.step(scope)!=WebStep::progressed||response.acknowledged()!=512||
            !wait_us(300000)||response.step(scope)!=WebStep::progressed||
            response.acknowledged()!=1024)return refused(passed,__LINE__);
-        for(unsigned n=0;n<16&&response.ready();++n)(void)response.step(scope);
+        for(unsigned n=0;n<64&&response.ready();++n)(void)response.step(scope);
         const auto& wire=read_wire(pair.peer);
         if(response.end()!=WebLifecycleEnd::complete||!terminal_clean(response)||
            response.acknowledged()!=get.content_length()||!wire.eof||
@@ -1140,7 +1142,7 @@ unsigned linux_web_preview_owner_checks(SelectedRuntimeRoot& root,LinuxPreviewOw
         if(priority.owner!=Turn::priority||priority.web.step!=Step::waiting||
            !guarded.active()||scopes.high_water()!=1||!no_bytes(peer.fd))return refused(passed,__LINE__);
         LinuxPreviewOwnerObservation finished{};
-        for(unsigned n=0;n<16;++n){
+        for(unsigned n=0;n<64;++n){
             finished=guarded.wait_advance(poll);
             if(finished.web.step==Step::finished)break;
             if(finished.web.step!=Step::waiting&&finished.web.step!=Step::progressed)

@@ -29,9 +29,11 @@
     "firmware/web_ui/assets/index.html",
     "firmware/candidate_signed_exchange/tls_linux/browser_fixture/test_browser_status.mjs",
     "firmware/candidate_signed_exchange/tls_linux/browser_fixture/README.md",
-    "firmware/web_ui/README.md"
+    "firmware/web_ui/README.md",
+    "firmware/web_ui/tests/web_provider_tests.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp"
   ],
-  "change": "Replace static diagnostic asset with responsive Turkish product-facing read-only overview, identity, diagnostics and settings; use bounded, strictly validated existing read-only status projection, clear stale values, no fictitious values, no operational functions. Browser CI serves the exact embedded HTML, not a duplicate fixture; all previous scenarios plus desktop and mobile navigation.",
+  "change": "Replace static diagnostic asset with responsive Turkish product-facing read-only overview, identity, diagnostics and settings; use bounded, strictly validated existing read-only status projection, clear stale values, no fictitious values, no operational functions. Browser CI serves the exact embedded HTML, not a duplicate fixture; all previous scenarios plus desktop and mobile navigation. Correct historical fixed-size host provider and Linux preview fixture capture/turn assumptions; exact bytes, EOF and transport checks preserved.",
   "next_executable_action": "Rev710 / RM-01 / WF-12/WF-15: verify exact embedded product-facing read-only UI, browser, scoped applicable native/SDK and selected C3 link/fit. Owner authorized one revision; stop after exact verification. No listener, external transport, device control, physical/field or release.",
   "expected_isolated_units": 87,
   "expected_browser_cases": 25,
@@ -47,5 +49,14 @@
     "head": "581f9b44c41050eb73844077dc9e861909100f63",
     "status": "Roadmap document-only CI verified; previous full main 6/6 workflows, 8/8 exact jobs at 47e3d98acef5f72c8f86dae38f69a4e7b877cdbb."
   },
-  "failed_attempts": []
+  "failed_attempts": [
+    {
+      "commit": "f13b651aa704e14591e65e448bf01292ec4bf745",
+      "tree": "26ff0c4002db627553c1230bbce97a9ba4ff60e0",
+      "workflow_run_id": 53156258816,
+      "failed_job_id": 164606426589,
+      "cancelled_job_id": 164606426332,
+      "reason": "Legacy host WebPreviewProvider full-body test terminates at nine chunks; exact selected asset exceeds prior test-only capacity. Update fixture ceilings to match existing bounded chunk/asset contracts; no production transport change."
+    }
+  ]
 }

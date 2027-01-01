@@ -60,13 +60,16 @@ int main(){
         check(!p.bind().headers,"single binding");
         WebPreviewTransport t(port,get,obs(0),{100,20});
         check(t.step(obs(0))==S::progressed&&f.saw_header&&f.sends==1&&f.checks==2,"header exact guard");
-        for(std::uint64_t tick=1;t.end()==E::none&&tick<10;++tick){
+        // Bound the complete transfer by the actual immutable representation,
+        // not the chunk count of the historical smaller diagnostic asset.
+        const auto chunks=(get.content_length()+511U)/512U;
+        for(std::uint64_t tick=1;t.end()==E::none&&tick<=chunks;++tick){
             auto step=t.step(obs(tick));check(step==S::progressed||step==S::terminal,"bounded body");
             check(f.last_size<=512,"body cap");
         }
         check(t.end()==E::complete&&t.acknowledged()==get.content_length(),"completed exact body");
         check(f.releases==1&&f.disposition==WebClose::completed&&p.release_state()==R::confirmed&&t.cleanup()==C::released&&f.valid,"released");
-        check(f.checks==2*f.sends,"guard both sides");
+        check(f.checks==2*f.sends&&f.sends==1U+chunks,"guard both sides and exact chunk count");
     }
     {
         Fake f;f.full=false;f.result={O::no_progress,0};WebPreviewProvider p(f.raw(),scope);
