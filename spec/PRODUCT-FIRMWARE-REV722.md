@@ -1,6 +1,6 @@
 # Rev722 / PF-07 — Maintenance and offline recovery preparation
 
-**PENDING_EXACT_CI** — input Rev721 record `82b3861cd6c05df6815859fa75df8cfc72aa7710`; owner-authorized final revision of this two-revision bundle. Candidate receipt: `spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722.json`. Local actual original-owner synthetic lifecycle cases: 17/17; hosted SDK/Chromium and selected C3 recovery pending.
+**VERIFIED_SCOPED / PAUSED_BY_OWNER** — exact source `0ca035074b6d437ce6085fc792e249ed3e8caa89`, tree `efc708bf7bf1087956c560ec1c397a9478f2d5ca`. [Verified receipt](review/CANDIDATE-PRODUCT-MAINTENANCE-REV722-VERIFIED.json). SDK 17/17, Chromium 26/26, native 11,030/11,030; selected C3 static 695120 B, delta 0 B, remaining 353456 B. Two clean builds 10/10 identical, offline local archive 4042879 B with SHA-256 `30b7a6775a909e25369baeb3db07f6b0b3d742638476a05335ea429258a6e4c2`. Rev721 and Rev722 completed within scoped evidence; no Rev723 authorized.
 
 **Scope:** existing original software owners, isolated SDK Linux and Chromium fixture; no physical device, installed image assertion, credentials, update provider or write authority.
 

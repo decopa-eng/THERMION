@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Complete exact Rev722 / PF-07 source CI, verify read-only maintenance lifecycle, exact selected C3 fit and receipt-bound offline recovery preparation, record and promote. Owner stop after Rev722; no Rev723 authorized. No device/field, flash/OTA/eFuse, USB Flasher, external operation, independent/product acceptance or release.",
+    "priority": "PAUSED_BY_OWNER after verified Rev722 / PF-07. Requested Rev721 and Rev722 completed; no Rev723 authorized. PF-16 only if owner explicitly selects an optional product feature; PF-08–PF-15 retain separate software/product, physical, external, independent acceptance and release gates. No device/field, external operation, USB Flasher, writes, independent/product acceptance or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Complete exact Rev722 / PF-07 source CI, verify read-only maintenance lifecycle, exact selected C3 fit and receipt-bound offline recovery preparation, record and promote. Owner stop after Rev722; no Rev723 authorized. No device/field, flash/OTA/eFuse, USB Flasher, external operation, independent/product acceptance or release.",
+    "next": "PAUSED_BY_OWNER after verified Rev722 / PF-07. Requested Rev721 and Rev722 completed; no Rev723 authorized. PF-16 only if owner explicitly selects an optional product feature; PF-08–PF-15 retain separate software/product, physical, external, independent acceptance and release gates. No device/field, external operation, USB Flasher, writes, independent/product acceptance or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
       "candidate_revision": 722,
       "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722.json",
-      "latest_verified_revision": 721,
-      "latest_verified_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-REV721-VERIFIED.json",
+      "latest_verified_revision": 722,
+      "latest_verified_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Complete exact Rev722 / PF-07 source CI, verify read-only maintenance lifecycle, exact selected C3 fit and receipt-bound offline recovery preparation, record and promote. Owner stop after Rev722; no Rev723 authorized. No device/field, flash/OTA/eFuse, USB Flasher, external operation, independent/product acceptance or release.",
+      "next_executable_action": "PAUSED_BY_OWNER after verified Rev722 / PF-07. Requested Rev721 and Rev722 completed; no Rev723 authorized. PF-16 only if owner explicitly selects an optional product feature; PF-08–PF-15 retain separate software/product, physical, external, independent acceptance and release gates. No device/field, external operation, USB Flasher, writes, independent/product acceptance or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 721,
-        "sdk_linux_evidence_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e",
+        "sdk_linux_evidence_revision": 722,
+        "sdk_linux_evidence_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-REV721-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85496,14 +85496,14 @@
       "candidate_input_commit": "82b3861cd6c05df6815859fa75df8cfc72aa7710",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 721,
-        "receipt": "spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-REV721-VERIFIED.json",
+        "revision": 722,
+        "receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 721,
-          "commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e",
-          "receipt": "spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-REV721-VERIFIED.json",
+          "revision": 722,
+          "commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
+          "receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722-VERIFIED.json",
           "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
           "image_bytes": 695120,
@@ -85582,7 +85582,7 @@
           "quarantine_manifest": {
             "bytes": 227103,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "b241f7694feec3c3c8b9666b6e4d61fbe68461021a03e5fe7fb84c95bcc057f3"
+            "sha256": "9ba95e8190460cf99bebba451abaddbd99a851157bf19c13fb0c9aaa44a8b64b"
           },
           "image_identity": {
             "app_segment_layout": {
@@ -86268,7 +86268,7 @@
             "app_virtual_segment_layout_recomputed": true,
             "archive_bytes": 4042879,
             "archive_created": true,
-            "archive_sha256": "13f40e15bb1f3978b259e8829d5fcf0a48dd4db097e2f8b1fdf20beaa21c41b4",
+            "archive_sha256": "30b7a6775a909e25369baeb3db07f6b0b3d742638476a05335ea429258a6e4c2",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -86279,32 +86279,32 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f0b3612f03d8f1e53ceb400670c7e3f799c12f74eb063e4162c97af0a2ad3da8",
-              "SHA256SUMS": "11ab99ade628b36696cac87069578cd7989d3fdcaca7078010bdd1ac25f28bbd",
+              "SHA256SUMS": "ad9634de6c5a606b56253a5d724eee539ce91437f05ab2bc909ea21e6687d039",
               "selected-app.bin": "2ad9cfe4f73d03c80b0130e0992364323e9e23bcbba8e493db3833839412e33a",
-              "selected-build-inputs.spdx.json": "c46cd85e4a3734afe0bc8ecaff3ef8f217090d415d2e404150ea3b655a351f06",
-              "selected-dependency-inventory.json": "fc55f372c004cc6396dcf83469eb6c19097f5f3d9baac1ec1cb78fc7e46bd482",
-              "selected-quarantine-manifest.json": "b241f7694feec3c3c8b9666b6e4d61fbe68461021a03e5fe7fb84c95bcc057f3"
+              "selected-build-inputs.spdx.json": "631f21fb2500250866f26cc9eac6300636d0f8ca20b663952d915f219f727364",
+              "selected-dependency-inventory.json": "e65540955c46a19356973b197515b6811bc7d15b35255e78a78a1fb3c19bfea1",
+              "selected-quarantine-manifest.json": "9ba95e8190460cf99bebba451abaddbd99a851157bf19c13fb0c9aaa44a8b64b"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e",
+            "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
             "spdx_export": {
               "app_sha256": "2ad9cfe4f73d03c80b0130e0992364323e9e23bcbba8e493db3833839412e33a",
               "archive_input_count": 75,
               "artifact_uploaded": false,
               "bytes": 1361997,
               "complete_sbom": false,
-              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-73a8bfa972faad260860223a57a3193449be6178f51f50ae445ee7351bd43d46",
+              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-081639114694b609075ddbeaf7b36c53265414b33b2d26e6cafb32937f42c4b0",
               "elf_sha256": "aef26f40c7a19bedc5993e16da2f7a79a1fc13edcb31a9cb380baa242636ebd9",
               "files_analyzed": false,
-              "inventory_sha256": "fc55f372c004cc6396dcf83469eb6c19097f5f3d9baac1ec1cb78fc7e46bd482",
+              "inventory_sha256": "e65540955c46a19356973b197515b6811bc7d15b35255e78a78a1fb3c19bfea1",
               "license_review_complete": false,
               "link_map_sha256": "6c5555dbd14ffdd5bcf92ce68d1e186b629addf641d7df5e4f6ae8a8c95b6c0f",
               "linked_code_attribution_complete": false,
-              "load_preamble_observations_sha256": "976dff9b9d3aa16138bfb1b27dc551bed45c44471c883ea286ac4a5653625b8a",
+              "load_preamble_observations_sha256": "76fd0e9487ce960380bf93577f4e577628aa00b17b8e47ac63b54f72f223b73f",
               "package_count": 537,
               "path": "selected-build-inputs.spdx.json",
               "relationship_count": 998,
@@ -86312,8 +86312,8 @@
               "retained_archive_member_count": 461,
               "retained_direct_object_count": 0,
               "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-              "sha256": "c46cd85e4a3734afe0bc8ecaff3ef8f217090d415d2e404150ea3b655a351f06",
-              "source_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e",
+              "sha256": "631f21fb2500250866f26cc9eac6300636d0f8ca20b663952d915f219f727364",
+              "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
               "source_license_observation_count": 408,
               "spdx_version": "SPDX-2.3",
               "unresolved_archive_retention_count": 25,
@@ -86457,7 +86457,7 @@
                 ".flash.text": 497492,
                 ".iram0.text": 35362
               },
-              "source_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e"
+              "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89"
             },
             "enabled": {
               "app": {
@@ -86612,7 +86612,7 @@
                 ".flash.text": 498432,
                 ".iram0.text": 35362
               },
-              "source_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e"
+              "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89"
             },
             "enabled_minus_disabled_app_bytes": 944,
             "enabled_minus_disabled_section_bytes": {
@@ -86627,11 +86627,11 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e"
+            "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89"
           },
           "latest_static_comparison": {
-            "baseline_revision": 720,
-            "baseline_commit": "fef6d938eb987ce69b993d673ef3ae577870925d",
+            "baseline_revision": 721,
+            "baseline_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e",
             "before_image_bytes": 695120,
             "after_image_bytes": 695120,
             "delta_image_bytes": 0,
@@ -86781,14 +86781,14 @@
             "artifact_uploaded": false,
             "bytes": 1361997,
             "complete_sbom": false,
-            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-73a8bfa972faad260860223a57a3193449be6178f51f50ae445ee7351bd43d46",
+            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-081639114694b609075ddbeaf7b36c53265414b33b2d26e6cafb32937f42c4b0",
             "elf_sha256": "aef26f40c7a19bedc5993e16da2f7a79a1fc13edcb31a9cb380baa242636ebd9",
             "files_analyzed": false,
-            "inventory_sha256": "fc55f372c004cc6396dcf83469eb6c19097f5f3d9baac1ec1cb78fc7e46bd482",
+            "inventory_sha256": "e65540955c46a19356973b197515b6811bc7d15b35255e78a78a1fb3c19bfea1",
             "license_review_complete": false,
             "link_map_sha256": "6c5555dbd14ffdd5bcf92ce68d1e186b629addf641d7df5e4f6ae8a8c95b6c0f",
             "linked_code_attribution_complete": false,
-            "load_preamble_observations_sha256": "976dff9b9d3aa16138bfb1b27dc551bed45c44471c883ea286ac4a5653625b8a",
+            "load_preamble_observations_sha256": "76fd0e9487ce960380bf93577f4e577628aa00b17b8e47ac63b54f72f223b73f",
             "package_count": 537,
             "path": "selected-build-inputs.spdx.json",
             "relationship_count": 998,
@@ -86796,8 +86796,8 @@
             "retained_archive_member_count": 461,
             "retained_direct_object_count": 0,
             "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-            "sha256": "c46cd85e4a3734afe0bc8ecaff3ef8f217090d415d2e404150ea3b655a351f06",
-            "source_commit": "adb9ea450ffcec398cbfe42adeb142e027f1723e",
+            "sha256": "631f21fb2500250866f26cc9eac6300636d0f8ca20b663952d915f219f727364",
+            "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
             "source_license_observation_count": 408,
             "spdx_version": "SPDX-2.3",
             "unresolved_archive_retention_count": 25,
@@ -87375,21 +87375,215 @@
             "selected_listener_registered": false
           }
         },
-        "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
-        "boot_heap_report": "VERIFIED_REV586_SHARED_PAIRED_HEAP_FORMAT_LINK_ONLY",
+        "generated_partition_fit": {
+          "app_slot": {
+            "flags": 0,
+            "kind": 0,
+            "label": "factory",
+            "offset": 65536,
+            "size": 1048576,
+            "subtype": 0
+          },
+          "authenticated": false,
+          "configured_flash_bytes": 2097152,
+          "configured_table_offset": 32768,
+          "device_geometry_verified": false,
+          "image_bytes": 695120,
+          "ota_admitted": false,
+          "partition_count": 3,
+          "partition_records": [
+            {
+              "flags": 0,
+              "kind": 1,
+              "label": "nvs",
+              "offset": 36864,
+              "size": 24576,
+              "subtype": 2
+            },
+            {
+              "flags": 0,
+              "kind": 1,
+              "label": "phy_init",
+              "offset": 61440,
+              "size": 4096,
+              "subtype": 1
+            },
+            {
+              "flags": 0,
+              "kind": 0,
+              "label": "factory",
+              "offset": 65536,
+              "size": 1048576,
+              "subtype": 0
+            }
+          ],
+          "remaining_app_bytes": 353456,
+          "scope": "GENERATED_BUILD_TABLE_CAPACITY_ONLY",
+          "table_bytes": 3072,
+          "table_sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "write_authorized": false
+        },
+        "boot_heap_report": {
+          "atomic_snapshot": false,
+          "hard_latency_bound": false,
+          "heap_measured": false,
+          "overlapping_pools": true,
+          "pair_budget_us": 10000,
+          "runtime_executed": false,
+          "scope": "SDK_SEQUENTIAL_INTERNAL_8BIT_AND_DMA_SUBSET_LINK_ONLY"
+        },
         "local_presentation": "REV711_SELECTED_CONSOLE_SOFTWARE_LOCAL_PRESENTATION_AND_MOCK_PREFERENCES_EXACT_NATIVE_AND_SDK_LINUX",
         "local_input_loss": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "board_hal": "SHARED_NATIVE_AND_SDK_BOOT_VERIFIED_TARGET_LINK_ONLY",
         "owner_lifecycle": "REV581_TERMINAL_CLOCK_FAILURE_NATIVE_VERIFIED_SDK_REGRESSION_TARGET_LINK_ONLY",
         "thermal_denial": "ACTUAL_MOCK_CHAIN_NATIVE_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
         "thermal_startup_stack": "VERIFIED_REV570_COMPILER_FRAMES_ONLY",
-        "reset_reason_report": "VERIFIED_REV570_LINK_ONLY",
-        "main_task_stack_report": "VERIFIED_REV570_LINK_ONLY",
-        "image_identity": "VERIFIED_REV587_BUILD_ONLY",
-        "quarantine_manifest": "VERIFIED_REV587_BUILD_ONLY",
+        "reset_reason_report": {
+          "fault_cause_verified": false,
+          "runtime_executed": false,
+          "scope": "SDK_RAW_RESET_REASON_LINK_ONLY",
+          "startup_paths": [
+            "ready",
+            "refused"
+          ]
+        },
+        "main_task_stack_report": {
+          "configured_bytes": 3584,
+          "full_runtime_bound": false,
+          "runtime_executed": false,
+          "runtime_high_water_measured": false,
+          "scope": "SDK_MAIN_TASK_MINIMUM_FREE_BYTES_LINK_ONLY"
+        },
+        "image_identity": {
+          "app_segment_layout": {
+            "device_compatibility_verified": false,
+            "entry_region": "IRAM",
+            "entrypoint": 1077413424,
+            "executable_instructions_verified": false,
+            "physical_alias_overlap_checked": false,
+            "runtime_executed": false,
+            "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
+            "segments": [
+              {
+                "bytes": 139052,
+                "header_offset": 24,
+                "index": 0,
+                "load_address": 1007157280,
+                "payload_offset": 32,
+                "payload_sha256": "f2d377e04699918c8e86a1a147e874cd4d57abc201dae1885ab410d9a2a851d1",
+                "region": "DROM"
+              },
+              {
+                "bytes": 7900,
+                "header_offset": 139084,
+                "index": 1,
+                "load_address": 1070107648,
+                "payload_offset": 139092,
+                "payload_sha256": "c49bc1f06264c0280f23e3625e3ab844afef2c2d6f7f2ed6f3be09874be05756",
+                "region": "DRAM"
+              },
+              {
+                "bytes": 35364,
+                "header_offset": 146992,
+                "index": 2,
+                "load_address": 1077411840,
+                "payload_offset": 147000,
+                "payload_sha256": "2828594836664e245cede66b140f073d7ff8203c42ca18bd7dc2c0adb7292114",
+                "region": "IRAM"
+              },
+              {
+                "bytes": 36,
+                "header_offset": 182364,
+                "index": 3,
+                "load_address": 1342177280,
+                "payload_offset": 182372,
+                "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
+                "region": "RTC"
+              },
+              {
+                "bytes": 14216,
+                "header_offset": 182408,
+                "index": 4,
+                "load_address": 0,
+                "payload_offset": 182416,
+                "payload_sha256": "3f677f54a455fc7629907ff5eb53f8067a6e8279be005a41edd2124994a238a1",
+                "region": "PADDING"
+              },
+              {
+                "bytes": 498432,
+                "header_offset": 196632,
+                "index": 5,
+                "load_address": 1107296288,
+                "payload_offset": 196640,
+                "payload_sha256": "797490ebbab88b782d6e8865d0fbfc6832c3241571ad63b991f57ea0f5c548b6",
+                "region": "IROM"
+              }
+            ],
+            "virtual_overlap_checked": true,
+            "write_authorized": false
+          },
+          "authenticated": false,
+          "checksum": 148,
+          "checksum_matches": true,
+          "chip_id": 5,
+          "device_compatibility_verified": false,
+          "elf_identity_matches": true,
+          "embedded_elf_sha256": "aef26f40c7a19bedc5993e16da2f7a79a1fc13edcb31a9cb380baa242636ebd9",
+          "entrypoint": 1077413424,
+          "esptool_version": "5.6.0",
+          "image_sha256": "2ad9cfe4f73d03c80b0130e0992364323e9e23bcbba8e493db3833839412e33a",
+          "product_acceptance": false,
+          "project_name": "thm_selected_runtime",
+          "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
+          "segment_count": 6,
+          "trailing_bytes": 0,
+          "validated_prefix_bytes": 695088,
+          "validation_digest_matches": true,
+          "validation_sha256": "eb44235c866732871524d6b872fce858e908e43d84a1d010828af346fc94eeaf",
+          "write_authorized": false
+        },
+        "quarantine_manifest": {
+          "bytes": 227103,
+          "path": "selected-quarantine-manifest.json",
+          "sha256": "9ba95e8190460cf99bebba451abaddbd99a851157bf19c13fb0c9aaa44a8b64b"
+        },
         "notification_validation": "REV580_EMPTY_NOTIFICATION_ACTUAL_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "static_web_preview": "VERIFIED_REV717_EXACT_PACKED_UI_AND_ISOLATED_SDK_NVS_PREFERENCE_FIXTURE",
-        "asset_build": "RELOCATED_RULE_ACTUAL_SDK_LINUX_AND_ESP32C3_GENERATION_VERIFIED",
+        "static_web_preview": {
+          "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
+          "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
+          "generated_header_sha256": "6d5e87016f28aff206e5fb2819df3f302ebdefb5eeb9aa4e8ae4b9a8782dc61c",
+          "gzip_bytes": 7481,
+          "gzip_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
+          "header_sha256": {
+            "web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
+            "web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd"
+          },
+          "network_transport_admitted": false,
+          "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
+          "payload_witness": {
+            "gzip_bytes": 7481,
+            "gzip_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
+            "load_address": 1007218584,
+            "raw_bytes": 16353,
+            "raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
+            "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
+            "segment_index": 0,
+            "segment_offset": 61304
+          },
+          "raw_bytes": 16353,
+          "raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
+          "runtime_executed": false,
+          "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
+        },
+        "asset_build": {
+          "gzip_bytes": 7481,
+          "gzip_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
+          "identity_fallback_stored": false,
+          "level": 9,
+          "raw_bytes": 16353,
+          "raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
+          "zlib": "1.3"
+        },
         "construction_stack": "VERIFIED_REV570_GCC_PER_FUNCTION_FRAMES_ONLY",
         "owner_advance_stack": "VERIFIED_REV572_GCC_PER_FUNCTION_FRAMES_AND_SDK_LINUX_ADAPTER",
         "dispatch_provider_stack": "VERIFIED_REV573_GCC_PER_FUNCTION_FRAMES_AND_SDK_LINUX",
@@ -106625,7 +106819,7 @@
         "historical_baseline_note": "Rev715 frozen scoped artifact preserved; Rev717 source is newer and not product accepted or released."
       },
       "product_firmware_roadmap": {
-        "status": "PF07_PENDING_EXACT_CI",
+        "status": "PF07_VERIFIED_SCOPED_PAUSED_BY_OWNER",
         "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
         "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
         "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
@@ -106653,8 +106847,8 @@
         },
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
-        "first_on_explicit_resume": "Rev722 / PF-07",
-        "firmware_revision_started": true,
+        "first_on_explicit_resume": "OWNER_SELECTION_REQUIRED_NO_AUTOMATIC_REV723",
+        "firmware_revision_started": false,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
         "write_authorized": false,
@@ -106665,8 +106859,8 @@
         "current_packet": "PF-07",
         "candidate_revision": 722,
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722.json",
-        "latest_verified_revision": 721,
-        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-REV721-VERIFIED.json",
+        "latest_verified_revision": 722,
+        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722-VERIFIED.json",
         "completed_scoped_packets": [
           "PF-00 proposal",
           "PF-01 fixture UI",
@@ -106674,7 +106868,8 @@
           "PF-03 isolated versioned read-only SDK API and secure host loopback",
           "PF-04 isolated SDK Wi-Fi first-run readiness lifecycle and Chromium fixture",
           "PF-05 isolated four provider SDK advisory and Chromium receipt-age fixture",
-          "PF-06 isolated bounded diagnostic owner and resource/reset Chromium fixture"
+          "PF-06 isolated bounded diagnostic owner and resource/reset Chromium fixture",
+          "PF-07 isolated maintenance lifecycle and exact offline recovery preparation"
         ],
         "final_product_packets_accepted": []
       },
@@ -107310,22 +107505,68 @@
         "target_remaining_slot_bytes": 353456
       },
       "owner_resume_rev722": {
-        "status": "AUTHORIZED_SECOND_OF_TWO_REVISIONS",
-        "input_revision": 721,
+        "status": "COMPLETED_EXPLICIT_OWNER_TWO_REVISION_BUNDLE",
+        "input_revision": 720,
         "verification_target": 722,
-        "stop_after_revision": 722,
-        "count_failed_or_docs_only": false
+        "completed": [
+          721,
+          722
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null
       },
       "product_maintenance_rev722": {
         "revision": 722,
-        "status": "PENDING_EXACT_CI",
-        "scope": "spec/PRODUCT-FIRMWARE-REV722.md",
+        "status": "VERIFIED_SCOPED",
+        "scope": "ACTUAL_SDK_LINUX_ORIGINAL_MAINTENANCE_OWNERS_AND_CHROMIUM_FIXTURE_OFFLINE_C3_RECOVERY",
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722.json",
         "plan_packet": "PF-07",
         "target_listener_admitted": false,
         "physical_operation_authorized": false,
         "device_write": false,
-        "local_maintenance": "17/17"
+        "local_maintenance": "17/17",
+        "receipt": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722-VERIFIED.json",
+        "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
+        "source_tree": "efc708bf7bf1087956c560ec1c397a9478f2d5ca",
+        "sdk_job_id": 164763260293,
+        "sdk_cases": "17/17",
+        "browser_cases": "26/26",
+        "target_image_bytes": 695120,
+        "target_image_delta_bytes": 0,
+        "target_remaining_slot_bytes": 353456,
+        "offline_recovery": {
+          "archive_bytes": 4042879,
+          "archive_sha256": "30b7a6775a909e25369baeb3db07f6b0b3d742638476a05335ea429258a6e4c2",
+          "artifact_uploaded": false,
+          "dependency": {
+            "component_files": 733,
+            "component_tree_sha256": "4fd7b3e98dfb72d4c91dd1e4fdc3bcce698176a1e7392ba6f0862ac4e6cf94c2",
+            "lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
+          },
+          "expected_identity_verified": true,
+          "local_publication_verified": true,
+          "network_acquisition": false,
+          "physical_operation_authorized": false,
+          "release_authorized": false,
+          "runtime_executed": false,
+          "scope": "OFFLINE_LOCAL_QUARANTINE_EVIDENCE_RECOVERY_ONLY",
+          "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
+          "staged_committed_blobs": 529
+        },
+        "archive_sha256": "30b7a6775a909e25369baeb3db07f6b0b3d742638476a05335ea429258a6e4c2",
+        "archive_bytes": 4042879,
+        "source_attempts": []
+      },
+      "owner_pause_after_rev722": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 720,
+        "verification_target": 722,
+        "completed": [
+          721,
+          722
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null
       }
     },
     "historical_integration_through_rev360": {
