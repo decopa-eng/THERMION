@@ -281,12 +281,9 @@ void disable_nvs(TestPrinterAnchor& anchor,PrinterTrustProfile const& profile){
     const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
     const auto present=[&](char const* report) noexcept {return selected_runtime_publish(root,report);};
     const auto boot=session.startup(post,present,SelectedStatusSink{nullptr,selected_runtime_publish_status});
-    if(boot==SelectedBootStatus::ready&&
-       (session.request_presentation(1,3,post)!=SelectedInputStatus::posted||
-        session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})!=SelectedOwnerDisposition::keep_running||
-        session.request_status(1,4,thm::WebMethod::get,post)!=SelectedInputStatus::posted||
-        session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})!=
-            SelectedOwnerDisposition::keep_running))fail("selected steady handoff");
+    if(boot==SelectedBootStatus::ready&&!selected_runtime_handoff(session,post,present,
+       SelectedStatusSink{nullptr,selected_runtime_publish_steady_status},
+       SelectedPreviewSink{nullptr,selected_runtime_publish_steady_preview}))fail("selected steady handoff");
     return boot;
 }
 template<std::uint32_t Priority>
@@ -744,6 +741,55 @@ template<std::uint32_t Priority>
     std::puts("THERMION_SDK_SELECTED_SESSION_PREVIEW_METADATA PASS");
 }
 
+// Missing/cancelled publication is never a successful handoff, even
+// when the priority owner turn returned keep_running. Actual SDK bits.
+[[gnu::noinline]] void selected_handoff_delivery_checks(TaskHandle_t task) noexcept {
+    using B=SelectedBootStatus;using M=thm::WebMethod;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[](char const*) noexcept {return true;};
+    struct Preview {unsigned calls{};bool succeed{};
+        [[nodiscard]] SelectedPreviewSink sink() noexcept {
+            return {this,[](void* opaque,SelectedPreviewMetadata const& meta) noexcept {
+                auto& c=*static_cast<Preview*>(opaque);++c.calls;
+                return c.succeed&&meta.status()==200&&meta.method()==M::head&&meta.content_length()>0;
+            }};
+        }
+    };
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation status;Preview preview{0,true};
+        const auto cancel=[&](std::uint32_t bits) noexcept {return post(bits|owner_stop_bit);};
+        if(session.startup(post,present,status.sink())!=B::ready||
+           selected_runtime_handoff(session,cancel,present,status.sink(),preview.sink())||
+           status.calls!=1||preview.calls||owner.dispatch_available(root)||root.owner_available()||!root.inhibited())
+            fail("selected handoff cancelled presentation");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation status;Preview preview{0,true};
+        const auto cancel=[&](char const*) noexcept {return post(owner_stop_bit);};
+        if(session.startup(post,present,status.sink())!=B::ready||
+           selected_runtime_handoff(session,post,cancel,status.sink(),preview.sink())||
+           status.calls!=1||preview.calls||owner.dispatch_available(root)||root.owner_available())
+            fail("selected handoff cancelled status");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation status;Preview preview{0,false};
+        if(session.startup(post,present,status.sink())!=B::ready||
+           selected_runtime_handoff(session,post,present,status.sink(),preview.sink())||
+           status.calls!=2||preview.calls!=1||owner.dispatch_available(root)||root.owner_available())
+            fail("selected handoff failed preview sink");
+    }
+    std::puts("THERMION_SDK_SELECTED_HANDOFF_DELIVERY PASS");
+}
+
 [[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
     using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
     static SelectedRuntimeRoot root;
@@ -1011,8 +1057,8 @@ extern "C" void app_main(){
         if(capture_status_api(selected,wrong_task,true,thm::WebMethod::get).status()!=403)
             fail("selected status foreign task");
         // Startup-to-steady presentation takes sequence 3; the status read
-        // consumes 4. Start the separate envelope fixture strictly later.
-        emit_status(selected,loop,SelectedStatus::mock_denial_observed,"observed",4);
+        // consumes 4 and preview metadata consumes 5. Start the separate envelope fixture later.
+        emit_status(selected,loop,SelectedStatus::mock_denial_observed,"observed",5);
         static SelectedRuntimeRoot never_observed;
         if(never_observed.local_stop()!=thm::LocalStopStatus::delivered_mock)
             fail("selected unavailable status STOP");
@@ -1112,6 +1158,7 @@ extern "C" void app_main(){
         selected_session_revocation_checks(task);
         selected_session_typed_read_checks(task);
         selected_session_preview_metadata_checks(task);
+        selected_handoff_delivery_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {

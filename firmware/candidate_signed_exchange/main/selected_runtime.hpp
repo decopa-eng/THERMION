@@ -575,6 +575,14 @@ public:
         Operation operation(engaged_);
         return record_admission(input_.notify_loss(post));
     }
+    // Explicit owner-local abort of a partially delivered startup handoff.
+    // Do not take pending bits or synthesize STOP/loss. A foreign or nested
+    // caller cannot retire the session, and an already retired one is inert.
+    [[nodiscard]] bool abort_handoff() noexcept {
+        if(!available())return false;
+        Operation operation(engaged_);
+        return retire_session();
+    }
     // Consume the staged identity in the same notification turn or
     // discard it on priority/terminal events. The bounded local path
     // never blocks waiting for its own missing notification.
@@ -630,6 +638,51 @@ public:
         return false;
     return std::printf("THERMION_SELECTED_STEADY_STATUS %.*s\n",static_cast<int>(body.size()),body.data())>=0&&
         std::fflush(stdout)==0&&!std::ferror(stdout);
+}
+
+// One bounded boot-to-steady handoff shared by target and real SDK Linux.
+// keep_running alone is not a delivery receipt: genuine priority STOP can
+// cancel a read/presentation. Require exactly one synchronous sink call
+// per scheduled turn; a partial handoff retires the bound adapter.
+template<class Owner,class Post,class Present>
+[[nodiscard,gnu::noinline]] bool selected_runtime_handoff(SelectedRuntimeOwnerSession<Owner>& session,
+    Post&& post,Present&& present,SelectedStatusSink status,SelectedPreviewSink preview) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;
+    const auto refuse=[&]() noexcept {(void)session.abort_handoff();return false;};
+    bool published=false;
+    const auto once=[&](char const* report) noexcept {
+        if(published||!present(report))return false;
+        published=true;return true;
+    };
+    if(session.request_presentation(1,3,post)!=S::posted||
+       session.advance(once,status)!=D::keep_running||!published)return refuse();
+    struct StatusContext {SelectedStatusSink sink;bool delivered{};} sc{status};
+    const SelectedStatusSink status_once{&sc,[](void* opaque,SelectedStatusResponse const& r) noexcept {
+        auto& c=*static_cast<StatusContext*>(opaque);
+        if(c.delivered||r.projection()!=SelectedStatus::mock_denial_observed||!c.sink(r))return false;
+        c.delivered=true;return true;
+    }};
+    if(session.request_status(1,4,WebMethod::get,post)!=S::posted||
+       session.advance(present,status_once)!=D::keep_running||!sc.delivered)return refuse();
+    struct PreviewContext {SelectedPreviewSink sink;bool delivered{};} pc{preview};
+    const SelectedPreviewSink preview_once{&pc,[](void* opaque,SelectedPreviewMetadata const& r) noexcept {
+        auto& c=*static_cast<PreviewContext*>(opaque);
+        if(c.delivered||r.projection()!=SelectedStatus::mock_denial_observed||r.status()!=200||
+           r.method()!=WebMethod::head||!c.sink(r))return false;
+        c.delivered=true;return true;
+    }};
+    if(session.request_preview(1,5,WebMethod::head,SelectedPreviewEncoding::gzip,post)!=S::posted||
+       session.advance(present,status,preview_once)!=D::keep_running||!pc.delivered)return refuse();
+    return true;
+}
+// HEAD metadata only. No body, listener or external transfer is admitted.
+[[nodiscard,gnu::noinline]] inline bool selected_runtime_publish_steady_preview(
+    void*,SelectedPreviewMetadata const& r) noexcept {
+    if(r.status()!=200||r.method()!=WebMethod::head||r.projection()!=SelectedStatus::mock_denial_observed||
+       !r.content_length()||r.content_encoding()!="gzip"||r.content_type().empty()||
+       r.cache_control()!="no-store"||r.vary()!="Accept-Encoding"||std::ferror(stdout))return false;
+    return std::printf("THERMION_SELECTED_STEADY_PREVIEW scope=metadata_only method=HEAD status=200 transport=unavailable gzip_bytes=%zu\n",
+        r.content_length())>=0&&std::fflush(stdout)==0&&!std::ferror(stdout);
 }
 
 }

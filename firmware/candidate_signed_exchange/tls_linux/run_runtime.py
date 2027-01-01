@@ -293,6 +293,10 @@ def main():
         raise RuntimeError("selected startup/steady publication differs or terminal path published")
     if not previews[0].rsplit("=",1)[1].isdigit() or int(previews[0].rsplit("=",1)[1])<=0:
         raise RuntimeError("selected preview size invalid")
+    expected_meta="THERMION_SELECTED_STEADY_PREVIEW scope=metadata_only method=HEAD status=200 transport=unavailable gzip_bytes="+previews[0].rsplit("=",1)[1]
+    metadata=[line for line in lines if line.startswith("THERMION_SELECTED_STEADY_PREVIEW ")]
+    if metadata!=[expected_meta] or "THERMION_SDK_SELECTED_HANDOFF_DELIVERY PASS" not in lines:
+        raise RuntimeError("selected shared handoff metadata/delivery evidence missing or contradictory")
     unavailable=[line for line in lines if line.startswith("THERMION_SELECTED_RUNTIME INHIBITED_WITNESS_UNAVAILABLE ")]
     if (len(unavailable)!=2 or
             sum("thermal=stale " in line for line in unavailable)!=1 or

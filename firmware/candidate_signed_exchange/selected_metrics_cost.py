@@ -74,7 +74,7 @@ def capture(root, enabled):
     require(all(k in sections for k in SECTIONS),"missing static section sizes")
     commands=json.loads((build/"compile_commands.json").read_text())
     normalized, (command,args)=compile_identity(commands,enabled)
-    frames=stack_for_command(command,args,build,("void app_main()", "selected_runtime_startup(", "selected_runtime_publish_status(", "selected_runtime_publish_steady_status(", "SelectedRuntimeOwnerSession<Owner>::request_status(", "SelectedRuntimeOwnerSession<Owner>::advance(", "report_boot_reset()")+
+    frames=stack_for_command(command,args,build,("void app_main()", "selected_runtime_startup(", "selected_runtime_publish_status(", "selected_runtime_publish_steady_status(", "selected_runtime_handoff(", "selected_runtime_publish_steady_preview(", "SelectedRuntimeOwnerSession<Owner>::request_status(", "SelectedRuntimeOwnerSession<Owner>::advance(", "report_boot_reset()")+
                              (("report_boot_heap()", "report_boot_stack()", "report_heap_sample(") if enabled else ()))
     require(not frames["dynamic_unbounded"],"unbounded entry compiler frames")
     row={"enabled":enabled,"source_commit":os.environ["THERMION_SOURCE_COMMIT"],

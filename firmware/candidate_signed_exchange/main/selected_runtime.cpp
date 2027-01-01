@@ -109,16 +109,15 @@ extern "C" void app_main(){
     report_boot_heap();
     report_boot_stack();
 #endif
-    // A single owner-local handoff wake, not a periodic producer or a
-    // new admission. The first normal turn uses the same input sequence.
+    // Shared bounded handoff: presentation, status GET, static HEAD metadata.
+    // A priority-cancelled or failed publication is not successful delivery.
     const SelectedStatusSink steady_sink{nullptr,selected_runtime_publish_steady_status};
-    if(session.request_presentation(1,3,post)!=SelectedInputStatus::posted||
-       session.advance(present,steady_sink)!=SelectedOwnerDisposition::keep_running||
-       session.request_status(1,4,thm::WebMethod::get,post)!=SelectedInputStatus::posted){
-        root.close();std::puts("THERMION_SELECTED_RUNTIME REFUSED handoff");return;
+    const SelectedPreviewSink preview_sink{nullptr,selected_runtime_publish_steady_preview};
+    if(!selected_runtime_handoff(session,post,present,steady_sink,preview_sink)){
+        std::puts("THERMION_SELECTED_RUNTIME REFUSED handoff");return;
     }
     for(;;){
-        switch(session.advance(present,SelectedStatusSink{nullptr,selected_runtime_publish_steady_status})){
+        switch(session.advance(present,steady_sink,preview_sink)){
         case SelectedOwnerDisposition::keep_running:break;
         case SelectedOwnerDisposition::input_lost:
             std::puts("THERMION_SELECTED_RUNTIME INPUT_LOST");return;
