@@ -31,9 +31,13 @@
     "firmware/candidate_signed_exchange/tls_linux/browser_fixture/README.md",
     "firmware/web_ui/README.md",
     "firmware/web_ui/tests/web_provider_tests.cpp",
-    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp"
+    "firmware/candidate_signed_exchange/tls_linux/main/linux_web_preview_checks.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/sdk_async_preview_checks.cpp",
+    "firmware/combined_mock/combined_link.py",
+    "firmware/full_mock/full_link.py",
+    "firmware/combined_mock/fixtures/rev709-diagnostic-index.html"
   ],
-  "change": "Replace static diagnostic asset with responsive Turkish product-facing read-only overview, identity, diagnostics and settings; use bounded, strictly validated existing read-only status projection, clear stale values, no fictitious values, no operational functions. Browser CI serves the exact embedded HTML, not a duplicate fixture; all previous scenarios plus desktop and mobile navigation. Correct historical fixed-size host provider and Linux preview fixture capture/turn assumptions; exact bytes, EOF and transport checks preserved.",
+  "change": "Replace static diagnostic asset with responsive Turkish product-facing read-only overview, identity, diagnostics and settings; use bounded, strictly validated existing read-only status projection, clear stale values, no fictitious values, no operational functions. Browser CI serves the exact embedded HTML, not a duplicate fixture; all previous scenarios plus desktop and mobile navigation. Correct historical fixed-size host provider and Linux preview fixture capture/turn assumptions; exact bytes, EOF and transport checks preserved. Historical mock size regression comparisons explicitly qualify hash-pinned Rev709 input, while all actual selected/native/SDK/isolated web asset retention checks qualify product asset. No historical budget changes.",
   "next_executable_action": "Rev710 / RM-01 / WF-12/WF-15: verify exact embedded product-facing read-only UI, browser, scoped applicable native/SDK and selected C3 link/fit. Owner authorized one revision; stop after exact verification. No listener, external transport, device control, physical/field or release.",
   "expected_isolated_units": 87,
   "expected_browser_cases": 25,
@@ -57,6 +61,29 @@
       "failed_job_id": 164606426589,
       "cancelled_job_id": 164606426332,
       "reason": "Legacy host WebPreviewProvider full-body test terminates at nine chunks; exact selected asset exceeds prior test-only capacity. Update fixture ceilings to match existing bounded chunk/asset contracts; no production transport change."
+    },
+    {
+      "commit": "a47b0f83881637315e84393479693671115d2c00",
+      "tree": "2973f8f00e91eb596b875e340d3c871f1a553189",
+      "failed_workflows": [
+        {
+          "id": 53156510769,
+          "job": 164607212447
+        },
+        {
+          "id": 53156510833,
+          "job": 164607212462
+        },
+        {
+          "id": 53156510779,
+          "job": 164607211917
+        },
+        {
+          "id": 53156510734,
+          "job": 164607211616
+        }
+      ],
+      "reason": "Historical mock section growth for intentional replacement of legacy asset; async preview capture fixture limited to 4096 bytes. Freeze exact previous diagnostic asset for historical mock benchmark only (hash pinned), leave every historical size ceiling intact; selected actual product asset keeps full exact native, actual SDK, browser and selected target link/fit checks. Align test-only capture to existing packer bound; production unchanged."
     }
   ]
 }

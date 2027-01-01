@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>THERMION | Tanı önizlemesi</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#10151b;color:#edf2f7}
+*{box-sizing:border-box}body{margin:0}main,header,footer{max-width:70rem;margin:auto;padding:1.25rem}
+header{border-bottom:1px solid #34434e}.brand{letter-spacing:.16em;font-weight:750;color:#69dfed}
+h1{font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.2;margin:.6rem 0}h2{font-size:1.1rem;margin:0 0 .5rem}
+p{margin:.4rem 0}.muted{color:#b9c7d2}.notice{border-left:4px solid #ffb96c;padding:.8rem 1rem;background:#242019}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin-top:1rem}
+article{background:#19222b;border:1px solid #34434e;border-radius:.8rem;padding:1rem;min-width:0}
+.value{font-size:1.4rem;font-weight:650;color:#b9c7d2}.tag{color:#ffca91;font-size:.9rem}
+footer{color:#b9c7d2;font-size:.9rem}a{color:#69dfed}a:focus-visible{outline:2px solid #ffca91;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><span class="brand">THERMION</span><p class="muted">Bağımsız tanı arayüzü · Önizleme</p></header>
+<main>
+<h1>Cihaz durumu</h1>
+<section class="notice" aria-label="Önemli bilgi"><strong>Canlı cihaz verisi yok.</strong><p>Bu statik önizleme, bağlantı veya güvenli çalışma kanıtı değildir. Kontrol komutları sunulmaz.</p></section>
+<section class="grid" aria-label="Tanı alanları">
+<article><h2>Sıcaklık</h2><p class="value">Ölçüm yok</p><p class="muted">Sensör verisi doğrulanmadı.</p></article>
+<article><h2>Isıtıcı ve fan</h2><p class="value">Bilinmiyor</p><p class="tag">Fiziksel durum doğrulanmadı.</p></article>
+<article><h2>Ağ bağlantısı</h2><p class="value">Bilinmiyor</p><p class="muted">Bağlantı ve IP bilgisi yok.</p></article>
+<article><h2>RAM ve CPU</h2><p class="value">Ölçüm yok</p><p class="muted">Çalışma zamanı kanıtı yok.</p></article>
+<article><h2>Güvenlik</h2><p class="value">Doğrulanmadı</p><p class="tag">Bu ekran koruma veya izin durumu bildirmez.</p></article>
+<article><h2>Kimlik ve sürüm</h2><p class="value">Bilinmiyor</p><p class="muted">Cihaz ve yapılandırma kimliği yok.</p></article>
+</section>
+</main>
+<footer>Yerel durdurma ve bağımsız koruma, tarayıcıdan ayrı kalır. Bu sayfa herhangi bir cihaz işlemi başlatmaz.</footer>
+</body>
+</html>

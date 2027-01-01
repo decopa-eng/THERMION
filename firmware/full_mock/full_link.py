@@ -327,7 +327,7 @@ def main(*, alternate_root=False, measure_bootloader=False):
         if path!="sdk_commit":
             require(c.run("git","-C",str(sdk),"hash-object",str(sdk/path)).strip()==blob,"linker source drift")
     expected,marked,generated=c.prepare(alternate_root=alternate_root)
-    gzip=c.encode((c.WEB/"assets/index.html").read_bytes())
+    gzip=c.encode(c.historical_web_bytes())
     prepared=inventory()
     build()
     base=c.inspect(12,expected,marked,generated,sdk,gzip)

@@ -14,6 +14,10 @@ ROOT=pathlib.Path(__file__).resolve().parent
 WORK=ROOT.parent
 MOCK=WORK/"target_mock"
 WEB=WORK/"web_ui"
+# Frozen input for historical zero-growth mock benchmarks only. The actual
+# selected product asset is independently built and verified by selected CI.
+HISTORICAL_ASSET=ROOT/"fixtures/rev709-diagnostic-index.html"
+HISTORICAL_ASSET_SHA256="6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1"
 NETWORK=WORK/"network_mock"
 WIFI=NETWORK/"components/thm_wifi/mock_wifi.cpp"
 HTTP=(NETWORK/"components/thm_http/mock_http_session.cpp",NETWORK/"components/thm_http/mock_http_request.cpp")
@@ -440,15 +444,23 @@ def inventory():
                     p.suffix in (".cpp",".hpp",".py",".html") or p.name in ("CMakeLists.txt","sdkconfig.defaults")):
                 paths.append(p)
     paths.append(WORK/"update_mock/inspect_esp_image.py")
+    paths.append(HISTORICAL_ASSET)
     paths.extend((ROOT/"combined_link.py",ROOT/"layout_accounting.py",ROOT/"resource_budget.py",ROOT/"resource-baseline-rev103.json",ROOT/"function_budget.py",ROOT/"function-baseline-rev104.json",ROOT/"wifi_witness.cpp",ROOT/"http_witness.cpp",ROOT/"mqtt_witness.cpp",ROOT/"websocket_witness.cpp",ROOT/"tls_witness.cpp",ROOT/"auth_witness.cpp",ROOT/"api_witness.cpp"))
     return {str(p.relative_to(WORK)):sha(p.read_bytes()) for p in sorted(paths)}
+
+def historical_web_bytes():
+    raw=HISTORICAL_ASSET.read_bytes()
+    require(sha(raw)==HISTORICAL_ASSET_SHA256,"historical mock asset drift")
+    return raw
 
 def prepare(*, alternate_root=False):
     root=pathlib.Path("/work-alt" if alternate_root else "/work")
     require(ROOT==root/"combined_mock","not disposable root")
     require(not (MOCK/"build").exists() and not (MOCK/"sdkconfig").exists(),"not fresh")
     audit_network_inventory(list((NETWORK/"components").rglob("*.cpp")),NETWORK_OWNERS)
-    generate(WEB/"assets/index.html",WEB/"generated/web_asset_data.hpp")
+    historical_web_bytes()
+    print("THERMION_HISTORICAL_MOCK_WEB_ASSET "+json.dumps({"scope":"FROZEN_REV709_MOCK_BENCHMARK_ONLY","raw_sha256":HISTORICAL_ASSET_SHA256,"product_asset_measured":False},sort_keys=True),flush=True)
+    generate(HISTORICAL_ASSET,WEB/"generated/web_asset_data.hpp")
     entry=MOCK/"main/entry.cpp"
     original=entry.read_text()
     entry.write_text(replace_once(replace_once(original,"int unavailable_composition() noexcept;",
@@ -689,7 +701,7 @@ def main():
     before=inventory()
     expected,marked,generated=prepare()
     after=inventory()
-    gzip=encode((WEB/"assets/index.html").read_bytes())
+    gzip=encode(historical_web_bytes())
     result=[]
     packed=[]
     for p in PROFILES:

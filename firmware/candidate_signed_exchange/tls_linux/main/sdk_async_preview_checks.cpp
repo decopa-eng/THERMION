@@ -89,7 +89,7 @@ unsigned sdk_async_preview_checks(bool owner_stop){
             turn();char bytes[512]{};
             const auto got=recv(fd,bytes,sizeof(bytes),MSG_DONTWAIT);
             if(got==0)break;
-            if(got>0){result.append(bytes,static_cast<std::size_t>(got));if(result.size()>4096)std::abort();}
+            if(got>0){result.append(bytes,static_cast<std::size_t>(got));if(result.size()>8192U+512U)std::abort();}
             else if(errno!=EAGAIN&&errno!=EWOULDBLOCK)std::abort();
             if(now()>=limit||retired)std::abort();
         }
