@@ -268,6 +268,8 @@ def main():
         raise RuntimeError("selected terminal SDK owner revocation evidence missing")
     if "THERMION_SDK_SELECTED_SESSION_TYPED_READ PASS" not in proc.stdout.splitlines():
         raise RuntimeError("selected typed GET/HEAD session evidence missing")
+    if "THERMION_SDK_SELECTED_SESSION_PREVIEW_METADATA PASS" not in proc.stdout.splitlines():
+        raise RuntimeError("selected one-shot preview metadata evidence missing")
     if "THERMION_SDK_SELECTED_STARTUP_STATUS_FAILURES PASS" not in proc.stdout.splitlines():
         raise RuntimeError("selected real startup failure evidence missing")
     if "THERMION_SDK_SELECTED_MIXED_INPUT PASS" not in proc.stdout.splitlines():

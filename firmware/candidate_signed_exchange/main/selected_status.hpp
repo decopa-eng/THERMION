@@ -105,6 +105,41 @@ static_assert(sizeof(SelectedStatusResponse)<=8,"do not store/copy a second pres
 // a physical/network acknowledgement. The callback gets borrowed bytes
 // only in its original synchronous owner turn. It is trusted and non-reentrant.
 enum class SelectedStatusDelivery : std::uint8_t { refused, delivered, sink_failed };
+// Bounded local metadata intent. No user-owned encoding string or asset
+// bytes survive admission. A 200 plan describes only the static fixture.
+enum class SelectedPreviewEncoding : std::uint8_t { invalid, absent, gzip, identity };
+[[nodiscard]] constexpr bool selected_preview_encoding_valid(SelectedPreviewEncoding e) noexcept {
+    return e==SelectedPreviewEncoding::absent||e==SelectedPreviewEncoding::gzip||e==SelectedPreviewEncoding::identity;
+}
+class SelectedPreviewMetadata final {
+    friend class SelectedRuntimeRoot;
+    WebPreviewPlan plan_;
+    WebMethod method_;
+    SelectedStatus state_;
+    SelectedPreviewMetadata(WebPreviewPlan plan,WebMethod method,SelectedStatus state) noexcept:
+        plan_(plan),method_(method),state_(state){}
+public:
+    SelectedPreviewMetadata(SelectedPreviewMetadata const&)=delete;
+    SelectedPreviewMetadata& operator=(SelectedPreviewMetadata const&)=delete;
+    [[nodiscard]] unsigned status() const noexcept{return plan_.status();}
+    [[nodiscard]] WebMethod method() const noexcept{return method_;}
+    [[nodiscard]] SelectedStatus projection() const noexcept{return state_;}
+    [[nodiscard]] std::size_t content_length() const noexcept{return plan_.content_length();}
+    [[nodiscard]] std::string_view content_type() const noexcept{return plan_.content_type();}
+    [[nodiscard]] std::string_view content_encoding() const noexcept{return plan_.content_encoding();}
+    [[nodiscard]] std::string_view cache_control() const noexcept{return plan_.cache_control();}
+    [[nodiscard]] std::string_view vary() const noexcept{return plan_.vary();}
+    // Deliberately no chunk/body/plan access or transfer capability.
+};
+struct SelectedPreviewSink {
+    void* context{};
+    bool (*present)(void*,SelectedPreviewMetadata const&) noexcept{};
+    [[nodiscard]] bool operator()(SelectedPreviewMetadata const& metadata) const noexcept {
+        return present&&present(context,metadata);
+    }
+};
+enum class SelectedReadRoute : std::uint8_t { invalid, status, preview };
+
 struct SelectedStatusSink {
     void* context{};
     bool (*present)(void*,SelectedStatusResponse const&) noexcept{};

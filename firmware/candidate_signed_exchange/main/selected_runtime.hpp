@@ -89,6 +89,28 @@ public:
             return selected_status_request_method(wire);
         },sink);
     }
+    // Metadata only, from the exact same one-shot owner grant. An unavailable
+    // live witness produces a truthful denial, never a reusable preview plan.
+    template<class Owner> requires requires(SelectedRuntimeRoot& self,Owner& owner) {
+        self.local_status_api(owner,true,WebMethod::get,1,SelectedStatusSink{});
+    }
+    [[nodiscard]] SelectedStatusDelivery local_preview_metadata(Owner& owner,WebMethod method,
+        SelectedPreviewEncoding encoding,std::uint64_t id,SelectedPreviewSink sink) noexcept {
+        using D=SelectedStatusDelivery;
+        if((method!=WebMethod::get&&method!=WebMethod::head)||!selected_preview_encoding_valid(encoding))
+            return D::refused;
+        auto result=D::refused;
+        (void)owner.consume_local_read(*this,id,[&]() noexcept {
+            const auto state=selected_status(*this);
+            if(!selected_status_report(state))return;
+            const auto plan=local_web_preview(true,method,encoding!=SelectedPreviewEncoding::absent,
+                encoding==SelectedPreviewEncoding::gzip?"gzip":encoding==SelectedPreviewEncoding::identity?"identity": "");
+            const SelectedPreviewMetadata metadata(plan,method,state);
+            result=sink(metadata)&&selected_status(*this)==state?D::delivered:D::sink_failed;
+        });
+        if(result==D::sink_failed)close();
+        return result;
+    }
     // Reuse the qualified unavailable-provider implementations. This is
     // a negative admission check, not board detection or electrical proof.
     // No raw input is forwarded, even if an inconsistent provider appears.
@@ -434,6 +456,8 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
     SelectedLocalInputStream input_{1};
     std::uint64_t pending_{};
     WebMethod pending_method_{WebMethod::invalid};
+    SelectedReadRoute pending_route_{SelectedReadRoute::invalid};
+    SelectedPreviewEncoding pending_encoding_{SelectedPreviewEncoding::invalid};
     bool started_{},ready_{},loss_pending_{},presentation_pending_{},stop_pending_{};
     // Keep the entire owner-local operation serialized, including
     // synchronous post and presentation callbacks outside the lower owner
@@ -458,7 +482,8 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
     // this facade. Leave the notification slot untouched; only a real
     // terminal event may report input loss/clock/invalid protocol.
     [[nodiscard]] bool retire_session() noexcept {
-        pending_=0;pending_method_=WebMethod::invalid;presentation_pending_=stop_pending_=loss_pending_=false;
+        pending_=0;pending_method_=WebMethod::invalid;pending_route_=SelectedReadRoute::invalid;
+        pending_encoding_=SelectedPreviewEncoding::invalid;presentation_pending_=stop_pending_=loss_pending_=false;
         ready_=false;
         const bool revoked=owner_.revoke_selected_session(root_);
         if(root_.owner_available()||!root_.inhibited())root_.close();
@@ -502,7 +527,22 @@ public:
         const auto result=input_.status(session,sequence,post,[&](std::uint64_t id) noexcept {
             return owner_.request_local_read(root_,id);
         });
-        if(result==S::posted){pending_=sequence;pending_method_=method;}
+        if(result==S::posted){pending_=sequence;pending_method_=method;pending_route_=SelectedReadRoute::status;}
+        return record_admission(result);
+    }
+    // Same single slot and sequence as status and presentation. No request
+    // string, body, response plan, sink or second notification lane retained.
+    template<class Post>
+    [[nodiscard]] SelectedInputStatus request_preview(std::uint64_t session,std::uint64_t sequence,
+        WebMethod method,SelectedPreviewEncoding encoding,Post&& post) noexcept {
+        using S=SelectedInputStatus;
+        if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_||
+           (method!=WebMethod::get&&method!=WebMethod::head)||!selected_preview_encoding_valid(encoding))return S::invalid;
+        Operation operation(engaged_);
+        const auto result=input_.status(session,sequence,post,[&](std::uint64_t id) noexcept {
+            return owner_.request_local_read(root_,id);
+        });
+        if(result==S::posted){pending_=sequence;pending_method_=method;pending_route_=SelectedReadRoute::preview;pending_encoding_=encoding;}
         return record_admission(result);
     }
     // Presentation uses the very same contiguous sequence and one pending
@@ -539,14 +579,17 @@ public:
     // discard it on priority/terminal events. The bounded local path
     // never blocks waiting for its own missing notification.
     template<class Present>
-    [[nodiscard,gnu::noinline]] SelectedOwnerDisposition advance(Present&& present,SelectedStatusSink sink) noexcept {
+    [[nodiscard,gnu::noinline]] SelectedOwnerDisposition advance(Present&& present,SelectedStatusSink sink,SelectedPreviewSink preview={}) noexcept {
         using D=SelectedOwnerDisposition;
         if(!available())return D::refused;
         Operation operation(engaged_);
         const auto id=pending_;
         const auto method=pending_method_;
+        const auto route=pending_route_;
+        const auto encoding=pending_encoding_;
         const bool loss=loss_pending_,presentation=presentation_pending_,stop=stop_pending_;
-        pending_=0;pending_method_=WebMethod::invalid;presentation_pending_=stop_pending_=loss_pending_=false;
+        pending_=0;pending_method_=WebMethod::invalid;pending_route_=SelectedReadRoute::invalid;
+        pending_encoding_=SelectedPreviewEncoding::invalid;presentation_pending_=stop_pending_=loss_pending_=false;
         const auto event=(id||loss||presentation||stop)?owner_.try_advance():owner_.advance();
         // A lost priority notification, a missing presentation, or an
         // unbound display bit cannot authorize a publication. Genuine
@@ -555,9 +598,14 @@ public:
            (!event.stop&&(presentation!=bool(event.display)))))return refuse();
         if(id&&!event.stop&&!event.display&&event.network.state==NetworkLoopState::waiting&&
            !event.network.wake&&selected_runtime_event_ok(event)&&root_.owner_available()&&root_.inhibited()){
-            if((method==WebMethod::get||method==WebMethod::head)&&
-               root_.local_status_api(owner_,true,method,id,sink)==SelectedStatusDelivery::delivered)
-                return D::keep_running;
+            if(method==WebMethod::get||method==WebMethod::head){
+                if(route==SelectedReadRoute::status&&encoding==SelectedPreviewEncoding::invalid&&
+                   root_.local_status_api(owner_,true,method,id,sink)==SelectedStatusDelivery::delivered)
+                    return D::keep_running;
+                if(route==SelectedReadRoute::preview&&selected_preview_encoding_valid(encoding)&&
+                   root_.local_preview_metadata(owner_,method,encoding,id,preview)==SelectedStatusDelivery::delivered)
+                    return D::keep_running;
+            }
             return refuse();
         }
         // No staged identity means no publication, even if a naked or

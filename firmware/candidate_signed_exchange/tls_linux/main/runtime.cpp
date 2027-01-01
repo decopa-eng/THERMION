@@ -659,6 +659,91 @@ template<std::uint32_t Priority>
     std::puts("THERMION_SDK_SELECTED_SESSION_TYPED_READ PASS");
 }
 
+// Actual SDK notification/grant, not a transfer or response-byte path.
+[[gnu::noinline]] void selected_session_preview_metadata_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    using M=thm::WebMethod;using E=SelectedPreviewEncoding;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[](char const*) noexcept {return true;};
+    struct Metadata {
+        M method;unsigned code;SelectedStatus state;unsigned calls{};std::size_t length{};
+        [[nodiscard]] SelectedPreviewSink sink() noexcept {
+            return {this,[](void* opaque,SelectedPreviewMetadata const& r) noexcept {
+                auto& c=*static_cast<Metadata*>(opaque);++c.calls;c.length=r.content_length();
+                return r.status()==c.code&&r.method()==c.method&&r.projection()==c.state&&
+                    r.cache_control()=="no-store"&&
+                    (c.code==200?(c.length>0&&r.content_encoding()=="gzip"&&!r.content_type().empty()&&r.vary()=="Accept-Encoding"):
+                     (c.length==0&&r.content_encoding().empty()&&r.content_type().empty()&&
+                      r.vary()==(c.code==406?"Accept-Encoding":"")));
+            }};
+        }
+    };
+    {
+        static SelectedRuntimeRoot root,foreign;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000),wrong_task(root,nullptr,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner),wrong_root(foreign,owner),wrong_binding(root,wrong_task);
+        SelectedStatusObservation status;
+        Metadata head{M::head,200,SelectedStatus::mock_denial_observed},get{M::get,200,SelectedStatus::mock_denial_observed},
+            unacceptable{M::get,406,SelectedStatus::mock_denial_observed},stale{M::head,403,SelectedStatus::stale};
+        if(session.startup(post,present,status.sink())!=B::ready||
+           wrong_root.request_preview(1,3,M::head,E::gzip,post)!=S::invalid||
+           wrong_binding.request_preview(1,3,M::head,E::gzip,post)!=S::invalid||
+           session.request_preview(2,3,M::head,E::gzip,post)!=S::invalid||
+           session.request_preview(1,9,M::unsupported,E::gzip,post)!=S::invalid||
+           session.request_preview(1,3,M::head,static_cast<E>(255),post)!=S::invalid||
+           session.request_preview(1,3,M::head,E::absent,post)!=S::posted||
+           session.request_status(1,4,M::get,post)!=S::invalid||
+           session.request_preview(1,4,M::get,E::identity,post)!=S::invalid||
+           session.advance(present,status.sink(),head.sink())!=D::keep_running||head.calls!=1||status.calls!=1||
+           session.request_status(1,3,M::head,post)!=S::replay||
+           session.request_preview(1,4,M::get,E::gzip,post)!=S::posted||
+           session.advance(present,status.sink(),get.sink())!=D::keep_running||get.calls!=1||get.length!=head.length||
+           session.request_preview(1,5,M::get,E::identity,post)!=S::posted||
+           session.advance(present,status.sink(),unacceptable.sink())!=D::keep_running||unacceptable.calls!=1||
+           session.request_preview(1,6,M::head,E::gzip,post)!=S::posted||!post(owner_stop_bit)||
+           session.advance(present,status.sink(),head.sink())!=D::keep_running||head.calls!=1||
+           session.advance(present,status.sink(),head.sink())!=D::keep_running||
+           session.request_preview(1,7,M::head,E::gzip,post)!=S::posted||
+           session.advance(present,status.sink(),stale.sink())!=D::keep_running||stale.calls!=1||
+           session.request_status(1,8,M::get,post)!=S::posted||
+           session.advance(present,status.sink(),head.sink())!=D::keep_running||status.calls!=2||
+           status.projection()!=SelectedStatus::stale||
+           session.request_preview(1,9,M::head,E::gzip,post)!=S::posted||
+           session.request_loss(post)!=S::loss_posted||
+           session.advance(present,status.sink(),stale.sink())!=D::input_lost||stale.calls!=1||
+           owner.dispatch_available(root)||session.request_preview(1,10,M::head,E::gzip,post)!=S::invalid)
+            fail("selected preview metadata admission, parity, priority and stale denial");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation status;
+        bool consumed=false;
+        if(session.startup(post,present,status.sink())!=B::ready||
+           !owner.request_local_read(root,3)||owner.try_advance().network.state!=NetworkLoopState::waiting||
+           session.request_preview(2,3,M::head,E::gzip,post)!=S::invalid||
+           session.request_preview(1,3,M::invalid,E::gzip,post)!=S::invalid||
+           session.request_preview(1,2,M::get,E::gzip,post)!=S::replay||
+           !owner.consume_local_read(root,3,[&]() noexcept {consumed=true;})||!consumed||
+           session.request_loss(post)!=S::loss_posted||
+           session.advance(present,status.sink())!=D::input_lost)
+            fail("selected rejected preview does not discard lower grant");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation status;
+        if(session.startup(post,present,status.sink())!=B::ready||
+           session.request_preview(1,3,M::head,E::gzip,post)!=S::posted||
+           session.advance(present,status.sink())!=D::refused||
+           root.owner_available()||owner.dispatch_available(root)||!root.inhibited())
+            fail("selected preview missing sink retires bound owner");
+    }
+    std::puts("THERMION_SDK_SELECTED_SESSION_PREVIEW_METADATA PASS");
+}
+
 [[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
     using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
     static SelectedRuntimeRoot root;
@@ -1026,6 +1111,7 @@ extern "C" void app_main(){
         selected_session_reentry_checks(task);
         selected_session_revocation_checks(task);
         selected_session_typed_read_checks(task);
+        selected_session_preview_metadata_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {

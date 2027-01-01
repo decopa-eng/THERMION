@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "requirements": [
+    "THM-NR-20-02",
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized repository source-exposed original development; existing THERMION contracts; no reference firmware copied or adapted."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 702,
+  "status": "PENDING_EXACT_CI",
+  "input_commit": "56c03612d5dd1567797223e983311dad9586e572",
+  "input_content_tree": "542310dff36f9056030645a943dc602bdfef51fd",
+  "branch": "integration/rev702-selected-session-preview-metadata",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-SESSION-TYPED-READ-REV701-VERIFIED.json",
+  "previous_verified_commit": "448ea9ba269e959b413d4bef9563dd651cd03fbb",
+  "owner_instruction": "Owner explicitly resumes three real verified revisions Rev702–704. Physical/field/USB Flasher excluded; stop after exact Rev704.",
+  "changes": [
+    "firmware/candidate_signed_exchange/main/selected_runtime.hpp",
+    "firmware/candidate_signed_exchange/main/selected_status.hpp",
+    "firmware/candidate_signed_exchange/tls_linux/main/runtime.cpp",
+    "firmware/candidate_signed_exchange/tls_linux/run_runtime.py"
+  ],
+  "change": "Integrate bounded typed static preview metadata GET/HEAD and encoding choice into the persistent selected session's same one-shot local read grant and contiguous sequence. Synchronous root-only metadata sink exposes no body/chunk/plan or transfer capability. Truthful stale denial and identity-only 406; status and preview mutually exclusive, foreign/replay/invalid requests preserve lower grant, STOP/loss cancels, absent sink retires bound owner. No listener, external producer or transport admission.",
+  "next_executable_action": "Rev702 / WF-12/WF-15 / INT-344-B: exact verify selected owner-local preview metadata admission, single grant, refusals and priority; continue through Rev704 only after exact verification.",
+  "expected_isolated_units": 87,
+  "expected_native_checks": 5424,
+  "local_focused": {
+    "status": "Python syntax, selected metrics cost 11/11, signed/image policy identity, diff self-review passed. Real SDK/C3 pending."
+  },
+  "prior_main_ci": {
+    "head": "56c03612d5dd1567797223e983311dad9586e572",
+    "status": "Rev701 exact source verified and main confirmed; automatic repeat runs kept distinct.",
+    "runs": [
+      {
+        "id": 53097656236,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097656315,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097656195,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097656148,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097656228,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097656239,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097629528,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097629529,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097629455,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 53097629463,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
