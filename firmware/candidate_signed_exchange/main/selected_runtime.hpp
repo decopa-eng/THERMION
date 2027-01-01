@@ -470,6 +470,19 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
         Operation(Operation const&)=delete;
         Operation& operator=(Operation const&)=delete;
     };
+    // The facade guard alone cannot stop a captured raw SDK adapter in
+    // a post/presentation callback. Borrow these wrappers only within the
+    // calling operation; real SDK notification producers remain usable.
+    template<class Post> [[nodiscard]] auto guard_post(Post& post) noexcept {
+        return [&](std::uint32_t bits) noexcept {
+            return owner_.selected_external_callback(root_,[&]() noexcept {return post(bits);});
+        };
+    }
+    template<class Present> [[nodiscard]] auto guard_present(Present& present) noexcept {
+        return [&](char const* report) noexcept {
+            return owner_.selected_external_callback(root_,[&]() noexcept {return present(report);});
+        };
+    }
     [[nodiscard]] bool available() const noexcept {
         return owner_.dispatch_available(root_)&&!engaged_&&ready_&&root_.owner_available()&&root_.inhibited();
     }
@@ -507,7 +520,7 @@ public:
         if(!owner_.dispatch_available(root_)||engaged_||started_)return SelectedBootStatus::stop_not_observed;
         Operation operation(engaged_);
         started_=true;
-        const auto result=selected_runtime_startup(root_,owner_,input_,post,present,sink);
+        const auto result=selected_runtime_startup(root_,owner_,input_,guard_post(post),guard_present(present),sink);
         ready_=result==SelectedBootStatus::ready;
         if(!ready_)(void)retire_session();
         return result;
@@ -524,7 +537,7 @@ public:
         if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_||
            (method!=WebMethod::get&&method!=WebMethod::head))return S::invalid;
         Operation operation(engaged_);
-        const auto result=input_.status(session,sequence,post,[&](std::uint64_t id) noexcept {
+        const auto result=input_.status(session,sequence,guard_post(post),[&](std::uint64_t id) noexcept {
             return owner_.request_local_read(root_,id);
         });
         if(result==S::posted){pending_=sequence;pending_method_=method;pending_route_=SelectedReadRoute::status;}
@@ -539,7 +552,7 @@ public:
         if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_||
            (method!=WebMethod::get&&method!=WebMethod::head)||!selected_preview_encoding_valid(encoding))return S::invalid;
         Operation operation(engaged_);
-        const auto result=input_.status(session,sequence,post,[&](std::uint64_t id) noexcept {
+        const auto result=input_.status(session,sequence,guard_post(post),[&](std::uint64_t id) noexcept {
             return owner_.request_local_read(root_,id);
         });
         if(result==S::posted){pending_=sequence;pending_method_=method;pending_route_=SelectedReadRoute::preview;pending_encoding_=encoding;}
@@ -553,8 +566,13 @@ public:
         using S=SelectedInputStatus;
         if(!available()||pending_||presentation_pending_||stop_pending_||loss_pending_)return S::invalid;
         Operation operation(engaged_);
-        owner_.discard_local_read(root_);
-        const auto result=input_.presentation(session,sequence,post);
+        // A foreign/replayed presentation never reaches its submit callback
+        // and cannot discard an unrelated lower read. An admitted display
+        // still supersedes the grant before posting the real notification.
+        const auto result=input_.presentation(session,sequence,[&](std::uint32_t bits) noexcept {
+            if(bits==owner_display_bit)owner_.discard_local_read(root_);
+            return guard_post(post)(bits);
+        });
         if(result==S::posted)presentation_pending_=true;
         return record_admission(result);
     }
@@ -566,14 +584,14 @@ public:
         using S=SelectedInputStatus;
         if(!available()||stop_pending_||loss_pending_)return S::invalid;
         Operation operation(engaged_);
-        if(input_.stop(post)){stop_pending_=true;return S::posted;}
-        return record_admission(input_.notify_loss(post));
+        if(input_.stop(guard_post(post))){stop_pending_=true;return S::posted;}
+        return record_admission(input_.notify_loss(guard_post(post)));
     }
     template<class Post>
     [[nodiscard]] SelectedInputStatus request_loss(Post&& post) noexcept {
         if(!available())return SelectedInputStatus::invalid;
         Operation operation(engaged_);
-        return record_admission(input_.notify_loss(post));
+        return record_admission(input_.notify_loss(guard_post(post)));
     }
     // Explicit owner-local abort of a partially delivered startup handoff.
     // Do not take pending bits or synthesize STOP/loss. A foreign or nested
@@ -620,7 +638,7 @@ public:
         // unrelated notification produced a grant. STOP/loss/invalid bits
         // reuse the actual owner priority semantics, never the sink.
         owner_.discard_local_read(root_);
-        const auto disposition=selected_runtime_handle_event(root_,event,present);
+        const auto disposition=selected_runtime_handle_event(root_,event,guard_present(present));
         if(loss&&disposition!=D::input_lost)return refuse();
         if(disposition!=D::keep_running&&!retire_session())return D::refused;
         return disposition;

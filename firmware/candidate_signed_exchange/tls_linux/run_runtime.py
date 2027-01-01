@@ -297,6 +297,8 @@ def main():
     metadata=[line for line in lines if line.startswith("THERMION_SELECTED_STEADY_PREVIEW ")]
     if metadata!=[expected_meta] or "THERMION_SDK_SELECTED_HANDOFF_DELIVERY PASS" not in lines:
         raise RuntimeError("selected shared handoff metadata/delivery evidence missing or contradictory")
+    if "THERMION_SDK_SELECTED_CALLBACK_ISOLATION PASS" not in lines:
+        raise RuntimeError("selected lower SDK callback isolation evidence missing")
     unavailable=[line for line in lines if line.startswith("THERMION_SELECTED_RUNTIME INHIBITED_WITNESS_UNAVAILABLE ")]
     if (len(unavailable)!=2 or
             sum("thermal=stale " in line for line in unavailable)!=1 or

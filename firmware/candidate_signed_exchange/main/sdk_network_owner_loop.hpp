@@ -24,15 +24,29 @@ template<class Owner> class SelectedRuntimeOwnerSession;
 template<class Root> class SdkNetworkOwnerLoop final {
     NetworkOwnerLoop<Root> loop_;
     TaskHandle_t const task_;
-    bool selected_revoked_{};
+    bool selected_revoked_{},selected_callback_{};
     // Only the serialized selected session can permanently revoke its
     // private SDK adapter. Revoke the grant without taking a notification,
     // constructing a STOP receipt, closing a provider or implying loss.
     template<class Owner> friend class SelectedRuntimeOwnerSession;
     [[nodiscard]] bool revoke_selected_session(Root const& root) noexcept {
-        if(!task_||task_!=xTaskGetCurrentTaskHandle()||!loop_.owns(root)||!loop_.dispatch_available())
+        if(!task_||task_!=xTaskGetCurrentTaskHandle()||!loop_.owns(root)||selected_callback_||!loop_.dispatch_available())
             return false;
         selected_revoked_=true;loop_.discard_local_read();return true;
+    }
+    // Selected post/presentation callbacks execute outside the lower
+    // dispatch guard. The same bound task may post a real notification,
+    // but may not recursively access this adapter until the callback
+    // returns. Private session-only entry; no task or notification taken.
+    template<class Callback>
+    [[nodiscard]] bool selected_external_callback(Root const& root,Callback&& callback) noexcept {
+        if(!dispatch_available(root))return false;
+        struct Guard {
+            bool& active;
+            explicit Guard(bool& flag) noexcept:active(flag){active=true;}
+            ~Guard(){active=false;}
+        } guard(selected_callback_);
+        return callback();
     }
     [[nodiscard]] static std::uint32_t take(TickType_t ticks) noexcept {
         std::uint32_t bits{};
@@ -49,7 +63,7 @@ public:
     // Compare immutable binding and actual caller task before any root,
     // worker, or preview access. This is local task identity, not peer auth.
     [[nodiscard]] bool owns_current(Root const& root) const noexcept {
-        return task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root)&&!selected_revoked_;
+        return task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root)&&!selected_revoked_&&!selected_callback_;
     }
     // Co-owned lanes must check this before entering their own handler,
     // not after a refused reentrant dispatch.
@@ -72,17 +86,17 @@ public:
     // A request refused by the co-owned lane must not become acceptable
     // after it retires. Burn the identity without posting or waking.
     void reject_local_read(Root const& root,std::uint64_t id) noexcept {
-        if(!owns_current(root))return;
+        if(!dispatch_available(root))return;
         (void)loop_.stage_local_read(root,id);loop_.discard_local_read();
     }
     // Other co-owned lanes consume the quiet owner turn even if they
     // cannot publish. Foreign tasks/roots may not invalidate the grant.
     void discard_local_read(Root const& root) noexcept {
-        if(owns_current(root))loop_.discard_local_read();
+        if(dispatch_available(root))loop_.discard_local_read();
     }
     // Boot and qualification must not block waiting for a missing event.
     [[nodiscard]] NetworkOwnerEventResult try_advance() noexcept {
-        if(!task_||task_!=xTaskGetCurrentTaskHandle()||selected_revoked_||!loop_.dispatch_available())return {};
+        if(!task_||task_!=xTaskGetCurrentTaskHandle()||selected_revoked_||selected_callback_||!loop_.dispatch_available())return {};
         // In particular, a reentrant sink cannot consume a queued STOP.
         return loop_.dispatch_notifications(take(0));
     }
@@ -95,7 +109,7 @@ public:
         // NRVO). try_advance already checks the task and returns invalid
         // on mismatch; an invalid result never enters the wait branch.
         auto result=try_advance();
-        if(result.stop||result.display||loop_.local_read_granted()||result.network.state!=NetworkLoopState::waiting)return result;
+        if(result.network.state!=NetworkLoopState::waiting||result.stop||result.display||loop_.local_read_granted())return result;
         loop_.discard_local_read();
         TickType_t timeout=portMAX_DELAY;
         if(result.network.wake){
@@ -131,7 +145,7 @@ public:
     template<class Ready>
     [[nodiscard]] NetworkOwnerEventResult advance_until(candidate::NetworkTick upper,Ready&& ready) noexcept {
         auto result=try_advance();
-        if(result.stop||result.display||loop_.local_read_granted()||result.network.state!=NetworkLoopState::waiting)return result;
+        if(result.network.state!=NetworkLoopState::waiting||result.stop||result.display||loop_.local_read_granted())return result;
         const auto now=platform_monotonic_tick();
         if(!loop_.observe_wait_clock(now)||!now){
             loop_.wait_clock_failed_into(result.network);

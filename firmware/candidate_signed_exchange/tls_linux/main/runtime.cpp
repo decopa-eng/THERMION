@@ -790,6 +790,74 @@ template<std::uint32_t Priority>
     std::puts("THERMION_SDK_SELECTED_HANDOFF_DELIVERY PASS");
 }
 
+// Raw SDK entry must not bypass the persistent session while an external
+// post/presentation callback is active. A real queued bit is left pending;
+// after callback exit the rightful owner consumes the original bit.
+[[gnu::noinline]] void selected_callback_isolation_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    using M=thm::WebMethod;using E=SelectedPreviewEncoding;
+    static SelectedRuntimeRoot root;
+    SdkNetworkOwnerLoop owner(root,task,1000,5000);
+    SelectedRuntimeOwnerSession session(root,owner);
+    SelectedStatusObservation status;
+    unsigned checked=0,presented=0,posted=0;
+    const auto empty=[](NetworkOwnerEventResult const& event) noexcept {
+        return event.network.state==NetworkLoopState::invalid&&!event.network.turn&&!event.network.wake&&!event.stop&&!event.display;
+    };
+    const auto denied=[&]() noexcept {
+        ++checked;bool consumed=false,readiness=false;
+        if(owner.owns_current(root)||owner.dispatch_available(root)||owner.request_local_read(root,99)||
+           owner.consume_local_read(root,99,[&]() noexcept {consumed=true;})||consumed||
+           !empty(owner.try_advance())||!empty(owner.advance())||
+           !empty(owner.advance_until(1,[&]() noexcept {readiness=true;return true;}))||readiness||
+           session.abort_handoff())return false;
+        owner.reject_local_read(root,99);owner.discard_local_read(root);
+        return true;
+    };
+    const auto post=[&](std::uint32_t bits) noexcept {
+        ++posted;return xTaskNotify(task,bits,eSetBits)==pdPASS&&denied();
+    };
+    const auto startup_present=[&](char const*) noexcept {++presented;return denied();};
+    if(session.startup(post,startup_present,status.sink())!=B::ready||
+       status.calls!=1||presented!=1||posted!=2||checked!=3||!owner.dispatch_available(root))
+        fail("selected raw callback isolation during startup");
+    const auto present=[&](char const*) noexcept {
+        ++presented;return xTaskNotify(task,owner_stop_bit,eSetBits)==pdPASS&&denied();
+    };
+    const auto quiet=[](char const*) noexcept {return true;};
+    if(session.request_presentation(1,3,post)!=S::posted||
+       session.advance(present,status.sink())!=D::keep_running||
+       presented!=2||checked!=5||!root.thermal_denial_observed()||
+       session.request_preview(1,4,M::head,E::gzip,post)!=S::posted||
+       session.advance(quiet,status.sink())!=D::keep_running||root.thermal_denial_observed()||
+       status.calls!=1||!owner.dispatch_available(root)||
+       session.advance(quiet,status.sink())!=D::keep_running||
+       session.request_status(1,5,M::get,post)!=S::posted||
+       session.advance(quiet,status.sink())!=D::keep_running||status.calls!=2||
+       status.projection()!=SelectedStatus::stale||
+       session.request_loss(post)!=S::loss_posted||checked!=6||
+       session.advance(quiet,status.sink())!=D::input_lost||owner.dispatch_available(root)||
+       root.owner_available()||!root.inhibited())
+        fail("selected raw callback isolation preserves genuine STOP/loss");
+    {
+        static SelectedRuntimeRoot grant_root;
+        SdkNetworkOwnerLoop grant_owner(grant_root,task,1000,5000);
+        SelectedRuntimeOwnerSession grant_session(grant_root,grant_owner);
+        SelectedStatusObservation observed;
+        const auto plain_post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+        bool consumed=false;
+        if(grant_session.startup(plain_post,quiet,observed.sink())!=B::ready||
+           !grant_owner.request_local_read(grant_root,3)||grant_owner.try_advance().network.state!=NetworkLoopState::waiting||
+           grant_session.request_presentation(2,3,plain_post)!=S::invalid||
+           grant_session.request_presentation(1,1,plain_post)!=S::replay||
+           !grant_owner.consume_local_read(grant_root,3,[&]() noexcept {consumed=true;})||!consumed||
+           grant_session.request_loss(plain_post)!=S::loss_posted||
+           grant_session.advance(quiet,observed.sink())!=D::input_lost)
+            fail("selected refused presentation preserves lower grant");
+    }
+    std::puts("THERMION_SDK_SELECTED_CALLBACK_ISOLATION PASS");
+}
+
 [[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
     using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
     static SelectedRuntimeRoot root;
@@ -1159,6 +1227,7 @@ extern "C" void app_main(){
         selected_session_typed_read_checks(task);
         selected_session_preview_metadata_checks(task);
         selected_handoff_delivery_checks(task);
+        selected_callback_isolation_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {
