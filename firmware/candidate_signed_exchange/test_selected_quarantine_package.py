@@ -156,6 +156,52 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(result["ota_admitted"])
         with zipfile.ZipFile(self.output) as z:self.assertEqual(tuple(z.namelist()),NAMES)
 
+    def test_receipt_bound_real_app_roundtrip(self):
+        # Test-only receipt fixture, NOT an assertion of actual CI or acceptance.
+        from selected_receipt import NO_AUTHORITY, load_anchor, verify_bound_archive
+        result=self.create()
+        src=result["source_commit"]; spdx=result["spdx_export"]
+        names=["isolated-link","native (ON)","native (OFF)","linux-sdk",
+               "docs-consistency","neutral-specification","review-preparation","plan-consistency"]
+        run_ids=[1,2,3,4,5,6]
+        jobs=[{"id":i+10,"name":name,"head_sha":src,"conclusion":"success",
+               "exact_checkout_verified":True,"run_id":max(1,i-1)} for i,name in enumerate(names)]
+        outputs={"zip":{"bytes":result["archive_bytes"],"sha256":result["archive_sha256"]},
+                 "spdx":{"bytes":spdx["bytes"],"sha256":spdx["sha256"]},
+                 "app":{"bytes":result["app_bytes"],"sha256":spdx["app_sha256"]}}
+        r={"schema_version":1,"revision":707,"policy":"THM-POL-002","task":"INT-344-B",
+           "status":"VERIFIED_SCOPED","conclusion":"success","tested_commit":src,"tested_tree":"2"*40,
+           "review":{"classification":"TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT"},
+           **{k:False for k in NO_AUTHORITY},
+           "workflows":{"total":6,"success":6,"exact_checkout_verified":True,"jobs":jobs,
+                        "run_ids":run_ids,"runs":[{"id":i,"conclusion":"success"} for i in run_ids]},
+           "target":{"job_id":10,"exact_checkout_commit":src,"exact_checkout_verified":True,
+                     "conclusion":"success","runtime_executed":False,"quarantine_package":result,
+                     "selected_runtime":{"runtime_executed":False,"artifact_uploaded":False,
+                                         "image_sha256":spdx["app_sha256"],"image_bytes":result["app_bytes"],
+                                         "elf_sha256":spdx["elf_sha256"]},
+                     "spdx_export":spdx,"quarantine_manifest":{"file":{"sha256":result["member_sha256"]["selected-quarantine-manifest.json"]},"manifest":self.m},
+                     "clean_reproducibility":{"source_commit":src,"all_outputs_equal":True,"runtime_executed":False,
+                                              "release_authorized":False,"byte_identical":{x:True for x in ("app","compile_commands","elf","inventory","manifest","map","partition_table","spdx","zip")},
+                                              "attempts":[{"source_commit":src,"clean_build":True,"outputs":outputs} for _ in range(2)]},
+                     "local_recovery":{"source_commit":src,"archive_sha256":result["archive_sha256"],
+                                       "archive_bytes":result["archive_bytes"],"expected_identity_verified":True,
+                                       "local_publication_verified":True,"network_acquisition":False,
+                                       "physical_operation_authorized":False,"release_authorized":False}}}
+        path=self.root/"receipt.json";raw=json.dumps(r).encode();path.write_bytes(raw)
+        anchor=load_anchor(path,sha(raw))
+        self.assertEqual(verify_bound_archive(self.output,anchor)["package"],result)
+        # CLI must exercise semantic verification against the actual selected BIN.
+        proc=subprocess.run([sys.executable,"-B",str(Path(__file__).with_name("selected_receipt.py")),
+                             "--receipt",str(path),"--expected-receipt-sha256",sha(raw),
+                             "--archive",str(self.output)],capture_output=True,text=True)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        self.assertTrue(json.loads(proc.stdout)["archive_verified"])
+        r["target"]["quarantine_package"]["actual_app_integrity_recomputed"]=False
+        raw=json.dumps(r).encode();path.write_bytes(raw)
+        with self.assertRaisesRegex(ValueError,"archive observations differ"):
+            verify_bound_archive(self.output,load_anchor(path,sha(raw)))
+
     def test_spdx_exact_archive_binding(self):
         result=self.create()
         binding=self.m["spdx_export"]

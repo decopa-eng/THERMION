@@ -11,6 +11,7 @@ import sys
 import tarfile
 
 from selected_reproducibility import EPOCH, IMAGE, SDK, PROJECT, compare, evidence, require
+from selected_receipt import load_anchor, equal
 from selected_quarantine_package import (bounded_read, expected_identities, publish_local_archive,
                                          strict_parent, MAX_APP, MAX_MANIFEST, MAX_INVENTORY, MAX_SBOM, README)
 
@@ -230,7 +231,7 @@ def single_build(seed, workspace, source, cache, attempt, quiet=False):
     return selected
 
 
-def publish_recovery(selected, output, source, digest):
+def publish_recovery(selected, output, source, digest, receipt_anchor=None):
     expected_identities(source, digest, required=True)
     # Audit emitted only after full canonical/semantic verification in pinned SDK.
     prefix = "THERMION_SELECTED_QUARANTINE_ANCHORED_VERIFY "
@@ -244,6 +245,17 @@ def publish_recovery(selected, output, source, digest):
     raw = bounded_read(selected / PROJECT / "build" / ARCHIVE,
                        len(README) + MAX_APP + MAX_MANIFEST + MAX_INVENTORY + MAX_SBOM + 16384, strict=True)
     require(hashlib.sha256(raw).hexdigest() == digest, "recovered archive differs from expected digest")
+    if receipt_anchor is not None:
+        # The exact package semantic verification was executed inside the
+        # pinned SDK, against the same archive digest checked just above.
+        # Bind its full observation to the receipt BEFORE publication.
+        prefix = "THERMION_SELECTED_QUARANTINE_PACKAGE "
+        from selected_quarantine_package import strict_json
+        rows = [strict_json(line[len(prefix):]) for line in log.read_text().splitlines()
+                if line.startswith(prefix)]
+        require(receipt_anchor.source_commit == source and receipt_anchor.archive_sha256 == digest
+                and len(raw) == receipt_anchor.package["archive_bytes"] and len(rows) == 1
+                and equal(rows[0], receipt_anchor.package), "recovered archive observations differ from receipt")
     publish_local_archive(output, raw)
     require(bounded_read(output, len(raw), strict=True) == raw, "published archive bytes differ")
     return {"source_commit": source, "archive_sha256": digest, "archive_bytes": len(raw),
@@ -256,6 +268,9 @@ def publish_recovery(selected, output, source, digest):
 def execute(args, repo):
     verify_source(repo, args.expected_source)
     source = args.expected_source
+    if getattr(args, "receipt_anchor", None):
+        require(git(repo, "rev-parse", "HEAD^{tree}").decode().strip() == args.receipt_anchor.tested_tree,
+                "checkout differs from receipt tree")
     if args.mode == "recover":
         expected_identities(source, args.expected_sha256, required=True)
         cache = args.dependency_project.absolute()
@@ -266,9 +281,13 @@ def execute(args, repo):
     count = stage_committed(repo, source, seed)
     if args.mode == "recover":
         selected = single_build(seed, workspace, source, cache, 2, quiet=True)
-        result = publish_recovery(selected, workspace / ARCHIVE, source, args.expected_sha256)
+        result = publish_recovery(selected, workspace / ARCHIVE, source, args.expected_sha256, getattr(args, "receipt_anchor", None))
         print("THERMION_SELECTED_BUILD_RECOVERY " + json.dumps(
             {**result, "staged_committed_blobs": count, "dependency": identity}, sort_keys=True), flush=True)
+        if getattr(args, "receipt_anchor", None):
+            print("THERMION_SELECTED_RECEIPT_RECOVERY " + json.dumps(
+                {**args.receipt_anchor.summary(), "archive_verified": True,
+                 "package": args.receipt_anchor.package}, sort_keys=True), flush=True)
         return
     cache = prepare(seed, workspace, source)
     if args.mode == "prepare":
@@ -311,18 +330,31 @@ def execute(args, repo):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
-    for name in ("prepare", "recover", "qualify"):
+    for name in ("prepare", "recover", "qualify", "recover-receipt"):
         opt = modes.add_parser(name)
-        opt.add_argument("--expected-source", required=True)
         opt.add_argument("--workspace", required=True, type=Path)
-        if name == "recover":
-            opt.add_argument("--expected-sha256", required=True)
+        if name == "recover-receipt":
+            opt.add_argument("--receipt", required=True, type=Path)
+            opt.add_argument("--expected-receipt-sha256", required=True)
+        else:
+            opt.add_argument("--expected-source", required=True)
+        if name in ("recover", "recover-receipt"):
+            if name == "recover":
+                opt.add_argument("--expected-sha256", required=True)
             opt.add_argument("--dependency-project", required=True, type=Path)
     args = parser.parse_args(argv)
     repo = Path(__file__).resolve().parents[2]
     try:
+        anchor = None
+        if args.mode == "recover-receipt":
+            # Validate the single trusted receipt snapshot before creating
+            # a workspace, inspecting Docker/cache or acquiring anything.
+            anchor = load_anchor(args.receipt, args.expected_receipt_sha256)
+            args.mode = "recover"
+            args.expected_source, args.expected_sha256 = anchor.source_commit, anchor.archive_sha256
+            args.receipt_anchor = anchor
         execute(args, repo)
-    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, subprocess.CalledProcessError) as exc:
         print("THERMION_SELECTED_BUILD_REFUSED: " + str(exc), file=sys.stderr)
         return 1
     return 0

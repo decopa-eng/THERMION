@@ -352,7 +352,7 @@ Qualification (CI uses this very same command): `qualify --expected-source
 "$SOURCE" --workspace NEW_ABSOLUTE_DIRECTORY` explicitly acquires the pinned
 inputs, produces the first clean candidate, invokes the real public recover
 command for the second independent offline build against the first digest,
-compares the eight complete outputs, and links the existing uncalled bridge
+compares the nine complete outputs, and links the existing uncalled bridge
 qualification ELF. Qualification establishes build evidence only, not a
 release or external trusted identity. No binaries leave the local workspace.
 
@@ -368,3 +368,44 @@ providers are required; the disabled build is a local comparison only, not a
 quarantine or installable package. Static ELF sections, app bytes and GCC
 per-function frames are observations, not measured device heap, stack peak,
 latency, execution, optimization acceptance or release authority.
+
+### Exact receipt-bound offline verification (Rev707)
+
+Obtain the exact VERIFIED JSON receipt and its SHA-256 separately from a
+trusted authoritative project record, e.g. a previously authenticated GitHub
+commit and file identity checked by the service operator. Never calculate a
+digest from an untrusted downloaded receipt and treat it as an independent
+anchor. No automatic network acquisition or receipt signature claim is made.
+From a checkout containing the verifier:
+
+```sh
+python3 -B firmware/candidate_signed_exchange/selected_receipt.py --receipt "$RECEIPT" --expected-receipt-sha256 "$TRUSTED_RECEIPT_SHA256"
+```
+
+This standard-library inspection checks the exact receipt digest, scope,
+source/tree, CI job associations, selected image and SPDX identities, clean
+reproduction and recovery evidence. It does not verify an archive. For full
+local verification, use the pinned SDK Python environment as above with
+`PYTHONPATH=firmware/update_mock` and add `--archive "$LOCAL_ZIP"`.
+The verifier rejects archive size or hash mismatches before parsing, then
+replays complete ZIP, BIN, inventory, manifest and SPDX validation and compares
+all package observations to the anchored receipt. Only `archive_verified:true`
+is a successful archive check.
+
+For Rev707 or newer exact source checkouts, use the public receipt-bound
+recovery command with a previously prepared local SDK image/cache:
+
+```sh
+python3 -B firmware/candidate_signed_exchange/selected_build.py recover-receipt --receipt "$RECEIPT" --expected-receipt-sha256 "$TRUSTED_RECEIPT_SHA256" --dependency-project "$CACHE" --workspace "$NEW_WORKSPACE"
+```
+
+The entry derives source and ZIP identities from the receipt, verifies exact
+checkout/tree, uses the original offline build path, compares all SDK package
+observations before exclusive publication, and emits the receipt recovery
+marker only on success. For older checkouts use their original recover CLI
+and independently pinned source/ZIP identities. Refuse all mismatches; never
+reuse the failed workspace or interpret a partial local output as a deliverable.
+The 25 unresolved LOAD archives, effective-license determination, device and
+field work, independent acceptance and release remain open. Receipt identity is
+not authentication, product acceptance, proof of device compatibility,
+external transport, flash, OTA, eFuse, upload or release permission.
