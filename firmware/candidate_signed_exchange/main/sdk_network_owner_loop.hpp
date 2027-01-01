@@ -20,9 +20,20 @@ namespace thm::qualification {
 [[nodiscard]] inline bool signal_owner_input_loss(TaskHandle_t task) noexcept {
     return task&&xTaskNotify(task,owner_input_loss_bit,eSetBits)==pdPASS;
 }
+template<class Owner> class SelectedRuntimeOwnerSession;
 template<class Root> class SdkNetworkOwnerLoop final {
     NetworkOwnerLoop<Root> loop_;
     TaskHandle_t const task_;
+    bool selected_revoked_{};
+    // Only the serialized selected session can permanently revoke its
+    // private SDK adapter. Revoke the grant without taking a notification,
+    // constructing a STOP receipt, closing a provider or implying loss.
+    template<class Owner> friend class SelectedRuntimeOwnerSession;
+    [[nodiscard]] bool revoke_selected_session(Root const& root) noexcept {
+        if(!task_||task_!=xTaskGetCurrentTaskHandle()||!loop_.owns(root)||!loop_.dispatch_available())
+            return false;
+        selected_revoked_=true;loop_.discard_local_read();return true;
+    }
     [[nodiscard]] static std::uint32_t take(TickType_t ticks) noexcept {
         std::uint32_t bits{};
         if(xTaskNotifyWait(0,UINT32_MAX,&bits,ticks)!=pdTRUE)return 0;
@@ -38,7 +49,7 @@ public:
     // Compare immutable binding and actual caller task before any root,
     // worker, or preview access. This is local task identity, not peer auth.
     [[nodiscard]] bool owns_current(Root const& root) const noexcept {
-        return task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root);
+        return !selected_revoked_&&task_&&task_==xTaskGetCurrentTaskHandle()&&loop_.owns(root);
     }
     // Co-owned lanes must check this before entering their own handler,
     // not after a refused reentrant dispatch.
@@ -71,7 +82,7 @@ public:
     }
     // Boot and qualification must not block waiting for a missing event.
     [[nodiscard]] NetworkOwnerEventResult try_advance() noexcept {
-        if(!task_||task_!=xTaskGetCurrentTaskHandle()||!loop_.dispatch_available())return {};
+        if(selected_revoked_||!task_||task_!=xTaskGetCurrentTaskHandle()||!loop_.dispatch_available())return {};
         // In particular, a reentrant sink cannot consume a queued STOP.
         return loop_.dispatch_notifications(take(0));
     }

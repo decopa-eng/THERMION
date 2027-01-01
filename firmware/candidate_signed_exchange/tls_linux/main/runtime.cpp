@@ -501,6 +501,83 @@ template<std::uint32_t Priority>
     std::puts("THERMION_SDK_SELECTED_SESSION_REENTRY PASS");
 }
 
+// Terminal session ownership cannot be bypassed through the lower SDK
+// adapter. A refused call must not take the trusted task notification;
+// qualification observes and clears the actual bit only after refusal.
+[[gnu::noinline]] void selected_session_revocation_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto present=[](char const*) noexcept {return true;};
+    const auto empty=[](NetworkOwnerEventResult const& r) noexcept {
+        return r.network.state==NetworkLoopState::invalid&&!r.network.turn&&!r.network.wake&&!r.stop&&!r.display;
+    };
+    const auto revoked=[&](SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner) noexcept {
+        bool consumed=false;
+        return !owner.owns_current(root)&&!owner.dispatch_available(root)&&!owner.request_local_read(root,99)&&
+            !owner.consume_local_read(root,99,[&]() noexcept {consumed=true;})&&!consumed&&
+            empty(owner.try_advance())&&empty(owner.advance())&&empty(owner.advance_until(1))&&
+            !root.owner_available()&&root.inhibited();
+    };
+    const auto take_exact=[](std::uint32_t expected) noexcept {
+        std::uint32_t bits=0;
+        return xTaskNotifyWait(0,UINT32_MAX,&bits,0)==pdTRUE&&bits==expected;
+    };
+    {
+        static SelectedRuntimeRoot root,foreign;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession wrong(foreign,owner),session(root,owner);
+        SelectedStatusObservation observed;
+        const auto fail_post=[](std::uint32_t) noexcept {return false;};
+        if(wrong.startup(post,present,observed.sink())==B::ready||!owner.dispatch_available(root)||
+           session.startup(post,present,observed.sink())!=B::ready||
+           session.request_status(1,3,post)!=S::posted||
+           session.request_loss(fail_post)!=S::loss_post_failed||
+           session.advance(present,observed.sink())!=D::refused||!revoked(root,owner)||
+           !take_exact(owner_status_read_bit)||observed.calls!=1)
+            fail("selected session failed-loss revocation");
+        SelectedRuntimeOwnerSession replacement(root,owner);
+        if(replacement.startup(post,present,observed.sink())==B::ready||observed.calls!=1)
+            fail("selected retired session must not rebind");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation observed;
+        struct SinkContext {TaskHandle_t task;unsigned calls{};};
+        SinkContext ctx{task};
+        const SelectedStatusSink sink{&ctx,[](void* opaque,SelectedStatusResponse const&) noexcept {
+            auto& c=*static_cast<SinkContext*>(opaque);++c.calls;
+            (void)signal_owner_stop(c.task);return false;
+        }};
+        if(session.startup(post,present,observed.sink())!=B::ready||
+           session.request_status(1,3,post)!=S::posted||
+           session.advance(present,sink)!=D::refused||ctx.calls!=1||!revoked(root,owner)||
+           !take_exact(owner_stop_bit)||observed.calls!=1)
+            fail("selected session failed sink revocation preserves real STOP bit");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        SelectedStatusObservation observed;
+        if(session.startup(post,present,observed.sink())!=B::ready||
+           session.request_loss(post)!=S::loss_posted||
+           session.advance(present,observed.sink())!=D::input_lost||
+           !revoked(root,owner)||observed.calls!=1)
+            fail("selected session delivered-loss revocation");
+    }
+    {
+        static SelectedRuntimeRoot root;
+        SdkNetworkOwnerLoop owner(root,task,1000,5000);
+        SelectedRuntimeOwnerSession session(root,owner);
+        const SelectedStatusSink sink{nullptr,[](void*,SelectedStatusResponse const&) noexcept {return false;}};
+        if(session.startup(post,present,sink)!=B::status_delivery_failed||!revoked(root,owner))
+            fail("selected session failed startup revocation");
+    }
+    std::puts("THERMION_SDK_SELECTED_SESSION_REVOCATION PASS");
+}
+
 [[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
     using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
     static SelectedRuntimeRoot root;
@@ -866,6 +943,7 @@ extern "C" void app_main(){
         selected_steady_wake_checks(task);
         selected_mixed_steady_checks(task);
         selected_session_reentry_checks(task);
+        selected_session_revocation_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {

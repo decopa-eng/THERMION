@@ -453,10 +453,18 @@ template<class Owner> class SelectedRuntimeOwnerSession final {
         return state==NetworkLoopState::input_lost||state==NetworkLoopState::notification_invalid||
             state==NetworkLoopState::clock_failed;
     }
-    [[nodiscard]] SelectedOwnerDisposition refuse() noexcept {
-        owner_.discard_local_read(root_);
+    // Session retirement also revokes the bound SDK entry, not merely
+    // this facade. Leave the notification slot untouched; only a real
+    // terminal event may report input loss/clock/invalid protocol.
+    [[nodiscard]] bool retire_session() noexcept {
         pending_=0;presentation_pending_=stop_pending_=loss_pending_=false;
-        ready_=false;root_.close();return SelectedOwnerDisposition::refused;
+        ready_=false;
+        const bool revoked=owner_.revoke_selected_session(root_);
+        if(root_.owner_available()||!root_.inhibited())root_.close();
+        return revoked;
+    }
+    [[nodiscard]] SelectedOwnerDisposition refuse() noexcept {
+        (void)retire_session();return SelectedOwnerDisposition::refused;
     }
     [[nodiscard]] SelectedInputStatus record_admission(SelectedInputStatus result) noexcept {
         using S=SelectedInputStatus;
@@ -475,6 +483,7 @@ public:
         started_=true;
         const auto result=selected_runtime_startup(root_,owner_,input_,post,present,sink);
         ready_=result==SelectedBootStatus::ready;
+        if(!ready_)(void)retire_session();
         return result;
     }
     // Only the bound owner task can submit a contiguous local read. The
@@ -553,7 +562,7 @@ public:
         owner_.discard_local_read(root_);
         const auto disposition=selected_runtime_handle_event(root_,event,present);
         if(loss&&disposition!=D::input_lost)return refuse();
-        if(disposition!=D::keep_running)ready_=false;
+        if(disposition!=D::keep_running&&!retire_session())return D::refused;
         return disposition;
     }
 };
