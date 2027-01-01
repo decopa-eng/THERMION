@@ -1,6 +1,6 @@
 # Rev716 / PF-01 — scoped product-facing UI and PF-00 selection proposal
 
-Baseline plan commit `2b4344a6365b0bef8b3ce42c765ae7d04943aa52`; [exact roadmap](../PRODUCT-FIRMWARE-ROADMAP.md), [candidate receipt](review/CANDIDATE-PRODUCT-UI-REV716.json). **PENDING_EXACT_CI**; no product admission.
+Baseline plan commit `2b4344a6365b0bef8b3ce42c765ae7d04943aa52`; [exact roadmap](../PRODUCT-FIRMWARE-ROADMAP.md), [candidate receipt](review/CANDIDATE-PRODUCT-UI-REV716.json). **VERIFIED_SCOPED** ([exact verified receipt](review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json)); no product admission. SDK owner reads: 28; Chromium: 32/32; asset raw/gzip: 16340/7035 B.
 
 ## PF-00 — proposed composition (not an admitted configuration)
 
@@ -38,11 +38,11 @@ The current selected `non_actuating_unconfigured` root remains immutable: MockBo
 
 | Task | Title | Scoped Rev716 disposition |
 | --- | --- | --- |
-| THM-WP-FWO-09 | Compress web assets | Scoped fixture evidence pending exact CI; final product remains open |
-| THM-WP-UI-01 | Import approved original logo | Scoped fixture evidence pending exact CI; final product remains open |
-| THM-WP-UI-02 | Palette and design system | Scoped fixture evidence pending exact CI; final product remains open |
-| THM-WP-UI-03 | Responsive web interface | Scoped fixture evidence pending exact CI; final product remains open |
-| THM-WP-UI-04 | Main dashboard | Scoped fixture evidence pending exact CI; final product remains open |
+| THM-WP-FWO-09 | Compress web assets | Scoped fixture evidence verified; final product remains open |
+| THM-WP-UI-01 | Import approved original logo | Scoped fixture evidence verified; final product remains open |
+| THM-WP-UI-02 | Palette and design system | Scoped fixture evidence verified; final product remains open |
+| THM-WP-UI-03 | Responsive web interface | Scoped fixture evidence verified; final product remains open |
+| THM-WP-UI-04 | Main dashboard | Scoped fixture evidence verified; final product remains open |
 | THM-WP-UI-05 | Live temperature charts | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
 | THM-WP-UI-06 | Setpoint control | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
 | THM-WP-UI-07 | Fan panel | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
@@ -50,11 +50,11 @@ The current selected `non_actuating_unconfigured` root remains immutable: MockBo
 | THM-WP-UI-09 | Printer connection screen | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
 | THM-WP-UI-10 | Wi-Fi settings | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
 | THM-WP-UI-11 | Drying and timer screen | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
-| THM-WP-UI-12 | System information | Scoped fixture evidence pending exact CI; final product remains open |
+| THM-WP-UI-12 | System information | Scoped fixture evidence verified; final product remains open |
 | THM-WP-UI-13 | RAM CPU Wi-Fi diagnostics | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
 | THM-WP-UI-14 | Fault and safety notifications | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
 | THM-WP-UI-15 | Firmware update screen | Truthful unavailable/partial presentation; actual data/control/service and final acceptance remain open |
-| THM-WP-UI-16 | Mobile compatibility | Scoped fixture evidence pending exact CI; final product remains open |
-| THM-WP-UI-17 | Accessibility and small screens | Scoped fixture evidence pending exact CI; final product remains open |
-| THM-WP-UI-18 | Web asset resource optimization | Scoped fixture evidence pending exact CI; final product remains open |
-| THM-WP-LOC-06 | Local/web synchronization | Scoped fixture evidence pending exact CI; final product remains open |
+| THM-WP-UI-16 | Mobile compatibility | Scoped fixture evidence verified; final product remains open |
+| THM-WP-UI-17 | Accessibility and small screens | Scoped fixture evidence verified; final product remains open |
+| THM-WP-UI-18 | Web asset resource optimization | Scoped fixture evidence verified; final product remains open |
+| THM-WP-LOC-06 | Local/web synchronization | Scoped fixture evidence verified; final product remains open |
