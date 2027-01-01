@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THERMION maintenance fixture</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#101820;color:#eef4f7}*{box-sizing:border-box}body{max-width:960px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px;margin-bottom:8px}p{color:#bbcbd2}button{background:#163c45;color:#e5feff;border:1px solid #69d5df;border-radius:8px;padding:10px 14px;font:inherit}button:focus-visible{outline:2px solid #ffcf80;outline-offset:3px}.notice{margin:16px 0;padding:12px;border:1px solid #486875;border-radius:10px;color:#bce8ed}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}.card{background:#18252e;border:1px solid #314550;padding:16px;border-radius:12px;overflow-wrap:anywhere}.value{font-size:19px;font-weight:700;color:#e7f4f7}.sub{font-size:14px;margin-top:7px}section{margin-top:12px}li{margin:7px 0;color:#dbe4ea}footer{font-size:13px;color:#bdcbd3;margin-top:20px}
+</style></head><body data-state="loading">
+<header><div><h1>Maintenance & offline recovery</h1><p>THERMION · read-only software fixture</p></div><button id="refresh" type="button">Refresh</button></header>
+<div id="status" class="notice" role="status" aria-live="polite">Waiting for maintenance observation</div>
+<div class="card"><h2>Lifecycle state</h2><p class="value" id="phase">Unknown</p><p id="explanation" class="sub">No fresh evidence.</p></div>
+<section class="grid">
+<article class="card"><h2>Transfer witness</h2><p id="transfer" class="value">Not observed</p></article>
+<article class="card"><h2>Lease release</h2><p id="release" class="value">Not observed</p></article>
+<article class="card"><h2>Selection observation</h2><p id="selection" class="value">Not observed</p></article>
+<article class="card"><h2>Running boot observation</h2><p id="running" class="value">Not observed</p></article>
+</section><section class="card"><h2>Device admission</h2><p>Installed firmware: <span id="installed">Unknown</span></p><p>Secure boot: <span id="secure">Unverified</span></p><p>Write authority: <span id="authorization">Not authorized</span></p></section>
+<section class="card"><h2>Offline recovery preparation</h2><p id="recovery">Trusted receipt required</p><ol><li>Obtain the exact receipt and its digest through a trusted independent channel.</li><li>Verify a local archive against the trusted receipt using the supplied offline verifier.</li><li>If the archive is absent, use the pinned offline build/recovery procedure and verify the exact output before delivery.</li></ol><p class="sub">A locally verified archive is not an installation, update permission, secure boot proof or compatible product release.</p></section>
+<footer>No upload, flash, OTA, restart, confirmation, rollback or destructive control is available here.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),set=(id,value)=>{$(id).textContent=value};
+const cases=["unavailable","corrupt","incompatible","unauthorized","verified_transfer","duplicate","interrupted","drained","lease_released","wrong_selection","selected","boot_mismatch","running_pending","confirmed","clock_lost","running_rejected","rolled_back"];
+const phases={
+ idle:["Idle","No active software request.",0],refused:["Refused","Integrity, compatibility or admission was not established.",0],
+ verified_transfer:["Verified transfer / lease held","Prior synthetic admission; no installed image or permission to write.",1],
+ draining:["Draining","Interrupted software lease; selection and completion not established.",1],
+ lease_released:["Lease released","Software cleanup observed; image selection has not been observed.",2],
+ drained_released:["Drained and released","Interrupted transaction cleaned up; no staged selection is established.",2],
+ selected:["Selection observed","Exact synthetic selection witness; no boot observation.",3],
+ running_pending:["Running pending","Synthetic candidate boot observed; not confirmed.",4],
+ running_rejected:["Running rejected","Synthetic negative boot outcome; no recovery operation was issued.",4],
+ confirmed:["Confirmed fixture boot","Synthetic candidate observation; physical installed image remains unknown.",4],
+ rolled_back:["Rollback observed","Newer synthetic predecessor observation after candidate; no physical rollback performed.",4],
+ unknown:["Unknown","No fresh, consistent observation.",0]};
+function decode(text){const d=JSON.parse(text);
+ const keys=["schema","scope","case","phase","transfer_verified","release_observed","selection_observed","running_observed","installed_image","secure_boot","write_authorized","recovery"];
+ if(JSON.stringify(d)!==text||!d||typeof d!=="object"||Array.isArray(d)||Object.keys(d).length!==keys.length||!keys.every(k=>Object.hasOwn(d,k))||d.schema!==1||d.scope!=="software_fixture"||!cases.includes(d.case)||!Object.hasOwn(phases,d.phase)||d.installed_image!==null||d.secure_boot!=="unverified"||d.write_authorized!==false||d.recovery!=="offline_receipt_required")throw Error("schema");
+ const step=phases[d.phase][2];
+ if(d.transfer_verified!==(step>=1)||d.release_observed!==(step>=2)||d.selection_observed!==(step>=3)||d.running_observed!==(step>=4))throw Error("contradictory phase");
+ return d;
+}
+function render(d){
+ set("installed","Unknown");set("secure","Unverified");set("authorization","Not authorized");set("recovery","Trusted receipt required");
+ const p=phases[d?.phase??"unknown"];set("phase",p[0]);set("explanation",p[1]);set("transfer",d?.transfer_verified?"Previously verified (fixture)":"Not observed");set("release",d?.release_observed?"Observed (fixture)":"Not observed");set("selection",d?.selection_observed?"Observed (fixture)":"Not observed");set("running",d?.running_observed?"Observed (fixture)":"Not observed");
+ set("status",d?"Software fixture · no device writes":"Missing or invalid response; prior observations cleared.");
+ document.body.dataset.state=d?.case??"invalid_wire";
+}
+let gen=0,active;
+async function refresh(){const id=++gen;active?.abort();const c=new AbortController();active=c;render(null);document.body.dataset.state="loading";const timer=setTimeout(()=>c.abort(),2000);
+ try{const r=await fetch("/maintenance-fixture/state",{cache:"no-store",credentials:"omit",redirect:"error",method:"GET",signal:c.signal});if(r.status!==200||r.headers.get("content-type")!=="application/json"||r.headers.get("cache-control")!=="no-store"||!r.body)throw Error("response");
+ const max=2048,len=r.headers.get("content-length");if(len!==null&&(!/^(0|[1-9][0-9]*)$/.test(len)||Number(len)>max))throw Error("length");
+ const reader=r.body.getReader(),bytes=new Uint8Array(max);let n=0;try{for(;;){const{done,value}=await reader.read();if(done)break;if(value.length>max-n)throw Error("size");bytes.set(value,n);n+=value.length;}}finally{try{await reader.cancel()}catch{}reader.releaseLock()}
+ if(len!==null&&Number(len)!==n)throw Error("length");const d=decode(new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes.subarray(0,n)));if(id===gen&&!c.signal.aborted)render(d);
+ }catch{if(id===gen)render(null)}finally{clearTimeout(timer);if(id===gen)active=null}}
+$("refresh").addEventListener("click",refresh);window.addEventListener("pagehide",()=>{++gen;active?.abort();render(null)});window.addEventListener("pageshow",e=>{if(e.persisted)refresh()});refresh();
+</script></body></html>

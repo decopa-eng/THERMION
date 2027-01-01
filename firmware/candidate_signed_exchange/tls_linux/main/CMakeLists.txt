@@ -2,7 +2,7 @@
 set(CAND "${CMAKE_CURRENT_LIST_DIR}/../../main")
 set(FW "${CAND}/../..")
 set(SODIUM "${FW}/../sodium-install")
-idf_component_register(SRCS "runtime.cpp" "product_preferences.cpp" "product_wifi.cpp" "product_printer.cpp" "product_diagnostics.cpp" "${CAND}/station_network_events.cpp" "${CAND}/nvs_local_storage.cpp" "sdk_web_worker_checks.cpp" "sdk_async_preview_checks.cpp" "${CAND}/sdk_async_preview_target_probe.cpp" "${CAND}/sdk_web_worker_task.cpp" "linux_web_preview.cpp" "${CAND}/web_worker_channel.cpp" "${CAND}/web_tcp_worker.cpp" "linux_web_preview_checks.cpp"
+idf_component_register(SRCS "runtime.cpp" "product_preferences.cpp" "product_wifi.cpp" "product_printer.cpp" "product_diagnostics.cpp" "product_maintenance.cpp" "${CAND}/station_network_events.cpp" "${CAND}/nvs_local_storage.cpp" "sdk_web_worker_checks.cpp" "sdk_async_preview_checks.cpp" "${CAND}/sdk_async_preview_target_probe.cpp" "${CAND}/sdk_web_worker_task.cpp" "linux_web_preview.cpp" "${CAND}/web_worker_channel.cpp" "${CAND}/web_tcp_worker.cpp" "linux_web_preview_checks.cpp"
     "${FW}/target_mock/components/thm_board/mock_board.cpp"
     "${FW}/target_mock/components/thm_hal/mock_hal.cpp"
     "${FW}/web_ui/web_asset.cpp" "${FW}/web_ui/web_response.cpp"
@@ -62,6 +62,7 @@ idf_component_register(SRCS "runtime.cpp" "product_preferences.cpp" "product_wif
     "${FW}/software_candidate/components/thm_modes/maintenance_intent_owner.cpp"
     "${FW}/software_candidate/components/thm_safety/maintenance_admission_owner.cpp"
     "${FW}/software_candidate/components/thm_diagnostics/api_mode_status_owner.cpp"
+    "${FW}/software_candidate/components/thm_diagnostics/maintenance_status_reader.cpp"
     "${FW}/host/components/thm_modes/mock_modes.cpp"
     "${FW}/host/components/thm_sensor/mock_sensor.cpp"
     "${FW}/host/components/thm_safety/mock_safety.cpp"

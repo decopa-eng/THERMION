@@ -200,6 +200,19 @@ def main():
             any(x["device_measured"] or x["cpu"]!="unavailable" or x["rf"]!="unavailable" for x in diagnostics) or
             "THERMION_PRODUCT_DIAGNOSTICS_JOURNEY 10/10 PASS" not in diag.stdout.splitlines()):
         raise RuntimeError("SDK diagnostics owner journey failed")
+    # Actual existing update request/config/lease/boot observation owners,
+    # exclusively injected software evidence; never device or flash.
+    maintenance=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="product_maintenance"),
+                               timeout=12,capture_output=True,text=True)
+    print(maintenance.stdout,end="")
+    print(maintenance.stderr,end="",file=sys.stderr)
+    maintenance_states=[json.loads(x.removeprefix("THERMION_PRODUCT_MAINTENANCE_STATE ")) for x in maintenance.stdout.splitlines()
+                        if x.startswith("THERMION_PRODUCT_MAINTENANCE_STATE ")]
+    expected_maintenance=["unavailable","corrupt","incompatible","unauthorized","verified_transfer","duplicate","interrupted","drained","lease_released","wrong_selection","selected","boot_mismatch","running_pending","confirmed","clock_lost","running_rejected","rolled_back"]
+    if (maintenance.returncode or [x["case"] for x in maintenance_states]!=expected_maintenance or
+            any(x["write_authorized"] or x["installed_image"] is not None or x["secure_boot"]!="unverified" for x in maintenance_states) or
+            "THERMION_PRODUCT_MAINTENANCE_JOURNEY 17/17 PASS" not in maintenance.stdout.splitlines()):
+        raise RuntimeError("SDK maintenance owner journey failed")
     # Actual local response and canonical EOF-framed request/one-shot ownership.
     web=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="preview_loopback"),
                        timeout=12,capture_output=True,text=True)

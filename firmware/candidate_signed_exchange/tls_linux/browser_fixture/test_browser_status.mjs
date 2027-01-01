@@ -42,6 +42,10 @@ const diagnosticPayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_DIAGNOST
 const expectedDiagnostic=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart"];
 assert.deepEqual(diagnosticPayloads.map(x=>JSON.parse(x).case),expectedDiagnostic);
 assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_DIAGNOSTICS_JOURNEY 10/10 PASS").length,1);
+const maintenancePayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_MAINTENANCE_STATE ")).map(x=>x.slice("THERMION_PRODUCT_MAINTENANCE_STATE ".length));
+const expectedMaintenance=["unavailable","corrupt","incompatible","unauthorized","verified_transfer","duplicate","interrupted","drained","lease_released","wrong_selection","selected","boot_mismatch","running_pending","confirmed","clock_lost","running_rejected","rolled_back"];
+assert.deepEqual(maintenancePayloads.map(x=>JSON.parse(x).case),expectedMaintenance);
+assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_MAINTENANCE_JOURNEY 17/17 PASS").length,1);
 const observed = payloads.get("observed");
 const changed = patch => JSON.stringify({...JSON.parse(observed),...patch});
 const missingField = JSON.parse(observed); delete missingField.temperature;
@@ -221,6 +225,11 @@ const diagnosticText=diagnosticHtml.toString("utf8"),diagnosticStyle=/<style>([\
 assert(diagnosticStyle&&diagnosticScript);
 const diagnosticCsp="default-src 'none'; script-src 'sha256-"+cspHash(diagnosticScript[1])+"'; style-src 'sha256-"+cspHash(diagnosticStyle[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 let diagnosticEnabled=false,diagnosticBody=diagnosticPayloads[0];
+const maintenanceHtml=await readFile(new URL("./maintenance_fixture.html",import.meta.url));
+const maintenanceText=maintenanceHtml.toString("utf8"),maintenanceStyle=/<style>([\s\S]*?)<\/style>/.exec(maintenanceText),maintenanceScript=/<script>([\s\S]*?)<\/script>/.exec(maintenanceText);
+assert(maintenanceStyle&&maintenanceScript);
+const maintenanceCsp="default-src 'none'; script-src 'sha256-"+cspHash(maintenanceScript[1])+"'; style-src 'sha256-"+cspHash(maintenanceStyle[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+let maintenanceEnabled=false,maintenanceBody=maintenancePayloads[0];
 const requests = [];
 let scenario = cases[0];
 const server = createServer(async (req,res)=>{
@@ -228,6 +237,16 @@ const server = createServer(async (req,res)=>{
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Content-Security-Policy",csp+"; frame-ancestors 'none'");
+  if(maintenanceEnabled&&(req.url==="/maintenance-fixture"||req.url==="/maintenance-fixture/state")){
+    if(req.method!=="GET"||req.headers.cookie||req.headers.authorization){res.writeHead(405);res.end();return;}
+    if(req.url==="/maintenance-fixture"){
+      res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Content-Security-Policy":maintenanceCsp,"Content-Length":maintenanceHtml.length});res.end(maintenanceHtml);
+    }else{
+      if(maintenanceBody===null){res.writeHead(404,{"Content-Length":"0"});res.end();return;}
+      res.writeHead(200,{"Content-Type":"application/json","Content-Length":Buffer.byteLength(maintenanceBody)});res.end(maintenanceBody);
+    }
+    return;
+  }
   if(diagnosticEnabled&&(req.url==="/diagnostics-fixture"||req.url==="/diagnostics-fixture/state")){
     if(req.method!=="GET"||req.headers.cookie||req.headers.authorization){res.writeHead(405);res.end();return;}
     if(req.url==="/diagnostics-fixture"){
@@ -698,6 +717,30 @@ try {
   diagnosticEnabled=false;
   console.log("THERMION_BROWSER_DIAGNOSTICS 19/19 PASS");
   console.log("THERMION_PRODUCT_DIAGNOSTICS_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_BOUNDED_DIAGNOSTIC_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:10,browser_cases:19,retained_max:8,resource_sample:"GENERATED_STRUCT_FIXTURE_ONLY",cpu_device_measured:false,rf_device_measured:false,installed_flash_observed:false,sdk_payload_sha256:diagnosticPayloads.map(x=>sha(Buffer.from(x)))}));
+  maintenanceEnabled=true;
+  const maintStart=requests.length;
+  await call("Page.navigate",{url:origin+"/maintenance-fixture"},session);
+  await until(()=>evaluate('document.body?.dataset.state==="unavailable"'),"maintenance first read");
+  const maintenanceCheck=async(body,expected)=>{
+    maintenanceBody=body;await evaluate('document.getElementById("refresh").click()');
+    await until(()=>evaluate('document.body.dataset.state==='+JSON.stringify(expected)),expected);
+    const v=await evaluate('({phase:document.getElementById("phase").textContent,transfer:document.getElementById("transfer").textContent,release:document.getElementById("release").textContent,selection:document.getElementById("selection").textContent,running:document.getElementById("running").textContent,installed:document.getElementById("installed").textContent,secure:document.getElementById("secure").textContent,authorization:document.getElementById("authorization").textContent,recovery:document.getElementById("recovery").textContent,controls:document.querySelectorAll("form,input,select,textarea,button").length})');
+    assert.equal(v.installed,"Unknown");assert.equal(v.secure,"Unverified");assert.equal(v.authorization,"Not authorized");assert.equal(v.recovery,"Trusted receipt required");assert.equal(v.controls,1);
+    if(expected==="invalid_wire"){assert.equal(v.phase,"Unknown");for(const k of ["transfer","release","selection","running"])assert.equal(v[k],"Not observed");}
+    else{const d=JSON.parse(body),labels={idle:"Idle",refused:"Refused",verified_transfer:"Verified transfer / lease held",draining:"Draining",lease_released:"Lease released",drained_released:"Drained and released",selected:"Selection observed",running_pending:"Running pending",running_rejected:"Running rejected",confirmed:"Confirmed fixture boot",rolled_back:"Rollback observed",unknown:"Unknown"};
+      assert.equal(v.phase,labels[d.phase]);assert.equal(v.transfer,d.transfer_verified?"Previously verified (fixture)":"Not observed");
+      for(const k of ["release","selection","running"])assert.equal(v[k],d[k+"_observed"]?"Observed (fixture)":"Not observed");
+    }
+    console.log("THERMION_BROWSER_MAINTENANCE_CASE "+expected+" PASS");
+  };
+  for(let i=0;i<maintenancePayloads.length;i++)await maintenanceCheck(maintenancePayloads[i],expectedMaintenance[i]);
+  const maintKnown=JSON.parse(maintenancePayloads[13]),maintPatch=p=>JSON.stringify({...maintKnown,...p});
+  for(const bad of [null,"{",maintPatch({write_authorized:true}),maintPatch({installed_image:"forged"}),maintPatch({secure_boot:"verified"}),maintPatch({selection_observed:false}),maintenancePayloads[13].replace('"schema":1','"schema":2,"schema":1'),maintenancePayloads[13]+" ".repeat(2048)])await maintenanceCheck(bad,"invalid_wire");
+  assert.equal(await evaluate('fetch("/maintenance-fixture/state",{method:"POST",body:"test"}).then(r=>r.status)'),405);
+  assert(requests.slice(maintStart).every(r=>!r.cookie&&!r.auth&&["/maintenance-fixture","/maintenance-fixture/state","/favicon.ico"].includes(r.path)));
+  maintenanceEnabled=false;
+  console.log("THERMION_BROWSER_MAINTENANCE 26/26 PASS");
+  console.log("THERMION_PRODUCT_MAINTENANCE_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_EXISTING_MAINTENANCE_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:17,browser_cases:26,device_write:false,installed_image_observed:false,secure_boot_verified:false,selected_listener_registered:false,sdk_payload_sha256:maintenancePayloads.map(x=>sha(Buffer.from(x)))}));
   assert.deepEqual(fixtureErrors,[],"SDK owner fixture errors");
   assert(["observed","unavailable","stale"].every(x=>ownerOutcomes.some(y=>y.state===x)),"real owner outcome coverage");
   const total=cases.length+11;

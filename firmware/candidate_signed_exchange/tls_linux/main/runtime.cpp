@@ -3,6 +3,7 @@
 #include "product_wifi.hpp"
 #include "product_printer.hpp"
 #include "product_diagnostics.hpp"
+#include "product_maintenance.hpp"
 #include "product_api.hpp"
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
@@ -1756,6 +1757,7 @@ extern "C" void app_main(){
     auto* mode=std::getenv("THM_TLS_CASE");
     if(mode&&std::strcmp(mode,"product_printer")==0)product_printer_fixture();
     if(mode&&std::strcmp(mode,"product_diagnostics")==0)product_diagnostics_fixture();
+    if(mode&&std::strcmp(mode,"product_maintenance")==0)product_maintenance_fixture();
     if(mode&&std::strcmp(mode,"product_wifi")==0)product_wifi_fixture();
     if(mode&&std::strcmp(mode,"product_preferences")==0)product_preferences_fixture();
     if(mode&&std::strcmp(mode,"product_api")==0)product_api_case();
