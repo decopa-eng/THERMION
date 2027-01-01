@@ -367,6 +367,51 @@ const snapshot = () => evaluate(`(() => {
     settingsText:document.getElementById("settings").textContent,
     settingsControls:document.getElementById("settings").querySelectorAll("input,select,textarea,button,a[href],form,[contenteditable]").length};
 })()`);
+
+const palettePath="../../../../assets/branding/palette.json";
+const paletteBytes=await readFile(new URL(palettePath,import.meta.url));
+const palette=JSON.parse(paletteBytes);
+const roles=[["--bg","dark_anthracite"],["--deep","deep_background"],["--cyan","turquoise"],["--heat","thermal_orange"],["--amber","thermal_amber"],["--silver","silver"],["--ti","titanium"]];
+const expectedPalette=roles.map(([,name])=>palette.colors.find(c=>c.name===name).hex.toLowerCase());
+const rgb=hex=>"rgb("+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(", ")+")";
+const premiumLayouts=[];
+async function premiumLayout(page,width,selected=false){
+  const result=await evaluate(`(()=>{const root=getComputedStyle(document.documentElement),cs=q=>getComputedStyle(document.querySelector(q)),rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
+  const cards=[...document.querySelectorAll(".grid>.card")].map(rect), button=document.getElementById("refresh");
+  const primary=document.querySelector("main>section[aria-live],.grid>.card:first-child");
+  return {viewport:innerWidth,scroll:document.documentElement.scrollWidth,palette:${JSON.stringify(roles.map(x=>x[0]))}.map(x=>root.getPropertyValue(x).trim().toLowerCase()),
+    bg:root.backgroundColor,fg:root.color,buttonBg:getComputedStyle(button).backgroundColor,buttonFg:getComputedStyle(button).color,buttonHeight:button.getBoundingClientRect().height,
+    heat:primary&&getComputedStyle(primary).borderTopColor,
+    selectedRoles:${selected}?[cs("aside").backgroundColor,cs(".grid>.card:first-child").borderTopColor,cs(".grid>.card:nth-child(3)").borderTopColor,cs(".grid>.card:nth-child(5)").borderTopColor,cs("aside").borderRightColor]:null,
+    tagline:document.querySelector(".brand small")?.textContent||null,cards};
+  })()`);
+  assert.equal(result.viewport,width,"premium viewport");
+  assert(result.scroll<=width,"premium horizontal overflow: "+page+" "+width);
+  assert.deepEqual(result.palette,expectedPalette,"palette tokens "+page);
+  assert.equal(result.bg,rgb(expectedPalette[0]));assert.equal(result.fg,rgb(expectedPalette[5]));
+  assert.equal(result.buttonBg,rgb(expectedPalette[2]));assert.equal(result.buttonFg,rgb(expectedPalette[1]));
+  assert(result.buttonHeight>=44,"usable refresh target");
+  assert.equal(result.heat,rgb(expectedPalette[3]),"thermal accent");
+  for(let i=0;i<result.cards.length;i++)for(let j=i+1;j<result.cards.length;j++){
+    const a=result.cards[i],b=result.cards[j];assert(a.x+a.w<=b.x+.5||b.x+b.w<=a.x+.5||a.y+a.h<=b.y+.5||b.y+b.h<=a.y+.5,"card overlap "+page);
+  }
+  if(selected){
+    assert.deepEqual(result.selectedRoles,[rgb(expectedPalette[1]),rgb(expectedPalette[3]),rgb(expectedPalette[2]),rgb(expectedPalette[4]),rgb(expectedPalette[6])],"applied brand roles");
+    assert.equal(result.tagline,"PRECISION THERMAL INTELLIGENCE");
+    assert.equal(result.cards.length,6);
+    if(width>=768)assert(result.cards[0].w>result.cards[1].w,"thermal hierarchy");
+    else if(width===390){assert(result.cards[0].w>result.cards[1].w&&Math.abs(result.cards[0].w-result.cards[5].w)<1,"mobile hero and printer fill row");}
+    else assert(result.cards.every(c=>Math.abs(c.w-result.cards[0].w)<1),"narrow single column");
+  }
+  premiumLayouts.push({page,width,palette:result.palette,bg:result.bg,fg:result.fg,button:result.buttonBg,heat:result.heat,roles:result.selectedRoles,overflow:false,card_overlap:false});
+}
+async function premiumFixture(page){
+  await premiumLayout(page,390);
+  await call("Emulation.setDeviceMetricsOverride",{width:1280,height:900,deviceScaleFactor:1,mobile:false},session);
+  try{await premiumLayout(page,1280);}
+  finally{await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true},session);}
+}
+
 const click = () => evaluate('document.getElementById("refresh").click(); document.getElementById("status").dataset.state');
 const count = ()=>requests.filter(x=>x.method==="GET"&&x.path==="/status").length;
 const expected = {
@@ -487,6 +532,7 @@ try {
   await until(()=>count()===1,"initial status request");
   checkVisual(await until(async()=>{const s=await snapshot();return s.state==="observed"?s:null;},"observed"),"observed");
   console.log("THERMION_BROWSER_STATUS_CASE observed observed PASS");
+  await premiumLayout("selected",1280,true);
   await navigation("desktop_navigation");
   // Keyboard activation, not a scripted click: the safe user action reaches a
   // new SDK owner. Focus indicator must be visible, browser renders outcome.
@@ -517,8 +563,13 @@ try {
     }
     await show(item);
   }
+  // Palette/geometry at tablet and narrow-phone widths, without additional status requests.
+  for(const [width,height] of [[768,1024],[320,700]]){
+    await call("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:true},session);await premiumLayout("selected",width,true);
+  }
   // Mobile viewport: verify real CSS sizing and all fields visible.
   await call("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true},session);
+  await premiumLayout("selected",390,true);
   await show({...cases[2],name:"mobile"});
   await navigation("mobile_navigation");
   // Delayed old response must never overwrite a newer response.
@@ -630,6 +681,7 @@ try {
   const wifiStart=requests.length;
   await call("Page.navigate",{url:origin+"/wifi-fixture"},session);
   await until(()=>evaluate('document.body?.dataset.state==="missing_profile"'),"Wi-Fi first read");
+  await premiumFixture("wifi");
   const wifiCheck=async (body,expected)=>{
     wifiBody=body;
     await evaluate('document.getElementById("refresh").click()');
@@ -659,6 +711,7 @@ try {
   const printerStart=requests.length;
   await call("Page.navigate",{url:origin+"/printer-fixture"},session);
   await until(()=>evaluate('document.body?.dataset.state==="unselected"'),"printer first read");
+  await premiumFixture("printer");
   const printerCheck=async(body,expected)=>{
     printerBody=body;await evaluate('document.getElementById("refresh").click()');
     await until(()=>evaluate('document.body.dataset.state==='+JSON.stringify(expected)),expected);
@@ -690,6 +743,7 @@ try {
   const diagnosticStart=requests.length;
   await call("Page.navigate",{url:origin+"/diagnostics-fixture"},session);
   await until(()=>evaluate('document.body?.dataset.state==="unavailable"'),"diagnostics first read");
+  await premiumFixture("diagnostic");
   const diagnosticCheck=async(body,expected)=>{
     diagnosticBody=body;await evaluate('document.getElementById("refresh").click()');
     await until(()=>evaluate('document.body.dataset.state==='+JSON.stringify(expected)),expected);
@@ -721,6 +775,7 @@ try {
   const maintStart=requests.length;
   await call("Page.navigate",{url:origin+"/maintenance-fixture"},session);
   await until(()=>evaluate('document.body?.dataset.state==="unavailable"'),"maintenance first read");
+  await premiumFixture("maintenance");
   const maintenanceCheck=async(body,expected)=>{
     maintenanceBody=body;await evaluate('document.getElementById("refresh").click()');
     await until(()=>evaluate('document.body.dataset.state==='+JSON.stringify(expected)),expected);
@@ -743,6 +798,9 @@ try {
   console.log("THERMION_PRODUCT_MAINTENANCE_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_EXISTING_MAINTENANCE_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:17,browser_cases:26,device_write:false,installed_image_observed:false,secure_boot_verified:false,selected_listener_registered:false,sdk_payload_sha256:maintenancePayloads.map(x=>sha(Buffer.from(x)))}));
   assert.deepEqual(fixtureErrors,[],"SDK owner fixture errors");
   assert(["observed","unavailable","stale"].every(x=>ownerOutcomes.some(y=>y.state===x)),"real owner outcome coverage");
+  assert.equal(premiumLayouts.length,12,"complete premium layout matrix");
+  console.log("THERMION_BROWSER_PREMIUM_UI 12/12 PASS");
+  console.log("THERMION_PRODUCT_PREMIUM_UI_EVIDENCE "+JSON.stringify({scope:"ACTUAL_CHROMIUM_EXACT_SELECTED_ASSET_AND_HOST_FIXTURES",cases:12,palette_source_sha256:sha(paletteBytes),token_roles:roles,layouts:premiumLayouts,selected_asset_modified:true,device_listener_registered:false}));
   const total=cases.length+11;
   console.log("THERMION_PRODUCT_UI_EVIDENCE "+JSON.stringify({owner_reads:ownerOutcomes.length,owner_states:[...new Set(ownerOutcomes.map(x=>x.state))],owner_outcomes:ownerOutcomes,packed_sha256:sha(packed),packed_bytes:packed.length,raw_sha256:sha(asset),brand_source_sha256:sha(brandSource),brand_derivative_sha256:sha(brandBytes),logo_decoded:true,favicon_bound:true,keyboard_refresh:true,contrast_aa:true,history_bound:3,local_parity:true,scope:"SDK_LINUX_FIXTURE_ONLY_NO_TARGET_LISTENER"}));
   console.log("THERMION_BROWSER_STATUS_EVIDENCE "+JSON.stringify({

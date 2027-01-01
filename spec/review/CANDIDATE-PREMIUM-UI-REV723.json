@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; generated protocol fixture vectors only, no reference firmware or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 723,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-21-01",
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "input_commit": "b7416d08f75a275bd6d3de70df02e5c7c40bb5a6",
+  "input_content_tree": "ff290d03c2454080a4bfab6aa5e847864170f472",
+  "branch": "integration/rev723-premium-ui",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-MAINTENANCE-REV722-VERIFIED.json",
+  "previous_verified_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
+  "owner_instruction": "Owner assessed earlier design as too basic and brand palette unclear, explicitly authorized exactly Rev723 premium UI completion; stop after Rev723.",
+  "change": "PF-01 premium original-brand responsive refinement of actual embedded read-only panel and four isolated fixture views, preserving all operational gates.",
+  "changes": [
+    "Actual selected HTML: exact seven logo-derived tokens, an original dark/deep/titanium surface system, silver typography, cyan refresh and network accent, thermal-orange primary metric and amber safety/focus, original unchanged approved emblem crop with tagline, differentiated desktop/mobile grid and 320 px column layout.",
+    "Preserve the exact prior readable inline JavaScript as panel-script-source.js; compile offline using pinned esbuild 0.28.2 CLI with UTF-8, minify IIFE, replace inline CSP hashes over actual bytes. No new runtime dependency; prior status schema, routes, expiry, refusal and preference fixture logic retained. Raw/gzip limits unchanged.",
+    "Apply the same palette and surface/control design to Wi-Fi, printer, diagnostics and maintenance HTML fixture styles only. Existing fixture scripts unchanged; no new selected listener or operation.",
+    "Add visual layout checks to existing actual Chromium harness, read canonical palette.json and verify computed applied roles, thermal hierarchy, exact palette, 44 px touch control, no card overlap or horizontal overflow at 1280/768/390/320 and four isolated fixtures on desktop/mobile. No fabricated numeric measurement or control."
+  ],
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "expected_product_api_loopback_cases": 32,
+  "expected_wifi_sdk_cases": 16,
+  "expected_wifi_browser_cases": 23,
+  "expected_printer_projection_cases": 12,
+  "expected_printer_sdk_cases": 41,
+  "expected_printer_browser_cases": 50,
+  "local_focused": {
+    "browser": "Actual local Chrome CDP, prior exact recorded generated SDK fixture payloads, 12/12 layout checks; selected visual snapshot 1440,768,390,320; not actual SDK reinvocation.",
+    "raw_bytes": 16340,
+    "gzip_bytes": 7703,
+    "asset_sha256": "7a96b55e70c26480f9afe488775574bbdd3029761dcc77cdd999630cea188c1f",
+    "readable_script_sha256": "e22e10bbd3a6d05062522de76ec7c478d64f102b8f44c85b9853926c41144bc9",
+    "minifier": "esbuild 0.28.2 from preexisting local cache; no network acquisition",
+    "javascript": "node --check passed",
+    "actual_sdk": "Hosted exact CI required"
+  },
+  "prior_main_ci": {
+    "head": "b7416d08f75a275bd6d3de70df02e5c7c40bb5a6",
+    "source_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
+    "main_workflows": "6/6",
+    "main_jobs": "8/8",
+    "record_workflows": "4/4",
+    "all_jobs_exact_checkout": [
+      {
+        "id": 164767902077,
+        "name": "linux-sdk",
+        "run_id": 53207320255,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767901833,
+        "name": "docs-consistency",
+        "run_id": 53207320182,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767902171,
+        "name": "plan-consistency",
+        "run_id": 53207320216,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767901626,
+        "name": "review-preparation",
+        "run_id": 53207320218,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767901901,
+        "name": "neutral-specification",
+        "run_id": 53207320273,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767901680,
+        "name": "isolated-link",
+        "run_id": 53207320170,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767901909,
+        "name": "native (OFF)",
+        "run_id": 53207320170,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767901948,
+        "name": "native (ON)",
+        "run_id": 53207320170,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767595253,
+        "name": "review-preparation",
+        "run_id": 53207218678,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767595428,
+        "name": "neutral-specification",
+        "run_id": 53207218656,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767594877,
+        "name": "docs-consistency",
+        "run_id": 53207218610,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164767594963,
+        "name": "plan-consistency",
+        "run_id": 53207218632,
+        "conclusion": "success",
+        "exact_checkout": true
+      }
+    ]
+  },
+  "product_roadmap": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
+  "roadmap_packet": "PF-01",
+  "task_ids": [
+    "THM-WP-FWO-09",
+    "THM-WP-UI-01",
+    "THM-WP-UI-02",
+    "THM-WP-UI-03",
+    "THM-WP-UI-04",
+    "THM-WP-UI-09",
+    "THM-WP-UI-10",
+    "THM-WP-UI-12",
+    "THM-WP-UI-13",
+    "THM-WP-UI-14",
+    "THM-WP-UI-15",
+    "THM-WP-UI-16",
+    "THM-WP-UI-17",
+    "THM-WP-UI-18"
+  ],
+  "next_executable_action": "Complete exact Rev723 owner-authorized PF-01 premium presentation refinement: verify original palette roles, desktop/mobile visual hierarchy, existing truthful SDK/Chromium behavior and selected C3 asset/link fit; record, promote and stop after Rev723. No Rev724 or device/field, external operation, USB Flasher, flash/OTA/eFuse, independent/product acceptance or release authorized.",
+  "failed_attempts": [],
+  "expected_diagnostic_sdk_cases": 10,
+  "expected_diagnostic_browser_cases": 19,
+  "expected_maintenance_sdk_cases": 17,
+  "expected_maintenance_browser_cases": 26,
+  "expected_premium_layout_cases": 12,
+  "raw_asset_bound": 16384,
+  "gzip_asset_bound": 8192
+}
