@@ -1,5 +1,6 @@
 #include "../../selected_status_fixture.hpp"
 #include "product_preferences.hpp"
+#include "product_wifi.hpp"
 #include "product_api.hpp"
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
@@ -1751,6 +1752,7 @@ extern "C" void app_main(){
     auto* ca_path=std::getenv("THM_TLS_CA");
     auto* port_text=std::getenv("THM_TLS_PORT");
     auto* mode=std::getenv("THM_TLS_CASE");
+    if(mode&&std::strcmp(mode,"product_wifi")==0)product_wifi_fixture();
     if(mode&&std::strcmp(mode,"product_preferences")==0)product_preferences_fixture();
     if(mode&&std::strcmp(mode,"product_api")==0)product_api_case();
     if(mode&&std::strncmp(mode,"product_ui_",11)==0)product_ui_case(mode);

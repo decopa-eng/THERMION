@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; no reference firmware or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 719,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-17-01",
+    "THM-NR-17-02"
+  ],
+  "input_commit": "5d096db9768a4b5d02619198fa539aaa0a786b81",
+  "input_content_tree": "2d88e3b0f464ce4dc0414b3cfd56fd8ee0bd6a13",
+  "branch": "integration/rev719-wifi-first-run",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-API-REV718-VERIFIED.json",
+  "previous_verified_commit": "65fcb351a7f134ba013e686a09799a69d75e2a5d",
+  "owner_instruction": "Explicit owner resumed Rev719 / PF-04 only; stop after exact verified revision.",
+  "change": "PF-04: actual SDK Linux candidate Wi-Fi profile/setup/station event/owner lifecycle, emulated NVS and explicit synthetic station producer with separately rendered isolated Chromium first-run states.",
+  "changes": [
+    "Make the existing bounded StationEventQueue available on SDK Linux using the native mutex lane, not the SDK RF adapter. Bind actual CandidateApplication, StationCredentialSlot, StationTrialDriver, NvsWifiProfileBackend and SdkNetworkOwnerLoop.",
+    "Demonstrate absent profile refusal, explicit fixture bootstrap only, invalid input, association/IP without admission, local confirmation and NVS readback, loss, old borrower rejection, fresh explicitly approved restore, cancellation, foreign event and before/after-commit uncertainty.",
+    "Retain local mock dashboard/STOP under all network outcomes; no service/trust admission. No secret or profile identifier in output. Close owners and reopen emulated partition; no auto retry, no repair, no secret writes.",
+    "Read-only separate host loopback Chromium setup fixture validates and projects exact SDK result bytes; no mutation or selected device listener. Existing selected embedded web asset unchanged."
+  ],
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "expected_product_api_loopback_cases": 32,
+  "expected_wifi_sdk_cases": 16,
+  "expected_wifi_browser_cases": 23,
+  "local_focused": {
+    "python": "py_compile passed",
+    "javascript": "node --check passed",
+    "diff": "git diff --check passed",
+    "actual_sdk": "Hosted exact CI required; local SDK unavailable"
+  },
+  "prior_main_ci": {
+    "head": "5d096db9768a4b5d02619198fa539aaa0a786b81",
+    "source_commit": "65fcb351a7f134ba013e686a09799a69d75e2a5d",
+    "main_workflows": "6/6",
+    "main_jobs": "8/8",
+    "record_workflows": "4/4",
+    "main_ci": "All completed success, C3 run 53193887814 job 164725287701"
+  },
+  "product_roadmap": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
+  "roadmap_packet": "PF-04",
+  "task_ids": [
+    "THM-WP-WFO-01",
+    "THM-WP-WFO-02",
+    "THM-WP-WFO-03"
+  ],
+  "next_executable_action": "Complete exact Rev719 / PF-04 source CI, verify scoped SDK Linux Wi-Fi first-run/readiness and isolated Chromium presentation, record and promote to main; pause after verified Rev719. No physical/device/field, USB Flasher, radio, real credentials/peers, selected product listener, independent/product acceptance or release.",
+  "failed_attempts": []
+}

@@ -5,6 +5,7 @@ import os
 import pathlib
 import re
 import socket
+import shutil
 import ssl
 import subprocess
 import sys
@@ -157,6 +158,21 @@ def execute(binary, directory, mode, publish=True):
 
 def main():
     binary=pathlib.Path(sys.argv[1]).resolve(strict=True)
+    # Private emulated partition, no radio or device I/O; preserve exact SDK bytes.
+    with tempfile.TemporaryDirectory(prefix="thermion-wifi-") as work:
+        shutil.copyfile(binary.parent/"partition_table"/"partition-table.bin", pathlib.Path(work)/"partition-table.bin")
+        wifi=subprocess.run([str(binary)],cwd=work,env=dict(os.environ,THM_TLS_CASE="product_wifi"),
+                            timeout=25,capture_output=True,text=True)
+        print(wifi.stdout,end="")
+        print(wifi.stderr,end="",file=sys.stderr)
+        states=[json.loads(line.removeprefix("THERMION_PRODUCT_WIFI_STATE ")) for line in wifi.stdout.splitlines()
+                if line.startswith("THERMION_PRODUCT_WIFI_STATE ")]
+        expected=["missing_profile","first_run","invalid_input","testing","associated","ip_ready",
+                  "profile_confirmed","connection_lost","old_session_refused","reconnect_pending","restored",
+                  "canceled","foreign_event_refused","persist_failed_before","persist_uncertain_after","restart_after_uncertainty"]
+        if (wifi.returncode or [item["state"] for item in states]!=expected or
+                "THERMION_PRODUCT_WIFI_JOURNEY 16/16 PASS" not in wifi.stdout.splitlines()):
+            raise RuntimeError("SDK Wi-Fi owner journey failed")
     # Actual local response and canonical EOF-framed request/one-shot ownership.
     web=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="preview_loopback"),
                        timeout=12,capture_output=True,text=True)

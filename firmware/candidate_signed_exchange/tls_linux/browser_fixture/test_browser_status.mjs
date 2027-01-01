@@ -29,6 +29,10 @@ for (const line of lines) {
 assert.equal(payloads.size,3,"actual SDK payloads missing");
 for (const marker of ["THERMION_SDK_SELECTED_STATUS_PROJECTION 3/3","THERMION_SDK_TLS_RUNTIME 9/9"])
   assert.equal(lines.filter(line=>line===marker).length,1,"SDK success marker missing");
+const wifiPayloads = lines.filter(line=>line.startsWith("THERMION_PRODUCT_WIFI_STATE ")).map(line=>line.slice("THERMION_PRODUCT_WIFI_STATE ".length));
+const expectedWifiStates=["missing_profile","first_run","invalid_input","testing","associated","ip_ready","profile_confirmed","connection_lost","old_session_refused","reconnect_pending","restored","canceled","foreign_event_refused","persist_failed_before","persist_uncertain_after","restart_after_uncertainty"];
+assert.deepEqual(wifiPayloads.map(x=>JSON.parse(x).state),expectedWifiStates,"SDK Wi-Fi cases");
+assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_WIFI_JOURNEY 16/16 PASS").length,1);
 const observed = payloads.get("observed");
 const changed = patch => JSON.stringify({...JSON.parse(observed),...patch});
 const missingField = JSON.parse(observed); delete missingField.temperature;
@@ -189,6 +193,13 @@ async function stopPrefs(){
   await rm(prefDir,{recursive:true,force:true,maxRetries:3,retryDelay:100});prefDir=null;
 }
 const files = new Map([["/",{bytes:packed,type:"text/html; charset=utf-8"}]]);
+const wifiHtml=await readFile(new URL("./wifi_fixture.html",import.meta.url));
+const wifiText=wifiHtml.toString("utf8");
+const wifiStyle=/<style>([\s\S]*?)<\/style>/.exec(wifiText);
+const wifiScript=/<script>([\s\S]*?)<\/script>/.exec(wifiText);
+assert(wifiStyle&&wifiScript);
+const wifiCsp="default-src 'none'; script-src 'sha256-"+cspHash(wifiScript[1])+"' ; style-src 'sha256-"+cspHash(wifiStyle[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+let wifiEnabled=false,wifiBody=wifiPayloads[0];
 const requests = [];
 let scenario = cases[0];
 const server = createServer(async (req,res)=>{
@@ -196,6 +207,16 @@ const server = createServer(async (req,res)=>{
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Content-Security-Policy",csp+"; frame-ancestors 'none'");
+  if(wifiEnabled&&(req.url==="/wifi-fixture"||req.url==="/wifi-fixture/state")){
+    if(req.method!=="GET"||req.headers.cookie||req.headers.authorization){res.writeHead(405);res.end();return;}
+    if(req.url==="/wifi-fixture"){
+      res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Content-Security-Policy":wifiCsp,"Content-Length":wifiHtml.length});res.end(wifiHtml);
+    }else{
+      if(wifiBody===null){res.writeHead(404,{"Content-Length":0});res.end();return;}
+      res.writeHead(200,{"Content-Type":"application/json","Content-Length":Buffer.byteLength(wifiBody)});res.end(wifiBody);
+    }
+    return;
+  }
   if(req.url==="/preferences"&&prefEnabled){
     const refuse=()=>{res.writeHead(400,{"Content-Length":"0"});res.end()};
     try{
@@ -545,6 +566,35 @@ try {
   await turn("no_automatic_repair",load,"unavailable",false,false,false,null,null,true);
   await stopPrefs();prefEnabled=false;
   console.log("THERMION_PRODUCT_PREFERENCES_EVIDENCE "+JSON.stringify({scope:"SDK_LINUX_EMULATED_NVS_ONLY",partition_table:prefPartition,cases:20,passed:20,owner_outcomes:prefOutcomes,owner_restart:"NVS_DEINIT_INIT_AND_FRESH_OWNER_PER_REQUEST",fault_history_unchanged:true,device_write:false,operational_intent:false,selected_listener_registered:false}));
+  wifiEnabled=true;
+  const wifiStart=requests.length;
+  await call("Page.navigate",{url:origin+"/wifi-fixture"},session);
+  await until(()=>evaluate('document.body?.dataset.state==="missing_profile"'),"Wi-Fi first read");
+  const wifiCheck=async (body,expected)=>{
+    wifiBody=body;
+    await evaluate('document.getElementById("refresh").click()');
+    await until(()=>evaluate('document.body.dataset.state==='+JSON.stringify(expected)),expected);
+    const view=await evaluate('({state:document.body.dataset.state,link:document.getElementById("link").textContent,ip:document.getElementById("ip").textContent,generation:document.getElementById("generation").textContent,admission:document.getElementById("admission").textContent,trust:document.getElementById("trust").textContent,application:document.getElementById("application").textContent,local:document.getElementById("local").textContent,controls:document.querySelectorAll("form,input,select,textarea,button").length})');
+    assert.equal(view.trust,"Not admitted");assert.equal(view.application,"Unavailable");assert.equal(view.controls,1);
+    if(expected==="invalid"){
+      assert.equal(view.admission,"Not admitted");assert.equal(view.local,"Unavailable");assert.equal(view.generation,"Unavailable");assert.equal(view.ip,"Unavailable");
+    }else{
+      const v=JSON.parse(body);
+      assert.equal(view.admission,v.admission?"Fixture only":"Not admitted");
+      assert.equal(view.local,"Available (mock)");
+      assert.equal(view.generation,v.profile_generation===null?"Unavailable":String(v.profile_generation));
+      assert.equal(view.ip,{observed:"Observed (fixture)",not_observed:"Not observed",unavailable:"Unavailable"}[v.ip]);
+      assert.equal(view.link,v.link==="unavailable"?"Unavailable":"Associated");
+    }
+    console.log("THERMION_BROWSER_WIFI_CASE "+expected+" PASS");
+  };
+  for(let i=0;i<wifiPayloads.length;i++)await wifiCheck(wifiPayloads[i],expectedWifiStates[i]);
+  for(const bad of [null,"{",wifiPayloads[5].replace('"admission":false','"admission":true'),wifiPayloads[6].replace('"trust":"not_admitted"','"trust":"admitted"'),wifiPayloads[6].replace('"schema":1','"schema":2,"schema":1'),wifiPayloads[6]+" ".repeat(512)])await wifiCheck(bad,"invalid");
+  assert.equal(await evaluate('fetch("/wifi-fixture/state",{method:"POST",body:"test"}).then(r=>r.status)'),405);
+  assert(requests.slice(wifiStart).every(r=>!r.cookie&&!r.auth&&["/wifi-fixture","/wifi-fixture/state","/favicon.ico"].includes(r.path)));
+  wifiEnabled=false;
+  console.log("THERMION_BROWSER_WIFI 23/23 PASS");
+  console.log("THERMION_PRODUCT_WIFI_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_OWNER_NVS_AND_CHROMIUM_FIXTURE",sdk_cases:16,browser_cases:23,radio_activated:false,device_write:false,physical_acceptance:false,sdk_payload_sha256:wifiPayloads.map(x=>sha(Buffer.from(x)))}));
   assert.deepEqual(fixtureErrors,[],"SDK owner fixture errors");
   assert(["observed","unavailable","stale"].every(x=>ownerOutcomes.some(y=>y.state===x)),"real owner outcome coverage");
   const total=cases.length+11;

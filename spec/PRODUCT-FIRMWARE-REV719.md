@@ -1,0 +1,21 @@
+# Rev719 / PF-04 — first-run Wi-Fi and readiness lifecycle
+
+Input main `5d096db9768a4b5d02619198fa539aaa0a786b81`; [candidate](review/CANDIDATE-PRODUCT-WIFI-REV719.json). **PENDING_EXACT_CI** — no product acceptance.
+
+## Scope
+- SDK Linux reuses actual candidate root, local volatile credential slot, station trial driver, bounded station-event collector, Wi-Fi profile/setup owner, actual emulated SDK NVS and SDK task notification owner. Only the explicit isolated event producer and radio port are synthetic; no SDK radio entry point or real endpoint is called. On Linux the queue uses the existing native mutex lane; C3 retains its task-context critical section and adapter.
+- Missing THW1 selection is refused, not auto-created. A separate test-only seed creates a nonzero inert profile reference to permit an explicit first trial. The production empty-profile provisioning decision remains open. Valid local synthetic input is wiped; no SSID/password, profile identifier or actual IP is logged or persisted. Storage contains only the generation and opaque profile reference. Invalid input, wrong sequence, missing local approval and stale generation do not stage/commit an unauthorized request.
+- Station association and attributed IP events remain distinct from root network admission. Confirmed profile must pass actual SDK NVS commit/readback. Trust and application service remain unavailable even while the fixture is admitted. Actual local root dashboard remains available, STOP asserted, no active service, including loss and uncertainty. Retire old borrowed network port; explicit fresh owner/credential trial restores exactly the durable generation without generation increment or automatic reconnect.
+- Cancel retires the event stream; foreign association and late IP rejected. Fault injections before real SDK commit and after actual durable commit distinguish previous selection and changed selection, but neither permits admission, compensation or automatic retry. Fresh owner and NVS deinit/init verify persisted reference and no automatic restoration. This is a software emulation, not a power-cut durability or real producer-drain witness.
+- Browser fixture is a separate read-only, isolated loopback page. It consumes exact owner-produced status JSON; rejects malformed, missing, oversized, duplicate-key and contradictory data; leaves trust/service unavailable and clears prior admission on failure. No mutation endpoint or credential entry, no selected target asset change, no actual device listener. Validate Chromium separately from underlying SDK scenarios. No new target-resident product code; C3 exact compile/link identities and fit are independently measured.
+
+## Proposed application selection (PF-08 / D13, not authorized)
+Prefer station-first application network mode following explicit local selection and locally approved credential input. For unprovisioned products a bounded, time-limited AP provisioning mode is a **proposal only**: require independent board/RF/safety qualification, owner approval of physical mode selection, an authenticated local provisioning path, no open service or operational control, ephemeral secrets, explicit cancel/timeout, producer-fence and retirement before switching to STA. Do not auto-start AP, retain credentials or reconnect after loss by default. Re-entry requires a new approved attempt, exact persisted profile and attributed association/IP; trust and application readiness require separate PF-08 admission. Keep local status and STOP available during failure or cancellation. No BLE selected or implied. Actual credential store/key policy, scan/roam and reconnect policy, real RF and selected service resource envelope remain open under D13/PF-08/PF-11.
+
+## Original task crosswalk (product tasks remain open)
+
+| Task | Objective | Scoped disposition |
+|---|---|---|
+| THM-WP-WFO-01 | Connection manager | Existing owner integration in isolated fixture only; actual applicable product evidence remains required |
+| THM-WP-WFO-02 | AP and STA modes | Existing owner integration in isolated fixture only; actual applicable product evidence remains required |
+| THM-WP-WFO-03 | Reconnect algorithm | Existing owner integration in isolated fixture only; actual applicable product evidence remains required |

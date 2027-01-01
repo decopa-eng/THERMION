@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THERMION • Wi-Fi setup witness</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#111820;color:#eef3f8}body{margin:0}main{max-width:36rem;margin:auto;padding:2rem 1rem}h1{font-size:1.6rem}section{background:#202c37;border:1px solid #455364;border-radius:12px;padding:1.2rem}dl{display:grid;grid-template-columns:1fr 1.2fr;gap:.75rem}dd{margin:0;font-weight:600}p{line-height:1.5}button{background:#e6f2ff;color:#0d263d;border:0;border-radius:8px;padding:.8rem 1.1rem;font:inherit;font-weight:600}button:focus-visible{outline:3px solid #f8c25f}small{color:#b5c4d2}#message{min-height:3rem}
+</style>
+<main><small>THERMION · ISOLATED SOFTWARE FIXTURE</small><h1>Wi-Fi setup</h1>
+<section aria-live="polite"><h2 id="state">Waiting for status</h2><p id="message">No live device connection.</p>
+<dl><dt>Association</dt><dd id="link">Unavailable</dd><dt>IP evidence</dt><dd id="ip">Unavailable</dd><dt>Stored profile generation</dt><dd id="generation">Unavailable</dd><dt>Trial admission</dt><dd id="admission">Not admitted</dd><dt>Trust</dt><dd id="trust">Not admitted</dd><dt>Application service</dt><dd id="application">Unavailable</dd><dt>Local status</dt><dd id="local">Unavailable</dd></dl>
+<button id="refresh" type="button">Refresh status</button>
+<p><small>Simulated station events; radio not activated. No credentials, device connection or physical acceptance. This page cannot change settings.</small></p></section></main>
+<script>
+"use strict";
+const states={
+ missing_profile:["No profile","No maintained selection. Product provisioning requires separate approval.","unavailable","unavailable","unavailable",null,false],
+ first_run:["Ready for explicit setup","Fixture bootstrap profile is not a network connection.","idle","unavailable","unavailable",1,false],
+ invalid_input:["Input refused","Correct the local input before starting a new trial.","refused","unavailable","unavailable",1,false],
+ testing:["Testing","Awaiting a station association event.","testing","unavailable","unavailable",1,false],
+ associated:["Association observed","Awaiting an attributed IP event; no admission.","testing","associated","not_observed",1,false],
+ ip_ready:["IP observed","Awaiting explicit confirmation and durable readback.","testing","addressed","observed",1,false],
+ profile_confirmed:["Profile confirmed","Fixture admission only. Trust and application service remain unavailable.","committed","addressed","observed",2,true],
+ connection_lost:["Connection lost","Admission retired; local status remains available.","committed","unavailable","unavailable",2,false],
+ old_session_refused:["Previous session refused","Old admission cannot be reused.","refused","unavailable","unavailable",2,false],
+ reconnect_pending:["Reconnect pending","Fresh owner, fresh local approval required; no automatic reconnect.","idle","unavailable","unavailable",2,false],
+ restored:["Profile restored","Fresh explicitly approved fixture trial; no new profile generation.","committed","addressed","observed",2,true],
+ canceled:["Setup canceled","Trial retired; previous selection preserved.","canceled","unavailable","unavailable",2,false],
+ foreign_event_refused:["Foreign event refused","Unattributed station event cannot admit the service.","canceled","unavailable","unavailable",2,false],
+ persist_failed_before:["Save failed / uncertain","Previous selection read back; no service admission.","unknown","unavailable","unavailable",2,false],
+ persist_uncertain_after:["Save result uncertain","Changed selection read back; confirmation still unknown. Do not retry automatically.","unknown","unavailable","unavailable",3,false],
+ restart_after_uncertainty:["Restarted; setup pending","Stored selection observed; new trial requires explicit approval.","idle","unavailable","unavailable",3,false]
+};
+const el=id=>document.getElementById(id);
+let sequence=0;
+function clear(label,message){
+ document.body.dataset.state=label;el("state").textContent=message;el("message").textContent="No current valid evidence.";
+ for(const id of ["link","ip","generation","application","local"])el(id).textContent="Unavailable";
+ for(const id of ["admission","trust"])el(id).textContent="Not admitted";
+}
+async function refresh(){
+ const current=++sequence;clear("loading","Loading status");
+ const timeout=AbortSignal.timeout(2000);
+ try{
+  const r=await fetch("/wifi-fixture/state",{cache:"no-store",credentials:"omit",signal:timeout});
+  if(!r.ok||r.headers.get("content-type")!=="application/json"||r.headers.get("cache-control")!=="no-store")throw Error("metadata");
+  const size=Number(r.headers.get("content-length"));if(!Number.isSafeInteger(size)||size<1||size>512)throw Error("length");
+  const bytes=await r.arrayBuffer();if(bytes.byteLength!==size)throw Error("body");
+  const raw=new TextDecoder("utf-8",{fatal:true}).decode(bytes),v=JSON.parse(raw);
+  if(!v||JSON.stringify(v)!==raw||Object.keys(v).join()!=="schema,scope,state,setup,link,ip,profile_generation,admission,trust,application,local_status,radio,physical_acceptance"||
+     v.schema!==1||v.scope!=="sdk_linux_wifi_fixture"||!Object.hasOwn(states,v.state)||v.trust!=="not_admitted"||v.application!=="unavailable"||
+     v.local_status!=="available_mock"||v.radio!=="not_activated"||v.physical_acceptance!==false)throw Error("schema");
+  const row=states[v.state];
+  if(v.setup!==row[2]||v.link!==row[3]||v.ip!==row[4]||v.profile_generation!==row[5]||v.admission!==row[6])throw Error("state");
+  if(current!==sequence)return;
+  document.body.dataset.state=v.state;el("state").textContent=row[0];el("message").textContent=row[1];
+  el("link").textContent={unavailable:"Unavailable",associated:"Associated",addressed:"Associated"}[v.link];
+  el("ip").textContent={unavailable:"Unavailable",not_observed:"Not observed",observed:"Observed (fixture)"}[v.ip];
+  el("generation").textContent=v.profile_generation===null?"Unavailable":String(v.profile_generation);
+  el("admission").textContent=v.admission?"Fixture only":"Not admitted";
+  el("local").textContent="Available (mock)";
+ }catch{if(current===sequence)clear("invalid","Status unavailable");}
+}
+el("refresh").addEventListener("click",refresh);refresh();
+</script>
+</html>

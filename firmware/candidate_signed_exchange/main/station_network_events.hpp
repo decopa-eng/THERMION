@@ -5,12 +5,17 @@
 #include <array>
 #include <span>
 #ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "esp_event.h"
 #include "esp_netif.h"
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
 #else
 #include <mutex>
+#endif
+#ifdef ESP_PLATFORM
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #endif
 namespace thm::qualification {
 enum class StationEvent : std::uint8_t { associated, ipv4_ready, disconnected, ipv4_lost, stream_lost, started };
@@ -86,7 +91,7 @@ class StationEventQueue final {
     void retire_locked() noexcept;
     [[nodiscard]] bool enqueue_checked(StationEvent,std::optional<candidate::NetworkTick>,
         std::span<std::uint8_t const>) noexcept;
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
     portMUX_TYPE mux_=portMUX_INITIALIZER_UNLOCKED;
 #else
     std::mutex mux_{};
@@ -94,14 +99,14 @@ class StationEventQueue final {
     struct Guard {
         StationEventQueue& owner;
         explicit Guard(StationEventQueue& q) noexcept:owner(q){
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
             taskENTER_CRITICAL(&owner.mux_);
 #else
             owner.mux_.lock();
 #endif
         }
         ~Guard(){
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
             taskEXIT_CRITICAL(&owner.mux_);
 #else
             owner.mux_.unlock();
@@ -136,7 +141,7 @@ public:
     [[nodiscard]] candidate::NetworkStatusPort port() & noexcept;
     candidate::NetworkStatusPort port() &&=delete;
 };
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 // Caller owns an existing default event loop and station netif. Register
 // before station activity, from the serialized owner task (not a callback).
 // Keep both alive until successful detach and confirmed callback quiescence.

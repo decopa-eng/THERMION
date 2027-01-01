@@ -2,7 +2,7 @@
 #include "platform_clock.hpp"
 #include <limits>
 #include <algorithm>
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 #include "esp_wifi.h"
 #endif
 namespace thm::qualification {
@@ -180,7 +180,7 @@ NetworkStatusPort StationEventQueue::port() & noexcept {
         return static_cast<StationEventQueue*>(p)->current(now);
     }};
 }
-#ifdef ESP_PLATFORM
+#if defined(ESP_PLATFORM) && !defined(CONFIG_IDF_TARGET_LINUX)
 bool SdkStationEvents::attach_default() noexcept {
     if(attempted_)return false;
     attempted_=true;
