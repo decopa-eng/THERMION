@@ -1,5 +1,7 @@
 # THERMION — Software completion guide
 
+**Execution update — 2027-01-01:** Rev712 / RM-03 VERIFIED_SCOPED — integrated non-actuating selected application projection and 13-entry feature manifest, emitted once after successful selected startup/steady handoff. Exact source `fa1c4ca5634772d164acf649d74c8791929fd471`, tree `58a2b8d590544f2fd723a619d3831f9b426cb419`; 6/6 workflows, 8/8 exact checkout jobs; native 5484/5484 per profile (application 23/23), SDK Linux 9/9 (application 23/23, local panel 42/42), Chromium 25/25; actual selected C3 application 694816 B (-192 B vs Rev711), 87/93 isolated/selected first-party units. [Verified receipt](spec/review/CANDIDATE-SELECTED-APPLICATION-REV712-VERIFIED.json); [feature manifest](spec/SELECTED-APPLICATION-FEATURES.md). Selected storage, external transport and printer providers unconfigured; no actual device execution, control/physical/field work, USB Flasher, flash/OTA, product/independent acceptance or release. **PAUSED_BY_OWNER**. Next on explicit resume Rev713 / RM-04, read-only connectivity readiness and scoped optional advisory presentation; no Rev713 started.
+
 **Execution update — 2027-01-01:** Rev712/RM-03 explicitly resumed; [candidate](spec/review/CANDIDATE-SELECTED-APPLICATION-REV712.json) pending exact CI. Stop after verified Rev712.
 
 **Execution checkpoint 2027-01-01:** Rev711/RM-02 verified scoped, paused by owner. Next single Rev712/RM-03 on explicit resume; see [verified receipt](spec/review/CANDIDATE-SELECTED-LOCAL-PRESENTATION-REV711-VERIFIED.json).
