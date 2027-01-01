@@ -1,22 +1,21 @@
 <!doctype html>
-<html lang="tr">
+<html lang=tr>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cPGvueE8T9gp21tVP9fEDA6IXNzvRd6ks5tXSgu+lLA='; style-src 'sha256-zccfwoHOYmTRzrPie+gZJkyIebWtHxSAudEEJwOxUKc='; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
-<link id="brand-icon" rel="icon" type="image/webp">
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'sha256-3GEPhSYuzSAPZ86OWIsIFD6teoaTdwLD5Bk2wX1wFx0='; style-src 'sha256-U4Oh94O7X3XN+x1jSk6kgikXtPLrXFUYffb2wGo1Hh8='; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link id=brand-icon rel=icon type="image/webp">
 <title>THERMION | Cihaz paneli</title>
-<style>*{box-sizing:border-box}:root{color-scheme:dark;--bg:#070d14;--panel:#121d26;--line:#344554;--text:#ebeaf0;--muted:#b6c5cf;--cyan:#00ecf5;--amber:#ffbf76;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--text)}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}aside{position:sticky;top:0;height:100vh;padding:24px 16px;border-right:1px solid var(--line);background:#0c151d}.brand{display:flex;align-items:center;gap:8px;margin-bottom:28px}.brand img{width:54px;height:60px;border-radius:8px}.brand-name{font-weight:800;letter-spacing:.08em}.brand small{display:block;font-size:.67rem;color:var(--muted)}nav{display:grid;gap:5px}nav a{padding:10px;min-height:44px;border-radius:8px;color:var(--muted);font-weight:600}nav a:hover,nav a[aria-current]{background:#20343e;color:var(--cyan)}main{width:100%;max-width:1200px;margin:auto;padding:28px;min-width:0}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.2}h2{font-size:1.22rem}h3,dt,.note,.sub,.tag,footer{color:var(--muted);font-size:.85rem}.top,.group-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}button{background:#16434c;color:#eaffff;border:1px solid #478591;border-radius:9px;min-height:44px;padding:9px 14px;font-weight:700}button:hover{background:#255765}.notice{border:1px solid #735a3d;border-left:4px solid var(--amber);border-radius:12px;background:#241f1a;padding:14px;margin-bottom:16px}.notice[data-state=observed]{background:#15292e;border-color:#478591;border-left-color:var(--cyan)}.notice[data-state=invalid]{background:#302027;border-color:#ff9e99}.notice[data-state=loading]{background:var(--panel);border-color:var(--line)}.grid,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.panel,.history{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.value{font-size:1.18rem;font-weight:750;margin:8px 0 5px;overflow-wrap:anywhere}.note,dd{overflow-wrap:anywhere}.group{margin-top:26px;scroll-margin-top:12px}.row{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;padding:10px 0;border-top:1px solid var(--line)}dl{margin-top:9px}dd{text-align:right;font-size:.88rem;font-weight:600}.history{margin-top:12px}.history p{margin-top:4px}.disabled{color:var(--amber)}footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}@media(max-width:850px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{margin-bottom:10px}nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}nav a{text-align:center;font-size:.82rem;padding:10px 2px}main{padding:18px}}@media(max-width:580px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:1fr}.card,.panel{padding:12px}.top{flex-wrap:wrap}.value{font-size:1.05rem}}@media(max-width:350px){.grid{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}}</style>
+<style>*{box-sizing:border-box}:root{color-scheme:dark;--bg:#070d14;--panel:#121d26;--line:#344554;--muted:#b6c5cf;--cyan:#00ecf5;--amber:#ffbf76;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:#ebeaf0}body,h1,h2,h3,p,dl,dd{margin:0}a{color:inherit;text-decoration:none}button,select{font:inherit;min-height:44px}button{cursor:pointer;background:#16434c;color:#eaffff;border:1px solid #478591;padding:8px}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--amber)}.shell{display:grid;grid-template-columns:220px minmax(0,1fr)}aside{position:sticky;top:0;height:100vh;padding:16px;background:#0c151d}.brand{display:flex;align-items:center;gap:8px;margin-bottom:22px}.brand img{width:54px;height:60px}nav{display:grid;gap:4px}nav a{padding:10px;min-height:44px;color:var(--muted)}nav a:hover,nav a[aria-current]{background:#20343e;color:var(--cyan)}main{width:100%;padding:20px;min-width:0}h1{font-size:1.6rem}h2{font-size:1.22rem}h3,dt,.note,.sub,footer{color:var(--muted);font-size:.85rem}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.notice,.card,.panel,.history{background:var(--panel);border:1px solid var(--line);padding:12px;min-width:0}.notice{background:#241f1a;margin-bottom:12px;border-left:4px solid var(--amber)}.notice[data-state=observed]{background:#15292e;border-left-color:var(--cyan)}.notice[data-state=invalid]{background:#302027}.grid,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.value{font-weight:700;margin:6px 0}.value,.note,dd{overflow-wrap:anywhere}.group{margin-top:24px;}dl{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;margin-top:9px}dd{text-align:right;font-size:.85rem}footer{margin-top:12px}.disabled{color:var(--amber)}@media(max-width:850px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;padding:12px}nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav a{text-align:center;font-size:.82rem;padding:10px 2px}}@media(max-width:580px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:1fr}.top{flex-wrap:wrap}}@media(max-width:350px){.grid{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,1fr)}}</style>
 </head>
-<body><div class=shell><aside><div class=brand><img id=brand-logo alt="THERMION amblemi" width="72" height="80" src="data:image/webp;base64,UklGRhYFAABXRUJQVlA4IAoFAADQFQCdASpIAFAAPrlIm0qnJCIhszmdmOAXCWwAvGAW/jnA37fRztxOd688DfZt5o/zVgV/jvCHzTBLjUzt5c2oBmqeSH6tXp6gdSTt4+f//8rQJTIry2lChydjJQaRK2BYesx3Hjz5/oU7aTK8Yl3DrYweTrsZoSiNdrwBlmKolkkJqtDl7XGzaizuiFRi70D5Y2qvQiZDP7QQf8CPx5PGKehsk3ZzWI+/m9wnfKSKTd8tI30zoAAA/v63MZJy7P/VySrz13Q1RvQJtcpgVLmtuOzcoeMCeqjCK4Vwqf0/tjKdmqZfnzqx7fNxKjA57QHS4aiyL0xpdyUF3C6Ra7cmXWBfFdDz8R7DgXeIdYBKSdfIaH1Mnp33qJp8Qqpmfk7ozvYyh6aSUzMtlYJ4QYftJol8/XQWViZnz8UVy9sASBcv6u9cxWzk8j6zKi+LjuhB//K+osKcmaAJhjqk6Ymzul3GXF88CJxY+FP/lvgM9KNotKVjrzcP+jMXrr+EDY6d2Fckq4UeVn3XLPBIdhlLZq7QQodkePERfDnBKMrqt5lmmfU8Jt0HWgeN+oXicOJ4e9NjuyXwlBk2VwBa+Wnex1Mm1wJmX1X9AxN3jWjzK/LorYT5tGC3Uqdc/yzbrwt/lb7WLs2UXJCSOFisdhbVQ9Pl7EPqg1ksmJW5kTVyArH4NZHl81kUMcMJID862+r+jImKnxoNwTvb9ci5BzDxomQKMDC6gVy9DtbAf8Lcw5y7jnbWDu3eqiQaOeH74CZu5P51WElV/h9FYWodNvdeLxa8nx1ZdP1TlVkKV/wDSHrJTN7SkmjTEkf7Rzgu3dwJxJirG0Glv5toWiozf7ciHDsExkll53LYnkjoOArbIbKs1vNueWKdLsdk5kEffz5hp/ISLeUM8svz+QAbyVs/YPx7bwCSfSVKSxhKtdJ6FpQLWqrHJko+MGqQ2BJbyR+gxdb6MUQ/ovG67wlv1tt6WVsd+o40bIug+GEWoDuzffnFFkbFyno1/8S5FP5xdMRJr2hfaNhGLV5R+b4/vaiH+GiJRkXsghbKKZcB8fERVwoBC/LA0jVsemta/bb89BLwI4W5Y/wZH69iM+oOkYhi9gX7jWuco0R1tx7I4TlZkESPdXDM2CokzEqwObz75s9+PlfQakw19RrweUr/MfBICk3VXPrhHc511eVEkdLtN29qAI8Yg9dJYJtlFq0BWkkWy++FEzbpOaPz3LWDDd6a8ACRxCri+tOBdiDGBSkVKEffkCjNHP4SAhvt9Wk4iDpPQz6GP0fWh3QIQ14Li1O6KJz3V2QhlsM6k9sQcdQwLmAJBDa5Uq+hdpgZ3PCH/d+b1PV7QcmtlFbZFTs540SvAdjG7Ee9XVYU9uzE5pvOf5niNNC80+xRNTiEiZixUdGDTlkL0P+G6SM0SRNCPqvdkUAS3eXLODEe8bavKEMCb6HWfrwVUFJfopoEvzV6IFORRpJ2nULeaS9JI9aPa6Mm0/bZpJE6UTzJbvI+SVP5mpOTAxJedRhedhlQByNcFJdmzpBljYmssg/H//fxHxFTO4dwv/RVjoRgDCTi14Vq2Q5JmYbr8pDTR1iehe7llONwh6iY0+k/uoT6x/g8IZUUHcuRxjTRLwDXDPlbw0PAUtor83vEXd4ApgGblZbdL4+i8rJxU17mtjBYOfyB4gZA8AEJgSCnAuNI3XakcIDeoFqZ7my+PI2SoAA="><div><div class=brand-name>THERMION</div><small>Precision Thermal Intelligence</small></div></div><nav aria-label="Panel bölümleri"><a id=nav-overview href="#overview">Genel bakış</a><a id=nav-identity href="#identity">Kimlik</a><a id=nav-diagnostics href="#diagnostics">Tanı</a><a id=nav-settings href="#settings">Ayarlar</a></nav></aside><main><section id=overview aria-labelledby=overview-title><div class=top><div><h1 id=overview-title>Genel bakış</h1><p class=sub>Yerel yazılım · Test profili</p></div><button id=refresh type=button>↻ Yenile</button></div><div class=notice id=status data-state="loading" role="status" aria-live="polite" aria-atomic="true"><div><strong id=summary>Veri bekleniyor</strong><p id=detail>Durum yanıtı okunuyor.</p></div></div><noscript><p class=note>JavaScript kapalı; veri yok.</p></noscript><div class=grid aria-label="Durum alanları"><article class=card><h3>Sıcaklık</h3><p id=temperature class=value>Ölçüm yok</p><p id=sensor class=note>Sensör doğrulanmadı.</p></article><article class=card><h3>Isıtıcı ve fan</h3><p id=outputs class=value>Bilinmiyor</p><p class=note>Fiziksel durum doğrulanmadı.</p></article><article class=card><h3>Ağ bağlantısı</h3><p id=network class=value>Bilinmiyor</p><p id=transport class=note>Bağlantı kanıtı yok.</p></article><article class=card><h3>Isıl doğrulama</h3><p id=thermal class=value>Bilinmiyor</p><p id=thermal-detail class=note>Termal kanıt yok.</p></article><article class=card><h3>Mantıksal STOP</h3><p id=stop class=value>Bilinmiyor</p><p class=note>Fiziksel çıkış kanıtı değil.</p></article><article class=card><h3>Yazıcı</h3><p id=printer class=value>Bilinmiyor</p><p id=printer-detail class=note>Kimlik ve bilgi yok.</p></article></div><div class=history><strong>Okuma geçmişi · Bu oturum</strong><p id=history class=note>Henüz okuma yok.</p><p class=note>Panel yanıtları; ölçüm veya kalıcı kayıt değil.</p></div></section><section id=identity class=group aria-labelledby=identity-title><div class=group-head><h2 id=identity-title>Kimlik ve yetenekler</h2></div><div class=pair><article class=panel><h3>Cihaz kimliği</h3><dl><div class=row><dt>Kart</dt><dd id=board>Bilinmiyor</dd></div><div class=row><dt>Cihaz kimliği</dt><dd id=device-identity>Bilinmiyor</dd></div><div class=row><dt>Firmware sürümü</dt><dd id=firmware>Bilinmiyor</dd></div><div class=row><dt>Yapılandırma kimliği</dt><dd id=config-identity>Bilinmiyor</dd></div></dl></article><article class=panel><h3>Yazılım kapsamı</h3><dl><div class=row><dt>Durum şeması</dt><dd id=schema>Bilinmiyor</dd></div><div class=row><dt>Profil</dt><dd id=profile>Bilinmiyor</dd></div><div class=row><dt>Yerel ekran</dt><dd id=display>Bilinmiyor</dd></div><div class=row><dt>Web varlığı</dt><dd id=preview>Bilinmiyor</dd></div></dl></article></div></section><section id=diagnostics class=group aria-labelledby=diagnostics-title><div class=group-head><h2 id=diagnostics-title>Tanı</h2></div><div class=pair><article class=panel><h3>Sistem kaynakları</h3><dl><div class=row><dt>RAM</dt><dd id=ram>Ölçüm yok</dd></div><div class=row><dt>CPU</dt><dd id=cpu>Ölçüm yok</dd></div><div class=row><dt>Çalışma süresi</dt><dd id=uptime>Bilinmiyor</dd></div></dl></article><article class=panel><h3>Doğrulama kapsamı</h3><dl><div class=row><dt>Cihaz kabulü</dt><dd id=physical>Fiziksel kabul: doğrulanmadı.</dd></div><div class=row><dt>Veri kaynağı</dt><dd>Yerel yazılım örneği</dd></div><div class=row><dt>Bağlantı ve çalışma</dt><dd>Doğrulanmadı</dd></div></dl></article></div></section><section id=settings class=group aria-labelledby=settings-title><div class=group-head><h2 id=settings-title>Ayarlar</h2><span class=tag>SALT OKUNUR</span></div><article class=panel><h3>Yapılandırma özeti</h3><dl><div class=row><dt>Tercihler</dt><dd class=disabled>Kullanılamıyor</dd></div><div class=row><dt>Ağ ayarları</dt><dd class=disabled>Kullanılamıyor</dd></div><div class=row><dt>Çalışma modu / zamanlayıcı</dt><dd class=disabled>Kullanılamıyor</dd></div><div class=row><dt>Isıtıcı / fan kontrolü</dt><dd>Bu panelde sunulmuyor</dd></div><div class=row><dt>Yazıcı kurulumu</dt><dd class=disabled>Kullanılamıyor</dd></div><div class=row><dt>Bakım / güncelleme</dt><dd>İşlem yetkisi yok</dd></div></dl><p class=note>Salt okunur.</p></article></section><footer class=bottom>THERMION · Fiziksel cihaz doğrulanmadı.</footer></main></div>
+<body><div class=shell><aside><div class=brand><img id=brand-logo alt="THERMION amblemi" width=72 height=80 src="data:image/webp;base64,UklGRhYFAABXRUJQVlA4IAoFAADQFQCdASpIAFAAPrlIm0qnJCIhszmdmOAXCWwAvGAW/jnA37fRztxOd688DfZt5o/zVgV/jvCHzTBLjUzt5c2oBmqeSH6tXp6gdSTt4+f//8rQJTIry2lChydjJQaRK2BYesx3Hjz5/oU7aTK8Yl3DrYweTrsZoSiNdrwBlmKolkkJqtDl7XGzaizuiFRi70D5Y2qvQiZDP7QQf8CPx5PGKehsk3ZzWI+/m9wnfKSKTd8tI30zoAAA/v63MZJy7P/VySrz13Q1RvQJtcpgVLmtuOzcoeMCeqjCK4Vwqf0/tjKdmqZfnzqx7fNxKjA57QHS4aiyL0xpdyUF3C6Ra7cmXWBfFdDz8R7DgXeIdYBKSdfIaH1Mnp33qJp8Qqpmfk7ozvYyh6aSUzMtlYJ4QYftJol8/XQWViZnz8UVy9sASBcv6u9cxWzk8j6zKi+LjuhB//K+osKcmaAJhjqk6Ymzul3GXF88CJxY+FP/lvgM9KNotKVjrzcP+jMXrr+EDY6d2Fckq4UeVn3XLPBIdhlLZq7QQodkePERfDnBKMrqt5lmmfU8Jt0HWgeN+oXicOJ4e9NjuyXwlBk2VwBa+Wnex1Mm1wJmX1X9AxN3jWjzK/LorYT5tGC3Uqdc/yzbrwt/lb7WLs2UXJCSOFisdhbVQ9Pl7EPqg1ksmJW5kTVyArH4NZHl81kUMcMJID862+r+jImKnxoNwTvb9ci5BzDxomQKMDC6gVy9DtbAf8Lcw5y7jnbWDu3eqiQaOeH74CZu5P51WElV/h9FYWodNvdeLxa8nx1ZdP1TlVkKV/wDSHrJTN7SkmjTEkf7Rzgu3dwJxJirG0Glv5toWiozf7ciHDsExkll53LYnkjoOArbIbKs1vNueWKdLsdk5kEffz5hp/ISLeUM8svz+QAbyVs/YPx7bwCSfSVKSxhKtdJ6FpQLWqrHJko+MGqQ2BJbyR+gxdb6MUQ/ovG67wlv1tt6WVsd+o40bIug+GEWoDuzffnFFkbFyno1/8S5FP5xdMRJr2hfaNhGLV5R+b4/vaiH+GiJRkXsghbKKZcB8fERVwoBC/LA0jVsemta/bb89BLwI4W5Y/wZH69iM+oOkYhi9gX7jWuco0R1tx7I4TlZkESPdXDM2CokzEqwObz75s9+PlfQakw19RrweUr/MfBICk3VXPrhHc511eVEkdLtN29qAI8Yg9dJYJtlFq0BWkkWy++FEzbpOaPz3LWDDd6a8ACRxCri+tOBdiDGBSkVKEffkCjNHP4SAhvt9Wk4iDpPQz6GP0fWh3QIQ14Li1O6KJz3V2QhlsM6k9sQcdQwLmAJBDa5Uq+hdpgZ3PCH/d+b1PV7QcmtlFbZFTs540SvAdjG7Ee9XVYU9uzE5pvOf5niNNC80+xRNTiEiZixUdGDTlkL0P+G6SM0SRNCPqvdkUAS3eXLODEe8bavKEMCb6HWfrwVUFJfopoEvzV6IFORRpJ2nULeaS9JI9aPa6Mm0/bZpJE6UTzJbvI+SVP5mpOTAxJedRhedhlQByNcFJdmzpBljYmssg/H//fxHxFTO4dwv/RVjoRgDCTi14Vq2Q5JmYbr8pDTR1iehe7llONwh6iY0+k/uoT6x/g8IZUUHcuRxjTRLwDXDPlbw0PAUtor83vEXd4ApgGblZbdL4+i8rJxU17mtjBYOfyB4gZA8AEJgSCnAuNI3XakcIDeoFqZ7my+PI2SoAA="><b>THERMION</b></div><nav aria-label="Panel bölümleri"><a id=nav-overview href=#overview>Genel bakış</a><a id=nav-identity href=#identity>Kimlik</a><a id=nav-diagnostics href=#diagnostics>Tanı</a><a id=nav-settings href=#settings>Ayarlar</a></nav></aside><main><section id=overview><div class=top><div><h1>Genel bakış</h1></div><button id=refresh>↻ Yenile</button></div><div class=notice id=status data-state=loading role=status aria-atomic=true><strong id=summary>Veri bekleniyor</strong><p id=detail>Durum yanıtı okunuyor.</p></div><noscript><p class=note>JavaScript kapalı; veri yok.</p></noscript><div class=grid><article class=card><h3>Sıcaklık</h3><p id=temperature class=value>Ölçüm yok</p><p id=sensor class=note>Sensör doğrulanmadı.</p></article><article class=card><h3>Isıtıcı ve fan</h3><p id=outputs class=value>Bilinmiyor</p></article><article class=card><h3>Ağ bağlantısı</h3><p id=network class=value>Bilinmiyor</p><p id=transport class=note>Bağlantı kanıtı yok.</p></article><article class=card><h3>Isıl doğrulama</h3><p id=thermal class=value>Bilinmiyor</p><p id=thermal-detail class=note>Termal kanıt yok.</p></article><article class=card><h3>Mantıksal STOP</h3><p id=stop class=value>Bilinmiyor</p></article><article class=card><h3>Yazıcı</h3><p id=printer class=value>Bilinmiyor</p><p id=printer-detail class=note>Kimlik ve bilgi yok.</p></article></div><div class=history><strong>Okuma geçmişi · Bu oturum</strong><p id=history class=note>Henüz okuma yok.</p><small>Kalıcı değil.</small></div></section><section id=identity class=group><h2>Kimlik ve yetenekler</h2><div class=pair><article class=panel><h3>Cihaz kimliği</h3><dl><dt>Kart</dt><dd id=board>Bilinmiyor</dd><dt>Cihaz kimliği</dt><dd id=device-identity>Bilinmiyor</dd><dt>Firmware sürümü</dt><dd id=firmware>Bilinmiyor</dd><dt>Yapılandırma kimliği</dt><dd id=config-identity>Bilinmiyor</dd></dl></article><article class=panel><h3>Yazılım kapsamı</h3><dl><dt>Durum şeması</dt><dd id=schema>Bilinmiyor</dd><dt>Profil</dt><dd id=profile>Bilinmiyor</dd><dt>Yerel ekran</dt><dd id=display>Bilinmiyor</dd><dt>Web varlığı</dt><dd id=preview>Bilinmiyor</dd></dl></article></div></section><section id=diagnostics class=group><h2>Tanı</h2><div class=pair><article class=panel><h3>Sistem kaynakları</h3><dl><dt>RAM</dt><dd id=ram>Ölçüm yok</dd><dt>CPU</dt><dd id=cpu>Ölçüm yok</dd><dt>Çalışma süresi</dt><dd id=uptime>Bilinmiyor</dd></dl></article><article class=panel><h3>Doğrulama kapsamı</h3><dl><dt>Cihaz kabulü</dt><dd id=physical>Fiziksel kabul: doğrulanmadı.</dd></dl></article></div></section><section id=settings class=group><div class=top><h2>Ayarlar</h2><span id=scope>SALT OKUNUR</span></div><article class=panel><dl><dt>Tercihler</dt><dd id=pref class=disabled>Kullanılamıyor</dd><dt>Ağ ayarları</dt><dd class=disabled>Kullanılamıyor</dd><dt>Çalışma modu / zamanlayıcı</dt><dd class=disabled>Kullanılamıyor</dd><dt>Isıtıcı / fan kontrolü</dt><dd>Bu panelde sunulmuyor</dd><dt>Yazıcı kurulumu</dt><dd class=disabled>Kullanılamıyor</dd><dt>Bakım / güncelleme</dt><dd>İşlem yetkisi yok</dd></dl></article></section><footer>THERMION · Fiziksel cihaz doğrulanmadı.</footer></main></div>
 <script>
 const $=id=>document.getElementById(id),put=(id,v)=>{$(id).textContent=v};
 $("brand-icon").href=$("brand-logo").src;
 const LIMIT=512, fixed={schema:1,scope:"selected_local_fixture",logical_stop:"asserted_mock",board:"unqualified",sensor:"unavailable",temperature:null,heater:"unobserved",fan:"unobserved",wifi:"unconfigured",display:"disabled",api:"unavailable",printer:"unconfigured",transport:"unavailable",physical_acceptance:"not_verified"};
 const keys=[...Object.keys(fixed),"thermal","preview"];
-class StatusError extends Error{constructor(state){super(state);this.state=state}}
-const missing=()=>new StatusError("missing"),invalid=()=>new StatusError("invalid");
+class SE extends Error{constructor(state){super(state);this.state=state}}
+const missing=()=>new SE("missing"),invalid=()=>new SE("invalid");
 function decode(text){
 if(!text.length)throw missing();
 if(new TextEncoder().encode(text).length>LIMIT)throw invalid();
@@ -28,7 +27,8 @@ if(Object.entries(fixed).some(([k,x])=>v[k]!==x)||!["mock_denial_observed","unav
 if(v.preview!==(v.thermal==="mock_denial_observed"?"static_only":"unavailable"))throw invalid();
 return v;
 }
-async function read(r){
+const opt={cache:"no-store",credentials:"omit",redirect:"error",mode:"same-origin"};
+async function read(r,dec=decode){
 if([204,401,403,404,503].includes(r.status)){await r.body?.cancel();throw missing()}
 if(r.status!==200||r.redirected||r.headers.get("content-type")!=="application/json"||r.headers.get("cache-control")!=="no-store"){await r.body?.cancel();throw invalid()}
 const size=r.headers.get("content-length");
@@ -39,10 +39,10 @@ try{for(;;){const {done,value}=await reader.read();if(done)break;if(value.byteLe
 finally{try{await reader.cancel()}catch{}reader.releaseLock()}
 if(size!==null&&used!==Number(size))throw invalid();
 let text;try{text=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bytes.subarray(0,used))}catch{throw invalid()}
-return decode(text);
+return dec(text);
 }
-const blank={thermal:"Bilinmiyor","thermal-detail":"Termal kanıt yok.",stop:"Bilinmiyor",temperature:"Ölçüm yok",sensor:"Sensör doğrulanmadı.",outputs:"Bilinmiyor",network:"Bilinmiyor",transport:"Bağlantı kanıtı yok.",preview:"Bilinmiyor",board:"Bilinmiyor",display:"Yerel ekran durumu bilinmiyor.",printer:"Bilinmiyor","printer-detail":"Kimlik ve bilgi yok.",physical:"Fiziksel kabul: doğrulanmadı.",schema:"Bilinmiyor",profile:"Bilinmiyor"};
-const messages={
+const blank=Object.fromEntries("thermal thermal-detail stop temperature sensor outputs network transport preview board display printer printer-detail physical schema profile".split(" ").map(id=>[id,$(id).textContent]));blank.display="Yerel ekran durumu bilinmiyor.";
+const msg={
 loading:["Veri bekleniyor","Durum yanıtı okunuyor."],
 missing:["Durum verisi eksik","Yanıt eksik; alanlar temizlendi."],
 invalid:["Geçersiz durum verisi","Yanıt reddedildi; alanlar temizlendi."],
@@ -51,7 +51,7 @@ observed:["Mock engelleme gözlendi","Yalnızca yerel yazılım örneği; fiziks
 unavailable:["Termal kanıt kullanılamıyor","Henüz doğrulanmış mock gözlemi yok."],
 stale:["Önceki kanıt geçersiz","Önceki mock kanıtı güncel değil."]
 };
-function render(state,v){
+function draw(state,v){
 for(const [id,x] of Object.entries(blank))put(id,x);
 if(v){
 const info={stop:"Mock STOP etkin",sensor:"Sensör verisi kullanılamıyor.",outputs:"Gözlenmedi",network:"Yapılandırılmadı",transport:"API ve taşıma kullanılamıyor; harici güven onaylanmadı.",board:"Doğrulanmamış kart",display:"Yerel ekran devre dışı.",printer:"Yapılandırılmadı","printer-detail":"Sağlayıcı seçilmedi; kimlik, ilerleme ve ölçüm yok.",preview:v.preview==="static_only"?"Gömülü önizleme":"Kullanılamıyor",schema:"1 · Yerel örnek",profile:"Yapılandırılmamış test profili"};
@@ -59,32 +59,58 @@ for(const [id,x] of Object.entries(info))put(id,x);
 const t={observed:["Mock engelleme gözlendi","Fiziksel ölçüm yok."],stale:["Geçersizleşmiş kanıt","Güncel değil."],unavailable:["Kullanılamıyor","Henüz gözlem yok."]}[state];
 put("thermal",t[0]);put("thermal-detail",t[1]);
 }
-put("summary",messages[state][0]);put("detail",messages[state][1]);$("status").dataset.state=state;
+put("summary",msg[state][0]);put("detail",msg[state][1]);$("status").dataset.state=state;
 }
-let generation=0,active=null,lease;const history=[];
+let generation=0,active=null,l;const history=[];
 function record(state){history.unshift(({observed:"Doğrulanmış örnek yanıt",unavailable:"Kanıt yok",stale:"Eski kanıt",missing:"Eksik yanıt",invalid:"Reddedilen yanıt"})[state]);history.length=Math.min(3,history.length);put("history",history.join(" · "))}
-function expire(){++generation;active?.abort();active=null;clearTimeout(lease);render("expired")}
+function expire(){++generation;active?.abort();active=null;clearTimeout(l);draw("expired")}
 async function refresh(){
 if(document.hidden||!navigator.onLine){expire();return}
-clearTimeout(lease);const turn=++generation;active?.abort();
-const c=new AbortController();active=c;render("loading");
-const timer=setTimeout(()=>c.abort(),2000);
+clearTimeout(l);const n0=++generation;active?.abort();
+const c=new AbortController();active=c;draw("loading");
+const tm=setTimeout(()=>c.abort(),2000);
 try{
-const r=await fetch("/status",{method:"GET",cache:"no-store",credentials:"omit",redirect:"error",mode:"same-origin",signal:c.signal,headers:{Accept:"application/json"}});
-const v=await read(r);if(turn!==generation)return;
-if(c.signal.aborted){render("missing");record("missing");return}
-const state=v.thermal==="mock_denial_observed"?"observed":v.thermal;render(state,v);record(state);
-lease=setTimeout(()=>{if(turn===generation)expire()},8000);
-}catch(e){if(turn===generation){const state=e instanceof StatusError?e.state:"missing";render(state);record(state)}}
-finally{clearTimeout(timer);if(turn===generation)active=null}
+const r=await fetch("/status",{method:"GET",...opt,signal:c.signal,headers:{Accept:"application/json"}});
+const v=await read(r);if(n0!==generation)return;
+if(c.signal.aborted){draw("missing");record("missing");return}
+const state=v.thermal==="mock_denial_observed"?"observed":v.thermal;draw(state,v);record(state);
+l=setTimeout(()=>{if(n0===generation)expire()},8000);
+}catch(e){if(n0===generation){const state=e instanceof SE?e.state:"missing";draw(state);record(state)}}
+finally{clearTimeout(tm);if(n0===generation)active=null}
 }
 $("refresh").addEventListener("click",refresh);
-window.addEventListener("pagehide",expire);
-window.addEventListener("offline",expire);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)expire()});
+function life(f){for(const e of ["pagehide","offline"])window.addEventListener(e,f);document.addEventListener("visibilitychange",()=>{if(document.hidden)f()})}life(expire);
 window.addEventListener("pageshow",e=>{if(e.persisted)void refresh()});
 const nav=()=>{for(const a of document.querySelectorAll("nav a")){if(a.hash===(location.hash||"#overview"))a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")}};
 window.addEventListener("hashchange",nav);nav();void refresh();
+if(location.search==="?preferences=fixture"){
+const box=document.createElement("div");
+box.innerHTML='<button id=pread>Oku</button> <label>Ayrıntı <select id=pdetail><option>0<option>1<option>2<option>3</select></label> <button id=psave disabled>Kaydet</button><p id=pstate role=status></p>';
+$("pref").parentElement.after(box);put("scope","SDK NVS TESTİ");let cur=null,n0=0,l;const rb=$("pread"),sb=$("psave"),sel=$("pdetail");
+const st="loaded committed unchanged not_committed uncertain stale_generation invalid_preferences unavailable invalid_record unauthorized exhausted".split(" "),lbl="Okundu|Kaydedildi|Değişmedi|Kaydedilmedi|Belirsiz|Eski sürüm|Geçersiz tercih|Kullanılamıyor|Geçersiz kayıt|Yetkisiz|Sınır doldu".split("|");
+function pp(t){
+const v=JSON.parse(t),i=st.indexOf(v?.state);
+if(!v||JSON.stringify(v)!==t||Object.keys(v).join()!=="schema,scope,state,accepted,durable,notified,generation,detail"||v.schema!==1||v.scope!=="sdk_nvs_fixture"||i<0||[v.accepted,v.durable,v.notified].some(x=>typeof x!=="boolean")||v.notified&&!v.durable||v.durable!==(i<4)||v.accepted!==(i>0&&i<5)|| (v.durable?!(Number.isSafeInteger(v.generation)&&v.generation>0&&Number.isInteger(v.detail)&&v.detail>=0&&v.detail<=3):v.generation!==null||v.detail!==null))throw invalid();
+return v
+}
+function cp(msg){cur=null;sb.disabled=true;put("pref","Kullanılamıyor");put("pstate",msg)}
+async function pref(save){
+if(document.hidden||!navigator.onLine||save&&!cur)return;
+const pr=cur,n=++n0;clearTimeout(l);cp("Bekleniyor");rb.disabled=true;const c=new AbortController(),tm=setTimeout(()=>c.abort(),2000);
+try{
+const v=await read(await fetch("/preferences",{method:save?"POST":"GET",...opt,signal:c.signal,...(save?{headers:{"Content-Type":"application/json"},body:JSON.stringify({generation:pr.generation,detail:Number(sel.value)})}:{})}),pp);
+if(n!==n0||c.signal.aborted)return;
+if(!save&&v.accepted)throw invalid();
+put("pstate",lbl[st.indexOf(v.state)]+" · Kabul "+Number(v.accepted)+" / Kalıcı "+Number(v.durable)+" / Bildirim "+Number(v.notified));
+if(v.durable){cur=v.notified?v:null;put("pref","Sürüm "+v.generation+" · Ayrıntı "+v.detail);sel.value=v.detail;sb.disabled=!v.notified;l=setTimeout(()=>cp("Okuma süresi doldu"),8000)}
+}catch{if(n===n0)cp("Yanıt geçersiz; okuyun")}
+finally{clearTimeout(tm);if(n===n0)rb.disabled=false}
+}
+rb.onclick=()=>pref(false);sb.onclick=()=>pref(true);
+const lose=()=>{++n0;clearTimeout(l);cp("Okuma gerekli");rb.disabled=false};
+life(lose);
+}
+
 </script>
 </body>
 </html>

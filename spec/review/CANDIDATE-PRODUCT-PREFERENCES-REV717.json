@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; no reference implementation or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 717,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-13-01",
+    "THM-NR-13-02",
+    "THM-NR-14-01",
+    "THM-NR-14-02",
+    "THM-NR-14-03"
+  ],
+  "input_commit": "2d9e91153fb267700687a84f8c39aa5d5bd4f920",
+  "input_content_tree": "1edd46b17a74b9dfbdd54d775a442604050333f7",
+  "branch": "integration/rev717-product-preferences",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-UI-REV716-VERIFIED.json",
+  "previous_verified_commit": "be43336d7333883275b715bb3ba5fb5d7406deec",
+  "owner_instruction": "Explicit owner resumed Rev717 / PF-02 only; stop after exact verified revision.",
+  "change": "PF-02: typed passive display detail preference on actual SDK Linux emulated NVS, shared local/web outcome, no target route, no device write.",
+  "changes": [
+    "Use existing NvsLocalStorage and MockConfig with SelectedLocalPanel for schema/CAS/readback, partition reopen and fresh serialized owner per request.",
+    "Separate accepted, confirmed durable snapshot, and local notification; stale, invalid, before/after interruption, lost notification, missing provider, foreign domain, corrupt schema and explicit recovery; bounded local/web parity.",
+    "Only explicit SDK fixture view can request passive display detail; exact scope, canonical response, bounded loopback fixture and no credentials; default embedded target remains read-only with no listener. Fault history preserved and not restored as live safety evidence."
+  ],
+  "feature_manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 32,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "local_focused": {
+    "asset_raw_bytes": 16353,
+    "asset_gzip_bytes": 7481,
+    "asset_raw_sha256": "e19b01ba85c915bd043d28726da7e2bb187ae310a3b4a9a259b34d79c4ef8df2",
+    "asset_gzip_sha256": "1f47e385f577912d2562a53dcee15bbcf1964d71454df1cfb4f8fc43436ac2ab",
+    "asset_local_zlib": "1.4 (hosted exact bytes recorded separately)",
+    "syntax": "C++23 strict warning syntax with native NVS declaration stub; JS syntax and deterministic pack passed",
+    "browser_local": "Unavailable: launcher lacks executable; exact hosted SDK/Chromium mandatory"
+  },
+  "next_executable_action": "Complete exact Rev717 PF-02 source CI and verified record, then pause; PF-03 only on later explicit resume. No device, field, secrets, actual operating intent, independent or product acceptance, USB Flasher or release.",
+  "prior_main_ci": {
+    "head": "2d9e91153fb267700687a84f8c39aa5d5bd4f920",
+    "status": "Rev716 source 6/6 workflows, 8/8 jobs; record 4/4; scoped only"
+  },
+  "failed_attempts": [],
+  "product_roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
+  "product_scope_proposal": "spec/PRODUCT-FIRMWARE-REV717.md",
+  "roadmap_packet": "PF-02",
+  "task_ids": [
+    "THM-WP-NVS-01",
+    "THM-WP-NVS-02",
+    "THM-WP-NVS-03",
+    "THM-WP-NVS-04",
+    "THM-WP-NVS-05",
+    "THM-WP-NVS-06",
+    "THM-WP-NVS-07",
+    "THM-WP-NVS-08",
+    "THM-WP-NVS-09",
+    "THM-WP-NVS-10",
+    "THM-WP-NVS-11",
+    "THM-WP-NVS-12",
+    "THM-WP-TST-08"
+  ],
+  "expected_preference_browser_cases": 20
+}

@@ -6,7 +6,7 @@ import {createHash} from "node:crypto";
 import {spawn} from "node:child_process";
 import {gunzipSync} from "node:zlib";
 import {createServer} from "node:http";
-import {readFile, mkdtemp, rm, open, stat} from "node:fs/promises";
+import {readFile, mkdtemp, rm, open, stat, writeFile, rename, unlink} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {setTimeout as delay} from "node:timers/promises";
@@ -137,6 +137,47 @@ async function ownerResponse(item){
   assert.equal(one(output,"THERMION_PRODUCT_UI_OWNER "),"exact_once=1 replay_refused=1 local_parity=1 inhibited=1");
   ownerOutcomes.push({state:item.state,sha256:sha(body)});return body;
 }
+// Explicitly isolated host fixture. The selected target has no route.
+let prefDir,prefChild,prefExit,prefBusy=false,prefFault="",prefEnabled=false;
+const prefOutcomes=[];
+async function startPrefs(){
+  prefDir=await mkdtemp(join(tmpdir(),"thermion-pref-"));
+  const out=await open(join(prefDir,"out"),"wx"),err=await open(join(prefDir,"err"),"wx");
+  try{
+    prefChild=spawn(argv[1],[],{cwd:prefDir,stdio:["ignore",out.fd,err.fd],env:{PATH:process.env.PATH||"/usr/bin:/bin",LC_ALL:"C",THM_TLS_CASE:"product_preferences",GCOV_PREFIX:join(prefDir,"gcov"),GCOV_PREFIX_STRIP:"1"}});
+    prefExit=new Promise((resolve,reject)=>{prefChild.once("error",reject);prefChild.once("exit",resolve)});
+  }finally{await out.close();await err.close();}
+}
+async function preferenceCommand(command){
+  assert(!prefBusy,"serialized fixture requests");prefBusy=true;
+  try{
+    await writeFile(join(prefDir,"preference.input"),command,{flag:"wx"});
+    await rename(join(prefDir,"preference.input"),join(prefDir,"preference.request"));
+    const deadline=Date.now()+1800;
+    while(Date.now()<deadline){
+      if(prefChild.exitCode!==null)throw Error("preference owner exited: "+(await readFile(join(prefDir,"err"),"utf8")).slice(-512));
+      try{
+        const path=join(prefDir,"preference.response");
+        const text=await readFile(path,"utf8");await unlink(path);
+        assert(Buffer.byteLength(text)<=512&&text.endsWith("\n"),"bounded owner output");
+        const data=JSON.parse(text);assert.equal(text,JSON.stringify(data)+"\n");
+        prefOutcomes.push({command,...data});return text.trimEnd();
+      }catch(e){if(e.code!=="ENOENT")throw e;}
+      await delay(10);
+    }
+    throw Error("preference owner deadline");
+  }finally{prefBusy=false;}
+}
+async function stopPrefs(){
+  if(!prefDir)return;
+  if(prefChild?.exitCode===null){
+    await writeFile(join(prefDir,"preference.input"),"stop",{flag:"wx"});await rename(join(prefDir,"preference.input"),join(prefDir,"preference.request"));
+    await Promise.race([prefExit,delay(2000)]);if(prefChild.exitCode===null){prefChild.kill("SIGKILL");await prefExit;}
+  }
+  const err=await readFile(join(prefDir,"err"),"utf8");
+  assert.equal(prefChild.exitCode,0,"preference fixture cleanup "+err.slice(-512));
+  await rm(prefDir,{recursive:true,force:true,maxRetries:3,retryDelay:100});prefDir=null;
+}
 const files = new Map([["/",{bytes:packed,type:"text/html; charset=utf-8"}]]);
 const requests = [];
 let scenario = cases[0];
@@ -145,6 +186,24 @@ const server = createServer(async (req,res)=>{
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Content-Security-Policy",csp+"; frame-ancestors 'none'");
+  if(req.url==="/preferences"&&prefEnabled){
+    const refuse=()=>{res.writeHead(400,{"Content-Length":"0"});res.end()};
+    try{
+      if(req.headers.cookie||req.headers.authorization||req.headers.host!=="127.0.0.1:"+server.address().port)return refuse();
+      let command="read";
+      if(req.method==="POST"){
+        if(req.headers.origin!=="http://127.0.0.1:"+server.address().port||req.headers["content-type"]!=="application/json")return refuse();
+        let body="";for await(const chunk of req){body+=chunk.toString("utf8");if(Buffer.byteLength(body)>80)return refuse();}
+        let v;try{v=JSON.parse(body)}catch{return refuse()}
+        if(!v||JSON.stringify(v)!==body||Object.keys(v).join()!=="generation,detail"||!Number.isSafeInteger(v.generation)||v.generation<1||v.generation>9007199254740990||!Number.isInteger(v.detail)||v.detail<0||v.detail>3)return refuse();
+        command="save "+v.generation+" "+v.detail;
+      }else if(req.method!=="GET")return refuse();
+      const fault=prefFault;prefFault="";
+      const body=await preferenceCommand(["unavailable","wrong_domain","corrupt_schema"].includes(fault)?fault:(fault?fault+" ":"")+command);
+      res.writeHead(200,{"Content-Type":"application/json","Content-Length":Buffer.byteLength(body)});res.end(body);
+    }catch(e){fixtureErrors.push(String(e));if(!res.headersSent)res.writeHead(503);res.end();}
+    return;
+  }
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405,{"Allow":"GET, HEAD","Content-Length":"0"});res.end();return;
   }
@@ -165,7 +224,7 @@ const server = createServer(async (req,res)=>{
     else send();
     return;
   }
-  const file=files.get(req.url);
+  const file=files.get(req.url)||((prefEnabled&&req.url==="/?preferences=fixture")?files.get("/"):null);
   if(!file){res.writeHead(404,{"Content-Length":"0"});res.end();return;}
   res.writeHead(200,{"Content-Type":file.type,"Content-Encoding":"gzip","Content-Length":file.bytes.length});
   res.end(req.method==="HEAD"?undefined:file.bytes);
@@ -427,6 +486,55 @@ try {
   assert(pageRequests.every(r=>(r.url.startsWith(origin+"/")||r.url===brandUri)&&r.method==="GET"),"foreign browser request or method");
   assert(requests.every(r=>files.has(r.path)||r.path==="/status"||r.path==="/favicon.ico"),"unexpected requested route");
   console.log("THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS");
+  // PF02: actual SDK NVS owner, local panel and real Chromium. Existing
+  // PF01 status assertions above ran with no preference route or controls.
+  await startPrefs();prefEnabled=true;scenario=cases[0];
+  await call("Page.navigate",{url:origin+"/?preferences=fixture#settings"},session);
+  await until(async()=>{try{return await evaluate('!!document.getElementById("pread")')}catch{return false;}},"preference controls");
+  const pref=()=>evaluate(`({state:document.getElementById("pstate").textContent,value:document.getElementById("pref").textContent,disabled:document.getElementById("psave").disabled,width:document.documentElement.scrollWidth,viewport:innerWidth})`);
+  async function turn(label,operation,expected,accepted,durable,notified,generation,detail,disabled){
+    const before=prefOutcomes.length;
+    await evaluate(operation);
+    await until(()=>prefOutcomes.length===before+1,label+" owner result");
+    await until(async()=>{const v=await pref();return v.state.includes("Kabul")&&v.disabled===disabled?v:null;},label+" rendering");
+    const result=prefOutcomes.at(-1);
+    assert.deepEqual([result.state,result.accepted,result.durable,result.notified,result.generation,result.detail],[expected,accepted,durable,notified,generation,detail],label);
+    const ui=await pref();
+    assert.equal(ui.value,durable?"Sürüm "+generation+" · Ayrıntı "+detail:"Kullanılamıyor",label+" web/local snapshot");
+    assert(ui.state.includes("Kabul "+Number(accepted)+" / Kalıcı "+Number(durable)+" / Bildirim "+Number(notified)),label+" separate outcomes");
+    assert(ui.width<=ui.viewport,label+" mobile overflow");
+    console.log("THERMION_BROWSER_PREFERENCE_CASE "+label+" PASS");
+  }
+  const load='document.getElementById("pread").click()';
+  const save=n=>`document.getElementById("pdetail").value=${n};document.getElementById("psave").click()`;
+  await turn("initial",load,"loaded",false,true,true,1,1,false);
+  await turn("commit",save(2),"committed",true,true,true,2,2,false);
+  await turn("restart",load,"loaded",false,true,true,2,2,false);
+  await turn("unchanged",save(2),"unchanged",true,true,true,2,2,false);
+  const local=JSON.parse(await preferenceCommand("save 2 3"));
+  assert.equal(local.state,"committed");assert.equal(local.generation,3);
+  await turn("stale",save(1),"stale_generation",false,false,false,null,null,true);
+  await turn("local_parity",load,"loaded",false,true,true,3,3,false);
+  prefFault="before";await turn("interrupted_before",save(2),"uncertain",true,false,false,null,null,true);
+  await turn("before_restart",load,"loaded",false,true,true,3,3,false);
+  prefFault="after";await turn("interrupted_after",save(2),"uncertain",true,false,false,null,null,true);
+  await turn("after_restart",load,"loaded",false,true,true,4,2,false);
+  prefFault="lost";await turn("lost_notification",save(1),"committed",true,true,false,5,1,true);
+  await turn("notification_recovery",load,"loaded",false,true,true,5,1,false);
+  const invalid=JSON.parse(await preferenceCommand("save 5 9"));
+  assert.equal(invalid.state,"invalid_preferences");assert.equal(invalid.accepted,false);assert.equal(invalid.durable,false);
+  console.log("THERMION_BROWSER_PREFERENCE_CASE invalid_owner PASS");
+  prefFault="unavailable";await turn("unavailable",load,"unavailable",false,false,false,null,null,true);
+  await turn("reopen_after_unavailable",load,"loaded",false,true,true,5,1,false);
+  const bad=await evaluate(`fetch("/preferences",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"generation":5,"detail":1,"heater":true}'}).then(r=>r.status)`);
+  assert.equal(bad,400);assert.equal(prefOutcomes.at(-1).generation,5);
+  console.log("THERMION_BROWSER_PREFERENCE_CASE invalid_wire PASS");
+  prefFault="wrong_domain";await turn("foreign_domain",load,"unavailable",false,false,false,null,null,true);
+  await turn("domain_recovery",load,"loaded",false,true,true,5,1,false);
+  prefFault="corrupt_schema";await turn("invalid_persisted_schema",load,"unavailable",false,false,false,null,null,true);
+  await turn("no_automatic_repair",load,"unavailable",false,false,false,null,null,true);
+  await stopPrefs();prefEnabled=false;
+  console.log("THERMION_PRODUCT_PREFERENCES_EVIDENCE "+JSON.stringify({scope:"SDK_LINUX_EMULATED_NVS_ONLY",cases:20,passed:20,owner_outcomes:prefOutcomes,owner_restart:"NVS_DEINIT_INIT_AND_FRESH_OWNER_PER_REQUEST",fault_history_unchanged:true,device_write:false,operational_intent:false,selected_listener_registered:false}));
   assert.deepEqual(fixtureErrors,[],"SDK owner fixture errors");
   assert(["observed","unavailable","stale"].every(x=>ownerOutcomes.some(y=>y.state===x)),"real owner outcome coverage");
   const total=cases.length+11;
@@ -445,6 +553,7 @@ try {
   console.error("Chrome diagnostic:",stderr);
   throw error;
 } finally {
+  if(prefDir){try{await stopPrefs()}finally{prefChild?.kill("SIGKILL");if(prefDir)await rm(prefDir,{recursive:true,force:true});}}
   if(child){
     if(child.exitCode===null){
       if(socket?.readyState===WebSocket.OPEN){try{await call("Browser.close")}catch{}}

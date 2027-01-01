@@ -1,4 +1,5 @@
 #include "../../selected_status_fixture.hpp"
+#include "product_preferences.hpp"
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
@@ -1597,6 +1598,7 @@ extern "C" void app_main(){
     auto* ca_path=std::getenv("THM_TLS_CA");
     auto* port_text=std::getenv("THM_TLS_PORT");
     auto* mode=std::getenv("THM_TLS_CASE");
+    if(mode&&std::strcmp(mode,"product_preferences")==0)product_preferences_fixture();
     if(mode&&std::strncmp(mode,"product_ui_",11)==0)product_ui_case(mode);
     if(mode&&(std::strcmp(mode,"async_startup_denied")==0||std::strcmp(mode,"async_startup_revoke")==0)){
         const auto checks=sdk_async_preview_startup_checks(std::strcmp(mode,"async_startup_revoke")==0);
