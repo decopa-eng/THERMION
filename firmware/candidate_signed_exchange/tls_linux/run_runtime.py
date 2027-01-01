@@ -299,6 +299,8 @@ def main():
         raise RuntimeError("selected shared handoff metadata/delivery evidence missing or contradictory")
     if "THERMION_SDK_SELECTED_CALLBACK_ISOLATION PASS" not in lines:
         raise RuntimeError("selected lower SDK callback isolation evidence missing")
+    if lines.count("THERMION_SDK_SELECTED_PRESENTATION_DISPATCH PASS") != 1:
+        raise RuntimeError("selected single presentation dispatch evidence missing")
     unavailable=[line for line in lines if line.startswith("THERMION_SELECTED_RUNTIME INHIBITED_WITNESS_UNAVAILABLE ")]
     if (len(unavailable)!=2 or
             sum("thermal=stale " in line for line in unavailable)!=1 or

@@ -4,6 +4,8 @@
 #include "thm/mock_hal.hpp"
 #include "selected_status.hpp"
 #include <cstdio>
+#include <memory>
+#include <type_traits>
 #if defined(ESP_PLATFORM) || defined(THERMION_TEST_NVS)
 namespace thm::qualification {
 template<class Root> class SdkNetworkOwnerLoop;
@@ -447,6 +449,17 @@ template<class Owner,class Post,class Present>
     return SelectedBootStatus::ready;
 }
 
+// Borrowed, synchronous presentation port, like the selected read sinks.
+// No callable ownership, allocation, retention or new producer capability.
+// The caller keeps context alive until advance returns.
+struct SelectedPresentationSink {
+    void* context{};
+    bool (*present)(void*,char const*) noexcept{};
+    [[nodiscard]] bool operator()(char const* report) const noexcept {
+        return present&&present(context,report);
+    }
+};
+
 // The same serialized task owns the input session from startup through
 // steady state. One pending identity, no retained envelope/sink, extra
 // queue, task, timer, registration, peer or physical input producer.
@@ -604,8 +617,10 @@ public:
     // Consume the staged identity in the same notification turn or
     // discard it on priority/terminal events. The bounded local path
     // never blocks waiting for its own missing notification.
-    template<class Present>
-    [[nodiscard,gnu::noinline]] SelectedOwnerDisposition advance(Present&& present,SelectedStatusSink sink,SelectedPreviewSink preview={}) noexcept {
+    // Only this non-template overload contains the full dispatch. The
+    // adapter below borrows the original callable (including const or
+    // mutable lvalues and temporaries) for this invocation, never a copy.
+    [[nodiscard,gnu::noinline]] SelectedOwnerDisposition advance(SelectedPresentationSink present,SelectedStatusSink sink,SelectedPreviewSink preview={}) noexcept {
         using D=SelectedOwnerDisposition;
         if(!available())return D::refused;
         Operation operation(engaged_);
@@ -642,6 +657,20 @@ public:
         if(loss&&disposition!=D::input_lost)return refuse();
         if(disposition!=D::keep_running&&!retire_session())return D::refused;
         return disposition;
+    }
+    template<class Present> requires (
+        !std::is_same_v<std::remove_cvref_t<Present>,SelectedPresentationSink>&&
+        std::is_nothrow_invocable_r_v<bool,Present&,char const*>)
+    [[nodiscard,gnu::always_inline]] SelectedOwnerDisposition advance(Present&& present,
+        SelectedStatusSink sink,SelectedPreviewSink preview={}) noexcept {
+        // A short-lived adapter also handles function lvalues without
+        // converting function pointers to object pointers or casting away
+        // constness. Only the single checked dispatch can call this port.
+        auto borrow=[&present](char const* report) noexcept {return present(report);};
+        const SelectedPresentationSink port{std::addressof(borrow),[](void* context,char const* report) noexcept {
+            return (*static_cast<decltype(borrow)*>(context))(report);
+        }};
+        return advance(port,sink,preview);
     }
 };
 // The separate marker distinguishes the one steady-state handoff

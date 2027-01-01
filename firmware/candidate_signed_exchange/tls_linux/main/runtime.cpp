@@ -858,6 +858,56 @@ template<std::uint32_t Priority>
     std::puts("THERMION_SDK_SELECTED_CALLBACK_ISOLATION PASS");
 }
 
+// One borrowed port per turn: no copy, no retained sink, no call on
+// priority/read turns. Exercise explicit, mutable and temporary adapters
+// against the real SDK owner and the original reentry guard.
+[[gnu::noinline]] void selected_presentation_dispatch_checks(TaskHandle_t task) noexcept {
+    using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
+    static SelectedRuntimeRoot root;
+    SdkNetworkOwnerLoop owner(root,task,1000,5000);
+    SelectedRuntimeOwnerSession session(root,owner);
+    SelectedStatusObservation status;
+    const auto post=[&](std::uint32_t bits) noexcept {return xTaskNotify(task,bits,eSetBits)==pdPASS;};
+    const auto quiet=[](char const*) noexcept {return true;};
+    struct Context {unsigned calls{};bool ok{};};
+    const SelectedPresentationSink empty{};
+    if(session.startup(post,quiet,status.sink())!=B::ready)fail("selected dispatch startup");
+    {
+        Context ctx{0,true};
+        const SelectedPresentationSink direct{&ctx,[](void* context,char const* report) noexcept {
+            auto& c=*static_cast<Context*>(context);
+            ++c.calls;return c.ok&&report&&*report;
+        }};
+        if(session.request_presentation(1,3,post)!=S::posted||
+           session.advance(direct,status.sink())!=D::keep_running||ctx.calls!=1||
+           session.request_status(1,4,thm::WebMethod::get,post)!=S::posted||
+           session.advance(direct,status.sink())!=D::keep_running||ctx.calls!=1||status.calls!=2)
+            fail("selected dispatch explicit port and read suppression");
+    }
+    unsigned calls=0;
+    struct Mutable {
+        unsigned& calls;
+        unsigned own{};
+        Mutable(unsigned& count) noexcept:calls(count){}
+        Mutable(Mutable const&)=delete;
+        bool operator()(char const* report) noexcept {++calls;++own;return report&&*report;}
+    } mutable_sink(calls);
+    if(session.request_presentation(1,5,post)!=S::posted||
+       session.advance(mutable_sink,status.sink())!=D::keep_running||mutable_sink.own!=1||calls!=1||
+       session.request_presentation(1,6,post)!=S::posted||
+       session.advance(Mutable{calls},status.sink())!=D::keep_running||calls!=2||mutable_sink.own!=1||
+       session.request_presentation(1,7,post)!=S::posted||!post(owner_stop_bit)||
+       session.advance(mutable_sink,status.sink())!=D::keep_running||calls!=2||
+       session.request_status(1,8,thm::WebMethod::head,post)!=S::posted||
+       session.advance(empty,status.sink())!=D::keep_running||status.calls!=3||
+       status.projection()!=SelectedStatus::stale||
+       session.request_presentation(1,9,post)!=S::posted||
+       session.advance(empty,status.sink())!=D::refused||root.owner_available()||!root.inhibited()||
+       owner.dispatch_available(root)||session.advance(mutable_sink,status.sink())!=D::refused||calls!=2)
+        fail("selected dispatch borrowing, STOP, empty port and retirement");
+    std::puts("THERMION_SDK_SELECTED_PRESENTATION_DISPATCH PASS");
+}
+
 [[gnu::noinline]] void selected_steady_wake_checks(TaskHandle_t task) noexcept {
     using S=SelectedInputStatus;using D=SelectedOwnerDisposition;using B=SelectedBootStatus;
     static SelectedRuntimeRoot root;
@@ -1228,6 +1278,7 @@ extern "C" void app_main(){
         selected_session_preview_metadata_checks(task);
         selected_handoff_delivery_checks(task);
         selected_callback_isolation_checks(task);
+        selected_presentation_dispatch_checks(task);
         // Real SDK notification slot: reentry must not take a STOP
         // queued while the trusted synchronous sink was executing.
         {
