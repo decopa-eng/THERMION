@@ -18,6 +18,7 @@ OUTPUTS = {
     "manifest": "selected-quarantine-manifest.json",
     "inventory": "selected-dependency-inventory.json",
     "spdx": "selected-build-inputs.spdx.json",
+    "notices": "selected-observed-license-notices.json",
     "zip": "selected-quarantine-evidence.zip",
     "map": "thm_selected_runtime.map",
     "partition_table": "partition_table/partition-table.bin",

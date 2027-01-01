@@ -1,6 +1,7 @@
 """Receipt-anchored local evidence inspection; no device, release or network operation."""
 import argparse
 from dataclasses import dataclass
+import io
 import json
 from pathlib import Path
 import re
@@ -10,6 +11,10 @@ import zipfile
 from selected_quarantine_package import (
     MAX_APP, MAX_MANIFEST, MAX_INVENTORY, MAX_SBOM, README, NAMES,
     bounded_read, strict_json, sha, expected_identities, verify_archive_bytes,
+)
+
+from selected_observed_notices import (
+    MAX_FILE, MAX_SIDECAR, validate_notice_summary, verify_notices,
 )
 
 MAX_RECEIPT = 4 * 1024 * 1024
@@ -50,12 +55,14 @@ class ReceiptAnchor:
     receipt_sha256: str
     archive_sha256: str
     package: dict
+    notices: dict | None = None
 
     def summary(self):
         return {"scope": SCOPE, "revision": self.revision, "source_commit": self.source_commit,
                 "tested_tree": self.tested_tree, "receipt_sha256": self.receipt_sha256,
                 "archive_sha256": self.archive_sha256, "archive_bytes": self.package["archive_bytes"],
                 "receipt_anchor_matched": True, "archive_verified": False,
+                "notices": self.notices, "notices_verified": False,
                 "receipt_authenticity_independently_established": False,
                 "physical_operation_authorized": False, "release_authorized": False,
                 "product_acceptance": False, "artifact_uploaded": False}
@@ -119,12 +126,36 @@ def extract_anchor(raw, expected_receipt_sha256):
             and spdx["elf_sha256"] == selected["elf_sha256"]
             and package["member_sha256"]["selected-dependency-inventory.json"] == spdx["inventory_sha256"],
             "receipt SPDX and selected image binding invalid")
+    notices = None
+    outputs = {"app", "compile_commands", "elf", "inventory", "manifest", "map", "partition_table", "spdx", "zip"}
+    if r["revision"] >= 708:
+        notices = target["observed_license_notices"]
+        validate_notice_summary(notices, source, spdx["inventory_sha256"])
+        counts = notices["file_counts"]
+        distribution_count = counts["sdk"] + counts["managed"]
+        toolchain = target["retained_input_evidence"]["toolchain_license_file_evidence"]
+        require(distribution_count == target["dependency_inventory"]["license_file_count"]
+                and counts["toolchain"] == target["retained_input_evidence"]["toolchain_license_file_count"]
+                and counts["toolchain"] == len(toolchain)
+                and all(type(x["bytes"]) is int and 0 <= x["bytes"] <= MAX_FILE for x in toolchain.values()),
+                "receipt notice inventory counts mismatch")
+        toolchain_bytes = sum(x["bytes"] for x in toolchain.values())
+        toolchain_empty = sum(x["bytes"] == 0 for x in toolchain.values())
+        require(toolchain_bytes <= notices["raw_bytes"] <= toolchain_bytes + distribution_count * MAX_FILE
+                and toolchain_empty <= notices["empty_file_count"] <= toolchain_empty + distribution_count,
+                "receipt notice inventory aggregate mismatch")
+        outputs.add("notices")
+    else:
+        require("observed_license_notices" not in target, "historical receipt with unexpected notice scope")
     repro, recovery = target["clean_reproducibility"], target["local_recovery"]
     require(repro.get("source_commit") == source and repro.get("all_outputs_equal") is True
             and repro.get("runtime_executed") is False and repro.get("release_authorized") is False
-            and set(repro["byte_identical"]) == {"app", "compile_commands", "elf", "inventory", "manifest", "map", "partition_table", "spdx", "zip"}
+            and set(repro["byte_identical"]) == outputs
             and all(v is True for v in repro["byte_identical"].values()) and len(repro["attempts"]) == 2
             and all(x.get("source_commit") == source and x.get("clean_build") is True
+                    and set(x["outputs"]) == outputs
+                    and (notices is None or equal(x["outputs"]["notices"],
+                        {"bytes": notices["bytes"], "sha256": notices["sha256"]}))
                     and equal(x["outputs"]["zip"], {"bytes": package["archive_bytes"], "sha256": package["archive_sha256"]})
                     and equal(x["outputs"]["spdx"], {"bytes": spdx["bytes"], "sha256": spdx["sha256"]})
                     and equal(x["outputs"]["app"], {"bytes": package["app_bytes"], "sha256": selected["image_sha256"]})
@@ -134,21 +165,51 @@ def extract_anchor(raw, expected_receipt_sha256):
             and recovery.get("local_publication_verified") is True and recovery.get("network_acquisition") is False
             and recovery.get("physical_operation_authorized") is False and recovery.get("release_authorized") is False,
             "receipt reproducibility or recovery binding invalid")
-    return ReceiptAnchor(r["revision"], source, tree, expected_receipt_sha256, package["archive_sha256"], package)
+    return ReceiptAnchor(r["revision"], source, tree, expected_receipt_sha256, package["archive_sha256"], package, notices)
 
 
 def load_anchor(path, digest):
     return extract_anchor(bounded_read(path, MAX_RECEIPT, strict=True), digest)
 
 
-def verify_bound_archive(path, anchor):
+def verify_bound_notices(raw, archive_raw, anchor):
+    """Replay notice bytes against the verified exact ZIP inventory.
+
+    Caller has already semantically verified this same ZIP byte snapshot
+    (or the pinned SDK producer did so with an exact matching digest).
+    """
+    require(anchor.notices is not None, "receipt has no observed notice sidecar")
+    require(len(raw) == anchor.notices["bytes"] and sha(raw) == anchor.notices["sha256"],
+            "notice sidecar differs from trusted receipt")
+    require(len(archive_raw) == anchor.package["archive_bytes"] and sha(archive_raw) == anchor.archive_sha256,
+            "archive differs from trusted receipt")
+    with zipfile.ZipFile(io.BytesIO(archive_raw)) as archive:
+        info = archive.getinfo("selected-dependency-inventory.json")
+        require(info.file_size <= MAX_INVENTORY and info.compress_type == zipfile.ZIP_STORED
+                and info.compress_size == info.file_size and not info.flag_bits & 1,
+                "notice replay inventory outside policy")
+        inventory = archive.read(info)
+    require(sha(inventory) == anchor.package["member_sha256"]["selected-dependency-inventory.json"],
+            "notice replay inventory differs from trusted receipt")
+    summary = verify_notices(raw, inventory)
+    require(equal(summary, anchor.notices), "notice observations differ from receipt")
+    return summary
+
+
+def verify_bound_archive(path, anchor, notices_path=None):
+    require(notices_path is None or anchor.notices is not None, "receipt has no observed notice sidecar")
     raw = bounded_read(path, MAX_ARCHIVE, strict=True)
     # Reject mismatched bytes before parsing archive structures.
     require(len(raw) == anchor.package["archive_bytes"] and sha(raw) == anchor.archive_sha256,
             "archive differs from trusted receipt")
     result = verify_archive_bytes(raw, anchor.source_commit, anchor.archive_sha256)
     require(equal(result, anchor.package), "archive observations differ from receipt")
-    return {**anchor.summary(), "archive_verified": True, "package": result}
+    summary = {**anchor.summary(), "archive_verified": True, "package": result}
+    if notices_path is not None:
+        notice_raw = bounded_read(notices_path, MAX_SIDECAR, strict=True)
+        summary["notices"] = verify_bound_notices(notice_raw, raw, anchor)
+        summary["notices_verified"] = True
+    return summary
 
 
 def main(argv=None):
@@ -157,10 +218,12 @@ def main(argv=None):
     parser.add_argument("--expected-receipt-sha256", required=True,
                         help="Independently obtained trusted receipt SHA-256; never infer from the receipt")
     parser.add_argument("--archive", type=Path, help="Verify local ZIP; omit to inspect the trusted anchor only")
+    parser.add_argument("--notices", type=Path, help="Replay local Rev708+ sidecar against the verified ZIP inventory")
     args = parser.parse_args(argv)
     try:
         anchor = load_anchor(args.receipt, args.expected_receipt_sha256)
-        result = verify_bound_archive(args.archive, anchor) if args.archive else anchor.summary()
+        require(args.notices is None or args.archive is not None, "--notices requires --archive")
+        result = verify_bound_archive(args.archive, anchor, args.notices) if args.archive else anchor.summary()
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, ImportError, zipfile.BadZipFile) as exc:
         print("THERMION_SELECTED_RECEIPT_REFUSED: " + str(exc), file=sys.stderr)
         return 1

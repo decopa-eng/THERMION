@@ -33,6 +33,7 @@ from selected_dependency_inventory import build_inventory, SCOPE as DEPENDENCY_I
 from selected_quarantine_package import build_archive, verify_archive
 from selected_spdx import PATH as SPDX_PATH, build_spdx
 from selected_retained_inputs import build_retained_inventory
+from selected_observed_notices import PATH as NOTICE_PATH, MARKER as NOTICE_MARKER, build_notices, verify_notices
 import shutil
 
 root=pathlib.Path(sys.argv[1]).resolve()
@@ -297,6 +298,18 @@ inventory_evidence={**artifact(inventory_path),
     "complete_sbom":False,"license_review_complete":False,
     "linked_code_attribution_complete":False,"artifact_uploaded":False}
 print("THERMION_SELECTED_DEPENDENCY_INVENTORY "+json.dumps(inventory_evidence,sort_keys=True))
+# Preserve only the exact observed raw license files, separately from the
+# six-entry metadata ZIP. The snapshot comparator also covers this sidecar.
+notice_raw,notice_evidence=build_notices(inventory_path.read_bytes(),{
+    "sdk":sdk.resolve(strict=True),"managed":component.resolve(strict=True),
+    "toolchain":compiler.parent.parent.resolve(strict=True)})
+assert notice_evidence["inventory_sha256"]==inventory_evidence["sha256"] and notice_evidence["source_commit"]==source_commit
+notice_path=build/NOTICE_PATH
+with notice_path.open("xb") as sink:
+    sink.write(notice_raw)
+assert verify_notices(notice_path.read_bytes(),inventory_path.read_bytes())==notice_evidence
+assert artifact(notice_path)=={k:notice_evidence[k] for k in ("path","bytes","sha256")}
+print(NOTICE_MARKER+json.dumps(notice_evidence,sort_keys=True))
 spdx_raw,spdx_evidence=build_spdx(binary.read_bytes(),dependency_inventory,inventory_path.read_bytes())
 spdx_path=build/SPDX_PATH
 with spdx_path.open("xb") as sink:

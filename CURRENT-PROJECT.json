@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev708 / WF-20 / THM-WP-REL-11/12 / INT-344-B: preserve exact observed SDK, managed dependency and toolchain license text bytes as bounded separately verified local evidence sidecar, bind to selected inventory and clean recovery. No effective-license or release claim. Continue owner sequence.",
+    "priority": "Rev708 / WF-20 / THM-WP-REL-11/12 / INT-344-B: verify exact local observed license corpus and receipt-bound replay, deterministic recovery and C3 static/no-gate regression. Continue to Rev709 only after exact verification.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 707,
+    "revision": 708,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev708 / WF-20 / THM-WP-REL-11/12 / INT-344-B: preserve exact observed SDK, managed dependency and toolchain license text bytes as bounded separately verified local evidence sidecar, bind to selected inventory and clean recovery. No effective-license or release claim. Continue owner sequence.",
+    "next": "Rev708 / WF-20 / THM-WP-REL-11/12 / INT-344-B: verify exact local observed license corpus and receipt-bound replay, deterministic recovery and C3 static/no-gate regression. Continue to Rev709 only after exact verification.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
-      "candidate_revision": 707,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-OFFLINE-RECEIPT-REV707.json",
+      "candidate_revision": 708,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708.json",
       "latest_verified_revision": 707,
       "latest_verified_commit": "434105d82434cf44a156f8703001ee2aa935ff87",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OFFLINE-RECEIPT-REV707-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev708 / WF-20 / THM-WP-REL-11/12 / INT-344-B: preserve exact observed SDK, managed dependency and toolchain license text bytes as bounded separately verified local evidence sidecar, bind to selected inventory and clean recovery. No effective-license or release claim. Continue owner sequence.",
+      "next_executable_action": "Rev708 / WF-20 / THM-WP-REL-11/12 / INT-344-B: verify exact local observed license corpus and receipt-bound replay, deterministic recovery and C3 static/no-gate regression. Continue to Rev709 only after exact verification.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5424,
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "434105d82434cf44a156f8703001ee2aa935ff87",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85485,7 +85485,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "a18d3955065352c4e8aa0c564f04f469c2e229a6",
+      "candidate_input_commit": "5ff5442eed48bfa118c28a22ecc5b831750fad58",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 707,

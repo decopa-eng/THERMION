@@ -1,5 +1,7 @@
 """Host refusal tests; exact real-package round trip is in PackageTests."""
 import copy
+from dataclasses import replace
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -7,10 +9,12 @@ import unittest
 from unittest.mock import patch
 import subprocess
 import sys
+import zipfile
 
 import selected_build as driver
 from selected_receipt import extract_anchor, load_anchor, verify_bound_archive, MAX_RECEIPT
 from selected_quarantine_package import sha
+from selected_observed_notices import FLAGS, PATH as NOTICE_PATH, SCOPE as NOTICE_SCOPE, MARKER as NOTICE_MARKER, build_notices, canonical, identity
 
 RECEIPT = Path(__file__).resolve().parents[2] / "spec/review/CANDIDATE-SELECTED-SPDX-EXPORT-REV706-VERIFIED.json"
 DIGEST = "c92a8ef5a0c01093c20a8b40ffeafcc12062769d9b7c8ba63965e3b4fda97364"
@@ -138,6 +142,135 @@ class ReceiptTests(unittest.TestCase):
         log.write_text(pre+"THERMION_SELECTED_QUARANTINE_PACKAGE "+json.dumps(package)+"\n")
         self.assertTrue(driver.publish_recovery(selected,out,anchor.source_commit,digest,anchor)["local_publication_verified"])
         self.assertEqual(out.read_bytes(),raw)
+
+
+    def future_receipt(self):
+        # Synthetic receipt shape, never an assertion that a later real SDK
+        # build has been independently accepted.
+        record = copy.deepcopy(self.r)
+        record["revision"] = 708
+        target = record["target"]
+        marker = {"path": NOTICE_PATH, "scope": NOTICE_SCOPE, "source_commit":record["tested_commit"],
+                  "inventory_sha256":target["spdx_export"]["inventory_sha256"], "bytes": 2400000,
+                  "sha256":"d"*64,"file_count":107,"file_counts":{"sdk":17,"managed":1,"toolchain":89},
+                  "empty_file_count":1,"raw_bytes":1800000,**FLAGS}
+        target["observed_license_notices"] = marker
+        repro = target["clean_reproducibility"]
+        repro["byte_identical"]["notices"] = True
+        for attempt in repro["attempts"]:
+            attempt["outputs"]["notices"] = {"bytes": marker["bytes"], "sha256": marker["sha256"]}
+        return record
+
+    def extract_record(self, record):
+        raw = json.dumps(record).encode()
+        return extract_anchor(raw, sha(raw))
+
+    def test_rev708_receipt_requires_notice_and_exact_comparator(self):
+        anchor = self.extract_record(self.future_receipt())
+        self.assertEqual(anchor.revision,708)
+        self.assertEqual(anchor.notices["file_count"],107)
+        self.assertFalse(anchor.summary()["notices_verified"])
+        for change in (
+            lambda r:r["target"].pop("observed_license_notices"),
+            lambda r:r["target"]["observed_license_notices"].update(source_commit="b"*40),
+            lambda r:r["target"]["observed_license_notices"].update(inventory_sha256="b"*64),
+            lambda r:r["target"]["observed_license_notices"].update(effective_license_determined=True),
+            lambda r:r["target"]["observed_license_notices"].update(file_counts={"sdk":18,"managed":1,"toolchain":88}),
+            lambda r:r["target"]["observed_license_notices"].update(raw_bytes=1),
+            lambda r:r["target"]["observed_license_notices"].update(empty_file_count=0),
+            lambda r:r["target"]["clean_reproducibility"]["byte_identical"].pop("notices"),
+            lambda r:r["target"]["clean_reproducibility"]["byte_identical"].update(notices=False),
+            lambda r:r["target"]["clean_reproducibility"]["attempts"][0]["outputs"]["notices"].update(sha256="e"*64),
+            lambda r:r["target"]["clean_reproducibility"]["attempts"][1]["outputs"].pop("notices"),
+            lambda r:r.update(revision=707),
+        ):
+            record=self.future_receipt()
+            change(record)
+            with self.assertRaises((ValueError,KeyError,TypeError)):
+                self.extract_record(record)
+
+    def test_historical_receipt_stays_compatible_without_notice(self):
+        record = copy.deepcopy(self.r)
+        record["revision"] = 707
+        anchor=self.extract_record(record)
+        self.assertIsNone(anchor.notices)
+        self.assertFalse(anchor.summary()["notices_verified"])
+        program = str(Path(__file__).with_name("selected_receipt.py"))
+        result=subprocess.run([sys.executable,"-B",program,"--receipt",str(RECEIPT),
+            "--expected-receipt-sha256",DIGEST,"--notices",str(self.tmp/"unknown")],
+            capture_output=True,text=True)
+        self.assertEqual(result.returncode,1)
+        self.assertIn("--notices requires --archive",result.stderr)
+
+    def notice_archive_fixture(self):
+        # ZIP fixture is just an input to the notice semantic replay; no
+        # claim that its synthetic metadata-only entries are a valid app.
+        original=self.extract_record(self.future_receipt())
+        roots={name:self.tmp/name for name in ("sdk","managed","toolchain")}
+        for root in roots.values():
+            root.mkdir()
+        (roots["sdk"]/"LICENSE").write_bytes(b"a")
+        inv=canonical({"source_commit":original.source_commit,
+            "license_file_evidence":{"sdk/LICENSE":identity(b"a")},
+            "sdk_component_dispositions":{},"sbom_evidence":{"toolchain_license_file_evidence":{}}})
+        sidecar,marker=build_notices(inv,roots)
+        sink=io.BytesIO()
+        with zipfile.ZipFile(sink,"w",compression=zipfile.ZIP_STORED) as archive:
+            archive.writestr("selected-dependency-inventory.json",inv)
+        raw=sink.getvalue()
+        digest=sha(raw)
+        package=dict(original.package,archive_sha256=digest,archive_bytes=len(raw),
+                     member_sha256={**original.package["member_sha256"],
+                         "selected-dependency-inventory.json":sha(inv)})
+        return replace(original,archive_sha256=digest,package=package,notices=marker),raw,sidecar
+
+    def test_notice_semantic_replay_against_exact_archive_snapshot(self):
+        anchor,raw,sidecar=self.notice_archive_fixture()
+        p=self.tmp/"archive.zip";p.write_bytes(raw)
+        n=self.tmp/"notices.json";n.write_bytes(sidecar)
+        with patch("selected_receipt.verify_archive_bytes",return_value=anchor.package):
+            result=verify_bound_archive(p,anchor,n)
+            self.assertTrue(result["archive_verified"])
+            self.assertTrue(result["notices_verified"])
+            self.assertFalse(verify_bound_archive(p,anchor)["notices_verified"])
+            for bad in (b"wrong",sidecar+b" "):
+                n.write_bytes(bad)
+                with self.assertRaisesRegex(ValueError,"notice sidecar differs"):
+                    verify_bound_archive(p,anchor,n)
+            # A self-consistent new receipt hash cannot make altered
+            # observed bytes valid against the exact ZIP inventory.
+            n.write_bytes(sidecar.replace(b"YQ==",b"Yg=="))
+            altered=replace(anchor,notices={**anchor.notices,"sha256":sha(n.read_bytes())})
+            with self.assertRaisesRegex(ValueError,"observed notice byte mismatch"):
+                verify_bound_archive(p,altered,n)
+
+    def test_notice_recovery_refuses_missing_duplicate_or_changed_before_publication(self):
+        anchor,raw,sidecar=self.notice_archive_fixture()
+        selected=self.tmp/"selected";build=selected/driver.PROJECT/"build";build.mkdir(parents=True)
+        (build/driver.ARCHIVE).write_bytes(raw)
+        notice=build/NOTICE_PATH;notice.write_bytes(sidecar)
+        log=selected/"selected-link.log"
+        pre="THERMION_SELECTED_QUARANTINE_ANCHORED_VERIFY "+json.dumps(dict(
+            source_commit=anchor.source_commit,archive_sha256=anchor.archive_sha256,
+            canonical_encoding_verified=True,expected_identity_verified=True,
+            physical_operation_authorized=False,release_authorized=False))+"\n"
+        pre+="THERMION_SELECTED_QUARANTINE_PACKAGE "+json.dumps(anchor.package)+"\n"
+        marker=NOTICE_MARKER+json.dumps(anchor.notices)+"\n"
+        out=self.tmp/"output.zip"
+        for lines in ("",marker+marker,NOTICE_MARKER+json.dumps(dict(anchor.notices,release_authorized=True))+"\n"):
+            log.write_text(pre+lines)
+            with self.assertRaisesRegex(ValueError,"recovered notice observations"):
+                driver.publish_recovery(selected,out,anchor.source_commit,anchor.archive_sha256,anchor)
+            self.assertFalse(out.exists())
+        log.write_text(pre+marker)
+        notice.write_bytes(sidecar+b" ")
+        with self.assertRaisesRegex(ValueError,"notice sidecar differs"):
+            driver.publish_recovery(selected,out,anchor.source_commit,anchor.archive_sha256,anchor)
+        self.assertFalse(out.exists())
+        notice.write_bytes(sidecar)
+        self.assertTrue(driver.publish_recovery(selected,out,anchor.source_commit,anchor.archive_sha256,anchor)["notices_verified"])
+        self.assertEqual(out.read_bytes(),raw)
+        self.assertEqual(notice.read_bytes(),sidecar)
 
 
 if __name__ == "__main__":

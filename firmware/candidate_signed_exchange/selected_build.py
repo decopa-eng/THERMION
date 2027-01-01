@@ -9,9 +9,11 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import zipfile
 
 from selected_reproducibility import EPOCH, IMAGE, SDK, PROJECT, compare, evidence, require
-from selected_receipt import load_anchor, equal
+from selected_receipt import load_anchor, equal, verify_bound_notices
+from selected_observed_notices import PATH as NOTICE_PATH, MARKER as NOTICE_MARKER, MAX_SIDECAR
 from selected_quarantine_package import (bounded_read, expected_identities, publish_local_archive,
                                          strict_parent, MAX_APP, MAX_MANIFEST, MAX_INVENTORY, MAX_SBOM, README)
 
@@ -65,6 +67,7 @@ if [ "$1" = 1 ]; then
   python3 test_selected_dependency_inventory.py
   python3 test_selected_retained_inputs.py
   python3 test_selected_spdx.py
+  python3 test_selected_observed_notices.py
   python3 test_selected_quarantine_package.py
 fi
 python3 audit_selected_runtime.py /work/firmware/candidate_signed_exchange /work/fixture-link.log | tee /work/selected-link.log
@@ -245,6 +248,7 @@ def publish_recovery(selected, output, source, digest, receipt_anchor=None):
     raw = bounded_read(selected / PROJECT / "build" / ARCHIVE,
                        len(README) + MAX_APP + MAX_MANIFEST + MAX_INVENTORY + MAX_SBOM + 16384, strict=True)
     require(hashlib.sha256(raw).hexdigest() == digest, "recovered archive differs from expected digest")
+    notices_verified = False
     if receipt_anchor is not None:
         # The exact package semantic verification was executed inside the
         # pinned SDK, against the same archive digest checked just above.
@@ -256,13 +260,22 @@ def publish_recovery(selected, output, source, digest, receipt_anchor=None):
         require(receipt_anchor.source_commit == source and receipt_anchor.archive_sha256 == digest
                 and len(raw) == receipt_anchor.package["archive_bytes"] and len(rows) == 1
                 and equal(rows[0], receipt_anchor.package), "recovered archive observations differ from receipt")
+        if receipt_anchor.notices is not None:
+            rows = [strict_json(line[len(NOTICE_MARKER):]) for line in log.read_text().splitlines()
+                    if line.startswith(NOTICE_MARKER)]
+            require(len(rows) == 1 and equal(rows[0], receipt_anchor.notices),
+                    "recovered notice observations differ from receipt")
+            notice_raw = bounded_read(selected / PROJECT / "build" / NOTICE_PATH, MAX_SIDECAR, strict=True)
+            verify_bound_notices(notice_raw, raw, receipt_anchor)
+            notices_verified = True
     publish_local_archive(output, raw)
     require(bounded_read(output, len(raw), strict=True) == raw, "published archive bytes differ")
     return {"source_commit": source, "archive_sha256": digest, "archive_bytes": len(raw),
             "expected_identity_verified": True, "local_publication_verified": True,
             "scope": "OFFLINE_LOCAL_QUARANTINE_EVIDENCE_RECOVERY_ONLY",
             "network_acquisition": False, "runtime_executed": False, "physical_operation_authorized": False,
-            "artifact_uploaded": False, "release_authorized": False}
+            "artifact_uploaded": False, "release_authorized": False,
+            **({"notices_verified": notices_verified} if receipt_anchor is not None else {})}
 
 
 def execute(args, repo):
@@ -287,7 +300,7 @@ def execute(args, repo):
         if getattr(args, "receipt_anchor", None):
             print("THERMION_SELECTED_RECEIPT_RECOVERY " + json.dumps(
                 {**args.receipt_anchor.summary(), "archive_verified": True,
-                 "package": args.receipt_anchor.package}, sort_keys=True), flush=True)
+                 "package": args.receipt_anchor.package, "notices_verified": result.get("notices_verified", False)}, sort_keys=True), flush=True)
         return
     cache = prepare(seed, workspace, source)
     if args.mode == "prepare":
@@ -354,7 +367,7 @@ def main(argv=None):
             args.expected_source, args.expected_sha256 = anchor.source_commit, anchor.archive_sha256
             args.receipt_anchor = anchor
         execute(args, repo)
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
         print("THERMION_SELECTED_BUILD_REFUSED: " + str(exc), file=sys.stderr)
         return 1
     return 0

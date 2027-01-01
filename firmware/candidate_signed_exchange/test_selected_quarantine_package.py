@@ -156,10 +156,10 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(result["ota_admitted"])
         with zipfile.ZipFile(self.output) as z:self.assertEqual(tuple(z.namelist()),NAMES)
 
-    def test_receipt_bound_real_app_roundtrip(self):
+    def receipt_fixture(self, result, notice_marker=None):
         # Test-only receipt fixture, NOT an assertion of actual CI or acceptance.
-        from selected_receipt import NO_AUTHORITY, load_anchor, verify_bound_archive
-        result=self.create()
+        from selected_receipt import NO_AUTHORITY
+        from selected_observed_notices import identity
         src=result["source_commit"]; spdx=result["spdx_export"]
         names=["isolated-link","native (ON)","native (OFF)","linux-sdk",
                "docs-consistency","neutral-specification","review-preparation","plan-consistency"]
@@ -168,8 +168,16 @@ class PackageTests(unittest.TestCase):
                "exact_checkout_verified":True,"run_id":max(1,i-1)} for i,name in enumerate(names)]
         outputs={"zip":{"bytes":result["archive_bytes"],"sha256":result["archive_sha256"]},
                  "spdx":{"bytes":spdx["bytes"],"sha256":spdx["sha256"]},
-                 "app":{"bytes":result["app_bytes"],"sha256":spdx["app_sha256"]}}
-        r={"schema_version":1,"revision":707,"policy":"THM-POL-002","task":"INT-344-B",
+                 "app":{"bytes":result["app_bytes"],"sha256":spdx["app_sha256"]},
+                 "elf":identity(self.real_elf), "inventory":identity(self.inventory.read_bytes()),
+                 "manifest":identity(self.manifest.read_bytes()), "partition_table":identity(self.table),
+                 # These are explicitly synthetic corroborations, not a
+                 # claim of exact map/command evidence for this fixture.
+                 "compile_commands":identity(b"test-only compile commands"),
+                 "map":identity(b"test-only linker map")}
+        if notice_marker is not None:
+            outputs["notices"]={k:notice_marker[k] for k in ("bytes","sha256")}
+        r={"schema_version":1,"revision":708 if notice_marker is not None else 707,"policy":"THM-POL-002","task":"INT-344-B",
            "status":"VERIFIED_SCOPED","conclusion":"success","tested_commit":src,"tested_tree":"2"*40,
            "review":{"classification":"TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT"},
            **{k:False for k in NO_AUTHORITY},
@@ -182,12 +190,22 @@ class PackageTests(unittest.TestCase):
                                          "elf_sha256":spdx["elf_sha256"]},
                      "spdx_export":spdx,"quarantine_manifest":{"file":{"sha256":result["member_sha256"]["selected-quarantine-manifest.json"]},"manifest":self.m},
                      "clean_reproducibility":{"source_commit":src,"all_outputs_equal":True,"runtime_executed":False,
-                                              "release_authorized":False,"byte_identical":{x:True for x in ("app","compile_commands","elf","inventory","manifest","map","partition_table","spdx","zip")},
+                                              "release_authorized":False,"byte_identical":{x:True for x in outputs},
                                               "attempts":[{"source_commit":src,"clean_build":True,"outputs":outputs} for _ in range(2)]},
                      "local_recovery":{"source_commit":src,"archive_sha256":result["archive_sha256"],
                                        "archive_bytes":result["archive_bytes"],"expected_identity_verified":True,
                                        "local_publication_verified":True,"network_acquisition":False,
                                        "physical_operation_authorized":False,"release_authorized":False}}}
+        if notice_marker is not None:
+            r["target"].update(observed_license_notices=notice_marker,
+                dependency_inventory=self.m["dependency_inventory"],
+                retained_input_evidence=self.m["dependency_inventory"]["retained_link_evidence"])
+        return r
+
+    def test_receipt_bound_real_app_roundtrip(self):
+        from selected_receipt import load_anchor, verify_bound_archive
+        result=self.create()
+        r=self.receipt_fixture(result)
         path=self.root/"receipt.json";raw=json.dumps(r).encode();path.write_bytes(raw)
         anchor=load_anchor(path,sha(raw))
         self.assertEqual(verify_bound_archive(self.output,anchor)["package"],result)
@@ -201,6 +219,38 @@ class PackageTests(unittest.TestCase):
         raw=json.dumps(r).encode();path.write_bytes(raw)
         with self.assertRaisesRegex(ValueError,"archive observations differ"):
             verify_bound_archive(self.output,load_anchor(path,sha(raw)))
+
+    def test_receipt_bound_real_app_notice_roundtrip(self):
+        from selected_receipt import load_anchor, verify_bound_archive
+        from selected_observed_notices import build_notices, identity
+        roots={key:self.root/key for key in ("sdk","managed","toolchain")}
+        for root in roots.values():
+            root.mkdir()
+        content=b"fixture notice, not a license conclusion"
+        (roots["managed"]/"LICENSE").write_bytes(content)
+        self.inv["license_file_evidence"]["managed/LICENSE"]=identity(content)
+        self.m["dependency_evidence"]["license_file_sha256"]["LICENSE"]=sha(content)
+        self.write_inputs()
+        result=self.create()
+        notices,marker=build_notices(self.inventory.read_bytes(),roots)
+        sidecar=self.root/"notices.json";sidecar.write_bytes(notices)
+        r=self.receipt_fixture(result,marker)
+        path=self.root/"receipt.json";raw=json.dumps(r).encode();path.write_bytes(raw)
+        anchor=load_anchor(path,sha(raw))
+        replay=verify_bound_archive(self.output,anchor,sidecar)
+        self.assertTrue(replay["archive_verified"])
+        self.assertTrue(replay["notices_verified"])
+        self.assertEqual(replay["notices"],marker)
+        # Exercise the public CLI on exact actual BIN + synthetic observed
+        # notice inventory; never mistake the fixture for license proof.
+        proc=subprocess.run([sys.executable,"-B",str(Path(__file__).with_name("selected_receipt.py")),
+                             "--receipt",str(path),"--expected-receipt-sha256",sha(raw),
+                             "--archive",str(self.output),"--notices",str(sidecar)],capture_output=True,text=True)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        self.assertTrue(json.loads(proc.stdout)["notices_verified"])
+        sidecar.write_bytes(notices+b" ")
+        with self.assertRaisesRegex(ValueError,"notice sidecar differs"):
+            verify_bound_archive(self.output,anchor,sidecar)
 
     def test_spdx_exact_archive_binding(self):
         result=self.create()

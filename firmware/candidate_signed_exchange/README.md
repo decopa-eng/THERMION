@@ -352,7 +352,7 @@ Qualification (CI uses this very same command): `qualify --expected-source
 "$SOURCE" --workspace NEW_ABSOLUTE_DIRECTORY` explicitly acquires the pinned
 inputs, produces the first clean candidate, invokes the real public recover
 command for the second independent offline build against the first digest,
-compares the nine complete outputs, and links the existing uncalled bridge
+compares the ten complete outputs (Rev708+, including observed notices), and links the existing uncalled bridge
 qualification ELF. Qualification establishes build evidence only, not a
 release or external trusted identity. No binaries leave the local workspace.
 
@@ -409,3 +409,37 @@ The 25 unresolved LOAD archives, effective-license determination, device and
 field work, independent acceptance and release remain open. Receipt identity is
 not authentication, product acceptance, proof of device compatibility,
 external transport, flash, OTA, eFuse, upload or release permission.
+
+### Observed license-file byte evidence (Rev708)
+
+The selected build also writes `selected-observed-license-notices.json` in
+`selected/firmware/candidate_signed_exchange/build/` inside the private
+recovery workspace. This **separate** JSON sidecar carries original
+base64-encoded bytes (including empty files and non-UTF-8 bytes), exact
+byte counts and SHA-256 for the paths already observed in the SDK, managed
+dependency and toolchain license-file inventories. No other file is read for
+the corpus; traversal, symlinks, nonregular inputs, digest changes and
+missing/unexpected/duplicate inventory entries are refused. The bounded
+corpus admits at most 256 paths, 1 MiB per file, 8 MiB of total raw bytes and
+1,024 UTF-8 bytes per path; it is deterministic and must be byte-identical
+across the two independently clean selected builds.
+
+The six-member schema-7 ZIP and three-input assembly contract remain
+unchanged. Keep the sidecar and ZIP together locally; neither grants a
+distribution license or release permission. To replay the raw observed
+corpus against the already verified ZIP inventory, use the receipt
+verification command above with both `--archive "$LOCAL_ZIP"` and
+`--notices "$LOCAL_NOTICES_JSON"`. Rev708 and later verified receipts bind
+the sidecar identity, counts, exact source/inventory and both clean build
+observations. A sidecar is accepted only with `notices_verified:true`;
+`archive_verified:true` alone covers only the ZIP. The receipt-bound
+recovery mode checks the newly generated sidecar marker and bytes against
+the trusted receipt and ZIP inventory **before** publishing a ZIP. The
+sidecar remains at the build path above, not inside that ZIP. Rev706–707
+receipts have no sidecar identity and retain their previous archive-only
+verification scope.
+
+This is observed-file evidence only, not a complete notice set, legal or
+effective license analysis, product acceptance, device operation or
+authorization to upload or distribute any artifact. Unobserved component
+notices and effective-license review remain unresolved.
