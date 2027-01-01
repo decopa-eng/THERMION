@@ -1,6 +1,6 @@
 # Rev723 / PF-01 — Premium THERMION visual identity refinement
 
-**PENDING_EXACT_CI** — owner explicitly resumed one revision from exact main `b7416d08f75a275bd6d3de70df02e5c7c40bb5a6`; [candidate receipt](review/CANDIDATE-PREMIUM-UI-REV723.json). Rev722 automatic main CI 6/6 workflows, 8/8 jobs and record CI 4/4 all exact. Stop after Rev723.
+**VERIFIED_SCOPED / PAUSED_BY_OWNER** — exact source `347d678d267b4e7bf68fbda7ad1018809cf7d29e`, tree `0586ade4b58ce2816cf6059015d85da4c409af4a`. [Verified receipt](review/CANDIDATE-PREMIUM-UI-REV723-VERIFIED.json). Actual Chromium visual layout 12/12, exact palette roles; 12/12 workflows and 15/15 exact jobs inclusive of six core and six asset-triggered legacy checks, native 11,030/11,030; actual asset 16340/7631 B raw/gzip, C3 image 695120 B, delta 0 B, remaining 353456 B. Two clean builds 10/10 identical, offline recovery verified. No Rev724 authorized.
 
 ## Design and actual embedded asset
 
@@ -10,7 +10,7 @@ Original owner-approved emblem derivative remains byte-exact and favicon-bound. 
 
 Readable [panel script](../firmware/web_ui/panel-script-source.js) is the exact trimmed prior Rev722 inline script (SHA-256 `e22e10bbd3a6d05062522de76ec7c478d64f102b8f44c85b9853926c41144bc9`). No semantic source edits. The contained script was compacted locally from the cached pinned esbuild CLI 0.28.2; no network acquisition or new runtime/package dependency. To regenerate the inline script from a trusted pinned compiler, use stdin and `esbuild --loader=js --minify --format=iife --target=es2022 --charset=utf8 --legal-comments=none < firmware/web_ui/panel-script-source.js`, trim outer whitespace, replace the inline script in `index.html` and recompute the CSP SHA-256 for the actual inline script and style bytes. The normal existing asset packer consumes the committed single file exactly; all SDK/Chromium payload and CSP behavior remains subject to the exact CI. Source-level script SHA is recorded; no claim of formal compiler equivalence. Four isolated fixture scripts are byte-identical to Rev722.
 
-Local actual Chromium, prior exact recorded SDK fixture payloads: layout matrix 12/12 (selected 1280,768,390,320, plus four isolated pages at 1280 and 390); no overflow or overlap, real computed palette and controls. Local raw/gzip 16340/7703 B within unchanged 16384/8192 B; raw delta -13, gzip delta +222 B. Hosted SDK fresh-owner, packed exact bytes, actual Chromium and selected C3 clean builds pending.
+Local actual Chromium, prior exact recorded SDK fixture payloads: layout matrix 12/12 (selected 1280,768,390,320, plus four isolated pages at 1280 and 390); no overflow or overlap, real computed palette and controls. Local raw/gzip 16340/7703 B within unchanged 16384/8192 B; raw delta -13, gzip delta +222 B. Hosted exact fresh-owner SDK, packed byte identity, actual Chromium and selected C3 clean builds now verified.
 
 ## Original task applicability
 
