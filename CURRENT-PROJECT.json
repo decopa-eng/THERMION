@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev710 / RM-01 / WF-12/WF-15: verify exact embedded product-facing read-only UI, browser, scoped applicable native/SDK and selected C3 link/fit. Owner authorized one revision; stop after exact verification. No listener, external transport, device control, physical/field or release.",
+    "priority": "PAUSED_BY_OWNER at verified Rev710 / RM-01. On explicit resume, Rev711 / RM-02 / WF-09/WF-12/WF-15: integrate coherent software-only local presentation and approved non-operational preferences using the selected model; verify scoped user journeys and affected build/fit. Hardware, control-chain, external transport, credentials, field, USB Flasher and release remain separately gated or excluded. No Rev711 started.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev710 / RM-01 / WF-12/WF-15: verify exact embedded product-facing read-only UI, browser, scoped applicable native/SDK and selected C3 link/fit. Owner authorized one revision; stop after exact verification. No listener, external transport, device control, physical/field or release.",
+    "next": "PAUSED_BY_OWNER at verified Rev710 / RM-01. On explicit resume, Rev711 / RM-02 / WF-09/WF-12/WF-15: integrate coherent software-only local presentation and approved non-operational preferences using the selected model; verify scoped user journeys and affected build/fit. Hardware, control-chain, external transport, credentials, field, USB Flasher and release remain separately gated or excluded. No Rev711 started.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
       "candidate_revision": 710,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710.json",
-      "latest_verified_revision": 709,
-      "latest_verified_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
+      "latest_verified_revision": 710,
+      "latest_verified_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev710 / RM-01 / WF-12/WF-15: verify exact embedded product-facing read-only UI, browser, scoped applicable native/SDK and selected C3 link/fit. Owner authorized one revision; stop after exact verification. No listener, external transport, device control, physical/field or release.",
+      "next_executable_action": "PAUSED_BY_OWNER at verified Rev710 / RM-01. On explicit resume, Rev711 / RM-02 / WF-09/WF-12/WF-15: integrate coherent software-only local presentation and approved non-operational preferences using the selected model; verify scoped user journeys and affected build/fit. Hardware, control-chain, external transport, credentials, field, USB Flasher and release remain separately gated or excluded. No Rev711 started.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 11,
         "native_checks_per_profile": 5424,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 709,
-        "sdk_linux_evidence_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+        "sdk_linux_evidence_revision": 710,
+        "sdk_linux_evidence_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85496,20 +85496,20 @@
       "candidate_input_commit": "581f9b44c41050eb73844077dc9e861909100f63",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 709,
-        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
+        "revision": 710,
+        "receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 709,
-          "commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
-          "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
+          "revision": 710,
+          "commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
+          "receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
           "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
           "image_bytes": 694368,
-          "image_sha256": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
-          "elf_bytes": 14056080,
-          "elf_sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5",
+          "image_sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
+          "elf_bytes": 14064540,
+          "elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
           "runtime_executed": false,
           "artifact_uploaded": false,
           "generated_partition_fit": {
@@ -85580,9 +85580,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 226305,
+            "bytes": 226306,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
+            "sha256": "995acc16c0c35d7801ff3681a9abb16589451aeb91be21cd38c21aa208cd4e75"
           },
           "image_identity": {
             "app_segment_layout": {
@@ -85595,48 +85595,48 @@
               "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
               "segments": [
                 {
-                  "bytes": 131164,
+                  "bytes": 135516,
                   "header_offset": 24,
                   "index": 0,
                   "load_address": 1007157280,
                   "payload_offset": 32,
-                  "payload_sha256": "19bacd902b1cf27b578b75719f7b770d3a644534d939bfa7d7104bfd5e3a876a",
+                  "payload_sha256": "1a80bc55564491d0a22a2cbe1a247ed2ce22fd470fb8118ab689589529e93d39",
                   "region": "DROM"
                 },
                 {
                   "bytes": 7900,
-                  "header_offset": 131196,
+                  "header_offset": 135548,
                   "index": 1,
                   "load_address": 1070107648,
-                  "payload_offset": 131204,
-                  "payload_sha256": "bade0dd7e07522ec2c5e83ad8c86f4a1f3c0f5c1aaf4e7b987907d7191de4649",
+                  "payload_offset": 135556,
+                  "payload_sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d",
                   "region": "DRAM"
                 },
                 {
                   "bytes": 35364,
-                  "header_offset": 139104,
+                  "header_offset": 143456,
                   "index": 2,
                   "load_address": 1077411840,
-                  "payload_offset": 139112,
-                  "payload_sha256": "7062aaf0fa209c73e42902aae169a846a76faa796acd46ab1e487b9c3297cca9",
+                  "payload_offset": 143464,
+                  "payload_sha256": "504f333cfe5d96e8fbdd3df458ad11c1a616808d6828d7e285ca386cd16928b7",
                   "region": "IRAM"
                 },
                 {
                   "bytes": 36,
-                  "header_offset": 174476,
+                  "header_offset": 178828,
                   "index": 3,
                   "load_address": 1342177280,
-                  "payload_offset": 174484,
+                  "payload_offset": 178836,
                   "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                   "region": "RTC"
                 },
                 {
-                  "bytes": 22104,
-                  "header_offset": 174520,
+                  "bytes": 17752,
+                  "header_offset": 178872,
                   "index": 4,
                   "load_address": 0,
-                  "payload_offset": 174528,
-                  "payload_sha256": "10b1996f9fa6bc6335f7548e605f496c829758419b568851ddbae0d27c952d21",
+                  "payload_offset": 178880,
+                  "payload_sha256": "c36bbe3c45ba7461044aa1bd45c414858a4d26bdca04c685620532ebc1786840",
                   "region": "PADDING"
                 },
                 {
@@ -85645,7 +85645,7 @@
                   "index": 5,
                   "load_address": 1107296288,
                   "payload_offset": 196640,
-                  "payload_sha256": "23836000dc977b87bd9024033f7e91778be10ef5d405aa61040ac24b4e7c2932",
+                  "payload_sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030",
                   "region": "IROM"
                 }
               ],
@@ -85653,15 +85653,15 @@
               "write_authorized": false
             },
             "authenticated": false,
-            "checksum": 222,
+            "checksum": 45,
             "checksum_matches": true,
             "chip_id": 5,
             "device_compatibility_verified": false,
             "elf_identity_matches": true,
-            "embedded_elf_sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5",
+            "embedded_elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
             "entrypoint": 1077413424,
             "esptool_version": "5.6.0",
-            "image_sha256": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
+            "image_sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
             "product_acceptance": false,
             "project_name": "thm_selected_runtime",
             "scope": "EXACT_GENERATED_UNSIGNED_APP_INTEGRITY_ONLY",
@@ -85669,7 +85669,7 @@
             "trailing_bytes": 0,
             "validated_prefix_bytes": 694336,
             "validation_digest_matches": true,
-            "validation_sha256": "7e618ffa9e5c0ad0574074fda7379ca6eac7aecaaaaa75f68dec5c73dfbd8f40",
+            "validation_sha256": "23348608392398f0fa83c0aa82be572c29eaa2d44880163142b5e2115c6633ef",
             "write_authorized": false
           },
           "app_segment_layout": {
@@ -85682,48 +85682,48 @@
             "scope": "EXACT_APP_VIRTUAL_SEGMENT_LAYOUT_ONLY",
             "segments": [
               {
-                "bytes": 131164,
+                "bytes": 135516,
                 "header_offset": 24,
                 "index": 0,
                 "load_address": 1007157280,
                 "payload_offset": 32,
-                "payload_sha256": "19bacd902b1cf27b578b75719f7b770d3a644534d939bfa7d7104bfd5e3a876a",
+                "payload_sha256": "1a80bc55564491d0a22a2cbe1a247ed2ce22fd470fb8118ab689589529e93d39",
                 "region": "DROM"
               },
               {
                 "bytes": 7900,
-                "header_offset": 131196,
+                "header_offset": 135548,
                 "index": 1,
                 "load_address": 1070107648,
-                "payload_offset": 131204,
-                "payload_sha256": "bade0dd7e07522ec2c5e83ad8c86f4a1f3c0f5c1aaf4e7b987907d7191de4649",
+                "payload_offset": 135556,
+                "payload_sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d",
                 "region": "DRAM"
               },
               {
                 "bytes": 35364,
-                "header_offset": 139104,
+                "header_offset": 143456,
                 "index": 2,
                 "load_address": 1077411840,
-                "payload_offset": 139112,
-                "payload_sha256": "7062aaf0fa209c73e42902aae169a846a76faa796acd46ab1e487b9c3297cca9",
+                "payload_offset": 143464,
+                "payload_sha256": "504f333cfe5d96e8fbdd3df458ad11c1a616808d6828d7e285ca386cd16928b7",
                 "region": "IRAM"
               },
               {
                 "bytes": 36,
-                "header_offset": 174476,
+                "header_offset": 178828,
                 "index": 3,
                 "load_address": 1342177280,
-                "payload_offset": 174484,
+                "payload_offset": 178836,
                 "payload_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "region": "RTC"
               },
               {
-                "bytes": 22104,
-                "header_offset": 174520,
+                "bytes": 17752,
+                "header_offset": 178872,
                 "index": 4,
                 "load_address": 0,
-                "payload_offset": 174528,
-                "payload_sha256": "10b1996f9fa6bc6335f7548e605f496c829758419b568851ddbae0d27c952d21",
+                "payload_offset": 178880,
+                "payload_sha256": "c36bbe3c45ba7461044aa1bd45c414858a4d26bdca04c685620532ebc1786840",
                 "region": "PADDING"
               },
               {
@@ -85732,7 +85732,7 @@
                 "index": 5,
                 "load_address": 1107296288,
                 "payload_offset": 196640,
-                "payload_sha256": "23836000dc977b87bd9024033f7e91778be10ef5d405aa61040ac24b4e7c2932",
+                "payload_sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030",
                 "region": "IROM"
               }
             ],
@@ -85740,10 +85740,10 @@
             "write_authorized": false
           },
           "elf_image_section_binding": {
-            "elf_bytes": 14056080,
+            "elf_bytes": 14064540,
             "elf_contents_in_archive": false,
-            "elf_sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5",
-            "file_backed_bytes": 672142,
+            "elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
+            "file_backed_bytes": 676494,
             "file_backed_sections": 8,
             "nobits_metadata_sections": 7,
             "physical_memory_verified": false,
@@ -85756,7 +85756,7 @@
                 "app_sha256": null,
                 "bytes": 15864,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 707292,
+                "elf_file_offset": 711388,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
@@ -85765,17 +85765,17 @@
                 "app_chunks": [
                   {
                     "address": 1070107648,
-                    "app_file_offset": 131204,
+                    "app_file_offset": 135556,
                     "bytes": 7900,
                     "segment_index": 1,
-                    "sha256": "bade0dd7e07522ec2c5e83ad8c86f4a1f3c0f5c1aaf4e7b987907d7191de4649"
+                    "sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d"
                   }
                 ],
-                "app_sha256": "bade0dd7e07522ec2c5e83ad8c86f4a1f3c0f5c1aaf4e7b987907d7191de4649",
+                "app_sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d",
                 "bytes": 7900,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 699392,
-                "normalized_elf_sha256": "bade0dd7e07522ec2c5e83ad8c86f4a1f3c0f5c1aaf4e7b987907d7191de4649",
+                "elf_file_offset": 703488,
+                "normalized_elf_sha256": "abf766fe8801741cdfe1f59ae3f11c8d9826530688ffbf0cdcf477fc77fd219d",
                 "type": "PROGBITS"
               },
               ".dram0.dummy": {
@@ -85784,7 +85784,7 @@
                 "app_sha256": null,
                 "bytes": 35840,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 663552,
+                "elf_file_offset": 667648,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
@@ -85794,7 +85794,7 @@
                 "app_sha256": null,
                 "bytes": 8,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 707292,
+                "elf_file_offset": 711388,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
@@ -85806,10 +85806,10 @@
                     "app_file_offset": 32,
                     "bytes": 256,
                     "segment_index": 0,
-                    "sha256": "f42b09270b5bc560eaba2388ad3de4d4d0ffdc535797a2f382150d32a77d706d"
+                    "sha256": "e4e4787d947bf01c76d50e103ced0434163b9016ac489fc60c86e7ec81173723"
                   }
                 ],
-                "app_sha256": "f42b09270b5bc560eaba2388ad3de4d4d0ffdc535797a2f382150d32a77d706d",
+                "app_sha256": "e4e4787d947bf01c76d50e103ced0434163b9016ac489fc60c86e7ec81173723",
                 "bytes": 256,
                 "disposition": "APP_DESCRIPTOR_ELF_HASH_PLACEHOLDER_NORMALIZED",
                 "elf_file_offset": 528416,
@@ -85817,11 +85817,11 @@
                 "type": "PROGBITS"
               },
               ".flash.init_array": {
-                "address": 1007288168,
+                "address": 1007292520,
                 "app_chunks": [
                   {
-                    "address": 1007288168,
-                    "app_file_offset": 130920,
+                    "address": 1007292520,
+                    "app_file_offset": 135272,
                     "bytes": 260,
                     "segment_index": 0,
                     "sha256": "c55ba5c31df6125d6366beeae5e3c17ffae5154ca3b320354fbeca3743330761"
@@ -85830,7 +85830,7 @@
                 "app_sha256": "c55ba5c31df6125d6366beeae5e3c17ffae5154ca3b320354fbeca3743330761",
                 "bytes": 260,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 659304,
+                "elf_file_offset": 663656,
                 "normalized_elf_sha256": "c55ba5c31df6125d6366beeae5e3c17ffae5154ca3b320354fbeca3743330761",
                 "type": "INIT_ARRAY"
               },
@@ -85840,34 +85840,34 @@
                   {
                     "address": 1007157536,
                     "app_file_offset": 288,
-                    "bytes": 130632,
+                    "bytes": 134984,
                     "segment_index": 0,
-                    "sha256": "1b7877f7e21fb3c8c1b33cf76928c47b1c03aba3516e680c63806c40789d1629"
+                    "sha256": "9b55902284c6175de6f90938f2e21308efe2816d2759a6535cfff9edfa047db6"
                   }
                 ],
-                "app_sha256": "1b7877f7e21fb3c8c1b33cf76928c47b1c03aba3516e680c63806c40789d1629",
-                "bytes": 130632,
+                "app_sha256": "9b55902284c6175de6f90938f2e21308efe2816d2759a6535cfff9edfa047db6",
+                "bytes": 134984,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
                 "elf_file_offset": 528672,
-                "normalized_elf_sha256": "1b7877f7e21fb3c8c1b33cf76928c47b1c03aba3516e680c63806c40789d1629",
+                "normalized_elf_sha256": "9b55902284c6175de6f90938f2e21308efe2816d2759a6535cfff9edfa047db6",
                 "type": "PROGBITS"
               },
               ".flash.tbss": {
-                "address": 1007288444,
+                "address": 1007292796,
                 "app_chunks": [],
                 "app_sha256": null,
                 "bytes": 36,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 659580,
+                "elf_file_offset": 663932,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
               ".flash.tdata": {
-                "address": 1007288428,
+                "address": 1007292780,
                 "app_chunks": [
                   {
-                    "address": 1007288428,
-                    "app_file_offset": 131180,
+                    "address": 1007292780,
+                    "app_file_offset": 135532,
                     "bytes": 16,
                     "segment_index": 0,
                     "sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07"
@@ -85876,7 +85876,7 @@
                 "app_sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07",
                 "bytes": 16,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 659564,
+                "elf_file_offset": 663916,
                 "normalized_elf_sha256": "e4ac841f68c16c64498fa05cf4ca845a3081b9a35d20a315bf420863477afa07",
                 "type": "PROGBITS"
               },
@@ -85888,14 +85888,14 @@
                     "app_file_offset": 196640,
                     "bytes": 497680,
                     "segment_index": 5,
-                    "sha256": "23836000dc977b87bd9024033f7e91778be10ef5d405aa61040ac24b4e7c2932"
+                    "sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030"
                   }
                 ],
-                "app_sha256": "23836000dc977b87bd9024033f7e91778be10ef5d405aa61040ac24b4e7c2932",
+                "app_sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030",
                 "bytes": 497680,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 745504,
-                "normalized_elf_sha256": "23836000dc977b87bd9024033f7e91778be10ef5d405aa61040ac24b4e7c2932",
+                "elf_file_offset": 749600,
+                "normalized_elf_sha256": "26a289ab672aafe8699ad643e5f7cbe5331bc88aa19fd1635a665a917c08c030",
                 "type": "PROGBITS"
               },
               ".flash_rodata_dummy": {
@@ -85913,17 +85913,17 @@
                 "app_chunks": [
                   {
                     "address": 1077411840,
-                    "app_file_offset": 139112,
+                    "app_file_offset": 143464,
                     "bytes": 35362,
                     "segment_index": 2,
-                    "sha256": "3ebb4f8a40816c3156cda59faadbea97ef201977dc860c5ffbaa3ef83d3638d2"
+                    "sha256": "3d6a9071842403e605d0d63d4fb73c43d4a04ff130b4b05827acd9811d62c251"
                   }
                 ],
-                "app_sha256": "3ebb4f8a40816c3156cda59faadbea97ef201977dc860c5ffbaa3ef83d3638d2",
+                "app_sha256": "3d6a9071842403e605d0d63d4fb73c43d4a04ff130b4b05827acd9811d62c251",
                 "bytes": 35362,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 708608,
-                "normalized_elf_sha256": "3ebb4f8a40816c3156cda59faadbea97ef201977dc860c5ffbaa3ef83d3638d2",
+                "elf_file_offset": 712704,
+                "normalized_elf_sha256": "3d6a9071842403e605d0d63d4fb73c43d4a04ff130b4b05827acd9811d62c251",
                 "type": "PROGBITS"
               },
               ".iram0.text_end": {
@@ -85932,7 +85932,7 @@
                 "app_sha256": null,
                 "bytes": 478,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 743970,
+                "elf_file_offset": 748066,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               },
@@ -85941,7 +85941,7 @@
                 "app_chunks": [
                   {
                     "address": 1342177280,
-                    "app_file_offset": 174484,
+                    "app_file_offset": 178836,
                     "bytes": 36,
                     "segment_index": 3,
                     "sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e"
@@ -85950,7 +85950,7 @@
                 "app_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "bytes": 36,
                 "disposition": "EXACT_FILE_BACKED_APP_BYTES",
-                "elf_file_offset": 1245184,
+                "elf_file_offset": 1249280,
                 "normalized_elf_sha256": "6db65fd59fd356f6729140571b5bcd6bb3b83492a16e1bf0a3884442fc3c8a0e",
                 "type": "PROGBITS"
               },
@@ -85960,7 +85960,7 @@
                 "app_sha256": null,
                 "bytes": 24,
                 "disposition": "NOBITS_METADATA_ONLY",
-                "elf_file_offset": 1249256,
+                "elf_file_offset": 1253352,
                 "normalized_elf_sha256": null,
                 "type": "NOBITS"
               }
@@ -85972,7 +85972,7 @@
             ".debug_abbrev": 503446,
             ".debug_aranges": 57576,
             ".debug_frame": 198880,
-            ".debug_info": 5642351,
+            ".debug_info": 5646714,
             ".debug_line": 2415445,
             ".debug_line_str": 8210,
             ".debug_loc": 2034744,
@@ -85986,7 +85986,7 @@
             ".dram0.heap_start": 8,
             ".flash.appdesc": 256,
             ".flash.init_array": 260,
-            ".flash.rodata": 130632,
+            ".flash.rodata": 134984,
             ".flash.tbss": 36,
             ".flash.tdata": 16,
             ".flash.text": 497680,
@@ -86234,9 +86234,9 @@
           "static_web_preview": {
             "asset_build_sha256": "6e75f4c91041a8c52c8190c8f13c6d9183cbaf96e21264e1e590c893d27b199e",
             "generated_header_path": "generated/thermion_web/web_asset_data.hpp",
-            "generated_header_sha256": "40628037541b2708e1502098ec029a00e97b51520a2357b6d78ab92e6e76f0bc",
-            "gzip_bytes": 1224,
-            "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+            "generated_header_sha256": "9aa8561a341015f68194a83248636d1ada2335c1deb032ecff72bfa045e851d2",
+            "gzip_bytes": 5587,
+            "gzip_sha256": "279fef96b840760e3638cc7c479fd7bd716cfd9e50e4a6d3df90d58ebc81a0b1",
             "header_sha256": {
               "web_asset.hpp": "e417979e3300535c68ef915c0a3457b863066b43ffdae5f077b38007149d0eeb",
               "web_response.hpp": "03061a953b02ad502aa55925b2652d56ea930793383d831311947083133a66bd"
@@ -86244,17 +86244,17 @@
             "network_transport_admitted": false,
             "packer_sha256": "631ea02da694a09ff15da1df2f953386ca57c68b75cce9c57d7c681419bbe7fb",
             "payload_witness": {
-              "gzip_bytes": 1224,
-              "gzip_sha256": "2e5549e9f4abd3eb48494f03fba9048cb93ccd1b01922480d83dea6b998732d9",
+              "gzip_bytes": 5587,
+              "gzip_sha256": "279fef96b840760e3638cc7c479fd7bd716cfd9e50e4a6d3df90d58ebc81a0b1",
               "load_address": 1007216952,
-              "raw_bytes": 2527,
-              "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+              "raw_bytes": 15824,
+              "raw_sha256": "83ff564ee0a3af764b652c4660f39f6c9941e8cf4f85c727aec5d2c707ec0b5b",
               "scope": "EXACT_SELECTED_APP_DROM_GZIP_PAYLOAD_OBSERVATION_ONLY",
               "segment_index": 0,
               "segment_offset": 59672
             },
-            "raw_bytes": 2527,
-            "raw_sha256": "6d10c874ac0e70202683ff265498d5bfe13b29884b26c7f6bef591114a0c22a1",
+            "raw_bytes": 15824,
+            "raw_sha256": "83ff564ee0a3af764b652c4660f39f6c9941e8cf4f85c727aec5d2c707ec0b5b",
             "runtime_executed": false,
             "scope": "STATIC_PREVIEW_ASSET_IN_SELECTED_APP_DROM_ONLY"
           },
@@ -86266,9 +86266,9 @@
             "app_bytes": 694368,
             "app_flash_declarations_recomputed": true,
             "app_virtual_segment_layout_recomputed": true,
-            "archive_bytes": 4040066,
+            "archive_bytes": 4040067,
             "archive_created": true,
-            "archive_sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65",
+            "archive_sha256": "702bc2f127ffb5fc87a4adcbcc2340d98884717f67793a9a3658046cc9c92ac3",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -86279,32 +86279,32 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f0b3612f03d8f1e53ceb400670c7e3f799c12f74eb063e4162c97af0a2ad3da8",
-              "SHA256SUMS": "b775415274febf3f960417618d7d2e3cc3e257f3c668b40e8e7a99f36330d62f",
-              "selected-app.bin": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
-              "selected-build-inputs.spdx.json": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69",
-              "selected-dependency-inventory.json": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
-              "selected-quarantine-manifest.json": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
+              "SHA256SUMS": "3a74d9bb093aab07e725ad7807b6fffe8eae6dd7c7ad2cd082775fc9fafc563b",
+              "selected-app.bin": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
+              "selected-build-inputs.spdx.json": "2563ef29a3d8ecf71dae32f8c6cc0421c4a78f7395aed62eca7f0592dda62e70",
+              "selected-dependency-inventory.json": "92d5374938f8587a5a0f596895703d756209218e972a09e59b621fd9d81f887c",
+              "selected-quarantine-manifest.json": "995acc16c0c35d7801ff3681a9abb16589451aeb91be21cd38c21aa208cd4e75"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+            "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
             "spdx_export": {
-              "app_sha256": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
+              "app_sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
               "archive_input_count": 75,
               "artifact_uploaded": false,
               "bytes": 1361997,
               "complete_sbom": false,
-              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-cf611682e3e9fc5aaa4eec3664edea80b773a328e15718bb377a9c8f2c8bc6db",
-              "elf_sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5",
+              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-a6137964aeac0ed3b7a5de430a3007dc1241ac559deeca611abceeeb1e001ded",
+              "elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
               "files_analyzed": false,
-              "inventory_sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
+              "inventory_sha256": "92d5374938f8587a5a0f596895703d756209218e972a09e59b621fd9d81f887c",
               "license_review_complete": false,
-              "link_map_sha256": "4c4b9fb8cdf7c0572e22c5928672d21aa6c992164b6e5f59b3fabba1a00d09e1",
+              "link_map_sha256": "065eb9c4dbc15e9da7daace4109554749f380b2ac04ffe896e693d4847e42cc1",
               "linked_code_attribution_complete": false,
-              "load_preamble_observations_sha256": "158eab49faa0cd0e73634c75e8eb1a1cc486cc8a2a51c9565337a40a95c154e3",
+              "load_preamble_observations_sha256": "84718b2a46b50da7018a27f42d77cff6bbd3f4dfcae0434515c2ea0e115d3e02",
               "package_count": 537,
               "path": "selected-build-inputs.spdx.json",
               "relationship_count": 998,
@@ -86312,8 +86312,8 @@
               "retained_archive_member_count": 461,
               "retained_direct_object_count": 0,
               "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-              "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69",
-              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+              "sha256": "2563ef29a3d8ecf71dae32f8c6cc0421c4a78f7395aed62eca7f0592dda62e70",
+              "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
               "source_license_observation_count": 408,
               "spdx_version": "SPDX-2.3",
               "unresolved_archive_retention_count": 25,
@@ -86327,8 +86327,8 @@
             "device_metrics_measured": false,
             "disabled": {
               "app": {
-                "bytes": 670784,
-                "sha256": "59ee48cde995424912a43cd0fc6bd8d32eac5755b2bb0566ce2bf46ae1557ba2"
+                "bytes": 693424,
+                "sha256": "b83ce773a08f4d465a6ff4df9e9706eb216932a77d4456203e42541f5f51d3ee"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86337,8 +86337,8 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 14038868,
-                "sha256": "64034b266eacd8908ae72451ec7e55378eed9227c8d178427bf4c77323fb21ea"
+                "bytes": 14047328,
+                "sha256": "1fd91a19b8109977d8e20bbfe4ebf18d892f11ab8845f1b52699388a9f3af94c"
               },
               "enabled": false,
               "entry_frames": {
@@ -86453,16 +86453,16 @@
               "sections": {
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
-                ".flash.rodata": 130104,
+                ".flash.rodata": 134472,
                 ".flash.text": 496736,
                 ".iram0.text": 35362
               },
-              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
+              "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6"
             },
             "enabled": {
               "app": {
                 "bytes": 694368,
-                "sha256": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b"
+                "sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd"
               },
               "artifact_uploaded": false,
               "compile_commands": 937,
@@ -86471,8 +86471,8 @@
                 "sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747"
               },
               "elf": {
-                "bytes": 14056080,
-                "sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5"
+                "bytes": 14064540,
+                "sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e"
               },
               "enabled": true,
               "entry_frames": {
@@ -86608,17 +86608,17 @@
               "sections": {
                 ".dram0.bss": 15864,
                 ".dram0.data": 7900,
-                ".flash.rodata": 130632,
+                ".flash.rodata": 134984,
                 ".flash.text": 497680,
                 ".iram0.text": 35362
               },
-              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
+              "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6"
             },
-            "enabled_minus_disabled_app_bytes": 23584,
+            "enabled_minus_disabled_app_bytes": 944,
             "enabled_minus_disabled_section_bytes": {
               ".dram0.bss": 0,
               ".dram0.data": 0,
-              ".flash.rodata": 528,
+              ".flash.rodata": 512,
               ".flash.text": 944,
               ".iram0.text": 0
             },
@@ -86627,32 +86627,27 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
+            "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6"
           },
           "latest_static_comparison": {
-            "baseline_revision": 708,
-            "baseline_commit": "79c17702883abfbe385accee0d383b4e35764da4",
-            "same_environment_fields": {
-              "sdk_commit": true,
-              "sdk_image": true,
-              "epoch": true,
-              "sdkconfig": true,
-              "dependency_lock": true,
-              "normalized_compile_commands_sha256": true,
-              "compile_commands": true
-            },
-            "matched_environment": true,
-            "selected_app_before_bytes": 694368,
-            "selected_app_after_bytes": 694368,
-            "selected_app_delta_bytes": 0,
-            "selected_app_sha256_equal": true,
-            "selected_elf_sha256_equal": true,
-            "selected_section_delta_bytes": {
+            "baseline_revision": 709,
+            "baseline_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+            "before_raw_bytes": 2527,
+            "after_raw_bytes": 15824,
+            "before_gzip_bytes": 1224,
+            "after_gzip_bytes": 5587,
+            "delta_gzip_bytes": 4363,
+            "before_image_bytes": 694368,
+            "after_image_bytes": 694368,
+            "delta_image_bytes": 0,
+            "before_remaining_app_bytes": 354208,
+            "after_remaining_app_bytes": 354208,
+            "section_delta_bytes": {
               ".comment": 0,
               ".debug_abbrev": 0,
               ".debug_aranges": 0,
               ".debug_frame": 0,
-              ".debug_info": 0,
+              ".debug_info": 4363,
               ".debug_line": 0,
               ".debug_line_str": 0,
               ".debug_loc": 0,
@@ -86666,7 +86661,7 @@
               ".dram0.heap_start": 0,
               ".flash.appdesc": 0,
               ".flash.init_array": 0,
-              ".flash.rodata": 0,
+              ".flash.rodata": 4352,
               ".flash.tbss": 0,
               ".flash.tdata": 0,
               ".flash.text": 0,
@@ -86685,150 +86680,17 @@
               ".rtc_noinit": 0,
               ".rtc_reserved": 0
             },
-            "entry_frame_bytes": {
-              "NetworkOwnerLoop<Root>::dispatch(bool)": {
-                "before": [
-                  208
-                ],
-                "after": [
-                  208
-                ]
-              },
-              "NetworkOwnerLoop<Root>::dispatch_notifications(": {
-                "before": [
-                  208
-                ],
-                "after": [
-                  208
-                ]
-              },
-              "NetworkOwnerLoop<Root>::dispatch_notifications_into(": {
-                "before": [],
-                "after": []
-              },
-              "SdkNetworkOwnerLoop<Root>::advance()": {
-                "before": [
-                  64
-                ],
-                "after": [
-                  64
-                ]
-              },
-              "SelectedRuntimeOwnerSession<Owner>::advance(": {
-                "before": [
-                  400
-                ],
-                "after": [
-                  400
-                ]
-              },
-              "SelectedRuntimeOwnerSession<Owner>::request_status(": {
-                "before": [
-                  48
-                ],
-                "after": [
-                  48
-                ]
-              },
-              "SelectedRuntimeRoot::SelectedRuntimeRoot()": {
-                "before": [],
-                "after": []
-              },
-              "SelectedRuntimeRoot::providers_unavailable()": {
-                "before": [
-                  112
-                ],
-                "after": [
-                  112
-                ]
-              },
-              "report_boot_heap()": {
-                "before": [
-                  128
-                ],
-                "after": [
-                  128
-                ]
-              },
-              "report_boot_reset()": {
-                "before": [
-                  16
-                ],
-                "after": [
-                  16
-                ]
-              },
-              "report_boot_stack()": {
-                "before": [
-                  16
-                ],
-                "after": [
-                  16
-                ]
-              },
-              "report_heap_sample(": {
-                "before": [
-                  0
-                ],
-                "after": [
-                  0
-                ]
-              },
-              "selected_runtime_handoff(": {
-                "before": [
-                  96
-                ],
-                "after": [
-                  96
-                ]
-              },
-              "selected_runtime_publish_status(": {
-                "before": [
-                  32
-                ],
-                "after": [
-                  32
-                ]
-              },
-              "selected_runtime_publish_steady_preview(": {
-                "before": [
-                  32
-                ],
-                "after": [
-                  32
-                ]
-              },
-              "selected_runtime_publish_steady_status(": {
-                "before": [
-                  32
-                ],
-                "after": [
-                  32
-                ]
-              },
-              "selected_runtime_startup(": {
-                "before": [
-                  80
-                ],
-                "after": [
-                  80
-                ]
-              },
-              "void app_main()": {
-                "before": [
-                  256
-                ],
-                "after": [
-                  256
-                ]
-              }
-            },
-            "runtime_executed": false,
-            "optimization_acceptance": false,
-            "scope": "Static exact selected C3 BIN, ELF, sections and individual compiler frames; new offline package metadata only, not device execution, heap, timing or full stack chain."
+            "scope": "EXACT_SELECTED_NON_ACTUATING_STATIC_BUILD_COMPARISON_ONLY",
+            "runtime_measured": false,
+            "product_acceptance": false
           },
           "shared_status_projection": {
             "cases": "3/3",
+            "projections": [
+              "THERMION_SDK_SELECTED_STATUS_JSON observed {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"mock_denial_observed\",\"preview\":\"static_only\"}",
+              "THERMION_SDK_SELECTED_STATUS_JSON unavailable {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"unavailable\",\"preview\":\"unavailable\"}",
+              "THERMION_SDK_SELECTED_STATUS_JSON stale {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"stale\",\"preview\":\"unavailable\"}"
+            ],
             "markers": [
               "THERMION_SDK_ASYNC_STATUS_OWNER_WITNESS active_refused=1 cleanup_refused=1 exact_binding=1 released_stale=1 superseded=1 loss_refused=1",
               "THERMION_SDK_SELECTED_STATUS_JSON observed {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"mock_denial_observed\",\"preview\":\"static_only\"}",
@@ -86866,20 +86728,20 @@
               "THERMION_SDK_SELECTED_BOOT PASS",
               "THERMION_SDK_SELECTED_STATUS_PROJECTION 3/3",
               "THERMION_SDK_SELECTED_PUBLICATION 2/2"
-            ],
-            "projections": [
-              "THERMION_SDK_SELECTED_STATUS_JSON observed {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"mock_denial_observed\",\"preview\":\"static_only\"}",
-              "THERMION_SDK_SELECTED_STATUS_JSON unavailable {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"unavailable\",\"preview\":\"unavailable\"}",
-              "THERMION_SDK_SELECTED_STATUS_JSON stale {\"schema\":1,\"scope\":\"selected_local_fixture\",\"logical_stop\":\"asserted_mock\",\"board\":\"unqualified\",\"sensor\":\"unavailable\",\"temperature\":null,\"heater\":\"unobserved\",\"fan\":\"unobserved\",\"wifi\":\"unconfigured\",\"display\":\"disabled\",\"api\":\"unavailable\",\"printer\":\"unconfigured\",\"transport\":\"unavailable\",\"physical_acceptance\":\"not_verified\",\"thermal\":\"stale\",\"preview\":\"unavailable\"}"
             ]
           },
           "browser_status": {
-            "cases": "23/23",
+            "cases": "25/25",
             "evidence": {
-              "scope": "ACTUAL_CHROMIUM_LOOPBACK_SDK_EXACT_CAPTURE_READ_ONLY",
+              "scope": "ACTUAL_CHROMIUM_LOOPBACK_EXACT_SELECTED_ASSET_READ_ONLY",
+              "asset_path": "firmware/web_ui/assets/index.html",
+              "asset_bytes": 15824,
+              "asset_sha256": "83ff564ee0a3af764b652c4660f39f6c9941e8cf4f85c727aec5d2c707ec0b5b",
+              "asset_exact": true,
+              "navigation_cases": 2,
               "browser": "Chrome/158.0.8127.88",
-              "cases": 23,
-              "passed": 23,
+              "cases": 25,
+              "passed": 25,
               "sdk_payload_sha256": {
                 "observed": "7bf7877afdd9bd29410fabd1e467430754437b2a8d686695c2cc65541ab67a7c",
                 "unavailable": "0a2da5c2fbc09ead5c3a91fde57340a49be16bf99b9bbb6e5f8201b3ecb51453",
@@ -86888,12 +86750,13 @@
               "desktop_width": 1280,
               "mobile_width": 390,
               "selected_listener_registered": false,
-              "selected_asset_modified": false,
+              "selected_asset_modified": true,
               "external_transport_admitted": false,
               "runtime_device_executed": false
             },
             "case_markers": [
               "THERMION_BROWSER_STATUS_CASE observed observed PASS",
+              "THERMION_BROWSER_STATUS_CASE desktop_navigation readonly PASS",
               "THERMION_BROWSER_STATUS_CASE unavailable unavailable PASS",
               "THERMION_BROWSER_STATUS_CASE stale stale PASS",
               "THERMION_BROWSER_STATUS_CASE missing_field missing PASS",
@@ -86913,12 +86776,13 @@
               "THERMION_BROWSER_STATUS_CASE oversized_stream invalid PASS",
               "THERMION_BROWSER_STATUS_CASE invalid_utf8 invalid PASS",
               "THERMION_BROWSER_STATUS_CASE mobile stale PASS",
+              "THERMION_BROWSER_STATUS_CASE mobile_navigation readonly PASS",
               "THERMION_BROWSER_STATUS_CASE superseded_response stale PASS",
               "THERMION_BROWSER_STATUS_CASE timeout missing PASS",
               "THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS"
             ],
-            "exact_sdk_job": 164534123347,
-            "exact_source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
+            "exact_sdk_job": 164608866474,
+            "exact_source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6"
           },
           "steady_status": {
             "exact_count": 1,
@@ -86940,34 +86804,23 @@
               "thermal": "mock_denial_observed",
               "preview": "static_only"
             },
-            "priority_continuity_failure_checks": "PASS",
-            "mixed_steady": "PASS",
-            "session_reentry": "PASS",
-            "session_revocation": "PASS",
-            "session_typed_read": "PASS",
-            "session_preview_metadata": "PASS",
-            "extra_required_markers": [
-              "THERMION_SDK_SELECTED_HANDOFF_DELIVERY PASS",
-              "THERMION_SDK_SELECTED_CALLBACK_ISOLATION PASS",
-              "THERMION_SDK_SELECTED_PRESENTATION_DISPATCH PASS"
-            ],
-            "scope": "ACTUAL_SDK_LINUX_SHARED_SELECTED_STEADY_HANDOFF_ONLY",
+            "scope": "ACTUAL_SDK_LINUX_SHARED_SELECTED_STEADY",
             "runtime_device_executed": false
           },
           "spdx_export": {
-            "app_sha256": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
+            "app_sha256": "e73e629f6881875856f635b093d568a7386f5a02da1a4e9bda973d0877823efd",
             "archive_input_count": 75,
             "artifact_uploaded": false,
             "bytes": 1361997,
             "complete_sbom": false,
-            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-cf611682e3e9fc5aaa4eec3664edea80b773a328e15718bb377a9c8f2c8bc6db",
-            "elf_sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5",
+            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-a6137964aeac0ed3b7a5de430a3007dc1241ac559deeca611abceeeb1e001ded",
+            "elf_sha256": "5bf59b64e09e7bdc3b8dcb544fcdfb800e5927625e056121c8af575e4655521e",
             "files_analyzed": false,
-            "inventory_sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
+            "inventory_sha256": "92d5374938f8587a5a0f596895703d756209218e972a09e59b621fd9d81f887c",
             "license_review_complete": false,
-            "link_map_sha256": "4c4b9fb8cdf7c0572e22c5928672d21aa6c992164b6e5f59b3fabba1a00d09e1",
+            "link_map_sha256": "065eb9c4dbc15e9da7daace4109554749f380b2ac04ffe896e693d4847e42cc1",
             "linked_code_attribution_complete": false,
-            "load_preamble_observations_sha256": "158eab49faa0cd0e73634c75e8eb1a1cc486cc8a2a51c9565337a40a95c154e3",
+            "load_preamble_observations_sha256": "84718b2a46b50da7018a27f42d77cff6bbd3f4dfcae0434515c2ea0e115d3e02",
             "package_count": 537,
             "path": "selected-build-inputs.spdx.json",
             "relationship_count": 998,
@@ -86975,8 +86828,8 @@
             "retained_archive_member_count": 461,
             "retained_direct_object_count": 0,
             "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-            "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69",
-            "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+            "sha256": "2563ef29a3d8ecf71dae32f8c6cc0421c4a78f7395aed62eca7f0592dda62e70",
+            "source_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
             "source_license_observation_count": 408,
             "spdx_version": "SPDX-2.3",
             "unresolved_archive_retention_count": 25,
@@ -86996,7 +86849,7 @@
         "image_identity": "VERIFIED_REV587_BUILD_ONLY",
         "quarantine_manifest": "VERIFIED_REV587_BUILD_ONLY",
         "notification_validation": "REV580_EMPTY_NOTIFICATION_ACTUAL_SDK_LINUX_VERIFIED_TARGET_LINK_ONLY",
-        "static_web_preview": "NATIVE_AND_SDK_LINUX_VERIFIED_EXACT_DROM_ASSET_TARGET_LINK_ONLY",
+        "static_web_preview": "VERIFIED_REV710_EXACT_SELECTED_PRODUCT_ASSET_AND_BROWSER",
         "asset_build": "RELOCATED_RULE_ACTUAL_SDK_LINUX_AND_ESP32C3_GENERATION_VERIFIED",
         "construction_stack": "VERIFIED_REV570_GCC_PER_FUNCTION_FRAMES_ONLY",
         "owner_advance_stack": "VERIFIED_REV572_GCC_PER_FUNCTION_FRAMES_AND_SDK_LINUX_ADAPTER",
@@ -105716,7 +105569,7 @@
         "independent_acceptance": false
       },
       "product_completion_roadmap": {
-        "status": "IN_PROGRESS_RM01",
+        "status": "PAUSED_BY_OWNER_AFTER_RM01",
         "owner_direction_date": "2027-01-01",
         "roadmap": "PRODUCT-SOFTWARE-ROADMAP.md",
         "baseline_revision": 709,
@@ -105732,7 +105585,9 @@
           {
             "id": "RM-01",
             "scope": "Actual embedded product-facing responsive read-only UI: useful information architecture, truthful status/identity/diagnostics/settings overview; selected asset and affected non-actuating evidence.",
-            "status": "IN_PROGRESS"
+            "status": "VERIFIED_SCOPED",
+            "verified_revision": 710,
+            "verified_receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json"
           },
           {
             "id": "RM-02",
@@ -105770,7 +105625,8 @@
         "external_transport_admitted": false,
         "release_authorized": false,
         "independent_acceptance": false,
-        "product_acceptance": false
+        "product_acceptance": false,
+        "next_on_explicit_resume": "RM-02 / Rev711"
       },
       "owner_pause_after_rev709": {
         "status": "PAUSED_BY_OWNER",
@@ -105819,20 +105675,38 @@
         "independent_acceptance": false
       },
       "owner_resume_rev710": {
-        "status": "OWNER_AUTHORIZED_SINGLE_REVISION",
+        "status": "COMPLETED_EXPLICIT_OWNER_SINGLE_REVISION",
         "input_revision": 709,
         "verification_target": 710,
-        "stop_after_verified": true
+        "stop_after_verified": true,
+        "completed": [
+          710
+        ]
       },
       "selected_product_web_ui": {
         "revision": 710,
-        "status": "PENDING_EXACT_CI",
-        "receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710.json",
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json",
+        "tested_commit": "1ff2eb2aeba0eaaa94303ebc6a1cfe1f65fd4ed6",
         "scope": "ACTUAL_EMBEDDED_READ_ONLY_PRODUCT_UI",
+        "asset_sha256": "83ff564ee0a3af764b652c4660f39f6c9941e8cf4f85c727aec5d2c707ec0b5b",
+        "raw_bytes": 15824,
+        "gzip_bytes": 5587,
+        "browser_cases": 25,
         "selected_listener_registered": false,
         "external_transport_admitted": false,
         "physical_operation_authorized": false,
         "release_authorized": false
+      },
+      "owner_pause_after_rev710": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 709,
+        "verification_target": 710,
+        "completed": [
+          710
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 711
       }
     },
     "historical_integration_through_rev360": {

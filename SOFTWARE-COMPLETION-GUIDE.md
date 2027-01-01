@@ -1,5 +1,7 @@
 # THERMION — Software completion guide
 
+**Execution checkpoint 2027-01-01:** Rev710/RM-01 verified scoped, paused by owner. Next single Rev711/RM-02 on explicit resume; see [verified receipt](spec/review/CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json).
+
 **Owner-directed product-function route adopted 2027-01-01 at verified Rev709. Planning aid only; no new firmware revision or operational authorization.** The active roadmap is [PRODUCT-SOFTWARE-ROADMAP.md](PRODUCT-SOFTWARE-ROADMAP.md). The owner pause persists until explicit resume. Live GitHub `main` and [CURRENT-PROJECT.json](CURRENT-PROJECT.json) govern any later state.
 
 ## Remaining route (software only; supersedes Rev645 ordering)
