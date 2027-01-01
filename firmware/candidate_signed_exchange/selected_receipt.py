@@ -68,6 +68,66 @@ class ReceiptAnchor:
                 "product_acceptance": False, "artifact_uploaded": False}
 
 
+# Exact supported path-triggered CI profiles. Job labels alone are not
+# globally unique: retained WF04/WF12 builds also use "isolated-link".
+CORE_CI = {
+    "Documentation consistency": {"docs-consistency"},
+    "Neutral specification consistency": {"neutral-specification"},
+    "Independent review preparation": {"review-preparation"},
+    "Development workflow consistency": {"plan-consistency"},
+    "Software actual SDK TLS runtime": {"linux-sdk"},
+    "Software isolated signed HTTP exchange": {"native (ON)", "native (OFF)", "isolated-link"},
+}
+WEB_ASSET_CI = {
+    "WF04 original host foundation": {"host (ON)", "host (OFF)"},
+    "WF04 full bounded mock integration link": {"full-static"},
+    "WF12 isolated web asset retention link": {"isolated-link"},
+    "WF04 WF12 matched combined mock link": {"isolated-link"},
+    "WF04 bounded mock clean-build comparison": {"compare"},
+    "WF04 bounded mock debug-path mapping experiment": {"compare"},
+}
+
+
+def exact_target_job(workflows, source, revision):
+    jobs, run_ids, runs = workflows["jobs"], workflows["run_ids"], workflows["runs"]
+    require(all(type(x) is list for x in (jobs, run_ids, runs)), "receipt CI collections invalid")
+    names = {x["name"] for x in runs}
+    if names == set(CORE_CI):
+        profile = CORE_CI
+    elif names == set(CORE_CI) | set(WEB_ASSET_CI):
+        profile = {**CORE_CI, **WEB_ASSET_CI}
+    elif revision == 710 and names == (set(CORE_CI) | set(WEB_ASSET_CI)) - {"Development workflow consistency"}:
+        # Historical Rev710: the plan-consistency workflow was not triggered.
+        profile = {k: v for k, v in {**CORE_CI, **WEB_ASSET_CI}.items()
+                   if k != "Development workflow consistency"}
+    else:
+        raise ValueError("receipt CI workflow profile invalid")
+    total, job_count = len(profile), sum(map(len, profile.values()))
+    require(type(workflows.get("total")) is int and type(workflows.get("success")) is int
+            and workflows["total"] == workflows["success"] == total
+            and workflows.get("exact_checkout_verified") is True
+            and len(jobs) == job_count and len(run_ids) == len(runs) == total
+            and len(set(run_ids)) == total and all(count(x, 1) for x in run_ids)
+            and all(count(x["id"], 1) for x in runs)
+            and {x["id"] for x in runs} == set(run_ids)
+            and all(x.get("conclusion") == "success" for x in runs)
+            and len({x["id"] for x in jobs}) == job_count
+            and all(count(x["id"], 1) and count(x["run_id"], 1)
+                    and x.get("head_sha") == source and x.get("exact_checkout_verified") is True
+                    and x.get("conclusion") == "success" and x["run_id"] in run_ids for x in jobs),
+            "receipt exact CI binding invalid")
+    target = None
+    for run in runs:
+        associated = [j for j in jobs if j["run_id"] == run["id"]]
+        expected = profile[run["name"]]
+        require(len(associated) == len(expected) and {j["name"] for j in associated} == expected,
+                "receipt CI workflow/job association invalid")
+        if run["name"] == "Software isolated signed HTTP exchange":
+            target = next(j["id"] for j in associated if j["name"] == "isolated-link")
+    require(target is not None, "receipt target workflow missing")
+    return target
+
+
 def extract_anchor(raw, expected_receipt_sha256):
     # Caller must obtain this digest separately from a trusted source. The
     # receipt, sibling file, archive or inferred current HEAD cannot supply it.
@@ -89,20 +149,8 @@ def extract_anchor(raw, expected_receipt_sha256):
     require(digest(tree, 40) and tree != "0"*40, "invalid source tree identity")
     # Verify exact source/job associations already recorded in the trusted
     # receipt. This does not contact GitHub or independently attest CI.
-    jobs, run_ids, runs = workflows["jobs"], workflows["run_ids"], workflows["runs"]
-    require(type(workflows.get("total")) is int and type(workflows.get("success")) is int and workflows["total"] == workflows["success"] == 6
-            and workflows.get("exact_checkout_verified") is True and len(jobs) == 8 and len(run_ids) == 6
-            and len(set(run_ids)) == 6 and all(count(x, 1) for x in run_ids)
-            and len(runs) == 6 and {x["id"] for x in runs} == set(run_ids)
-            and all(x.get("conclusion") == "success" for x in runs)
-            and {x["run_id"] for x in jobs} == set(run_ids)
-            and {x["name"] for x in jobs} == {"docs-consistency","neutral-specification","review-preparation","plan-consistency","linux-sdk","native (ON)","native (OFF)","isolated-link"}
-            and len({x["id"] for x in jobs}) == 8 and all(count(x["id"], 1) for x in jobs)
-            and all(x.get("head_sha") == source and x.get("exact_checkout_verified") is True
-                    and x.get("conclusion") == "success" and x.get("run_id") in run_ids for x in jobs),
-            "receipt exact CI binding invalid")
-    link_jobs = [x for x in jobs if x.get("name") == "isolated-link"]
-    require(len(link_jobs) == 1 and target["job_id"] == link_jobs[0]["id"]
+    target_job = exact_target_job(workflows, source, r["revision"])
+    require(target["job_id"] == target_job
             and target.get("exact_checkout_commit") == source and target.get("exact_checkout_verified") is True
             and target.get("conclusion") == "success" and target.get("runtime_executed") is False
             and selected.get("runtime_executed") is False and selected.get("artifact_uploaded") is False,

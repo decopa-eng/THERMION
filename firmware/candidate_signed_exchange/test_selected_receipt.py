@@ -77,6 +77,39 @@ class ReceiptTests(unittest.TestCase):
         self.changed(lambda r:r["target"].update(job_id=999))
         self.changed(lambda r:r["workflows"]["run_ids"].pop())
 
+    def test_exact_web_asset_receipt_and_target_association(self):
+        path = RECEIPT.with_name("CANDIDATE-SELECTED-CONNECTIVITY-REV713-VERIFIED.json")
+        anchor = load_anchor(path, "2f750227f7031a81d16144186f44c7e5dc77a93dd21468e917ab8bc71481d4e4")
+        record = json.loads(path.read_bytes())
+        self.assertEqual(anchor.revision, 713)
+        self.assertFalse(anchor.summary()["archive_verified"])
+        jobs = record["workflows"]["jobs"]
+        other = next(j for j in jobs if j["name"] == "isolated-link"
+                     and j["id"] != record["target"]["job_id"])
+        for mutate in (
+            lambda r: r["target"].update(job_id=other["id"]),
+            lambda r: r["workflows"]["runs"][0].update(name="unknown workflow"),
+            lambda r: r["workflows"]["runs"][0].update(name=r["workflows"]["runs"][1]["name"]),
+            lambda r: r["workflows"]["jobs"][0].update(run_id=r["workflows"]["jobs"][-1]["run_id"]),
+            lambda r: r["workflows"]["jobs"][0].update(id=r["workflows"]["jobs"][-1]["id"]),
+            lambda r: r["workflows"]["jobs"][0].update(run_id=True),
+            lambda r: r["workflows"]["jobs"][0].update(conclusion="failure"),
+            lambda r: r["workflows"]["jobs"].pop(),
+        ):
+            changed = copy.deepcopy(record)
+            mutate(changed)
+            with self.assertRaises((ValueError, KeyError, TypeError)):
+                self.extract_record(changed)
+
+    def test_historical_web_profile_without_plan_job(self):
+        path = RECEIPT.with_name("CANDIDATE-SELECTED-PRODUCT-WEB-UI-REV710-VERIFIED.json")
+        raw = path.read_bytes()
+        self.assertEqual(extract_anchor(raw, "7d16346d2cf46b184940624910d7539224ebf141c9e2e23511458d2e05d1a9b8").revision, 710)
+        record = json.loads(raw)
+        record["revision"] = 715
+        with self.assertRaisesRegex(ValueError, "workflow profile"):
+            self.extract_record(record)
+
     def test_package_and_spdx_binding(self):
         self.changed(lambda r:r["target"]["quarantine_package"].update(source_commit="a"*40))
         self.changed(lambda r:r["target"]["quarantine_package"].update(flash_authorized=True))

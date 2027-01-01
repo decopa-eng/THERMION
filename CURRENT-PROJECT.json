@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "PAUSED_BY_OWNER at verified Rev714 / RM-05. On explicit resume, Rev715 / RM-06: freeze the exact coherent non-actuating software-ready candidate, locally verifiable offline package and delivery/recovery/user documentation; bind actual source/build/feature identity and hashes, reuse existing packaging evidence, disposition remaining gates. No Rev715 started. No device/control activation, physical/field, external peers/credentials, USB Flasher, flash/OTA, independent/product acceptance or release.",
+    "priority": "Rev715 / RM-06 / INT-344-B: freeze exact selected non-actuating software-ready source and package; fix receipt recovery CI profile binding and retain full license/preamble observations; qualify final receipt and delivery/user/recovery documentation. Stop on verified main promotion; no automatic next revision. Existing physical/control, field, external credentials/peers, USB Flasher, flash/OTA/eFuse, independent/product acceptance, upload and release gates preserved.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 714,
+    "revision": 715,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER at verified Rev714 / RM-05. On explicit resume, Rev715 / RM-06: freeze the exact coherent non-actuating software-ready candidate, locally verifiable offline package and delivery/recovery/user documentation; bind actual source/build/feature identity and hashes, reuse existing packaging evidence, disposition remaining gates. No Rev715 started. No device/control activation, physical/field, external peers/credentials, USB Flasher, flash/OTA, independent/product acceptance or release.",
+    "next": "Rev715 / RM-06 / INT-344-B: freeze exact selected non-actuating software-ready source and package; fix receipt recovery CI profile binding and retain full license/preamble observations; qualify final receipt and delivery/user/recovery documentation. Stop on verified main promotion; no automatic next revision. Existing physical/control, field, external credentials/peers, USB Flasher, flash/OTA/eFuse, independent/product acceptance, upload and release gates preserved.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
-      "candidate_revision": 714,
-      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-HARDENING-REV714.json",
+      "candidate_revision": 715,
+      "candidate_receipt": "spec/review/CANDIDATE-SELECTED-DELIVERY-REV715.json",
       "latest_verified_revision": 714,
       "latest_verified_commit": "85ce8e695eba352f6976cc5da2d0afb7b2fc40bb",
       "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-HARDENING-REV714-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER at verified Rev714 / RM-05. On explicit resume, Rev715 / RM-06: freeze the exact coherent non-actuating software-ready candidate, locally verifiable offline package and delivery/recovery/user documentation; bind actual source/build/feature identity and hashes, reuse existing packaging evidence, disposition remaining gates. No Rev715 started. No device/control activation, physical/field, external peers/credentials, USB Flasher, flash/OTA, independent/product acceptance or release.",
+      "next_executable_action": "Rev715 / RM-06 / INT-344-B: freeze exact selected non-actuating software-ready source and package; fix receipt recovery CI profile binding and retain full license/preamble observations; qualify final receipt and delivery/user/recovery documentation. Stop on verified main promotion; no automatic next revision. Existing physical/control, field, external credentials/peers, USB Flasher, flash/OTA/eFuse, independent/product acceptance, upload and release gates preserved.",
       "verified_ci": {
         "workflows": 12,
         "native_checks_per_profile": 5515,
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "85ce8e695eba352f6976cc5da2d0afb7b2fc40bb",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85493,7 +85493,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "daab3c83e74944db7398e6b4caaff19627554dbe",
+      "candidate_input_commit": "aa09109f523f7c6216e3d6b1512dad496888d5ec",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 714,
@@ -113437,7 +113437,7 @@
         "independent_acceptance": false
       },
       "product_completion_roadmap": {
-        "status": "PAUSED_BY_OWNER_AFTER_RM05",
+        "status": "RM06_IN_PROGRESS",
         "owner_direction_date": "2027-01-01",
         "roadmap": "PRODUCT-SOFTWARE-ROADMAP.md",
         "baseline_revision": 709,
@@ -113494,7 +113494,9 @@
           {
             "id": "RM-06",
             "scope": "Freeze exact offline software-ready non-actuating candidate, locally verifiable package, dependency observations and accessible delivery/recovery documentation.",
-            "status": "PLANNED_NOT_STARTED"
+            "status": "PENDING_EXACT_CI",
+            "candidate_revision": 715,
+            "candidate_receipt": "spec/review/CANDIDATE-SELECTED-DELIVERY-REV715.json"
           }
         ],
         "deferred_previous_next": {
@@ -113821,7 +113823,7 @@
         ]
       },
       "owner_pause_after_rev714": {
-        "status": "PAUSED_BY_OWNER",
+        "status": "RESUMED_EXPLICIT_OWNER_REQUEST",
         "input_revision": 713,
         "verification_target": 714,
         "completed": [
@@ -113860,6 +113862,15 @@
         "release_authorized": false,
         "status": "VERIFIED_SCOPED",
         "receipt": "spec/review/CANDIDATE-SELECTED-HARDENING-REV714-VERIFIED.json"
+      },
+      "owner_resume_rev715": {
+        "status": "IN_PROGRESS",
+        "input_revision": 714,
+        "verification_target": 715,
+        "stop_after_verified": true,
+        "scope": "RM-06",
+        "physical_operation_authorized": false,
+        "completed": []
       }
     },
     "historical_integration_through_rev360": {
