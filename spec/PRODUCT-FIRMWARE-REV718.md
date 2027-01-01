@@ -1,6 +1,6 @@
 # Rev718 / PF-03 — versioned read-only application API and isolated secure service
 
-Input main `e731d8d254610df47e917bf726917e718e05b727`; [candidate](review/CANDIDATE-PRODUCT-API-REV718.json). **PENDING_EXACT_CI** — no product acceptance.
+Input main `e731d8d254610df47e917bf726917e718e05b727`; [candidate](review/CANDIDATE-PRODUCT-API-REV718.json). **VERIFIED_SCOPED** ([exact verified receipt](review/CANDIDATE-PRODUCT-API-REV718-VERIFIED.json)) — no product acceptance. Exact SDK API 32/32, SDK TLS 9/9, native 5515/5515 per profile, browser status 32/32, preference 20/20; selected C3 link-only 695120 B.
 
 ## Exact scope and API contract
 
