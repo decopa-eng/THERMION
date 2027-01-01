@@ -1,0 +1,56 @@
+#pragma once
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <string_view>
+#include "selected_status.hpp"
+
+namespace thm::qualification {
+// PF-03's deliberately closed versioned HTTP fixture contract. No generic
+// dispatch, query strings, credentials, body, mutation or selected listener.
+// A boot ID is a synthetic per-fixture process identity, not a device ID.
+inline constexpr std::size_t product_api_request_limit=192;
+inline constexpr std::size_t product_api_boot_size=32;
+enum class ProductApiRoute : std::uint8_t { capabilities,status };
+struct ProductApiRequest {
+    unsigned code{400};
+    ProductApiRoute route{ProductApiRoute::capabilities};
+    WebMethod method{WebMethod::invalid};
+};
+[[nodiscard]] constexpr bool product_api_boot_valid(std::string_view id) noexcept {
+    if(id.size()!=product_api_boot_size)return false;
+    for(const char c:id)if(!((c>='0'&&c<='9')||(c>='a'&&c<='f')))return false;
+    return true;
+}
+[[nodiscard]] constexpr ProductApiRequest product_api_request(
+    std::string_view wire,std::string_view boot,bool read_admitted) noexcept {
+    if(!read_admitted||!product_api_boot_valid(boot))return {403};
+    if(wire.size()>product_api_request_limit)return {413};
+    const auto space=wire.find(' ');
+    if(space==wire.npos||space==0||space>16)return {};
+    const auto method=wire.substr(0,space);
+    // Reuse selected status's canonical method contract (including
+    // unsupported uppercase methods); never broaden its original route.
+    std::array<char,selected_status_request_limit> canonical{};
+    constexpr std::string_view tail=" /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+    static_assert(16+tail.size()<=selected_status_request_limit);
+    for(std::size_t i=0;i<space;++i)canonical[i]=method[i];
+    for(std::size_t i=0;i<tail.size();++i)canonical[space+i]=tail[i];
+    const auto parsed=selected_status_request_method({canonical.data(),space+tail.size()});
+    if(parsed==WebMethod::invalid)return {};
+    wire.remove_prefix(space+1);
+    constexpr std::string_view capabilities=" /api/v1/capabilities HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+    constexpr std::string_view status=" /api/v1/status HTTP/1.1\r\nHost: thermion.local\r\nIf-Match: \"";
+    constexpr std::string_view suffix="-config-unavailable\"\r\n\r\n";
+    ProductApiRoute route=ProductApiRoute::capabilities;
+    if(wire!=capabilities.substr(1)){
+        if(!wire.starts_with(status.substr(1))||!wire.ends_with(suffix))return {};
+        wire.remove_prefix(status.size()-1);wire.remove_suffix(suffix.size());
+        if(!product_api_boot_valid(wire))return {};
+        if(wire!=boot)return {412};
+        route=ProductApiRoute::status;
+    }
+    if(parsed==WebMethod::unsupported)return {405};
+    return {200,route,parsed};
+}
+}

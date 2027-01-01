@@ -1,5 +1,6 @@
 #include "../../selected_status_fixture.hpp"
 #include "product_preferences.hpp"
+#include "product_api.hpp"
 #include "sdk_local_tls.hpp"
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
@@ -1038,6 +1039,122 @@ template<std::uint32_t Priority>
 
 // Host browser fixture: one fresh inhibited SDK owner per explicit read.
 // The HTTP harness supplies a fixed case, never peer data or device authority.
+// PF-03: private inherited stdio channel to an isolated TLS test gateway.
+// The gateway is the trusted fixture boundary, not a selected product
+// listener. One actual SDK task owns the root for this process lifetime;
+// the HTTP route never receives the STOP/quit test-control channel.
+[[gnu::noinline]] void product_api_case(){
+    const auto* id=std::getenv("THM_PRODUCT_API_BOOT");
+    if(!id||!product_api_boot_valid(id))fail("product API identity");
+    static SelectedRuntimeRoot root;
+    const auto task=xTaskGetCurrentTaskHandle();
+    SdkNetworkOwnerLoop owner(root,task,1000,5000);
+    if(!task||selected_startup_handoff(root,owner,task)!=SelectedBootStatus::ready||
+       owner.try_advance().network.state!=NetworkLoopState::waiting||
+       !root.inhibited())fail("product API startup");
+    if(std::printf("THERMION_PRODUCT_API_READY %s\n",id)<0||std::fflush(stdout)!=0)
+        fail("product API ready");
+    // Fixed-size envelope + one overflow probe; a malformed private frame
+    // retires the owner rather than reading unbounded input or resyncing.
+    std::array<char,product_api_request_limit*2+6> line{};
+    std::array<char,product_api_request_limit+1> request{};
+    std::array<char,896> body{};
+    std::uint64_t turn=100;
+    unsigned attempts=0,dispatches=0;
+    constexpr char hex[]="0123456789abcdef";
+    const auto nibble=[](char c) noexcept -> int {
+        if(c>='0'&&c<='9')return c-'0';
+        if(c>='a'&&c<='f')return c-'a'+10;
+        return -1;
+    };
+    // Fixture total lifetime is bounded as well as each individual request.
+    while(attempts<64&&std::fgets(line.data(),static_cast<int>(line.size()),stdin)){
+        std::string_view frame(line.data());
+        if(!frame.ends_with("\n"))fail("product API private frame incomplete");
+        frame.remove_suffix(1);
+        if(frame=="Q")break;
+        if(frame=="S"){
+            if(!signal_owner_stop(task)||!owner.try_advance().stop||
+               owner.try_advance().network.state!=NetworkLoopState::serviced||
+               selected_status(root)!=SelectedStatus::stale)fail("product API local STOP");
+            if(std::puts("THERMION_PRODUCT_API_LOCAL_STALE")<0||std::fflush(stdout)!=0)
+                fail("product API STOP witness");
+            continue;
+        }
+        if((!frame.starts_with("R ")&&!frame.starts_with("U "))||
+           (frame.size()-2)%2||frame.size()/2-1>request.size())
+            fail("product API private framing");
+        const bool admitted=frame.starts_with("R ");
+        frame.remove_prefix(2);
+        const auto length=frame.size()/2;
+        for(std::size_t j=0;j<length;++j){
+            const int high=nibble(frame[j*2]),low=nibble(frame[j*2+1]);
+            if(high<0||low<0)fail("product API private hex");
+            request[j]=static_cast<char>(high*16+low);
+        }
+        ++attempts;
+        const auto parsed=product_api_request({request.data(),length},id,admitted);
+        unsigned code=parsed.code;
+        std::size_t size=0;
+        if(code==200){
+            ++turn;
+            if(!owner.request_local_read(root,turn)||
+               owner.try_advance().network.state!=NetworkLoopState::waiting)
+                fail("product API owner turn");
+            struct Context {
+                char const* boot;
+                ProductApiRoute route;
+                std::array<char,896>& body;
+                std::size_t size{};
+                unsigned calls{};
+            } context{id,parsed.route,body};
+            const SelectedStatusSink sink{&context,[](void* ptr,SelectedStatusResponse const& r) noexcept {
+                auto& c=*static_cast<Context*>(ptr);
+                ++c.calls;
+                if(r.status()!=200||r.content_type()!="application/json"||
+                   r.cache_control()!="no-store"||r.body().empty()||
+                   r.body().size()>512||r.content_length()!=r.body().size())return false;
+                // The existing selected root is unconfigured. Do not
+                // substitute PF-02's separate NVS fixture for this root's
+                // absent configuration, nor make absent readings zero.
+                const char* format=c.route==ProductApiRoute::status?
+                    "{\"schema\":1,\"scope\":\"isolated_sdk_linux\",\"boot\":{\"fixture_id\":\"%s\",\"sequence\":1},\"config\":{\"generation\":null,\"state\":\"unavailable\"},\"status\":%.*s}":
+                    "{\"schema\":1,\"scope\":\"isolated_sdk_linux\",\"boot\":{\"fixture_id\":\"%s\",\"sequence\":1},\"config\":{\"generation\":null,\"state\":\"unavailable\"},\"capabilities\":{\"status\":\"read_only\",\"methods\":[\"GET\",\"HEAD\"],\"product_listener\":false,\"mutation\":false,\"physical_acceptance\":false}}";
+                const int count=c.route==ProductApiRoute::status?
+                    std::snprintf(c.body.data(),c.body.size(),format,c.boot,
+                        static_cast<int>(r.body().size()),r.body().data()):
+                    std::snprintf(c.body.data(),c.body.size(),format,c.boot);
+                if(count<=0||static_cast<std::size_t>(count)>=c.body.size())return false;
+                c.size=static_cast<std::size_t>(count);
+                return true;
+            }};
+            constexpr std::string_view actual="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
+            if(thm_selected_status_request_probe(root,owner,true,actual,turn,sink)!=SelectedStatusDelivery::delivered||
+               context.calls!=1||
+               thm_selected_status_request_probe(root,owner,true,actual,turn,sink)!=SelectedStatusDelivery::refused||
+               context.calls!=1||!root.inhibited())fail("product API one-shot delivery");
+            ++dispatches;size=context.size;
+        }
+        if(std::printf("THERMION_PRODUCT_API_REPLY %u %zu ",code,size)<0)
+            fail("product API reply header");
+        if(code==200&&parsed.method==thm::WebMethod::get){
+            for(std::size_t j=0;j<size;++j){
+                const auto b=static_cast<unsigned char>(body[j]);
+                if(std::putchar(hex[b>>4])==EOF||std::putchar(hex[b&15U])==EOF)
+                    fail("product API reply encoding");
+            }
+        }else if(std::putchar('-')==EOF)fail("product API empty reply");
+        if(std::putchar('\n')==EOF||std::fflush(stdout)!=0)fail("product API reply trailer");
+    }
+    const bool inhibited=root.inhibited();
+    root.close();
+    if(!inhibited||root.owner_available()||
+       std::printf("THERMION_PRODUCT_API_SUMMARY attempts=%u dispatches=%u retired=1 inhibited=1\n",
+          attempts,dispatches)<0||std::fflush(stdout)!=0)
+        fail("product API teardown");
+    std::exit(0);
+}
+
 [[gnu::noinline]] void product_ui_case(char const* mode){
     static SelectedRuntimeRoot root;
     const auto task=xTaskGetCurrentTaskHandle();
@@ -1599,6 +1716,7 @@ extern "C" void app_main(){
     auto* port_text=std::getenv("THM_TLS_PORT");
     auto* mode=std::getenv("THM_TLS_CASE");
     if(mode&&std::strcmp(mode,"product_preferences")==0)product_preferences_fixture();
+    if(mode&&std::strcmp(mode,"product_api")==0)product_api_case();
     if(mode&&std::strncmp(mode,"product_ui_",11)==0)product_ui_case(mode);
     if(mode&&(std::strcmp(mode,"async_startup_denied")==0||std::strcmp(mode,"async_startup_revoke")==0)){
         const auto checks=sdk_async_preview_startup_checks(std::strcmp(mode,"async_startup_revoke")==0);

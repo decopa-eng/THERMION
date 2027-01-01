@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev717 / PF-02. Next single revision on explicit owner resume: Rev718 / PF-03, versioned application API, read-only HTTP and scoped secure isolated loopback service; actual owner-generated state, schema/boot/config identity and bounded invalid/stale/oversized rejection. No target listener/real endpoint, device operation, credentials/peers, physical/field, independent/product acceptance, release or USB Flasher.",
+    "priority": "Complete exact Rev718 / PF-03 source CI, verify scoped isolated versioned read-only API and secure loopback journey, record and promote to main; pause after verified Rev718. No device/field, USB Flasher, real credentials/peers, selected product listener, independent/product acceptance or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 717,
+    "revision": 718,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev717 / PF-02. Next single revision on explicit owner resume: Rev718 / PF-03, versioned application API, read-only HTTP and scoped secure isolated loopback service; actual owner-generated state, schema/boot/config identity and bounded invalid/stale/oversized rejection. No target listener/real endpoint, device operation, credentials/peers, physical/field, independent/product acceptance, release or USB Flasher.",
+    "next": "Complete exact Rev718 / PF-03 source CI, verify scoped isolated versioned read-only API and secure loopback journey, record and promote to main; pause after verified Rev718. No device/field, USB Flasher, real credentials/peers, selected product listener, independent/product acceptance or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
-      "candidate_revision": 717,
-      "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717.json",
+      "candidate_revision": 718,
+      "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-API-REV718.json",
       "latest_verified_revision": 717,
       "latest_verified_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
       "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev717 / PF-02. Next single revision on explicit owner resume: Rev718 / PF-03, versioned application API, read-only HTTP and scoped secure isolated loopback service; actual owner-generated state, schema/boot/config identity and bounded invalid/stale/oversized rejection. No target listener/real endpoint, device operation, credentials/peers, physical/field, independent/product acceptance, release or USB Flasher.",
+      "next_executable_action": "Complete exact Rev718 / PF-03 source CI, verify scoped isolated versioned read-only API and secure loopback journey, record and promote to main; pause after verified Rev718. No device/field, USB Flasher, real credentials/peers, selected product listener, independent/product acceptance or release.",
       "verified_ci": {
         "workflows": 5,
         "native_checks_per_profile": 5515,
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85493,7 +85493,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "2d9e91153fb267700687a84f8c39aa5d5bd4f920",
+      "candidate_input_commit": "e731d8d254610df47e917bf726917e718e05b727",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 717,
@@ -106799,7 +106799,7 @@
         "historical_baseline_note": "Rev715 frozen scoped artifact preserved; Rev717 source is newer and not product accepted or released."
       },
       "product_firmware_roadmap": {
-        "status": "PF02_VERIFIED_SCOPED_PAUSED_BY_OWNER",
+        "status": "PF03_PENDING_EXACT_CI",
         "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
         "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
         "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
@@ -106828,7 +106828,7 @@
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
         "first_on_explicit_resume": "Rev718 / PF-03",
-        "firmware_revision_started": false,
+        "firmware_revision_started": true,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
         "write_authorized": false,
@@ -106836,9 +106836,9 @@
         "product_acceptance": false,
         "release_authorized": false,
         "usb_flasher_in_scope": false,
-        "current_packet": "PF-02",
-        "candidate_revision": 717,
-        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717.json",
+        "current_packet": "PF-03",
+        "candidate_revision": 718,
+        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-API-REV718.json",
         "latest_verified_revision": 717,
         "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
         "completed_scoped_packets": [
@@ -107314,6 +107314,23 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": 718
+      },
+      "owner_resume_rev718": {
+        "status": "EXECUTING_EXPLICIT_OWNER_SINGLE_REVISION",
+        "input_revision": 717,
+        "verification_target": 718,
+        "completed": [],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 719
+      },
+      "product_api_rev718": {
+        "revision": 718,
+        "status": "PENDING_EXACT_CI",
+        "scope": "ACTUAL_SDK_LINUX_OWNER_AND_HOST_ONLY_SCOPED_MUTUAL_TLS_LOOPBACK",
+        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-API-REV718.json",
+        "plan_packet": "PF-03",
+        "target_listener_admitted": false,
+        "physical_operation_authorized": false
       }
     },
     "historical_integration_through_rev360": {

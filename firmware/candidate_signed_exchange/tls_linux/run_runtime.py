@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+from product_api_loopback import verify as product_api_verify
 
 def run(*args, cwd):
     subprocess.run(args, cwd=cwd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -440,6 +441,7 @@ subjectAltName=DNS:thermion.test
         now=dt.datetime.now(dt.timezone.utc)
         issue(directory,"valid",now-dt.timedelta(hours=1),now+dt.timedelta(days=1))
         issue(directory,"expired",now-dt.timedelta(days=2),now-dt.timedelta(days=1))
+        product_api_verify(binary,directory)
         for mode in ("valid","ca","name","expired","query","abrupt","trailing","moon","revoked"):
             execute(binary,directory,mode)
         for _ in range(2):
