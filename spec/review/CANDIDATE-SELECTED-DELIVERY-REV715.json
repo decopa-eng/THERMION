@@ -35,7 +35,8 @@
   "changes": [
     "Original host-only receipt verifier binds exact workflow names, run/job associations, unique job IDs, successful exact source and selected C3 job rather than a globally nonunique isolated-link label. Preserve historical Rev706, Rev710, Rev713 receipt compatibility. Reject incomplete or foreign workflow profiles and wrong selected target job.",
     "Retain full exact target dependency, retained-input, package and preamble observations in new receipt. Rev714 compact receipt omitted required license evidence and cannot be passed directly to receipt-bound recovery; historical record unchanged.",
-    "Freeze exact selected non-actuating candidate plus user/recovery/troubleshooting and gate disposition. Actual firmware runtime and embedded asset unchanged. Final CI includes SDK Linux/Chromium because fixture user documentation changes and final delivery requires exact checkout linkage; no extra unrelated tests."
+    "Freeze exact selected non-actuating candidate plus user/recovery/troubleshooting and gate disposition. Actual firmware runtime and embedded asset unchanged. Final CI includes SDK Linux/Chromium because fixture user documentation changes and final delivery requires exact checkout linkage; no extra unrelated tests.",
+    "Supply explicit original core workflow name/run association in both existing fixture paths; no verifier relaxation. Include receipt verifier/package fixture changes in SDK workflow paths so exact CI receipt remains coherent."
   ],
   "feature_manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
   "expected_connectivity_checks": 31,
@@ -52,6 +53,31 @@
   "next_executable_action": "Rev715 / RM-06 / INT-344-B: freeze exact selected non-actuating software-ready source and package; fix receipt recovery CI profile binding and retain full license/preamble observations; qualify final receipt and delivery/user/recovery documentation. Stop on verified main promotion; no automatic next revision. Existing physical/control, field, external credentials/peers, USB Flasher, flash/OTA/eFuse, independent/product acceptance, upload and release gates preserved.",
   "prior_main_ci": {
     "head": "aa09109f523f7c6216e3d6b1512dad496888d5ec",
-    "status": "At initial check 11/12 main push workflows successful, C3 still in progress; exact Rev714 source previously 12/12, 15/15. Final main run confirmation pending."
-  }
+    "status": "12/12 subsequent main push workflows completed successful",
+    "run_ids": [
+      53175742591,
+      53175742606,
+      53175742587,
+      53175742610,
+      53175742575,
+      53175742607,
+      53175742634,
+      53175742603,
+      53175742557,
+      53175742580,
+      53175742620,
+      53175742533
+    ]
+  },
+  "failed_attempts": [
+    {
+      "commit": "fb3c5651b52c81bf8b6ed27fd5a064c0d700ffd5",
+      "tree": "d8089866cc46d9b8890276fbecd571adbddd290f",
+      "run_id": 53177146594,
+      "job_id": 164672276042,
+      "conclusion": "failure",
+      "failure": "Two actual-BIN package fixture tests had synthetic runs without workflow name; 122/124 other package cases passed, no verified C3 delivery promoted. Native 5515/5515 each, exact SDK 9/9, Chromium 31/31, 4 record workflows successful.",
+      "correction": "Supply explicit original core workflow name/run association in both existing fixture paths; no verifier relaxation. Include receipt verifier/package fixture changes in SDK workflow paths so exact CI receipt remains coherent."
+    }
+  ]
 }

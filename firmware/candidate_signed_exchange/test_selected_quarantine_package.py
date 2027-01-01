@@ -207,6 +207,9 @@ class PackageTests(unittest.TestCase):
         names=["isolated-link","native (ON)","native (OFF)","linux-sdk",
                "docs-consistency","neutral-specification","review-preparation","plan-consistency"]
         run_ids=[1,2,3,4,5,6]
+        workflows=["Software isolated signed HTTP exchange","Software actual SDK TLS runtime",
+                   "Documentation consistency","Neutral specification consistency",
+                   "Independent review preparation","Development workflow consistency"]
         jobs=[{"id":i+10,"name":name,"head_sha":src,"conclusion":"success",
                "exact_checkout_verified":True,"run_id":max(1,i-1)} for i,name in enumerate(names)]
         outputs={"zip":{"bytes":result["archive_bytes"],"sha256":result["archive_sha256"]},
@@ -225,7 +228,8 @@ class PackageTests(unittest.TestCase):
            "review":{"classification":"TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT"},
            **{k:False for k in NO_AUTHORITY},
            "workflows":{"total":6,"success":6,"exact_checkout_verified":True,"jobs":jobs,
-                        "run_ids":run_ids,"runs":[{"id":i,"conclusion":"success"} for i in run_ids]},
+                        "run_ids":run_ids,"runs":[{"id":i,"name":workflow,"conclusion":"success"}
+                                                  for i,workflow in zip(run_ids,workflows)]},
            "target":{"job_id":10,"exact_checkout_commit":src,"exact_checkout_verified":True,
                      "conclusion":"success","runtime_executed":False,"quarantine_package":result,
                      "selected_runtime":{"runtime_executed":False,"artifact_uploaded":False,

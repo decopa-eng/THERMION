@@ -134,6 +134,11 @@ on:
       - 'firmware/candidate_signed_exchange/main/*.hpp'
       - 'firmware/candidate_signed_exchange/main/CMakeLists.txt'
       - 'firmware/candidate_signed_exchange/tls_linux/**'
+      # Receipt-bound delivery requires SDK evidence from the same exact
+      # source as changed receipt/package verification.
+      - 'firmware/candidate_signed_exchange/selected_receipt.py'
+      - 'firmware/candidate_signed_exchange/test_selected_receipt.py'
+      - 'firmware/candidate_signed_exchange/test_selected_quarantine_package.py'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/read_only_query.hpp'
@@ -285,6 +290,11 @@ on:
       - 'firmware/candidate_signed_exchange/main/*.hpp'
       - 'firmware/candidate_signed_exchange/main/CMakeLists.txt'
       - 'firmware/candidate_signed_exchange/tls_linux/**'
+      # Receipt-bound delivery requires SDK evidence from the same exact
+      # source as changed receipt/package verification.
+      - 'firmware/candidate_signed_exchange/selected_receipt.py'
+      - 'firmware/candidate_signed_exchange/test_selected_receipt.py'
+      - 'firmware/candidate_signed_exchange/test_selected_quarantine_package.py'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/read_only_query.hpp'
