@@ -33,6 +33,11 @@ const wifiPayloads = lines.filter(line=>line.startsWith("THERMION_PRODUCT_WIFI_S
 const expectedWifiStates=["missing_profile","first_run","invalid_input","testing","associated","ip_ready","profile_confirmed","connection_lost","old_session_refused","reconnect_pending","restored","canceled","foreign_event_refused","persist_failed_before","persist_uncertain_after","restart_after_uncertainty"];
 assert.deepEqual(wifiPayloads.map(x=>JSON.parse(x).state),expectedWifiStates,"SDK Wi-Fi cases");
 assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_WIFI_JOURNEY 16/16 PASS").length,1);
+const printerPayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_PRINTER_STATE ")).map(x=>x.slice("THERMION_PRODUCT_PRINTER_STATE ".length));
+const printerJourneys=["waiting","current","duplicate_refused","missing","stale","recovered","network_lost","late_refused","restarted","invalid_frame"];
+const expectedPrinterStates=[[null,"unselected"],...["bambu","klipper","prusa","snapmaker"].flatMap(p=>printerJourneys.map(s=>[p,s]))];
+assert.deepEqual(printerPayloads.map(x=>{const v=JSON.parse(x);return [v.provider,v.state]}),expectedPrinterStates,"SDK printer journeys");
+assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_PRINTER_JOURNEY 41/41 PASS").length,1);
 const observed = payloads.get("observed");
 const changed = patch => JSON.stringify({...JSON.parse(observed),...patch});
 const missingField = JSON.parse(observed); delete missingField.temperature;
@@ -200,6 +205,13 @@ const wifiScript=/<script>([\s\S]*?)<\/script>/.exec(wifiText);
 assert(wifiStyle&&wifiScript);
 const wifiCsp="default-src 'none'; script-src 'sha256-"+cspHash(wifiScript[1])+"' ; style-src 'sha256-"+cspHash(wifiStyle[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 let wifiEnabled=false,wifiBody=wifiPayloads[0];
+const printerHtml=await readFile(new URL("./printer_fixture.html",import.meta.url));
+const printerText=printerHtml.toString("utf8");
+const printerStyle=/<style>([\s\S]*?)<\/style>/.exec(printerText);
+const printerScript=/<script>([\s\S]*?)<\/script>/.exec(printerText);
+assert(printerStyle&&printerScript);
+const printerCsp="default-src 'none'; script-src 'sha256-"+cspHash(printerScript[1])+"'; style-src 'sha256-"+cspHash(printerStyle[1])+"'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+let printerEnabled=false,printerBody=printerPayloads[0];
 const requests = [];
 let scenario = cases[0];
 const server = createServer(async (req,res)=>{
@@ -207,6 +219,16 @@ const server = createServer(async (req,res)=>{
   res.setHeader("Cache-Control","no-store");
   res.setHeader("X-Content-Type-Options","nosniff");
   res.setHeader("Content-Security-Policy",csp+"; frame-ancestors 'none'");
+  if(printerEnabled&&(req.url==="/printer-fixture"||req.url==="/printer-fixture/state")){
+    if(req.method!=="GET"||req.headers.cookie||req.headers.authorization){res.writeHead(405);res.end();return;}
+    if(req.url==="/printer-fixture"){
+      res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Content-Security-Policy":printerCsp,"Content-Length":printerHtml.length});res.end(printerHtml);
+    }else{
+      if(printerBody===null){res.writeHead(404,{"Content-Length":"0"});res.end();return;}
+      res.writeHead(200,{"Content-Type":"application/json","Content-Length":Buffer.byteLength(printerBody)});res.end(printerBody);
+    }
+    return;
+  }
   if(wifiEnabled&&(req.url==="/wifi-fixture"||req.url==="/wifi-fixture/state")){
     if(req.method!=="GET"||req.headers.cookie||req.headers.authorization){res.writeHead(405);res.end();return;}
     if(req.url==="/wifi-fixture"){
@@ -595,6 +617,37 @@ try {
   wifiEnabled=false;
   console.log("THERMION_BROWSER_WIFI 23/23 PASS");
   console.log("THERMION_PRODUCT_WIFI_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_OWNER_NVS_AND_CHROMIUM_FIXTURE",sdk_cases:16,browser_cases:23,radio_activated:false,device_write:false,physical_acceptance:false,sdk_payload_sha256:wifiPayloads.map(x=>sha(Buffer.from(x)))}));
+  printerEnabled=true;
+  const printerStart=requests.length;
+  await call("Page.navigate",{url:origin+"/printer-fixture"},session);
+  await until(()=>evaluate('document.body?.dataset.state==="unselected"'),"printer first read");
+  const printerCheck=async(body,expected)=>{
+    printerBody=body;await evaluate('document.getElementById("refresh").click()');
+    await until(()=>evaluate('document.body.dataset.state==='+JSON.stringify(expected)),expected);
+    const v=await evaluate('({provider:document.getElementById("provider").textContent,identity:document.getElementById("identity").textContent,activity:document.getElementById("activity").textContent,activityAge:document.getElementById("activity-age").textContent,progress:document.getElementById("progress").textContent,progressAge:document.getElementById("progress-age").textContent,chamber:document.getElementById("chamber").textContent,trust:document.getElementById("trust").textContent,local:document.getElementById("local").textContent,controls:document.querySelectorAll("form,input,select,textarea,button").length})');
+    assert.equal(v.trust,"Not admitted");assert.equal(v.chamber,"Unsupported");assert.equal(v.controls,1);
+    if(expected==="invalid"){
+      for(const k of ["provider","identity","activity","activityAge","progress","progressAge","local"])assert.equal(v[k],"Unavailable");
+    }else{
+      const d=JSON.parse(body),states={unknown:"Unknown",stale:"Expired",unavailable:"Unavailable"};
+      assert.equal(v.local,"Available (mock)");
+      assert.equal(v.identity,d.provider===null?"Unavailable":d.fixture_model+" / "+d.fixture_firmware);
+      assert.equal(v.provider,d.provider===null?"Unavailable":({bambu:"Bambu",klipper:"Klipper / Moonraker",prusa:"PrusaLink",snapmaker:"Snapmaker"}[d.provider])+" / "+d.dialect);
+      assert.equal(v.activity,d.activity_state==="current"?d.activity:states[d.activity_state]);
+      assert.equal(v.progress,d.progress_state==="current"?(d.progress_permille/10).toFixed(1)+"%":states[d.progress_state]);
+      assert.equal(v.activityAge,d.activity_age_us===null?"Unavailable":d.activity_age_us+" µs");
+      assert.equal(v.progressAge,d.progress_age_us===null?"Unavailable":d.progress_age_us+" µs");
+    }
+    console.log("THERMION_BROWSER_PRINTER_CASE "+(expected==="invalid"?"invalid":JSON.parse(body).provider??"none")+" "+expected+" PASS");
+  };
+  for(let i=0;i<printerPayloads.length;i++)await printerCheck(printerPayloads[i],expectedPrinterStates[i][1]);
+  const knownPrinter=printerPayloads[2];const printerPatch=p=>JSON.stringify({...JSON.parse(knownPrinter),...p});
+  for(const bad of [null,"{",printerPatch({fixture_model:999}),printerPatch({progress_permille:1001}),printerPatch({progress_age_us:500001}),printerPatch({trust:"admitted"}),knownPrinter.replace('"schema":1','"schema":2,"schema":1'),knownPrinter+" ".repeat(1024)])await printerCheck(bad,"invalid");
+  assert.equal(await evaluate('fetch("/printer-fixture/state",{method:"POST",body:"test"}).then(r=>r.status)'),405);
+  assert(requests.slice(printerStart).every(r=>!r.cookie&&!r.auth&&["/printer-fixture","/printer-fixture/state","/favicon.ico"].includes(r.path)));
+  printerEnabled=false;
+  console.log("THERMION_BROWSER_PRINTER 50/50 PASS");
+  console.log("THERMION_PRODUCT_PRINTER_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_FOUR_PROVIDER_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:41,browser_cases:50,provider_families:["bambu","klipper","prusa","snapmaker"],external_peer:false,device_write:false,physical_acceptance:false,sdk_payload_sha256:printerPayloads.map(x=>sha(Buffer.from(x)))}));
   assert.deepEqual(fixtureErrors,[],"SDK owner fixture errors");
   assert(["observed","unavailable","stale"].every(x=>ownerOutcomes.some(y=>y.state===x)),"real owner outcome coverage");
   const total=cases.length+11;

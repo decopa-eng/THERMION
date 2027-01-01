@@ -173,6 +173,20 @@ def main():
         if (wifi.returncode or [item["state"] for item in states]!=expected or
                 "THERMION_PRODUCT_WIFI_JOURNEY 16/16 PASS" not in wifi.stdout.splitlines()):
             raise RuntimeError("SDK Wi-Fi owner journey failed")
+    # Original selected provider owners and actual receipt-age expiry; all
+    # inputs are locally generated complete MQTT/HTTP frames, not peers.
+    printer=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="product_printer"),
+                           timeout=25,capture_output=True,text=True)
+    print(printer.stdout,end="")
+    print(printer.stderr,end="",file=sys.stderr)
+    printer_states=[json.loads(line.removeprefix("THERMION_PRODUCT_PRINTER_STATE ")) for line in printer.stdout.splitlines()
+                    if line.startswith("THERMION_PRODUCT_PRINTER_STATE ")]
+    journeys=["waiting","current","duplicate_refused","missing","stale","recovered","network_lost",
+              "late_refused","restarted","invalid_frame"]
+    expected=[(None,"unselected")]+[(p,s) for p in ("bambu","klipper","prusa","snapmaker") for s in journeys]
+    if (printer.returncode or [(x["provider"],x["state"]) for x in printer_states]!=expected or
+            "THERMION_PRODUCT_PRINTER_JOURNEY 41/41 PASS" not in printer.stdout.splitlines()):
+        raise RuntimeError("SDK printer advisory journey failed")
     # Actual local response and canonical EOF-framed request/one-shot ownership.
     web=subprocess.run([str(binary)],env=dict(os.environ,THM_TLS_CASE="preview_loopback"),
                        timeout=12,capture_output=True,text=True)

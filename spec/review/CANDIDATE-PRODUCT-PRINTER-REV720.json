@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; generated protocol fixture vectors only, no reference firmware or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 720,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-12-01",
+    "THM-NR-12-02",
+    "THM-NR-12-03"
+  ],
+  "input_commit": "e2c7052eff126ce7a707adf5657d8fd161f3db6b",
+  "input_content_tree": "67f3cc5978d6e475aa9d175628ea2e59698b2c69",
+  "branch": "integration/rev720-printer-advisory",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-WIFI-REV719-VERIFIED.json",
+  "previous_verified_commit": "629085212b907c9402f858ef6fb1d881287badf0",
+  "owner_instruction": "Explicit owner resumed Rev720 / PF-05 only; stop after exact verified revision.",
+  "change": "PF-05 provider-neutral receipt-age presentation and four independently selected SDK Linux fixture journeys via existing candidate owners and canonical MQTT/HTTP input; actual Chromium read-only fixture wire display.",
+  "changes": [
+    "Existing synthetic Moonraker-only projection cannot cover other providers; actual owner view correctly strips expired fields/revisions, so absence alone cannot distinguish stale from never observed. Add bounded session-bound metadata-only presentation (no cached values); missing, unknown, stale, invalid, refused, lost, renewed states.",
+    "Use actual CandidateApplication, CandidatePrinter, NetworkStatusOwner, SDK task notification and local dashboard with one explicit provider per root, generated complete MQTT QoS0 Bambu report / Moonraker closed HTTP query response / PrusaLink status / conditional Snapmaker legacy printing-only response. Fresh clock, distinct progress conversion, duplicate/foreign operation refusal, missing, expiry, recovery, loss/replay, explicit new session and malformed/out-of-order failure.",
+    "Separate host loopback browser page validates exact SDK produced JSON with synthetic profile IDs, field units/age, unsupported chamber, unavailable trust, local parity, no operational controls. No existing selected target web asset mutation; retain existing actual SDK loopback Prusa/Moonraker TLS transport regressions.",
+    "All four families are proposals for possible product selection and separately exercised software fixtures only. No actual model/firmware compatibility, credentials, discovery, external transport, printer-driven mode, heating, product or independent acceptance."
+  ],
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "expected_product_api_loopback_cases": 32,
+  "expected_wifi_sdk_cases": 16,
+  "expected_wifi_browser_cases": 23,
+  "expected_printer_projection_cases": 12,
+  "expected_printer_sdk_cases": 41,
+  "expected_printer_browser_cases": 50,
+  "local_focused": {
+    "projection": "12/12 actual shared C++23 projection checks, strict warnings, ASan/UBSan (LeakSanitizer disabled for host process restrictions)",
+    "python": "py_compile passed",
+    "javascript": "node --check passed",
+    "diff": "git diff --check passed",
+    "actual_sdk": "Hosted exact CI required; local SDK unavailable"
+  },
+  "prior_main_ci": {
+    "head": "e2c7052eff126ce7a707adf5657d8fd161f3db6b",
+    "source_commit": "629085212b907c9402f858ef6fb1d881287badf0",
+    "main_workflows": "6/6",
+    "main_jobs": "8/8",
+    "record_workflows": "4/4",
+    "main_ci": "All completed success; C3 run 53197584111 job 164737058581"
+  },
+  "product_roadmap": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
+  "roadmap_packet": "PF-05",
+  "task_ids": [
+    "THM-WP-INT-01",
+    "THM-WP-INT-02",
+    "THM-WP-INT-03",
+    "THM-WP-INT-04",
+    "THM-WP-INT-05",
+    "THM-WP-INT-06",
+    "THM-WP-INT-07",
+    "THM-WP-INT-08",
+    "THM-WP-INT-09",
+    "THM-WP-INT-10",
+    "THM-WP-INT-11"
+  ],
+  "next_executable_action": "Complete exact Rev720 / PF-05 source CI, verify all four separately selected generated protocol fixture owners and isolated browser/local advisory states, record and promote to main, then pause. No real printer/peer/credential, device/field, USB Flasher, selected target listener, independent/product acceptance or release.",
+  "failed_attempts": []
+}

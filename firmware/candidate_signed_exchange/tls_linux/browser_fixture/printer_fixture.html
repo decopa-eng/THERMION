@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THERMION • Printer advisory witness</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#111820;color:#eef3f8}body{margin:0}main{max-width:40rem;margin:auto;padding:2rem 1rem}h1{font-size:1.6rem}section{background:#202c37;border:1px solid #455364;border-radius:12px;padding:1.2rem}dl{display:grid;grid-template-columns:minmax(8rem,1fr) 1.4fr;gap:.7rem}dd{margin:0;overflow-wrap:anywhere}dt{color:#b5c4d2}p{line-height:1.5}button{background:#e6f2ff;color:#0d263d;border:0;border-radius:8px;padding:.8rem 1.1rem;font:inherit;font-weight:600}button:focus-visible{outline:3px solid #f8c25f}small{color:#b5c4d2}#state{margin-top:.2rem}#progress{font-size:1.5rem;font-weight:700}
+</style>
+<main><small>THERMION · ISOLATED SOFTWARE FIXTURE</small><h1>Printer advisory</h1>
+<section aria-live="polite"><h2 id="state">Status unavailable</h2><p id="message">No live printer connection.</p>
+<dl><dt>Provider / dialect</dt><dd id="provider">Unavailable</dd><dt>Fixture model / firmware ID</dt><dd id="identity">Unavailable</dd>
+<dt>Activity</dt><dd id="activity">Unavailable</dd><dt>Activity receipt age</dt><dd id="activity-age">Unavailable</dd>
+<dt>Job progress</dt><dd id="progress">Unavailable</dd><dt>Progress receipt age</dt><dd id="progress-age">Unavailable</dd>
+<dt>Chamber temperature</dt><dd id="chamber">Unsupported</dd><dt>Trust</dt><dd id="trust">Not admitted</dd><dt>Local status</dt><dd id="local">Unavailable</dd></dl>
+<button id="refresh" type="button">Refresh snapshot</button><p><small>Generated protocol frames; receipt ages at the captured owner observation. Advisory only. No printer connected, no operational or thermal authority.</small></p></section></main>
+<script>
+"use strict";
+const profiles={bambu:["Bambu","mqtt_report_qos0",101,201],klipper:["Klipper / Moonraker","moonraker_closed_query",102,202],prusa:["PrusaLink","prusalink_status",103,203],snapmaker:["Snapmaker","legacy_printing_only",104,204]};
+const states={
+ unselected:["No provider selected","Select an eligible fixture profile before a fresh session.","unavailable","unavailable"],
+ waiting:["Waiting for report","No fields observed in this session.","unavailable","unavailable"],
+ current:["Report observed","Generated read-only protocol fixture.","current","current"],
+ duplicate_refused:["Duplicate or foreign operation refused","No new observation from rejected input.","unavailable","unavailable"],
+ missing:["Progress unknown","A missing field is not zero.","current","unknown"],
+ stale:["Report expired","Original receipt age exceeded; no old value shown.","stale","stale"],
+ recovered:["New report observed","New valid report in the same session.","current","current"],
+ network_lost:["Network witness lost","Old advisory removed; local status still available.","unavailable","unavailable"],
+ late_refused:["Old session refused","No replay or automatic restart.","unavailable","unavailable"],
+ restarted:["Fresh session report","Explicitly begun replacement session.","current","current"],
+ invalid_frame:["Invalid or out-of-order report","Rejected input retired the provider.","unavailable","unavailable"]
+};
+const el=id=>document.getElementById(id);
+let request=0;
+function clear(kind,message){
+ document.body.dataset.state=kind;el("state").textContent=message;el("message").textContent="No current valid evidence.";
+ for(const id of ["provider","identity","activity","activity-age","progress","progress-age","local"])el(id).textContent="Unavailable";
+ el("chamber").textContent="Unsupported";el("trust").textContent="Not admitted";
+}
+const safeAge=(n)=>Number.isSafeInteger(n)&&n>=0;
+function validField(state,value,age,domain){
+ if(state==="unavailable")return value===null&&age===null;
+ if(state==="stale")return value===null&&safeAge(age)&&age>500000;
+ if(state==="unknown")return value===null&&safeAge(age)&&age<=500000;
+ return state==="current"&&domain(value)&&safeAge(age)&&age<=500000;
+}
+function decode(raw){
+ const v=JSON.parse(raw);
+ if(!v||JSON.stringify(v)!==raw||Object.keys(v).join()!=="schema,scope,provider,dialect,fixture_model,fixture_firmware,state,activity_state,activity,activity_age_us,progress_state,progress_permille,progress_age_us,chamber,trust,local_status,advisory_only,physical_acceptance"||
+    v.schema!==1||v.scope!=="sdk_linux_printer_fixture"||!Object.hasOwn(states,v.state)||
+    v.chamber!=="unsupported"||v.trust!=="not_admitted"||v.local_status!=="available_mock"||v.advisory_only!==true||v.physical_acceptance!==false)throw Error("schema");
+ if(v.state==="unselected"){
+   if(v.provider!==null||v.dialect!==null||v.fixture_model!==null||v.fixture_firmware!==null)throw Error("unselected");
+ }else{
+   if(!Object.hasOwn(profiles,v.provider))throw Error("provider");
+   const p=profiles[v.provider];
+   if(v.dialect!==p[1]||v.fixture_model!==p[2]||v.fixture_firmware!==p[3])throw Error("identity");
+ }
+ const row=states[v.state];
+ if(v.activity_state!==row[2]||v.progress_state!==row[3]||
+    !validField(v.activity_state,v.activity,v.activity_age_us,x=>["idle","printing","paused","fault"].includes(x))||
+    !validField(v.progress_state,v.progress_permille,v.progress_age_us,x=>Number.isInteger(x)&&x>=0&&x<=1000)||
+    (v.progress_state==="current"&&(!["printing","paused"].includes(v.activity)||v.activity_state!=="current")))throw Error("fields");
+ return v;
+}
+const displayState={unknown:"Unknown",stale:"Expired",unavailable:"Unavailable"};
+async function refresh(){
+ const turn=++request;clear("loading","Loading snapshot");
+ try{
+  const r=await fetch("/printer-fixture/state",{credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(2000)});
+  if(!r.ok||r.headers.get("content-type")!=="application/json"||r.headers.get("cache-control")!=="no-store")throw Error("metadata");
+  const length=Number(r.headers.get("content-length"));if(!Number.isSafeInteger(length)||length<1||length>1024)throw Error("length");
+  const bytes=await r.arrayBuffer();if(bytes.byteLength!==length)throw Error("body");
+  const v=decode(new TextDecoder("utf-8",{fatal:true}).decode(bytes));if(turn!==request)return;
+  const row=states[v.state];document.body.dataset.state=v.state;el("state").textContent=row[0];el("message").textContent=row[1];
+  el("provider").textContent=v.provider===null?"Unavailable":profiles[v.provider][0]+" / "+v.dialect;
+  el("identity").textContent=v.provider===null?"Unavailable":v.fixture_model+" / "+v.fixture_firmware;
+  el("activity").textContent=v.activity_state==="current"?v.activity:displayState[v.activity_state];
+  el("progress").textContent=v.progress_state==="current"?(v.progress_permille/10).toFixed(1)+"%":displayState[v.progress_state];
+  el("activity-age").textContent=v.activity_age_us===null?"Unavailable":v.activity_age_us+" µs";
+  el("progress-age").textContent=v.progress_age_us===null?"Unavailable":v.progress_age_us+" µs";
+  el("local").textContent="Available (mock)";
+ }catch{if(turn===request)clear("invalid","Status unavailable");}
+}
+el("refresh").addEventListener("click",refresh);refresh();
+</script>
+</html>
