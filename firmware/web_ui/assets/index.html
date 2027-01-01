@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-znV5Q9qwGPhD+qQjJei90+dTW5YiwKJ2pOdacByLEik='; style-src 'sha256-w6EH29hRcm/J5b8kr4y9yGW7NG8AnL7PwLSuSKaASfk='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jOeCySwYexTi7DhPEBlkCjz8FJlpCStfk1uopHmtz0Q='; style-src 'sha256-w6EH29hRcm/J5b8kr4y9yGW7NG8AnL7PwLSuSKaASfk='; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>THERMION | Cihaz paneli</title>
 <style>:root{color-scheme:dark;--bg:#0e141a;--panel:#18222b;--panel2:#111b23;--line:#303e49;--text:#eff4f7;--muted:#b6c5cf;--cyan:#6cdae7;--amber:#ffbf76;--radius:16px;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}*{box-sizing:border-box}body{margin:0;min-width:0}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}.shell{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}aside{border-right:1px solid var(--line);background:#111a21;padding:28px 18px;display:flex;flex-direction:column;gap:32px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #456370;border-radius:12px;background:#1b333b;color:var(--cyan);font-size:25px;font-weight:800}.brand-name{font-size:1.05rem;letter-spacing:.11em;font-weight:800}.brand small{display:block;font-size:.73rem;color:var(--muted);letter-spacing:.02em;margin-top:2px}nav{display:grid;gap:6px}nav a{display:flex;align-items:center;min-height:44px;padding:9px 12px;border-radius:9px;color:var(--muted);font-weight:650}nav a:hover,nav a:focus-visible{background:#263743;color:var(--text)}nav a[aria-current]{background:#20363e;color:var(--cyan)}main{width:100%;max-width:1220px;margin:auto;padding:30px 32px 40px;min-width:0}section{scroll-margin-top:18px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,3.5vw,2.4rem);line-height:1.18;letter-spacing:-.035em}h2{font-size:1.21rem;line-height:1.3;letter-spacing:-.01em}h3{font-size:.87rem;line-height:1.3;color:var(--muted);font-weight:650}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:22px}.sub{color:var(--muted);font-size:.92rem;margin-top:6px}button{border:1px solid #457b86;background:#253f48;border-radius:10px;color:#eafcff;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:700;white-space:nowrap}button:hover{background:#32545d}.notice{border:1px solid #6c5138;border-left:4px solid var(--amber);border-radius:var(--radius);background:#211d1b;padding:17px 20px;margin-bottom:20px}.notice[data-state="observed"]{background:#17292e;border-color:#426973;border-left-color:var(--cyan)}.notice[data-state="invalid"]{border-color:#8b5a55;border-left-color:#ff9e99;background:#302027}.notice[data-state="loading"]{background:var(--panel);border-color:var(--line);border-left-color:var(--muted)}.notice strong{font-size:1.02rem}.notice p{color:var(--muted);font-size:.89rem;margin-top:4px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.value{font-size:clamp(1.05rem,1.8vw,1.32rem);font-weight:750;line-height:1.35;overflow-wrap:anywhere;margin-top:10px}.note{font-size:.84rem;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}.group{margin-top:30px}.group-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}.tag{font-size:.76rem;font-weight:700;letter-spacing:.02em;color:var(--muted)}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:17px;min-width:0}.panel dl{margin:10px 0 0}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}dt{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}dd{font-size:.88rem;font-weight:650;text-align:right;margin:0;overflow-wrap:anywhere}.history{display:flex;align-items:flex-start;gap:12px;padding:14px 17px;background:var(--panel2);border:1px dashed var(--line);border-radius:var(--radius);margin-top:12px}.history strong{display:block;font-size:.92rem}.history p{font-size:.84rem;color:var(--muted);margin-top:3px}.bottom{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:.8rem}.disabled{color:var(--amber)}@media(max-width:850px){.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 20px;gap:14px;position:static;height:auto}.brand-mark{width:36px;height:36px;font-size:21px}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}nav a{padding:7px 6px;justify-content:center;font-size:.84rem;gap:4px}main{padding:24px 20px 32px}}@media(max-width:580px){aside{padding:14px 12px}main{padding:20px 12px 28px}.top{gap:8px;align-items:flex-start}.top button{padding:9px 10px;font-size:.86rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pair{grid-template-columns:1fr;gap:8px}.card,.panel{padding:13px;border-radius:12px}.notice{padding:13px}.group{margin-top:24px}.value{font-size:1.04rem}.sub{font-size:.83rem}.group-head{align-items:flex-start}.tag{font-size:.7rem;text-align:right}.row{gap:8px}}@media(max-width:350px){.grid{grid-template-columns:1fr}.top{flex-wrap:wrap}nav a{font-size:.75rem}}</style>
 </head>
@@ -38,7 +38,7 @@
 <article class="card"><h3>Mantıksal STOP</h3><p id="stop" class="value">Bilinmiyor</p><p class="note">Fiziksel çıkış durumu değildir.</p></article>
 <article class="card"><h3>Yazıcı</h3><p id="printer" class="value">Bilinmiyor</p><p id="printer-detail" class="note">Kimlik ve bilgi yok.</p></article>
 </div>
-<div class="history"><span aria-hidden="true">◷</span><div><strong>Durum geçmişi</strong><p>Geçmiş veri yok. Bu panel önceki yanıtı güncel ölçüm olarak saklamaz.</p></div></div>
+<div class="history"><span aria-hidden="true">◷</span><div><strong>Durum geçmişi</strong><p>Geçmiş veri yok. Eski yanıt güncel ölçüm değildir.</p></div></div>
 </section>
 <section id="identity" class="group" aria-labelledby="identity-title">
 <div class="group-head"><h2 id="identity-title">Kimlik ve yetenekler</h2></div>
@@ -121,8 +121,9 @@ return decode(text);
 const blank={thermal:"Bilinmiyor","thermal-detail":"Termal kanıt yok.",stop:"Bilinmiyor",temperature:"Ölçüm yok",sensor:"Sensör doğrulanmadı.",outputs:"Bilinmiyor",network:"Bilinmiyor",transport:"Bağlantı kanıtı yok.",preview:"Bilinmiyor",board:"Bilinmiyor",display:"Yerel ekran durumu bilinmiyor.",printer:"Bilinmiyor","printer-detail":"Kimlik ve bilgi yok.",physical:"Fiziksel kabul: doğrulanmadı.",schema:"Bilinmiyor",profile:"Bilinmiyor"};
 const messages={
 loading:["Veri bekleniyor","Durum yanıtı okunuyor."],
-missing:["Durum verisi eksik","Yanıt yok veya zorunlu alan eksik. Önceki değerler temizlendi."],
-invalid:["Geçersiz durum verisi","Yanıt doğrulanamadı. Önceki değerler temizlendi."],
+missing:["Durum verisi eksik","Yanıt veya alan eksik; değerler temizlendi."],
+invalid:["Geçersiz durum verisi","Yanıt doğrulanamadı; değerler temizlendi."],
+expired:["Yanıt süresi doldu","Yenileyin. Bu süre cihaz ölçüm yaşı değildir."],
 observed:["Mock engelleme gözlendi","Yalnızca yerel yazılım örneği; fiziksel kabul değildir."],
 unavailable:["Termal kanıt kullanılamıyor","Henüz doğrulanmış mock gözlemi yok."],
 stale:["Önceki kanıt geçersiz","Önceki mock kanıtı güncel kabul veya ölçüm değildir."]
@@ -137,9 +138,11 @@ put("thermal",t[0]);put("thermal-detail",t[1]);
 }
 put("summary",messages[state][0]);put("detail",messages[state][1]);$("status").dataset.state=state;
 }
-let generation=0,active=null;
+let generation=0,active=null,lease;
+function expire(){++generation;active?.abort();active=null;clearTimeout(lease);render("expired")}
 async function refresh(){
-const turn=++generation;active?.abort();
+if(document.hidden||!navigator.onLine){expire();return}
+clearTimeout(lease);const turn=++generation;active?.abort();
 const c=new AbortController();active=c;render("loading");
 const timer=setTimeout(()=>c.abort(),2000);
 try{
@@ -147,11 +150,14 @@ const r=await fetch("/status",{method:"GET",cache:"no-store",credentials:"omit",
 const v=await read(r);if(turn!==generation)return;
 if(c.signal.aborted){render("missing");return}
 render(v.thermal==="mock_denial_observed"?"observed":v.thermal,v);
+lease=setTimeout(()=>{if(turn===generation)expire()},8000);
 }catch(e){if(turn===generation)render(e instanceof StatusError?e.state:"missing")}
 finally{clearTimeout(timer);if(turn===generation)active=null}
 }
 $("refresh").addEventListener("click",refresh);
-window.addEventListener("pagehide",()=>{++generation;active?.abort();active=null;render("loading")});
+window.addEventListener("pagehide",expire);
+window.addEventListener("offline",expire);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)expire()});
 window.addEventListener("pageshow",e=>{if(e.persisted)void refresh()});
 const nav=()=>{for(const a of document.querySelectorAll("nav a")){if(a.hash===(location.hash||"#overview"))a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")}};
 window.addEventListener("hashchange",nav);nav();void refresh();

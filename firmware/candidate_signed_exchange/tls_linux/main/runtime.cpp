@@ -1100,7 +1100,7 @@ template<std::uint32_t Priority>
             if(!ok)fail(label);
             ++connectivity_checks;
         });
-        std::printf("THERMION_SDK_SELECTED_CONNECTIVITY %u/%u\n",connectivity_checks,25U);
+        std::printf("THERMION_SDK_SELECTED_CONNECTIVITY %u/%u\n",connectivity_checks,31U);
 
         const auto emit_status=[](SelectedRuntimeRoot& root,SdkNetworkOwnerLoop<SelectedRuntimeRoot>& owner,
                                   SelectedStatus expected,char const* label,std::uint64_t id=0) noexcept {

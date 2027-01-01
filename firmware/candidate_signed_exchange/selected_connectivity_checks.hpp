@@ -69,6 +69,24 @@ template<class Check> void run(Check&& check){
     check(render(changed).state==D::invalid&&!render(changed).fixture_identity,"unwitnessed revision refused");
     changed=sample;changed.observation.chamber_milli_c=pa::AdvisoryField<std::int32_t>{100,123};
     check(render(changed).state==D::invalid&&!render(changed).fixture_identity,"unsupported chamber data refused");
+    changed=sample;changed.observation.activity.reset();
+    check(render(changed).state==D::invalid&&!render(changed).fixture_identity,
+          "missing activity with orphan revision refused");
+    changed=sample;changed.observation.progress_permille.reset();
+    check(render(changed).state==D::invalid&&!render(changed).progress_permille.value,
+          "missing progress with orphan revision refused");
+    changed=sample;changed.observation.activity.reset();changed.revisions.activity=0;
+    check(render(changed).state==D::current&&render(changed).activity.state==D::unavailable,
+          "missing activity with zero revision remains unavailable");
+    changed=sample;changed.observation.activity->observed_at=111;
+    check(render(changed,211).state==D::invalid&&!render(changed,211).fixture_identity,
+          "expired snapshot cannot mask contradictory field time");
+    changed=sample;changed.observation.progress_permille->value=1001;
+    check(render(changed,211).state==D::invalid&&!render(changed,211).progress_permille.value,
+          "expired snapshot cannot mask out-of-domain value");
+    changed=sample;changed.observation.progress_permille.reset();
+    check(render(changed,211).state==D::invalid&&!render(changed,211).fixture_identity,
+          "expired snapshot cannot mask orphan revision");
     auto foreign=cfg;foreign.source.provider=pa::PrinterProvider::prusa;
     check(synthetic_moonraker_presentation(sample,foreign,token,120).state==D::invalid,
           "unselected provider refused");

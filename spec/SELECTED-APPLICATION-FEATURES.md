@@ -1,4 +1,4 @@
-# Selected application feature manifest — RM-03 / RM-04
+# Selected application feature manifest — RM-03 / RM-04 / RM-05
 
 Profile: `non_actuating_unconfigured`; manifest schema 1; selected read-only status schema 1.
 The compiled source of truth is [selected_application.hpp](../firmware/candidate_signed_exchange/main/selected_application.hpp).
@@ -57,3 +57,17 @@ unsupported, and loss clears identity and values. The synthetic fixture IDs
 are not real printer identity, compatibility, live trust or selected provider
 evidence. The view cannot supply control authority. Other protocols remain
 optional and unselected. See NR-12-01/02/03, NR-16-01, NR-17-01 and NR-21-02.
+
+
+## RM-05 — Passive presentation hardening
+
+The real embedded asset clears every accepted status field after an eight-second
+browser-local display lifetime, on offline/pagehide, or when the page becomes
+hidden; the current request and prior expiry are cancelled together. A hidden
+or offline refresh does not issue a request. Manual refresh or a visible
+restored page requests the existing read-only status route; no periodic polling.
+This lifetime bounds retained UI evidence, not source freshness or device timing.
+The optional fixture rejects nonzero field revisions without corresponding
+fields, and rejects structurally invalid fields even if the snapshot is already
+expired. Valid absent fields remain unavailable and valid expired values are
+suppressed. Neither path creates a provider, connection or operational grant.

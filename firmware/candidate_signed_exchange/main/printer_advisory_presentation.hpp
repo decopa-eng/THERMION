@@ -29,7 +29,7 @@ template<class T> [[nodiscard]] constexpr AdvisoryDisplayField<T> present_adviso
     pa::AdvisoryPatch<T> const& field,std::uint64_t revision,NetworkTick evaluated,
     NetworkTick now,NetworkTick limit) noexcept {
     using D=AdvisoryDisplayState;
-    if(!field)return {D::unavailable,{},{}};
+    if(!field)return {revision?D::invalid:D::unavailable,{},{}};
     if(!revision||field->observed_at>evaluated||evaluated>now)return {D::invalid,{},{}};
     const auto age=now-field->observed_at;
     if(age>limit)return {D::stale,{},age};
@@ -68,15 +68,17 @@ template<class T> [[nodiscard]] constexpr AdvisoryDisplayField<T> present_adviso
         return invalid();
     if(!now)return {};
     if(*o.evaluated_at>*now)return invalid();
-    if(*now-*o.evaluated_at>cfg.maximum_age){
-        SyntheticPrinterPresentation r{};r.state=D::stale;return r;
-    }
+    // Validate the field/revision relation and value domains even for
+    // an expired snapshot; contradictory data is invalid, not just old.
     const auto activity=present_advisory_field(o.activity,sample.revisions.activity,*o.evaluated_at,*now,cfg.maximum_age);
     const auto progress=present_advisory_field(o.progress_permille,sample.revisions.progress,*o.evaluated_at,*now,cfg.maximum_age);
     if(activity.state==D::invalid||progress.state==D::invalid||
        (o.activity&&o.activity->value&&!valid_display_activity(*o.activity->value))||
        (o.progress_permille&&o.progress_permille->value&&*o.progress_permille->value>1000))
         return invalid();
+    if(*now-*o.evaluated_at>cfg.maximum_age){
+        SyntheticPrinterPresentation r{};r.state=D::stale;return r;
+    }
     return {D::current,cfg.source,activity,progress,D::unsupported};
 }
 }

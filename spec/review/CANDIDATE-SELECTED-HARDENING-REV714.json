@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; no reference implementation or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 714,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-12-01",
+    "THM-NR-12-02",
+    "THM-NR-12-03",
+    "THM-NR-16-01",
+    "THM-NR-17-01",
+    "THM-NR-20-02",
+    "THM-NR-21-02",
+    "THM-NR-21-04"
+  ],
+  "input_commit": "daab3c83e74944db7398e6b4caaff19627554dbe",
+  "input_content_tree": "c2aa909c398b638e34fdfe8b961381de067b2198",
+  "branch": "integration/rev714-presentation-hardening",
+  "previous_verified": "spec/review/CANDIDATE-SELECTED-CONNECTIVITY-REV713-VERIFIED.json",
+  "previous_verified_commit": "d0bc7c1095b41a1c835f194d7a6d2ac362940df7",
+  "owner_instruction": "Explicit resume for Rev714 only under RM-05; stop after verified main promotion.",
+  "change": "RM-05: bound retained read-only UI snapshot lifetime and reject contradictory synthetic printer field/revision data; keep exact asset and selected image within resource limits.",
+  "changes": [
+    "Actual embedded read-only HTML clears every accepted field after an eight-second browser-local display lifetime or explicit offline/pagehide/hidden lifecycle event. Cancel in-flight reads and previous expiry, refuse hidden/offline refresh, no automatic polling. Restoration fetches only the existing route; no schema or authority change.",
+    "Synthetic Moonraker advisory presentation rejects orphan nonzero field revisions and malformed/contradictory fields even when an aggregate snapshot is expired. Valid absent remains unavailable; valid old snapshot remains stale. No selected provider.",
+    "Four actual Chromium lifecycle regressions and six focused advisory checks; keep raw/gzip asset under 16384/8192 and require exact selected C3 build/fit, native and SDK Linux plus affected host/target workflows."
+  ],
+  "feature_manifest": "spec/SELECTED-APPLICATION-FEATURES.md",
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 31,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "local_focused": {
+    "compiler": "GNU C++23 -Wall -Wextra -Wconversion -Wsign-conversion -Werror",
+    "connectivity": "31/31",
+    "sanitizer_ASan_UBSan": "31/31 (local LeakSanitizer disabled; hosted ON profile required)",
+    "historical_status_model_cases": "21/21 on exact Rev713 main SDK payloads",
+    "embedded_lifecycle_vm": "4/4 actual inline JS with deterministic DOM/timer doubles and historical Rev713 main SDK payloads; not Chromium",
+    "asset_raw_bytes": 16315,
+    "asset_gzip_bytes": 5758,
+    "asset_packer_selftest_negative_cases": 3,
+    "scope": "Local C++ model, JS syntax and deterministic doubles/packer only. Actual local Chromium binary absent; exact hosted Chrome, SDK and selected C3 results pending."
+  },
+  "next_executable_action": "Rev714 / RM-05 / WF-12/WF-13/WF-15/WF-19 / INT-344-B: verify integrated read-only presentation hardening, browser-local expiry/lifecycle cancellation, synthetic advisory integrity and materially affected resource fit; stop after exact verified promotion. Physical/control, field, external credentials/peers, USB Flasher, flash/OTA, independent/product acceptance and release remain excluded or gated.",
+  "prior_main_ci": {
+    "head": "daab3c83e74944db7398e6b4caaff19627554dbe",
+    "status": "12/12 workflows completed successfully; exact Rev713 SDK main checkout confirmed separately",
+    "run_ids": [
+      53171163434,
+      53171163339,
+      53171163297,
+      53171163407,
+      53171163305,
+      53171163282,
+      53171163385,
+      53171163312,
+      53171163371,
+      53171163376,
+      53171163370,
+      53171163287
+    ]
+  }
+}

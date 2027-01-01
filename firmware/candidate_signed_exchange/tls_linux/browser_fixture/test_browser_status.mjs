@@ -176,6 +176,7 @@ const expected = {
   missing:["Durum verisi eksik","Bilinmiyor","Bilinmiyor"],
   invalid:["Geçersiz durum verisi","Bilinmiyor","Bilinmiyor"],
   loading:["Veri bekleniyor","Bilinmiyor","Bilinmiyor"],
+  expired:["Yanıt süresi doldu","Bilinmiyor","Bilinmiyor"],
 };
 function checkVisual(s,state){
   assert.equal(s.state,state);
@@ -271,6 +272,7 @@ try {
   assert(/Chrome\//.test(version.product),"real Chromium browser required");
   const target=await call("Target.createTarget",{url:"about:blank"});
   session=(await call("Target.attachToTarget",{targetId:target.targetId,flatten:true})).sessionId;
+  await call("Target.activateTarget",{targetId:target.targetId});
   await call("Page.enable",{},session);
   await call("Runtime.enable",{},session);
   await call("Network.enable",{},session);
@@ -305,6 +307,42 @@ try {
   console.log("THERMION_BROWSER_STATUS_CASE superseded_response stale PASS");
   const timeoutCase=make("timeout",observed,"missing",{delay:2600});
   await show(timeoutCase);
+  // A valid local response is a bounded display snapshot, not a
+  // measurement lease. Expire without an automatic request.
+  await show(cases[0],true);
+  let lifecycleCount=count();
+  checkVisual(await until(async()=>{const s=await snapshot();return s.state==="expired"?s:null;},"display lease expiry",11000),"expired");
+  assert.equal(count(),lifecycleCount,"expiry polled the status route");
+  console.log("THERMION_BROWSER_STATUS_CASE display_lease_expiry expired PASS");
+  // Dispatch explicit fixture lifecycle events through the actual DOM.
+  // A late response after loss must not resurrect any accepted fields.
+  scenario={...cases[0],delay:1200};assert.equal(await click(),"loading");
+  await until(()=>count()>lifecycleCount,"offline in-flight request");
+  lifecycleCount=count();
+  await evaluate('window.dispatchEvent(new Event("offline")); true');
+  checkVisual(await snapshot(),"expired");
+  await delay(1400);checkVisual(await snapshot(),"expired");
+  assert.equal(count(),lifecycleCount,"offline caused retry");
+  await show(cases[0],true);
+  console.log("THERMION_BROWSER_STATUS_CASE offline_inflight_clear expired PASS");
+  lifecycleCount=count();
+  await evaluate('Object.defineProperty(document,"hidden",{value:true,configurable:true});document.dispatchEvent(new Event("visibilitychange")); true');
+  checkVisual(await snapshot(),"expired");
+  assert.equal(await click(),"expired","hidden refresh must refuse");
+  await delay(100);assert.equal(count(),lifecycleCount,"hidden refresh made a request");
+  await evaluate('delete document.hidden;document.dispatchEvent(new Event("visibilitychange")); true');
+  checkVisual(await snapshot(),"expired");
+  await show(cases[0],true);
+  console.log("THERMION_BROWSER_STATUS_CASE hidden_snapshot_clear expired PASS");
+  lifecycleCount=count();
+  await evaluate('window.dispatchEvent(new PageTransitionEvent("pagehide",{persisted:true})); true');
+  checkVisual(await snapshot(),"expired");
+  assert.equal(count(),lifecycleCount,"pagehide made a request");
+  scenario=cases[2];
+  await evaluate('window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true})); true');
+  await until(()=>count()===lifecycleCount+1,"restored page request");
+  checkVisual(await until(async()=>{const s=await snapshot();return s.state==="stale"?s:null;},"restored stale projection"),"stale");
+  console.log("THERMION_BROWSER_STATUS_CASE restored_page_refetch stale PASS");
   // Test fixture's method boundary; HEAD is metadata-only, POST denied.
   scenario=cases[0];
   const head=await fetch(origin+"/status",{method:"HEAD"});
@@ -316,11 +354,11 @@ try {
   assert(pageRequests.every(r=>r.url.startsWith(origin+"/")&&r.method==="GET"),"foreign browser request or method");
   assert(requests.every(r=>files.has(r.path)||r.path==="/status"||r.path==="/favicon.ico"),"unexpected requested route");
   console.log("THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS");
-  const total=cases.length+6;
+  const total=cases.length+10;
   console.log("THERMION_BROWSER_STATUS_EVIDENCE "+JSON.stringify({
     scope:"ACTUAL_CHROMIUM_LOOPBACK_EXACT_SELECTED_ASSET_READ_ONLY",
     asset_path:"firmware/web_ui/assets/index.html",asset_bytes:asset.length,asset_sha256:createHash("sha256").update(asset).digest("hex"),
-    asset_exact:true,navigation_cases:2,
+    asset_exact:true,navigation_cases:2,lifecycle_cases:4,display_lease_ms:8000,
     browser:version.product,cases:total,passed:total,
     sdk_payload_sha256:Object.fromEntries([...payloads].map(([k,v])=>[k,createHash("sha256").update(v).digest("hex")])),
     desktop_width:1280,mobile_width:390,selected_listener_registered:false,

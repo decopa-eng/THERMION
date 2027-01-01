@@ -260,7 +260,7 @@ def main():
         raise RuntimeError("actual selected local panel journeys absent")
     if "THERMION_SDK_SELECTED_APPLICATION 23/23" not in proc.stdout.splitlines():
         raise RuntimeError("selected application journeys absent")
-    if "THERMION_SDK_SELECTED_CONNECTIVITY 25/25" not in proc.stdout.splitlines():
+    if "THERMION_SDK_SELECTED_CONNECTIVITY 31/31" not in proc.stdout.splitlines():
         raise RuntimeError("selected connectivity journeys absent")
     connectivity = "THERMION_SELECTED_CONNECTIVITY wifi=unconfigured transport=unavailable api=unavailable trust=not_admitted printer=unconfigured advisory=unavailable"
     lines = [line for line in proc.stdout.splitlines() if line.startswith("THERMION_SELECTED_CONNECTIVITY ")]
