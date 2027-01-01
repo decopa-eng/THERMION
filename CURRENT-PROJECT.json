@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev709 / WF-20 / INT-344-B: verify exact GNU ld preamble observation pipeline, schema7 inventory/ZIP/SPDX replay, C3 counts and clean reproduction. Stop after third exact verified revision.",
+    "priority": "Owner checkpoint Rev709 reached: stop development. Next single Rev710 / WF-20 / INT-344-B: close the concrete offline evidence replay gap for the recovered exact linker map, including receipt-bound map bytes and bounded preamble witness reconstruction against selected inventory, without reclassifying unresolved LOAD inputs as retained or unused. Effective-license legal determination, external transport authorization, device/field, USB Flasher, flash/OTA, product, independent acceptance and release remain excluded or gated.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev709 / WF-20 / INT-344-B: verify exact GNU ld preamble observation pipeline, schema7 inventory/ZIP/SPDX replay, C3 counts and clean reproduction. Stop after third exact verified revision.",
+    "next": "Owner checkpoint Rev709 reached: stop development. Next single Rev710 / WF-20 / INT-344-B: close the concrete offline evidence replay gap for the recovered exact linker map, including receipt-bound map bytes and bounded preamble witness reconstruction against selected inventory, without reclassifying unresolved LOAD inputs as retained or unused. Effective-license legal determination, external transport authorization, device/field, USB Flasher, flash/OTA, product, independent acceptance and release remain excluded or gated.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-01",
       "candidate_revision": 709,
       "candidate_receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709.json",
-      "latest_verified_revision": 708,
-      "latest_verified_commit": "79c17702883abfbe385accee0d383b4e35764da4",
-      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+      "latest_verified_revision": 709,
+      "latest_verified_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+      "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev709 / WF-20 / INT-344-B: verify exact GNU ld preamble observation pipeline, schema7 inventory/ZIP/SPDX replay, C3 counts and clean reproduction. Stop after third exact verified revision.",
+      "next_executable_action": "Owner checkpoint Rev709 reached: stop development. Next single Rev710 / WF-20 / INT-344-B: close the concrete offline evidence replay gap for the recovered exact linker map, including receipt-bound map bytes and bounded preamble witness reconstruction against selected inventory, without reclassifying unresolved LOAD inputs as retained or unused. Effective-license legal determination, external transport authorization, device/field, USB Flasher, flash/OTA, product, independent acceptance and release remain excluded or gated.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5424,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 708,
-        "sdk_linux_evidence_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+        "sdk_linux_evidence_revision": 709,
+        "sdk_linux_evidence_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85475,8 +85475,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85488,14 +85488,14 @@
       "candidate_input_commit": "f7860869e932526fbd28b320f0ffe3e375da9575",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 708,
-        "receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+        "revision": 709,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 708,
-          "commit": "79c17702883abfbe385accee0d383b4e35764da4",
-          "receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+          "revision": 709,
+          "commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+          "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
           "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
           "image_bytes": 694368,
@@ -85572,9 +85572,9 @@
             "write_authorized": false
           },
           "quarantine_manifest": {
-            "bytes": 224984,
+            "bytes": 226305,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "383953b2f65e9feefe6055bc368708b40fb39977e70a73e472f645fde7205e41"
+            "sha256": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
           },
           "image_identity": {
             "app_segment_layout": {
@@ -86258,9 +86258,9 @@
             "app_bytes": 694368,
             "app_flash_declarations_recomputed": true,
             "app_virtual_segment_layout_recomputed": true,
-            "archive_bytes": 3968630,
+            "archive_bytes": 4040066,
             "archive_created": true,
-            "archive_sha256": "9ca94a57cda22c2ddbf2eb99e6bfba8b8490ef179e16de46dc01c07af5d0ede3",
+            "archive_sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -86271,31 +86271,32 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f0b3612f03d8f1e53ceb400670c7e3f799c12f74eb063e4162c97af0a2ad3da8",
-              "SHA256SUMS": "d523f620b5d53a577d67071856d95bdc41843d9dfe25b13f0954b809e194e7b0",
+              "SHA256SUMS": "b775415274febf3f960417618d7d2e3cc3e257f3c668b40e8e7a99f36330d62f",
               "selected-app.bin": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
-              "selected-build-inputs.spdx.json": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9",
-              "selected-dependency-inventory.json": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750",
-              "selected-quarantine-manifest.json": "383953b2f65e9feefe6055bc368708b40fb39977e70a73e472f645fde7205e41"
+              "selected-build-inputs.spdx.json": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69",
+              "selected-dependency-inventory.json": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
+              "selected-quarantine-manifest.json": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+            "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
             "spdx_export": {
               "app_sha256": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
               "archive_input_count": 75,
               "artifact_uploaded": false,
-              "bytes": 1347390,
+              "bytes": 1361997,
               "complete_sbom": false,
-              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-ddc10faef17ed542b0a8809352b233e2196e0618f1a51d740faa215adc45847f",
+              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-cf611682e3e9fc5aaa4eec3664edea80b773a328e15718bb377a9c8f2c8bc6db",
               "elf_sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5",
               "files_analyzed": false,
-              "inventory_sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750",
+              "inventory_sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
               "license_review_complete": false,
               "link_map_sha256": "4c4b9fb8cdf7c0572e22c5928672d21aa6c992164b6e5f59b3fabba1a00d09e1",
               "linked_code_attribution_complete": false,
+              "load_preamble_observations_sha256": "158eab49faa0cd0e73634c75e8eb1a1cc486cc8a2a51c9565337a40a95c154e3",
               "package_count": 537,
               "path": "selected-build-inputs.spdx.json",
               "relationship_count": 998,
@@ -86303,11 +86304,12 @@
               "retained_archive_member_count": 461,
               "retained_direct_object_count": 0,
               "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-              "sha256": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9",
-              "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+              "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69",
+              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
               "source_license_observation_count": 408,
               "spdx_version": "SPDX-2.3",
-              "unresolved_archive_retention_count": 25
+              "unresolved_archive_retention_count": 25,
+              "unresolved_archive_with_preamble_observation_count": 16
             },
             "spdx_projection_recomputed": true,
             "static_web_payload_recomputed": true
@@ -86447,7 +86449,7 @@
                 ".flash.text": 496736,
                 ".iram0.text": 35362
               },
-              "source_commit": "79c17702883abfbe385accee0d383b4e35764da4"
+              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
             },
             "enabled": {
               "app": {
@@ -86602,7 +86604,7 @@
                 ".flash.text": 497680,
                 ".iram0.text": 35362
               },
-              "source_commit": "79c17702883abfbe385accee0d383b4e35764da4"
+              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
             },
             "enabled_minus_disabled_app_bytes": 23584,
             "enabled_minus_disabled_section_bytes": {
@@ -86617,11 +86619,11 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "79c17702883abfbe385accee0d383b4e35764da4"
+            "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
           },
           "latest_static_comparison": {
-            "baseline_revision": 707,
-            "baseline_commit": "434105d82434cf44a156f8703001ee2aa935ff87",
+            "baseline_revision": 708,
+            "baseline_commit": "79c17702883abfbe385accee0d383b4e35764da4",
             "same_environment_fields": {
               "sdk_commit": true,
               "sdk_image": true,
@@ -86907,8 +86909,8 @@
               "THERMION_BROWSER_STATUS_CASE timeout missing PASS",
               "THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS"
             ],
-            "exact_sdk_job": 164529414759,
-            "exact_source_commit": "79c17702883abfbe385accee0d383b4e35764da4"
+            "exact_sdk_job": 164534123347,
+            "exact_source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
           },
           "steady_status": {
             "exact_count": 1,
@@ -86948,15 +86950,16 @@
             "app_sha256": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
             "archive_input_count": 75,
             "artifact_uploaded": false,
-            "bytes": 1347390,
+            "bytes": 1361997,
             "complete_sbom": false,
-            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-ddc10faef17ed542b0a8809352b233e2196e0618f1a51d740faa215adc45847f",
+            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-cf611682e3e9fc5aaa4eec3664edea80b773a328e15718bb377a9c8f2c8bc6db",
             "elf_sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5",
             "files_analyzed": false,
-            "inventory_sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750",
+            "inventory_sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
             "license_review_complete": false,
             "link_map_sha256": "4c4b9fb8cdf7c0572e22c5928672d21aa6c992164b6e5f59b3fabba1a00d09e1",
             "linked_code_attribution_complete": false,
+            "load_preamble_observations_sha256": "158eab49faa0cd0e73634c75e8eb1a1cc486cc8a2a51c9565337a40a95c154e3",
             "package_count": 537,
             "path": "selected-build-inputs.spdx.json",
             "relationship_count": 998,
@@ -86964,11 +86967,12 @@
             "retained_archive_member_count": 461,
             "retained_direct_object_count": 0,
             "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-            "sha256": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9",
-            "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+            "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69",
+            "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
             "source_license_observation_count": 408,
             "spdx_version": "SPDX-2.3",
-            "unresolved_archive_retention_count": 25
+            "unresolved_archive_retention_count": 25,
+            "unresolved_archive_with_preamble_observation_count": 16
           }
         },
         "generated_partition_fit": "VERIFIED_REV587_BUILD_ONLY",
@@ -88744,11 +88748,11 @@
       },
       "selected_dependency_inventory": {
         "status": "VERIFIED_SCOPED",
-        "revision": 708,
-        "receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+        "revision": 709,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
         "archive_input_count": 75,
         "artifact_uploaded": false,
-        "bytes": 1699660,
+        "bytes": 1755168,
         "compile_commands": 937,
         "complete_sbom": false,
         "empty_compile_input_files": [
@@ -95000,6 +95004,31 @@
           "license_review_complete": false,
           "link_map_sha256": "4c4b9fb8cdf7c0572e22c5928672d21aa6c992164b6e5f59b3fabba1a00d09e1",
           "linked_code_attribution_complete": false,
+          "load_preamble": {
+            "archive_extraction_observed_count": 66,
+            "archive_positive_discard_observed_count": 65,
+            "complete_sbom": false,
+            "disposition_counts": {
+              "EXTRACTION_OR_DISCARD_OBSERVED_RETENTION_UNRESOLVED": 16,
+              "NO_POSITIVE_PREAMBLE_OBSERVATION_RETENTION_UNRESOLVED": 9,
+              "POSITIVE_ALLOCATED_MAP_ATTRIBUTION": 50
+            },
+            "ignored_archive_rows": {
+              "archive_not_in_load_inventory": 0,
+              "malformed_discarded_archive_rows": 0,
+              "malformed_extraction_rows": 0,
+              "unresolved_input_path": 0
+            },
+            "license_review_complete": false,
+            "link_map_sha256": "4c4b9fb8cdf7c0572e22c5928672d21aa6c992164b6e5f59b3fabba1a00d09e1",
+            "linked_code_attribution_complete": false,
+            "load_archive_count": 75,
+            "map_bytes": 7342273,
+            "member_occurrence_inferred": false,
+            "observations_sha256": "158eab49faa0cd0e73634c75e8eb1a1cc486cc8a2a51c9565337a40a95c154e3",
+            "scope": "SELECTED_GNU_LD_LOAD_PREAMBLE_PRESENCE_ONLY",
+            "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
+          },
           "matched_archive_count": 50,
           "resolved_duplicate_rows": [
             {
@@ -95809,21 +95838,21 @@
         },
         "scope": "SELECTED_BUILD_INPUT_INVENTORY_NOT_LINKED_CODE_OR_LICENSE_ACCEPTANCE",
         "sdk_component_count": 57,
-        "sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750",
+        "sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
         "unique_compile_sources": 937
       },
       "selected_quarantine_package": {
         "status": "VERIFIED_SCOPED",
-        "revision": 708,
-        "receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+        "revision": 709,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
         "actual_app_integrity_recomputed": true,
         "allocated_span_union_recomputed": true,
         "app_bytes": 694368,
         "app_flash_declarations_recomputed": true,
         "app_virtual_segment_layout_recomputed": true,
-        "archive_bytes": 3968630,
+        "archive_bytes": 4040066,
         "archive_created": true,
-        "archive_sha256": "9ca94a57cda22c2ddbf2eb99e6bfba8b8490ef179e16de46dc01c07af5d0ede3",
+        "archive_sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65",
         "artifact_uploaded": false,
         "build_manifest_inventory_binding_checked": true,
         "device_compatibility_verified": false,
@@ -95834,32 +95863,33 @@
         "linker_gap_disposition_recomputed": true,
         "member_sha256": {
           "README.txt": "f0b3612f03d8f1e53ceb400670c7e3f799c12f74eb063e4162c97af0a2ad3da8",
-          "SHA256SUMS": "d523f620b5d53a577d67071856d95bdc41843d9dfe25b13f0954b809e194e7b0",
+          "SHA256SUMS": "b775415274febf3f960417618d7d2e3cc3e257f3c668b40e8e7a99f36330d62f",
           "selected-app.bin": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
-          "selected-build-inputs.spdx.json": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9",
-          "selected-dependency-inventory.json": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750",
-          "selected-quarantine-manifest.json": "383953b2f65e9feefe6055bc368708b40fb39977e70a73e472f645fde7205e41"
+          "selected-build-inputs.spdx.json": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69",
+          "selected-dependency-inventory.json": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
+          "selected-quarantine-manifest.json": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
         },
         "ota_admitted": false,
         "product_acceptance": false,
         "release_authorized": false,
         "runtime_executed": false,
         "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-        "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+        "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
         "static_web_payload_recomputed": true,
         "spdx_export": {
           "app_sha256": "c460fc43b8566993a45924b2ddb1c28869b2cf19edeef67ba90ad1305de8e03b",
           "archive_input_count": 75,
           "artifact_uploaded": false,
-          "bytes": 1347390,
+          "bytes": 1361997,
           "complete_sbom": false,
-          "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-ddc10faef17ed542b0a8809352b233e2196e0618f1a51d740faa215adc45847f",
+          "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-cf611682e3e9fc5aaa4eec3664edea80b773a328e15718bb377a9c8f2c8bc6db",
           "elf_sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5",
           "files_analyzed": false,
-          "inventory_sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750",
+          "inventory_sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
           "license_review_complete": false,
           "link_map_sha256": "4c4b9fb8cdf7c0572e22c5928672d21aa6c992164b6e5f59b3fabba1a00d09e1",
           "linked_code_attribution_complete": false,
+          "load_preamble_observations_sha256": "158eab49faa0cd0e73634c75e8eb1a1cc486cc8a2a51c9565337a40a95c154e3",
           "package_count": 537,
           "path": "selected-build-inputs.spdx.json",
           "relationship_count": 998,
@@ -95867,11 +95897,12 @@
           "retained_archive_member_count": 461,
           "retained_direct_object_count": 0,
           "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-          "sha256": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9",
-          "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+          "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69",
+          "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
           "source_license_observation_count": 408,
           "spdx_version": "SPDX-2.3",
-          "unresolved_archive_retention_count": 25
+          "unresolved_archive_retention_count": 25,
+          "unresolved_archive_with_preamble_observation_count": 16
         },
         "spdx_projection_recomputed": true
       },
@@ -95890,8 +95921,8 @@
       },
       "selected_retained_input_evidence": {
         "status": "VERIFIED_SCOPED",
-        "revision": 708,
-        "receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+        "revision": 709,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
         "allocated_sections": {
           ".dram0.bss": {
             "address": 1070115552,
@@ -102778,13 +102809,13 @@
       },
       "selected_clean_reproducibility": {
         "status": "VERIFIED_SCOPED",
-        "revision": 708,
-        "receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+        "revision": 709,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
         "scope": "SELECTED_CLEAN_REPRODUCIBILITY",
         "physical_operation_authorized": false,
         "release_authorized": false,
         "observation": "Exact 10 selected clean outputs reproduced byte-for-byte.",
-        "tested_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+        "tested_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
         "focused_checks": "8/8",
         "reproducibility": {
           "all_outputs_equal": true,
@@ -102817,12 +102848,12 @@
                   "sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5"
                 },
                 "inventory": {
-                  "bytes": 1699660,
-                  "sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750"
+                  "bytes": 1755168,
+                  "sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5"
                 },
                 "manifest": {
-                  "bytes": 224984,
-                  "sha256": "383953b2f65e9feefe6055bc368708b40fb39977e70a73e472f645fde7205e41"
+                  "bytes": 226305,
+                  "sha256": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
                 },
                 "map": {
                   "bytes": 7342273,
@@ -102830,19 +102861,19 @@
                 },
                 "notices": {
                   "bytes": 2895726,
-                  "sha256": "9e8f5352c0c4b0fa84aab21c8a55783f00bdd60d4cad59fd50cf2817adb19342"
+                  "sha256": "44f742f01d9e878e00abba4fba66c6b8ad44d4a0ca951666a12a9236466e7199"
                 },
                 "partition_table": {
                   "bytes": 3072,
                   "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
                 },
                 "spdx": {
-                  "bytes": 1347390,
-                  "sha256": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9"
+                  "bytes": 1361997,
+                  "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69"
                 },
                 "zip": {
-                  "bytes": 3968630,
-                  "sha256": "9ca94a57cda22c2ddbf2eb99e6bfba8b8490ef179e16de46dc01c07af5d0ede3"
+                  "bytes": 4040066,
+                  "sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102852,11 +102883,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
-                "files": 1236,
-                "sha256": "218ed47f70d6fc526eb41fb4aed4fd6482031be408d53d645e1654a626d222ce"
+                "files": 1238,
+                "sha256": "ebb0ced63a7baa29e74e19a3e1cd5e665cdfb7aabb7e4ed43afd2663618ae5b2"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102888,12 +102919,12 @@
                   "sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5"
                 },
                 "inventory": {
-                  "bytes": 1699660,
-                  "sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750"
+                  "bytes": 1755168,
+                  "sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5"
                 },
                 "manifest": {
-                  "bytes": 224984,
-                  "sha256": "383953b2f65e9feefe6055bc368708b40fb39977e70a73e472f645fde7205e41"
+                  "bytes": 226305,
+                  "sha256": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
                 },
                 "map": {
                   "bytes": 7342273,
@@ -102901,19 +102932,19 @@
                 },
                 "notices": {
                   "bytes": 2895726,
-                  "sha256": "9e8f5352c0c4b0fa84aab21c8a55783f00bdd60d4cad59fd50cf2817adb19342"
+                  "sha256": "44f742f01d9e878e00abba4fba66c6b8ad44d4a0ca951666a12a9236466e7199"
                 },
                 "partition_table": {
                   "bytes": 3072,
                   "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
                 },
                 "spdx": {
-                  "bytes": 1347390,
-                  "sha256": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9"
+                  "bytes": 1361997,
+                  "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69"
                 },
                 "zip": {
-                  "bytes": 3968630,
-                  "sha256": "9ca94a57cda22c2ddbf2eb99e6bfba8b8490ef179e16de46dc01c07af5d0ede3"
+                  "bytes": 4040066,
+                  "sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65"
                 }
               },
               "reproducible_config_enabled": true,
@@ -102923,11 +102954,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
-                "files": 1236,
-                "sha256": "218ed47f70d6fc526eb41fb4aed4fd6482031be408d53d645e1654a626d222ce"
+                "files": 1238,
+                "sha256": "ebb0ced63a7baa29e74e19a3e1cd5e665cdfb7aabb7e4ed43afd2663618ae5b2"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -102950,7 +102981,7 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "TWO_CLEAN_OFFLINE_SELECTED_C3_BUILDS_SAME_CONTAINER_PATH_ONLY",
-          "source_commit": "79c17702883abfbe385accee0d383b4e35764da4"
+          "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
         }
       },
       "owner_pause_after_rev681": {
@@ -102975,13 +103006,13 @@
       },
       "selected_local_build_recovery": {
         "status": "VERIFIED_SCOPED",
-        "revision": 708,
-        "receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
+        "revision": 709,
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
         "scope": "SELECTED_LOCAL_BUILD_RECOVERY",
         "physical_operation_authorized": false,
         "release_authorized": false,
         "observation": "Exact public local recovery CLI verified for schema-7 package including SPDX.",
-        "tested_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+        "tested_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
         "focused_checks": "11/11",
         "reproducibility": {
           "all_outputs_equal": true,
@@ -103014,12 +103045,12 @@
                   "sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5"
                 },
                 "inventory": {
-                  "bytes": 1699660,
-                  "sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750"
+                  "bytes": 1755168,
+                  "sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5"
                 },
                 "manifest": {
-                  "bytes": 224984,
-                  "sha256": "383953b2f65e9feefe6055bc368708b40fb39977e70a73e472f645fde7205e41"
+                  "bytes": 226305,
+                  "sha256": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
                 },
                 "map": {
                   "bytes": 7342273,
@@ -103027,19 +103058,19 @@
                 },
                 "notices": {
                   "bytes": 2895726,
-                  "sha256": "9e8f5352c0c4b0fa84aab21c8a55783f00bdd60d4cad59fd50cf2817adb19342"
+                  "sha256": "44f742f01d9e878e00abba4fba66c6b8ad44d4a0ca951666a12a9236466e7199"
                 },
                 "partition_table": {
                   "bytes": 3072,
                   "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
                 },
                 "spdx": {
-                  "bytes": 1347390,
-                  "sha256": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9"
+                  "bytes": 1361997,
+                  "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69"
                 },
                 "zip": {
-                  "bytes": 3968630,
-                  "sha256": "9ca94a57cda22c2ddbf2eb99e6bfba8b8490ef179e16de46dc01c07af5d0ede3"
+                  "bytes": 4040066,
+                  "sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65"
                 }
               },
               "reproducible_config_enabled": true,
@@ -103049,11 +103080,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
-                "files": 1236,
-                "sha256": "218ed47f70d6fc526eb41fb4aed4fd6482031be408d53d645e1654a626d222ce"
+                "files": 1238,
+                "sha256": "ebb0ced63a7baa29e74e19a3e1cd5e665cdfb7aabb7e4ed43afd2663618ae5b2"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -103085,12 +103116,12 @@
                   "sha256": "678dbc64ec4b8fe8a938a22d0318a565b136381505aeeb24cb635a327f2d1ea5"
                 },
                 "inventory": {
-                  "bytes": 1699660,
-                  "sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750"
+                  "bytes": 1755168,
+                  "sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5"
                 },
                 "manifest": {
-                  "bytes": 224984,
-                  "sha256": "383953b2f65e9feefe6055bc368708b40fb39977e70a73e472f645fde7205e41"
+                  "bytes": 226305,
+                  "sha256": "19378424b9e958d6ba89a5e02581946176604a3f514d0f61fc510731bc774fda"
                 },
                 "map": {
                   "bytes": 7342273,
@@ -103098,19 +103129,19 @@
                 },
                 "notices": {
                   "bytes": 2895726,
-                  "sha256": "9e8f5352c0c4b0fa84aab21c8a55783f00bdd60d4cad59fd50cf2817adb19342"
+                  "sha256": "44f742f01d9e878e00abba4fba66c6b8ad44d4a0ca951666a12a9236466e7199"
                 },
                 "partition_table": {
                   "bytes": 3072,
                   "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
                 },
                 "spdx": {
-                  "bytes": 1347390,
-                  "sha256": "dd482262bcdc8592a2fa1b78a9b801d81e0baacb6e4489eff59245c96c2ffca9"
+                  "bytes": 1361997,
+                  "sha256": "4a09175dfe1fe486e3549334c2bd8762404ab3065d701dd00b673fb0ed201a69"
                 },
                 "zip": {
-                  "bytes": 3968630,
-                  "sha256": "9ca94a57cda22c2ddbf2eb99e6bfba8b8490ef179e16de46dc01c07af5d0ede3"
+                  "bytes": 4040066,
+                  "sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65"
                 }
               },
               "reproducible_config_enabled": true,
@@ -103120,11 +103151,11 @@
                 "bytes": 72340,
                 "sha256": "23349bf0f51654f670b332e41d890d78b34f360b5231995211beabc6a0c1410e"
               },
-              "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+              "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
               "source_date_epoch": "1798156800",
               "staged_inputs": {
-                "files": 1236,
-                "sha256": "218ed47f70d6fc526eb41fb4aed4fd6482031be408d53d645e1654a626d222ce"
+                "files": 1238,
+                "sha256": "ebb0ced63a7baa29e74e19a3e1cd5e665cdfb7aabb7e4ed43afd2663618ae5b2"
               },
               "timezone": "UTC",
               "work_path": "/work/firmware/candidate_signed_exchange"
@@ -103147,10 +103178,10 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "TWO_CLEAN_OFFLINE_SELECTED_C3_BUILDS_SAME_CONTAINER_PATH_ONLY",
-          "source_commit": "79c17702883abfbe385accee0d383b4e35764da4"
+          "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
         },
         "driver": {
-          "archive_sha256": "9ca94a57cda22c2ddbf2eb99e6bfba8b8490ef179e16de46dc01c07af5d0ede3",
+          "archive_sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65",
           "artifact_uploaded": false,
           "cross_build_outputs_equal": true,
           "dependency": {
@@ -103164,12 +103195,12 @@
           "recovery_build_offline": true,
           "release_authorized": false,
           "runtime_executed": false,
-          "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
-          "staged_committed_blobs": 502
+          "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+          "staged_committed_blobs": 504
         },
         "recovery": {
-          "archive_bytes": 3968630,
-          "archive_sha256": "9ca94a57cda22c2ddbf2eb99e6bfba8b8490ef179e16de46dc01c07af5d0ede3",
+          "archive_bytes": 4040066,
+          "archive_sha256": "8d1edc4ec38cb36abd06793da2e25224f93ee9933b0c27c4f3888314e4580c65",
           "artifact_uploaded": false,
           "dependency": {
             "component_files": 733,
@@ -103183,8 +103214,8 @@
           "release_authorized": false,
           "runtime_executed": false,
           "scope": "OFFLINE_LOCAL_QUARANTINE_EVIDENCE_RECOVERY_ONLY",
-          "source_commit": "79c17702883abfbe385accee0d383b4e35764da4",
-          "staged_committed_blobs": 502
+          "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+          "staged_committed_blobs": 504
         }
       },
       "owner_pause_after_rev682": {
@@ -105622,7 +105653,8 @@
         "verification_target": 709,
         "completed": [
           707,
-          708
+          708,
+          709
         ],
         "stop_after_verified": true
       },
@@ -105643,10 +105675,10 @@
         "independent_acceptance": false
       },
       "selected_observed_license_notices": {
-        "revision": 708,
+        "revision": 709,
         "status": "VERIFIED_SCOPED",
-        "receipt": "spec/review/CANDIDATE-SELECTED-OBSERVED-LICENSE-NOTICES-REV708-VERIFIED.json",
-        "tested_commit": "79c17702883abfbe385accee0d383b4e35764da4",
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
+        "tested_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
         "evidence": {
           "artifact_uploaded": false,
           "bytes": 2895726,
@@ -105659,18 +105691,64 @@
             "sdk": 16,
             "toolchain": 89
           },
-          "inventory_sha256": "ef3507482903b5f18bc8a282921dbfce28df0e4085db66bf32495078c403f750",
+          "inventory_sha256": "b7b2da889aa2dbfd24e878da0602c404e94e4ca5d463c53f2b7c83031dd4aab5",
           "license_review_complete": false,
           "path": "selected-observed-license-notices.json",
           "raw_bytes": 2158685,
           "release_authorized": false,
           "scope": "SELECTED_OBSERVED_LICENSE_FILE_BYTES_PARTIAL_NO_LICENSE_CONCLUSION",
-          "sha256": "9e8f5352c0c4b0fa84aab21c8a55783f00bdd60d4cad59fd50cf2817adb19342",
-          "source_commit": "79c17702883abfbe385accee0d383b4e35764da4"
+          "sha256": "44f742f01d9e878e00abba4fba66c6b8ad44d4a0ca951666a12a9236466e7199",
+          "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
         },
         "raw_content_verified_against_inventory": true,
         "separate_local_sidecar": true,
         "clean_output_count": 10,
+        "physical_operation_authorized": false,
+        "release_authorized": false,
+        "independent_acceptance": false
+      },
+      "owner_pause_after_rev709": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 706,
+        "verification_target": 709,
+        "completed": [
+          707,
+          708,
+          709
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 710
+      },
+      "selected_load_preamble": {
+        "revision": 709,
+        "status": "VERIFIED_SCOPED",
+        "receipt": "spec/review/CANDIDATE-SELECTED-LOAD-PREAMBLE-REV709-VERIFIED.json",
+        "tested_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d",
+        "evidence": {
+          "archive_extraction_observed_count": 66,
+          "archive_positive_discard_observed_count": 65,
+          "complete_sbom": false,
+          "disposition_counts": {
+            "EXTRACTION_OR_DISCARD_OBSERVED_RETENTION_UNRESOLVED": 16,
+            "NO_POSITIVE_PREAMBLE_OBSERVATION_RETENTION_UNRESOLVED": 9,
+            "POSITIVE_ALLOCATED_MAP_ATTRIBUTION": 50
+          },
+          "ignored_archive_rows": {
+            "archive_not_in_load_inventory": 0,
+            "malformed_discarded_archive_rows": 0,
+            "malformed_extraction_rows": 0,
+            "unresolved_input_path": 0
+          },
+          "license_review_complete": false,
+          "link_map_sha256": "4c4b9fb8cdf7c0572e22c5928672d21aa6c992164b6e5f59b3fabba1a00d09e1",
+          "linked_code_attribution_complete": false,
+          "load_archive_count": 75,
+          "map_bytes": 7342273,
+          "member_occurrence_inferred": false,
+          "observations_sha256": "158eab49faa0cd0e73634c75e8eb1a1cc486cc8a2a51c9565337a40a95c154e3",
+          "scope": "SELECTED_GNU_LD_LOAD_PREAMBLE_PRESENCE_ONLY",
+          "source_commit": "6c56438cb8523bb10134c8b52ceab9b4dc1d7c9d"
+        },
         "physical_operation_authorized": false,
         "release_authorized": false,
         "independent_acceptance": false
