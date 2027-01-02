@@ -1,5 +1,8 @@
 # THERMION — Usable product firmware roadmap (owner-directed plan 01)
 
+**2027-01-02 — Rev737 / S18 PF-12 VERIFIED_SCOPED.** Exact source `e4ef336d5df2442f550a711f78274ad036f0093c` / tree `55f672aa2374aae7ab4a35c4529f7d4b8fc50807`, 6/6 workflows and 8/8 exact checkout jobs. Native 5528/5528 each; SDK TLS 9/9, API 68/68, Chromium status 32/32 with retained preference, Wi-Fi, printer, diagnostic and maintenance floors. Selected C3 non-actuating link 695216 B (+0 B); 10/10 clean outputs equal. Eight open optimization checkpoints (8/16 unchanged), 25/25 acceptance domains, 342/342 task candidate routes, 89/89 NR, 14/14 SAF; 8 synthetic valid routes, 114 denied incorrect scopes. No actual accepted measurements; 0/342 formal product tasks. PAUSED_BY_OWNER; S19 / proposed Rev738 on explicit resume. [Verified receipt](spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV737.md). No actual device, qualified/provider admission, physical/device write, independent/product acceptance, USB Flasher or release.
+
+
 **2027-01-02 — Rev737 / S18 PF-12 PENDING_EXACT_CI.** Prepare fail-closed exact-scope comparison and original-domain review routing without accepting any measured obligations or inventing limits. [Candidate](spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737.json), [scope](spec/PRODUCT-FIRMWARE-REV737.md). Rev736 remains last verified. Stop after verified Rev737. No actual qualified provider, physical/device writes, independent/product acceptance or release.
 
 

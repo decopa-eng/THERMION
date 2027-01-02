@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev737 / S18 PF-12 PENDING_EXACT_CI; Four-lane acceptance and optimization evidence intake. Stop after verified Rev737. No physical/product admission.",
+    "priority": "Rev737 / S18 PF-12 VERIFIED_SCOPED: Four-lane acceptance and optimization intake prepared. PAUSED_BY_OWNER after Rev737; next S19 / proposed Rev738 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev737 / S18 PF-12 PENDING_EXACT_CI; Four-lane acceptance and optimization evidence intake. Stop after verified Rev737. No physical/product admission.",
+    "next": "Rev737 / S18 PF-12 VERIFIED_SCOPED: Four-lane acceptance and optimization intake prepared. PAUSED_BY_OWNER after Rev737; next S19 / proposed Rev738 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
       "candidate_revision": 737,
       "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737.json",
-      "latest_verified_revision": 736,
-      "latest_verified_commit": "00d13ffa5f27b1145a15ff204369feb8a5930e7e",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-INTEGRATED-JOURNEYS-REV736-VERIFIED.json",
+      "latest_verified_revision": 737,
+      "latest_verified_commit": "e4ef336d5df2442f550a711f78274ad036f0093c",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev737 / S18 PF-12 PENDING_EXACT_CI; Four-lane acceptance and optimization evidence intake. Stop after verified Rev737. No physical/product admission.",
+      "next_executable_action": "Rev737 / S18 PF-12 VERIFIED_SCOPED: Four-lane acceptance and optimization intake prepared. PAUSED_BY_OWNER after Rev737; next S19 / proposed Rev738 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5528,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 736,
-        "sdk_linux_evidence_commit": "00d13ffa5f27b1145a15ff204369feb8a5930e7e",
+        "sdk_linux_evidence_revision": 737,
+        "sdk_linux_evidence_commit": "e4ef336d5df2442f550a711f78274ad036f0093c",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-INTEGRATED-JOURNEYS-REV736-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "e4ef336d5df2442f550a711f78274ad036f0093c",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -109431,7 +109431,7 @@
         "next_single_revision": null
       },
       "post_rev724_execution_progress": {
-        "status": "S18_PENDING_EXACT_CI",
+        "status": "S18_VERIFIED_SCOPED_PAUSED_BY_OWNER",
         "plan": "spec/POST-REV724-EXECUTION-PLAN.json",
         "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
         "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17",
@@ -109443,7 +109443,7 @@
           "S05",
           "S24"
         ],
-        "active_step": "S18",
+        "active_step": null,
         "verified_steps": [
           "S06",
           "S07",
@@ -109456,14 +109456,15 @@
           "S14",
           "S15",
           "S16",
-          "S17"
+          "S17",
+          "S18"
         ],
         "candidate_revision": 737,
-        "next_step": "S18_EXACT_CI",
+        "next_step": "S19_ON_EXPLICIT_RESUME",
         "actual_qualified_acceptance": false,
         "stop_after_revision": 737,
-        "verified_revision": 736,
-        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-INTEGRATED-JOURNEYS-REV736-VERIFIED.json"
+        "verified_revision": 737,
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737-VERIFIED.json"
       },
       "product_service_boundary_rev725": {
         "status": "VERIFIED_SCOPED",
@@ -110436,22 +110437,39 @@
         "source_jobs": 8
       },
       "owner_resume_rev736_to_rev737": {
-        "status": "AUTHORIZED_EXPLICIT_TWO_REVISIONS",
+        "status": "COMPLETED_PAUSED_BY_OWNER",
         "input_revision": 735,
         "verification_target": 737,
         "stop_after_verified": true,
         "scope": "S17/PF-11; S18/PF-12",
         "physical_operation_authorized": false,
         "completed": [
-          736
+          736,
+          737
         ],
         "count_failed_or_docs_only": false,
-        "next_single_revision": 737
+        "next_single_revision": null
       },
       "product_optimization_intake_rev737": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737.json",
-        "actual_qualified_admission": false
+        "actual_qualified_admission": false,
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737-VERIFIED.json",
+        "source_commit": "e4ef336d5df2442f550a711f78274ad036f0093c",
+        "source_workflows": 6,
+        "source_jobs": 8
+      },
+      "owner_pause_after_rev737": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 735,
+        "verification_target": 737,
+        "completed": [
+          736,
+          737
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null,
+        "next_step_on_explicit_resume": "S19 / proposed Rev738"
       }
     },
     "historical_integration_through_rev360": {
