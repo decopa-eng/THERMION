@@ -21,6 +21,7 @@
 #include "candidate_application.hpp"
 #include "network_owner_loop.hpp"
 #include "selected_runtime.hpp"
+#include "selected_safety_regression_checks.hpp"
 #include "selected_local_presentation_checks.hpp"
 #include "selected_application_checks.hpp"
 #include "selected_connectivity_checks.hpp"
@@ -6626,7 +6627,12 @@ void application_wifi_setup_tests(){
                 ++reports;
                 return fault!=7&&std::string_view{report}==selected_runtime_boot_report;
             };
+            unsigned safety_checks=0;
+            const auto safety_failures_before=failed;
+            const auto safety_check=[&](bool ok,char const* reason){check(ok,reason);++safety_checks;};
+            using selected_safety_regression::Phase;
             if(!fault){
+                selected_safety_regression::inspect(selected,Phase::missing,safety_check);
                 check(!selected.thermal_denial_observed(),"default thermal view is not an evaluated denial");
                 check(!selected.thermal_denial_seen(),"initial selected status has no prior denial provenance");
                 check(selected.local_web_preview(true,thm::WebMethod::get,false,{}).status()==403&&
@@ -6655,6 +6661,7 @@ void application_wifi_setup_tests(){
                   reports==((fault==0||fault==7)?1U:0U),
                   "selected startup bounded and fails closed at each boundary");
             if(!fault){
+                selected_safety_regression::inspect(selected,Phase::observed_mock,safety_check);
                 check(selected.thermal_denial_observed(),
                       "selected boot executes actual unconfigured thermal denial chain");
                 check(capture_status_api(selected,loop,true,thm::WebMethod::get).status()==403,
@@ -6817,6 +6824,7 @@ void application_wifi_setup_tests(){
                 check(selected_local_request(SelectedLocalRequest::stop,post)&&bits==owner_stop_bit,
                       "typed STOP posts only local stop");
                 const auto stop=loop.dispatch_notifications(bits);bits=0;
+                safety_check(stop.stop==thm::LocalStopStatus::delivered_mock,"S12 local STOP mock witness");
                 check(stop.stop&&selected_runtime_event_ok(stop)&&reports==2,
                       "local STOP never emits a presentation");
                 check(!selected.thermal_denial_observed(),
@@ -6840,6 +6848,7 @@ void application_wifi_setup_tests(){
                       })==SelectedPresentationStatus::presented,
                       "post-STOP presentation explicitly selects stale evidence token");
                 const auto status_after_stop=read_status(true,thm::WebMethod::get);
+                selected_safety_regression::inspect(selected,Phase::invalidated,safety_check);
                 check(selected.thermal_denial_seen()&&status_after_stop.status()==200&&
                       status_after_stop.projection()==SelectedStatus::stale&&
                       selected_status_report(status_after_stop.projection())==selected_runtime_stale_report&&
@@ -6852,6 +6861,8 @@ void application_wifi_setup_tests(){
                         "failed startup retires root");
             selected.close();
             if(!fault){
+                selected_safety_regression::inspect(selected,Phase::retired,safety_check);
+                if(safety_checks==13&&failed==safety_failures_before)std::puts("THERMION_LOCAL_SAFETY_REGRESSION 13/13 PASS");
                 check(!selected.thermal_denial_observed()&&!selected.initialize_thermal_denial(),
                       "retired owner cannot publish or evaluate thermal denial");
                 const auto retired=selected.local_web_preview(true,thm::WebMethod::get,false,{});

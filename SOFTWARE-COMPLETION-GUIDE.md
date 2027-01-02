@@ -1,5 +1,8 @@
 # THERMION — Software completion guide
 
+**2027-01-02 — Rev731 / S12 PF-10 PENDING_EXACT_CI.** Non-actuating selected mock ownership, missing/observed/stale/retired evidence, existing local STOP and no rearm; 14/14 SAF open independent evidence trace and six existing host groups. [Candidate](spec/review/CANDIDATE-PRODUCT-LOCAL-SAFETY-REV731.json), [scope](spec/PRODUCT-FIRMWARE-REV731.md). Rev730 remains last verified. Stop after verified Rev731; no Rev732. No physical/provider admission, write, product or independent acceptance.
+
+
 **2027-01-02 — Rev730 / S11 PF-09 VERIFIED_SCOPED.** Exact source `599b6324e3d8b7ec72cedbeabb81a6ce8f01adf1` / tree `4fe3f4d4dffa1f4588ac7894ac4c9d4404dee869`, 6/6 workflows and 8/8 exact checkout jobs. Native 5515/5515 each plus board/sensor 33/33 each and SDK 33/33; SDK TLS 9/9, printer 57/57 and Chromium 70/70, Wi-Fi 25/25 and Chromium 34/34, API 68/68, maintenance 17/17, Chromium 26/26. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. [Verified receipt](spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV730-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV730.md). PAUSED_BY_OWNER after verified Rev730 S11 / PF-09; next S12 / proposed Rev731 only on explicit resume. No actual qualified board, physical, device write, independent or product acceptance or release.
 
 

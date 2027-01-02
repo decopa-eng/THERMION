@@ -12,6 +12,7 @@
 #include "sdk_async_preview_entry.hpp"
 #include "selected_runtime.hpp"
 #include "../../selected_local_presentation_checks.hpp"
+#include "../../selected_safety_regression_checks.hpp"
 #include "../../selected_application_checks.hpp"
 #include "../../selected_connectivity_checks.hpp"
 #include "linux_web_preview_checks.hpp"
@@ -1486,6 +1487,10 @@ template<std::uint32_t Priority>
         // a separate root to retain the ordinary boot/steady-state tests.
         static SelectedRuntimeRoot evidence_root;
         SdkNetworkOwnerLoop evidence_loop(evidence_root,task,1000,5000);
+        unsigned safety_checks=0;
+        const auto safety_check=[&](bool ok,char const* reason){if(!ok)fail(reason);++safety_checks;};
+        using selected_safety_regression::Phase;
+        selected_safety_regression::inspect(evidence_root,Phase::missing,safety_check);
         const auto evidence_boot=selected_runtime_boot(evidence_root,post,
             [&]() noexcept {return evidence_loop.try_advance();},[](char const* token) noexcept {
                 return token==selected_runtime_boot_report;
@@ -1494,7 +1499,10 @@ template<std::uint32_t Priority>
            selected_runtime_publish(evidence_root,selected_runtime_unavailable_report)||
            selected_runtime_publish(evidence_root,selected_runtime_stale_report)||
            !signal_owner_stop(task))fail("selected evidence setup");
-        if(selected_runtime_handle_event(evidence_root,evidence_loop.advance(),[](char const*) noexcept {return false;})
+        selected_safety_regression::inspect(evidence_root,Phase::observed_mock,safety_check);
+        const auto safety_stop=evidence_loop.advance();
+        safety_check(safety_stop.stop==thm::LocalStopStatus::delivered_mock,"S12 local STOP mock witness");
+        if(selected_runtime_handle_event(evidence_root,safety_stop,[](char const*) noexcept {return false;})
               !=SelectedOwnerDisposition::keep_running||evidence_root.thermal_denial_observed()||
            selected_web_preview_size(evidence_root)||selected_runtime_publish(evidence_root,selected_runtime_boot_report)||
            !signal_owner_display(task))fail("selected evidence invalidation");
@@ -1512,14 +1520,18 @@ template<std::uint32_t Priority>
               return token==selected_runtime_stale_report&&selected_runtime_publish(evidence_root,token);
            })!=SelectedOwnerDisposition::keep_running||!evidence_root.owner_available()||
            evidence_root.thermal_denial_observed())fail("selected evidence unavailable publication");
+        selected_safety_regression::inspect(evidence_root,Phase::invalidated,safety_check);
         emit_status(evidence_root,evidence_loop,SelectedStatus::stale,"stale");
         if(evidence_loop.try_advance().network.state!=NetworkLoopState::waiting)
             fail("selected status closing quiet turn");
         evidence_root.close();
+        selected_safety_regression::inspect(evidence_root,Phase::retired,safety_check);
         const auto closed_status=capture_status_api(evidence_root,evidence_loop,true,thm::WebMethod::get);
         if(closed_status.status()!=403||!closed_status.body().empty()||closed_status.content_length()||
            selected_runtime_publish(evidence_root,selected_runtime_stale_report))
             fail("retired status publication");
+        if(safety_checks!=13)fail("S12 safety regression count");
+        std::puts("THERMION_LOCAL_SAFETY_REGRESSION 13/13 PASS");
         // Real notification slot, bounded one-use owner identity. Test
         // distinct roots to avoid mutating the selected boot witness.
         {

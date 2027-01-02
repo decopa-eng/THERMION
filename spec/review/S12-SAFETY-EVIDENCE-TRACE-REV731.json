@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "revision": 731,
+  "plan_step": "S12",
+  "packet": "PF-10",
+  "scope": "NON_ACTUATING_SOFTWARE_TRACE_ONLY",
+  "physical_operation_authorized": false,
+  "independent_acceptance": false,
+  "product_acceptance": false,
+  "release_authorized": false,
+  "rows": [
+    {
+      "id": "THM-SAF-001",
+      "task": "THM-WP-SAF-01",
+      "title": "Default safe state",
+      "acceptance_domains": [
+        "AC01",
+        "AC02"
+      ],
+      "qualified_evidence_required": "Independently qualified board/electrical output-state evidence across reset and partial power.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-01",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/gate_tests.cpp",
+        "firmware/host/tests/local_ui_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-002",
+      "task": "THM-WP-SAF-02",
+      "title": "Open circuit",
+      "acceptance_domains": [
+        "AC04",
+        "AC05"
+      ],
+      "qualified_evidence_required": "Qualified sensor topology, channel and metrology evidence for open-circuit recognition.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-03"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/sensor_tests.cpp",
+        "firmware/host/tests/safety_tests.cpp",
+        "firmware/host/tests/chain_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-003",
+      "task": "THM-WP-SAF-03",
+      "title": "Short circuit",
+      "acceptance_domains": [
+        "AC04",
+        "AC05"
+      ],
+      "qualified_evidence_required": "Qualified sensor topology, channel and metrology evidence for short-circuit recognition.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-03"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/sensor_tests.cpp",
+        "firmware/host/tests/safety_tests.cpp",
+        "firmware/host/tests/chain_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-004",
+      "task": "THM-WP-SAF-04",
+      "title": "PTC overtemperature",
+      "acceptance_domains": [
+        "AC05",
+        "AC07"
+      ],
+      "qualified_evidence_required": "Independent PTC protection and measured evidence under the qualified board and sensor scope.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-02",
+        "G-P0-03",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/safety_tests.cpp",
+        "firmware/host/tests/chain_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-005",
+      "task": "THM-WP-SAF-05",
+      "title": "Chamber overtemperature",
+      "acceptance_domains": [
+        "AC05",
+        "AC07"
+      ],
+      "qualified_evidence_required": "Independent chamber protection and measured evidence under the qualified board and sensor scope.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-02",
+        "G-P0-03",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/safety_tests.cpp",
+        "firmware/host/tests/chain_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-006",
+      "task": "THM-WP-SAF-06",
+      "title": "Inadequate heat rise or contradictory behavior",
+      "acceptance_domains": [
+        "AC07",
+        "AC10"
+      ],
+      "qualified_evidence_required": "Qualified independent assessment of actual sensor and actuator observations and contradictions.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-02",
+        "G-P0-03"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/safety_tests.cpp",
+        "firmware/host/tests/chain_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-007",
+      "task": "THM-WP-SAF-07",
+      "title": "Sample validity and raw/smoothed separation",
+      "acceptance_domains": [
+        "AC04",
+        "AC05",
+        "AC06"
+      ],
+      "qualified_evidence_required": "Qualified measurement validity, freshness, uncertainty and independent examination of raw-path separation.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-03"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/sensor_tests.cpp",
+        "firmware/host/tests/safety_tests.cpp",
+        "firmware/host/tests/mode_chain_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-008",
+      "task": "THM-WP-SAF-08",
+      "title": "Watchdog and fault-safe behavior",
+      "acceptance_domains": [
+        "AC02",
+        "AC03",
+        "AC08"
+      ],
+      "qualified_evidence_required": "Qualified watchdog, fault-state and actual output disposition evidence for the selected board.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-01",
+        "G-P0-02",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/safety_tests.cpp",
+        "firmware/host/tests/gate_tests.cpp",
+        "firmware/host/tests/chain_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-009",
+      "task": "THM-WP-SAF-09",
+      "title": "No unsafe automatic rearm",
+      "acceptance_domains": [
+        "AC02",
+        "AC11",
+        "AC13"
+      ],
+      "qualified_evidence_required": "Qualified restart and power interruption evidence, including independently reviewed local STOP and non-rearm.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-01",
+        "G-P0-02",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/gate_tests.cpp",
+        "firmware/host/tests/mode_chain_tests.cpp",
+        "firmware/host/tests/local_ui_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-010",
+      "task": "THM-WP-SAF-10",
+      "title": "Verified interlocks",
+      "acceptance_domains": [
+        "AC07",
+        "AC08"
+      ],
+      "qualified_evidence_required": "Independently qualified assessment of actual heater/fan need, output and protection evidence; mock intent is not feedback.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-02",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/safety_tests.cpp",
+        "firmware/host/tests/mode_chain_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-011",
+      "task": "THM-WP-SAF-11",
+      "title": "Supervisor independence",
+      "acceptance_domains": [
+        "AC03",
+        "AC08",
+        "AC11"
+      ],
+      "qualified_evidence_required": "Independent assessment of actual ownership and fault containment from regulation and networking; local STOP availability.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-02",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [
+        "firmware/host/tests/mode_chain_tests.cpp",
+        "firmware/host/tests/local_ui_tests.cpp"
+      ],
+      "selected_fixture_context": "Selected S12 denial/STOP and retirement; diagnostic only"
+    },
+    {
+      "id": "THM-SAF-012",
+      "task": "THM-WP-SAF-12",
+      "title": "Update/recovery/config failure",
+      "acceptance_domains": [
+        "AC13",
+        "AC14",
+        "AC15"
+      ],
+      "qualified_evidence_required": "Qualified boot, recovery and configuration-failure disposition tied to the selected board and image.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-01",
+        "G-P0-05"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [],
+      "selected_fixture_context": "Rev730 offline recovery + existing maintenance fixture; no installed-state proof"
+    },
+    {
+      "id": "THM-SAF-013",
+      "task": "THM-WP-SAF-13",
+      "title": "Independent physical protection",
+      "acceptance_domains": [
+        "AC02",
+        "AC07"
+      ],
+      "qualified_evidence_required": "Independent specialist evidence of actual protection and electrical safety; no mock substitute.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [],
+      "selected_fixture_context": "No physical substitute"
+    },
+    {
+      "id": "THM-SAF-014",
+      "task": "THM-WP-SAF-14",
+      "title": "Stuck-on and single-point failure",
+      "acceptance_domains": [
+        "AC02",
+        "AC07"
+      ],
+      "qualified_evidence_required": "Independent specialist assessment of actual single-point failures and protective response; no synthetic electrical proof.",
+      "required_gates": [
+        "G-PHYSICAL",
+        "G-INDEPENDENT",
+        "G-P0-01",
+        "G-P0-04"
+      ],
+      "qualified_status": "OPEN_NOT_AUTHORIZED",
+      "mock_context": [],
+      "selected_fixture_context": "No physical substitute"
+    }
+  ]
+}
