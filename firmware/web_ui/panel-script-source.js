@@ -84,11 +84,16 @@ return v
 function cp(msg){cur=null;sb.disabled=true;put("pref","Kullanılamıyor");put("pstate",msg)}
 async function pref(save){
 if(document.hidden||!navigator.onLine||save&&!cur)return;
-const pr=cur,n=++n0;clearTimeout(l);cp("Bekleniyor");rb.disabled=true;const c=new AbortController(),tm=setTimeout(()=>c.abort(),2000);
+const pr=cur,n=++n0,requested=Number(sel.value);clearTimeout(l);cp("Bekleniyor");rb.disabled=true;const c=new AbortController(),tm=setTimeout(()=>c.abort(),2000);
 try{
-const v=await read(await fetch("/preferences",{method:save?"POST":"GET",...opt,signal:c.signal,...(save?{headers:{"Content-Type":"application/json"},body:JSON.stringify({generation:pr.generation,detail:Number(sel.value)})}:{})}),pp);
-if(n!==n0||c.signal.aborted)return;
-if(!save&&v.accepted)throw invalid();
+const v=await read(await fetch("/preferences",{method:save?"POST":"GET",...opt,signal:c.signal,...(save?{headers:{"Content-Type":"application/json"},body:JSON.stringify({generation:pr.generation,detail:requested})}:{})}),pp);
+if(n!==n0)return;
+// A durable outcome must refer to this exact action and original snapshot.
+// Non-durable outcomes never restore a confirmed record.
+if(c.signal.aborted||!save&&v.accepted||save&&v.durable&&(
+!v.accepted||v.generation!==pr.generation+Number(v.state==="committed")||
+v.detail!==(v.state==="not_committed"?pr.detail:requested)||
+v.state==="unchanged"&&requested!==pr.detail))throw invalid();
 put("pstate",lbl[st.indexOf(v.state)]+" · Kabul "+Number(v.accepted)+" / Kalıcı "+Number(v.durable)+" / Bildirim "+Number(v.notified));
 if(v.durable){cur=v.notified?v:null;put("pref","Sürüm "+v.generation+" · Ayrıntı "+v.detail);sel.value=v.detail;sb.disabled=!v.notified;l=setTimeout(()=>cp("Okuma süresi doldu"),8000)}
 }catch{if(n===n0)cp("Yanıt geçersiz; okuyun")}

@@ -1,5 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
+**2027-01-02 — Rev734 / S15 PF-01 PENDING_EXACT_CI.** Bind durable fixture preference results to the exact requested action, detail and previously confirmed generation; reject contradictory results and clear confirmation, with six browser refusal/recovery cases and native keyboard recovery. [Candidate](spec/review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734.json), [scope](spec/PRODUCT-FIRMWARE-REV734.md). Rev733 remains last verified. Stop after verified Rev734; no physical/provider admission, write, product or independent acceptance.
+
+
 **2027-01-02 — Rev733 / S14 PF-02 VERIFIED_SCOPED.** Exact source `826695c20f37a7585949cdf3b193c30578575ca0` / tree `51c97b96ddd74f9d06526fd235d0984f4ec09714`, 6/6 workflows and 8/8 exact checkout jobs. Native 5528/5528 each; SDK TLS 9/9; diagnostic SDK 13/13, Chromium 25/25; retained safety, printer, Wi-Fi, API, maintenance, preferences and Chromium floors. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. Original browser preferences 20/20; added schema and restart 5/5 SDK and 5/5 Chromium with malformed and separate fault bytes unchanged. [Verified receipt](spec/review/CANDIDATE-PRODUCT-PERSISTENCE-COMPATIBILITY-REV733-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV733.md). Continue to owner-authorized Rev734; stop after Rev734. No actual qualified board, physical, device write, independent or product acceptance or release.
 
 

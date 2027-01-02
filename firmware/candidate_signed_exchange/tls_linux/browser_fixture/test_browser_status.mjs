@@ -155,7 +155,7 @@ async function ownerResponse(item){
   ownerOutcomes.push({state:item.state,sha256:sha(body)});return body;
 }
 // Explicitly isolated host fixture. The selected target has no route.
-let prefDir,prefChild,prefExit,prefBusy=false,prefFault="",prefEnabled=false;
+let prefDir,prefChild,prefExit,prefBusy=false,prefFault="",prefEnabled=false,prefWire=null;
 const prefOutcomes=[];let prefPartition;
 async function startPrefs(){
   prefDir=await mkdtemp(join(tmpdir(),"thermion-pref-"));
@@ -291,6 +291,13 @@ const server = createServer(async (req,res)=>{
         if(!v||JSON.stringify(v)!==body||Object.keys(v).join()!=="generation,detail"||!Number.isSafeInteger(v.generation)||v.generation<1||v.generation>9007199254740990||!Number.isInteger(v.detail)||v.detail<0||v.detail>3)return refuse();
         command="save "+v.generation+" "+v.detail;
       }else if(req.method!=="GET")return refuse();
+      // One-shot contradictory wire response, never passed to the NVS owner.
+      // Bound to the expected request so a missing/wrong browser action fails.
+      if(prefWire){
+        const wire=prefWire;prefWire=null;assert.equal(command,wire.command);
+        const body=JSON.stringify(wire.body);
+        res.writeHead(200,{"Content-Type":"application/json","Content-Length":Buffer.byteLength(body)});res.end(body);return;
+      }
       const fault=prefFault;prefFault="";
       const body=await preferenceCommand(["unavailable","wrong_domain","corrupt_schema","short_record","long_record","foreign_magic","zero_generation","disabled_detail"].includes(fault)?fault:(fault?fault+" ":"")+command);
       res.writeHead(200,{"Content-Type":"application/json","Content-Length":Buffer.byteLength(body)});res.end(body);
@@ -636,9 +643,9 @@ try {
   await call("Page.navigate",{url:origin+"/?preferences=fixture#settings"},session);
   await until(async()=>{try{return await evaluate('!!document.getElementById("pread")')}catch{return false;}},"preference controls");
   const pref=()=>evaluate(`({state:document.getElementById("pstate").textContent,value:document.getElementById("pref").textContent,disabled:document.getElementById("psave").disabled,width:document.documentElement.scrollWidth,viewport:innerWidth})`);
-  async function turn(label,operation,expected,accepted,durable,notified,generation,detail,disabled){
+  async function turn(label,operation,expected,accepted,durable,notified,generation,detail,disabled,trace=true){
     const before=prefOutcomes.length;
-    await evaluate(operation);
+    if(typeof operation==="function")await operation();else await evaluate(operation);
     await until(()=>{assert.deepEqual(fixtureErrors,[],label+" fixture refusal");return prefOutcomes.length===before+1;},label+" owner result");
     await until(async()=>{const v=await pref();return v.state.includes("Kabul")&&v.disabled===disabled?v:null;},label+" rendering");
     const result=prefOutcomes.at(-1);
@@ -647,7 +654,7 @@ try {
     assert.equal(ui.value,durable?"Sürüm "+generation+" · Ayrıntı "+detail:"Kullanılamıyor",label+" web/local snapshot");
     assert(ui.state.includes("Kabul "+Number(accepted)+" / Kalıcı "+Number(durable)+" / Bildirim "+Number(notified)),label+" separate outcomes");
     assert(ui.width<=ui.viewport,label+" mobile overflow");
-    console.log("THERMION_BROWSER_PREFERENCE_CASE "+label+" PASS");
+    if(trace)console.log("THERMION_BROWSER_PREFERENCE_CASE "+label+" PASS");
   }
   const load='document.getElementById("pread").click()';
   const save=n=>`document.getElementById("pdetail").value=${n};document.getElementById("psave").click()`;
@@ -675,13 +682,56 @@ try {
   console.log("THERMION_BROWSER_PREFERENCE_CASE invalid_wire PASS");
   prefFault="wrong_domain";await turn("foreign_domain",load,"unavailable",false,false,false,null,null,true);
   await turn("domain_recovery",load,"loaded",false,true,true,5,1,false);
+  // S15: owner-confirmed snapshot before each one-shot contradictory response.
+  // Only recovery GETs reach the actual SDK owner; rejected saves cannot
+  // mutate its store. Retain the 20 baseline and five compatibility outcomes.
+  const truthStart=prefOutcomes.length,truthOutcomes=[];
+  const wireBody=(state,accepted,generation,detail)=>({schema:1,scope:"sdk_nvs_fixture",state,accepted,durable:true,notified:true,generation,detail});
+  const truthCases=[
+    ["get_claims_commit",load,"read",wireBody("committed",true,6,2)],
+    ["commit_wrong_generation",save(2),"save 5 2",wireBody("committed",true,7,2)],
+    ["commit_wrong_detail",save(2)+';document.getElementById("pdetail").value=3',"save 5 2",wireBody("committed",true,6,3)],
+    ["save_claims_load",save(2),"save 5 2",wireBody("loaded",false,5,1)],
+    ["unchanged_wrong_request",save(2),"save 5 2",wireBody("unchanged",true,5,2)],
+    ["not_committed_wrong_snapshot",save(2),"save 5 2",wireBody("not_committed",true,5,2)]
+  ];
+  const keyboardRead=async()=>{
+    await evaluate('window.preferenceKeys=[]; const b=document.getElementById("pread");document.getElementById("refresh").focus();b.addEventListener("click",e=>preferenceKeys.push(e.isTrusted),{once:true});true');
+    await call("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9},session);
+    await call("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9},session);
+    assert(await evaluate('document.activeElement.id==="pread"&&getComputedStyle(document.activeElement).outlineStyle!=="none"'));
+    await call("Input.dispatchKeyEvent",{type:"keyDown",...space,text:" ",unmodifiedText:" "},session);
+    await call("Input.dispatchKeyEvent",{type:"keyUp",...space},session);
+    assert.deepEqual(await evaluate('window.preferenceKeys'),[true],"trusted preference keyboard read");
+  };
+  for(const [label,operation,command,body] of truthCases){
+    const before=prefOutcomes.length;
+    assert.equal((await pref()).value,"Sürüm 5 · Ayrıntı 1");
+    prefWire={command,body};
+    await evaluate(operation);
+    await until(async()=>{const v=await pref();return v.state==="Yanıt geçersiz; okuyun"&&v.disabled?v:null;},label+" refusal");
+    const refused=await pref();
+    assert.equal(refused.value,"Kullanılamıyor");assert(refused.width<=refused.viewport);
+    assert(await evaluate('document.getElementById("pstate").getAttribute("role")==="status"&&!document.getElementById("pread").disabled'));
+    assert.equal(prefWire,null);assert.equal(prefOutcomes.length,before);assert.deepEqual(fixtureErrors,[]);
+    await turn(label+"_recovery",label==="get_claims_commit"?keyboardRead:load,"loaded",false,true,true,5,1,false,false);
+    assert.equal(prefOutcomes.length,before+1);
+    truthOutcomes.push({case:label,command,wire:body,refused:true,save_disabled:true,owner_write:false,recovery:prefOutcomes.at(-1),trusted_keyboard_recovery:label==="get_claims_commit"});
+    console.log("THERMION_BROWSER_STATE_TRUTH_CASE "+label+" PASS");
+  }
+  const truthEnd=prefOutcomes.length;
+  assert.equal(truthOutcomes.length,6);assert.equal(truthEnd-truthStart,6);
+  console.log("THERMION_BROWSER_STATE_TRUTH 6/6 PASS");
+  console.log("THERMION_PRODUCT_UI_STATE_TRUTH_EVIDENCE "+JSON.stringify({scope:"SDK_LINUX_BROWSER_FIXTURE_ONLY",cases:6,passed:6,owner_writes:0,keyboard_recovery:true,outcomes:truthOutcomes,actual_device_write:false,operational_control:false}));
+
   prefFault="corrupt_schema";await turn("invalid_persisted_schema",load,"unavailable",false,false,false,null,null,true);
   await turn("no_automatic_repair",load,"unavailable",false,false,false,null,null,true);
-  const baselinePreferenceOutcomes=prefOutcomes.slice();
+  const baselinePreferenceOutcomes=prefOutcomes.filter((_,i)=>i<truthStart||i>=truthEnd);
+  const compatibilityStart=prefOutcomes.length;
   for(const invalidRecord of ["short_record","long_record","foreign_magic","zero_generation","disabled_detail"]){
     prefFault=invalidRecord;await turn("compatibility_"+invalidRecord,load,"unavailable",false,false,false,null,null,true);
   }
-  const compatibilityOutcomes=prefOutcomes.slice(baselinePreferenceOutcomes.length);
+  const compatibilityOutcomes=prefOutcomes.slice(compatibilityStart);
   assert.equal(compatibilityOutcomes.length,5);
   await stopPrefs();prefEnabled=false;
   console.log("THERMION_BROWSER_PREFERENCES_COMPATIBILITY 5/5 PASS");
