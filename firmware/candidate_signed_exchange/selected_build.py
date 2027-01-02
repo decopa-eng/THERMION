@@ -319,13 +319,19 @@ def execute(args, repo):
     # build, with a trusted identity from the qualified first build and
     # only its pinned dependency inputs (not its build or fixture output).
     second_workspace = workspace / "recovery"
-    subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "recover",
+    recovery_run = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "recover",
                     "--expected-source", source, "--expected-sha256", digest,
-                    "--dependency-project", str(cache), "--workspace", str(second_workspace)], check=True)
+                    "--dependency-project", str(cache), "--workspace", str(second_workspace)], check=True, stdout=subprocess.PIPE, text=True)
+    print(recovery_run.stdout, end="", flush=True)
     second = second_workspace / "selected"
     result = compare(first, second, source)
     require(evidence(second_workspace / ARCHIVE) == result["attempts"][0]["outputs"]["zip"],
             "public recovered archive identity differs")
+    from selected_handover import MARKER as HANDOVER_MARKER, NAME as HANDOVER_NAME, audit_rows, qualify
+    recovery = audit_rows(recovery_run.stdout.splitlines(), "THERMION_SELECTED_BUILD_RECOVERY ")
+    handover = qualify(repo, source, first, result, recovery, second_workspace, workspace / HANDOVER_NAME)
+    print(HANDOVER_MARKER + json.dumps(handover, sort_keys=True), flush=True)
+    print("THERMION_SELECTED_HANDOVER_LOCAL_OUTPUTS 10/10 PASS", flush=True)
     baseline = workspace / "metrics-off"
     shutil.copytree(seed,baseline)
     require(stage_cache(cache,baseline / PROJECT)==cache_identity(cache),"metrics comparison cache differs")

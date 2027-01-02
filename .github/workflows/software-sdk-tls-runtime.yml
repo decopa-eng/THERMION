@@ -147,6 +147,8 @@ on:
       # source as changed receipt/package verification.
       - 'firmware/candidate_signed_exchange/selected_receipt.py'
       - 'firmware/candidate_signed_exchange/test_selected_receipt.py'
+      - 'firmware/candidate_signed_exchange/selected_handover.py'
+      - 'firmware/candidate_signed_exchange/test_selected_handover.py'
       - 'firmware/candidate_signed_exchange/test_selected_quarantine_package.py'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp'
@@ -312,6 +314,8 @@ on:
       # source as changed receipt/package verification.
       - 'firmware/candidate_signed_exchange/selected_receipt.py'
       - 'firmware/candidate_signed_exchange/test_selected_receipt.py'
+      - 'firmware/candidate_signed_exchange/selected_handover.py'
+      - 'firmware/candidate_signed_exchange/test_selected_handover.py'
       - 'firmware/candidate_signed_exchange/test_selected_quarantine_package.py'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_status.hpp'
       - 'firmware/software_candidate/components/thm_contracts/include/thm/network_session.hpp'

@@ -179,6 +179,8 @@ jobs:
           echo "THERMION_OFFLINE_RECOVERY_DRIVER 15/15 PASS"
           python3 -B firmware/candidate_signed_exchange/test_selected_metrics_cost.py -v
           python3 -B firmware/candidate_signed_exchange/test_selected_receipt.py -v
+          python3 -B firmware/candidate_signed_exchange/test_selected_handover.py -v
+          echo "THERMION_SELECTED_HANDOVER_TESTS 9/9 PASS"
           python3 -B firmware/candidate_signed_exchange/test_selected_recovery_prerequisites.py -v
           echo "THERMION_OFFLINE_RECOVERY_PREREQUISITES 4/4 PASS" | tee "$RUNNER_TEMP/s17-target.log"
           python3 -B firmware/candidate_signed_exchange/test_selected_safety_trace.py -v

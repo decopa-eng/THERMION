@@ -45,6 +45,8 @@ on:
       - 'spec/ACCEPTANCE-INTAKE-REV737.json'
       - 'tools/check_acceptance_intake.cjs'
       - 'tools/test_acceptance_intake.cjs'
+      - 'spec/review/SOFTWARE-HANDOVER-REV739.json'
+      - 'firmware/candidate_signed_exchange/selected_handover.py'
       - 'tools/test_optimization_intake.cjs'
       - 'tools/check_ram03_samples.cjs'
       - 'tools/test_ram03_samples.cjs'
@@ -104,6 +106,8 @@ on:
       - 'spec/ACCEPTANCE-INTAKE-REV737.json'
       - 'tools/check_acceptance_intake.cjs'
       - 'tools/test_acceptance_intake.cjs'
+      - 'spec/review/SOFTWARE-HANDOVER-REV739.json'
+      - 'firmware/candidate_signed_exchange/selected_handover.py'
       - 'tools/test_optimization_intake.cjs'
       - 'tools/check_ram03_samples.cjs'
       - 'tools/test_ram03_samples.cjs'
@@ -151,6 +155,21 @@ jobs:
         run: |
           node tools/check_acceptance_intake.cjs
           node tools/test_acceptance_intake.cjs
+      - name: Verify frozen S20 handover manifest and receipt (record only)
+        run: |
+          python3 -B - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          state = json.loads(Path("CURRENT-PROJECT.json").read_text())
+          e = state["active_software_first"]["current_execution"].get("product_handover_rev739")
+          manifest = Path("spec/review/SOFTWARE-HANDOVER-REV739.json")
+          if e is not None and e["status"] == "VERIFIED_SCOPED":
+              subprocess.run([sys.executable, "-B", "firmware/candidate_signed_exchange/selected_handover.py",
+                  "--receipt", e["verified_receipt"], "--expected-receipt-sha256", e["receipt_sha256"],
+                  "--manifest", str(manifest)], check=True)
+          elif manifest.exists() or (e is not None and e["status"] != "PENDING_EXACT_CI"):
+              raise ValueError("unexpected S20 handover record")
+          PY
       - name: Test FW-03 offline static artifact semantics (synthetic only)
         run: python3 -B tools/test_fw03_static.py -v
       - name: Test RAM-03 declared sample comparison (synthetic only)
