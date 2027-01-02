@@ -2,6 +2,7 @@
 #include "candidate_application.hpp"
 #include "product_printer_presentation.hpp"
 #include "product_printer_projection_checks.hpp"
+#include "board_sensor_evidence_checks.hpp"
 #include "sdk_network_owner_loop.hpp"
 #include "thm/network_status_owner.hpp"
 #include "platform_clock.hpp"
@@ -238,6 +239,8 @@ void run(Case const& c){
 }
 }
 [[noreturn]] void product_printer_fixture(){
+    unsigned identity_checks=0;board_sensor_checks::run([&](bool ok,char const* reason){check(ok,reason);++identity_checks;});
+    check(identity_checks==33,"board sensor evidence count");std::puts("THERMION_BOARD_SENSOR_EVIDENCE 33/33 PASS");
     unsigned checks=0;printer_projection_checks::run([&](bool ok,char const* reason){check(ok,reason);++checks;});
     check(checks==22,"projection count");std::puts("THERMION_PRODUCT_PRINTER_PROJECTION 22/22 PASS");
     {auto f=std::make_unique<RootFixture>();absent(*f,nullptr,"unselected");}

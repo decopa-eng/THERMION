@@ -183,6 +183,7 @@ def main():
               "late_refused","restarted","invalid_frame"]
     expected=[(None,"unselected")]+[(p,s) for p in ("bambu","klipper","prusa","snapmaker") for s in journeys]
     if (printer.returncode or [(x["provider"],x["state"]) for x in printer_states]!=expected or
+            "THERMION_BOARD_SENSOR_EVIDENCE 33/33 PASS" not in printer.stdout.splitlines() or
             "THERMION_PRODUCT_PRINTER_JOURNEY 57/57 PASS" not in printer.stdout.splitlines()):
         raise RuntimeError("SDK printer advisory journey failed")
     # Real existing bounded MockDiagnostics owner inside isolated SDK Linux;
