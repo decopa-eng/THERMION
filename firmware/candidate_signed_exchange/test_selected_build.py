@@ -1,5 +1,7 @@
 """Host-side failure boundary tests; actual C3 recovery exercised in qualification CI."""
 import hashlib
+import signal
+import sys
 import json
 from pathlib import Path
 import subprocess
@@ -139,6 +141,88 @@ class DriverTests(unittest.TestCase):
         self.assertEqual(out.read_bytes(), raw)
         with self.assertRaises(FileExistsError):
             driver.publish_recovery(selected, out, SOURCE, digest)
+
+    def test_process_interruption_then_fresh_publication(self):
+        # Kill a real child after its temporary write and before link.
+        # The synthetic payload is not an installable firmware image.
+        out = self.root / "interrupted.zip"
+        code = """
+import os, signal, sys
+from pathlib import Path
+from unittest.mock import patch
+from selected_quarantine_package import publish_local_archive
+def interrupt(fd):
+    os.kill(os.getpid(), signal.SIGKILL)
+with patch("selected_quarantine_package.os.fsync", side_effect=interrupt):
+    publish_local_archive(Path(sys.argv[1]), b"synthetic incomplete witness")
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", code, str(out)],
+                                cwd=Path(driver.__file__).parent, timeout=10)
+        self.assertEqual(result.returncode, -signal.SIGKILL)
+        self.assertFalse(out.exists())
+        orphan, = self.root.glob(".thermion-evidence-*")
+        self.assertEqual(orphan.stat().st_mode & 0o777, 0o600)
+        before = orphan.read_bytes()
+        self.assertEqual(before, b"synthetic incomplete witness")
+        selected, raw, digest = self.publication_fixture()
+        driver.publish_recovery(selected, out, SOURCE, digest)
+        self.assertEqual(out.read_bytes(), raw)
+        self.assertEqual(orphan.read_bytes(), before)
+        with self.assertRaises(FileExistsError):
+            driver.publish_recovery(selected, out, SOURCE, digest)
+        self.assertEqual(out.read_bytes(), raw)
+        self.assertEqual(list(self.root.glob(".thermion-evidence-*")), [orphan])
+
+    def test_recovery_write_failure_then_retry_preserves_existing(self):
+        selected, raw, digest = self.publication_fixture()
+        out = self.root / "output.zip"
+        with patch("selected_quarantine_package.os.fsync", side_effect=OSError("injected failure")):
+            with self.assertRaises(OSError):
+                driver.publish_recovery(selected, out, SOURCE, digest)
+        self.assertFalse(out.exists())
+        self.assertEqual(list(self.root.glob(".thermion-evidence-*")), [])
+        driver.publish_recovery(selected, out, SOURCE, digest)
+        with self.assertRaises(FileExistsError):
+            driver.publish_recovery(selected, out, SOURCE, digest)
+        self.assertEqual(out.read_bytes(), raw)
+
+    def test_missing_constituent_and_wrong_audit_types(self):
+        selected, _, digest = self.publication_fixture()
+        out = self.root / "output.zip"
+        log = selected / "selected-link.log"
+        original = log.read_text()
+        for bad in (original.replace('"canonical_encoding_verified": true', '"canonical_encoding_verified": 1'),
+                    original.replace('"release_authorized": false', '"release_authorized": 0'),
+                    original.replace('"release_authorized": false', '"release_authorized": true, "release_authorized": false'),
+                    original.replace('"expected_identity_verified": true', '"expected_identity_verified": NaN'),
+                    original + original, ""):
+            with self.subTest(bad=bad):
+                log.write_text(bad)
+                with self.assertRaises(ValueError):
+                    driver.publish_recovery(selected, out, SOURCE, digest)
+                self.assertFalse(out.exists())
+        log.unlink()
+        with self.assertRaises(OSError):
+            driver.publish_recovery(selected, out, SOURCE, digest)
+        log.write_text(original)
+        (selected / driver.PROJECT / "build" / driver.ARCHIVE).unlink()
+        with self.assertRaises(OSError):
+            driver.publish_recovery(selected, out, SOURCE, digest)
+        self.assertFalse(out.exists())
+
+    def test_stale_exact_source_refused_before_workspace_or_build(self):
+        stale = self.source
+        (self.repo / "input/first").write_bytes(b"new committed source")
+        self.git("commit", "-qam", "new source")
+        from argparse import Namespace
+        workspace = self.root / "recovery"
+        args = Namespace(expected_source=stale, mode="recover", workspace=workspace)
+        with patch.object(driver, "new_workspace") as create, patch.object(driver, "single_build") as build:
+            with self.assertRaisesRegex(ValueError, "checkout differs"):
+                driver.execute(args, self.repo)
+            create.assert_not_called()
+            build.assert_not_called()
+        self.assertFalse(workspace.exists())
 
     def test_wrong_anchor_or_mutation_no_publication(self):
         selected, _, digest = self.publication_fixture()

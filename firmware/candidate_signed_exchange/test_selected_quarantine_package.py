@@ -356,6 +356,21 @@ class PackageTests(unittest.TestCase):
         second=build_archive(self.app,self.manifest,self.inventory,other)
         self.assertEqual(first["archive_sha256"],second["archive_sha256"])
 
+    def test_internal_producer_interrupted_write_then_retry(self):
+        other=self.root/"second.zip"
+        first=self.create()
+        with mock.patch("selected_quarantine_package.os.fsync",side_effect=OSError("injected producer interruption")):
+            with self.assertRaises(OSError):
+                build_archive(self.app,self.manifest,self.inventory,other)
+        self.assertFalse(other.exists())
+        self.assertEqual(list(self.root.glob(".thermion-evidence-*")),[])
+        second=build_archive(self.app,self.manifest,self.inventory,other)
+        self.assertEqual(other.stat().st_mode & 0o777,0o644)
+        self.assertEqual(first,second)
+        with self.assertRaises(FileExistsError):
+            build_archive(self.app,self.manifest,self.inventory,other)
+        self.assertEqual(verify_archive(other),first)
+
     def test_no_overwrite(self):
         self.create()
         with self.assertRaises(FileExistsError):self.create()

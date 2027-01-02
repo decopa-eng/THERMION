@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev737 / S18 PF-12 VERIFIED_SCOPED: Four-lane acceptance and optimization intake prepared. PAUSED_BY_OWNER after Rev737; next S19 / proposed Rev738 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
+    "priority": "Rev738 / S19 PF-07 PENDING_EXACT_CI; Interruption-safe offline quarantine recovery and strict integrity audit. Stop after verified Rev738. No physical/product admission.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85340,7 +85340,7 @@
   },
   "active_software_first": {
     "policy": "THM-POL-002",
-    "revision": 737,
+    "revision": 738,
     "closure": "spec/review/SOFTWARE-CLOSURE-REV343.json",
     "closure_commit": "910ecf8aea303395b4ad79baaaaeadebb32b6732",
     "closure_guard": {
@@ -85386,13 +85386,13 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev737 / S18 PF-12 VERIFIED_SCOPED: Four-lane acceptance and optimization intake prepared. PAUSED_BY_OWNER after Rev737; next S19 / proposed Rev738 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
+    "next": "Rev738 / S19 PF-07 PENDING_EXACT_CI; Interruption-safe offline quarantine recovery and strict integrity audit. Stop after verified Rev738. No physical/product admission.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
-      "candidate_revision": 737,
-      "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737.json",
+      "candidate_revision": 738,
+      "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV738.json",
       "latest_verified_revision": 737,
       "latest_verified_commit": "e4ef336d5df2442f550a711f78274ad036f0093c",
       "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737-VERIFIED.json",
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev737 / S18 PF-12 VERIFIED_SCOPED: Four-lane acceptance and optimization intake prepared. PAUSED_BY_OWNER after Rev737; next S19 / proposed Rev738 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
+      "next_executable_action": "Rev738 / S19 PF-07 PENDING_EXACT_CI; Interruption-safe offline quarantine recovery and strict integrity audit. Stop after verified Rev738. No physical/product admission.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5528,
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": "e4ef336d5df2442f550a711f78274ad036f0093c",
-      "candidate_status": "VERIFIED_SCOPED",
+      "candidate_commit": null,
+      "candidate_status": "PENDING_EXACT_CI",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85493,7 +85493,7 @@
         "verified_receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02-VERIFIED.json",
         "verified_commit": "f4750edc9a83204a19f96f8944289aa6198e2588"
       },
-      "candidate_input_commit": "c34e7340d9e6ae2cb5ecbb24b99c3127a5bd72e1",
+      "candidate_input_commit": "0ef802cdf3c754a26a30176053315aa3cd3c1ae9",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
         "revision": 726,
@@ -109431,7 +109431,7 @@
         "next_single_revision": null
       },
       "post_rev724_execution_progress": {
-        "status": "S18_VERIFIED_SCOPED_PAUSED_BY_OWNER",
+        "status": "S19_PENDING_EXACT_CI",
         "plan": "spec/POST-REV724-EXECUTION-PLAN.json",
         "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
         "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17",
@@ -109443,7 +109443,7 @@
           "S05",
           "S24"
         ],
-        "active_step": null,
+        "active_step": "S19",
         "verified_steps": [
           "S06",
           "S07",
@@ -109459,10 +109459,10 @@
           "S17",
           "S18"
         ],
-        "candidate_revision": 737,
-        "next_step": "S19_ON_EXPLICIT_RESUME",
+        "candidate_revision": 738,
+        "next_step": "S19_EXACT_CI",
         "actual_qualified_acceptance": false,
-        "stop_after_revision": 737,
+        "stop_after_revision": 738,
         "verified_revision": 737,
         "verified_receipt": "spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737-VERIFIED.json"
       },
@@ -110470,6 +110470,22 @@
         "count_failed_or_docs_only": false,
         "next_single_revision": null,
         "next_step_on_explicit_resume": "S19 / proposed Rev738"
+      },
+      "product_offline_recovery_rev738": {
+        "status": "PENDING_EXACT_CI",
+        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV738.json",
+        "actual_qualified_admission": false
+      },
+      "owner_resume_rev738": {
+        "status": "AUTHORIZED_EXPLICIT_SINGLE_REVISION",
+        "input_revision": 737,
+        "verification_target": 738,
+        "stop_after_verified": true,
+        "scope": "S19/PF-07",
+        "physical_operation_authorized": false,
+        "completed": [],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": 738
       }
     },
     "historical_integration_through_rev360": {

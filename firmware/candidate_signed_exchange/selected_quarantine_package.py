@@ -546,11 +546,13 @@ def expected_identities(expected_source,expected_sha256,*,required=False):
         raise ValueError("invalid expected identity")
 
 
-def publish_local_archive(output,raw):
+def publish_local_archive(output,raw,*,internal_build=False):
     # No final name exists until the complete verified bytes have been
     # written and fsynced. Hard-link publication is exclusive and atomic on
     # the supported local filesystem; never replace an existing file/link.
     # The caller must control the directory (not a hostile shared directory).
+    # A killed process may leave a private temporary file; never reuse it.
+    # This guarantees process-interruption safety, not power-loss durability.
     with strict_parent(output) as (parent,name):
         temporary=".thermion-evidence-"+secrets.token_hex(16)
         flags=os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
@@ -560,6 +562,11 @@ def publish_local_archive(output,raw):
                 if sink.write(raw)!=len(raw):
                     raise OSError("incomplete archive write")
                 sink.flush()
+                # The selected build runs in the pinned SDK container;
+                # preserve read access for the host comparison driver.
+                # Public assembly/recovery stays private (0600).
+                if internal_build:
+                    os.fchmod(sink.fileno(),0o644)
                 os.fsync(sink.fileno())
             os.link(temporary,name,src_dir_fd=parent,dst_dir_fd=parent,follow_symlinks=False)
         finally:
@@ -571,8 +578,9 @@ def build_archive(app_path, manifest_path, inventory_path, output):
     # the public assembly command below has mandatory trusted identities.
     raw=encoded_inputs(app_path,manifest_path,inventory_path)
     verify_archive_bytes(raw)
-    with Path(output).open("xb") as sink:
-        sink.write(raw)
+    # The internal producer must use the same exclusive publication as
+    # anchored recovery; interrupted writes must never look like evidence.
+    publish_local_archive(output,raw,internal_build=True)
     return verify_archive(output)
 
 

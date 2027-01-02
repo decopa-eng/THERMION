@@ -15,7 +15,7 @@ from selected_reproducibility import EPOCH, IMAGE, SDK, PROJECT, compare, eviden
 from selected_receipt import load_anchor, equal, verify_bound_notices
 from selected_observed_notices import PATH as NOTICE_PATH, MARKER as NOTICE_MARKER, MAX_SIDECAR
 from selected_quarantine_package import (bounded_read, expected_identities, publish_local_archive,
-                                         strict_parent, MAX_APP, MAX_MANIFEST, MAX_INVENTORY, MAX_SBOM, README)
+                                         strict_parent, strict_json, MAX_APP, MAX_MANIFEST, MAX_INVENTORY, MAX_SBOM, README)
 
 # Explicitly the existing CI input closure, never the whole repository.
 STAGE_PATHS = tuple("firmware/" + p for p in (
@@ -240,12 +240,14 @@ def publish_recovery(selected, output, source, digest, receipt_anchor=None):
     # Audit emitted only after full canonical/semantic verification in pinned SDK.
     prefix = "THERMION_SELECTED_QUARANTINE_ANCHORED_VERIFY "
     log = selected / "selected-link.log"
-    rows = [json.loads(line[len(prefix):]) for line in log.read_text().splitlines()
-            if line.startswith(prefix)]
-    require(len(rows) == 1 and rows[0] == {
+    # One bounded, regular-file snapshot for every marker. JSON types and
+    # duplicate keys must be rejected consistently across all audit rows.
+    lines = bounded_read(log, 16 * 1024 * 1024, strict=True).decode("utf-8").splitlines()
+    rows = [strict_json(line[len(prefix):]) for line in lines if line.startswith(prefix)]
+    require(len(rows) == 1 and equal(rows[0], {
         "source_commit": source, "archive_sha256": digest, "canonical_encoding_verified": True,
         "expected_identity_verified": True, "physical_operation_authorized": False,
-        "release_authorized": False}, "archive audit does not match trusted expected identity")
+        "release_authorized": False}), "archive audit does not match trusted expected identity")
     raw = bounded_read(selected / PROJECT / "build" / ARCHIVE,
                        len(README) + MAX_APP + MAX_MANIFEST + MAX_INVENTORY + MAX_SBOM + 16384, strict=True)
     require(hashlib.sha256(raw).hexdigest() == digest, "recovered archive differs from expected digest")
@@ -255,14 +257,13 @@ def publish_recovery(selected, output, source, digest, receipt_anchor=None):
         # pinned SDK, against the same archive digest checked just above.
         # Bind its full observation to the receipt BEFORE publication.
         prefix = "THERMION_SELECTED_QUARANTINE_PACKAGE "
-        from selected_quarantine_package import strict_json
-        rows = [strict_json(line[len(prefix):]) for line in log.read_text().splitlines()
+        rows = [strict_json(line[len(prefix):]) for line in lines
                 if line.startswith(prefix)]
         require(receipt_anchor.source_commit == source and receipt_anchor.archive_sha256 == digest
                 and len(raw) == receipt_anchor.package["archive_bytes"] and len(rows) == 1
                 and equal(rows[0], receipt_anchor.package), "recovered archive observations differ from receipt")
         if receipt_anchor.notices is not None:
-            rows = [strict_json(line[len(NOTICE_MARKER):]) for line in log.read_text().splitlines()
+            rows = [strict_json(line[len(NOTICE_MARKER):]) for line in lines
                     if line.startswith(NOTICE_MARKER)]
             require(len(rows) == 1 and equal(rows[0], receipt_anchor.notices),
                     "recovered notice observations differ from receipt")
