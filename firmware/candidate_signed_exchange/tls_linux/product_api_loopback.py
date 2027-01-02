@@ -18,10 +18,20 @@ import threading
 import time
 
 LIMIT = 192
+DEADLINE_US = 2_000_000
 CAP = b" /api/v1/capabilities HTTP/1.1\r\nHost: thermion.local\r\n\r\n"
 REASONS = {200: "OK", 400: "Bad Request", 403: "Forbidden",
            405: "Method Not Allowed", 412: "Precondition Failed",
            413: "Content Too Large", 503: "Service Unavailable"}
+
+
+def monotonic_us():
+    # Shared Linux CLOCK_MONOTONIC, same epoch and units as the SDK fixture.
+    return time.monotonic_ns() // 1000
+
+
+def remaining_seconds(deadline_us):
+    return max(0, deadline_us - monotonic_us()) / 1_000_000
 
 
 def status_wire(boot, method=b"GET"):
@@ -84,9 +94,14 @@ class Root:
         except OSError as exc:
             raise RuntimeError("private SDK API pipe write failed") from exc
 
-    def request(self, wire, admitted=True):
+    def request(self, wire, admitted=True, deadline_us=None):
         assert len(wire) <= LIMIT + 1
-        self.send((b"R " if admitted else b"U ") + wire.hex().encode())
+        if deadline_us is None:
+            deadline_us = monotonic_us() + DEADLINE_US
+        assert 0 <= deadline_us < (1 << 64)
+        # Forward the original acceptance deadline, not a renewed budget.
+        self.send((b"R " if admitted else b"U ") +
+                  f"{deadline_us:016x} ".encode("ascii") + wire.hex().encode())
         code, size, encoded = self.line("THERMION_PRODUCT_API_REPLY ").split(" ")
         code, size = int(code), int(size)
         body = b"" if encoded == "-" else bytes.fromhex(encoded)
@@ -167,20 +182,42 @@ class Gateway:
         self.pin = hashlib.sha256(ssl.PEM_cert_to_DER_cert(
             (directory/"reader.pem").read_text())).digest()
 
-    def serve(self, listener, state, allocation_failure=False):
+    def serve(self, listener, state, allocation_failure=False, expiry_fault=None):
         try:
             conn, peer = listener.accept()
+            # One absolute deadline from socket acceptance, including TLS,
+            # frame intake, SDK owner handoff and public response. Never
+            # grant a new time budget after a slow handshake or owner turn.
+            deadline = monotonic_us() + DEADLINE_US
             with conn:
                 state["accepted"].set()
                 assert peer[0] == "127.0.0.1"
-                conn.settimeout(2)
+                def set_budget(sock):
+                    remaining = remaining_seconds(deadline)
+                    if remaining <= 0:
+                        return False
+                    sock.settimeout(remaining)
+                    return True
+                def send_within(sock, value):
+                    if not set_budget(sock):
+                        return False
+                    sock.sendall(value)
+                    return True
+                def inject_expiry(stage):
+                    # Test-only scheduled boundary fault; never an SDK
+                    # latency or physical performance measurement.
+                    if expiry_fault == stage:
+                        time.sleep(remaining_seconds(deadline) + 0.005)
+                if not set_budget(conn):
+                    return
                 with self.ctx.wrap_socket(conn, server_side=True) as secured:
                     state["tls"] = True
+                    if not set_budget(secured):
+                        return
                     if not secrets.compare_digest(hashlib.sha256(
                             secured.getpeercert(binary_form=True)).digest(), self.pin):
-                        secured.sendall(http(403))
+                        send_within(secured, http(403))
                         return
-                    deadline = time.monotonic() + 2
                     try:
                         # Test-only fault at the unique bounded intake
                         # allocation boundary, before any SDK handoff.
@@ -188,13 +225,11 @@ class Gateway:
                             raise MemoryError
                         wire = bytearray()
                     except MemoryError:
-                        secured.sendall(http(503))
+                        send_within(secured, http(503))
                         return
                     while len(wire) <= LIMIT:
-                        remaining = deadline-time.monotonic()
-                        if remaining <= 0:
+                        if not set_budget(secured):
                             return
-                        secured.settimeout(remaining)
                         part = secured.recv(LIMIT-len(wire)+1)
                         if not part:
                             return
@@ -203,24 +238,32 @@ class Gateway:
                             break
                         if b"\r\n\r\n" in wire:
                             while secured.pending() and len(wire) <= LIMIT:
+                                if not set_budget(secured):
+                                    return
                                 wire.extend(secured.recv(LIMIT-len(wire)+1))
                             break
                     if len(wire) > LIMIT:
-                        secured.sendall(http(413))
+                        send_within(secured, http(413))
                         return
                     # The parser refuses extra bytes, bodies, version/host
                     # mismatches, and unsupported or stale requests.
+                    inject_expiry("before_handoff")
+                    if not set_budget(secured):
+                        return
                     state["handoff"] += 1
                     try:
-                        response = self.owner.request(bytes(wire))
+                        response = self.owner.request(bytes(wire), deadline_us=deadline)
                     except OSError as exc:
                         raise RuntimeError("private SDK API handoff failed") from exc
-                    secured.settimeout(max(0.001, deadline-time.monotonic()))
-                    secured.sendall(response)
-                    # Complete response exactly once. STOP is never routed.
+                    # Settle the serialized owner's private response, but
+                    # never publish it after the original deadline expired.
+                    inject_expiry("after_owner")
+                    if not send_within(secured, response):
+                        return
                     state["sent"] = True
                     try:
-                        secured.unwrap().close()
+                        if set_budget(secured):
+                            secured.unwrap().close()
                     except (OSError, ssl.SSLError):
                         pass
         except (OSError, ssl.SSLError):
@@ -232,14 +275,14 @@ class Gateway:
 
 
 @contextlib.contextmanager
-def active(gateway, allocation_failure=False):
+def active(gateway, allocation_failure=False, expiry_fault=None):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen(1)
         listener.settimeout(3)
         state = dict(accepted=threading.Event(), tls=False, handoff=0, sent=False)
         thread = threading.Thread(target=gateway.serve,
-                                  args=(listener, state, allocation_failure))
+                                  args=(listener, state, allocation_failure, expiry_fault))
         thread.start()
         try:
             yield listener.getsockname()[1], state
@@ -351,6 +394,26 @@ def verify(binary, directory):
         decoded(owner.request(b"GET"+CAP, admitted=False), 403)
         decoded(owner.request(b"x"*(LIMIT+1)), 413)
         check(owner.dispatches == before, "private_scope_and_bound")
+        # Exact SDK owner admission: invalid, elapsed and overly extended
+        # deadlines cannot post a local read, even via its private pipe.
+        for deadline, label in ((0, "zero_deadline_refused"),
+                                (monotonic_us()-1, "expired_deadline_refused"),
+                                (monotonic_us()+2*DEADLINE_US, "extended_deadline_refused")):
+            before = owner.attempts, owner.dispatches
+            decoded(owner.request(b"GET"+CAP, deadline_us=deadline), 503)
+            check((owner.attempts, owner.dispatches) == (before[0]+1, before[1]), label)
+        # Real mutual TLS and SDK owner, with test-only boundary delay.
+        # Expiry before handoff forbids dispatch; expiry after an actual
+        # completed read discards the response rather than renewing time.
+        for stage, count in (("before_handoff", 0), ("after_owner", 1)):
+            before = owner.attempts, owner.dispatches
+            with active(gateway, expiry_fault=stage) as (port, state):
+                data = client(directory, port, b"GET"+CAP)
+            check(not data and state["tls"] and not state["sent"] and
+                  state["handoff"] == count and
+                  (owner.attempts-before[0], owner.dispatches-before[1]) == (count, count),
+                  "deadline_"+stage)
+
         exchange(b"", 403, "valid_ca_wrong_scope", attempts=0, credential="other-reader")
         exchange(b"GET"+CAP, 0, "no_client_certificate", attempts=0, credential=None)
         exchange(b"GET"+CAP, 0, "foreign_client_ca", attempts=0, credential="foreign-reader")
@@ -396,4 +459,4 @@ def verify(binary, directory):
               "previous_boot_rejected_after_restart")
     print(f"THERMION_PRODUCT_API_LOOPBACK {checks}/{checks} PASS")
     # The fixed total prevents accidentally skipping a named witness.
-    assert checks == 32, checks
+    assert checks == 37, checks

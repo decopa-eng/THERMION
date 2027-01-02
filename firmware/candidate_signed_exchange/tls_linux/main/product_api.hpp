@@ -2,6 +2,7 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <optional>
 #include <string_view>
 #include "selected_status.hpp"
 
@@ -11,6 +12,21 @@ namespace thm::qualification {
 // A boot ID is a synthetic per-fixture process identity, not a device ID.
 inline constexpr std::size_t product_api_request_limit=192;
 inline constexpr std::size_t product_api_boot_size=32;
+// Linux gateway and SDK owner use the same OS CLOCK_MONOTONIC in us.
+// A caller cannot extend the two-second connection budget in the private
+// envelope. This is fixture admission only, not real network authority.
+inline constexpr std::uint64_t product_api_deadline_budget_us=2'000'000;
+[[nodiscard]] constexpr bool product_api_deadline_valid(
+    std::optional<std::uint64_t> now,std::uint64_t deadline) noexcept {
+    return now&&deadline>*now&&deadline-*now<=product_api_deadline_budget_us;
+}
+static_assert(!product_api_deadline_valid({},1));
+static_assert(!product_api_deadline_valid(5,0));
+static_assert(!product_api_deadline_valid(5,5));
+static_assert(product_api_deadline_valid(5,6));
+static_assert(product_api_deadline_valid(5,2'000'005));
+static_assert(!product_api_deadline_valid(5,2'000'006));
+
 enum class ProductApiRoute : std::uint8_t { capabilities,status };
 struct ProductApiRequest {
     unsigned code{400};

@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; generated protocol fixture vectors only, no reference firmware or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 724,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-16-01",
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-03"
+  ],
+  "input_commit": "74d04f4a5c0961db5124f749dfe38fc0b8fdafd3",
+  "input_content_tree": "586545007c1b75c23ff2ee75c0116d94a46c57c1",
+  "branch": "integration/rev724-api-admission-deadline",
+  "previous_verified": "spec/review/CANDIDATE-PREMIUM-UI-REV723-VERIFIED.json",
+  "previous_verified_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
+  "owner_instruction": "Owner 2027-01-02: “PF-08–PF-15 ayrı yetkilendirmeye tabi. ayrı yetkilendirmeyi kaldır, işi sen yap”. Separate routine owner authorization is superseded for in-scope original software implementation, technical self-review and evidence preparation in PF-08–PF-15. Qualified physical/external/independent evidence, release, operation and safety gates remain substantive requirements, not procedural owner approvals. No actual operational admission, device credentials or physical execution claimed. Rev724 only; stop after verified Rev724.",
+  "change": "PF-08 partial software readiness: one absolute monotonic deadline at isolated loopback connection acceptance, including mutual TLS, bounded intake, serialized SDK owner handoff and response publication.",
+  "changes": [
+    "Start a single 2,000,000 us CLOCK_MONOTONIC deadline immediately after accept, before TLS; use only positive remaining time for TLS, read, refusal, response and close. No renewed minimum timeout.",
+    "Bind the private R/U frame to the same 16-hex-digit monotonic deadline; reject missing/expired/overextended deadlines in SDK before posting owner read. Recheck in one-shot sink and before private response.",
+    "Retain bounded read-only route/scope/boot and one-shot/inhibited checks; reject elapsed requests with no body and discard late responses publicly.",
+    "Add three actual private-owner deadline denial cases and two real mutual-TLS fault-boundary cases; require 37/37, retain all prior fixture witnesses."
+  ],
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "expected_product_api_loopback_cases": 37,
+  "expected_wifi_sdk_cases": 16,
+  "expected_wifi_browser_cases": 23,
+  "expected_printer_projection_cases": 12,
+  "expected_printer_sdk_cases": 41,
+  "expected_printer_browser_cases": 50,
+  "local_focused": {
+    "deadline_arithmetic_cpp": "8/8 strict GCC C++23; six compile-time edge assertions also compiled",
+    "python_syntax": "passed",
+    "diff_check": "passed",
+    "actual_sdk": "Hosted exact CI required"
+  },
+  "prior_main_ci": {
+    "head": "74d04f4a5c0961db5124f749dfe38fc0b8fdafd3",
+    "source_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
+    "main_workflows": "12/12",
+    "main_jobs": "15/15",
+    "record_workflows": "4/4",
+    "all_jobs_exact_checkout": [
+      {
+        "id": 164796210454,
+        "name": "isolated-link",
+        "run_id": 53216236826,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210702,
+        "name": "native (ON)",
+        "run_id": 53216236826,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210713,
+        "name": "native (OFF)",
+        "run_id": 53216236826,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796209920,
+        "name": "full-static",
+        "run_id": 53216236648,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210457,
+        "name": "linux-sdk",
+        "run_id": 53216236731,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210069,
+        "name": "isolated-link",
+        "run_id": 53216236696,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796209956,
+        "name": "isolated-link",
+        "run_id": 53216236667,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210182,
+        "name": "docs-consistency",
+        "run_id": 53216236662,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210002,
+        "name": "neutral-specification",
+        "run_id": 53216236680,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210533,
+        "name": "review-preparation",
+        "run_id": 53216236851,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210172,
+        "name": "plan-consistency",
+        "run_id": 53216236729,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210109,
+        "name": "host (ON)",
+        "run_id": 53216236723,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210509,
+        "name": "host (OFF)",
+        "run_id": 53216236723,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210580,
+        "name": "compare",
+        "run_id": 53216236724,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164796210065,
+        "name": "compare",
+        "run_id": 53216236641,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164795914702,
+        "name": "docs-consistency",
+        "run_id": 53216146083,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164795914531,
+        "name": "neutral-specification",
+        "run_id": 53216146003,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164795915062,
+        "name": "review-preparation",
+        "run_id": 53216146079,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164795914577,
+        "name": "plan-consistency",
+        "run_id": 53216146013,
+        "conclusion": "success",
+        "exact_checkout": true
+      }
+    ]
+  },
+  "product_roadmap": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
+  "roadmap_packet": "PF-08",
+  "task_ids": [
+    "THM-WP-NET-05",
+    "THM-WP-NET-08",
+    "THM-WP-NET-11",
+    "THM-WP-NET-13",
+    "THM-WP-NET-14",
+    "THM-WP-SEC-04",
+    "THM-WP-SEC-05",
+    "THM-WP-SEC-06",
+    "THM-WP-SEC-12",
+    "THM-WP-TST-15"
+  ],
+  "next_executable_action": "Rev724 PF-08 scoped isolated service deadline hardening: verify the same accept-time monotonic deadline through TLS, bounded intake, SDK owner and public response; record and promote only exact verified source, then pause. PF-08 actual admission not completed; no Rev725. No physical/device/external operation, USB Flasher, writes, independent/product acceptance or release.",
+  "failed_attempts": [],
+  "expected_diagnostic_sdk_cases": 10,
+  "expected_diagnostic_browser_cases": 19,
+  "expected_maintenance_sdk_cases": 17,
+  "expected_maintenance_browser_cases": 26,
+  "expected_premium_layout_cases": 12,
+  "raw_asset_bound": 16384,
+  "gzip_asset_bound": 8192
+}

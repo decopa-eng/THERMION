@@ -1061,7 +1061,7 @@ template<std::uint32_t Priority>
         fail("product API ready");
     // Fixed-size envelope + one overflow probe; a malformed private frame
     // retires the owner rather than reading unbounded input or resyncing.
-    std::array<char,product_api_request_limit*2+6> line{};
+    std::array<char,product_api_request_limit*2+23> line{};
     std::array<char,product_api_request_limit+1> request{};
     std::array<char,896> body{};
     std::uint64_t turn=100;
@@ -1122,10 +1122,17 @@ template<std::uint32_t Priority>
             continue;
         }
         if((!frame.starts_with("R ")&&!frame.starts_with("U "))||
-           (frame.size()-2)%2||frame.size()/2-1>request.size())
+           frame.size()<19||frame[18]!=' '||(frame.size()-19)%2||
+           (frame.size()-19)/2>request.size())
             fail("product API private framing");
         const bool admitted=frame.starts_with("R ");
-        frame.remove_prefix(2);
+        std::uint64_t deadline=0;
+        for(char c:frame.substr(2,16)){
+            const int digit=nibble(c);
+            if(digit<0)fail("product API private deadline");
+            deadline=(deadline<<4)|static_cast<unsigned>(digit);
+        }
+        frame.remove_prefix(19);
         const auto length=frame.size()/2;
         for(std::size_t j=0;j<length;++j){
             const int high=nibble(frame[j*2]),low=nibble(frame[j*2+1]);
@@ -1134,8 +1141,10 @@ template<std::uint32_t Priority>
         }
         ++attempts;
         const auto parsed=product_api_request({request.data(),length},id,admitted);
-        unsigned code=parsed.code;
+        unsigned code=product_api_deadline_valid(platform_monotonic_tick(),deadline)?parsed.code:503;
         std::size_t size=0;
+        // Re-check before posting an owner turn; do not renew the deadline.
+        if(code==200&&!product_api_deadline_valid(platform_monotonic_tick(),deadline))code=503;
         if(code==200){
             ++turn;
             if(!owner.request_local_read(root,turn)||
@@ -1145,12 +1154,17 @@ template<std::uint32_t Priority>
                 char const* boot;
                 ProductApiRoute route;
                 std::array<char,896>& body;
+                std::uint64_t deadline;
                 std::size_t size{};
                 unsigned calls{};
-            } context{id,parsed.route,body};
+                bool expired{};
+            } context{id,parsed.route,body,deadline};
             const SelectedStatusSink sink{&context,[](void* ptr,SelectedStatusResponse const& r) noexcept {
                 auto& c=*static_cast<Context*>(ptr);
                 ++c.calls;
+                if(!product_api_deadline_valid(platform_monotonic_tick(),c.deadline)){
+                    c.expired=true;return false;
+                }
                 if(r.status()!=200||r.content_type()!="application/json"||
                    r.cache_control()!="no-store"||r.body().empty()||
                    r.body().size()>512||r.content_length()!=r.body().size())return false;
@@ -1165,15 +1179,23 @@ template<std::uint32_t Priority>
                         static_cast<int>(r.body().size()),r.body().data()):
                     std::snprintf(c.body.data(),c.body.size(),format,c.boot);
                 if(count<=0||static_cast<std::size_t>(count)>=c.body.size())return false;
+                if(!product_api_deadline_valid(platform_monotonic_tick(),c.deadline)){
+                    c.expired=true;return false;
+                }
                 c.size=static_cast<std::size_t>(count);
                 return true;
             }};
             constexpr std::string_view actual="GET /status HTTP/1.1\r\nHost: thermion.local\r\n\r\n";
-            if(thm_selected_status_request_probe(root,owner,true,actual,turn,sink)!=SelectedStatusDelivery::delivered||
-               context.calls!=1||
+            const auto delivery=thm_selected_status_request_probe(root,owner,true,actual,turn,sink);
+            if(context.calls!=1||
                thm_selected_status_request_probe(root,owner,true,actual,turn,sink)!=SelectedStatusDelivery::refused||
                context.calls!=1||!root.inhibited())fail("product API one-shot delivery");
-            ++dispatches;size=context.size;
+            if(context.expired){
+                if(delivery!=SelectedStatusDelivery::sink_failed)fail("product API expired sink");
+                code=503;
+            }else if(delivery!=SelectedStatusDelivery::delivered)fail("product API owner delivery");
+            else if(!product_api_deadline_valid(platform_monotonic_tick(),deadline))code=503;
+            else {++dispatches;size=context.size;}
         }
         if(std::printf("THERMION_PRODUCT_API_REPLY %u %zu ",code,size)<0)
             fail("product API reply header");
