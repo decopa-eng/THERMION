@@ -17,6 +17,7 @@ struct Fixture {
     bool allow_start{true},allow_commit{true},stage_ok{true},abort_ok{true},commit_ok{true},apply_commit{true};
     unsigned stages{},commits{},aborts{},commit_checks{};
     bool deny_final{},change_on_final{},lose_trial_on_final{},change_on_commit{};
+    bool retired{},retire_on_final{};
     WifiSetupBackend backend(){return {this,
         [](void* p) noexcept{return static_cast<Fixture*>(p)->record;},
         [](void* p,WifiSetupRequest const& r) noexcept{auto& f=*static_cast<Fixture*>(p);++f.stages;f.staged=r;return f.stage_ok;},
@@ -33,10 +34,15 @@ struct Fixture {
         ++f.commit_checks;
         if(f.commit_checks==2&&f.change_on_final)(void)f.wifi.submit({{3,1},1,1,LinkPhase::addressed},1);
         if(f.commit_checks==2&&f.lose_trial_on_final)f.evidence.reset();
+        if(f.commit_checks==2&&f.retire_on_final)f.retired=true;
         return f.allow_commit&&!(f.commit_checks==2&&f.deny_final);}};}
     WifiSetupOwner owner;
     WifiSetupClient client;
-    explicit Fixture(NetworkTick age=0):owner(backend(),approval(),wifi.port(),10,age),client(owner.port()){};
+    WifiSetupLossWitness loss(bool report_loss){
+        if(!report_loss)return {};
+        return {this,[](void* p) noexcept {return static_cast<Fixture*>(p)->retired;}};
+    }
+    explicit Fixture(NetworkTick age=0,bool report_loss=false):owner(backend(),approval(),wifi.port(),10,age,loss(report_loss)),client(owner.port()){};
     WifiSetupRequest request{1,1,20,10};
     void begin(){check(wifi.submit({{1,1},1,0,LinkPhase::addressed},0),"old link");check(client.start(request,0)==R::testing,"stage");}
     void trial(NetworkTick tick=1){check(wifi.submit({{2,1},1,tick,LinkPhase::addressed},tick),"new link");evidence=WifiTrialEvidence{request,{2,1},tick};}
@@ -99,6 +105,23 @@ void asynchronous_trial(){
     {Fixture f(11);check(f.client.start(f.request,0)==R::refused&&f.stages==0,
            "trial freshness policy cannot exceed transaction lifetime");}
 }
+void explicit_loss(){
+    {Fixture f(0,true);f.retired=true;
+     check(f.client.start(f.request,0)==R::refused&&!f.stages,"retired producer never stages");}
+    {Fixture f(0,true);check(f.client.start(f.request,0)==R::testing&&f.client.poll(0)==R::testing&&!f.aborts,
+          "missing observation is still pending, not terminal");
+     f.retired=true;
+     check(f.client.poll(1)==R::canceled&&f.aborts==1&&!f.commits&&f.record==WifiProfileRecord{1,10},
+          "sticky loss cancels pending attempt without waiting for expiry");
+     check(f.client.confirm(1,1)==R::refused&&f.client.start({2,1,20,10},1)==R::refused&&f.aborts==1,
+          "late request and retry cannot revive retired producer");}
+    {Fixture f(0,true);f.begin();f.trial();f.retire_on_final=true;
+     check(f.client.confirm(1,1)==R::canceled&&f.aborts==1&&!f.commits,
+          "loss at final approval prevents persistence even with otherwise matching status");}
+    {Fixture f(0,true);f.begin();f.retired=true;f.abort_ok=false;
+     check(f.client.poll(1)==R::unknown&&f.client.poll(1)==R::unknown&&f.aborts==1,
+          "lost producer with uncertain cleanup locks owner");}
+}
 static_assert(!std::is_copy_constructible_v<WifiSetupOwner>);
 }
-int main(){normal();failures();asynchronous_trial();std::printf("THERMION_SOFTWARE_WIFI_SETUP %u/%u\n",n-failed,n);return failed?1:0;}
+int main(){normal();failures();asynchronous_trial();explicit_loss();std::printf("THERMION_SOFTWARE_WIFI_SETUP %u/%u\n",n-failed,n);return failed?1:0;}

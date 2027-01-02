@@ -26,7 +26,7 @@ bool SdkStationApplication::bind_existing(SdkStationApplicationConfig const& con
     app_.emplace(config.safety,config.numeric,config.status_age,config.diagnostic_session,
         config.storage,config.image_policy,CandidateWifiSetup{profile_->backend(),config.approval,
             events->port(),config.maximum_setup_duration,config.maximum_trial_age,&credentials_,config.stored_credentials,
-            config.printer_tls_trust},config.ota_target);
+            config.printer_tls_trust,{events,[](void* p) noexcept {return static_cast<StationEventQueue*>(p)->retired();}}},config.ota_target);
     return true;
 }
 CandidateApplication* SdkStationApplication::application() noexcept {
