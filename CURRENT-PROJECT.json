@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev724 PF-08 scoped isolated service deadline hardening: verify the same accept-time monotonic deadline through TLS, bounded intake, SDK owner and public response; record and promote only exact verified source, then pause. PF-08 actual admission not completed; no Rev725. No physical/device/external operation, USB Flasher, writes, independent/product acceptance or release.",
+    "priority": "PAUSED_BY_OWNER after verified Rev724 PF-08 isolated service admission deadline hardening. Owner removed separate routine approval for PF-08–PF-15 in-scope original software and evidence preparation; actual qualified evidence and substantive gates remain open. No Rev725 begun. Prior scoped PF-01–07 retained; PF-08 partial software readiness only. No physical/device/external operation, writes, USB Flasher, independent/product acceptance or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev724 PF-08 scoped isolated service deadline hardening: verify the same accept-time monotonic deadline through TLS, bounded intake, SDK owner and public response; record and promote only exact verified source, then pause. PF-08 actual admission not completed; no Rev725. No physical/device/external operation, USB Flasher, writes, independent/product acceptance or release.",
+    "next": "PAUSED_BY_OWNER after verified Rev724 PF-08 isolated service admission deadline hardening. Owner removed separate routine approval for PF-08–PF-15 in-scope original software and evidence preparation; actual qualified evidence and substantive gates remain open. No Rev725 begun. Prior scoped PF-01–07 retained; PF-08 partial software readiness only. No physical/device/external operation, writes, USB Flasher, independent/product acceptance or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
       "candidate_revision": 724,
       "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724.json",
-      "latest_verified_revision": 723,
-      "latest_verified_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PREMIUM-UI-REV723-VERIFIED.json",
+      "latest_verified_revision": 724,
+      "latest_verified_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev724 PF-08 scoped isolated service deadline hardening: verify the same accept-time monotonic deadline through TLS, bounded intake, SDK owner and public response; record and promote only exact verified source, then pause. PF-08 actual admission not completed; no Rev725. No physical/device/external operation, USB Flasher, writes, independent/product acceptance or release.",
+      "next_executable_action": "PAUSED_BY_OWNER after verified Rev724 PF-08 isolated service admission deadline hardening. Owner removed separate routine approval for PF-08–PF-15 in-scope original software and evidence preparation; actual qualified evidence and substantive gates remain open. No Rev725 begun. Prior scoped PF-01–07 retained; PF-08 partial software readiness only. No physical/device/external operation, writes, USB Flasher, independent/product acceptance or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 723,
-        "sdk_linux_evidence_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
+        "sdk_linux_evidence_revision": 724,
+        "sdk_linux_evidence_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PREMIUM-UI-REV723-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -85496,14 +85496,14 @@
       "candidate_input_commit": "74d04f4a5c0961db5124f749dfe38fc0b8fdafd3",
       "selected_runtime": {
         "status": "VERIFIED_SCOPED",
-        "revision": 723,
-        "receipt": "spec/review/CANDIDATE-PREMIUM-UI-REV723-VERIFIED.json",
+        "revision": 724,
+        "receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json",
         "profile": "THERMION_SELECTED_RUNTIME=ON",
         "scope": "Non-actuating, unconfigured, no external producers; separate application image; not a product release.",
         "latest_verified": {
-          "revision": 723,
-          "commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
-          "receipt": "spec/review/CANDIDATE-PREMIUM-UI-REV723-VERIFIED.json",
+          "revision": 724,
+          "commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+          "receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json",
           "scope": "SELECTED_NON_ACTUATING_RUNTIME_LINK_AND_IMAGE_ONLY",
           "first_party_units": 93,
           "image_bytes": 695120,
@@ -85582,7 +85582,7 @@
           "quarantine_manifest": {
             "bytes": 226704,
             "path": "selected-quarantine-manifest.json",
-            "sha256": "98746008b577160fcc0f050080bdb25e3a00af4bea0ccd8e832d24c7cfc99d07"
+            "sha256": "1d0ba62fbff923c6a3003df5b0d4af77ebfe25a7933d083022451d86b300c9df"
           },
           "image_identity": {
             "app_segment_layout": {
@@ -86268,7 +86268,7 @@
             "app_virtual_segment_layout_recomputed": true,
             "archive_bytes": 4042114,
             "archive_created": true,
-            "archive_sha256": "3d9700723279f5008a7cfff47602183c2757759304fe1a1f0dd775ed4ca13d1a",
+            "archive_sha256": "b185f4724ab8c25ed4db21b266490167f7fbb37d665c21a9ea4e05059d31b586",
             "artifact_uploaded": false,
             "build_manifest_inventory_binding_checked": true,
             "device_compatibility_verified": false,
@@ -86279,32 +86279,32 @@
             "linker_gap_disposition_recomputed": true,
             "member_sha256": {
               "README.txt": "f0b3612f03d8f1e53ceb400670c7e3f799c12f74eb063e4162c97af0a2ad3da8",
-              "SHA256SUMS": "4672ab6de05b7a8817dd242aae32464698447e62e6fe0cdaea850f9f40e4aec8",
+              "SHA256SUMS": "ca42cdb298f61892d1d18036cfb3650babad1c8f66111217fdf81044865eb795",
               "selected-app.bin": "c71186a29d7d922b2b27dd3560a01231068182c1c59d0081cec714e09a1cd9b6",
-              "selected-build-inputs.spdx.json": "33537cff32d4b5657de9836291ed6c26786bbf315a231592bab1a6b42630505a",
-              "selected-dependency-inventory.json": "560961802760773fbf8660cfcf305f43816291d797f80858dbd974adace437a4",
-              "selected-quarantine-manifest.json": "98746008b577160fcc0f050080bdb25e3a00af4bea0ccd8e832d24c7cfc99d07"
+              "selected-build-inputs.spdx.json": "549308d09919d4160deaa4cd2475dacd468cca1cfc06d813cd10f655f4bf8cac",
+              "selected-dependency-inventory.json": "21b588d673a54e1f082da47c84c61c5e6a7828c319926a5202adab6001b90e75",
+              "selected-quarantine-manifest.json": "1d0ba62fbff923c6a3003df5b0d4af77ebfe25a7933d083022451d86b300c9df"
             },
             "ota_admitted": false,
             "product_acceptance": false,
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "QUARANTINED_LOCAL_APP_EVIDENCE_ARCHIVE_ONLY",
-            "source_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
+            "source_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
             "spdx_export": {
               "app_sha256": "c71186a29d7d922b2b27dd3560a01231068182c1c59d0081cec714e09a1cd9b6",
               "archive_input_count": 75,
               "artifact_uploaded": false,
               "bytes": 1361997,
               "complete_sbom": false,
-              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-1f72d0c743d95bb638e27f61285287b8bf9ed1ae692d581bcf9a1f7a2a632f89",
+              "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-2072c6fdcbf50ddbced9b4f7c301ff9664828ca5073d2465d03583540e260a42",
               "elf_sha256": "9bae80b2fcc0885586fa7c85fc2d85833e26867d9c71ed5d56ea88a106d77918",
               "files_analyzed": false,
-              "inventory_sha256": "560961802760773fbf8660cfcf305f43816291d797f80858dbd974adace437a4",
+              "inventory_sha256": "21b588d673a54e1f082da47c84c61c5e6a7828c319926a5202adab6001b90e75",
               "license_review_complete": false,
               "link_map_sha256": "ed811c059b49a2edf1e7029143c4849e0e2585f5b0dcea9d360298ea6d4d77d4",
               "linked_code_attribution_complete": false,
-              "load_preamble_observations_sha256": "050ac8515a2b1d5388967e4d34757105b38d685388e0d953998d377834abd1fb",
+              "load_preamble_observations_sha256": "aee52210806cfa56a28190c242e8e9db6d24e9dd676f35309005c2555b9c880d",
               "package_count": 537,
               "path": "selected-build-inputs.spdx.json",
               "relationship_count": 998,
@@ -86312,8 +86312,8 @@
               "retained_archive_member_count": 461,
               "retained_direct_object_count": 0,
               "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-              "sha256": "33537cff32d4b5657de9836291ed6c26786bbf315a231592bab1a6b42630505a",
-              "source_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
+              "sha256": "549308d09919d4160deaa4cd2475dacd468cca1cfc06d813cd10f655f4bf8cac",
+              "source_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
               "source_license_observation_count": 408,
               "spdx_version": "SPDX-2.3",
               "unresolved_archive_retention_count": 25,
@@ -86457,7 +86457,7 @@
                 ".flash.text": 497492,
                 ".iram0.text": 35362
               },
-              "source_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e"
+              "source_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94"
             },
             "enabled": {
               "app": {
@@ -86612,7 +86612,7 @@
                 ".flash.text": 498432,
                 ".iram0.text": 35362
               },
-              "source_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e"
+              "source_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94"
             },
             "enabled_minus_disabled_app_bytes": 944,
             "enabled_minus_disabled_section_bytes": {
@@ -86627,65 +86627,65 @@
             "release_authorized": false,
             "runtime_executed": false,
             "scope": "MATCHED_SELECTED_C3_BOOT_METRICS_STATIC_COST_ONLY",
-            "source_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e"
+            "source_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94"
           },
           "latest_static_comparison": {
-            "baseline_revision": 722,
-            "baseline_commit": "0ca035074b6d437ce6085fc792e249ed3e8caa89",
+            "baseline_revision": 723,
+            "baseline_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
             "before_image_bytes": 695120,
             "after_image_bytes": 695120,
             "delta_image_bytes": 0,
             "before_remaining_app_bytes": 353456,
             "after_remaining_app_bytes": 353456,
-            "section_delta_bytes": {
-              ".comment": 0,
-              ".debug_abbrev": 0,
-              ".debug_aranges": 0,
-              ".debug_frame": 0,
-              ".debug_info": 150,
-              ".debug_line": 0,
-              ".debug_line_str": 0,
-              ".debug_loc": 0,
-              ".debug_loclists": 0,
-              ".debug_ranges": 0,
-              ".debug_rnglists": 0,
-              ".debug_str": 0,
-              ".dram0.bss": 0,
-              ".dram0.data": 0,
-              ".dram0.dummy": 0,
-              ".dram0.heap_start": 0,
-              ".flash.appdesc": 0,
-              ".flash.init_array": 0,
-              ".flash.rodata": 144,
-              ".flash.tbss": 0,
-              ".flash.tdata": 0,
-              ".flash.text": 0,
-              ".flash_rodata_dummy": 0,
-              ".iram0.bss": 0,
-              ".iram0.data": 0,
-              ".iram0.end": 0,
-              ".iram0.text": 0,
-              ".iram0.text_end": 0,
-              ".noinit": 0,
-              ".noload": 0,
-              ".riscv.attributes": 0,
-              ".rtc.force_fast": 0,
-              ".rtc.force_slow": 0,
-              ".rtc.text": 0,
-              ".rtc_noinit": 0,
-              ".rtc_reserved": 0
-            },
-            "before_asset_raw_bytes": 16353,
+            "before_asset_raw_bytes": 16340,
             "after_asset_raw_bytes": 16340,
-            "before_asset_gzip_bytes": 7481,
+            "raw_delta_bytes": 0,
+            "before_asset_gzip_bytes": 7631,
             "after_asset_gzip_bytes": 7631,
-            "raw_delta_bytes": -13,
-            "gzip_delta_bytes": 150,
+            "gzip_delta_bytes": 0,
             "raw_bound": 16384,
             "gzip_bound": 8192,
             "scope": "EXACT_SELECTED_NON_ACTUATING_STATIC_BUILD_ONLY",
             "runtime_measured": false,
-            "product_acceptance": false
+            "product_acceptance": false,
+            "section_delta_bytes": {
+              ".riscv.attributes": 0,
+              ".flash.rodata": 0,
+              ".noinit": 0,
+              ".debug_abbrev": 0,
+              ".rtc.text": 0,
+              ".flash.tbss": 0,
+              ".comment": 0,
+              ".flash.tdata": 0,
+              ".debug_str": 0,
+              ".flash.init_array": 0,
+              ".rtc.force_fast": 0,
+              ".rtc.force_slow": 0,
+              ".debug_aranges": 0,
+              ".iram0.text": 0,
+              ".rtc_noinit": 0,
+              ".dram0.dummy": 0,
+              ".flash_rodata_dummy": 0,
+              ".debug_frame": 0,
+              ".dram0.bss": 0,
+              ".dram0.data": 0,
+              ".debug_ranges": 0,
+              ".noload": 0,
+              ".dram0.heap_start": 0,
+              ".debug_loclists": 0,
+              ".debug_rnglists": 0,
+              ".rtc_reserved": 0,
+              ".flash.appdesc": 0,
+              ".flash.text": 0,
+              ".debug_loc": 0,
+              ".debug_line": 0,
+              ".iram0.text_end": 0,
+              ".debug_line_str": 0,
+              ".iram0.end": 0,
+              ".debug_info": 0,
+              ".iram0.bss": 0,
+              ".iram0.data": 0
+            }
           },
           "shared_status_projection": {
             "cases": "3/3",
@@ -86730,31 +86730,7 @@
               "THERMION_BROWSER_STATUS_CASE hidden_snapshot_clear expired PASS",
               "THERMION_BROWSER_STATUS_CASE restored_page_refetch stale PASS",
               "THERMION_BROWSER_STATUS_CASE method_boundary readonly PASS"
-            ],
-            "evidence": {
-              "scope": "ACTUAL_CHROMIUM_LOOPBACK_EXACT_SELECTED_ASSET_READ_ONLY",
-              "asset_path": "firmware/web_ui/assets/index.html",
-              "asset_bytes": 16340,
-              "asset_sha256": "7a96b55e70c26480f9afe488775574bbdd3029761dcc77cdd999630cea188c1f",
-              "asset_exact": true,
-              "navigation_cases": 2,
-              "lifecycle_cases": 4,
-              "display_lease_ms": 8000,
-              "browser": "Chrome/158.0.8127.88",
-              "cases": 32,
-              "passed": 32,
-              "sdk_payload_sha256": {
-                "observed": "7bf7877afdd9bd29410fabd1e467430754437b2a8d686695c2cc65541ab67a7c",
-                "unavailable": "0a2da5c2fbc09ead5c3a91fde57340a49be16bf99b9bbb6e5f8201b3ecb51453",
-                "stale": "8efdb88bd9119510d1c166f32113a9296418c4edee26490bfde12a8e455087f2"
-              },
-              "desktop_width": 1280,
-              "mobile_width": 390,
-              "selected_listener_registered": false,
-              "selected_asset_modified": true,
-              "external_transport_admitted": false,
-              "runtime_device_executed": false
-            }
+            ]
           },
           "steady_status": {
             "exact_count": 1,
@@ -86785,14 +86761,14 @@
             "artifact_uploaded": false,
             "bytes": 1361997,
             "complete_sbom": false,
-            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-1f72d0c743d95bb638e27f61285287b8bf9ed1ae692d581bcf9a1f7a2a632f89",
+            "document_namespace": "https://spdx.org/spdxdocs/thermion-selected-2072c6fdcbf50ddbced9b4f7c301ff9664828ca5073d2465d03583540e260a42",
             "elf_sha256": "9bae80b2fcc0885586fa7c85fc2d85833e26867d9c71ed5d56ea88a106d77918",
             "files_analyzed": false,
-            "inventory_sha256": "560961802760773fbf8660cfcf305f43816291d797f80858dbd974adace437a4",
+            "inventory_sha256": "21b588d673a54e1f082da47c84c61c5e6a7828c319926a5202adab6001b90e75",
             "license_review_complete": false,
             "link_map_sha256": "ed811c059b49a2edf1e7029143c4849e0e2585f5b0dcea9d360298ea6d4d77d4",
             "linked_code_attribution_complete": false,
-            "load_preamble_observations_sha256": "050ac8515a2b1d5388967e4d34757105b38d685388e0d953998d377834abd1fb",
+            "load_preamble_observations_sha256": "aee52210806cfa56a28190c242e8e9db6d24e9dd676f35309005c2555b9c880d",
             "package_count": 537,
             "path": "selected-build-inputs.spdx.json",
             "relationship_count": 998,
@@ -86800,8 +86776,8 @@
             "retained_archive_member_count": 461,
             "retained_direct_object_count": 0,
             "scope": "SPDX_2_3_SELECTED_BUILD_INPUT_METADATA_PARTIAL",
-            "sha256": "33537cff32d4b5657de9836291ed6c26786bbf315a231592bab1a6b42630505a",
-            "source_commit": "347d678d267b4e7bf68fbda7ad1018809cf7d29e",
+            "sha256": "549308d09919d4160deaa4cd2475dacd468cca1cfc06d813cd10f655f4bf8cac",
+            "source_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
             "source_license_observation_count": 408,
             "spdx_version": "SPDX-2.3",
             "unresolved_archive_retention_count": 25,
@@ -87680,7 +87656,61 @@
             ],
             "selected_asset_modified": true,
             "device_listener_registered": false
-          }
+          },
+          "product_api": {
+            "cases": "37/37",
+            "scope": "MUTUAL_TLS_ISOLATED_LOOPBACK_AND_ACTUAL_SDK_LINUX_OWNER",
+            "case_markers": [
+              "THERMION_PRODUCT_API_CASE capability_get PASS",
+              "THERMION_PRODUCT_API_CASE capability_schema PASS",
+              "THERMION_PRODUCT_API_CASE capability_head PASS",
+              "THERMION_PRODUCT_API_CASE capability_head_parity PASS",
+              "THERMION_PRODUCT_API_CASE status_get PASS",
+              "THERMION_PRODUCT_API_CASE actual_owner_status_identity PASS",
+              "THERMION_PRODUCT_API_CASE status_head PASS",
+              "THERMION_PRODUCT_API_CASE status_head_parity PASS",
+              "THERMION_PRODUCT_API_CASE stale_boot PASS",
+              "THERMION_PRODUCT_API_CASE unavailable_config_mismatch PASS",
+              "THERMION_PRODUCT_API_CASE unknown_version PASS",
+              "THERMION_PRODUCT_API_CASE invalid_host PASS",
+              "THERMION_PRODUCT_API_CASE mutation_refused PASS",
+              "THERMION_PRODUCT_API_CASE unknown_header PASS",
+              "THERMION_PRODUCT_API_CASE body_refused PASS",
+              "THERMION_PRODUCT_API_CASE buffered_pipeline_refused PASS",
+              "THERMION_PRODUCT_API_CASE query_refused PASS",
+              "THERMION_PRODUCT_API_CASE oversized_intake PASS",
+              "THERMION_PRODUCT_API_CASE private_scope_and_bound PASS",
+              "THERMION_PRODUCT_API_CASE zero_deadline_refused PASS",
+              "THERMION_PRODUCT_API_CASE expired_deadline_refused PASS",
+              "THERMION_PRODUCT_API_CASE extended_deadline_refused PASS",
+              "THERMION_PRODUCT_API_CASE deadline_before_handoff PASS",
+              "THERMION_PRODUCT_API_CASE deadline_after_owner PASS",
+              "THERMION_PRODUCT_API_CASE valid_ca_wrong_scope PASS",
+              "THERMION_PRODUCT_API_CASE no_client_certificate PASS",
+              "THERMION_PRODUCT_API_CASE foreign_client_ca PASS",
+              "THERMION_PRODUCT_API_CASE wrong_server_ca PASS",
+              "THERMION_PRODUCT_API_CASE wrong_server_name PASS",
+              "THERMION_PRODUCT_API_CASE allocation_failure PASS",
+              "THERMION_PRODUCT_API_CASE cancel_and_backlog_no_dispatch PASS",
+              "THERMION_PRODUCT_API_CASE partial_deadline PASS",
+              "THERMION_PRODUCT_API_CASE plaintext_refused PASS",
+              "THERMION_PRODUCT_API_CASE status_after_local_mock_stop PASS",
+              "THERMION_PRODUCT_API_CASE stale_status_truthful PASS",
+              "THERMION_PRODUCT_API_CASE fresh_boot_identity PASS",
+              "THERMION_PRODUCT_API_CASE previous_boot_rejected_after_restart PASS"
+            ],
+            "owner_summaries": [
+              "THERMION_PRODUCT_API_OWNER attempts=20 dispatches=6 retired=1 inhibited=1",
+              "THERMION_PRODUCT_API_OWNER attempts=1 dispatches=0 retired=1 inhibited=1"
+            ],
+            "deadline_us": 2000000,
+            "real_credentials": false,
+            "external_endpoint": false,
+            "selected_listener_registered": false,
+            "actual_device_executed": false,
+            "operational_mutation": false
+          },
+          "historical_fixture_detail_basis": "spec/review/CANDIDATE-PREMIUM-UI-REV723-VERIFIED.json"
         },
         "generated_partition_fit": {
           "app_slot": {
@@ -87933,6 +87963,59 @@
           "status": "VERIFIED_SCOPED",
           "receipt": "spec/review/CANDIDATE-PRODUCT-PREFERENCES-REV717-VERIFIED.json",
           "tested_commit": "f422c046c1dcd7b7b856cef362c1f37e028e4baf"
+        },
+        "product_api": {
+          "cases": "37/37",
+          "scope": "MUTUAL_TLS_ISOLATED_LOOPBACK_AND_ACTUAL_SDK_LINUX_OWNER",
+          "case_markers": [
+            "THERMION_PRODUCT_API_CASE capability_get PASS",
+            "THERMION_PRODUCT_API_CASE capability_schema PASS",
+            "THERMION_PRODUCT_API_CASE capability_head PASS",
+            "THERMION_PRODUCT_API_CASE capability_head_parity PASS",
+            "THERMION_PRODUCT_API_CASE status_get PASS",
+            "THERMION_PRODUCT_API_CASE actual_owner_status_identity PASS",
+            "THERMION_PRODUCT_API_CASE status_head PASS",
+            "THERMION_PRODUCT_API_CASE status_head_parity PASS",
+            "THERMION_PRODUCT_API_CASE stale_boot PASS",
+            "THERMION_PRODUCT_API_CASE unavailable_config_mismatch PASS",
+            "THERMION_PRODUCT_API_CASE unknown_version PASS",
+            "THERMION_PRODUCT_API_CASE invalid_host PASS",
+            "THERMION_PRODUCT_API_CASE mutation_refused PASS",
+            "THERMION_PRODUCT_API_CASE unknown_header PASS",
+            "THERMION_PRODUCT_API_CASE body_refused PASS",
+            "THERMION_PRODUCT_API_CASE buffered_pipeline_refused PASS",
+            "THERMION_PRODUCT_API_CASE query_refused PASS",
+            "THERMION_PRODUCT_API_CASE oversized_intake PASS",
+            "THERMION_PRODUCT_API_CASE private_scope_and_bound PASS",
+            "THERMION_PRODUCT_API_CASE zero_deadline_refused PASS",
+            "THERMION_PRODUCT_API_CASE expired_deadline_refused PASS",
+            "THERMION_PRODUCT_API_CASE extended_deadline_refused PASS",
+            "THERMION_PRODUCT_API_CASE deadline_before_handoff PASS",
+            "THERMION_PRODUCT_API_CASE deadline_after_owner PASS",
+            "THERMION_PRODUCT_API_CASE valid_ca_wrong_scope PASS",
+            "THERMION_PRODUCT_API_CASE no_client_certificate PASS",
+            "THERMION_PRODUCT_API_CASE foreign_client_ca PASS",
+            "THERMION_PRODUCT_API_CASE wrong_server_ca PASS",
+            "THERMION_PRODUCT_API_CASE wrong_server_name PASS",
+            "THERMION_PRODUCT_API_CASE allocation_failure PASS",
+            "THERMION_PRODUCT_API_CASE cancel_and_backlog_no_dispatch PASS",
+            "THERMION_PRODUCT_API_CASE partial_deadline PASS",
+            "THERMION_PRODUCT_API_CASE plaintext_refused PASS",
+            "THERMION_PRODUCT_API_CASE status_after_local_mock_stop PASS",
+            "THERMION_PRODUCT_API_CASE stale_status_truthful PASS",
+            "THERMION_PRODUCT_API_CASE fresh_boot_identity PASS",
+            "THERMION_PRODUCT_API_CASE previous_boot_rejected_after_restart PASS"
+          ],
+          "owner_summaries": [
+            "THERMION_PRODUCT_API_OWNER attempts=20 dispatches=6 retired=1 inhibited=1",
+            "THERMION_PRODUCT_API_OWNER attempts=1 dispatches=0 retired=1 inhibited=1"
+          ],
+          "deadline_us": 2000000,
+          "real_credentials": false,
+          "external_endpoint": false,
+          "selected_listener_registered": false,
+          "actual_device_executed": false,
+          "operational_mutation": false
         }
       },
       "station_event_admission": "REV587_NATIVE_VERIFIED_TARGET_LINK_ONLY",
@@ -107126,7 +107209,7 @@
         "historical_baseline_note": "Rev715 frozen scoped artifact preserved; Rev717 source is newer and not product accepted or released."
       },
       "product_firmware_roadmap": {
-        "status": "PF08_SOFTWARE_ADMISSION_DEADLINE_PENDING_EXACT_CI",
+        "status": "PF08_SOFTWARE_READINESS_PARTIAL_PAUSED_BY_OWNER",
         "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
         "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
         "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
@@ -107154,8 +107237,8 @@
         },
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
-        "first_on_explicit_resume": "PF08_SOFTWARE_READINESS_NO_SEPARATE_ROUTINE_OWNER_APPROVAL",
-        "firmware_revision_started": true,
+        "first_on_explicit_resume": "OWNER_RESUME_REQUIRED_NO_SEPARATE_ROUTINE_SOFTWARE_APPROVAL",
+        "firmware_revision_started": false,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
         "write_authorized": false,
@@ -107166,8 +107249,8 @@
         "current_packet": "PF-08",
         "candidate_revision": 724,
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724.json",
-        "latest_verified_revision": 723,
-        "latest_verified_receipt": "spec/review/CANDIDATE-PREMIUM-UI-REV723-VERIFIED.json",
+        "latest_verified_revision": 724,
+        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json",
         "completed_scoped_packets": [
           "PF-00 proposal",
           "PF-01 fixture UI",
@@ -107177,7 +107260,8 @@
           "PF-05 isolated four provider SDK advisory and Chromium receipt-age fixture",
           "PF-06 isolated bounded diagnostic owner and resource/reset Chromium fixture",
           "PF-07 isolated maintenance lifecycle and exact offline recovery preparation",
-          "PF-01 premium original-brand visual refinement of embedded UI and four isolated host fixtures"
+          "PF-01 premium original-brand visual refinement of embedded UI and four isolated host fixtures",
+          "PF-08 partial isolated service deadline hardening (not actual admission)"
         ],
         "final_product_packets_accepted": []
       },
@@ -107946,13 +108030,17 @@
         "next_single_revision": null
       },
       "owner_resume_rev724": {
-        "status": "EXPLICIT_OWNER_SINGLE_REVISION_IN_PROGRESS",
+        "status": "COMPLETED_EXPLICIT_OWNER_SINGLE_REVISION",
         "input_revision": 723,
         "verification_target": 724,
         "stop_after_verified": true,
         "scope": "PF-08 isolated admission deadline",
         "physical_operation_authorized": false,
-        "completed": []
+        "completed": [
+          724
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null
       },
       "owner_pf08_pf15_software_authority": {
         "status": "ROUTINE_SEPARATE_OWNER_APPROVAL_REMOVED_FOR_IN_SCOPE_SOFTWARE",
@@ -107978,14 +108066,31 @@
         "usb_flasher_in_scope": false
       },
       "product_service_deadline_rev724": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "deadline_us": 2000000,
         "clock": "Linux CLOCK_MONOTONIC shared with SDK",
         "expected_api_cases": 37,
         "owner_turn_refusal_before_deadline": true,
         "actual_qualified_admission": false,
         "source_scope": "isolated read-only SDK and loopback only",
-        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724.json"
+        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724.json",
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json",
+        "source_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+        "api_cases": 37,
+        "owner_summaries": [
+          "THERMION_PRODUCT_API_OWNER attempts=20 dispatches=6 retired=1 inhibited=1",
+          "THERMION_PRODUCT_API_OWNER attempts=1 dispatches=0 retired=1 inhibited=1"
+        ]
+      },
+      "owner_pause_after_rev724": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 723,
+        "verification_target": 724,
+        "completed": [
+          724
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null
       }
     },
     "historical_integration_through_rev360": {

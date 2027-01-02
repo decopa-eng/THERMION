@@ -1,6 +1,6 @@
 # THERMION — Rev724 / PF-08 partial software readiness
 
-Status: **PENDING_EXACT_CI**. Previous Rev723 verified source `347d678d267b4e7bf68fbda7ad1018809cf7d29e`, live input main `74d04f4a5c0961db5124f749dfe38fc0b8fdafd3`.
+Status: **VERIFIED_SCOPED; PAUSED_BY_OWNER**. Previous Rev723 verified source `347d678d267b4e7bf68fbda7ad1018809cf7d29e`, live input main `74d04f4a5c0961db5124f749dfe38fc0b8fdafd3`.
 
 ## Owner authority and limits
 
@@ -18,3 +18,7 @@ Previously the isolated gateway began its two-second request timeout only after 
 - NET-05/08/11/13/14, SEC-04/05/06/12, TST-15: related implementation/verification preparation only.
 - Strict host C++ arithmetic 8/8; Python compile and whitespace checks passed. Hosted exact source must verify 37/37 actual mTLS/private SDK loopback checks (three new private deadline denials, two boundary expiry cases), unchanged SDK 9/9 and prior browser/native/target guards.
 - Exact receipt: `spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724.json`. Stop after verified Rev724; no next revision started.
+
+## Exact verification
+
+**2027-01-02 — Rev724 / PF-08 partial software readiness VERIFIED_SCOPED; PAUSED_BY_OWNER.** Exact source `2ddaf1e47bf49770b60e4da6041013fc611ddf94` / tree `2d7e9e87ead35c69c32c62b9e778374b727d1de9`: 6/6 workflows and 8/8 exact jobs. Actual mutual TLS and SDK read-only owner deadline 37/37 (five new), SDK 9/9, Moonraker 3/3, native 11,030/11,030; Chromium status 32/32, preferences 20/20, Wi-Fi 23/23, printer 50/50, diagnostic 19/19, maintenance 26/26 and premium UI 12/12. Selected non-actuating C3 695120 B (delta 0 B), generated slot remaining 353456 B; 10/10 clean outputs equal and exact offline recovery; asset 16340/7631 B, unchanged. See [exact verified receipt](review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json). Separate routine owner authorization for PF-08–PF-15 original software/evidence preparation removed; actual qualified physical/external/independent evidence, safety and release gates retained. Formal product 0/342, optimization 8/16; actual PF-08 admission not completed. Rev724 only; **no Rev725**.
