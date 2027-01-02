@@ -1,0 +1,3479 @@
+{
+  "schema_version": 1,
+  "revision": 735,
+  "status": "PROPOSED_COMPOSITION_ONLY",
+  "source_inputs": [
+    {
+      "path": "spec/MODULE-GRAPH.json",
+      "sha256": "c99081d363312161166a6b96b80012746d03dcb50773d675f56b1aee08c91aea"
+    },
+    {
+      "path": "spec/MODULE-PORTS.json",
+      "sha256": "bd4e3e02b8259fa9e35d1b46f2a9a9b1657a1ec947fbd60b3ef516dbc6227d42"
+    },
+    {
+      "path": "spec/POST-REV724-EXECUTION-PLAN.json",
+      "sha256": "3790383e2432301efccab76468ab219177f40dccd7cdebc57e7e9ae7f3388a00"
+    },
+    {
+      "path": "PRODUCT-SCOPE-DOSSIER.json",
+      "sha256": "2ef3d192e31d5bb57501f91dfb0cc8ecdd3c445a81d8f72747205ec253bdbd35"
+    }
+  ],
+  "authority": {
+    "product_build": false,
+    "physical_operation": false,
+    "write": false,
+    "external_operation": false,
+    "independent_acceptance": false,
+    "product_acceptance": false,
+    "release": false
+  },
+  "profiles": [
+    {
+      "id": "CORE-FIRST",
+      "status": "PROPOSED_NOT_ADMITTED",
+      "selection": {
+        "status": "DESIGN_ONLY",
+        "deployment_authorized": false,
+        "features": [],
+        "printer_transports": {}
+      },
+      "entry": "thm_app",
+      "modules": [
+        "thm_actuator_hal",
+        "thm_app",
+        "thm_board",
+        "thm_config",
+        "thm_contracts",
+        "thm_diagnostics",
+        "thm_fan",
+        "thm_hal",
+        "thm_heater",
+        "thm_local_ui",
+        "thm_modes",
+        "thm_output_gate",
+        "thm_platform",
+        "thm_regulation",
+        "thm_runtime",
+        "thm_safety",
+        "thm_sensor",
+        "thm_storage",
+        "thm_update"
+      ],
+      "compile_edges": [
+        {
+          "consumer": "thm_platform",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_board",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_board",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_hal",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_hal",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_hal",
+          "provider": "thm_board"
+        },
+        {
+          "consumer": "thm_actuator_hal",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_actuator_hal",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_actuator_hal",
+          "provider": "thm_board"
+        },
+        {
+          "consumer": "thm_sensor",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_safety",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_output_gate",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_output_gate",
+          "provider": "thm_actuator_hal"
+        },
+        {
+          "consumer": "thm_regulation",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_heater",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_fan",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_modes",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_runtime",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_runtime",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_config",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_storage",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_storage",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_local_ui",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_update",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_update",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_diagnostics",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_board"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_config"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_diagnostics"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_fan"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_hal"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_heater"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_local_ui"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_modes"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_output_gate"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_regulation"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_runtime"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_safety"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_sensor"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_storage"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_update"
+        }
+      ],
+      "ports": [
+        {
+          "record": 1,
+          "id": "clock",
+          "provider": "thm_platform",
+          "consumers": [
+            "thm_sensor",
+            "thm_safety",
+            "thm_output_gate",
+            "thm_runtime",
+            "thm_modes",
+            "thm_diagnostics"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 3,
+          "id": "raw_sample",
+          "provider": "thm_hal",
+          "consumers": [
+            "thm_sensor"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 4,
+          "id": "raw_safety_snapshot",
+          "provider": "thm_sensor",
+          "consumers": [
+            "thm_safety"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 5,
+          "id": "control_snapshot",
+          "provider": "thm_sensor",
+          "consumers": [
+            "thm_regulation",
+            "thm_runtime"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 6,
+          "id": "regulation_request",
+          "provider": "thm_regulation",
+          "consumers": [
+            "thm_runtime"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 7,
+          "id": "heater_request",
+          "provider": "thm_heater",
+          "consumers": [
+            "thm_runtime"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 8,
+          "id": "fan_request",
+          "provider": "thm_fan",
+          "consumers": [
+            "thm_runtime"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 9,
+          "id": "command_intent",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 10,
+          "id": "local_stop",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 11,
+          "id": "authority_epoch",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_safety",
+            "thm_output_gate",
+            "thm_runtime"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 12,
+          "id": "permit",
+          "provider": "thm_safety",
+          "consumers": [
+            "thm_output_gate"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 13,
+          "id": "output_request",
+          "provider": "thm_output_gate",
+          "consumers": [
+            "thm_runtime"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 14,
+          "id": "raw_actuator",
+          "provider": "thm_actuator_hal",
+          "consumers": [
+            "thm_output_gate"
+          ],
+          "kind": "private_capability",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 15,
+          "id": "output_status",
+          "provider": "thm_output_gate",
+          "consumers": [
+            "thm_safety",
+            "thm_runtime",
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 16,
+          "id": "validated_config",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_sensor",
+            "thm_safety",
+            "thm_regulation",
+            "thm_heater",
+            "thm_fan",
+            "thm_modes",
+            "thm_runtime"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 18,
+          "id": "config_storage",
+          "provider": "thm_storage",
+          "consumers": [
+            "thm_config"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 19,
+          "id": "health_snapshot",
+          "provider": "thm_diagnostics",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 36,
+          "id": "maintenance_admission",
+          "provider": "thm_safety",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 37,
+          "id": "maintenance_intent",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 38,
+          "id": "flash_operation_lease",
+          "provider": "thm_storage",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 40,
+          "id": "mode_context",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_runtime",
+            "thm_regulation",
+            "thm_heater",
+            "thm_fan"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 41,
+          "id": "policy_sample",
+          "provider": "thm_sensor",
+          "consumers": [
+            "thm_heater",
+            "thm_fan"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 42,
+          "id": "gate_config",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_output_gate"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 44,
+          "id": "qualified_feedback",
+          "provider": "thm_hal",
+          "consumers": [
+            "thm_safety",
+            "thm_output_gate"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 46,
+          "id": "local_input",
+          "provider": "thm_hal",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 48,
+          "id": "local_indicator",
+          "provider": "thm_hal",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 49,
+          "id": "fault_state",
+          "provider": "thm_safety",
+          "consumers": [
+            "thm_config",
+            "thm_modes",
+            "thm_runtime",
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 50,
+          "id": "fault_restore",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_safety"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 51,
+          "id": "fault_reset_request",
+          "provider": "thm_safety",
+          "consumers": [
+            "thm_modes"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 52,
+          "id": "deadline_health",
+          "provider": "thm_platform",
+          "consumers": [
+            "thm_safety"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 53,
+          "id": "runtime_health",
+          "provider": "thm_runtime",
+          "consumers": [
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 54,
+          "id": "sensor_health",
+          "provider": "thm_sensor",
+          "consumers": [
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 55,
+          "id": "mode_status",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 60,
+          "id": "boot_evidence",
+          "provider": "thm_platform",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 61,
+          "id": "maintenance_config",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 62,
+          "id": "maintenance_status",
+          "provider": "thm_update",
+          "consumers": [
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        }
+      ],
+      "stats": {
+        "modules": 19,
+        "compile_edges": 43,
+        "runtime_ports": 36,
+        "acyclic": true
+      },
+      "actual_provider_selection": null,
+      "production_source_units": [],
+      "registered_routes": [],
+      "test_hooks": [],
+      "physical_outputs_authorized": false,
+      "product_build_authorized": false
+    },
+    {
+      "id": "WEB-NEXT",
+      "status": "PROPOSED_NOT_ADMITTED",
+      "selection": {
+        "status": "DESIGN_ONLY",
+        "deployment_authorized": false,
+        "features": [
+          "wifi",
+          "tls",
+          "http",
+          "auth",
+          "api",
+          "web_ui"
+        ],
+        "printer_transports": {}
+      },
+      "entry": "thm_app",
+      "modules": [
+        "thm_actuator_hal",
+        "thm_api",
+        "thm_app",
+        "thm_auth",
+        "thm_board",
+        "thm_config",
+        "thm_contracts",
+        "thm_diagnostics",
+        "thm_fan",
+        "thm_hal",
+        "thm_heater",
+        "thm_http",
+        "thm_local_ui",
+        "thm_modes",
+        "thm_output_gate",
+        "thm_platform",
+        "thm_regulation",
+        "thm_runtime",
+        "thm_safety",
+        "thm_sensor",
+        "thm_storage",
+        "thm_tls",
+        "thm_update",
+        "thm_web_ui",
+        "thm_wifi"
+      ],
+      "compile_edges": [
+        {
+          "consumer": "thm_platform",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_board",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_board",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_hal",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_hal",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_hal",
+          "provider": "thm_board"
+        },
+        {
+          "consumer": "thm_actuator_hal",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_actuator_hal",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_actuator_hal",
+          "provider": "thm_board"
+        },
+        {
+          "consumer": "thm_sensor",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_safety",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_output_gate",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_output_gate",
+          "provider": "thm_actuator_hal"
+        },
+        {
+          "consumer": "thm_regulation",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_heater",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_fan",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_modes",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_runtime",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_runtime",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_config",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_storage",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_storage",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_wifi",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_wifi",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_tls",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_tls",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_http",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_http",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_auth",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_api",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_local_ui",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_web_ui",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_update",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_update",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_diagnostics",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_contracts"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_api"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_auth"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_board"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_config"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_diagnostics"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_fan"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_hal"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_heater"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_http"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_local_ui"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_modes"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_output_gate"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_platform"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_regulation"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_runtime"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_safety"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_sensor"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_storage"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_tls"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_update"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_web_ui"
+        },
+        {
+          "consumer": "thm_app",
+          "provider": "thm_wifi"
+        }
+      ],
+      "ports": [
+        {
+          "record": 1,
+          "id": "clock",
+          "provider": "thm_platform",
+          "consumers": [
+            "thm_sensor",
+            "thm_safety",
+            "thm_output_gate",
+            "thm_runtime",
+            "thm_modes",
+            "thm_diagnostics"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 3,
+          "id": "raw_sample",
+          "provider": "thm_hal",
+          "consumers": [
+            "thm_sensor"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 4,
+          "id": "raw_safety_snapshot",
+          "provider": "thm_sensor",
+          "consumers": [
+            "thm_safety"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 5,
+          "id": "control_snapshot",
+          "provider": "thm_sensor",
+          "consumers": [
+            "thm_regulation",
+            "thm_runtime"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 6,
+          "id": "regulation_request",
+          "provider": "thm_regulation",
+          "consumers": [
+            "thm_runtime"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 7,
+          "id": "heater_request",
+          "provider": "thm_heater",
+          "consumers": [
+            "thm_runtime"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 8,
+          "id": "fan_request",
+          "provider": "thm_fan",
+          "consumers": [
+            "thm_runtime"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 9,
+          "id": "command_intent",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 10,
+          "id": "local_stop",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 11,
+          "id": "authority_epoch",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_safety",
+            "thm_output_gate",
+            "thm_runtime"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 12,
+          "id": "permit",
+          "provider": "thm_safety",
+          "consumers": [
+            "thm_output_gate"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 13,
+          "id": "output_request",
+          "provider": "thm_output_gate",
+          "consumers": [
+            "thm_runtime"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 14,
+          "id": "raw_actuator",
+          "provider": "thm_actuator_hal",
+          "consumers": [
+            "thm_output_gate"
+          ],
+          "kind": "private_capability",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 15,
+          "id": "output_status",
+          "provider": "thm_output_gate",
+          "consumers": [
+            "thm_safety",
+            "thm_runtime",
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 16,
+          "id": "validated_config",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_sensor",
+            "thm_safety",
+            "thm_regulation",
+            "thm_heater",
+            "thm_fan",
+            "thm_modes",
+            "thm_runtime"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 18,
+          "id": "config_storage",
+          "provider": "thm_storage",
+          "consumers": [
+            "thm_config"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 19,
+          "id": "health_snapshot",
+          "provider": "thm_diagnostics",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 20,
+          "id": "network_status",
+          "provider": "thm_wifi",
+          "consumers": [
+            "thm_api",
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 21,
+          "id": "trust_policy",
+          "provider": "thm_tls",
+          "consumers": [
+            "thm_http"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 22,
+          "id": "auth_decision",
+          "provider": "thm_auth",
+          "consumers": [
+            "thm_api"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 23,
+          "id": "remote_intent",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_api"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 24,
+          "id": "application_ingress",
+          "provider": "thm_api",
+          "consumers": [
+            "thm_http",
+            "thm_web_ui"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 25,
+          "id": "api_status",
+          "provider": "thm_diagnostics",
+          "consumers": [
+            "thm_api"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 26,
+          "id": "api_config",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_api"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 28,
+          "id": "credential_store",
+          "provider": "thm_storage",
+          "consumers": [
+            "thm_auth"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 36,
+          "id": "maintenance_admission",
+          "provider": "thm_safety",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 37,
+          "id": "maintenance_intent",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "authority",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 38,
+          "id": "flash_operation_lease",
+          "provider": "thm_storage",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 39,
+          "id": "update_request",
+          "provider": "thm_update",
+          "consumers": [
+            "thm_api"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 40,
+          "id": "mode_context",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_runtime",
+            "thm_regulation",
+            "thm_heater",
+            "thm_fan"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 41,
+          "id": "policy_sample",
+          "provider": "thm_sensor",
+          "consumers": [
+            "thm_heater",
+            "thm_fan"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 42,
+          "id": "gate_config",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_output_gate"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 44,
+          "id": "qualified_feedback",
+          "provider": "thm_hal",
+          "consumers": [
+            "thm_safety",
+            "thm_output_gate"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 46,
+          "id": "local_input",
+          "provider": "thm_hal",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 48,
+          "id": "local_indicator",
+          "provider": "thm_hal",
+          "consumers": [
+            "thm_local_ui"
+          ],
+          "kind": "service",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 49,
+          "id": "fault_state",
+          "provider": "thm_safety",
+          "consumers": [
+            "thm_config",
+            "thm_modes",
+            "thm_runtime",
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 50,
+          "id": "fault_restore",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_safety"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 51,
+          "id": "fault_reset_request",
+          "provider": "thm_safety",
+          "consumers": [
+            "thm_modes"
+          ],
+          "kind": "request",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 52,
+          "id": "deadline_health",
+          "provider": "thm_platform",
+          "consumers": [
+            "thm_safety"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 53,
+          "id": "runtime_health",
+          "provider": "thm_runtime",
+          "consumers": [
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 54,
+          "id": "sensor_health",
+          "provider": "thm_sensor",
+          "consumers": [
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 55,
+          "id": "mode_status",
+          "provider": "thm_modes",
+          "consumers": [
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 56,
+          "id": "link_epoch",
+          "provider": "thm_wifi",
+          "consumers": [
+            "thm_tls",
+            "thm_http"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 57,
+          "id": "http_session",
+          "provider": "thm_http",
+          "consumers": [
+            "thm_api"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 60,
+          "id": "boot_evidence",
+          "provider": "thm_platform",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 61,
+          "id": "maintenance_config",
+          "provider": "thm_config",
+          "consumers": [
+            "thm_update"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        },
+        {
+          "record": 62,
+          "id": "maintenance_status",
+          "provider": "thm_update",
+          "consumers": [
+            "thm_diagnostics"
+          ],
+          "kind": "observation",
+          "actual_provider": null,
+          "state": "UNAVAILABLE_NOT_ADMITTED"
+        }
+      ],
+      "stats": {
+        "modules": 25,
+        "compile_edges": 58,
+        "runtime_ports": 47,
+        "acyclic": true
+      },
+      "actual_provider_selection": null,
+      "production_source_units": [],
+      "registered_routes": [],
+      "test_hooks": [],
+      "physical_outputs_authorized": false,
+      "product_build_authorized": false
+    }
+  ],
+  "module_rows": [
+    {
+      "id": "thm_contracts",
+      "area": "foundation",
+      "role": "Partitioned, lightweight domain port types; no concrete providers",
+      "logical_owner": "thm_contracts",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_platform",
+      "area": "foundation",
+      "role": "Clock, scheduling, synchronization and bounded platform services",
+      "logical_owner": "thm_platform",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_board",
+      "area": "hardware",
+      "role": "Qualified board identity, pin/resource reservations",
+      "logical_owner": "thm_board",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_hal",
+      "area": "hardware",
+      "role": "Input/sensor acquisition and non-actuating indicator adapters",
+      "logical_owner": "thm_hal",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_actuator_hal",
+      "area": "hardware",
+      "role": "Private physical output provider; exclusive gate access",
+      "logical_owner": "thm_actuator_hal",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_sensor",
+      "area": "thermal",
+      "role": "Validated coherent samples and calibration abstraction",
+      "logical_owner": "thm_sensor",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_safety",
+      "area": "thermal",
+      "role": "Independent protection decisions, fault latch and inhibit",
+      "logical_owner": "thm_safety",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_output_gate",
+      "area": "thermal",
+      "role": "Exclusive runtime actuator authority; binds private output provider",
+      "logical_owner": "thm_output_gate",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_regulation",
+      "area": "thermal",
+      "role": "Pure bounded regulation calculation and state",
+      "logical_owner": "thm_regulation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_heater",
+      "area": "thermal",
+      "role": "Heater request policy; never writes output",
+      "logical_owner": "thm_heater",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_fan",
+      "area": "thermal",
+      "role": "Fan request and qualified protective cooling policy",
+      "logical_owner": "thm_fan",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_modes",
+      "area": "thermal",
+      "role": "Intent arbitration, STOP and re-arm semantics",
+      "logical_owner": "thm_modes",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_runtime",
+      "area": "foundation",
+      "role": "Bounded execution orchestration; no concrete provider construction",
+      "logical_owner": "thm_runtime",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_config",
+      "area": "system",
+      "role": "Versioned typed configuration and domain validation",
+      "logical_owner": "thm_config",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_storage",
+      "area": "system",
+      "role": "Persistence adapter and partition/handle lifetime",
+      "logical_owner": "thm_storage",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_wifi",
+      "area": "network",
+      "role": "Radio lifecycle, connectivity and reconnect",
+      "logical_owner": "thm_wifi",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_tls",
+      "area": "network",
+      "role": "Trust policy and SDK TLS adapter; no custom crypto stack",
+      "logical_owner": "thm_tls",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_http",
+      "area": "network",
+      "role": "HTTP client/server transport; no application command authority",
+      "logical_owner": "thm_http",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_mqtt",
+      "area": "network",
+      "role": "MQTT session, delivery and bounded queue adapter",
+      "logical_owner": "thm_mqtt",
+      "proposed_in": [],
+      "actual_provider": null,
+      "state": "OPTIONAL_NOT_SELECTED_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_websocket",
+      "area": "network",
+      "role": "WebSocket transport lifecycle and framing",
+      "logical_owner": "thm_websocket",
+      "proposed_in": [],
+      "actual_provider": null,
+      "state": "OPTIONAL_NOT_SELECTED_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_auth",
+      "area": "network",
+      "role": "Identity, authorization and credential lifecycle",
+      "logical_owner": "thm_auth",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_api",
+      "area": "network",
+      "role": "Versioned application API, validation, command and read adapters",
+      "logical_owner": "thm_api",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_provisioning",
+      "area": "network",
+      "role": "Optional authorized network setup lifecycle, BLE only if admitted",
+      "logical_owner": "thm_provisioning",
+      "proposed_in": [],
+      "actual_provider": null,
+      "state": "OPTIONAL_NOT_SELECTED_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_printer_common",
+      "area": "printer",
+      "role": "Provider-neutral printer observation and capability contracts",
+      "logical_owner": "thm_printer_common",
+      "proposed_in": [],
+      "actual_provider": null,
+      "state": "OPTIONAL_NOT_SELECTED_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_printer_bambu",
+      "area": "printer",
+      "role": "bambu provider adapter",
+      "logical_owner": "thm_printer_bambu",
+      "proposed_in": [],
+      "actual_provider": null,
+      "state": "OPTIONAL_NOT_SELECTED_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_printer_klipper",
+      "area": "printer",
+      "role": "klipper provider adapter",
+      "logical_owner": "thm_printer_klipper",
+      "proposed_in": [],
+      "actual_provider": null,
+      "state": "OPTIONAL_NOT_SELECTED_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_printer_snapmaker",
+      "area": "printer",
+      "role": "snapmaker provider adapter",
+      "logical_owner": "thm_printer_snapmaker",
+      "proposed_in": [],
+      "actual_provider": null,
+      "state": "OPTIONAL_NOT_SELECTED_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_printer_prusa",
+      "area": "printer",
+      "role": "prusa provider adapter",
+      "logical_owner": "thm_printer_prusa",
+      "proposed_in": [],
+      "actual_provider": null,
+      "state": "OPTIONAL_NOT_SELECTED_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_local_ui",
+      "area": "ui",
+      "role": "Local intent and status presentation",
+      "logical_owner": "thm_local_ui",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_web_ui",
+      "area": "ui",
+      "role": "Browser assets and presentation; validated API boundary",
+      "logical_owner": "thm_web_ui",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_update",
+      "area": "system",
+      "role": "Image admission, update lifecycle and rollback coordination",
+      "logical_owner": "thm_update",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_diagnostics",
+      "area": "system",
+      "role": "Bounded passive health, resource and fault observation",
+      "logical_owner": "thm_diagnostics",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    },
+    {
+      "id": "thm_app",
+      "area": "foundation",
+      "role": "Only composition root; constructs selected providers",
+      "logical_owner": "thm_app",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "actual_provider": null,
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "production_source_units": [],
+      "test_hooks": []
+    }
+  ],
+  "port_rows": [
+    {
+      "record": 1,
+      "id": "clock",
+      "reference_provider": "thm_platform",
+      "reference_consumers": [
+        "thm_sensor",
+        "thm_safety",
+        "thm_output_gate",
+        "thm_runtime",
+        "thm_modes",
+        "thm_diagnostics"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 2,
+      "id": "raw_sample",
+      "reference_provider": "fixture:host_input",
+      "reference_consumers": [
+        "thm_sensor"
+      ],
+      "reference_profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "HOST_FIXTURE_EXCLUDED",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 3,
+      "id": "raw_sample",
+      "reference_provider": "thm_hal",
+      "reference_consumers": [
+        "thm_sensor"
+      ],
+      "reference_profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 4,
+      "id": "raw_safety_snapshot",
+      "reference_provider": "thm_sensor",
+      "reference_consumers": [
+        "thm_safety"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 5,
+      "id": "control_snapshot",
+      "reference_provider": "thm_sensor",
+      "reference_consumers": [
+        "thm_regulation",
+        "thm_runtime"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 6,
+      "id": "regulation_request",
+      "reference_provider": "thm_regulation",
+      "reference_consumers": [
+        "thm_runtime"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 7,
+      "id": "heater_request",
+      "reference_provider": "thm_heater",
+      "reference_consumers": [
+        "thm_runtime"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 8,
+      "id": "fan_request",
+      "reference_provider": "thm_fan",
+      "reference_consumers": [
+        "thm_runtime"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 9,
+      "id": "command_intent",
+      "reference_provider": "thm_modes",
+      "reference_consumers": [
+        "thm_local_ui"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 10,
+      "id": "local_stop",
+      "reference_provider": "thm_modes",
+      "reference_consumers": [
+        "thm_local_ui"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 11,
+      "id": "authority_epoch",
+      "reference_provider": "thm_modes",
+      "reference_consumers": [
+        "thm_safety",
+        "thm_output_gate",
+        "thm_runtime"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 12,
+      "id": "permit",
+      "reference_provider": "thm_safety",
+      "reference_consumers": [
+        "thm_output_gate"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 13,
+      "id": "output_request",
+      "reference_provider": "thm_output_gate",
+      "reference_consumers": [
+        "thm_runtime"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 14,
+      "id": "raw_actuator",
+      "reference_provider": "thm_actuator_hal",
+      "reference_consumers": [
+        "thm_output_gate"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "private_capability",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 15,
+      "id": "output_status",
+      "reference_provider": "thm_output_gate",
+      "reference_consumers": [
+        "thm_safety",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 16,
+      "id": "validated_config",
+      "reference_provider": "thm_config",
+      "reference_consumers": [
+        "thm_sensor",
+        "thm_safety",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan",
+        "thm_modes",
+        "thm_runtime"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 17,
+      "id": "config_storage",
+      "reference_provider": "fixture:host_storage",
+      "reference_consumers": [
+        "thm_config"
+      ],
+      "reference_profiles": [
+        "host_mock"
+      ],
+      "kind": "service",
+      "proposed_in": [],
+      "state": "HOST_FIXTURE_EXCLUDED",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 18,
+      "id": "config_storage",
+      "reference_provider": "thm_storage",
+      "reference_consumers": [
+        "thm_config"
+      ],
+      "reference_profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 19,
+      "id": "health_snapshot",
+      "reference_provider": "thm_diagnostics",
+      "reference_consumers": [
+        "thm_local_ui"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 20,
+      "id": "network_status",
+      "reference_provider": "thm_wifi",
+      "reference_consumers": [
+        "thm_api",
+        "thm_provisioning",
+        "thm_diagnostics"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 21,
+      "id": "trust_policy",
+      "reference_provider": "thm_tls",
+      "reference_consumers": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 22,
+      "id": "auth_decision",
+      "reference_provider": "thm_auth",
+      "reference_consumers": [
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 23,
+      "id": "remote_intent",
+      "reference_provider": "thm_modes",
+      "reference_consumers": [
+        "thm_api"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 24,
+      "id": "application_ingress",
+      "reference_provider": "thm_api",
+      "reference_consumers": [
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket",
+        "thm_web_ui"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 25,
+      "id": "api_status",
+      "reference_provider": "thm_diagnostics",
+      "reference_consumers": [
+        "thm_api"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 26,
+      "id": "api_config",
+      "reference_provider": "thm_config",
+      "reference_consumers": [
+        "thm_api",
+        "thm_provisioning"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 27,
+      "id": "wifi_setup",
+      "reference_provider": "thm_wifi",
+      "reference_consumers": [
+        "thm_provisioning"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 28,
+      "id": "credential_store",
+      "reference_provider": "thm_storage",
+      "reference_consumers": [
+        "thm_auth"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 29,
+      "id": "printer_http",
+      "reference_provider": "thm_http",
+      "reference_consumers": [
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 30,
+      "id": "printer_mqtt",
+      "reference_provider": "thm_mqtt",
+      "reference_consumers": [
+        "thm_printer_bambu"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 31,
+      "id": "printer_ws",
+      "reference_provider": "thm_websocket",
+      "reference_consumers": [
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 32,
+      "id": "printer_observation_bambu",
+      "reference_provider": "thm_printer_bambu",
+      "reference_consumers": [
+        "thm_modes"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 33,
+      "id": "printer_observation_klipper",
+      "reference_provider": "thm_printer_klipper",
+      "reference_consumers": [
+        "thm_modes"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 34,
+      "id": "printer_observation_snapmaker",
+      "reference_provider": "thm_printer_snapmaker",
+      "reference_consumers": [
+        "thm_modes"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 35,
+      "id": "printer_observation_prusa",
+      "reference_provider": "thm_printer_prusa",
+      "reference_consumers": [
+        "thm_modes"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 36,
+      "id": "maintenance_admission",
+      "reference_provider": "thm_safety",
+      "reference_consumers": [
+        "thm_update"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 37,
+      "id": "maintenance_intent",
+      "reference_provider": "thm_modes",
+      "reference_consumers": [
+        "thm_update"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "authority",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 38,
+      "id": "flash_operation_lease",
+      "reference_provider": "thm_storage",
+      "reference_consumers": [
+        "thm_update"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 39,
+      "id": "update_request",
+      "reference_provider": "thm_update",
+      "reference_consumers": [
+        "thm_api"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 40,
+      "id": "mode_context",
+      "reference_provider": "thm_modes",
+      "reference_consumers": [
+        "thm_runtime",
+        "thm_regulation",
+        "thm_heater",
+        "thm_fan"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 41,
+      "id": "policy_sample",
+      "reference_provider": "thm_sensor",
+      "reference_consumers": [
+        "thm_heater",
+        "thm_fan"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 42,
+      "id": "gate_config",
+      "reference_provider": "thm_config",
+      "reference_consumers": [
+        "thm_output_gate"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 43,
+      "id": "qualified_feedback",
+      "reference_provider": "fixture:host_input",
+      "reference_consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "reference_profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "HOST_FIXTURE_EXCLUDED",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 44,
+      "id": "qualified_feedback",
+      "reference_provider": "thm_hal",
+      "reference_consumers": [
+        "thm_safety",
+        "thm_output_gate"
+      ],
+      "reference_profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 45,
+      "id": "local_input",
+      "reference_provider": "fixture:host_input",
+      "reference_consumers": [
+        "thm_local_ui"
+      ],
+      "reference_profiles": [
+        "host_mock"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "HOST_FIXTURE_EXCLUDED",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 46,
+      "id": "local_input",
+      "reference_provider": "thm_hal",
+      "reference_consumers": [
+        "thm_local_ui"
+      ],
+      "reference_profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 47,
+      "id": "local_indicator",
+      "reference_provider": "fixture:host_input",
+      "reference_consumers": [
+        "thm_local_ui"
+      ],
+      "reference_profiles": [
+        "host_mock"
+      ],
+      "kind": "service",
+      "proposed_in": [],
+      "state": "HOST_FIXTURE_EXCLUDED",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 48,
+      "id": "local_indicator",
+      "reference_provider": "thm_hal",
+      "reference_consumers": [
+        "thm_local_ui"
+      ],
+      "reference_profiles": [
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "service",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 49,
+      "id": "fault_state",
+      "reference_provider": "thm_safety",
+      "reference_consumers": [
+        "thm_config",
+        "thm_modes",
+        "thm_runtime",
+        "thm_diagnostics"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 50,
+      "id": "fault_restore",
+      "reference_provider": "thm_config",
+      "reference_consumers": [
+        "thm_safety"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 51,
+      "id": "fault_reset_request",
+      "reference_provider": "thm_safety",
+      "reference_consumers": [
+        "thm_modes"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "request",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 52,
+      "id": "deadline_health",
+      "reference_provider": "thm_platform",
+      "reference_consumers": [
+        "thm_safety"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 53,
+      "id": "runtime_health",
+      "reference_provider": "thm_runtime",
+      "reference_consumers": [
+        "thm_diagnostics"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 54,
+      "id": "sensor_health",
+      "reference_provider": "thm_sensor",
+      "reference_consumers": [
+        "thm_diagnostics"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 55,
+      "id": "mode_status",
+      "reference_provider": "thm_modes",
+      "reference_consumers": [
+        "thm_diagnostics"
+      ],
+      "reference_profiles": [
+        "host_mock",
+        "target_mock",
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 56,
+      "id": "link_epoch",
+      "reference_provider": "thm_wifi",
+      "reference_consumers": [
+        "thm_tls",
+        "thm_http",
+        "thm_mqtt",
+        "thm_websocket"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 57,
+      "id": "http_session",
+      "reference_provider": "thm_http",
+      "reference_consumers": [
+        "thm_api",
+        "thm_printer_bambu",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker",
+        "thm_printer_prusa"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 58,
+      "id": "mqtt_session",
+      "reference_provider": "thm_mqtt",
+      "reference_consumers": [
+        "thm_api",
+        "thm_printer_bambu"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 59,
+      "id": "websocket_session",
+      "reference_provider": "thm_websocket",
+      "reference_consumers": [
+        "thm_api",
+        "thm_printer_klipper",
+        "thm_printer_snapmaker"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [],
+      "state": "NOT_SELECTED_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 60,
+      "id": "boot_evidence",
+      "reference_provider": "thm_platform",
+      "reference_consumers": [
+        "thm_update"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 61,
+      "id": "maintenance_config",
+      "reference_provider": "thm_config",
+      "reference_consumers": [
+        "thm_update"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    },
+    {
+      "record": 62,
+      "id": "maintenance_status",
+      "reference_provider": "thm_update",
+      "reference_consumers": [
+        "thm_diagnostics"
+      ],
+      "reference_profiles": [
+        "product_candidate"
+      ],
+      "kind": "observation",
+      "proposed_in": [
+        "CORE-FIRST",
+        "WEB-NEXT"
+      ],
+      "state": "REQUIRED_IN_PROPOSAL_UNAVAILABLE",
+      "actual_provider": null,
+      "actual_registered": false
+    }
+  ],
+  "features": [
+    {
+      "id": "CORE",
+      "neutral_disposition": "REQUIRED_DESIGN_SCOPE",
+      "proposal": "FIRST_CORE_ADMISSION_REVIEW",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D10",
+        "D12",
+        "D14",
+        "D15",
+        "D16",
+        "D17"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "MODES",
+      "neutral_disposition": "PLANNED_REVIEW_REQUIRED",
+      "proposal": "CORE_CONTRACT_REVIEW_NO_MODE_PARAMETERS",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D05",
+        "D06",
+        "D08"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "RADIO",
+      "neutral_disposition": "PLANNED_REVIEW_REQUIRED",
+      "proposal": "SUBSEQUENT_WEB_PROFILE_REVIEW",
+      "decision_routes": [
+        "D07",
+        "D11",
+        "D13",
+        "D14",
+        "D15"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "WEB",
+      "neutral_disposition": "PLANNED_REVIEW_REQUIRED",
+      "proposal": "SUBSEQUENT_WEB_PROFILE_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D11",
+        "D14",
+        "D16"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "PRINTER-BAMBU",
+      "neutral_disposition": "CONDITIONAL_PROVIDER",
+      "proposal": "SEPARATE_PROVIDER_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "PRINTER-KLIPPER",
+      "neutral_disposition": "CONDITIONAL_PROVIDER",
+      "proposal": "SEPARATE_PROVIDER_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "PRINTER-SNAPMAKER",
+      "neutral_disposition": "CONDITIONAL_PROVIDER",
+      "proposal": "SEPARATE_PROVIDER_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "PRINTER-PRUSA",
+      "neutral_disposition": "CONDITIONAL_PROVIDER",
+      "proposal": "SEPARATE_PROVIDER_REVIEW",
+      "decision_routes": [
+        "D08",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "NET-TRANSPORT",
+      "neutral_disposition": "CONDITIONAL_SELECTION",
+      "proposal": "EXPLICIT_TRANSPORT_SELECTION_REQUIRED",
+      "decision_routes": [
+        "D07",
+        "D09",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "BLE",
+      "neutral_disposition": "CONDITIONAL_SELECTION",
+      "proposal": "CONDITIONAL_NOT_SELECTED",
+      "decision_routes": [
+        "D01",
+        "D07",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "FAN-VARIABLE",
+      "neutral_disposition": "CONDITIONAL_HARDWARE",
+      "proposal": "HARDWARE_CAPABILITY_UNKNOWN",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D05",
+        "D06"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "AUTO-MATERIAL",
+      "neutral_disposition": "UNSELECTED",
+      "proposal": "NOT_SELECTED",
+      "decision_routes": [
+        "D02",
+        "D06",
+        "D08",
+        "D09",
+        "D11"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "HA",
+      "neutral_disposition": "UNSELECTED",
+      "proposal": "NOT_SELECTED",
+      "decision_routes": [
+        "D08",
+        "D11",
+        "D13",
+        "D14"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "PEER",
+      "neutral_disposition": "FUTURE_NOT_ADMITTED",
+      "proposal": "FUTURE_NOT_ADMITTED",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D08",
+        "D11",
+        "D13"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "SAFETY-MCU",
+      "neutral_disposition": "FUTURE_NOT_ADMITTED",
+      "proposal": "FUTURE_NOT_ADMITTED",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D03",
+        "D05"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "DEVBOARD",
+      "neutral_disposition": "CONDITIONAL_SELECTION",
+      "proposal": "SEPARATE_HIL_PROFILE_NOT_SELECTED",
+      "decision_routes": [
+        "D01",
+        "D02",
+        "D03",
+        "D07",
+        "D12"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "OTA-USB",
+      "neutral_disposition": "PLANNED_REVIEW_REQUIRED",
+      "proposal": "CORE_MAINTENANCE_CONTRACT_ONLY",
+      "decision_routes": [
+        "D07",
+        "D10",
+        "D11",
+        "D12",
+        "D14",
+        "D17"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    },
+    {
+      "id": "POST-PRINT-HEAT",
+      "neutral_disposition": "UNSELECTED",
+      "proposal": "NOT_SELECTED",
+      "decision_routes": [
+        "D02",
+        "D05",
+        "D06",
+        "D08",
+        "D09"
+      ],
+      "actual_selected": null,
+      "actual_admitted": false,
+      "state": "UNAVAILABLE_NOT_ADMITTED"
+    }
+  ],
+  "exclusions": {
+    "fixture_roots": [
+      "firmware/host",
+      "firmware/target_mock",
+      "firmware/network_mock",
+      "firmware/printer_mock",
+      "firmware/combined_mock",
+      "firmware/extended_mock",
+      "firmware/full_mock",
+      "firmware/update_mock",
+      "firmware/sdk_wifi_probe",
+      "firmware/candidate_signed_exchange/tls_linux",
+      "tools/offline"
+    ],
+    "other_unadmitted_source_roots": [
+      "firmware/candidate_api_target",
+      "firmware/candidate_crypto_probe",
+      "firmware/candidate_signed_exchange",
+      "firmware/candidate_signed_target",
+      "firmware/candidate_sodium",
+      "firmware/candidate_target_link",
+      "firmware/software_candidate",
+      "firmware/web_ui",
+      "firmware/target"
+    ],
+    "production_source_units": [],
+    "registered_routes": [],
+    "test_hooks": [],
+    "actual_build_manifest": null
+  },
+  "limitations": "Logical proposal only. No actual provider, generated SDK graph, retained/entry-reachable code or physical/independent qualification. All real provider identities remain unavailable until Q05."
+}

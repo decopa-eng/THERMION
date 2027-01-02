@@ -2,6 +2,8 @@ name: Software isolated signed HTTP exchange
 on:
   push:
     paths:
+      - 'spec/PROPOSED-COMPOSITION-REV735.json'
+      - 'tools/check_proposed_composition.cjs'
       - 'firmware/candidate_signed_target/**'
       - 'firmware/web_ui/web_asset.cpp'
       - 'firmware/web_ui/web_response.cpp'
@@ -41,6 +43,8 @@ on:
       - '.github/workflows/software-signed-exchange.yml'
   pull_request:
     paths:
+      - 'spec/PROPOSED-COMPOSITION-REV735.json'
+      - 'tools/check_proposed_composition.cjs'
       - 'firmware/candidate_signed_target/**'
       - 'firmware/web_ui/web_asset.cpp'
       - 'firmware/web_ui/web_response.cpp'

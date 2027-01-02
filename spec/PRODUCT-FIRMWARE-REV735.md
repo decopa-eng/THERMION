@@ -1,0 +1,11 @@
+# THERMION — Rev735 / S16 PF-11 Proposed module, port and provider composition with exclusion guard
+
+**PENDING_EXACT_CI**. Input main `ed129e198c3a2f41b7550bf0817cbb1dcc755974`; previous scoped prerequisite verified. [Candidate receipt](review/CANDIDATE-PRODUCT-PROPOSED-COMPOSITION-REV735.json).
+
+## Concrete gap and scope
+
+The historical graph, port and feature-selection checks validate individual declarations and projections, but do not bind the entire stable record set to a closed proposal, explicitly blocked actual provider identities and test/source/route exclusions. [Proposed manifest](PROPOSED-COMPOSITION-REV735.json) is derived from the original 33-module graph, all 62 stable trace records, and the 18 feature dispositions in the existing scope dossier and plan. The two existing unadmitted proposals CORE-FIRST (19 nodes/43 edges/36 runtime ports) and WEB-NEXT (25/58/47) are retained; no new feature or transport selection is admitted. Five host-only port records are excluded. Every selected logical owner and dependency is explicit; actual provider identities are null/unavailable, all registration, source-unit and test-hook lists are empty, and the single raw actuator dependency remains exclusive to the logical gate. A successful static proposal check cannot establish actual generated CMake/SDK/ELF/runtime exclusion or qualified product admission.
+
+Run `node tools/check_proposed_composition.cjs` for positive scope and 40 negative cases covering missing/duplicate owners, stable-number drift, wrong profile, cycle, raw authority bypass, fixture/test/source leakage, unauthorized route, optional feature admission, changed source hash, ambiguous JSON and altered canonical inputs. The existing modular architecture workflow runs the new check and five original checkers; the exact existing SDK/Chromium/native/non-actuating selected-C3 workflows are retriggered on manifest/checker changes. No firmware runtime source or asset changes. No actual device or product build.
+
+Formal product tasks 0/342 and optimization 8/16; all qualified gates remain OPEN. No actual device, actuation, tuning, flashing/write/OTA, USB Flasher, independent review, product acceptance or release. Stop after verified Rev735.

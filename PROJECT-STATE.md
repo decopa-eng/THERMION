@@ -1,5 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
+**2027-01-02 — Rev735 / S16 PF-11 PENDING_EXACT_CI.** Add a closed two-proposal machine-readable manifest and an offline static verifier tying module ownership, compile edges, stable binding IDs, logical providers, unavailable actual-provider state, explicit test/source/route exclusions and original feature decisions to source hashes. No production source unit or route is registered. [Candidate](spec/review/CANDIDATE-PRODUCT-PROPOSED-COMPOSITION-REV735.json), [scope](spec/PRODUCT-FIRMWARE-REV735.md). Rev734 remains last verified. Stop after verified Rev735; no physical/provider admission, write, product or independent acceptance.
+
+
 **2027-01-02 — Rev734 / S15 PF-01 VERIFIED_SCOPED.** Exact source `be8e365d777b9f5292a511fa667f29804e49fb86` / tree `c2b54741d5f77c2cd8dcf5f4b4248632e07ed856`, 12/12 workflows and 15/15 exact checkout jobs. Native 5528/5528 each; SDK TLS 9/9; diagnostic SDK 13/13, Chromium 25/25; retained safety, printer, Wi-Fi, API, maintenance, preferences and Chromium floors. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. Six contradictory wire results refused in actual Chromium; each restored only by actual SDK owner read of unchanged generation/detail, with trusted keyboard recovery. All prior regressions and exact web asset bounds preserved. [Verified receipt](spec/review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV734.md). PAUSED_BY_OWNER after verified Rev734 S15 / PF-01; next S16 / proposed Rev735 only on explicit resume. No actual qualified board, physical, device write, independent or product acceptance or release.
 
 

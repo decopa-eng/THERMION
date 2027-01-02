@@ -2,6 +2,8 @@ name: Software actual SDK TLS runtime
 on:
   push:
     paths:
+      - 'spec/PROPOSED-COMPOSITION-REV735.json'
+      - 'tools/check_proposed_composition.cjs'
       - 'firmware/candidate_signed_exchange/main/sdk_local_tls.*'
       - 'firmware/candidate_signed_exchange/main/sdk_web_worker_task.*'
       - 'firmware/candidate_signed_exchange/main/web_worker_channel.*'
@@ -159,6 +161,8 @@ on:
       - '.github/workflows/software-sdk-tls-runtime.yml'
   pull_request:
     paths:
+      - 'spec/PROPOSED-COMPOSITION-REV735.json'
+      - 'tools/check_proposed_composition.cjs'
       - 'firmware/candidate_signed_exchange/main/sdk_local_tls.*'
       - 'firmware/candidate_signed_exchange/main/sdk_web_worker_task.*'
       - 'firmware/candidate_signed_exchange/main/web_worker_channel.*'

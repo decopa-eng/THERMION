@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - 'spec/MODULE-GRAPH.json'
+      - 'spec/PROPOSED-COMPOSITION-REV735.json'
+      - 'tools/check_proposed_composition.cjs'
+      - 'spec/POST-REV724-EXECUTION-PLAN.json'
+      - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'spec/MODULAR-SELECTION.md'
       - 'tools/check_modular_selection.cjs'
       - 'spec/MODULAR-RESEARCH-CROSSWALK.*'
@@ -17,6 +21,10 @@ on:
   pull_request:
     paths:
       - 'spec/MODULE-GRAPH.json'
+      - 'spec/PROPOSED-COMPOSITION-REV735.json'
+      - 'tools/check_proposed_composition.cjs'
+      - 'spec/POST-REV724-EXECUTION-PLAN.json'
+      - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'spec/MODULAR-SELECTION.md'
       - 'tools/check_modular_selection.cjs'
       - 'spec/MODULAR-RESEARCH-CROSSWALK.*'
@@ -48,3 +56,5 @@ jobs:
         run: node tools/check_modular_research.cjs
       - name: Validate selective feature composition
         run: node tools/check_modular_selection.cjs
+      - name: Verify proposed composition identity and exclusions (offline only)
+        run: node tools/check_proposed_composition.cjs
