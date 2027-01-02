@@ -4,6 +4,9 @@ on:
     paths:
       - 'spec/PROPOSED-COMPOSITION-REV735.json'
       - 'tools/check_proposed_composition.cjs'
+      - 'tools/check_integrated_journeys.py'
+      - 'tools/test_integrated_journeys.py'
+      - 'spec/INTEGRATED-JOURNEYS-REV736.json'
       - 'firmware/candidate_signed_target/**'
       - 'firmware/web_ui/web_asset.cpp'
       - 'firmware/web_ui/web_response.cpp'
@@ -45,6 +48,9 @@ on:
     paths:
       - 'spec/PROPOSED-COMPOSITION-REV735.json'
       - 'tools/check_proposed_composition.cjs'
+      - 'tools/check_integrated_journeys.py'
+      - 'tools/test_integrated_journeys.py'
+      - 'spec/INTEGRATED-JOURNEYS-REV736.json'
       - 'firmware/candidate_signed_target/**'
       - 'firmware/web_ui/web_asset.cpp'
       - 'firmware/web_ui/web_response.cpp'
@@ -134,18 +140,19 @@ jobs:
           done
           test "${#update_objects[@]}" -eq 9
           g++ "${flags[@]}" "${includes[@]}" firmware/candidate_signed_exchange/native_tests.cpp firmware/candidate_signed_exchange/native_socket_boundary.cpp "${objects[@]}" "$d/install/lib/libsodium.a" -Wl,--wrap=recv,--wrap=poll,--wrap=send,--wrap=shutdown,--wrap=close,--wrap=accept,--wrap=socket -pthread -lcrypto -o "$d/test"
-          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/test"
+          ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/test" | tee "$d/s17-native.log"
           # S12 host-only regression of the existing non-actuating components.
           host_includes=()
           for path in firmware/host/components/*/include; do host_includes+=("-I$path"); done
           host_sources=(firmware/host/components/thm_sensor/mock_sensor.cpp firmware/host/components/thm_safety/mock_safety.cpp firmware/host/components/thm_output_gate/mock_output_gate.cpp firmware/host/components/thm_modes/mock_modes.cpp firmware/host/components/thm_regulation/mock_regulation.cpp firmware/host/components/thm_heater/mock_heater.cpp firmware/host/components/thm_fan/mock_fan.cpp firmware/host/components/thm_diagnostics/mock_diagnostics.cpp firmware/host/components/thm_local_ui/mock_local_ui.cpp)
           for fixture in sensor safety gate chain mode_chain local_ui; do
             g++ "${flags[@]}" "${host_includes[@]}" "firmware/host/tests/${fixture}_tests.cpp" "${host_sources[@]}" -o "$d/s12-$fixture"
-            ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/s12-$fixture"
+            ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/s12-$fixture" | tee -a "$d/s17-native.log"
           done
-          echo "THERMION_HOST_SAFETY_INVENTORY 6/6 PASS"
+          echo "THERMION_HOST_SAFETY_INVENTORY 6/6 PASS" | tee -a "$d/s17-native.log"
           g++ "${flags[@]}" "${includes[@]}" firmware/software_candidate/tests/simulated_update_executor_tests.cpp "${update_objects[@]}" "$d/install/lib/libsodium.a" -o "$d/test-update"
           ASAN_OPTIONS=halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 "$d/test-update"
+          python3 -B tools/check_integrated_journeys.py --lane native --source "$GITHUB_SHA" "$d/s17-native.log"
   isolated-link:
     if: github.repository == 'decopa-eng/THERMION' && github.event.repository.private == false
     runs-on: ubuntu-24.04
@@ -166,7 +173,8 @@ jobs:
           python3 -B firmware/candidate_signed_exchange/test_selected_metrics_cost.py -v
           python3 -B firmware/candidate_signed_exchange/test_selected_receipt.py -v
           python3 -B firmware/candidate_signed_exchange/test_selected_recovery_prerequisites.py -v
-          echo "THERMION_OFFLINE_RECOVERY_PREREQUISITES 4/4 PASS"
+          echo "THERMION_OFFLINE_RECOVERY_PREREQUISITES 4/4 PASS" | tee "$RUNNER_TEMP/s17-target.log"
           python3 -B firmware/candidate_signed_exchange/test_selected_safety_trace.py -v
           echo "THERMION_SAFETY_TRACE 14/14 OPEN_QUALIFIED 5/5 TEST_GROUPS PASS"
-          python3 -B firmware/candidate_signed_exchange/selected_build.py qualify --expected-source "$source_commit" --workspace "$RUNNER_TEMP/selected-qualification"
+          python3 -B firmware/candidate_signed_exchange/selected_build.py qualify --expected-source "$source_commit" --workspace "$RUNNER_TEMP/selected-qualification" | tee -a "$RUNNER_TEMP/s17-target.log"
+          python3 -B tools/check_integrated_journeys.py --lane target --source "$source_commit" "$RUNNER_TEMP/s17-target.log"

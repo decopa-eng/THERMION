@@ -1,5 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
+**2027-01-02 — Rev736 / S17 PF-11 PENDING_EXACT_CI.** Bind all 11 original positive/negative journey criteria and 24 phase traces to their original requirements and actual SDK/Chromium, native safety and selected C3 quarantine witnesses. Enforce source and scope at CI intake; reject missing/ambiguous markers, alien asset/source, and unsupported authority. [Candidate](spec/review/CANDIDATE-PRODUCT-INTEGRATED-JOURNEYS-REV736.json), [scope](spec/PRODUCT-FIRMWARE-REV736.md). Rev735 remains last verified. Continue to Rev737 after verification. No actual qualified provider, physical/device writes, independent/product acceptance or release.
+
+
 **2027-01-02 — Rev735 / S16 PF-11 VERIFIED_SCOPED.** Exact source `1caf1a35fc62b8df03b85fb241c8fa1fef626a20` / tree `d89b9fcffa3cb6bf5b801591fa2ec245448ae925`, 7/7 workflows and 9/9 exact checkout jobs. Native 5528/5528 each; SDK TLS 9/9; diagnostic SDK 13/13, Chromium 25/25; retained safety, printer, Wi-Fi, API, maintenance, preferences and Chromium floors. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. Proposed manifest accounts for 33/33 original modules, 62/62 stable ports, 18/18 original features, two acyclic unadmitted profiles and 40/40 rejected negative mutations; actual providers, routes and production source units remain zero. No firmware runtime/asset change. [Verified receipt](spec/review/CANDIDATE-PRODUCT-PROPOSED-COMPOSITION-REV735-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV735.md). PAUSED_BY_OWNER after verified Rev735 S16 / PF-11; next S17 / proposed Rev736 only on explicit resume. No actual qualified board, physical, device write, independent or product acceptance or release.
 
 

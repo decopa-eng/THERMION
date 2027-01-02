@@ -4,6 +4,9 @@ on:
     paths:
       - 'spec/PROPOSED-COMPOSITION-REV735.json'
       - 'tools/check_proposed_composition.cjs'
+      - 'tools/check_integrated_journeys.py'
+      - 'tools/test_integrated_journeys.py'
+      - 'spec/INTEGRATED-JOURNEYS-REV736.json'
       - 'firmware/candidate_signed_exchange/main/sdk_local_tls.*'
       - 'firmware/candidate_signed_exchange/main/sdk_web_worker_task.*'
       - 'firmware/candidate_signed_exchange/main/web_worker_channel.*'
@@ -163,6 +166,9 @@ on:
     paths:
       - 'spec/PROPOSED-COMPOSITION-REV735.json'
       - 'tools/check_proposed_composition.cjs'
+      - 'tools/check_integrated_journeys.py'
+      - 'tools/test_integrated_journeys.py'
+      - 'spec/INTEGRATED-JOURNEYS-REV736.json'
       - 'firmware/candidate_signed_exchange/main/sdk_local_tls.*'
       - 'firmware/candidate_signed_exchange/main/sdk_web_worker_task.*'
       - 'firmware/candidate_signed_exchange/main/web_worker_channel.*'
@@ -371,4 +377,6 @@ jobs:
           export CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           test -x "$CHROME_BIN"
           "$CHROME_BIN" --version
-          node firmware/candidate_signed_exchange/tls_linux/browser_fixture/test_browser_status.mjs "$RUNNER_TEMP/tls-runtime/sdk-runtime.log" "$RUNNER_TEMP/tls-runtime/firmware/candidate_signed_exchange/tls_linux/build/thm_tls_linux.elf"
+          node firmware/candidate_signed_exchange/tls_linux/browser_fixture/test_browser_status.mjs "$RUNNER_TEMP/tls-runtime/sdk-runtime.log" "$RUNNER_TEMP/tls-runtime/firmware/candidate_signed_exchange/tls_linux/build/thm_tls_linux.elf" | tee "$RUNNER_TEMP/tls-runtime/browser.log"
+          python3 -B tools/test_integrated_journeys.py
+          python3 -B tools/check_integrated_journeys.py --lane sdk --source "$GITHUB_SHA" "$RUNNER_TEMP/tls-runtime/sdk-runtime.log" "$RUNNER_TEMP/tls-runtime/browser.log"
