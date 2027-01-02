@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; generated protocol fixture vectors only, no reference firmware or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 726,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-16-01",
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-03"
+  ],
+  "input_commit": "bab290e64c999edd271c20859d97a8a5618c48ee",
+  "input_content_tree": "75813d5fc986cc45c1fe98cc7868b93cda599ce2",
+  "branch": "integration/rev726-synthetic-trust",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-SERVICE-BOUNDARY-REV725-VERIFIED.json",
+  "previous_verified_commit": "827071e880143db8b2bb7c9a4b400fe8edaefdbb",
+  "owner_instruction": "Explicit owner request: confirm completed Rev725 main CI; complete and verify only S07 / Rev726, non-force main promotion, then pause.",
+  "change": "S07 / PF-08 synthetic read trust withdrawal, exact private boot/sequence lifecycle and privacy in isolated mTLS and SDK fixture.",
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "expected_product_api_loopback_cases": 68,
+  "expected_wifi_sdk_cases": 16,
+  "expected_wifi_browser_cases": 23,
+  "expected_printer_projection_cases": 12,
+  "expected_printer_sdk_cases": 41,
+  "expected_printer_browser_cases": 50,
+  "product_roadmap": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
+  "roadmap_packet": "PF-08",
+  "task_ids": [
+    "THM-WP-NET-05",
+    "THM-WP-NET-08",
+    "THM-WP-NET-11",
+    "THM-WP-NET-13",
+    "THM-WP-NET-14",
+    "THM-WP-SEC-04",
+    "THM-WP-SEC-05",
+    "THM-WP-SEC-06",
+    "THM-WP-SEC-12",
+    "THM-WP-TST-15"
+  ],
+  "next_executable_action": "Rev726 S07 / PF-08: exact 48 retained plus 20 new SDK/mTLS trust lifecycle and privacy witnesses, source and record CI, non-force main; stop at 726. No S08/Rev727.",
+  "failed_attempts": [],
+  "expected_diagnostic_sdk_cases": 10,
+  "expected_diagnostic_browser_cases": 19,
+  "expected_maintenance_sdk_cases": 17,
+  "expected_maintenance_browser_cases": 26,
+  "expected_premium_layout_cases": 12,
+  "raw_asset_bound": 16384,
+  "gzip_asset_bound": 8192,
+  "expected_owner_summaries": 12,
+  "execution_plan": "spec/POST-REV724-EXECUTION-PLAN.json",
+  "plan_step": "S07",
+  "changes": [
+    "Synthetic leaf pin withdrawal is terminal per gateway; check before handoff, before and after each bounded TLS write. Reissued same-subject leaf requires explicit fresh pin; wrong EKU and resumption rejected. No product PKI/credential service.",
+    "Private bounded R/U envelope binds synthetic boot and contiguous 64-turn sequence before SDK posting. Duplicate, future, other-boot and late sequence refused without consuming next sequence. Real owner one-shot probe and unchanged public GET/HEAD routes.",
+    "Owner transport/protocol failure retires private channel without consuming any late reply; actual owner retirement before handoff and after private read suppresses stale publication. No cancellation of already-completed read or bytes already accepted by TLS.",
+    "Exact generic negative HTTP envelope or no bytes; allowlisted positive schema; canary header denied without echo. Generated cert/key/pin/peer identifiers excluded from public response and CI evidence."
+  ],
+  "expected_new_trust_cases": [
+    "same_subject_reissued_pin_refused",
+    "wrong_client_eku_refused",
+    "withdrawn_before_accept_refused",
+    "withdrawn_after_tls_refused",
+    "withdrawn_before_handoff_no_post",
+    "withdrawn_after_owner_no_public_reply",
+    "withdrawn_after_partial_no_retry",
+    "withdrawal_sticky_next_connection",
+    "new_explicit_pin_accepts_new_leaf",
+    "rotated_pin_refuses_old_leaf",
+    "late_tls_record_no_second_handoff",
+    "private_canary_header_not_echoed",
+    "private_other_boot_refused",
+    "private_future_sequence_refused",
+    "private_contiguous_first_read",
+    "private_exact_replay_refused",
+    "private_contiguous_after_rejection",
+    "private_late_sequence_refused",
+    "retired_private_owner_no_handoff",
+    "owner_retired_after_read_no_stale_reply"
+  ],
+  "expected_owner_totals": {
+    "attempts": 40,
+    "posts": 18,
+    "sink_calls": 18,
+    "replays_refused": 18,
+    "successful_private_responses": 15
+  },
+  "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
+  "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17",
+  "prior_main_ci": {
+    "head": "bab290e64c999edd271c20859d97a8a5618c48ee",
+    "source_commit": "827071e880143db8b2bb7c9a4b400fe8edaefdbb",
+    "main_workflows": "6/6",
+    "main_jobs": "8/8",
+    "all_jobs_exact_checkout": [
+      {
+        "name": "neutral-specification",
+        "id": 164823669683,
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53224781281,
+        "exact": true,
+        "witnesses": []
+      },
+      {
+        "name": "review-preparation",
+        "id": 164823669638,
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53224781223,
+        "exact": true,
+        "witnesses": []
+      },
+      {
+        "name": "docs-consistency",
+        "id": 164823669916,
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53224781396,
+        "exact": true,
+        "witnesses": []
+      },
+      {
+        "name": "plan-consistency",
+        "id": 164823670003,
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53224781334,
+        "exact": true,
+        "witnesses": []
+      },
+      {
+        "name": "linux-sdk",
+        "id": 164823669960,
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53224781371,
+        "exact": true,
+        "witnesses": [
+          "THERMION_PRODUCT_API_LOOPBACK 48/48 PASS",
+          "THERMION_SDK_TLS_RUNTIME 9/9"
+        ]
+      },
+      {
+        "name": "isolated-link",
+        "id": 164823669867,
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53224781312,
+        "exact": true,
+        "witnesses": [
+          {
+            "clean": true,
+            "commit": "bab290e64c999edd271c20859d97a8a5618c48ee"
+          }
+        ]
+      },
+      {
+        "name": "native (OFF)",
+        "id": 164823670163,
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53224781312,
+        "exact": true,
+        "witnesses": [
+          "THERMION_SIGNED_EXCHANGE_CHECKS 5515/5515"
+        ]
+      },
+      {
+        "name": "native (ON)",
+        "id": 164823670184,
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53224781312,
+        "exact": true,
+        "witnesses": [
+          "THERMION_SIGNED_EXCHANGE_CHECKS 5515/5515"
+        ]
+      }
+    ],
+    "remaining_rev725_work": false
+  },
+  "local_focused": {
+    "sequence_cpp": "198/198 strict GCC C++23 runtime assertions, plus compile-time assertions",
+    "python_syntax": "pass",
+    "local_tls_with_stub": "68/68 real local synthetic mTLS gateway against protocol stub, 20 new trust cases; not SDK evidence",
+    "local_log_privacy": "no raw READY/REPLY/TURN, private-key marker, peer address or synthetic canary in published fixture output",
+    "actual_sdk": "Hosted exact CI required",
+    "diff_check": "passed"
+  },
+  "threat_trace": [
+    {
+      "risk": "stale identity",
+      "mitigation": "Boot-bound private sequence and existing public If-Match; no stale publication on retired owner",
+      "witnesses": [
+        "stale_boot",
+        "previous_boot_rejected_after_restart",
+        "private_other_boot_refused",
+        "owner_retired_after_read_no_stale_reply"
+      ]
+    },
+    {
+      "risk": "expiry and clock discontinuity",
+      "mitigation": "Retain Rev725 immutable accept-time deadline and irreversible clock failure",
+      "witnesses": [
+        "handshake_timeout_no_handoff",
+        "handshake_budget_exhausted_after_tls",
+        "gateway_missing_clock_refused",
+        "gateway_rollback_clock_refused",
+        "partial_response_retired_no_retry",
+        "fresh_connection_after_partial_only_one_read",
+        "owner_missing_clock_no_post",
+        "owner_rollback_clock_no_post",
+        "owner_expired_sink_start_retired",
+        "owner_expired_sink_end_retired",
+        "owner_missing_clock_before_reply_retired"
+      ]
+    },
+    {
+      "risk": "unauthorized scope / revoked trust",
+      "mitigation": "Real TLS verifier checks CA/EKU; exact leaf pin, irreversible withdrawal, fresh explicit pin only",
+      "witnesses": [
+        "same_subject_reissued_pin_refused",
+        "wrong_client_eku_refused",
+        "withdrawn_before_accept_refused",
+        "withdrawn_after_tls_refused",
+        "withdrawn_before_handoff_no_post",
+        "withdrawn_after_owner_no_public_reply",
+        "withdrawn_after_partial_no_retry",
+        "withdrawal_sticky_next_connection",
+        "new_explicit_pin_accepts_new_leaf",
+        "rotated_pin_refuses_old_leaf"
+      ]
+    },
+    {
+      "risk": "secret/peer leakage",
+      "mitigation": "Exact generic error envelopes, no credential/peer IDs in sanitized witnesses; generated local temp PKI; strict public schema",
+      "witnesses": [
+        "private_canary_header_not_echoed",
+        "same_subject_reissued_pin_refused",
+        "wrong_client_eku_refused",
+        "rotated_pin_refuses_old_leaf"
+      ]
+    },
+    {
+      "risk": "unavailable owner",
+      "mitigation": "Terminal private failure, no reply from retired owner; no retry or stale body",
+      "witnesses": [
+        "retired_private_owner_no_handoff",
+        "owner_retired_after_read_no_stale_reply"
+      ]
+    },
+    {
+      "risk": "replay/late frame",
+      "mitigation": "Contiguous private boot-bound sequence, one-shot SDK sink, one handoff per connection and no response retry",
+      "witnesses": [
+        "late_tls_record_no_second_handoff",
+        "private_other_boot_refused",
+        "private_future_sequence_refused",
+        "private_contiguous_first_read",
+        "private_exact_replay_refused",
+        "private_contiguous_after_rejection",
+        "private_late_sequence_refused"
+      ]
+    },
+    {
+      "risk": "downgrade",
+      "mitigation": "TLS 1.2 minimum, no ticket/resumption admission, previously checked wrong CA/host/plaintext, real wrong EKU",
+      "witnesses": [
+        "wrong_client_eku_refused",
+        "wrong_server_ca",
+        "wrong_server_name",
+        "plaintext_refused"
+      ]
+    }
+  ],
+  "scope_limits": [
+    "S04 prior provenance inventory retained; 25 archive retention dispositions still unresolved, no license clearance.",
+    "Deterministically scheduled withdrawals demonstrate isolated boundary checks, not real-world revocation or concurrent latency guarantee. Already-posted read may settle; already-sent partial TLS bytes cannot be recalled.",
+    "No external endpoints, real credentials, selected listener, actual device, write, OTA, physical, USB Flasher, independent/product acceptance or release."
+  ]
+}

@@ -81,6 +81,10 @@ def http(code, length=0, body=b""):
             + ("Allow: GET, HEAD\r\n" if code == 405 else "") + "\r\n").encode() + body
 
 
+class OwnerUnavailable(RuntimeError):
+    """The private fixture transport is gone; never retry or publish old data."""
+
+
 class Root:
     """One SDK owner for one generated boot identity, with a bounded pipe."""
     def __init__(self, binary, fault=""):
@@ -88,6 +92,8 @@ class Root:
         self.buffer = bytearray()
         self.attempts = self.dispatches = self.posts = self.sink_calls = self.replays = 0
         self.last_turn = None
+        self.sequence = 0
+        self._unavailable = False
         self.proc = subprocess.Popen([str(binary)], stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0,
                                      env=dict(os.environ, THM_TLS_CASE="product_api",
@@ -105,10 +111,10 @@ class Root:
             while b"\n" not in self.buffer:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0 or not select.select([self.proc.stdout], [], [], remaining)[0]:
-                    raise RuntimeError("SDK API pipe deadline")
+                    raise OwnerUnavailable("SDK API pipe deadline")
                 part = os.read(self.proc.stdout.fileno(), 4096)
                 if not part:
-                    raise RuntimeError("SDK API pipe EOF")
+                    raise OwnerUnavailable("SDK API pipe EOF")
                 self.buffer.extend(part)
                 if len(self.buffer) > 8192:
                     raise RuntimeError("SDK API pipe bound")
@@ -118,9 +124,9 @@ class Root:
             if line.startswith(prefix):
                 return line[len(prefix):]
             if line.startswith("THERMION_PRODUCT_API_SUMMARY"):
-                raise RuntimeError("premature SDK API retirement: "+line)
+                raise OwnerUnavailable("premature SDK API retirement")
             if "FAIL" in line or "Abort" in line:
-                raise RuntimeError("SDK API owner failure: " + line)
+                raise RuntimeError("SDK API owner failure")
         raise RuntimeError("SDK API log bound")
 
     def send(self, frame):
@@ -128,17 +134,37 @@ class Root:
             encoded = frame + b"\n"
             assert self.proc.stdin.write(encoded) == len(encoded)
             self.proc.stdin.flush()
-        except OSError as exc:
-            raise RuntimeError("private SDK API pipe write failed") from exc
+        except (OSError, ValueError) as exc:
+            raise OwnerUnavailable("private SDK API pipe unavailable") from exc
 
-    def request(self, wire, admitted=True, deadline_us=None):
+    def available(self):
+        return not self._unavailable and self.proc.poll() is None and not self.proc.stdin.closed
+
+    def request(self, wire, admitted=True, deadline_us=None, sequence=None, boot=None):
+        if not self.available():
+            raise OwnerUnavailable("private SDK owner retired")
+        try:
+            return self._request(wire, admitted, deadline_us, sequence, boot)
+        except BaseException:
+            # Unknown pipe outcome is terminal: a late private reply cannot
+            # be consumed by a subsequent public request on this owner.
+            self._unavailable = True
+            raise
+
+    def _request(self, wire, admitted, deadline_us, sequence, boot):
         assert len(wire) <= LIMIT + 1
         if deadline_us is None:
             deadline_us = monotonic_us() + DEADLINE_US
         assert 0 <= deadline_us < (1 << 64)
         # Forward the original acceptance deadline, not a renewed budget.
-        self.send((b"R " if admitted else b"U ") +
-                  f"{deadline_us:016x} ".encode("ascii") + wire.hex().encode())
+        if sequence is None:
+            self.sequence += 1
+            sequence = self.sequence
+        assert 0 <= sequence < (1 << 64)
+        boot = self.boot if boot is None else boot
+        assert len(boot) == 32 and boot.isascii()
+        self.send((b"R " if admitted else b"U ") + boot.encode("ascii") +
+                  f" {sequence:016x} {deadline_us:016x} ".encode("ascii") + wire.hex().encode())
         turn = self.line("THERMION_PRODUCT_API_TURN ")
         fields = dict(part.split("=") for part in turn.split())
         assert set(fields) == {"posted", "sink_calls", "replay_refused", "fault", "inhibited"}
@@ -200,19 +226,46 @@ def root_owner(binary, cancel=False, fault=""):
         owner.abort()
 
 
-def client_certificate(directory, name, ca, serial):
+def client_certificate(directory, name, ca, serial, subject=None, usage="clientAuth"):
     """Ephemeral leaf scoped to clientAuth; private keys never logged."""
     subprocess.run(["openssl", "req", "-new", "-newkey", "ec",
                     "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes",
                     "-keyout", name+".key", "-out", name+".csr",
-                    "-subj", "/CN="+name], cwd=directory, check=True,
+                    "-subj", "/CN="+(name if subject is None else subject)], cwd=directory, check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     ext = directory/"client.ext"
-    ext.write_text("basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=clientAuth\n")
+    ext.write_text("basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage="+usage+"\n")
     subprocess.run(["openssl", "x509", "-req", "-in", name+".csr",
                     "-CA", ca+".pem", "-CAkey", ca+".key", "-set_serial", str(serial),
                     "-days", "1", "-extfile", str(ext), "-out", name+".pem"],
                    cwd=directory, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+
+class SyntheticReadTrust:
+    """One generated leaf pin; withdrawal is irreversible for this gateway.
+
+    No peer identifiers, credentials or pin are returned/logged. A new fixture
+    requires a new explicit pin; this is not a product PKI or CRL service.
+    """
+    def __init__(self, pin):
+        assert len(pin) == 32
+        self._pin = pin
+        self._lock = threading.Lock()
+
+    def admits(self, peer_der):
+        if not peer_der:
+            return False
+        digest = hashlib.sha256(peer_der).digest()
+        with self._lock:
+            return self._pin is not None and secrets.compare_digest(digest, self._pin)
+
+    def active(self):
+        with self._lock:
+            return self._pin is not None
+
+    def withdraw(self):
+        with self._lock:
+            self._pin = None
 
 
 class Gateway:
@@ -223,17 +276,20 @@ class Gateway:
     pipelined request can never be dispatched; buffered trailing bytes reject
     the first envelope. No generic HTTP parsing or unauthenticated fallback.
     """
-    def __init__(self, owner, directory):
+    def __init__(self, owner, directory, reader="reader"):
         self.owner = owner
         self.ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         self.ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         self.ctx.load_cert_chain(directory/"valid.pem", directory/"valid.key")
         self.ctx.load_verify_locations(cafile=directory/"root.pem")
         self.ctx.verify_mode = ssl.CERT_REQUIRED
-        self.pin = hashlib.sha256(ssl.PEM_cert_to_DER_cert(
-            (directory/"reader.pem").read_text())).digest()
+        # Never treat a resumed session as a fresh certificate witness.
+        self.ctx.options |= ssl.OP_NO_TICKET
+        self.ctx.num_tickets = 0
+        self.trust = SyntheticReadTrust(hashlib.sha256(ssl.PEM_cert_to_DER_cert(
+            (directory/(reader+".pem")).read_text())).digest())
 
-    def serve(self, listener, state, allocation_failure=False, expiry_fault=None):
+    def serve(self, listener, state, allocation_failure=False, expiry_fault=None, trust_loss=None):
         try:
             conn, peer = listener.accept()
             # One absolute deadline from socket acceptance, including TLS,
@@ -250,14 +306,26 @@ class Gateway:
                         return False
                     sock.settimeout(remaining)
                     return True
-                def send_within(sock, value):
+                def trust_boundary(stage):
+                    if trust_loss == stage:
+                        self.trust.withdraw()
+                    if not self.trust.active():
+                        state["trust_lost"] = True
+                        return False
+                    return True
+                def owner_available():
+                    if not self.owner.available():
+                        state["owner_unavailable"] = True
+                        return False
+                    return True
+                def send_within(sock, value, read_response=False):
                     # Bounded positive writes only; each chunk uses the
                     # original deadline. Already accepted TLS bytes cannot
                     # be retracted. A truncated response is terminal and
                     # never retried or treated as a complete delivery.
                     state["response_size"] = len(value)
                     while state["written"] < len(value):
-                        if not set_budget(sock):
+                        if not set_budget(sock) or (read_response and (not trust_boundary("before_write") or not owner_available())):
                             return False
                         offset = state["written"]
                         part = sock.send(value[offset:offset+RESPONSE_CHUNK])
@@ -267,7 +335,8 @@ class Gateway:
                         state["writes"] += 1
                         if expiry_fault == "partial_response":
                             budget.fault(budget.deadline)
-                        if budget.remaining_seconds() <= 0:
+                        if (budget.remaining_seconds() <= 0 or
+                                (read_response and (not trust_boundary("after_write") or not owner_available()))):
                             return False
                     return True
                 def inject_expiry(stage):
@@ -287,10 +356,13 @@ class Gateway:
                         budget.fault(budget.last-1)
                     if not set_budget(secured):
                         return
-                    if not secrets.compare_digest(hashlib.sha256(
-                            secured.getpeercert(binary_form=True)).digest(), self.pin):
+                    state["resumed"] = secured.session_reused
+                    if state["resumed"]:
+                        return
+                    if not trust_boundary("after_tls") or not self.trust.admits(secured.getpeercert(binary_form=True)):
                         send_within(secured, http(403))
                         return
+                    state["trust_admitted"] = True
                     try:
                         # Test-only fault at the unique bounded intake
                         # allocation boundary, before any SDK handoff.
@@ -321,18 +393,21 @@ class Gateway:
                     # The parser refuses extra bytes, bodies, version/host
                     # mismatches, and unsupported or stale requests.
                     inject_expiry("before_handoff")
-                    if not set_budget(secured):
+                    if not set_budget(secured) or not trust_boundary("before_handoff"):
+                        return
+                    if not owner_available():
                         return
                     state["handoff"] += 1
                     state["forwarded_deadline"] = budget.deadline
                     try:
                         response = self.owner.request(bytes(wire), deadline_us=budget.deadline)
-                    except OSError as exc:
-                        raise RuntimeError("private SDK API handoff failed") from exc
+                    except OwnerUnavailable:
+                        state["owner_unavailable"] = True
+                        return
                     # Settle the serialized owner's private response, but
                     # never publish it after the original deadline expired.
                     inject_expiry("after_owner")
-                    if not send_within(secured, response):
+                    if not trust_boundary("after_owner") or not send_within(secured, response, read_response=True):
                         return
                     state["sent"] = True
                     try:
@@ -352,16 +427,17 @@ class Gateway:
 
 
 @contextlib.contextmanager
-def active(gateway, allocation_failure=False, expiry_fault=None):
+def active(gateway, allocation_failure=False, expiry_fault=None, trust_loss=None):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen(1)
         listener.settimeout(3)
         state = dict(accepted=threading.Event(), tls=False, handoff=0, sent=False,
                      accepted_deadline=None, forwarded_deadline=None, written=0,
-                     writes=0, response_size=0, handshake_timeout=False, retired=False)
+                     writes=0, response_size=0, handshake_timeout=False, retired=False,
+                     trust_admitted=False, trust_lost=False, resumed=False, owner_unavailable=False)
         thread = threading.Thread(target=gateway.serve,
-                                  args=(listener, state, allocation_failure, expiry_fault))
+                                  args=(listener, state, allocation_failure, expiry_fault, trust_loss))
         thread.start()
         try:
             yield listener.getsockname()[1], state
@@ -372,7 +448,8 @@ def active(gateway, allocation_failure=False, expiry_fault=None):
                 raise state["error"]
 
 
-def client(directory, port, wire, credential="reader", ca="root", name="thermion.test"):
+def client(directory, port, wire, credential="reader", ca="root", name="thermion.test",
+           late_wire=None, late_attempt=None):
     context = ssl.create_default_context(cafile=directory/(ca+".pem"))
     context.minimum_version = ssl.TLSVersion.TLSv1_2
     if credential:
@@ -389,6 +466,15 @@ def client(directory, port, wire, credential="reader", ca="root", name="thermion
                         break
                     data.extend(chunk)
                     assert len(data) <= 2048
+                    if late_wire is not None:
+                        # A separate TLS record after the first response bytes,
+                        # not the previously tested buffered pipeline.
+                        late_attempt.append(True)
+                        try:
+                            secured.sendall(late_wire)
+                        except (OSError, ssl.SSLError):
+                            pass
+                        late_wire = None
                 try:
                     secured.unwrap().close()
                 except (OSError, ssl.SSLError):
@@ -415,6 +501,10 @@ def verify(binary, directory):
     for name, ca, serial in (("reader", "root", 101), ("other-reader", "root", 102),
                              ("foreign-reader", "other", 103)):
         client_certificate(directory, name, ca, serial)
+    # Different key/serial but identical subject: subject and CA alone cannot
+    # grant read scope. Wrong EKU must fail at the real TLS verifier.
+    client_certificate(directory, "renewed-reader", "root", 104, subject="reader")
+    client_certificate(directory, "server-only-reader", "root", 105, usage="serverAuth")
     checks = 0
 
     def check(condition, label):
@@ -634,6 +724,139 @@ def verify(binary, directory):
                   owner.last_turn == dict(posted=posted, sink_calls=posted,
                                           replay_refused=posted, fault=1, inhibited=1),
                   label,owner,before,state)
+    # S07: generated trust-state lifecycle, private boot/sequence binding,
+    # negative response privacy and actual SDK owner retirement. Witnesses
+    # report only counters/booleans, never the cert, pin, address or boot ID.
+    def lifecycle(label, gateway, owner, expected, counts, *, trust_loss=None,
+                  credential="reader", wire=None, late=False, partial=False,
+                  admitted=True, lost=False, unavailable=False):
+        before = owner.counts()
+        late_attempt = []
+        wire = b"GET"+CAP if wire is None else wire
+        with active(gateway, trust_loss=trust_loss) as (port, state):
+            data = client(directory, port, wire, credential=credential,
+                          late_wire=b"GET"+CAP if late else None,
+                          late_attempt=late_attempt)
+        delta = tuple(a-b for a,b in zip(owner.counts(),before))
+        fresh = False
+        if expected == 200 and not partial:
+            _, obj = decoded(data, 200)
+            fresh = obj["boot"]["fixture_id"] == owner.boot
+            assert fresh and set(obj) == {"schema","scope","boot","config","capabilities"}
+        elif partial:
+            assert data.startswith(b"HTTP/1.1 200 OK\r\n") and b"\r\n\r\n" not in data
+            assert 0 < len(data) <= RESPONSE_CHUNK and state["writes"] == 1
+        elif expected:
+            # Exact error envelope: no credential, peer, boot, canary or
+            # stale success. TLS authentication errors emit nothing.
+            assert data == http(expected)
+        else:
+            assert not data
+        check(delta == counts and state["handoff"] == counts[0] and state["retired"] and
+              not state["resumed"] and state["trust_admitted"] == admitted and
+              state["trust_lost"] == lost and state["owner_unavailable"] == unavailable and
+              (not late or len(late_attempt) == 1) and
+              (not partial or not state["sent"]) and state["written"] == len(data),
+              label)
+        evidence = dict(zip(("attempted","posted","sink_calls","replay_refused","successful"),delta))
+        evidence.update(tls=state["tls"], handoff=state["handoff"], retired=state["retired"],
+                        admitted=state["trust_admitted"], lost=state["trust_lost"],
+                        owner_unavailable=state["owner_unavailable"], resumed=state["resumed"],
+                        written=state["written"], complete=state["sent"], partial=partial,
+                        fresh=fresh, late_attempted=bool(late_attempt), expected=expected,
+                        owner_inhibited=owner.last_turn["inhibited"] if counts[0] else None,
+                        private=False, privacy=True)
+        print("THERMION_PRODUCT_API_TRUST "+label+" "+json.dumps(evidence,sort_keys=True,separators=(",",":")))
+
+    zero = (0,0,0,0,0)
+    one = (1,1,1,1,1)
+    with root_owner(binary) as owner:
+        gateway = Gateway(owner,directory)
+        lifecycle("same_subject_reissued_pin_refused",gateway,owner,403,zero,
+                  credential="renewed-reader",admitted=False)
+        lifecycle("wrong_client_eku_refused",gateway,owner,0,zero,
+                  credential="server-only-reader",admitted=False)
+        gateway.trust.withdraw()
+        lifecycle("withdrawn_before_accept_refused",gateway,owner,403,zero,admitted=False,lost=True)
+        gateway = Gateway(owner,directory)
+        lifecycle("withdrawn_after_tls_refused",gateway,owner,403,zero,
+                  trust_loss="after_tls",admitted=False,lost=True)
+        gateway = Gateway(owner,directory)
+        lifecycle("withdrawn_before_handoff_no_post",gateway,owner,0,zero,
+                  trust_loss="before_handoff",lost=True)
+        gateway = Gateway(owner,directory)
+        lifecycle("withdrawn_after_owner_no_public_reply",gateway,owner,0,one,
+                  trust_loss="after_owner",lost=True)
+        gateway = Gateway(owner,directory)
+        lifecycle("withdrawn_after_partial_no_retry",gateway,owner,200,one,
+                  trust_loss="after_write",lost=True,partial=True)
+        lifecycle("withdrawal_sticky_next_connection",gateway,owner,403,zero,
+                  admitted=False,lost=True)
+        # Only a new explicit gateway pin can admit the newly issued leaf.
+        gateway = Gateway(owner,directory,reader="renewed-reader")
+        lifecycle("new_explicit_pin_accepts_new_leaf",gateway,owner,200,one,credential="renewed-reader")
+        lifecycle("rotated_pin_refuses_old_leaf",gateway,owner,403,zero,admitted=False)
+        lifecycle("late_tls_record_no_second_handoff",gateway,owner,200,one,
+                  credential="renewed-reader",late=True)
+        canary = b"Authorization: Bearer synthetic-private-canary\r\n"
+        lifecycle("private_canary_header_not_echoed",gateway,owner,400,(1,0,0,0,0),
+                  credential="renewed-reader",wire=b"GET"+CAP[:-2]+canary+b"\r\n")
+
+    with root_owner(binary) as owner:
+        # The exact boot/sequence envelope is internal to the inherited pipe;
+        # an unauthenticated HTTP peer can never choose these fields.
+        def private_case(label, expected, posted, **options):
+            before = owner.counts()
+            data = owner.request(b"GET"+CAP,**options)
+            fresh = False
+            if expected == 200:
+                _, obj = decoded(data,200)
+                fresh = obj["boot"]["fixture_id"] == owner.boot
+                assert fresh and set(obj) == {"schema","scope","boot","config","capabilities"}
+            else:
+                assert data == http(expected)
+            delta = tuple(a-b for a,b in zip(owner.counts(),before))
+            check(delta == (1,posted,posted,posted,posted) and
+                  owner.last_turn["inhibited"] == 1, label)
+            witness = dict(zip(("attempted","posted","sink_calls","replay_refused","successful"),delta))
+            witness.update(private=True,expected=expected,fresh=fresh,owner_inhibited=1,privacy=True)
+            print("THERMION_PRODUCT_API_TRUST "+label+" "+json.dumps(witness,sort_keys=True,separators=(",",":")))
+
+        private_case("private_other_boot_refused",403,0,sequence=1,
+                     boot="0"*32 if owner.boot!="0"*32 else "1"*32)
+        private_case("private_future_sequence_refused",403,0,sequence=2)
+        deadline = monotonic_us()+DEADLINE_US
+        private_case("private_contiguous_first_read",200,1,deadline_us=deadline)
+        private_case("private_exact_replay_refused",403,0,sequence=1,deadline_us=deadline)
+        private_case("private_contiguous_after_rejection",200,1)
+        private_case("private_late_sequence_refused",403,0,sequence=1)
+
+    # Confirm the actual SDK process is gracefully retired and inhibited
+    # before a still-authenticated connection tries to deliver a new read.
+    owner = Root(binary)
+    try:
+        gateway = Gateway(owner,directory)
+        owner.finish(cancel=True)
+        lifecycle("retired_private_owner_no_handoff",gateway,owner,0,zero,unavailable=True)
+    finally:
+        owner.abort()
+    # Real owner can retire after producing a private successful body,
+    # before the first TLS write. No stale public response is allowed.
+    owner = Root(binary)
+    try:
+        gateway = Gateway(owner,directory)
+        actual_request = owner.request
+
+        def request_then_retire(*args, **kwargs):
+            response = actual_request(*args, **kwargs)
+            owner.finish(cancel=True)
+            return response
+
+        owner.request = request_then_retire  # test-only boundary scheduling
+        lifecycle("owner_retired_after_read_no_stale_reply",gateway,owner,0,one,
+                  unavailable=True)
+    finally:
+        owner.abort()
     print(f"THERMION_PRODUCT_API_LOOPBACK {checks}/{checks} PASS")
     # The fixed total prevents accidentally skipping a named witness.
-    assert checks == 48, checks
+    assert checks == 68, checks

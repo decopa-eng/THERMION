@@ -1091,10 +1091,12 @@ template<std::uint32_t Priority>
         fail("product API ready");
     // Fixed-size envelope + one overflow probe; a malformed private frame
     // retires the owner rather than reading unbounded input or resyncing.
-    std::array<char,product_api_request_limit*2+23> line{};
+    // Boot, sequence and original deadline precede the bounded HTTP bytes.
+    std::array<char,product_api_request_limit*2+73> line{};
     std::array<char,product_api_request_limit+1> request{};
     std::array<char,896> body{};
     std::uint64_t turn=100;
+    ProductApiReadSequence read_sequence;
     unsigned attempts=0,dispatches=0,controls=0,posts=0,sink_calls=0,replays=0;
     constexpr char hex[]="0123456789abcdef";
     const auto nibble=[](char c) noexcept -> int {
@@ -1151,18 +1153,27 @@ template<std::uint32_t Priority>
                 fail("product API STOP witness");
             continue;
         }
+        // R/U <boot:32> <sequence:16> <deadline:16> <wire:hex>.
+        constexpr std::size_t envelope=69;
         if((!frame.starts_with("R ")&&!frame.starts_with("U "))||
-           frame.size()<19||frame[18]!=' '||(frame.size()-19)%2||
-           (frame.size()-19)/2>request.size())
+           frame.size()<envelope||frame[34]!=' '||frame[51]!=' '||frame[68]!=' '||
+           (frame.size()-envelope)%2||(frame.size()-envelope)/2>request.size())
             fail("product API private framing");
         const bool admitted=frame.starts_with("R ");
-        std::uint64_t deadline=0;
-        for(char c:frame.substr(2,16)){
-            const int digit=nibble(c);
-            if(digit<0)fail("product API private deadline");
-            deadline=(deadline<<4)|static_cast<unsigned>(digit);
-        }
-        frame.remove_prefix(19);
+        const auto boot=frame.substr(2,32);
+        const auto number=[&](std::string_view field) noexcept {
+            std::uint64_t value=0;
+            for(char c:field){
+                const int digit=nibble(c);
+                if(digit<0)fail("product API private number");
+                value=(value<<4)|static_cast<unsigned>(digit);
+            }
+            return value;
+        };
+        const auto sequence=number(frame.substr(35,16));
+        const auto deadline=number(frame.substr(52,16));
+        const bool sequence_valid=read_sequence.consume(boot,id,sequence);
+        frame.remove_prefix(envelope);
         const auto length=frame.size()/2;
         for(std::size_t j=0;j<length;++j){
             const int high=nibble(frame[j*2]),low=nibble(frame[j*2+1]);
@@ -1172,7 +1183,7 @@ template<std::uint32_t Priority>
         ++attempts;
         const auto parsed=product_api_request({request.data(),length},id,admitted);
         Clock clock{deadline,ProductApiDeadline{deadline},attempts==1?fault:std::string_view{}};
-        unsigned code=clock.valid(Boundary::admission)?parsed.code:503;
+        unsigned code=!sequence_valid?403:(clock.valid(Boundary::admission)?parsed.code:503);
         std::size_t size=0;
         unsigned posted=0,called=0,replay_refused=0;
         // Re-check before posting an owner turn; do not renew the deadline.

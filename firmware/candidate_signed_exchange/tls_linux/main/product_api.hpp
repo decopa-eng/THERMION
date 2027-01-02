@@ -63,6 +63,28 @@ struct ProductApiRequest {
     for(const char c:id)if(!((c>='0'&&c<='9')||(c>='a'&&c<='f')))return false;
     return true;
 }
+// Private fixture channel: bind each envelope to the current synthetic boot
+// and its contiguous, bounded sequence. Reject replay/future/foreign boot
+// without advancing the sequence; this is not public HTTP authentication.
+class ProductApiReadSequence {
+    std::uint64_t last_{};
+public:
+    [[nodiscard]] constexpr bool consume(std::string_view boot,
+        std::string_view expected_boot,std::uint64_t sequence) noexcept {
+        if(!product_api_boot_valid(boot)||boot!=expected_boot||
+           last_>=64||sequence!=last_+1)return false;
+        last_=sequence;
+        return true;
+    }
+};
+static_assert([]{
+    constexpr std::string_view boot="0123456789abcdef0123456789abcdef";
+    ProductApiReadSequence s;
+    return !s.consume(boot,boot,0)&&!s.consume(boot,boot,2)&&
+        !s.consume("ffffffffffffffffffffffffffffffff",boot,1)&&
+        s.consume(boot,boot,1)&&!s.consume(boot,boot,1)&&
+        !s.consume(boot,boot,3)&&s.consume(boot,boot,2);
+}());
 [[nodiscard]] constexpr ProductApiRequest product_api_request(
     std::string_view wire,std::string_view boot,bool read_admitted) noexcept {
     if(!read_admitted||!product_api_boot_valid(boot))return {403};
