@@ -19,10 +19,14 @@ const states={
  unselected:["No provider selected","Select an eligible fixture profile before a fresh session.","unavailable","unavailable"],
  waiting:["Waiting for report","No fields observed in this session.","unavailable","unavailable"],
  current:["Report observed","Generated read-only protocol fixture.","current","current"],
- duplicate_refused:["Duplicate or foreign operation refused","No new observation from rejected input.","unavailable","unavailable"],
+ duplicate_refused:["Duplicate or foreign operation refused","Retained valid report; refusal did not refresh its receipt.","current","current"],
  missing:["Progress unknown","A missing field is not zero.","current","unknown"],
  stale:["Report expired","Original receipt age exceeded; no old value shown.","stale","stale"],
  recovered:["New report observed","New valid report in the same session.","current","current"],
+ ambiguous_activity:["Activity unknown","The provider cannot establish an active print; progress remains unknown.","unknown","unknown"],
+ inactive_progress:["Inactive job","Progress outside an active print is not reported as zero.","current","unknown"],
+ paused_report:["Paused print observed","Explicit fresh paused-job report.","current","current"],
+ reordered_refused:["Old operation refused","Retained paused report; no new receipt from the old operation.","current","current"],
  network_lost:["Network witness lost","Old advisory removed; local status still available.","unavailable","unavailable"],
  late_refused:["Old session refused","No replay or automatic restart.","unavailable","unavailable"],
  restarted:["Fresh session report","Explicitly begun replacement session.","current","current"],
@@ -58,6 +62,9 @@ function decode(raw){
  if(v.activity_state!==row[2]||v.progress_state!==row[3]||
     !validField(v.activity_state,v.activity,v.activity_age_us,x=>["idle","printing","paused","fault"].includes(x))||
     !validField(v.progress_state,v.progress_permille,v.progress_age_us,x=>Number.isInteger(x)&&x>=0&&x<=1000)||
+    v.activity_age_us!==v.progress_age_us||
+    (v.state==="inactive_progress"&&v.activity!=="idle")||
+    ((v.state==="paused_report"||v.state==="reordered_refused")&&v.activity!=="paused")||
     (v.progress_state==="current"&&(!["printing","paused"].includes(v.activity)||v.activity_state!=="current")))throw Error("fields");
  return v;
 }

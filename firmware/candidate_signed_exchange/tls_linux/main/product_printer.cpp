@@ -26,29 +26,41 @@ constexpr NetworkIdentity initial{1,1},replacement{2,1};
 void check(bool v,char const* why){if(!v)fail(why);}
 struct Case {
     P provider;char const* name;char const* dialect;L lane;std::uint64_t model,firmware;
-    std::string_view known,missing,recovered,invalid;std::uint16_t progress;
+    std::string_view known,missing,recovered,invalid,ambiguous,inactive,paused;std::uint16_t progress;
 };
 constexpr std::array cases{
     Case{P::bambu,"bambu","mqtt_report_qos0",L::mqtt,101,201,
          R"({"print":{"command":"push_status","gcode_state":"RUNNING","mc_percent":21}})",
          R"({"print":{"command":"push_status","gcode_state":"RUNNING"}})",
          R"({"print":{"command":"push_status","gcode_state":"RUNNING","mc_percent":0}})",
-         R"({"print":{"command":"push_status","gcode_state":"RUNNING","mc_percent":0,"mc_percent":99}})",210},
+         R"({"print":{"command":"push_status","gcode_state":"RUNNING","mc_percent":0,"mc_percent":99}})",
+         R"({"print":{"command":"push_status","gcode_state":"PREPARE","mc_percent":99}})",
+         R"({"print":{"command":"push_status","gcode_state":"IDLE","mc_percent":99}})",
+         R"({"print":{"command":"push_status","gcode_state":"PAUSE","mc_percent":21}})",210},
     Case{P::klipper,"klipper","moonraker_closed_query",L::http,102,202,
          R"({"result":{"eventtime":1,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.375}}}})",
          R"({"result":{"eventtime":2,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"}}}})",
          R"({"result":{"eventtime":3,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0}}}})",
-         R"({"result":{"eventtime":0.5,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.9}}}})",375},
+         R"({"result":{"eventtime":0.5,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.9}}}})",
+         R"({"result":{"eventtime":4,"status":{"webhooks":{"state":"startup"},"print_stats":{"state":"printing"},"virtual_sdcard":{"progress":0.9}}}})",
+         R"({"result":{"eventtime":5,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"complete"},"virtual_sdcard":{"progress":0.9}}}})",
+         R"({"result":{"eventtime":6,"status":{"webhooks":{"state":"ready"},"print_stats":{"state":"paused"},"virtual_sdcard":{"progress":0.375}}}})",375},
     Case{P::prusa,"prusa","prusalink_status",L::http,103,203,
          R"({"printer":{"state":"PRINTING"},"job":{"progress":42.5}})",
          R"({"printer":{"state":"PRINTING"},"job":{}})",
          R"({"printer":{"state":"PRINTING"},"job":{"progress":0}})",
-         R"({"printer":{"state":"PRINTING"},"job":{"progress":0,"progress":99}})",425},
+         R"({"printer":{"state":"PRINTING"},"job":{"progress":0,"progress":99}})",
+         R"({"printer":{"state":"PRINTING","status_printer":{"ok":false}},"job":{"progress":99}})",
+         R"({"printer":{"state":"FINISHED"},"job":{"progress":99}})",
+         R"({"printer":{"state":"PAUSED"},"job":{"progress":42.5}})",425},
     Case{P::snapmaker,"snapmaker","legacy_printing_only",L::http,104,204,
          R"({"status":"RUNNING","printStatus":"Printing","progress":0.625})",
          R"({"status":"RUNNING","printStatus":"Printing","progress":null})",
          R"({"status":"RUNNING","printStatus":"Printing","progress":0})",
-         R"({"status":"RUNNING","printStatus":"Printing","progress":0,"progress":0.9})",625}
+         R"({"status":"RUNNING","printStatus":"Printing","progress":0,"progress":0.9})",
+         R"({"status":"RUNNING","progress":0.9})",
+         R"({"status":"IDLE","printStatus":"Idle","progress":0.9})",
+         R"({"status":"PAUSED","printStatus":"Printing","progress":0.625})",625}
 };
 struct RootFixture {
     NetworkStatusOwner network{30'000'000};
@@ -124,7 +136,7 @@ void emit(Case const* c,char const* label,SyntheticPrinterPresentation const& v)
     std::fputs(",\"chamber\":\"unsupported\",\"trust\":\"not_admitted\",\"local_status\":\"available_mock\",\"advisory_only\":true,\"physical_acceptance\":false}\n",stdout);
 }
 SyntheticPrinterPresentation sample(RootFixture& fixture,PrinterReceiptPresentation& view,Case const& c,
-        char const* label,D activity_state,D progress_state,std::optional<std::uint16_t> expected={}){
+        char const* label,D activity_state,D progress_state,std::optional<std::uint16_t> expected={},A expected_activity=A::printing){
     const auto local=fixture.local_status();
     const auto raw=fixture.root.printer_view();
     const auto projected=view.project(raw,platform_monotonic_tick());
@@ -133,7 +145,7 @@ SyntheticPrinterPresentation sample(RootFixture& fixture,PrinterReceiptPresentat
           projected.progress_permille.value==expected&&projected.chamber==D::unsupported&&
           local.printer.provider==c.provider&&local.printer.activity==projected.activity.value&&
           local.printer.progress_permille==projected.progress_permille.value,"presentation/local parity");
-    if(activity_state==D::current)check(projected.activity.value==A::printing,"activity");
+    if(activity_state==D::current)check(projected.activity.value==expected_activity,"activity");
     emit(&c,label,projected);return projected;
 }
 void absent(RootFixture& fixture,Case const* c,char const* label,bool no_provider=true){
@@ -142,6 +154,14 @@ void absent(RootFixture& fixture,Case const* c,char const* label,bool no_provide
     const auto raw=fixture.root.printer_view();
     check(!raw.network&&!raw.observation.identity&&!raw.observation.activity&&!raw.observation.progress_permille,"no retained owner advisory");
     emit(c,label,{});
+}
+bool same_report(NativeAdvisory const& a,NativeAdvisory const& b){
+    const auto same=[](auto const& x,auto const& y){
+        return static_cast<bool>(x)==static_cast<bool>(y)&&(!x||(x->observed_at==y->observed_at&&x->value==y->value));
+    };
+    return a.network==b.network&&a.lane==b.lane&&a.observation.identity==b.observation.identity&&
+           a.revisions.activity==b.revisions.activity&&a.revisions.progress==b.revisions.progress&&
+           same(a.observation.activity,b.observation.activity)&&same(a.observation.progress_permille,b.observation.progress_permille);
 }
 void run(Case const& c){
     auto f=std::make_unique<RootFixture>();
@@ -163,12 +183,10 @@ void run(Case const& c){
     auto lane=t;lane.lane=c.lane==L::http?L::mqtt:L::http;
     check(!f->send(c,t,c.recovered)&&!f->send(c,wrong,c.recovered)&&!f->send(c,lane,c.recovered),"duplicate/foreign op");
     const auto retained=f->root.printer_view();
-    check(retained.revisions.activity==prior.revisions.activity&&retained.revisions.progress==prior.revisions.progress&&
-          retained.observation.progress_permille&&prior.observation.progress_permille&&
-          retained.observation.progress_permille->observed_at==prior.observation.progress_permille->observed_at&&
-          retained.observation.progress_permille->value==prior.observation.progress_permille->value,"refusal does not refresh");
-    (void)f->local_status();
-    emit(&c,"duplicate_refused",{});
+    check(same_report(prior,retained),"refusal does not refresh");
+    // Report the real retained advisory, not an invented empty view. The
+    // rejection remains a separate case label, not a fresh observation.
+    (void)sample(*f,view,c,"duplicate_refused",D::current,D::current,c.progress);
     t.operation=2;
     check(f->send(c,t,c.missing),"missing frame");
     const auto missing=sample(*f,view,c,"missing",D::current,D::unknown);
@@ -189,10 +207,23 @@ void run(Case const& c){
     t.operation=3;
     check(f->send(c,t,c.recovered),"new report");
     (void)sample(*f,view,c,"recovered",D::current,D::current,0);
+    t.operation=4;
+    check(f->send(c,t,c.ambiguous),"ambiguous activity report");
+    (void)sample(*f,view,c,"ambiguous_activity",D::unknown,D::unknown);
+    t.operation=5;
+    check(f->send(c,t,c.inactive),"inactive report with irrelevant progress");
+    (void)sample(*f,view,c,"inactive_progress",D::current,D::unknown,{},A::idle);
+    t.operation=6;
+    check(f->send(c,t,c.paused),"fresh paused report");
+    (void)sample(*f,view,c,"paused_report",D::current,D::current,c.progress,A::paused);
+    const auto paused=f->root.printer_view();
+    auto reordered=t;reordered.operation=4;
+    check(!f->send(c,reordered,c.ambiguous)&&same_report(paused,f->root.printer_view()),"reordered local operation cannot change paused report");
+    (void)sample(*f,view,c,"reordered_refused",D::current,D::current,c.progress,A::paused);
     f->link({initial.link,0},2,LinkPhase::disconnected);
     absent(*f,&c,"network_lost");
     check(view.project(f->root.printer_view(),platform_monotonic_tick()).state==D::unavailable,"retire presentation");
-    t.operation=4;
+    t.operation=7;
     check(!f->send(c,t,c.known),"late frame");
     absent(*f,&c,"late_refused");
     f->link(replacement,1,LinkPhase::addressed);
@@ -208,8 +239,8 @@ void run(Case const& c){
 }
 [[noreturn]] void product_printer_fixture(){
     unsigned checks=0;printer_projection_checks::run([&](bool ok,char const* reason){check(ok,reason);++checks;});
-    check(checks==12,"projection count");std::puts("THERMION_PRODUCT_PRINTER_PROJECTION 12/12 PASS");
+    check(checks==22,"projection count");std::puts("THERMION_PRODUCT_PRINTER_PROJECTION 22/22 PASS");
     {auto f=std::make_unique<RootFixture>();absent(*f,nullptr,"unselected");}
     for(auto const& c:cases)run(c);
-    std::puts("THERMION_PRODUCT_PRINTER_JOURNEY 41/41 PASS");std::fflush(stdout);std::exit(0);
+    std::puts("THERMION_PRODUCT_PRINTER_JOURNEY 57/57 PASS");std::fflush(stdout);std::exit(0);
 }

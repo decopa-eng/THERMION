@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; generated protocol fixture vectors only, no reference firmware or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "execution_plan": "spec/POST-REV724-EXECUTION-PLAN.json",
+  "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
+  "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17",
+  "expected_product_api_loopback_cases": 68,
+  "expected_isolated_units": 87,
+  "expected_native_checks_per_profile": 5515,
+  "expected_printer_projection_cases": 22,
+  "expected_printer_sdk_cases": 57,
+  "expected_printer_browser_cases": 70,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_moon_trials": 3,
+  "expected_diagnostic_sdk_cases": 10,
+  "expected_diagnostic_browser_cases": 19,
+  "expected_maintenance_sdk_cases": 17,
+  "expected_maintenance_browser_cases": 26,
+  "expected_premium_layout_cases": 12,
+  "raw_asset_bound": 16384,
+  "gzip_asset_bound": 8192,
+  "revision": 728,
+  "status": "PENDING_EXACT_CI",
+  "plan_step": "S09",
+  "roadmap_packet": "PF-05",
+  "requirements": [
+    "THM-NR-12-01",
+    "THM-NR-12-02",
+    "THM-NR-12-03"
+  ],
+  "task_ids": [
+    "THM-WP-INT-01",
+    "THM-WP-INT-02",
+    "THM-WP-INT-03",
+    "THM-WP-INT-04",
+    "THM-WP-INT-05",
+    "THM-WP-INT-06",
+    "THM-WP-INT-07",
+    "THM-WP-INT-08",
+    "THM-WP-INT-09",
+    "THM-WP-INT-10",
+    "THM-WP-INT-11"
+  ],
+  "input_commit": "4d13785a0f904ae357a1097ebdcabb4113ce81b6",
+  "input_content_tree": "0ba0436c79083e00b29a4d48be4dae22a923e776",
+  "branch": "integration/rev728-advisory-readiness",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json",
+  "previous_verified_commit": "918c965e47f06f81fb8d12b5afcdf9a10a9b3812",
+  "owner_instruction": "Explicit owner single revision S09 Rev728; stop after verified, propose S10 only.",
+  "change": "Bind paired complete-report fields to exact revision/receipt and monotonic evaluation, reject incompatible activity/progress, retain actual valid receipt on refused operations, four provider negative and paused semantics.",
+  "expected_wifi_sdk_cases": 25,
+  "expected_wifi_browser_cases": 34,
+  "prior_main_ci": {
+    "head": "4d13785a0f904ae357a1097ebdcabb4113ce81b6",
+    "source_commit": "918c965e47f06f81fb8d12b5afcdf9a10a9b3812",
+    "main_and_record_workflows": "40/40",
+    "main_and_record_jobs": "75/75",
+    "all_jobs_exact_checkout": [
+      {
+        "id": 164845714453,
+        "name": "native (ON)",
+        "workflow": "Software simulated update native verification",
+        "run_id": 53231591549,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714703,
+        "name": "native (OFF)",
+        "workflow": "Software simulated update native verification",
+        "run_id": 53231591549,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713999,
+        "name": "review-preparation",
+        "workflow": "Independent review preparation",
+        "run_id": 53231591446,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713355,
+        "name": "docs-consistency",
+        "workflow": "Documentation consistency",
+        "run_id": 53231591270,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713513,
+        "name": "native (OFF)",
+        "workflow": "Software network native verification",
+        "run_id": 53231591229,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713651,
+        "name": "native (ON)",
+        "workflow": "Software network native verification",
+        "run_id": 53231591229,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713215,
+        "name": "native (OFF)",
+        "workflow": "Software outbound HTTP GET native verification",
+        "run_id": 53231591240,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713438,
+        "name": "native (ON)",
+        "workflow": "Software outbound HTTP GET native verification",
+        "run_id": 53231591240,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713805,
+        "name": "native (ON)",
+        "workflow": "Software update native verification",
+        "run_id": 53231591317,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714087,
+        "name": "native (OFF)",
+        "workflow": "Software update native verification",
+        "run_id": 53231591317,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714055,
+        "name": "native (OFF)",
+        "workflow": "Software Moonraker native verification",
+        "run_id": 53231591454,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714485,
+        "name": "native (ON)",
+        "workflow": "Software Moonraker native verification",
+        "run_id": 53231591454,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713033,
+        "name": "native (OFF)",
+        "workflow": "Software maintenance native verification",
+        "run_id": 53231591178,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713376,
+        "name": "native (ON)",
+        "workflow": "Software maintenance native verification",
+        "run_id": 53231591178,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713719,
+        "name": "native (OFF)",
+        "workflow": "Software provisioning native verification",
+        "run_id": 53231591336,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713954,
+        "name": "native (ON)",
+        "workflow": "Software provisioning native verification",
+        "run_id": 53231591336,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713536,
+        "name": "native (ON)",
+        "workflow": "Software signed image native verification",
+        "run_id": 53231591307,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713761,
+        "name": "native (OFF)",
+        "workflow": "Software signed image native verification",
+        "run_id": 53231591307,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714377,
+        "name": "native (ON)",
+        "workflow": "Software exclusive mock actuator native verification",
+        "run_id": 53231591449,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714645,
+        "name": "native (OFF)",
+        "workflow": "Software exclusive mock actuator native verification",
+        "run_id": 53231591449,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713191,
+        "name": "native (ON)",
+        "workflow": "Software config API native verification",
+        "run_id": 53231591258,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713522,
+        "name": "native (OFF)",
+        "workflow": "Software config API native verification",
+        "run_id": 53231591258,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713704,
+        "name": "neutral-specification",
+        "workflow": "Neutral specification consistency",
+        "run_id": 53231591328,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713416,
+        "name": "native (OFF)",
+        "workflow": "Software Snapmaker status native verification",
+        "run_id": 53231591261,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713607,
+        "name": "native (ON)",
+        "workflow": "Software Snapmaker status native verification",
+        "run_id": 53231591261,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713581,
+        "name": "native (OFF)",
+        "workflow": "Software printer advisory native verification",
+        "run_id": 53231591290,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713980,
+        "name": "native (ON)",
+        "workflow": "Software printer advisory native verification",
+        "run_id": 53231591290,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714008,
+        "name": "native (OFF)",
+        "workflow": "Software loopback HTTP native verification",
+        "run_id": 53231591356,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714324,
+        "name": "native (ON)",
+        "workflow": "Software loopback HTTP native verification",
+        "run_id": 53231591356,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713243,
+        "name": "native (ON)",
+        "workflow": "Software authentication native verification",
+        "run_id": 53231591194,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713454,
+        "name": "native (OFF)",
+        "workflow": "Software authentication native verification",
+        "run_id": 53231591194,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713863,
+        "name": "native (OFF)",
+        "workflow": "Software signed HTTP socket native verification",
+        "run_id": 53231591362,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714163,
+        "name": "native (ON)",
+        "workflow": "Software signed HTTP socket native verification",
+        "run_id": 53231591362,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714160,
+        "name": "native (ON)",
+        "workflow": "Software PrusaLink native verification",
+        "run_id": 53231591447,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714546,
+        "name": "native (OFF)",
+        "workflow": "Software PrusaLink native verification",
+        "run_id": 53231591447,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713779,
+        "name": "native (OFF)",
+        "workflow": "Software signed API native verification",
+        "run_id": 53231591351,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714012,
+        "name": "native (ON)",
+        "workflow": "Software signed API native verification",
+        "run_id": 53231591351,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714094,
+        "name": "native (ON)",
+        "workflow": "Software API wire native verification",
+        "run_id": 53231591378,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714457,
+        "name": "native (OFF)",
+        "workflow": "Software API wire native verification",
+        "run_id": 53231591378,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713965,
+        "name": "native (ON)",
+        "workflow": "Software protocol messages native verification",
+        "run_id": 53231591448,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714315,
+        "name": "native (OFF)",
+        "workflow": "Software protocol messages native verification",
+        "run_id": 53231591448,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713889,
+        "name": "native (ON)",
+        "workflow": "Software WebSocket loopback client native verification",
+        "run_id": 53231591347,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714111,
+        "name": "native (OFF)",
+        "workflow": "Software WebSocket loopback client native verification",
+        "run_id": 53231591347,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714088,
+        "name": "native (ON)",
+        "workflow": "Software HTTP response native verification",
+        "run_id": 53231591364,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714340,
+        "name": "native (OFF)",
+        "workflow": "Software HTTP response native verification",
+        "run_id": 53231591364,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713705,
+        "name": "native (OFF)",
+        "workflow": "Software candidate ESP32-C3 API pre-authentication link",
+        "run_id": 53231591320,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714002,
+        "name": "native (ON)",
+        "workflow": "Software candidate ESP32-C3 API pre-authentication link",
+        "run_id": 53231591320,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714038,
+        "name": "isolated-link",
+        "workflow": "Software candidate ESP32-C3 API pre-authentication link",
+        "run_id": 53231591320,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714079,
+        "name": "native (OFF)",
+        "workflow": "Software Bambu report native verification",
+        "run_id": 53231591450,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714216,
+        "name": "native (ON)",
+        "workflow": "Software Bambu report native verification",
+        "run_id": 53231591450,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714122,
+        "name": "native (OFF)",
+        "workflow": "Software MQTT loopback client native verification",
+        "run_id": 53231591453,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714447,
+        "name": "native (ON)",
+        "workflow": "Software MQTT loopback client native verification",
+        "run_id": 53231591453,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713953,
+        "name": "native (ON)",
+        "workflow": "Software candidate native verification",
+        "run_id": 53231591395,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714219,
+        "name": "native (OFF)",
+        "workflow": "Software candidate native verification",
+        "run_id": 53231591395,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713648,
+        "name": "native (ON)",
+        "workflow": "Software transport native verification",
+        "run_id": 53231591361,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713937,
+        "name": "native (OFF)",
+        "workflow": "Software transport native verification",
+        "run_id": 53231591361,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713657,
+        "name": "native (OFF)",
+        "workflow": "Software config status native verification",
+        "run_id": 53231591313,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713985,
+        "name": "native (ON)",
+        "workflow": "Software config status native verification",
+        "run_id": 53231591313,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713288,
+        "name": "native (ON)",
+        "workflow": "Software API ingress native verification",
+        "run_id": 53231591172,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713489,
+        "name": "native (OFF)",
+        "workflow": "Software API ingress native verification",
+        "run_id": 53231591172,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714475,
+        "name": "plan-consistency",
+        "workflow": "Development workflow consistency",
+        "run_id": 53231591443,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714401,
+        "name": "isolated-link",
+        "workflow": "Software isolated libsodium signed API target",
+        "run_id": 53231591503,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714583,
+        "name": "native (OFF)",
+        "workflow": "Software isolated libsodium signed API target",
+        "run_id": 53231591503,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714635,
+        "name": "native (ON)",
+        "workflow": "Software isolated libsodium signed API target",
+        "run_id": 53231591503,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713360,
+        "name": "isolated-link",
+        "workflow": "Software candidate ESP32-C3 advisory link",
+        "run_id": 53231591269,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713547,
+        "name": "native (OFF)",
+        "workflow": "Software candidate ESP32-C3 advisory link",
+        "run_id": 53231591269,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713561,
+        "name": "native (ON)",
+        "workflow": "Software candidate ESP32-C3 advisory link",
+        "run_id": 53231591269,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845714161,
+        "name": "linux-sdk",
+        "workflow": "Software actual SDK TLS runtime",
+        "run_id": 53231591406,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713335,
+        "name": "isolated-link",
+        "workflow": "Software isolated signed HTTP exchange",
+        "run_id": 53231591238,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713643,
+        "name": "native (OFF)",
+        "workflow": "Software isolated signed HTTP exchange",
+        "run_id": 53231591238,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845713674,
+        "name": "native (ON)",
+        "workflow": "Software isolated signed HTTP exchange",
+        "run_id": 53231591238,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845392057,
+        "name": "neutral-specification",
+        "workflow": "Neutral specification consistency",
+        "run_id": 53231491666,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845391754,
+        "name": "docs-consistency",
+        "workflow": "Documentation consistency",
+        "run_id": 53231491664,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845391675,
+        "name": "plan-consistency",
+        "workflow": "Development workflow consistency",
+        "run_id": 53231491730,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164845391936,
+        "name": "review-preparation",
+        "workflow": "Independent review preparation",
+        "run_id": 53231491720,
+        "status": "completed",
+        "conclusion": "success",
+        "exact": true
+      }
+    ]
+  },
+  "local_focused": {
+    "projection_strict": "22/22",
+    "projection_asan_ubsan": "22/22; local leak detection disabled under sandbox ptrace; hosted sanitizer remains required",
+    "four_provider_decoders": "27/27 directly using original decoders and exact generated case bodies (protocol parse only; Moonraker chronology requires actual owner)",
+    "browser_decoder": "10/10 local exact JS decode with generated vectors; not Chromium/SDK evidence",
+    "python_and_js_syntax": "pass",
+    "diff_check": "pass",
+    "actual_sdk_through_owner": "hosted exact CI required"
+  },
+  "failed_attempts": [],
+  "scope_limits": [
+    "Generated fixture profiles only, no real printer models or firmware inferred. Original source-exposed THERMION technical self-review; no reference implementation copied.",
+    "All four owners submit complete paired local receipt patches; no vendor ordering asserted for Bambu/Prusa/Snapmaker beyond local operation order. Moonraker eventtime is checked only within its selected fixture session.",
+    "A refused operation retains only the actual still-fresh prior report and never grants new receipt or control; fixture view holds receipt metadata, not old values.",
+    "No actual printer, endpoint, credentials, RF/device operation, writes to device, flash, eFuse, OTA, product/independent acceptance, USB Flasher or release. Actual conditional compatibility remains open."
+  ],
+  "next_executable_action": "Rev728 / S09 PF-05 PENDING_EXACT_CI: four provider paired receipt semantics, truthful refused-operation presentation, unknown/idle/paused and reordered operations. Verify 22 projection / 57 SDK / 70 Chromium cases, exact source and record CI; stop after 728. S10 not started.",
+  "expected_new_journeys": [
+    "ambiguous_activity",
+    "inactive_progress",
+    "paused_report",
+    "reordered_refused"
+  ]
+}

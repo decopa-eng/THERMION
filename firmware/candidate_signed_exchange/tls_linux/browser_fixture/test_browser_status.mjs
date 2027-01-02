@@ -34,10 +34,10 @@ const expectedWifiStates=["missing_profile", "first_run", "invalid_input", "test
 assert.deepEqual(wifiPayloads.map(x=>JSON.parse(x).state),expectedWifiStates,"SDK Wi-Fi cases");
 assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_WIFI_JOURNEY 25/25 PASS").length,1);
 const printerPayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_PRINTER_STATE ")).map(x=>x.slice("THERMION_PRODUCT_PRINTER_STATE ".length));
-const printerJourneys=["waiting","current","duplicate_refused","missing","stale","recovered","network_lost","late_refused","restarted","invalid_frame"];
+const printerJourneys=["waiting","current","duplicate_refused","missing","stale","recovered","ambiguous_activity","inactive_progress","paused_report","reordered_refused","network_lost","late_refused","restarted","invalid_frame"];
 const expectedPrinterStates=[[null,"unselected"],...["bambu","klipper","prusa","snapmaker"].flatMap(p=>printerJourneys.map(s=>[p,s]))];
 assert.deepEqual(printerPayloads.map(x=>{const v=JSON.parse(x);return [v.provider,v.state]}),expectedPrinterStates,"SDK printer journeys");
-assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_PRINTER_JOURNEY 41/41 PASS").length,1);
+assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_PRINTER_JOURNEY 57/57 PASS").length,1);
 const diagnosticPayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_DIAGNOSTICS_STATE ")).map(x=>x.slice("THERMION_PRODUCT_DIAGNOSTICS_STATE ".length));
 const expectedDiagnostic=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart"];
 assert.deepEqual(diagnosticPayloads.map(x=>JSON.parse(x).case),expectedDiagnostic);
@@ -733,12 +733,12 @@ try {
   };
   for(let i=0;i<printerPayloads.length;i++)await printerCheck(printerPayloads[i],expectedPrinterStates[i][1]);
   const knownPrinter=printerPayloads[2];const printerPatch=p=>JSON.stringify({...JSON.parse(knownPrinter),...p});
-  for(const bad of [null,"{",printerPatch({fixture_model:999}),printerPatch({progress_permille:1001}),printerPatch({progress_age_us:500001}),printerPatch({trust:"admitted"}),knownPrinter.replace('"schema":1','"schema":2,"schema":1'),knownPrinter+" ".repeat(1024)])await printerCheck(bad,"invalid");
+  for(const bad of [null,"{",printerPatch({fixture_model:999}),printerPatch({progress_permille:1001}),printerPatch({progress_age_us:500001}),printerPatch({trust:"admitted"}),knownPrinter.replace('"schema":1','"schema":2,"schema":1'),knownPrinter+" ".repeat(1024),printerPatch({activity_age_us:JSON.parse(knownPrinter).progress_age_us+1}),printerPatch({activity:"idle"}),printerPatch({chamber:0}),printerPatch({dialect:"prusalink_status"})])await printerCheck(bad,"invalid");
   assert.equal(await evaluate('fetch("/printer-fixture/state",{method:"POST",body:"test"}).then(r=>r.status)'),405);
   assert(requests.slice(printerStart).every(r=>!r.cookie&&!r.auth&&["/printer-fixture","/printer-fixture/state","/favicon.ico"].includes(r.path)));
   printerEnabled=false;
-  console.log("THERMION_BROWSER_PRINTER 50/50 PASS");
-  console.log("THERMION_PRODUCT_PRINTER_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_FOUR_PROVIDER_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:41,browser_cases:50,provider_families:["bambu","klipper","prusa","snapmaker"],external_peer:false,device_write:false,physical_acceptance:false,sdk_payload_sha256:printerPayloads.map(x=>sha(Buffer.from(x)))}));
+  console.log("THERMION_BROWSER_PRINTER 70/70 PASS");
+  console.log("THERMION_PRODUCT_PRINTER_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_FOUR_PROVIDER_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:57,browser_cases:70,provider_families:["bambu","klipper","prusa","snapmaker"],external_peer:false,device_write:false,physical_acceptance:false,sdk_payload_sha256:printerPayloads.map(x=>sha(Buffer.from(x)))}));
   diagnosticEnabled=true;
   const diagnosticStart=requests.length;
   await call("Page.navigate",{url:origin+"/diagnostics-fixture"},session);

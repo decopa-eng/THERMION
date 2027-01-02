@@ -12,7 +12,7 @@ class PrinterReceiptPresentation final {
     pa::AdvisoryConfig const profile_;
     SessionToken const session_;
     Receipt activity_{},progress_{};
-    std::optional<NetworkTick> last_{};
+    std::optional<NetworkTick> last_{},last_evaluated_{};
     bool retired_{};
     template<class T> [[nodiscard]] AdvisoryDisplayField<T> field(pa::AdvisoryPatch<T> const& value,
         std::uint64_t revision,NetworkTick evaluated,NetworkTick now,Receipt& receipt) noexcept {
@@ -59,6 +59,20 @@ public:
            (o.activity&&o.activity->value&&!valid_display_activity(*o.activity->value))||
            (o.progress_permille&&o.progress_permille->value&&*o.progress_permille->value>1000))
             return retire(D::invalid);
+        // These four selected fixture dialects publish a COMPLETE paired
+        // report (including explicit unknowns), not independently merged
+        // activity/progress patches. The same local receipt/revision must
+        // bind both fields. Do not give an inactive or unknown job progress
+        // authority, even if the contradiction has already expired.
+        if((last_evaluated_&&*o.evaluated_at<*last_evaluated_)||
+           static_cast<bool>(o.activity)!=static_cast<bool>(o.progress_permille)||
+           sample.revisions.activity!=sample.revisions.progress||
+           (o.activity&&o.activity->observed_at!=o.progress_permille->observed_at)||
+           (o.progress_permille&&o.progress_permille->value&&
+            (!o.activity||(o.activity->value!=pa::PrinterActivity::printing&&
+                           o.activity->value!=pa::PrinterActivity::paused))))
+            return retire(D::invalid);
+        last_evaluated_=o.evaluated_at;
         auto activity=field(o.activity,sample.revisions.activity,*o.evaluated_at,*now,activity_);
         auto progress=field(o.progress_permille,sample.revisions.progress,*o.evaluated_at,*now,progress_);
         if(activity.state==D::invalid||progress.state==D::invalid)return retire(D::invalid);

@@ -179,11 +179,11 @@ def main():
     print(printer.stderr,end="",file=sys.stderr)
     printer_states=[json.loads(line.removeprefix("THERMION_PRODUCT_PRINTER_STATE ")) for line in printer.stdout.splitlines()
                     if line.startswith("THERMION_PRODUCT_PRINTER_STATE ")]
-    journeys=["waiting","current","duplicate_refused","missing","stale","recovered","network_lost",
+    journeys=["waiting","current","duplicate_refused","missing","stale","recovered","ambiguous_activity","inactive_progress","paused_report","reordered_refused","network_lost",
               "late_refused","restarted","invalid_frame"]
     expected=[(None,"unselected")]+[(p,s) for p in ("bambu","klipper","prusa","snapmaker") for s in journeys]
     if (printer.returncode or [(x["provider"],x["state"]) for x in printer_states]!=expected or
-            "THERMION_PRODUCT_PRINTER_JOURNEY 41/41 PASS" not in printer.stdout.splitlines()):
+            "THERMION_PRODUCT_PRINTER_JOURNEY 57/57 PASS" not in printer.stdout.splitlines()):
         raise RuntimeError("SDK printer advisory journey failed")
     # Real existing bounded MockDiagnostics owner inside isolated SDK Linux;
     # resource values are explicitly generated structure fixtures, no hardware metrics.

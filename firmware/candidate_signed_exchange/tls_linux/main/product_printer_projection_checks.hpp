@@ -60,5 +60,49 @@ template<class Check> void run(Check check){
         PrinterReceiptPresentation p(cfg,token);auto unknown=known;unknown.observation.progress_permille->value.reset();
         check(p.project(unknown,60).progress_permille.state==D::unknown,"explicit unknown");
     }
+    // Four complete-report dialects share a single receipt and revision.
+    {
+        PrinterReceiptPresentation p(cfg,token);auto mixed=known;mixed.revisions.progress=2;
+        check(p.project(mixed,60).state==D::invalid,"cross-report revision");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto mixed=known;mixed.observation.progress_permille->observed_at=49;
+        check(p.project(mixed,60).state==D::invalid,"cross-report receipt tick");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto mixed=known;mixed.observation.activity.reset();mixed.revisions.activity=0;
+        check(p.project(mixed,60).state==D::invalid,"one-sided report");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto inactive=known;inactive.observation.activity->value=A::idle;
+        check(p.project(inactive,60).state==D::invalid,"idle cannot publish progress");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto uncertain=known;uncertain.observation.activity->value.reset();
+        check(p.project(uncertain,60).state==D::invalid,"unknown activity cannot publish progress");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto expired=known;expired.observation.activity->value=A::fault;
+        check(p.project(expired,151).state==D::invalid,"expired contradiction still invalid");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto first=known;first.observation.evaluated_at=60;
+        (void)p.project(first,60);
+        check(p.project(known,61).state==D::invalid,"backward evaluation at forward clock");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto inactive=known;inactive.observation.activity->value=A::idle;
+        inactive.observation.progress_permille->value.reset();const auto v=p.project(inactive,60);
+        check(v.activity.value==A::idle&&v.progress_permille.state==D::unknown&&!v.progress_permille.value,"idle with unknown progress");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto uncertain=known;uncertain.observation.activity->value.reset();
+        uncertain.observation.progress_permille->value.reset();const auto v=p.project(uncertain,60);
+        check(v.activity.state==D::unknown&&v.progress_permille.state==D::unknown&&!v.progress_permille.value,"explicit paired unknowns");
+    }
+    {
+        PrinterReceiptPresentation p(cfg,token);auto chamber=known;chamber.observation.chamber_milli_c=pa::AdvisoryField<std::int32_t>{50,0};chamber.revisions.chamber=1;
+        check(p.project(chamber,60).state==D::invalid,"unsupported chamber cannot be observed zero");
+    }
 }
 }
