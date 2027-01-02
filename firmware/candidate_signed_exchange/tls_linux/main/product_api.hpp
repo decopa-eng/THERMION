@@ -27,6 +27,31 @@ static_assert(product_api_deadline_valid(5,6));
 static_assert(product_api_deadline_valid(5,2'000'005));
 static_assert(!product_api_deadline_valid(5,2'000'006));
 
+// Request-local observation of the immutable private deadline. An invalid,
+// backwards or elapsed reading retires this admission permanently, even if
+// a subsequent reading would be within the original budget.
+class ProductApiDeadline {
+    std::uint64_t deadline_;
+    std::optional<std::uint64_t> last_{};
+    bool retired_{false};
+public:
+    explicit constexpr ProductApiDeadline(std::uint64_t deadline) noexcept:deadline_(deadline){}
+    [[nodiscard]] constexpr bool observe(std::optional<std::uint64_t> now) noexcept {
+        if(retired_||!product_api_deadline_valid(now,deadline_)||
+           (last_&&now&&*now<*last_)){
+            retired_=true;return false;
+        }
+        last_=now;return true;
+    }
+    [[nodiscard]] constexpr std::optional<std::uint64_t> last() const noexcept{return last_;}
+};
+static_assert([]{ProductApiDeadline d{100};return d.observe(5)&&d.observe(5)&&
+    d.observe(6)&&!d.observe(5)&&!d.observe(7);}());
+static_assert([]{ProductApiDeadline d{100};return d.observe(5)&&
+    !d.observe({})&&!d.observe(6);}());
+static_assert([]{ProductApiDeadline d{100};return d.observe(99)&&
+    !d.observe(100)&&!d.observe(99);}());
+
 enum class ProductApiRoute : std::uint8_t { capabilities,status };
 struct ProductApiRequest {
     unsigned code{400};

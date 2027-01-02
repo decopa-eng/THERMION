@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original THERMION development; generated protocol fixture vectors only, no reference firmware or assets copied."
+  },
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "revision": 725,
+  "status": "PENDING_EXACT_CI",
+  "requirements": [
+    "THM-NR-16-01",
+    "THM-NR-18-01",
+    "THM-NR-18-02",
+    "THM-NR-18-03"
+  ],
+  "input_commit": "5f93a60f73e761e1622bf67d015040a0578ed294",
+  "input_content_tree": "f015ad6e2e466311e71fbd094d96cd7228797c01",
+  "branch": "integration/rev725-api-deadline-witnesses",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json",
+  "previous_verified_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+  "owner_instruction": "Owner explicitly requested S06 / Rev725 only under the post-Rev724 reviewed execution plan; develop, verify, save to main, then stop.",
+  "change": "S06 / PF-08 sticky clock retirement and exact owner/TLS/partial response boundary evidence in isolated read-only SDK fixture.",
+  "changes": [
+    "Request-local SDK deadline observation rejects missing, backwards, elapsed or excessive time permanently, including pre-post, sink start/end and reply boundary. Test-only process-env clock fault limited to first private fixture request, never wire-controlled.",
+    "Actual owner postings, sink calls, replay refusal and successful body counts are independently recorded and reconciled for each private request and process retirement.",
+    "Gateway retains immutable accept-time deadline and sticky clock validity. Response uses bounded 64-byte positive TLS writes, checking remaining time before and after each; already accepted partial bytes cannot be retracted. Truncation is terminal, never retried; GET decoder requires complete body, HEAD preserves parity.",
+    "11 new named witnesses: actual stalled handshake timeout, successful mTLS with injected expiry/missing/rollback after handshake, partial response/no retry and fresh connection, five actual SDK fault cases. Retain all 37 prior markers."
+  ],
+  "expected_connectivity_checks": 31,
+  "expected_native_checks_per_profile": 5515,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_isolated_units": 87,
+  "expected_moon_trials": 3,
+  "expected_product_api_loopback_cases": 48,
+  "expected_wifi_sdk_cases": 16,
+  "expected_wifi_browser_cases": 23,
+  "expected_printer_projection_cases": 12,
+  "expected_printer_sdk_cases": 41,
+  "expected_printer_browser_cases": 50,
+  "local_focused": {
+    "deadline_cpp": "15/15 strict GCC C++23 runtime assertions plus original and new compile-time assertions",
+    "python_syntax": "passed",
+    "python_budget": "sticky missing/rollback/elapsed/no fallback assertions passed",
+    "local_tls_gateway": "6/6 actual local synthetic mutual-TLS gateway with stub owner, not actual SDK evidence; partial GET rejected and HEAD parity",
+    "diff_check": "passed",
+    "actual_sdk": "Hosted exact CI required"
+  },
+  "prior_main_ci": {
+    "head": "5f93a60f73e761e1622bf67d015040a0578ed294",
+    "source_commit": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+    "main_workflows": "4/4 plan main + 6/6 prior Rev724 main",
+    "main_jobs": "4/4 plan main + 8/8 prior Rev724 main",
+    "record_workflows": "4/4 plan + 4/4 prior Rev724",
+    "all_jobs_exact_checkout": [
+      {
+        "id": 164812160937,
+        "name": "native (OFF)",
+        "run_id": 53221248525,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160990,
+        "name": "native (ON)",
+        "run_id": 53221248525,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160741,
+        "name": "review-preparation",
+        "run_id": 53221248517,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812161709,
+        "name": "docs-consistency",
+        "run_id": 53221248469,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160868,
+        "name": "plan-consistency",
+        "run_id": 53221248528,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160717,
+        "name": "neutral-specification",
+        "run_id": 53221248474,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812161065,
+        "name": "linux-sdk",
+        "run_id": 53221248672,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824862,
+        "name": "review-preparation",
+        "run_id": 53221146805,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824887,
+        "name": "neutral-specification",
+        "run_id": 53221146816,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824937,
+        "name": "docs-consistency",
+        "run_id": 53221146871,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811825168,
+        "name": "plan-consistency",
+        "run_id": 53221146810,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160685,
+        "name": "isolated-link",
+        "run_id": 53221248525,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164815871732,
+        "name": "docs-consistency",
+        "run_id": 53222377376,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164815871855,
+        "name": "neutral-specification",
+        "run_id": 53222377252,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164815871652,
+        "name": "review-preparation",
+        "run_id": 53222377289,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164815871615,
+        "name": "plan-consistency",
+        "run_id": 53222377254,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164815452014,
+        "name": "plan-consistency",
+        "run_id": 53222250276,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164815451698,
+        "name": "review-preparation",
+        "run_id": 53222250259,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164815451922,
+        "name": "neutral-specification",
+        "run_id": 53222250315,
+        "conclusion": "success",
+        "exact_checkout": true
+      },
+      {
+        "id": 164815451753,
+        "name": "docs-consistency",
+        "run_id": 53222250320,
+        "conclusion": "success",
+        "exact_checkout": true
+      }
+    ]
+  },
+  "product_roadmap": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
+  "roadmap_packet": "PF-08",
+  "task_ids": [
+    "THM-WP-NET-05",
+    "THM-WP-NET-08",
+    "THM-WP-NET-11",
+    "THM-WP-NET-13",
+    "THM-WP-NET-14",
+    "THM-WP-SEC-04",
+    "THM-WP-SEC-05",
+    "THM-WP-SEC-06",
+    "THM-WP-SEC-12",
+    "THM-WP-TST-15"
+  ],
+  "next_executable_action": "Rev725 S06 / PF-08: verify sticky fail-closed clock observations and one immutable accept-time deadline across TLS, private owner and bounded partial response; 37 prior plus 11 new actual SDK/mTLS boundary witnesses, exact CI and record, non-force main; pause after 725. No S07/Rev726, actual product/network/device/physical admission, writes, USB Flasher, independent/product acceptance or release.",
+  "failed_attempts": [],
+  "expected_diagnostic_sdk_cases": 10,
+  "expected_diagnostic_browser_cases": 19,
+  "expected_maintenance_sdk_cases": 17,
+  "expected_maintenance_browser_cases": 26,
+  "expected_premium_layout_cases": 12,
+  "raw_asset_bound": 16384,
+  "gzip_asset_bound": 8192,
+  "expected_new_boundary_cases": [
+    "handshake_timeout_no_handoff",
+    "handshake_budget_exhausted_after_tls",
+    "gateway_missing_clock_refused",
+    "gateway_rollback_clock_refused",
+    "partial_response_retired_no_retry",
+    "fresh_connection_after_partial_only_one_read",
+    "owner_missing_clock_no_post",
+    "owner_rollback_clock_no_post",
+    "owner_expired_sink_start_retired",
+    "owner_expired_sink_end_retired",
+    "owner_missing_clock_before_reply_retired"
+  ],
+  "expected_owner_summaries": 8,
+  "execution_plan": "spec/POST-REV724-EXECUTION-PLAN.json",
+  "plan_step": "S06",
+  "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
+  "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17"
+}

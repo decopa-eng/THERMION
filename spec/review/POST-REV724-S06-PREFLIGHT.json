@@ -1,0 +1,1993 @@
+{
+  "schema_version": 1,
+  "status": "S06_SCOPED_PREREQUISITES_RECONCILED",
+  "revision_target": 725,
+  "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+  "main_commit": "5f93a60f73e761e1622bf67d015040a0578ed294",
+  "main_tree": "f015ad6e2e466311e71fbd094d96cd7228797c01",
+  "plan": "spec/POST-REV724-EXECUTION-PLAN.json",
+  "plan_sha256": "3790383e2432301efccab76468ab219177f40dccd7cdebc57e7e9ae7f3388a00",
+  "verified_source": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+  "verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json",
+  "verified_receipt_sha256": "12216194069922a719b78c4ced664520a860159a01561b5ea6130945af3e7e9a",
+  "S01": {
+    "prior_rev724_main_record_jobs": [
+      {
+        "id": 164812160937,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248525,
+        "workflow": "Software isolated signed HTTP exchange",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160990,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248525,
+        "workflow": "Software isolated signed HTTP exchange",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160741,
+        "name": "review-preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248517,
+        "workflow": "Independent review preparation",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812161709,
+        "name": "docs-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248469,
+        "workflow": "Documentation consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160868,
+        "name": "plan-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248528,
+        "workflow": "Development workflow consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160717,
+        "name": "neutral-specification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248474,
+        "workflow": "Neutral specification consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812161065,
+        "name": "linux-sdk",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248672,
+        "workflow": "Software actual SDK TLS runtime",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824862,
+        "name": "review-preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221146805,
+        "workflow": "Independent review preparation",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824887,
+        "name": "neutral-specification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221146816,
+        "workflow": "Neutral specification consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824937,
+        "name": "docs-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221146871,
+        "workflow": "Documentation consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811825168,
+        "name": "plan-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221146810,
+        "workflow": "Development workflow consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160685,
+        "name": "isolated-link",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248525,
+        "workflow": "Software isolated signed HTTP exchange",
+        "exact_checkout": true
+      }
+    ],
+    "plan_main_record_jobs": [
+      {
+        "id": 164815871732,
+        "name": "docs-consistency",
+        "run_id": 53222377376,
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164815871855,
+        "name": "neutral-specification",
+        "run_id": 53222377252,
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164815871652,
+        "name": "review-preparation",
+        "run_id": 53222377289,
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164815871615,
+        "name": "plan-consistency",
+        "run_id": 53222377254,
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164815452014,
+        "name": "plan-consistency",
+        "run_id": 53222250276,
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164815451698,
+        "name": "review-preparation",
+        "run_id": 53222250259,
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164815451922,
+        "name": "neutral-specification",
+        "run_id": 53222250315,
+        "conclusion": "success",
+        "exact": true
+      },
+      {
+        "id": 164815451753,
+        "name": "docs-consistency",
+        "run_id": 53222250320,
+        "conclusion": "success",
+        "exact": true
+      }
+    ],
+    "all_success_exact": true,
+    "scope": "12/12 Rev724 source record/main repeat jobs and 8/8 plan main/record jobs. Original Rev724 source exact 8/8 separately in verified receipt."
+  },
+  "S02": {
+    "features": [
+      {
+        "id": "CORE",
+        "primary_packet": "PF-11",
+        "condition": "Physical actuation remains unqualified",
+        "original_disposition": "REQUIRED_DESIGN_SCOPE",
+        "proposed_disposition": "REQUIRED_PRODUCT_DESIGN",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "MODES",
+        "primary_packet": "PF-10",
+        "condition": "Mode contract and board capability; no numeric defaults",
+        "original_disposition": "PLANNED_REVIEW_REQUIRED",
+        "proposed_disposition": "PLANNED_REVIEW_REQUIRED",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "RADIO",
+        "primary_packet": "PF-04",
+        "condition": "Trust, resource and local-control separation",
+        "original_disposition": "PLANNED_REVIEW_REQUIRED",
+        "proposed_disposition": "PLANNED_REVIEW_REQUIRED",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "WEB",
+        "primary_packet": "PF-01",
+        "condition": "Auth, scope, asset and cache identity",
+        "original_disposition": "PLANNED_REVIEW_REQUIRED",
+        "proposed_disposition": "PLANNED_REVIEW_REQUIRED",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "PRINTER-BAMBU",
+        "primary_packet": "PF-05",
+        "condition": "Actual selected model/firmware/dialect evidence",
+        "original_disposition": "CONDITIONAL_PROVIDER",
+        "proposed_disposition": "CONDITIONAL_PROVIDER",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "PRINTER-KLIPPER",
+        "primary_packet": "PF-05",
+        "condition": "Actual selected model/configured objects and dialect",
+        "original_disposition": "CONDITIONAL_PROVIDER",
+        "proposed_disposition": "CONDITIONAL_PROVIDER",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "PRINTER-SNAPMAKER",
+        "primary_packet": "PF-05",
+        "condition": "Actual selected model/dialect evidence",
+        "original_disposition": "CONDITIONAL_PROVIDER",
+        "proposed_disposition": "CONDITIONAL_PROVIDER",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "PRINTER-PRUSA",
+        "primary_packet": "PF-05",
+        "condition": "Actual selected model/firmware/provider evidence",
+        "original_disposition": "CONDITIONAL_PROVIDER",
+        "proposed_disposition": "CONDITIONAL_PROVIDER",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "NET-TRANSPORT",
+        "primary_packet": "PF-03",
+        "condition": "Select explicit transports and trust; no mandatory all-protocol build",
+        "original_disposition": "CONDITIONAL_SELECTION",
+        "proposed_disposition": "CONDITIONAL_SELECTION",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "BLE",
+        "primary_packet": "PF-16",
+        "condition": "Security and resource review",
+        "original_disposition": "CONDITIONAL_SELECTION",
+        "proposed_disposition": "CONDITIONAL_SELECTION",
+        "disposition_step": "S21",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "FAN-VARIABLE",
+        "primary_packet": "PF-10",
+        "condition": "No presumed capability",
+        "original_disposition": "CONDITIONAL_HARDWARE",
+        "proposed_disposition": "CONDITIONAL_HARDWARE",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "AUTO-MATERIAL",
+        "primary_packet": "PF-16",
+        "condition": "Separate owner scope and authority review",
+        "original_disposition": "UNSELECTED",
+        "proposed_disposition": "UNSELECTED",
+        "disposition_step": "S21",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "HA",
+        "primary_packet": "PF-16",
+        "condition": "Separate scope and security review",
+        "original_disposition": "UNSELECTED",
+        "proposed_disposition": "UNSELECTED",
+        "disposition_step": "S21",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "PEER",
+        "primary_packet": "PF-16",
+        "condition": "Advisory only; no remote safety authority",
+        "original_disposition": "FUTURE_NOT_ADMITTED",
+        "proposed_disposition": "FUTURE_NOT_ADMITTED",
+        "disposition_step": "S21",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "SAFETY-MCU",
+        "primary_packet": "PF-16",
+        "condition": "Not a retrofit instruction",
+        "original_disposition": "FUTURE_NOT_ADMITTED",
+        "proposed_disposition": "FUTURE_NOT_ADMITTED",
+        "disposition_step": "S21",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "DEVBOARD",
+        "primary_packet": "PF-16",
+        "condition": "Separate profile, no product I/O; production exclusion",
+        "original_disposition": "CONDITIONAL_SELECTION",
+        "proposed_disposition": "CONDITIONAL_SELECTION",
+        "disposition_step": "S21",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "OTA-USB",
+        "primary_packet": "PF-07",
+        "condition": "Qualified exact image/board identity, no operation authorized",
+        "original_disposition": "PLANNED_REVIEW_REQUIRED",
+        "proposed_disposition": "PLANNED_REVIEW_REQUIRED_SUBSCOPE",
+        "disposition_step": "S02",
+        "actual_selected": null,
+        "actual_admitted": false
+      },
+      {
+        "id": "POST-PRINT-HEAT",
+        "primary_packet": "PF-16",
+        "condition": "Separate owner scope and qualified authority/protection review",
+        "original_disposition": "UNSELECTED",
+        "proposed_disposition": "UNSELECTED",
+        "disposition_step": "S21",
+        "actual_selected": null,
+        "actual_admitted": false
+      }
+    ],
+    "profiles": [
+      {
+        "id": "host_mock",
+        "actual_product": false
+      },
+      {
+        "id": "isolated_sdk_linux",
+        "actual_product": false
+      },
+      {
+        "id": "non_actuating_C3",
+        "actual_product": false
+      },
+      {
+        "id": "proposed_actual_product",
+        "admitted": false
+      }
+    ],
+    "actual_features_selected": 0,
+    "required_core_radio_web_retained": true,
+    "scope": "Read-only fixture improvement; no chosen actual provider, device or credentials."
+  },
+  "S03": {
+    "original_decisions": [
+      {
+        "id": "D01",
+        "question": "Board revision, pin/net roles, polarity, variants and peripheral lifecycle",
+        "original_closure": "Qualified isolated board and revision evidence",
+        "primary_packet": "PF-09",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Qualified board, sensor, local input and recovery prerequisites"
+      },
+      {
+        "id": "D02",
+        "question": "Independent protection, allowable thermal envelope, fault/revoke thresholds and deadline",
+        "original_closure": "Qualified protection and independently reviewed limits",
+        "primary_packet": "PF-10",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Thermal core, local modes and independent safety qualification"
+      },
+      {
+        "id": "D03",
+        "question": "Monotonic clock, timing, watchdog, interrupt and response budgets",
+        "original_closure": "Effective timebase and measured worst-case service",
+        "primary_packet": "PF-10",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Thermal core, local modes and independent safety qualification"
+      },
+      {
+        "id": "D04",
+        "question": "Sensor identities, reference chain, range, calibration, uncertainty and freshness limits",
+        "original_closure": "Independent metrology and approved validity envelope",
+        "primary_packet": "PF-09",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Qualified board, sensor, local input and recovery prerequisites"
+      },
+      {
+        "id": "D05",
+        "question": "Fan/load capabilities, feedback and protective cooling conditions",
+        "original_closure": "Qualified actual feedback and protection review",
+        "primary_packet": "PF-10",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Thermal core, local modes and independent safety qualification"
+      },
+      {
+        "id": "D06",
+        "question": "Regulation algorithm parameters, plant model, switching and performance envelope",
+        "original_closure": "Independent model and qualified matched plant",
+        "primary_packet": "PF-10",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Thermal core, local modes and independent safety qualification"
+      },
+      {
+        "id": "D07",
+        "question": "Effective SDK, toolchain, libc, ABI, build roots, dependency lock and test profiles",
+        "original_closure": "Actual generated and linked evidence",
+        "primary_packet": "PF-00",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Exact baseline, product scope and separation"
+      },
+      {
+        "id": "D08",
+        "question": "Control modes, source precedence, session lease, re-arm and associated AUTO policy",
+        "original_closure": "Reviewed behavioral policy and original tests",
+        "primary_packet": "PF-10",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Thermal core, local modes and independent safety qualification"
+      },
+      {
+        "id": "D09",
+        "question": "Printer models, dialects, supported fields, optional integration scope",
+        "original_closure": "Authorized provider-specific evidence and selection",
+        "primary_packet": "PF-05",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Selected printer advisory product experience"
+      },
+      {
+        "id": "D10",
+        "question": "Config schema, defaults, migration, durable fault and reset preservation",
+        "original_closure": "Reviewed neutral schema and fault/transaction tests",
+        "primary_packet": "PF-02",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Durable non-operational configuration and fault presentation"
+      },
+      {
+        "id": "D11",
+        "question": "Authentication, trust roots, credential lifecycle, exposure and provisioning policy",
+        "original_closure": "Threat review and security/ownership evidence",
+        "primary_packet": "PF-03",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Versioned application API, read-only HTTP and scoped secure service"
+      },
+      {
+        "id": "D12",
+        "question": "Actual flash/boot identity, layout, rollback, security state and compatible recovery",
+        "original_closure": "Qualified identity, link and recovery evidence",
+        "primary_packet": "PF-07",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Maintenance and offline firmware recovery"
+      },
+      {
+        "id": "D13",
+        "question": "RF profile, reconnect/scan policy, service and workload envelope",
+        "original_closure": "Matched radio measurements and control continuity",
+        "primary_packet": "PF-04",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Wi-Fi first-run setup and readiness lifecycle"
+      },
+      {
+        "id": "D14",
+        "question": "Resource bounds, ownership, queue/parser limits and failure policy",
+        "original_closure": "Original resource ledger, measured peaks and failure tests",
+        "primary_packet": "PF-06",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Passive diagnostics, resource and bounded ownership evidence"
+      },
+      {
+        "id": "D15",
+        "question": "Flash, RAM, CPU and Wi-Fi baseline and acceptance budgets",
+        "original_closure": "Eight fixed product optimization receipts",
+        "primary_packet": "PF-12",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Integrated acceptance and four-lane product resources"
+      },
+      {
+        "id": "D16",
+        "question": "Original logo asset, local gestures, UI contract and accessibility",
+        "original_closure": "Approved assets, revision and accessibility review",
+        "primary_packet": "PF-01",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Product-facing web and local UI journey (first implementation Rev716)"
+      },
+      {
+        "id": "D17",
+        "question": "Independent reviewer/implementer, allowed inputs, licenses and scope admission",
+        "original_closure": "Actual separate role/provenance review",
+        "primary_packet": "PF-15",
+        "preparation_step": "S03",
+        "independent_step": "Q01",
+        "status": "OPEN",
+        "technical_preparation_owner": "SOLE_AGENT",
+        "actual_decision_authority": "ACTUAL_QUALIFIED_REVIEWER_AND_OWNER_AS_APPLICABLE",
+        "scope": "Provenance, security decisions, applicability and independent review"
+      }
+    ],
+    "historical_decision_registry": "spec/review/DECISIONS.json",
+    "historical_registry_sha256": "b3ad79bf538cef0a41a654c51c5dd889374b0516be88d949a391f00dea0da841",
+    "historical_pending": [
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-01-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-01-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-01-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-02-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-02-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-02-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-03-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-03-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-03-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-03-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-04-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-04-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-04-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-05-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-05-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-06-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-06-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-06-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-06-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-07-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-07-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-07-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-07-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-07-05",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-08-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-08-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-08-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-08-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-09-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-09-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-09-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-09-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-10-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-10-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-10-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-11-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-11-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-11-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-11-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-11-05",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-11-06",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-12-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-12-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-12-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-13-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-13-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-14-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-14-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-14-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-15-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-15-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-15-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-15-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-16-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-16-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-16-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-17-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-17-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-17-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-18-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-18-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-18-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-18-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-19-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-19-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-19-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-19-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-20-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-20-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-20-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-21-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-21-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-21-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-21-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-22-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-22-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-22-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-22-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-22-05",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-23-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-23-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-23-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-24-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-24-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-24-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-24-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-25-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-25-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "REQUIREMENT",
+        "id": "THM-NR-25-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-001",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-002",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-003",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-004",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-005",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-006",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-007",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-008",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-009",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-010",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-011",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-012",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-013",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "SAFETY",
+        "id": "THM-SAF-014",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "CORE",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "MODES",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "RADIO",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "WEB",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "PRINTER-BAMBU",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "PRINTER-KLIPPER",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "PRINTER-SNAPMAKER",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "PRINTER-PRUSA",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "NET-TRANSPORT",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "BLE",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "FAN-VARIABLE",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "AUTO-MATERIAL",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "HA",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "PEER",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "SAFETY-MCU",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "DEVBOARD",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "OTA-USB",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "FEATURE",
+        "id": "POST-PRINT-HEAT",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D05",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D06",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D07",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D08",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D09",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D10",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D11",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D12",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D13",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D14",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D15",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D16",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "OPEN_DECISION",
+        "id": "D17",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R05",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R06",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R07",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R08",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R09",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R10",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R11",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R12",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R13",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R14",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R15",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "RISK",
+        "id": "R16",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_contracts",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_platform",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_board",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_hal",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_actuator_hal",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_sensor",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_safety",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_output_gate",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_regulation",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_heater",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_fan",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_modes",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_runtime",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_config",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_storage",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_wifi",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_tls",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_http",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_mqtt",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_websocket",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_auth",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_api",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_provisioning",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_printer_common",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_printer_bambu",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_printer_klipper",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_printer_snapmaker",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_printer_prusa",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_local_ui",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_web_ui",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_update",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_diagnostics",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "MODULE",
+        "id": "thm_app",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-01",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-02",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-03",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-04",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-05",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-06",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-07",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-08",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-09",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-10",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-11",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-12",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-13",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-14",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-15",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-16",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-17",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-18",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-19",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-20",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-21",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-22",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-23",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-24",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-25",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-26",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-27",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-28",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-29",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-30",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-31",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-32",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-33",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-34",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-35",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-36",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-37",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-38",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-39",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-40",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-41",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-42",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-43",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-44",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-45",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-46",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-47",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-48",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-49",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-50",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-51",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-52",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-53",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-54",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-55",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-56",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-57",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-58",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-59",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-60",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-61",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      },
+      {
+        "type": "PORT",
+        "id": "BIND-62",
+        "disposition": "PENDING_INDEPENDENT_REVIEW"
+      }
+    ],
+    "safety_ids": [
+      "THM-SAF-001",
+      "THM-SAF-002",
+      "THM-SAF-003",
+      "THM-SAF-004",
+      "THM-SAF-005",
+      "THM-SAF-006",
+      "THM-SAF-007",
+      "THM-SAF-008",
+      "THM-SAF-009",
+      "THM-SAF-010",
+      "THM-SAF-011",
+      "THM-SAF-012",
+      "THM-SAF-013",
+      "THM-SAF-014"
+    ],
+    "p0_gates": [
+      "G-P0-01",
+      "G-P0-02",
+      "G-P0-03",
+      "G-P0-04",
+      "G-P0-05"
+    ],
+    "intake_required_fields": [
+      "source_commit",
+      "source_tree",
+      "profile_scope",
+      "issuer",
+      "independent_reviewer_if_required",
+      "evidence_sha256",
+      "validity",
+      "limitations",
+      "disposition"
+    ],
+    "new_actual_evidence_submitted": false,
+    "scope": "All existing open obligations preserved; no actual independent/physical decision."
+  },
+  "S04": {
+    "source_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-DEADLINE-REV724-VERIFIED.json",
+    "retained_inventory_sha256": "21b588d673a54e1f082da47c84c61c5e6a7828c319926a5202adab6001b90e75",
+    "source_dependency_lock_sha256": "3bbf9c61ecc8b2dc155e43e363dabeae4b96a02a875f70f1f04635ec088df747",
+    "observed_notices_sha256": "6d3541d9a19d76b722ba9799e7fc92e7bb45a7b743640912539679ada2040482",
+    "partial_spdx_sha256": "549308d09919d4160deaa4cd2475dacd468cca1cfc06d813cd10f655f4bf8cac",
+    "unresolved_load_dispositions": {
+      "EXTRACTION_OR_DISCARD_OBSERVED_RETENTION_UNRESOLVED": 16,
+      "NO_POSITIVE_PREAMBLE_OBSERVATION_RETENTION_UNRESOLVED": 9,
+      "POSITIVE_ALLOCATED_MAP_ATTRIBUTION": 50
+    },
+    "unresolved_archive_retention_count": 25,
+    "license_review_complete": false,
+    "threat_register": [
+      {
+        "risk": "stale identity",
+        "mitigation": "Exact fixture boot and config-unavailable identity",
+        "negative_witness_route": "stale_boot, previous_boot_rejected_after_restart, unavailable_config_mismatch"
+      },
+      {
+        "risk": "expiry and clock discontinuity",
+        "mitigation": "Immutable accept-time deadline and sticky failed observation; no renewed send",
+        "negative_witness_route": "37 prior plus Rev725 eleven boundary cases"
+      },
+      {
+        "risk": "unauthorized access",
+        "mitigation": "Synthetic pinned reader, scope and read-only route",
+        "negative_witness_route": "valid_ca_wrong_scope, no_client_certificate, mutation_refused"
+      },
+      {
+        "risk": "secret leakage",
+        "mitigation": "Ephemeral local generated credentials, no logged keys or public credential fields",
+        "negative_witness_route": "unknown_header and exact capability/status schemas; no secret or real peer in plan"
+      },
+      {
+        "risk": "unavailable provider",
+        "mitigation": "Selected local fixture data explicitly unavailable or mock-only",
+        "negative_witness_route": "actual_owner_status_identity, stale_status_truthful"
+      },
+      {
+        "risk": "replay",
+        "mitigation": "One actual owner read, replay refused and no retry after partial response",
+        "negative_witness_route": "private one-shot probe and new boundary counters"
+      },
+      {
+        "risk": "downgrade",
+        "mitigation": "TLS 1.2 minimum, TLS peer/CA validation and plaintext refusal",
+        "negative_witness_route": "wrong_server_ca, wrong_server_name, plaintext_refused; no real endpoint"
+      }
+    ],
+    "scope": "Exact prior selected build inventory, no dependency changes in S06, legal/LOAD disposition remains unresolved; fresh CI must regenerate exact selected evidence."
+  },
+  "S05": {
+    "prior_sdk_9": true,
+    "api_cases": 37,
+    "native_per_profile": 5515,
+    "moon_trials": 3,
+    "browser_cases": {
+      "status": 32,
+      "preference": 20,
+      "wifi": 23,
+      "printer": 50,
+      "diagnostic": 19,
+      "maintenance": 26,
+      "premium": 12
+    },
+    "selected_image_bytes": 695120,
+    "clean_outputs": 10,
+    "target_runtime_executed": false,
+    "new_candidate_required": "6 workflows, 8 jobs exact, 48 API cases including eleven new; source, record and main protocol."
+  },
+  "S24": {
+    "plan_guard": "tools/check_post_rev724_execution_plan.py",
+    "plan_guard_local_passed": true,
+    "negative_plan_mutations_rejected": 26,
+    "promotion_protocol": [
+      "Read live main and verify current automatic CI and exact receipts.",
+      "Select the next unblocked scoped engineering step; identify material gap, exact changed paths, original task and acceptance checks.",
+      "Develop/test/fix; record real local and hosted exact source evidence, no independent claim.",
+      "Require explicit applicable regression floor and exact target/resource evidence or checker-permitted unchanged lineage.",
+      "Create a commit-bound verified receipt and live index updates; run record CI; compare current main and fast-forward non-force.",
+      "Read back exact live main and receipt; record automatic CI rerun as pending until proven. Stop at owner-authorized revision boundary."
+    ],
+    "work_item_receipt_fields": [
+      "step_id",
+      "revision_or_planning_only",
+      "input_main_commit",
+      "tested_source_commit",
+      "tested_tree",
+      "scope",
+      "changed_paths",
+      "source_exposure",
+      "original_task_ids",
+      "acceptance_check_results",
+      "evidence_sha256_and_paths",
+      "run_and_job_ids",
+      "exact_checkout_verified",
+      "limitations",
+      "failure_attempts",
+      "blocked_dependencies",
+      "next_action",
+      "owner_stop_state"
+    ],
+    "next_single_revision": 725,
+    "stop_after_verified": true
+  },
+  "limitations": [
+    "Scoped S06 preflight only, not broader qualification, full provenance/legal closure or formal acceptance. Existing original trace, scope and exact prior evidence reused; no new product feature selection or independent disposition.",
+    "No physical/device/external operation, true product admission, write, flash, OTA, USB Flasher or release."
+  ]
+}

@@ -1051,6 +1051,36 @@ template<std::uint32_t Priority>
 [[gnu::noinline]] void product_api_case(){
     const auto* id=std::getenv("THM_PRODUCT_API_BOOT");
     if(!id||!product_api_boot_valid(id))fail("product API identity");
+    // Test-only fault selection from the inherited process environment, never
+    // from TLS/HTTP or a peer-controlled pipe frame. It affects only the first
+    // private request; all production/platform clock calls are unchanged.
+    auto const* fault_env=std::getenv("THM_PRODUCT_API_DEADLINE_FAULT");
+    const std::string_view fault=fault_env?fault_env:"";
+    if(!fault.empty()&&fault!="missing_admission"&&fault!="rollback_before_post"&&
+       fault!="expired_sink_start"&&fault!="expired_sink_end"&&
+       fault!="missing_before_reply")fail("product API unknown deadline fault");
+    enum class Boundary { admission,before_post,sink_start,sink_end,before_reply };
+    struct Clock {
+        std::uint64_t deadline;
+        ProductApiDeadline bound;
+        std::string_view fault;
+        bool observed_fault{};
+        [[nodiscard]] bool valid(Boundary at) noexcept {
+            auto now=platform_monotonic_tick();
+            if((fault=="missing_admission"&&at==Boundary::admission)||
+               (fault=="missing_before_reply"&&at==Boundary::before_reply)){
+                observed_fault=true;now={};
+            }else if(fault=="rollback_before_post"&&at==Boundary::before_post){
+                auto last=bound.last();
+                if(!last||*last==0)fail("product API rollback witness clock");
+                observed_fault=true;now=*last-1;
+            }else if((fault=="expired_sink_start"&&at==Boundary::sink_start)||
+                     (fault=="expired_sink_end"&&at==Boundary::sink_end)){
+                observed_fault=true;now=deadline;
+            }
+            return bound.observe(now);
+        }
+    };
     static SelectedRuntimeRoot root;
     const auto task=xTaskGetCurrentTaskHandle();
     SdkNetworkOwnerLoop owner(root,task,1000,5000);
@@ -1065,7 +1095,7 @@ template<std::uint32_t Priority>
     std::array<char,product_api_request_limit+1> request{};
     std::array<char,896> body{};
     std::uint64_t turn=100;
-    unsigned attempts=0,dispatches=0,controls=0;
+    unsigned attempts=0,dispatches=0,controls=0,posts=0,sink_calls=0,replays=0;
     constexpr char hex[]="0123456789abcdef";
     const auto nibble=[](char c) noexcept -> int {
         if(c>='0'&&c<='9')return c-'0';
@@ -1141,28 +1171,31 @@ template<std::uint32_t Priority>
         }
         ++attempts;
         const auto parsed=product_api_request({request.data(),length},id,admitted);
-        unsigned code=product_api_deadline_valid(platform_monotonic_tick(),deadline)?parsed.code:503;
+        Clock clock{deadline,ProductApiDeadline{deadline},attempts==1?fault:std::string_view{}};
+        unsigned code=clock.valid(Boundary::admission)?parsed.code:503;
         std::size_t size=0;
+        unsigned posted=0,called=0,replay_refused=0;
         // Re-check before posting an owner turn; do not renew the deadline.
-        if(code==200&&!product_api_deadline_valid(platform_monotonic_tick(),deadline))code=503;
+        if(code==200&&!clock.valid(Boundary::before_post))code=503;
         if(code==200){
             ++turn;
             if(!owner.request_local_read(root,turn)||
                owner.try_advance().network.state!=NetworkLoopState::waiting)
                 fail("product API owner turn");
+            posted=1;++posts;
             struct Context {
                 char const* boot;
                 ProductApiRoute route;
                 std::array<char,896>& body;
-                std::uint64_t deadline;
+                Clock& clock;
                 std::size_t size{};
                 unsigned calls{};
                 bool expired{};
-            } context{id,parsed.route,body,deadline};
+            } context{id,parsed.route,body,clock};
             const SelectedStatusSink sink{&context,[](void* ptr,SelectedStatusResponse const& r) noexcept {
                 auto& c=*static_cast<Context*>(ptr);
                 ++c.calls;
-                if(!product_api_deadline_valid(platform_monotonic_tick(),c.deadline)){
+                if(!c.clock.valid(Boundary::sink_start)){
                     c.expired=true;return false;
                 }
                 if(r.status()!=200||r.content_type()!="application/json"||
@@ -1179,7 +1212,7 @@ template<std::uint32_t Priority>
                         static_cast<int>(r.body().size()),r.body().data()):
                     std::snprintf(c.body.data(),c.body.size(),format,c.boot);
                 if(count<=0||static_cast<std::size_t>(count)>=c.body.size())return false;
-                if(!product_api_deadline_valid(platform_monotonic_tick(),c.deadline)){
+                if(!c.clock.valid(Boundary::sink_end)){
                     c.expired=true;return false;
                 }
                 c.size=static_cast<std::size_t>(count);
@@ -1190,13 +1223,24 @@ template<std::uint32_t Priority>
             if(context.calls!=1||
                thm_selected_status_request_probe(root,owner,true,actual,turn,sink)!=SelectedStatusDelivery::refused||
                context.calls!=1||!root.inhibited())fail("product API one-shot delivery");
+            called=context.calls;sink_calls+=called;replay_refused=1;++replays;
             if(context.expired){
                 if(delivery!=SelectedStatusDelivery::sink_failed)fail("product API expired sink");
                 code=503;
             }else if(delivery!=SelectedStatusDelivery::delivered)fail("product API owner delivery");
-            else if(!product_api_deadline_valid(platform_monotonic_tick(),deadline))code=503;
-            else {++dispatches;size=context.size;}
+            else if(!clock.valid(Boundary::before_reply))code=503;
+            else size=context.size;
         }
+        // Actual owner effects are separate from successful private bodies.
+        // A failed sink consumes the one-shot request; the replay above must
+        // refuse even when the response is discarded.
+        if((attempts==1&&!fault.empty()&&!clock.observed_fault)||!root.inhibited()||
+           std::printf("THERMION_PRODUCT_API_TURN posted=%u sink_calls=%u replay_refused=%u fault=%u inhibited=1\n",
+               posted,called,replay_refused,clock.observed_fault?1U:0U)<0)
+            fail("product API turn evidence");
+        // The evidence line itself is not a reply and cannot renew time.
+        if(code==200&&!clock.valid(Boundary::before_reply)){code=503;size=0;}
+        if(code==200)++dispatches;
         if(std::printf("THERMION_PRODUCT_API_REPLY %u %zu ",code,size)<0)
             fail("product API reply header");
         if(code==200&&parsed.method==thm::WebMethod::get){
@@ -1211,8 +1255,8 @@ template<std::uint32_t Priority>
     const bool inhibited=root.inhibited();
     root.close();
     if(!inhibited||root.owner_available()||
-       std::printf("THERMION_PRODUCT_API_SUMMARY attempts=%u dispatches=%u retired=1 inhibited=1\n",
-          attempts,dispatches)<0||std::fflush(stdout)!=0)
+       std::printf("THERMION_PRODUCT_API_SUMMARY attempts=%u dispatches=%u posts=%u sink_calls=%u replays_refused=%u retired=1 inhibited=1\n",
+          attempts,dispatches,posts,sink_calls,replays)<0||std::fflush(stdout)!=0)
         fail("product API teardown");
     std::exit(0);
 }

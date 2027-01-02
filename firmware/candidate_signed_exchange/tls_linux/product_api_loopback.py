@@ -19,6 +19,7 @@ import time
 
 LIMIT = 192
 DEADLINE_US = 2_000_000
+RESPONSE_CHUNK = 64
 CAP = b" /api/v1/capabilities HTTP/1.1\r\nHost: thermion.local\r\n\r\n"
 REASONS = {200: "OK", 400: "Bad Request", 403: "Forbidden",
            405: "Method Not Allowed", 412: "Precondition Failed",
@@ -30,8 +31,42 @@ def monotonic_us():
     return time.monotonic_ns() // 1000
 
 
-def remaining_seconds(deadline_us):
-    return max(0, deadline_us - monotonic_us()) / 1_000_000
+class ConnectionBudget:
+    """One immutable accept-time deadline; invalid clock retires the budget.
+
+    Test faults supply a single observation, never a replacement deadline.
+    Once retired, even a later valid reading cannot reopen this connection.
+    """
+    def __init__(self):
+        self.last = None
+        self.retired = False
+        self._override = None
+        started = self._read()
+        self.deadline = started + DEADLINE_US if started is not None else None
+        self.last = started
+        self.retired = started is None
+
+    def _read(self):
+        try:
+            override, self._override = self._override, None
+            value = monotonic_us() if override is None else override()
+            return value if type(value) is int and 0 <= value < (1 << 64) - DEADLINE_US else None
+        except (OSError, ValueError, OverflowError):
+            return None
+
+    def fault(self, value):
+        # Only the fixture harness calls this; no wire-controlled clock.
+        self._override = lambda: value
+
+    def remaining_seconds(self):
+        if self.retired:
+            return 0
+        now = self._read()
+        if now is None or now < self.last or now >= self.deadline:
+            self.retired = True
+            return 0
+        self.last = now
+        return (self.deadline - now) / 1_000_000
 
 
 def status_wire(boot, method=b"GET"):
@@ -48,14 +83,16 @@ def http(code, length=0, body=b""):
 
 class Root:
     """One SDK owner for one generated boot identity, with a bounded pipe."""
-    def __init__(self, binary):
+    def __init__(self, binary, fault=""):
         self.boot = secrets.token_hex(16)
         self.buffer = bytearray()
-        self.attempts = self.dispatches = 0
+        self.attempts = self.dispatches = self.posts = self.sink_calls = self.replays = 0
+        self.last_turn = None
         self.proc = subprocess.Popen([str(binary)], stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0,
                                      env=dict(os.environ, THM_TLS_CASE="product_api",
-                                              THM_PRODUCT_API_BOOT=self.boot))
+                                              THM_PRODUCT_API_BOOT=self.boot,
+                                              THM_PRODUCT_API_DEADLINE_FAULT=fault))
         try:
             assert self.line("THERMION_PRODUCT_API_READY ") == self.boot
         except BaseException:
@@ -102,6 +139,15 @@ class Root:
         # Forward the original acceptance deadline, not a renewed budget.
         self.send((b"R " if admitted else b"U ") +
                   f"{deadline_us:016x} ".encode("ascii") + wire.hex().encode())
+        turn = self.line("THERMION_PRODUCT_API_TURN ")
+        fields = dict(part.split("=") for part in turn.split())
+        assert set(fields) == {"posted", "sink_calls", "replay_refused", "fault", "inhibited"}
+        assert all(v in ("0", "1") for v in fields.values()) and fields["inhibited"] == "1"
+        self.last_turn = {k: int(v) for k, v in fields.items()}
+        assert self.last_turn["posted"] == self.last_turn["sink_calls"] == self.last_turn["replay_refused"]
+        self.posts += self.last_turn["posted"]
+        self.sink_calls += self.last_turn["sink_calls"]
+        self.replays += self.last_turn["replay_refused"]
         code, size, encoded = self.line("THERMION_PRODUCT_API_REPLY ").split(" ")
         code, size = int(code), int(size)
         body = b"" if encoded == "-" else bytes.fromhex(encoded)
@@ -111,7 +157,11 @@ class Root:
         assert (code == 200 or (size == 0 and not body))
         self.attempts += 1
         self.dispatches += code == 200
+        assert code != 200 or self.last_turn["posted"] == 1
         return http(code, size, body)
+
+    def counts(self):
+        return self.attempts, self.posts, self.sink_calls, self.replays, self.dispatches
 
     def stale(self):
         self.send(b"S")
@@ -124,7 +174,8 @@ class Root:
             self.send(b"Q")
         result = self.line("THERMION_PRODUCT_API_SUMMARY ")
         assert result == (f"attempts={self.attempts} dispatches={self.dispatches} "
-                          "retired=1 inhibited=1")
+                          f"posts={self.posts} sink_calls={self.sink_calls} "
+                          f"replays_refused={self.replays} retired=1 inhibited=1")
         assert self.proc.wait(timeout=5) == 0
         self.proc.stdin.close()
         self.proc.stdout.close()
@@ -140,8 +191,8 @@ class Root:
 
 
 @contextlib.contextmanager
-def root_owner(binary, cancel=False):
-    owner = Root(binary)
+def root_owner(binary, cancel=False, fault=""):
+    owner = Root(binary, fault)
     try:
         yield owner
         owner.finish(cancel)
@@ -188,30 +239,52 @@ class Gateway:
             # One absolute deadline from socket acceptance, including TLS,
             # frame intake, SDK owner handoff and public response. Never
             # grant a new time budget after a slow handshake or owner turn.
-            deadline = monotonic_us() + DEADLINE_US
+            budget = ConnectionBudget()
+            state["accepted_deadline"] = budget.deadline
             with conn:
                 state["accepted"].set()
                 assert peer[0] == "127.0.0.1"
                 def set_budget(sock):
-                    remaining = remaining_seconds(deadline)
+                    remaining = budget.remaining_seconds()
                     if remaining <= 0:
                         return False
                     sock.settimeout(remaining)
                     return True
                 def send_within(sock, value):
-                    if not set_budget(sock):
-                        return False
-                    sock.sendall(value)
+                    # Bounded positive writes only; each chunk uses the
+                    # original deadline. Already accepted TLS bytes cannot
+                    # be retracted. A truncated response is terminal and
+                    # never retried or treated as a complete delivery.
+                    state["response_size"] = len(value)
+                    while state["written"] < len(value):
+                        if not set_budget(sock):
+                            return False
+                        offset = state["written"]
+                        part = sock.send(value[offset:offset+RESPONSE_CHUNK])
+                        if part <= 0:
+                            return False
+                        state["written"] += part
+                        state["writes"] += 1
+                        if expiry_fault == "partial_response":
+                            budget.fault(budget.deadline)
+                        if budget.remaining_seconds() <= 0:
+                            return False
                     return True
                 def inject_expiry(stage):
                     # Test-only scheduled boundary fault; never an SDK
                     # latency or physical performance measurement.
                     if expiry_fault == stage:
-                        time.sleep(remaining_seconds(deadline) + 0.005)
+                        time.sleep(budget.remaining_seconds() + 0.005)
                 if not set_budget(conn):
                     return
                 with self.ctx.wrap_socket(conn, server_side=True) as secured:
                     state["tls"] = True
+                    if expiry_fault == "handshake_budget":
+                        budget.fault(budget.deadline)
+                    elif expiry_fault == "missing_gateway_clock":
+                        budget.fault(None)
+                    elif expiry_fault == "rollback_gateway_clock":
+                        budget.fault(budget.last-1)
                     if not set_budget(secured):
                         return
                     if not secrets.compare_digest(hashlib.sha256(
@@ -251,8 +324,9 @@ class Gateway:
                     if not set_budget(secured):
                         return
                     state["handoff"] += 1
+                    state["forwarded_deadline"] = budget.deadline
                     try:
-                        response = self.owner.request(bytes(wire), deadline_us=deadline)
+                        response = self.owner.request(bytes(wire), deadline_us=budget.deadline)
                     except OSError as exc:
                         raise RuntimeError("private SDK API handoff failed") from exc
                     # Settle the serialized owner's private response, but
@@ -266,12 +340,15 @@ class Gateway:
                             secured.unwrap().close()
                     except (OSError, ssl.SSLError):
                         pass
-        except (OSError, ssl.SSLError):
+        except (OSError, ssl.SSLError) as exc:
             # No retry, no credential error details, no response on failed
             # handshake, incomplete receive, cancellation or teardown.
-            pass
+            if not state["tls"] and isinstance(exc, TimeoutError):
+                state["handshake_timeout"] = True
         except BaseException as exc:
             state["error"] = exc
+        finally:
+            state["retired"] = True
 
 
 @contextlib.contextmanager
@@ -280,7 +357,9 @@ def active(gateway, allocation_failure=False, expiry_fault=None):
         listener.bind(("127.0.0.1", 0))
         listener.listen(1)
         listener.settimeout(3)
-        state = dict(accepted=threading.Event(), tls=False, handoff=0, sent=False)
+        state = dict(accepted=threading.Event(), tls=False, handoff=0, sent=False,
+                     accepted_deadline=None, forwarded_deadline=None, written=0,
+                     writes=0, response_size=0, handshake_timeout=False, retired=False)
         thread = threading.Thread(target=gateway.serve,
                                   args=(listener, state, allocation_failure, expiry_fault))
         thread.start()
@@ -288,7 +367,7 @@ def active(gateway, allocation_failure=False, expiry_fault=None):
             yield listener.getsockname()[1], state
         finally:
             thread.join(5)
-            assert not thread.is_alive(), "gateway worker not retired"
+            assert not thread.is_alive() and state["retired"], "gateway worker not retired"
             if "error" in state:
                 raise state["error"]
 
@@ -319,14 +398,16 @@ def client(directory, port, wire, credential="reader", ca="root", name="thermion
     return bytes(data)
 
 
-def decoded(data, expected):
+def decoded(data, expected, head_only=False):
     head, _, body = data.partition(b"\r\n\r\n")
     assert _ and head.startswith(f"HTTP/1.1 {expected} ".encode())
     headers = dict(line.split(b": ", 1) for line in head.split(b"\r\n")[1:])
     assert headers[b"Cache-Control"] == b"no-store" and headers[b"Connection"] == b"close"
     length = int(headers[b"Content-Length"])
-    assert not body or len(body) == length
-    assert expected == 200 or (not body and length == 0)
+    if expected == 200:
+        assert length > 0 and ((not body) if head_only else len(body) == length)
+    else:
+        assert not body and length == 0
     return length, json.loads(body) if body else None
 
 
@@ -346,13 +427,16 @@ def verify(binary, directory):
         gateway = Gateway(owner, directory)
 
         def exchange(wire, code, label, attempts=1, dispatched=0, **options):
-            before = owner.attempts, owner.dispatches
+            before = owner.counts()
             with active(gateway, options.pop("allocation_failure", False)) as (port, state):
                 data = client(directory, port, wire, **options)
-            result = decoded(data, code) if code else (0, None)
+            result = decoded(data, code, head_only=wire.startswith(b"HEAD ")) if code else (0, None)
             check((code != 0 or not data) and state["handoff"] == attempts and
-                  (owner.attempts-before[0], owner.dispatches-before[1]) ==
-                  (attempts, dispatched), label)
+                  state["retired"] and
+                  (state["forwarded_deadline"] == state["accepted_deadline"] if attempts
+                   else state["forwarded_deadline"] is None) and
+                  tuple(a-b for a,b in zip(owner.counts(),before)) ==
+                  (attempts, dispatched, dispatched, dispatched, dispatched), label)
             return result
 
         cap_len, cap = exchange(b"GET"+CAP, 200, "capability_get", dispatched=1)
@@ -457,6 +541,99 @@ def verify(binary, directory):
         decoded(data, 412)
         check(state["handoff"] == 1 and new.attempts == 1 and new.dispatches == 0,
               "previous_boot_rejected_after_restart")
+    def boundary(condition, label, owner, before, state):
+        check(condition, label)
+        counts = dict(zip(("attempted", "posted", "sink_calls", "replay_refused", "successful"),
+                          (a-b for a,b in zip(owner.counts(),before))))
+        counts.update(tls=state["tls"], handoff=state["handoff"], written=state["written"],
+                      writes=state["writes"], response_size=state["response_size"],
+                      complete=state["sent"], retired=state["retired"],
+                      handshake_timeout=state["handshake_timeout"],
+                      owner_fault=owner.last_turn["fault"] if state["handoff"] else 0,
+                      owner_inhibited=owner.last_turn["inhibited"] if state["handoff"] else None,
+                      deadline_forwarded=(state["forwarded_deadline"] == state["accepted_deadline"]
+                                          if state["handoff"] else False))
+        print("THERMION_PRODUCT_API_BOUNDARY "+label+" "+
+              json.dumps(counts, separators=(",",":"), sort_keys=True))
+
+    # Each new fault uses a fresh real SDK process or one retired gateway.
+    # Fault-injected ticks are boundary witnesses, not measured latency.
+    with root_owner(binary) as owner:
+        gateway = Gateway(owner, directory)
+        before = owner.counts()
+        with active(gateway) as (port, state):
+            # Withhold TLS bytes until the actual server handshake times out.
+            # No timing threshold asserted against a shared runner's wall clock.
+            with socket.create_connection(("127.0.0.1", port), timeout=5) as conn:
+                assert state["accepted"].wait(3)
+                try:
+                    data = conn.recv(1)
+                except ConnectionResetError:
+                    data = b""
+        boundary(not data and state["handshake_timeout"] and state["retired"] and
+              not state["tls"] and state["handoff"] == state["written"] == 0 and
+              state["forwarded_deadline"] is None and owner.counts() == before,
+              "handshake_timeout_no_handoff",owner,before,state)
+        for fault, label in (
+            ("handshake_budget", "handshake_budget_exhausted_after_tls"),
+            ("missing_gateway_clock", "gateway_missing_clock_refused"),
+            ("rollback_gateway_clock", "gateway_rollback_clock_refused"),
+        ):
+            before = owner.counts()
+            with active(gateway, expiry_fault=fault) as (port, state):
+                data = client(directory, port, b"GET"+CAP)
+            boundary(not data and state["tls"] and state["retired"] and not state["sent"] and
+                  state["handoff"] == state["written"] == 0 and
+                  state["forwarded_deadline"] is None and owner.counts() == before,
+                  label,owner,before,state)
+        before = owner.counts()
+        with active(gateway, expiry_fault="partial_response") as (port, state):
+            data = client(directory, port, b"GET"+CAP)
+        try:
+            decoded(data, 200)
+        except AssertionError:
+            incomplete_refused = True
+        else:
+            incomplete_refused = False
+        boundary(incomplete_refused and state["tls"] and state["retired"] and not state["sent"] and
+              state["handoff"] == 1 and state["writes"] == 1 and
+              0 < state["written"] <= RESPONSE_CHUNK < state["response_size"] and
+              len(data) == state["written"] and
+              data.startswith(b"HTTP/1.1 200 OK\r\n") and
+              b"\r\n\r\n" not in data and
+              state["forwarded_deadline"] == state["accepted_deadline"] and
+              tuple(a-b for a,b in zip(owner.counts(),before)) == (1,1,1,1,1),
+              "partial_response_retired_no_retry",owner,before,state)
+        before = owner.counts()
+        with active(gateway) as (port, state):
+            data = client(directory, port, b"GET"+CAP)
+        _, fresh = decoded(data, 200)
+        boundary(fresh["boot"]["fixture_id"] == owner.boot and state["sent"] and
+              state["retired"] and state["handoff"] == 1 and
+              state["written"] == state["response_size"] == len(data) and
+              state["forwarded_deadline"] == state["accepted_deadline"] and
+              tuple(a-b for a,b in zip(owner.counts(),before)) == (1,1,1,1,1),
+              "fresh_connection_after_partial_only_one_read",owner,before,state)
+    for fault, posted, label in (
+        ("missing_admission", 0, "owner_missing_clock_no_post"),
+        ("rollback_before_post", 0, "owner_rollback_clock_no_post"),
+        ("expired_sink_start", 1, "owner_expired_sink_start_retired"),
+        ("expired_sink_end", 1, "owner_expired_sink_end_retired"),
+        ("missing_before_reply", 1, "owner_missing_clock_before_reply_retired"),
+    ):
+        with root_owner(binary, fault=fault) as owner:
+            before = owner.counts()
+            gateway = Gateway(owner, directory)
+            with active(gateway) as (port, state):
+                data = client(directory, port, b"GET"+CAP)
+            decoded(data, 503)
+            boundary(state["tls"] and state["retired"] and state["sent"] and
+                  state["handoff"] == 1 and
+                  state["forwarded_deadline"] == state["accepted_deadline"] and
+                  owner.counts() == (1,posted,posted,posted,0) and
+                  owner.last_turn == dict(posted=posted, sink_calls=posted,
+                                          replay_refused=posted, fault=1, inhibited=1),
+                  label,owner,before,state)
     print(f"THERMION_PRODUCT_API_LOOPBACK {checks}/{checks} PASS")
     # The fixed total prevents accidentally skipping a named witness.
-    assert checks == 37, checks
+    assert checks == 48, checks
