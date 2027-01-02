@@ -203,6 +203,8 @@ async function stopPrefs(){
   const delivered=output.split(/\r?\n/).filter(x=>x.startsWith("THERMION_PREFERENCE_LOCAL_DELIVERY "));
   assert.deepEqual(delivered,prefOutcomes.filter(x=>x.notified).map(x=>"THERMION_PREFERENCE_LOCAL_DELIVERY "+x.generation+" "+x.detail+" "+x.state),"actual local notification delivery parity");
   console.log("THERMION_PRODUCT_PREFERENCE_NOTIFICATION_DELIVERIES "+delivered.length+"/"+prefOutcomes.length);
+  assert.equal(output.split(/\r?\n/).filter(x=>x==="THERMION_PREFERENCES_SCHEMA_RESTART 5/5 PASS").length,1,"S14 exact SDK storage/readback marker");
+  console.log("THERMION_PREFERENCES_SCHEMA_RESTART 5/5 PASS");
   await rm(prefDir,{recursive:true,force:true,maxRetries:3,retryDelay:100});prefDir=null;
 }
 const files = new Map([["/",{bytes:packed,type:"text/html; charset=utf-8"}]]);
@@ -290,7 +292,7 @@ const server = createServer(async (req,res)=>{
         command="save "+v.generation+" "+v.detail;
       }else if(req.method!=="GET")return refuse();
       const fault=prefFault;prefFault="";
-      const body=await preferenceCommand(["unavailable","wrong_domain","corrupt_schema"].includes(fault)?fault:(fault?fault+" ":"")+command);
+      const body=await preferenceCommand(["unavailable","wrong_domain","corrupt_schema","short_record","long_record","foreign_magic","zero_generation","disabled_detail"].includes(fault)?fault:(fault?fault+" ":"")+command);
       res.writeHead(200,{"Content-Type":"application/json","Content-Length":Buffer.byteLength(body)});res.end(body);
     }catch(e){fixtureErrors.push(String(e));if(!res.headersSent)res.writeHead(503);res.end();}
     return;
@@ -675,8 +677,16 @@ try {
   await turn("domain_recovery",load,"loaded",false,true,true,5,1,false);
   prefFault="corrupt_schema";await turn("invalid_persisted_schema",load,"unavailable",false,false,false,null,null,true);
   await turn("no_automatic_repair",load,"unavailable",false,false,false,null,null,true);
+  const baselinePreferenceOutcomes=prefOutcomes.slice();
+  for(const invalidRecord of ["short_record","long_record","foreign_magic","zero_generation","disabled_detail"]){
+    prefFault=invalidRecord;await turn("compatibility_"+invalidRecord,load,"unavailable",false,false,false,null,null,true);
+  }
+  const compatibilityOutcomes=prefOutcomes.slice(baselinePreferenceOutcomes.length);
+  assert.equal(compatibilityOutcomes.length,5);
   await stopPrefs();prefEnabled=false;
-  console.log("THERMION_PRODUCT_PREFERENCES_EVIDENCE "+JSON.stringify({scope:"SDK_LINUX_EMULATED_NVS_ONLY",partition_table:prefPartition,cases:20,passed:20,owner_outcomes:prefOutcomes,owner_restart:"NVS_DEINIT_INIT_AND_FRESH_OWNER_PER_REQUEST",fault_history_unchanged:true,device_write:false,operational_intent:false,selected_listener_registered:false}));
+  console.log("THERMION_BROWSER_PREFERENCES_COMPATIBILITY 5/5 PASS");
+  console.log("THERMION_PRODUCT_PREFERENCES_COMPATIBILITY_EVIDENCE "+JSON.stringify({scope:"SDK_LINUX_EMULATED_NVS_ONLY",cases:5,passed:5,owner_outcomes:compatibilityOutcomes,raw_record_unchanged:true,fault_history_unchanged:true,actual_device_write:false,automatic_repair:false}));
+  console.log("THERMION_PRODUCT_PREFERENCES_EVIDENCE "+JSON.stringify({scope:"SDK_LINUX_EMULATED_NVS_ONLY",partition_table:prefPartition,cases:20,passed:20,owner_outcomes:baselinePreferenceOutcomes,owner_restart:"NVS_DEINIT_INIT_AND_FRESH_OWNER_PER_REQUEST",fault_history_unchanged:true,device_write:false,operational_intent:false,selected_listener_registered:false}));
   wifiEnabled=true;
   const wifiStart=requests.length;
   await call("Page.navigate",{url:origin+"/wifi-fixture"},session);

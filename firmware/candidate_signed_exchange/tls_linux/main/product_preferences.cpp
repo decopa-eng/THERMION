@@ -5,6 +5,7 @@
 #include "nvs_flash.h"
 #include "esp_private/partition_linux.h"
 #include <array>
+#include <optional>
 #include <charconv>
 #include <cstdio>
 #include <cstdlib>
@@ -42,6 +43,42 @@ void seed(){
 }
 void reopen(){
     check(nvs_flash_deinit_partition("thm_local")==ESP_OK&&nvs_flash_init_partition("thm_local")==ESP_OK,"reopen");
+}
+// Additional S14 malformed-record cases are bounded, named fixture-only
+// injections. Neither the real product nor the browser supplies raw bytes.
+struct InvalidPreference {
+    std::array<std::uint8_t,19> bytes{'T','H','P','1',0,0,0,1,0,0,0,0,0,0,0,5,1,1,0};
+    std::size_t size{18};
+};
+std::optional<InvalidPreference> malformed_preference(std::string_view request){
+    InvalidPreference a;
+    if(request=="short_record")a.size=17;
+    else if(request=="long_record")a.size=19;
+    else if(request=="foreign_magic")a.bytes[3]='2';
+    else if(request=="zero_generation")a.bytes[15]=0;
+    else if(request=="disabled_detail")a.bytes[16]=0;
+    else return {};
+    return a;
+}
+void inject_malformed(InvalidPreference const& a){
+    nvs_handle_t h{};
+    check(nvs_open_from_partition("thm_local","records",NVS_READWRITE,&h)==ESP_OK&&h,"S14 fixture open");
+    check(nvs_set_blob(h,"preferences",a.bytes.data(),a.size)==ESP_OK&&nvs_commit(h)==ESP_OK,"S14 isolated malformed fixture");
+    nvs_close(h);
+}
+void assert_malformed_unchanged(InvalidPreference const& a){
+    // Reopen the emulated partition after the actual refusal; prove no
+    // migration, repair, erase or change to the separate fault history.
+    reopen();
+    nvs_handle_t h{};
+    check(nvs_open_from_partition("thm_local","records",NVS_READONLY,&h)==ESP_OK&&h,"S14 readback");
+    std::array<std::uint8_t,19> bytes{};std::size_t size=bytes.size();
+    check(nvs_get_blob(h,"preferences",bytes.data(),&size)==ESP_OK&&size==a.size&&
+          std::memcmp(bytes.data(),a.bytes.data(),size)==0,"S14 malformed bytes unchanged");
+    constexpr std::array<std::uint8_t,28> expected{'T','H','F','1',0,0,0,1,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,1,0,0,0,1};
+    std::array<std::uint8_t,28> fault{};size=fault.size();
+    check(nvs_get_blob(h,"fault_history",fault.data(),&size)==ESP_OK&&size==fault.size()&&fault==expected,"S14 independent fault history unchanged");
+    nvs_close(h);
 }
 // Explicit interruption before or after the genuine SDK storage callback.
 // No fabricated successful confirmation; an unknown result remains unknown.
@@ -136,6 +173,7 @@ void response(Command c,bool valid,Injection inj,bool unavailable,bool wrong_dom
 }
 [[noreturn]] void product_preferences_fixture(){
     seed();
+    unsigned malformed_cases=0;
     // Private test directory mailbox: serialized bounded regular files only.
     // Browser requests are translated by the closed loopback harness; no
     // socket/listener/credentials/device access exists in this SDK fixture.
@@ -146,18 +184,21 @@ void response(Command c,bool valid,Injection inj,bool unavailable,bool wrong_dom
             check(!std::ferror(in)&&std::fclose(in)==0&&unlink("preference.request")==0,"request");
             std::string_view s(bytes,n);
             if(s=="stop"){
+                if(malformed_cases==5)std::puts("THERMION_PREFERENCES_SCHEMA_RESTART 5/5 PASS");
                 check(nvs_flash_deinit_partition("thm_local")==ESP_OK&&esp_partition_file_munmap()==ESP_OK,"cleanup");
                 std::exit(0);
             }
             Injection inj=Injection::none;bool unavailable=false,wrong_domain=false;
+            const auto malformed=malformed_preference(s);
             // Private test fault lane: never constructed from HTTP input.
-            if(s.starts_with("before ")){inj=Injection::before;s.remove_prefix(7);}
+            if(malformed){inject_malformed(*malformed);s="read";}
+            else if(s.starts_with("before ")){inj=Injection::before;s.remove_prefix(7);}
             else if(s.starts_with("after ")){inj=Injection::after;s.remove_prefix(6);}
             else if(s.starts_with("lost ")){inj=Injection::notification_loss;s.remove_prefix(5);}
             else if(s=="unavailable"){unavailable=true;s="read";}
             else if(s=="wrong_domain"){wrong_domain=true;s="read";}
             else if(s=="corrupt_schema"){
-                // Last test only: explicitly replace one emulated fixture
+                // Explicitly replace one emulated fixture
                 // record with a foreign schema. No repair or erase path.
                 nvs_handle_t h{};
                 constexpr std::array<std::uint8_t,18> invalid{'T','H','P','1',0,0,0,2,0,0,0,0,0,0,0,5,1,1};
@@ -168,6 +209,7 @@ void response(Command c,bool valid,Injection inj,bool unavailable,bool wrong_dom
             Command c{};const bool valid=n<sizeof bytes&&parse(s,c);
             auto* out=std::fopen("preference.pending","wb");check(out!=nullptr,"response open");
             response(c,valid,inj,unavailable,wrong_domain,out);
+            if(malformed){assert_malformed_unchanged(*malformed);++malformed_cases;}
             check(std::fclose(out)==0&&std::rename("preference.pending","preference.response")==0,"publish");
         }
         const timespec pause{0,10000000};(void)nanosleep(&pause,nullptr);
