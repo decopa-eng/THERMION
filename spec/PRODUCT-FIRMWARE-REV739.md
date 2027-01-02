@@ -1,9 +1,11 @@
 # THERMION — Rev739 / S20 PF-13 Deterministic local evidence handover
 
-**PENDING_EXACT_CI**. Input main `d28355f8a9ef0b3a09a484ce04feb14410049c2f`; previous Rev738 record and main CI 10/10 passed. [Candidate](review/CANDIDATE-PRODUCT-HANDOVER-REV739.json).
+**VERIFIED_SCOPED**. Input main `d28355f8a9ef0b3a09a484ce04feb14410049c2f`; previous Rev738 record and main CI 10/10 passed. [Candidate](review/CANDIDATE-PRODUCT-HANDOVER-REV739.json).
 
 Produce and independently re-hash a deterministic local-only handover manifest from the actual two clean selected C3 builds and offline recovery. Bind all ten output identities, compiler, SDK, lock/tree, configuration, six committed support documents, partial SPDX/notice observations and unresolved attribution to the exact source/tree. Reject stale receipts, rebinding, missing or corrupt files, and overclaimed authority. Verify the frozen manifest against the exact source receipt in record CI.
 
 9/9 focused handover tests and 15/15 recovery driver tests passed locally; actual selected C3 package/manifest and recovery verified only in exact target CI.
 
 [User/support and offline recovery guide](../SOFTWARE-HANDOVER.md). Scope is local quarantine evidence; no actual device, product package, independent/product acceptance, binary or notice upload, USB Flasher or release. Original product tasks 0/342; optimization 8/16.
+
+**2027-01-02 — Rev739 / S20 PF-13 VERIFIED_SCOPED.** Exact source `e03e9289c561527ff0ee70dc8e138cb832f78e2b` / tree `b90837a3cf523302e0339f7128790dcd37a3a7c6`, 6/6 workflows, 8/8 exact jobs. Native 5528/5528 each, SDK TLS 9/9, API 68/68, Chromium 32/32 with retained maintenance and other regression floors. Selected C3 695216 B (+0 B), 10/10 equal clean outputs, 10/10 local recovery output hashes, 9/9 handover tests. Canonical manifest SHA-256 `574b94404d55d4043d796ce1e8f9f2d132dab4cea923619737859fd6b92c8fcb`; receipt SHA-256 `8f534d539cd5232e00c673f90b421194f32d78e13c0958ac09ddf6c8f2cfb226`; archive SHA-256 `ff7cbe82e6205e8df2bbdbafdf84e4a9e4a32b2a4aaa127b628536c760632f11`. Six exact committed support documents; legal review and 25 unresolved archives remain OPEN. No binary/artifact upload. Original product 0/342, optimization 8/16. PAUSED_BY_OWNER; S21 / proposed Rev740 on explicit resume. [Manifest](review/SOFTWARE-HANDOVER-REV739.json), [Verified receipt](review/CANDIDATE-PRODUCT-HANDOVER-REV739-VERIFIED.json), [support guide](../SOFTWARE-HANDOVER.md). No actual device, provider, physical/device write, independent/product acceptance, USB Flasher or release.
