@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev727 / S08 PF-04 PENDING_EXACT_CI: terminal stream loss, explicit reconnect and interrupted durable selection; 25 SDK and 34 Chromium cases. Verify source and corrected record CI, then pause. No S09 start; substantive gates open.",
+    "priority": "PAUSED_BY_OWNER after verified Rev727 S08 / PF-04 resilient setup and reconnect: terminal producer loss consumes pending trial, association/IP/trust/application separated, 25 SDK / 34 Chromium cases, old leases and interrupted persistence denied. Actual RF, provisioning and product acceptance remain open. Next only on explicit owner continuation S09 provider-neutral advisory readiness (proposed Rev728), not started. No writes, external/device/physical work, USB Flasher or release.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev727 / S08 PF-04 PENDING_EXACT_CI: terminal stream loss, explicit reconnect and interrupted durable selection; 25 SDK and 34 Chromium cases. Verify source and corrected record CI, then pause. No S09 start; substantive gates open.",
+    "next": "PAUSED_BY_OWNER after verified Rev727 S08 / PF-04 resilient setup and reconnect: terminal producer loss consumes pending trial, association/IP/trust/application separated, 25 SDK / 34 Chromium cases, old leases and interrupted persistence denied. Actual RF, provisioning and product acceptance remain open. Next only on explicit owner continuation S09 provider-neutral advisory readiness (proposed Rev728), not started. No writes, external/device/physical work, USB Flasher or release.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
       "candidate_revision": 727,
       "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727.json",
-      "latest_verified_revision": 726,
-      "latest_verified_commit": "4c2d662b0ab5e0bdfb5c052cf5e624d25d733eed",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-TRUST-REV726-VERIFIED.json",
+      "latest_verified_revision": 727,
+      "latest_verified_commit": "918c965e47f06f81fb8d12b5afcdf9a10a9b3812",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev727 / S08 PF-04 PENDING_EXACT_CI: terminal stream loss, explicit reconnect and interrupted durable selection; 25 SDK and 34 Chromium cases. Verify source and corrected record CI, then pause. No S09 start; substantive gates open.",
+      "next_executable_action": "PAUSED_BY_OWNER after verified Rev727 S08 / PF-04 resilient setup and reconnect: terminal producer loss consumes pending trial, association/IP/trust/application separated, 25 SDK / 34 Chromium cases, old leases and interrupted persistence denied. Actual RF, provisioning and product acceptance remain open. Next only on explicit owner continuation S09 provider-neutral advisory readiness (proposed Rev728), not started. No writes, external/device/physical work, USB Flasher or release.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 726,
-        "sdk_linux_evidence_commit": "4c2d662b0ab5e0bdfb5c052cf5e624d25d733eed",
+        "sdk_linux_evidence_revision": 727,
+        "sdk_linux_evidence_commit": "918c965e47f06f81fb8d12b5afcdf9a10a9b3812",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-TRUST-REV726-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "918c965e47f06f81fb8d12b5afcdf9a10a9b3812",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -108509,7 +108509,7 @@
         "historical_baseline_note": "Rev715 frozen scoped artifact preserved; Rev717 source is newer and not product accepted or released."
       },
       "product_firmware_roadmap": {
-        "status": "PF08_S07_SOFTWARE_TRUST_VERIFIED_PARTIAL_PAUSED_BY_OWNER",
+        "status": "PF04_S08_SOFTWARE_RECONNECT_VERIFIED_PARTIAL_PAUSED_BY_OWNER",
         "roadmap": "PRODUCT-FIRMWARE-ROADMAP.md",
         "machine_readable": "spec/PRODUCT-FIRMWARE-ROADMAP.json",
         "acceptance_matrix": "spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md",
@@ -108537,7 +108537,7 @@
         },
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
-        "first_on_explicit_resume": "OWNER_RESUME_REQUIRED_S08_RECONNECT_NO_SEPARATE_ROUTINE_SOFTWARE_APPROVAL",
+        "first_on_explicit_resume": "OWNER_RESUME_REQUIRED_S09_PROVIDER_NEUTRAL_ADVISORY",
         "firmware_revision_started": false,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
@@ -108546,11 +108546,11 @@
         "product_acceptance": false,
         "release_authorized": false,
         "usb_flasher_in_scope": false,
-        "current_packet": "PF-08",
-        "candidate_revision": 726,
-        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-TRUST-REV726.json",
-        "latest_verified_revision": 726,
-        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-TRUST-REV726-VERIFIED.json",
+        "current_packet": "PF-04",
+        "candidate_revision": 727,
+        "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727.json",
+        "latest_verified_revision": 727,
+        "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json",
         "completed_scoped_packets": [
           "PF-00 proposal",
           "PF-01 fixture UI",
@@ -109431,7 +109431,7 @@
         "next_single_revision": null
       },
       "post_rev724_execution_progress": {
-        "status": "S08_PENDING_EXACT_CI",
+        "status": "S08_VERIFIED_SCOPED_PAUSED_BY_OWNER",
         "plan": "spec/POST-REV724-EXECUTION-PLAN.json",
         "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
         "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17",
@@ -109443,17 +109443,18 @@
           "S05",
           "S24"
         ],
-        "active_step": "S08",
+        "active_step": null,
         "verified_steps": [
           "S06",
-          "S07"
+          "S07",
+          "S08"
         ],
         "candidate_revision": 727,
-        "next_step": null,
+        "next_step": "S09_ON_EXPLICIT_RESUME",
         "actual_qualified_acceptance": false,
         "stop_after_revision": 727,
-        "verified_revision": 726,
-        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-SERVICE-TRUST-REV726-VERIFIED.json"
+        "verified_revision": 727,
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json"
       },
       "product_service_boundary_rev725": {
         "status": "VERIFIED_SCOPED",
@@ -110165,21 +110166,43 @@
         "next_step_on_explicit_resume": "S08 / proposed Rev727"
       },
       "owner_resume_rev727": {
-        "status": "EXPLICIT_OWNER_SINGLE_REVISION_IN_PROGRESS",
+        "status": "COMPLETED_EXPLICIT_OWNER_SINGLE_REVISION",
         "input_revision": 726,
         "verification_target": 727,
         "stop_after_verified": true,
         "scope": "S08/PF-04 resilient setup and reconnect",
         "physical_operation_authorized": false,
-        "completed": []
+        "completed": [
+          727
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null
       },
       "product_setup_reconnect_rev727": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "expected_wifi_sdk_cases": 25,
         "expected_wifi_browser_cases": 34,
         "local_focused_wifi_checks": 106,
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727.json",
-        "actual_qualified_admission": false
+        "actual_qualified_admission": false,
+        "source_commit": "918c965e47f06f81fb8d12b5afcdf9a10a9b3812",
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json",
+        "sdk_cases": 25,
+        "browser_cases": 34,
+        "source_workflows": 36,
+        "source_jobs": 71,
+        "target_image_bytes": 695216
+      },
+      "owner_pause_after_rev727": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 726,
+        "verification_target": 727,
+        "completed": [
+          727
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null,
+        "next_step_on_explicit_resume": "S09 / proposed Rev728"
       }
     },
     "historical_integration_through_rev360": {

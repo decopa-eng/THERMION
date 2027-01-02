@@ -1,6 +1,6 @@
 # THERMION — Rev727 / S08 PF-04 resilient setup and reconnect
 
-**PENDING_EXACT_CI**. Input main `55bfe4248a3160cb21c08ba41a536c598a3f8db9`; verified S07 receipt `CANDIDATE-PRODUCT-SERVICE-TRUST-REV726-VERIFIED.json`. Prior main 6/6 workflows, 8/8 exact jobs; only S08 authorized.
+**VERIFIED_SCOPED; PAUSED_BY_OWNER**. Input main `55bfe4248a3160cb21c08ba41a536c598a3f8db9`; verified S07 receipt `CANDIDATE-PRODUCT-SERVICE-TRUST-REV726-VERIFIED.json`. Prior main 6/6 workflows, 8/8 exact jobs; only S08 authorized.
 
 ## Defect and acceptance
 
@@ -11,3 +11,7 @@
 - Existing requirements THM-NR-17-01/02 and THM-WP-WFO-01/02/03 remain open for actual qualification. Technical self-review only, no writes to a device, OTA, physical, USB Flasher, product acceptance or release.
 
 [Candidate receipt](review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727.json). Stop at verified Rev727; S09 / proposed Rev728 not started.
+
+## Exact verification
+
+**2027-01-02 — Rev727 / S08 PF-04 VERIFIED_SCOPED; PAUSED_BY_OWNER.** Exact final source `918c965e47f06f81fb8d12b5afcdf9a10a9b3812` / tree `2e381101a9b938115e6406b765bd7c6ebc916e5b`: core 6/6 workflows, 8/8 jobs; expanded source 36/36 workflows, 71/71 exact jobs. Prior Rev726 main 8/8. Original source document-index mismatch corrected (index-only 4/4, exact final recheck required), no firmware change. Local strict Wi-Fi owner 106/106 and local ASan/UBSan 106/106 (leak detection disabled under ptrace); actual SDK Wi-Fi 25/25 (16 retained plus nine named states), Chromium Wi-Fi 34/34 (23 retained plus 11), API 68/68, SDK TLS 9/9, signed native 11,030/11,030. Station terminal loss consumes trial without waiting for expiry, reconnect requires fresh generation and evidence; interrupted durable selection is not operational intent. Local status remains available, trust/application unavailable. Selected C3 link-only 695216 B (+96 B), remaining slot 353360 B, clean outputs equal. [Verified receipt](review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json). Formal product 0/342 and optimization 8/16 unchanged; no physical/RF/device/external operation, USB Flasher, write or release. S09 / Rev728 provider-neutral advisory readiness next only on explicit resume; not started.
