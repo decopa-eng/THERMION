@@ -40,7 +40,7 @@ void bootstrap(){
     nvs_close(h);
 }
 void reopen(){check(nvs_flash_deinit_partition("thm_local")==ESP_OK&&nvs_flash_init_partition("thm_local")==ESP_OK,"reopen");}
-enum class Fault {none,before,after};
+enum class Fault {none,before,after,loss_after_success};
 struct Fixture {
     // Explicit single producer in this synchronous isolated process.
     // Its fence is a test fact, never evidence of real SDK RF quiescence.
@@ -81,10 +81,12 @@ struct Fixture {
          [](void* p,WifiSetupRequest const& r,WifiProfileRecord a,WifiProfileRecord b) noexcept {
              auto& f=*static_cast<Fixture*>(p);++f.commits;if(f.fault==Fault::before)return false;
              const bool ok=f.backend.commit(f.backend.context,r,a,b);
+             if(ok&&f.fault==Fault::loss_after_success)f.lose();
              return ok&&f.fault!=Fault::after;
          },[](void* p,WifiSetupRequest const& r) noexcept {auto& f=*static_cast<Fixture*>(p);return f.backend.abort(f.backend.context,r);}},
         {this,[](void* p,WifiSetupAction,WifiSetupRequest const&,NetworkTick) noexcept {return static_cast<Fixture*>(p)->approved;}},
-        events.port(),duration,duration,&slot};
+        events.port(),duration,duration,&slot,{},{},
+        {&events,[](void* p) noexcept {return static_cast<StationEventQueue*>(p)->retired();}}};
     CandidateApplication root{MockSafetyConfig{{11,22,{1,2,3},10,2},7,100,200},NumericMockConfig{2,1,100,5},duration,1,local,{},wifi};
     SdkNetworkOwnerLoop<CandidateApplication> loop{root,task,1000,5000};
     explicit Fixture(Fault injection=Fault::none,bool existing=true):fault(injection){
@@ -169,8 +171,13 @@ struct Fixture {
         auto f=std::make_unique<Fixture>();
         f->snapshot("reconnect_pending",S::idle,{},next,"idle");
         check(f->begin(1,1,20,true)==R::refused&&!f->starts,"stale generation");
+        f->snapshot("stale_generation_refused",S::idle,{},next,"refused");
         check(f->begin(1,2,20,true)==R::testing,"explicit restore");
-        f->associate();check(f->raw().has_value(),"consume association");f->address();
+        f->associate();
+        f->snapshot("reconnect_associated",S::testing,LinkPhase::associated,next,"testing");
+        f->address();
+        f->snapshot("reconnect_ip_pending",S::testing,LinkPhase::addressed,next,"testing");
+        check(!f->root.wifi_network_port().context&&f->root.confirm_wifi_setup(2,true)==R::refused&&!f->commits,"reconnect not admission");
         check(f->root.confirm_wifi_setup(1,true)==R::committed&&f->commits==1,"restore");
         check(!old_port.current(platform_monotonic_tick()),"old session after fresh root");
         f->snapshot("restored",S::admitted,LinkPhase::addressed,next,"committed");
@@ -183,6 +190,8 @@ struct Fixture {
         check(f->root.cancel_wifi_setup(1)==R::canceled&&f->stops==1&&!f->commits,"cancel");
         f->snapshot("canceled",S::canceled,{},next,"canceled");
         check(!f->events.enqueue(StationEvent::ipv4_ready,platform_monotonic_tick()),"late canceled IP");
+        check(f->root.confirm_wifi_setup(1,true)==R::refused&&f->begin(2,2,30)==R::refused&&!f->commits,"canceled replay");
+        f->snapshot("canceled_replay_refused",S::canceled,{},next,"refused");
     }
     reopen();
     {
@@ -190,11 +199,25 @@ struct Fixture {
         check(f->begin(1,2,30)==R::testing,"foreign begin");
         constexpr std::array<std::uint8_t,3> foreign{68,69,70};
         check(!f->events.enqueue_association(foreign,platform_monotonic_tick()),"foreign association");
-        check(f->root.confirm_wifi_setup(1,true)==R::refused&&!f->commits,"foreign no commit");
-        check(f->root.cancel_wifi_setup(1)==R::canceled,"foreign cleanup");
+        check(f->root.confirm_wifi_setup(1,true)==R::canceled&&!f->commits&&f->stops==1,"foreign automatic cleanup without commit");
+        check(f->root.cancel_wifi_setup(1)==R::refused,"foreign cleanup consumed");
         f->snapshot("foreign_event_refused",S::canceled,{},next,"canceled");
     }
     reopen();
+    // Real SDK owner turns must consume terminal event loss immediately,
+    // not leave a misleading testing state or wait for the setup deadline.
+    for(unsigned stage=0;stage<3;++stage){
+        auto f=std::make_unique<Fixture>();
+        check(f->begin(1,2,30)==R::testing,"loss trial");
+        if(stage){f->associate();check(f->raw().has_value(),"loss association");}
+        if(stage==2){f->address();check(f->raw().has_value(),"loss IP");
+            check(!f->events.enqueue(StationEvent::ipv4_ready,platform_monotonic_tick()),"duplicate IP retires attempt");}
+        else f->lose();
+        f->snapshot(stage==0?"loss_before_association":stage==1?"loss_after_association":"duplicate_ip_refused",S::canceled,{},next,"canceled");
+        check(f->stops==1&&!f->commits&&!f->root.wifi_network_port().context&&
+              f->root.confirm_wifi_setup(1,true)==R::refused&&f->begin(2,2,30)==R::refused,"loss consumed; no stale admission");
+        f.reset();reopen();
+    }
     for(auto fault:{Fault::before,Fault::after}){
         auto f=std::make_unique<Fixture>(fault);
         check(f->begin(1,2,30)==R::testing,"fault trial");
@@ -213,6 +236,22 @@ struct Fixture {
         f->snapshot("restart_after_uncertainty",S::idle,{},later,"idle");
         check(!f->starts&&!f->root.wifi_network_port().context,"no auto restore");
     }
+    reopen();
+    constexpr WifiProfileRecord newest{4,40};
+    {
+        auto f=std::make_unique<Fixture>(Fault::loss_after_success);
+        check(f->begin(1,3,40)==R::testing,"commit loss trial");
+        f->associate();check(f->raw().has_value(),"commit loss association");f->address();
+        check(f->root.confirm_wifi_setup(1,true)==R::unknown&&f->commits==1,"durable successful write with lost link is uncertain");
+        f->snapshot("persist_link_lost_after_commit",S::uncertain,{},newest,"unknown");
+        check(!f->root.wifi_network_port().context&&f->begin(2,4,40,true)==R::refused,"no retry after changed durable selection");
+    }
+    reopen();
+    {
+        auto f=std::make_unique<Fixture>();
+        check(f->begin(1,3,40,true)==R::refused&&!f->starts&&!f->commits&&!f->root.wifi_network_port().context,"fresh owner refuses old generation after interrupted intent");
+        f->snapshot("restart_after_link_loss_commit",S::idle,{},newest,"refused");
+    }
     check(nvs_flash_deinit_partition("thm_local")==ESP_OK&&esp_partition_file_munmap()==ESP_OK,"cleanup");
-    std::puts("THERMION_PRODUCT_WIFI_JOURNEY 16/16 PASS");std::fflush(stdout);std::exit(0);
+    std::puts("THERMION_PRODUCT_WIFI_JOURNEY 25/25 PASS");std::fflush(stdout);std::exit(0);
 }

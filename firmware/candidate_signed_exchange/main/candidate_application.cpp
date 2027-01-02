@@ -37,11 +37,11 @@ CandidateApplication::CandidateApplication(thm::MockSafetyConfig const& config,
     }}),preferences_(storage.preferences),faults_(storage.faults,storage.fault_domain),
     image_verifier_(image_policy,{this,[](void* p) noexcept {
         return static_cast<CandidateApplication*>(p)->image_view_;
-    }}),ota_target_(ota_target),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration,wifi.maximum_trial_age),wifi_network_(wifi.network),wifi_credentials_(wifi.local_credentials),
+    }}),ota_target_(ota_target),wifi_setup_(wifi.backend,wifi.approval,wifi.network,wifi.maximum_duration,wifi.maximum_trial_age,wifi.loss),wifi_network_(wifi.network),wifi_credentials_(wifi.local_credentials),
     wifi_stored_credentials_(wifi.stored_credentials),
     wifi_configured_(wifi.backend.context||wifi.backend.read||wifi.backend.stage||wifi.backend.trial||
         wifi.backend.commit||wifi.backend.abort||wifi.approval.context||wifi.approval.check||
-        wifi.network.context||wifi.network.read||wifi.maximum_duration||wifi.maximum_trial_age||wifi.local_credentials||!wifi.stored_credentials.empty())
+        wifi.network.context||wifi.network.read||wifi.maximum_duration||wifi.maximum_trial_age||wifi.local_credentials||!wifi.stored_credentials.empty()||wifi.loss.context||wifi.loss.retired)
 #ifdef ESP_PLATFORM
     ,printer_tls_trust_(wifi.printer_tls_trust)
 #endif

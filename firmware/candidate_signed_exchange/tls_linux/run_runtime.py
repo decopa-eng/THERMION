@@ -167,11 +167,9 @@ def main():
         print(wifi.stderr,end="",file=sys.stderr)
         states=[json.loads(line.removeprefix("THERMION_PRODUCT_WIFI_STATE ")) for line in wifi.stdout.splitlines()
                 if line.startswith("THERMION_PRODUCT_WIFI_STATE ")]
-        expected=["missing_profile","first_run","invalid_input","testing","associated","ip_ready",
-                  "profile_confirmed","connection_lost","old_session_refused","reconnect_pending","restored",
-                  "canceled","foreign_event_refused","persist_failed_before","persist_uncertain_after","restart_after_uncertainty"]
+        expected=["missing_profile", "first_run", "invalid_input", "testing", "associated", "ip_ready", "profile_confirmed", "connection_lost", "old_session_refused", "reconnect_pending", "stale_generation_refused", "reconnect_associated", "reconnect_ip_pending", "restored", "canceled", "canceled_replay_refused", "foreign_event_refused", "loss_before_association", "loss_after_association", "duplicate_ip_refused", "persist_failed_before", "persist_uncertain_after", "restart_after_uncertainty", "persist_link_lost_after_commit", "restart_after_link_loss_commit"]
         if (wifi.returncode or [item["state"] for item in states]!=expected or
-                "THERMION_PRODUCT_WIFI_JOURNEY 16/16 PASS" not in wifi.stdout.splitlines()):
+                "THERMION_PRODUCT_WIFI_JOURNEY 25/25 PASS" not in wifi.stdout.splitlines()):
             raise RuntimeError("SDK Wi-Fi owner journey failed")
     # Original selected provider owners and actual receipt-age expiry; all
     # inputs are locally generated complete MQTT/HTTP frames, not peers.

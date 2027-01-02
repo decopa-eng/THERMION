@@ -30,9 +30,9 @@ assert.equal(payloads.size,3,"actual SDK payloads missing");
 for (const marker of ["THERMION_SDK_SELECTED_STATUS_PROJECTION 3/3","THERMION_SDK_TLS_RUNTIME 9/9"])
   assert.equal(lines.filter(line=>line===marker).length,1,"SDK success marker missing");
 const wifiPayloads = lines.filter(line=>line.startsWith("THERMION_PRODUCT_WIFI_STATE ")).map(line=>line.slice("THERMION_PRODUCT_WIFI_STATE ".length));
-const expectedWifiStates=["missing_profile","first_run","invalid_input","testing","associated","ip_ready","profile_confirmed","connection_lost","old_session_refused","reconnect_pending","restored","canceled","foreign_event_refused","persist_failed_before","persist_uncertain_after","restart_after_uncertainty"];
+const expectedWifiStates=["missing_profile", "first_run", "invalid_input", "testing", "associated", "ip_ready", "profile_confirmed", "connection_lost", "old_session_refused", "reconnect_pending", "stale_generation_refused", "reconnect_associated", "reconnect_ip_pending", "restored", "canceled", "canceled_replay_refused", "foreign_event_refused", "loss_before_association", "loss_after_association", "duplicate_ip_refused", "persist_failed_before", "persist_uncertain_after", "restart_after_uncertainty", "persist_link_lost_after_commit", "restart_after_link_loss_commit"];
 assert.deepEqual(wifiPayloads.map(x=>JSON.parse(x).state),expectedWifiStates,"SDK Wi-Fi cases");
-assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_WIFI_JOURNEY 16/16 PASS").length,1);
+assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_WIFI_JOURNEY 25/25 PASS").length,1);
 const printerPayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_PRINTER_STATE ")).map(x=>x.slice("THERMION_PRODUCT_PRINTER_STATE ".length));
 const printerJourneys=["waiting","current","duplicate_refused","missing","stale","recovered","network_lost","late_refused","restarted","invalid_frame"];
 const expectedPrinterStates=[[null,"unselected"],...["bambu","klipper","prusa","snapmaker"].flatMap(p=>printerJourneys.map(s=>[p,s]))];
@@ -701,12 +701,12 @@ try {
     console.log("THERMION_BROWSER_WIFI_CASE "+expected+" PASS");
   };
   for(let i=0;i<wifiPayloads.length;i++)await wifiCheck(wifiPayloads[i],expectedWifiStates[i]);
-  for(const bad of [null,"{",wifiPayloads[5].replace('"admission":false','"admission":true'),wifiPayloads[6].replace('"trust":"not_admitted"','"trust":"admitted"'),wifiPayloads[6].replace('"schema":1','"schema":2,"schema":1'),wifiPayloads[6]+" ".repeat(512)])await wifiCheck(bad,"invalid");
+  for(const bad of [null,"{",wifiPayloads[5].replace('"admission":false','"admission":true'),wifiPayloads[6].replace('"trust":"not_admitted"','"trust":"admitted"'),wifiPayloads[6].replace('"schema":1','"schema":2,"schema":1'),wifiPayloads[6]+" ".repeat(512),wifiPayloads[12].replace('"application":"unavailable"','"application":"ready"'),wifiPayloads[23].replace('"profile_generation":4','"profile_generation":3')])await wifiCheck(bad,"invalid");
   assert.equal(await evaluate('fetch("/wifi-fixture/state",{method:"POST",body:"test"}).then(r=>r.status)'),405);
   assert(requests.slice(wifiStart).every(r=>!r.cookie&&!r.auth&&["/wifi-fixture","/wifi-fixture/state","/favicon.ico"].includes(r.path)));
   wifiEnabled=false;
-  console.log("THERMION_BROWSER_WIFI 23/23 PASS");
-  console.log("THERMION_PRODUCT_WIFI_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_OWNER_NVS_AND_CHROMIUM_FIXTURE",sdk_cases:16,browser_cases:23,radio_activated:false,device_write:false,physical_acceptance:false,sdk_payload_sha256:wifiPayloads.map(x=>sha(Buffer.from(x)))}));
+  console.log("THERMION_BROWSER_WIFI 34/34 PASS");
+  console.log("THERMION_PRODUCT_WIFI_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_OWNER_NVS_AND_CHROMIUM_FIXTURE",sdk_cases:25,browser_cases:34,radio_activated:false,device_write:false,physical_acceptance:false,sdk_payload_sha256:wifiPayloads.map(x=>sha(Buffer.from(x)))}));
   printerEnabled=true;
   const printerStart=requests.length;
   await call("Page.navigate",{url:origin+"/printer-fixture"},session);

@@ -77,6 +77,7 @@ struct CandidateWifiSetup {
 #ifdef ESP_PLATFORM
     LanTlsTrustPort printer_tls_trust{}; // independently provisioned local authority
 #endif
+    candidate::WifiSetupLossWitness loss{}; // same bound event collector
 };
 // Local diagnostic states, not a new network admission or credential
 // authority. Durable setup result is deliberately separate from live state.

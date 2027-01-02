@@ -120,6 +120,8 @@ public:
     explicit StationEventQueue(candidate::NetworkTick maximum_age,StationOwnerWake wake={}) noexcept:
         events_(maximum_age),lost_(!maximum_age||!wake.valid()),wake_(wake){}
     [[nodiscard]] bool wake_valid() const noexcept{return wake_.valid();}
+    // Sticky terminal loss only; queue silence or pending association is not loss.
+    [[nodiscard]] bool retired() noexcept {Guard guard(*this);return lost_;}
     StationEventQueue(StationEventQueue const&)=delete;
     StationEventQueue& operator=(StationEventQueue const&)=delete;
     // True means queued, not that the event established network authority.

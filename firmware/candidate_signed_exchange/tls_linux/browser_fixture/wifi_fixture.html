@@ -23,12 +23,21 @@ const states={
  connection_lost:["Connection lost","Admission retired; local status remains available.","committed","unavailable","unavailable",2,false],
  old_session_refused:["Previous session refused","Old admission cannot be reused.","refused","unavailable","unavailable",2,false],
  reconnect_pending:["Reconnect pending","Fresh owner, fresh local approval required; no automatic reconnect.","idle","unavailable","unavailable",2,false],
+ stale_generation_refused:["Old profile generation refused","A fresh local request must name the current stored selection.","refused","unavailable","unavailable",2,false],
+ reconnect_associated:["Reconnect association observed","Association is not IP evidence or admission.","testing","associated","not_observed",2,false],
+ reconnect_ip_pending:["Reconnect IP observed","Fresh confirmation is still required; trust and service unavailable.","testing","addressed","observed",2,false],
  restored:["Profile restored","Fresh explicitly approved fixture trial; no new profile generation.","committed","addressed","observed",2,true],
  canceled:["Setup canceled","Trial retired; previous selection preserved.","canceled","unavailable","unavailable",2,false],
+ canceled_replay_refused:["Canceled session refused","Late events and confirmation cannot restore the canceled trial.","refused","unavailable","unavailable",2,false],
  foreign_event_refused:["Foreign event refused","Unattributed station event cannot admit the service.","canceled","unavailable","unavailable",2,false],
+ loss_before_association:["Setup interrupted","Event stream retired before association; previous selection preserved.","canceled","unavailable","unavailable",2,false],
+ loss_after_association:["Association lost","Setup retired before IP confirmation; no network admission.","canceled","unavailable","unavailable",2,false],
+ duplicate_ip_refused:["Repeated IP event refused","The attributed setup attempt is retired, not refreshed.","canceled","unavailable","unavailable",2,false],
  persist_failed_before:["Save failed / uncertain","Previous selection read back; no service admission.","unknown","unavailable","unavailable",2,false],
  persist_uncertain_after:["Save result uncertain","Changed selection read back; confirmation still unknown. Do not retry automatically.","unknown","unavailable","unavailable",3,false],
- restart_after_uncertainty:["Restarted; setup pending","Stored selection observed; new trial requires explicit approval.","idle","unavailable","unavailable",3,false]
+ restart_after_uncertainty:["Restarted; setup pending","Stored selection observed; new trial requires explicit approval.","idle","unavailable","unavailable",3,false],
+ persist_link_lost_after_commit:["Selection saved; connection uncertain","New durable selection does not establish a live network lease.","unknown","unavailable","unavailable",4,false],
+ restart_after_link_loss_commit:["Old generation refused after restart","Current selection observed; no automatic restore or service admission.","refused","unavailable","unavailable",4,false]
 };
 const el=id=>document.getElementById(id);
 let sequence=0;
