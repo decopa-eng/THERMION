@@ -26,6 +26,10 @@ on:
       - 'spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md'
       - 'spec/review/PRODUCT-FIRMWARE-ROADMAP-REVIEW.json'
       - 'tools/check_product_firmware_roadmap.py'
+      - 'POST-REV724-EXECUTION-PLAN.md'
+      - 'spec/POST-REV724-EXECUTION-PLAN.json'
+      - 'spec/review/POST-REV724-EXECUTION-PLAN-REVIEW.json'
+      - 'tools/check_post_rev724_execution_plan.py'
       - 'tools/check_product_preflight.cjs'
       - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'tools/check_product_scope_dossier.cjs'
@@ -78,6 +82,10 @@ on:
       - 'spec/PRODUCT-FIRMWARE-ACCEPTANCE-MATRIX.md'
       - 'spec/review/PRODUCT-FIRMWARE-ROADMAP-REVIEW.json'
       - 'tools/check_product_firmware_roadmap.py'
+      - 'POST-REV724-EXECUTION-PLAN.md'
+      - 'spec/POST-REV724-EXECUTION-PLAN.json'
+      - 'spec/review/POST-REV724-EXECUTION-PLAN-REVIEW.json'
+      - 'tools/check_post_rev724_execution_plan.py'
       - 'tools/check_product_preflight.cjs'
       - 'PRODUCT-SCOPE-DOSSIER.json'
       - 'tools/check_product_scope_dossier.cjs'
@@ -119,6 +127,8 @@ jobs:
         run: node tools/check_development_workflow.cjs
       - name: Validate product firmware roadmap and negative plan mutations (offline)
         run: python3 -B tools/check_product_firmware_roadmap.py all --negative
+      - name: Validate post-Rev724 actionable execution plan and negative mutations (offline)
+        run: python3 -B tools/check_post_rev724_execution_plan.py --negative
       - name: Inventory product admission gaps (offline only)
         run: node tools/check_product_preflight.cjs
       - name: Verify pinned draft product scope dossier

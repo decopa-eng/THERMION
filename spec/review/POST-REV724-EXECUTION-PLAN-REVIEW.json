@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "plan_id": "THM-POST-REV724-EXECUTION-PLAN-01",
+  "status": "THREE_TECHNICAL_PLAN_REVIEW_CYCLES_COMPLETE",
+  "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+  "source_exposure": "Owner-authorized source-exposed original THERMION technical planning; repository evidence only.",
+  "date": "2027-01-02",
+  "baseline_main_commit": "4ee05e43d983c202032c5af4dc7bb3a1f6ad4227",
+  "baseline_tree": "516ae6f28d6841f149bb02afb6ff7d574edd05e1",
+  "verified_revision": 724,
+  "verified_source": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+  "plan_path": "spec/POST-REV724-EXECUTION-PLAN.json",
+  "plan_sha256": "3790383e2432301efccab76468ab219177f40dccd7cdebc57e7e9ae7f3388a00",
+  "human_plan": "POST-REV724-EXECUTION-PLAN.md",
+  "rounds": [
+    {
+      "round": 1,
+      "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+      "focus": "Completeness and original trace",
+      "input_sha256": "95d8464a9f458a8b435a3abbfd3f0457ccda8d7caec60effd62ce9e10c332754",
+      "findings": [
+        "Draft packet coverage omitted the owner-excluded PF-17 ledger: ['PF-17'].",
+        "Packet-level steps alone did not preserve individual original task, verification and outcome criteria.",
+        "Original AC, journey, port, decision and optimization identities needed exact rows rather than implied coverage."
+      ],
+      "corrective_changes": [
+        "Added X01 as trace-only exclusion, not execution.",
+        "Added all original task-specific completion, final evidence packet and separate operation gates; linked all remaining original registries.",
+        "Preserved original denominators and NOT_ACCEPTED/Open states."
+      ],
+      "output_sha256": "9f73bba61314becdf8d5d79422b94419c8532bd94c4cf4dc5453dca20a259306",
+      "checks": {
+        "packet_ids": 18,
+        "tasks": 342,
+        "requirements": 89,
+        "modules": 33,
+        "features": 18,
+        "decisions": 17,
+        "safety": 14,
+        "ports": 62,
+        "workflow": 24,
+        "journeys": 11,
+        "acceptance_domains": 25,
+        "optimization_open": 8
+      },
+      "validation": {
+        "passed": true,
+        "stage": 1,
+        "errors": [],
+        "steps": 30,
+        "trace_counts": {
+          "tasks": 342,
+          "requirements": 89,
+          "modules": 33,
+          "features": 18,
+          "decisions": 17,
+          "safety": 14,
+          "ports": 62,
+          "workflow": 24,
+          "journeys": 11,
+          "optimization": 8,
+          "acceptance_domains": 25
+        },
+        "negative_cases": [],
+        "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+        "scope": "Planning validation only; no firmware execution or acceptance."
+      }
+    },
+    {
+      "round": 2,
+      "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+      "focus": "Dependency, qualified gates and failure modes",
+      "input_sha256": "9f73bba61314becdf8d5d79422b94419c8532bd94c4cf4dc5453dca20a259306",
+      "findings": [
+        "Prior draft had no dedicated 13-gate evidence validator/intake step; collecting existing evidence and actual gate closure were too easy to conflate.",
+        "Q05 dependencies did not name a single all-software readiness checkpoint; qualified integration could be misread as permission to omit unaffected regression lineage.",
+        "Q06 entry versus exit and stale evidence/rework semantics needed explicit non-circular treatment.",
+        "Deadline negative tests needed deterministic fault and owner-count evidence, not only client timeout."
+      ],
+      "corrective_changes": [
+        "Added S22 gate intake and S23 scoped readiness checkpoint; Q01/Q05 explicitly depend on them.",
+        "Added independent exit and source/evidence invalidation rules, failure and non-force route; test boundary fault criteria strengthened.",
+        "Kept original 13 gates open and made G-WRITE unscheduled."
+      ],
+      "output_sha256": "b588971fb0d948ac00300d685fe8f0a4f3a35b6f139915dda1c5ca67e4b7b429",
+      "checks": {
+        "software_preparation_independent_of_qualified_gates": true,
+        "q06_product_acceptance_is_exit": true,
+        "gate_count": 13,
+        "physical_operation_authorized": false
+      },
+      "validation": {
+        "passed": true,
+        "stage": 2,
+        "errors": [],
+        "steps": 32,
+        "trace_counts": {
+          "tasks": 342,
+          "requirements": 89,
+          "modules": 33,
+          "features": 18,
+          "decisions": 17,
+          "safety": 14,
+          "ports": 62,
+          "workflow": 24,
+          "journeys": 11,
+          "optimization": 8,
+          "acceptance_domains": 25
+        },
+        "negative_cases": [],
+        "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+        "scope": "Planning validation only; no firmware execution or acceptance."
+      }
+    },
+    {
+      "round": 3,
+      "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+      "focus": "Execution quality, resumability and exact evidence contract",
+      "input_sha256": "b588971fb0d948ac00300d685fe8f0a4f3a35b6f139915dda1c5ca67e4b7b429",
+      "findings": [
+        "The prior draft did not define a separate pre-implementation candidate/record/main promotion checklist and result schema.",
+        "Requirement rows did not carry an explicit final evidence checkpoint.",
+        "Topological order needed a deterministic first real revision and explicit owner stop semantics."
+      ],
+      "corrective_changes": [
+        "Added S24 execution guard before S06; ordered 33 stable steps with no automatic revision.",
+        "Added complete exact receipt fields, promotion protocol, resume and stop policy.",
+        "Added requirement final evidence routes; defined mutation checker and durable review receipt."
+      ],
+      "output_sha256": "3790383e2432301efccab76468ab219177f40dccd7cdebc57e7e9ae7f3388a00",
+      "checks": {
+        "step_count": 33,
+        "software_steps": 24,
+        "qualified_steps": 8,
+        "excluded_steps": 1
+      },
+      "validation": {
+        "passed": true,
+        "stage": 3,
+        "errors": [],
+        "steps": 33,
+        "trace_counts": {
+          "tasks": 342,
+          "requirements": 89,
+          "modules": 33,
+          "features": 18,
+          "decisions": 17,
+          "safety": 14,
+          "ports": 62,
+          "workflow": 24,
+          "journeys": 11,
+          "optimization": 8,
+          "acceptance_domains": 25
+        },
+        "negative_cases": [],
+        "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+        "scope": "Planning validation only; no firmware execution or acceptance.",
+        "human_machine_step_parity": true,
+        "human_negative_parity_checks": {
+          "missing_criterion_rejected": true,
+          "step_identity_drift_rejected": true
+        }
+      }
+    }
+  ],
+  "final_validation": {
+    "passed": true,
+    "stage": 3,
+    "errors": [],
+    "steps": 33,
+    "trace_counts": {
+      "tasks": 342,
+      "requirements": 89,
+      "modules": 33,
+      "features": 18,
+      "decisions": 17,
+      "safety": 14,
+      "ports": 62,
+      "workflow": 24,
+      "journeys": 11,
+      "optimization": 8,
+      "acceptance_domains": 25
+    },
+    "negative_cases": [
+      {
+        "name": "missing original task",
+        "rejected": true,
+        "first_error": "tasks missing/duplicate IDs"
+      },
+      {
+        "name": "duplicate port record",
+        "rejected": true,
+        "first_error": "ports missing/duplicate IDs"
+      },
+      {
+        "name": "task objective weakened",
+        "rejected": true,
+        "first_error": "task original evidence drift THM-WP-CR-01"
+      },
+      {
+        "name": "wrong task final evidence",
+        "rejected": true,
+        "first_error": "task final evidence bypass THM-WP-CR-01"
+      },
+      {
+        "name": "invented product acceptance",
+        "rejected": true,
+        "first_error": "false requirement acceptance/route THM-NR-01-01"
+      },
+      {
+        "name": "false independent approval",
+        "rejected": true,
+        "first_error": "authority bypass or routine approval restored"
+      },
+      {
+        "name": "physical authorization",
+        "rejected": true,
+        "first_error": "authority bypass or routine approval restored"
+      },
+      {
+        "name": "routine software approval reimposed",
+        "rejected": true,
+        "first_error": "authority bypass or routine approval restored"
+      },
+      {
+        "name": "lost acceptance criterion",
+        "rejected": true,
+        "first_error": "missing actionable acceptance S06"
+      },
+      {
+        "name": "known safe step blocked by gate",
+        "rejected": true,
+        "first_error": "safe preparation blocked by qualified gate S06"
+      },
+      {
+        "name": "safe step depends on qualified",
+        "rejected": true,
+        "first_error": "safe preparation blocked by qualified gate S06"
+      },
+      {
+        "name": "qualified gate removed",
+        "rejected": true,
+        "first_error": "qualified gate bypass Q03"
+      },
+      {
+        "name": "qualified prerequisite skipped",
+        "rejected": true,
+        "first_error": "qualified dependency bypass Q03"
+      },
+      {
+        "name": "circular acceptance entry",
+        "rejected": true,
+        "first_error": "qualified gate bypass Q06"
+      },
+      {
+        "name": "dependency cycle",
+        "rejected": true,
+        "first_error": "dependency cycle at S01"
+      },
+      {
+        "name": "USB exclusion promoted",
+        "rejected": true,
+        "first_error": "step lane counts"
+      },
+      {
+        "name": "conditional selected silently",
+        "rejected": true,
+        "first_error": "feature silently selected POST-PRINT-HEAT"
+      },
+      {
+        "name": "invented optimization PASS",
+        "rejected": true,
+        "first_error": "optimization original evidence drift FW-03"
+      },
+      {
+        "name": "automatic next revision",
+        "rejected": true,
+        "first_error": "owner pause bypass"
+      },
+      {
+        "name": "first revision skips preparation",
+        "rejected": true,
+        "first_error": "first real revision prerequisites"
+      },
+      {
+        "name": "fake completed work item",
+        "rejected": true,
+        "first_error": "fabricated completion S06"
+      },
+      {
+        "name": "write gate scheduled",
+        "rejected": true,
+        "first_error": "qualified gate bypass Q07"
+      },
+      {
+        "name": "release predecessor bypass",
+        "rejected": true,
+        "first_error": "qualified dependency bypass Q08"
+      },
+      {
+        "name": "original gate falsely closed",
+        "rejected": true,
+        "first_error": "original gate drift/closure"
+      },
+      {
+        "name": "missing safety row",
+        "rejected": true,
+        "first_error": "safety missing/duplicate IDs"
+      },
+      {
+        "name": "incomplete real revision receipt",
+        "rejected": true,
+        "first_error": "promotion/receipt/stop incomplete"
+      }
+    ],
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "scope": "Planning validation only; no firmware execution or acceptance."
+  },
+  "base_main_ci_observation": {
+    "scope": "Observation at review preparation; pending is not PASS. Exact source/record Rev724 receipt independently bound; this does not invalidate prior scoped verification.",
+    "runs": [
+      {
+        "id": 53221248525,
+        "name": "Software isolated signed HTTP exchange",
+        "status": "in_progress",
+        "conclusion": null,
+        "jobs": [
+          {
+            "id": 164812160685,
+            "name": "isolated-link",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 164812160937,
+            "name": "native (OFF)",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 164812160990,
+            "name": "native (ON)",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221248517,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164812160741,
+            "name": "review-preparation",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221248469,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164812161709,
+            "name": "docs-consistency",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221248528,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164812160868,
+            "name": "plan-consistency",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221248474,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164812160717,
+            "name": "neutral-specification",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221248672,
+        "name": "Software actual SDK TLS runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164812161065,
+            "name": "linux-sdk",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221146805,
+        "name": "Independent review preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164811824862,
+            "name": "review-preparation",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221146816,
+        "name": "Neutral specification consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164811824887,
+            "name": "neutral-specification",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221146871,
+        "name": "Documentation consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164811824937,
+            "name": "docs-consistency",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 53221146810,
+        "name": "Development workflow consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "id": 164811825168,
+            "name": "plan-consistency",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "id": 164812160937,
+        "name": "native (OFF)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248525,
+        "workflow": "Software isolated signed HTTP exchange",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160990,
+        "name": "native (ON)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248525,
+        "workflow": "Software isolated signed HTTP exchange",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160741,
+        "name": "review-preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248517,
+        "workflow": "Independent review preparation",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812161709,
+        "name": "docs-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248469,
+        "workflow": "Documentation consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160868,
+        "name": "plan-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248528,
+        "workflow": "Development workflow consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160717,
+        "name": "neutral-specification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248474,
+        "workflow": "Neutral specification consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812161065,
+        "name": "linux-sdk",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221248672,
+        "workflow": "Software actual SDK TLS runtime",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824862,
+        "name": "review-preparation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221146805,
+        "workflow": "Independent review preparation",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824887,
+        "name": "neutral-specification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221146816,
+        "workflow": "Neutral specification consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811824937,
+        "name": "docs-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221146871,
+        "workflow": "Documentation consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164811825168,
+        "name": "plan-consistency",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 53221146810,
+        "workflow": "Development workflow consistency",
+        "exact_checkout": true
+      },
+      {
+        "id": 164812160685,
+        "name": "isolated-link",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 53221248525,
+        "workflow": "Software isolated signed HTTP exchange",
+        "exact_checkout": null
+      }
+    ],
+    "completed_success": 11,
+    "pending": 1
+  },
+  "physical_operation_authorized": false,
+  "external_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "write_authorized": false,
+  "release_authorized": false,
+  "firmware_revision_started": false,
+  "no_automatic_rev725": true,
+  "limitations": [
+    "Three technical plan review iterations by the same agent; not independent, legal, physical or product acceptance.",
+    "Original Rev715 immutable roadmap, original task counts, and prior Rev724 evidence are unchanged. Plan is future work, not completed firmware.",
+    "Prior automatic main rerun status is an observed snapshot, not a claim about future CI."
+  ],
+  "human_plan_sha256": "c9e94d0a92de8b20639954094c47b87aa3ff4f041e47fb31559e59d7d6eac803"
+}

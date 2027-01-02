@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "PAUSED_BY_OWNER after verified Rev724 PF-08 isolated service admission deadline hardening. Owner removed separate routine approval for PF-08–PF-15 in-scope original software and evidence preparation; actual qualified evidence and substantive gates remain open. No Rev725 begun. Prior scoped PF-01–07 retained; PF-08 partial software readiness only. No physical/device/external operation, writes, USB Flasher, independent/product acceptance or release.",
+    "priority": "PAUSED_BY_OWNER after verified Rev724; renewed detailed plan POST-REV724-EXECUTION-PLAN.md (33 steps, 3 technical review cycles) recorded. On explicit firmware continuation reconcile previous main CI and S01–S05/S24, then first proposed substantive S06 / Rev725; no automatic Rev725. Separate routine owner approval for PF-08–PF-15 in-scope software removed; actual qualification/operation/independence/product/release and all substantive gates remain open. USB Flasher excluded.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,7 +85386,7 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "PAUSED_BY_OWNER after verified Rev724 PF-08 isolated service admission deadline hardening. Owner removed separate routine approval for PF-08–PF-15 in-scope original software and evidence preparation; actual qualified evidence and substantive gates remain open. No Rev725 begun. Prior scoped PF-01–07 retained; PF-08 partial software readiness only. No physical/device/external operation, writes, USB Flasher, independent/product acceptance or release.",
+    "next": "PAUSED_BY_OWNER after verified Rev724; renewed detailed plan POST-REV724-EXECUTION-PLAN.md (33 steps, 3 technical review cycles) recorded. On explicit firmware continuation reconcile previous main CI and S01–S05/S24, then first proposed substantive S06 / Rev725; no automatic Rev725. Separate routine owner approval for PF-08–PF-15 in-scope software removed; actual qualification/operation/independence/product/release and all substantive gates remain open. USB Flasher excluded.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
@@ -85405,7 +85405,7 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "PAUSED_BY_OWNER after verified Rev724 PF-08 isolated service admission deadline hardening. Owner removed separate routine approval for PF-08–PF-15 in-scope original software and evidence preparation; actual qualified evidence and substantive gates remain open. No Rev725 begun. Prior scoped PF-01–07 retained; PF-08 partial software readiness only. No physical/device/external operation, writes, USB Flasher, independent/product acceptance or release.",
+      "next_executable_action": "PAUSED_BY_OWNER after verified Rev724; renewed detailed plan POST-REV724-EXECUTION-PLAN.md (33 steps, 3 technical review cycles) recorded. On explicit firmware continuation reconcile previous main CI and S01–S05/S24, then first proposed substantive S06 / Rev725; no automatic Rev725. Separate routine owner approval for PF-08–PF-15 in-scope software removed; actual qualification/operation/independence/product/release and all substantive gates remain open. USB Flasher excluded.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
@@ -107237,7 +107237,7 @@
         },
         "review_rounds": 3,
         "negative_mutations_rejected": 12,
-        "first_on_explicit_resume": "OWNER_RESUME_REQUIRED_NO_SEPARATE_ROUTINE_SOFTWARE_APPROVAL",
+        "first_on_explicit_resume": "RECONCILE_S01_TO_S05_S24_THEN_S06_REV725_NO_SEPARATE_ROUTINE_SOFTWARE_APPROVAL",
         "firmware_revision_started": false,
         "physical_operation_authorized": false,
         "external_operation_authorized": false,
@@ -107263,7 +107263,8 @@
           "PF-01 premium original-brand visual refinement of embedded UI and four isolated host fixtures",
           "PF-08 partial isolated service deadline hardening (not actual admission)"
         ],
-        "final_product_packets_accepted": []
+        "final_product_packets_accepted": [],
+        "execution_plan": "spec/POST-REV724-EXECUTION-PLAN.json"
       },
       "owner_product_roadmap_after_rev715": {
         "status": "PAUSED_BY_OWNER",
@@ -108091,6 +108092,28 @@
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": null
+      },
+      "post_rev724_execution_plan": {
+        "status": "PLANNED_NOT_STARTED_PAUSED_BY_OWNER",
+        "path": "spec/POST-REV724-EXECUTION-PLAN.json",
+        "human_plan": "POST-REV724-EXECUTION-PLAN.md",
+        "review_receipt": "spec/review/POST-REV724-EXECUTION-PLAN-REVIEW.json",
+        "plan_sha256": "3790383e2432301efccab76468ab219177f40dccd7cdebc57e7e9ae7f3388a00",
+        "baseline_revision": 724,
+        "baseline_main_commit": "4ee05e43d983c202032c5af4dc7bb3a1f6ad4227",
+        "baseline_verified_source": "2ddaf1e47bf49770b60e4da6041013fc611ddf94",
+        "review_cycles": 3,
+        "review_classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+        "step_count": 33,
+        "software_steps": 24,
+        "qualified_steps": 8,
+        "excluded_trace_steps": 1,
+        "original_task_rows": 342,
+        "original_requirement_rows": 89,
+        "negative_mutations_rejected": 26,
+        "first_proposed_revision": "S06 / Rev725 after explicit resume and prerequisites",
+        "firmware_revision_started": false,
+        "actual_product_acceptance": false
       }
     },
     "historical_integration_through_rev360": {
