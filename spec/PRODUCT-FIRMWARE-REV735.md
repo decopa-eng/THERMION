@@ -1,6 +1,6 @@
 # THERMION — Rev735 / S16 PF-11 Proposed module, port and provider composition with exclusion guard
 
-**PENDING_EXACT_CI**. Input main `ed129e198c3a2f41b7550bf0817cbb1dcc755974`; previous scoped prerequisite verified. [Candidate receipt](review/CANDIDATE-PRODUCT-PROPOSED-COMPOSITION-REV735.json).
+**VERIFIED_SCOPED**. Input main `ed129e198c3a2f41b7550bf0817cbb1dcc755974`; previous scoped prerequisite verified. [Candidate receipt](review/CANDIDATE-PRODUCT-PROPOSED-COMPOSITION-REV735.json).
 
 ## Concrete gap and scope
 
@@ -9,3 +9,5 @@ The historical graph, port and feature-selection checks validate individual decl
 Run `node tools/check_proposed_composition.cjs` for positive scope and 40 negative cases covering missing/duplicate owners, stable-number drift, wrong profile, cycle, raw authority bypass, fixture/test/source leakage, unauthorized route, optional feature admission, changed source hash, ambiguous JSON and altered canonical inputs. The existing modular architecture workflow runs the new check and five original checkers; the exact existing SDK/Chromium/native/non-actuating selected-C3 workflows are retriggered on manifest/checker changes. No firmware runtime source or asset changes. No actual device or product build.
 
 Formal product tasks 0/342 and optimization 8/16; all qualified gates remain OPEN. No actual device, actuation, tuning, flashing/write/OTA, USB Flasher, independent review, product acceptance or release. Stop after verified Rev735.
+
+**2027-01-02 — Rev735 / S16 PF-11 VERIFIED_SCOPED.** Exact source `1caf1a35fc62b8df03b85fb241c8fa1fef626a20` / tree `d89b9fcffa3cb6bf5b801591fa2ec245448ae925`, 7/7 workflows and 9/9 exact checkout jobs. Native 5528/5528 each; SDK TLS 9/9; diagnostic SDK 13/13, Chromium 25/25; retained safety, printer, Wi-Fi, API, maintenance, preferences and Chromium floors. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. Proposed manifest accounts for 33/33 original modules, 62/62 stable ports, 18/18 original features, two acyclic unadmitted profiles and 40/40 rejected negative mutations; actual providers, routes and production source units remain zero. No firmware runtime/asset change. [Verified receipt](review/CANDIDATE-PRODUCT-PROPOSED-COMPOSITION-REV735-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV735.md). PAUSED_BY_OWNER after verified Rev735 S16 / PF-11; next S17 / proposed Rev736 only on explicit resume. No actual qualified board, physical, device write, independent or product acceptance or release.
