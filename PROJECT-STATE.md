@@ -1,5 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
+**2027-01-02 — Rev732 / S13 PF-06 VERIFIED_SCOPED.** Exact source `6f2958914de4cbb62b3d958068e0c990aadfd2cd` / tree `bed8c00f8daeb2a8151ef8db6d7ef213fbf1dac2`, 6/6 workflows and 8/8 exact checkout jobs. Native 5528/5528 each; SDK TLS 9/9; diagnostic SDK 13/13, Chromium 25/25; retained safety, printer, Wi-Fi, API, maintenance, preferences and Chromium floors. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. Reset hygiene SDK 3/3 and Chromium 6/6 added; reset evidence unavailable on ambiguity, expiry or session mismatch; exact static ledger. [Verified receipt](spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-HYGIENE-REV732-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV732.md). Continue to owner-authorized Rev733; stop after Rev734. No actual qualified board, physical, device write, independent or product acceptance or release.
+
+
 **2027-01-02 — Rev732 / S13 PF-06 PENDING_EXACT_CI.** Bind synthetic reset observation to current history session and capture age; refuse ambiguity, mismatch, future and expiration, preserve bounded events and original resource dispositional contract; SDK/Chromium closed schema v2 and exact static resource ledger. [Candidate](spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-HYGIENE-REV732.json), [scope](spec/PRODUCT-FIRMWARE-REV732.md). Rev731 remains last verified. Stop after verified Rev734; no physical/provider admission, write, product or independent acceptance.
 
 
