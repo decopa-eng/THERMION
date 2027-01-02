@@ -1,5 +1,8 @@
 # THERMION — Software completion guide
 
+**2027-01-02 — Rev729 / S10 PF-09 VERIFIED_SCOPED.** Exact source `8b555338afea117c891c04bf8f7433e81afb01db` / tree `ee83335e589fc56e295e60ffe6ae0b57951943de`, 6/6 workflows and 8/8 exact checkout jobs. Native 5515/5515 each plus board/sensor 33/33 each and SDK 33/33; SDK TLS 9/9, printer 57/57 and Chromium 70/70, Wi-Fi 25/25 and Chromium 34/34, API 68/68, maintenance 17/17, Chromium 26/26. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. [Verified receipt](spec/review/CANDIDATE-PRODUCT-BOARD-SENSOR-EVIDENCE-REV729-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV729.md). Continue owner-authorized S11 / Rev730 after verified Rev729; stop after Rev730. No actual qualified board, physical, device write, independent or product acceptance or release.
+
+
 **2027-01-02 — Rev729 / S10 PF-09 PENDING_EXACT_CI.** Board/sensor identity, stale/missing and inconsistent capture refusal, metadata-only calibration scope, uncertainty and independent record references. Local strict and sanitizer 33/33 each; exact source CI pending. [Candidate](spec/review/CANDIDATE-PRODUCT-BOARD-SENSOR-EVIDENCE-REV729.json), [scope](spec/PRODUCT-FIRMWARE-REV729.md). Rev728 remains last verified. Proceed to S11 / Rev730 only after verified S10; stop after Rev730. No physical/provider admission, write, product or independent acceptance.
 
 
