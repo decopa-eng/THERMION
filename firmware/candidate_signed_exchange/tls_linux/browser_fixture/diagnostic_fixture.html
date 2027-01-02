@@ -16,13 +16,16 @@
 <script>
 "use strict";
 const $=id=>document.getElementById(id),set=(id,value)=>{$(id).textContent=value};
-const states=["unavailable","current","stale","invalid"],cases=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart"],signals=["startup","stop_observed","fault_observed","gate_denied","storage_uncertain"],names={unavailable:"Unavailable",current:"Current fixture observation",stale:"Expired",invalid:"Invalid"};
+const states=["unavailable","current","stale","invalid"],cases=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart","ambiguous_reset","foreign_reset","expired_reset"],signals=["startup","stop_observed","fault_observed","gate_denied","storage_uncertain"],names={unavailable:"Unavailable",current:"Current fixture observation",stale:"Expired",invalid:"Invalid"};
 const keys=(obj,list)=>obj!==null&&typeof obj==="object"&&!Array.isArray(obj)&&Object.keys(obj).length===list.length&&list.every(k=>Object.hasOwn(obj,k));
 const uint=n=>Number.isSafeInteger(n)&&n>=0;
 function validate(text){
  const d=JSON.parse(text);
- if(JSON.stringify(d)!==text||!keys(d,["schema","scope","case","history","reset","events","evicted","rejected","ram","ram_values","flash","flash_values","cpu","rf","device_measured"])||d.schema!==1||d.scope!=="software_fixture"||!cases.includes(d.case)||!states.includes(d.history)||!states.includes(d.ram)||!states.includes(d.flash)||!["unavailable","power_on","software_reset","watchdog"].includes(d.reset)||d.cpu!=="unavailable"||d.rf!=="unavailable"||d.device_measured!==false||!uint(d.evicted)||!uint(d.rejected)||!Array.isArray(d.events)||d.events.length>8)throw Error("schema");
+ if(JSON.stringify(d)!==text||!keys(d,["schema","scope","case","history","reset","history_session","reset_age_ticks","events","evicted","rejected","ram","ram_values","flash","flash_values","cpu","rf","device_measured"])||d.schema!==2||d.scope!=="software_fixture"||!cases.includes(d.case)||!states.includes(d.history)||!states.includes(d.ram)||!states.includes(d.flash)||!["unavailable","power_on","software_reset","watchdog"].includes(d.reset)||d.cpu!=="unavailable"||d.rf!=="unavailable"||d.device_measured!==false||!uint(d.evicted)||!uint(d.rejected)||!Array.isArray(d.events)||d.events.length>8)throw Error("schema");
  if(d.history!=="current"&&(d.events.length||d.evicted||d.rejected))throw Error("history");
+ if(d.history==="current"?(!uint(d.history_session)||!d.history_session):d.history_session!==null)throw Error("session");
+ if(d.reset==="unavailable"?d.reset_age_ticks!==null:d.history!=="current"||!uint(d.reset_age_ticks)||d.reset_age_ticks>100)throw Error("reset provenance");
+ if(["ambiguous_reset","foreign_reset","expired_reset"].includes(d.case)&&d.reset!=="unavailable")throw Error("reset refusal");
  for(let i=0;i<d.events.length;i++){const e=d.events[i],p=d.events[i-1];if(!keys(e,["seq","signal","reason_mask","age_ticks"])||!uint(e.seq)||!e.seq||!signals.includes(e.signal)||!uint(e.reason_mask)||e.reason_mask>2097151||(e.signal==="fault_observed")!==(e.reason_mask!==0)||!uint(e.age_ticks)||(p&&(e.seq!==p.seq+1||e.age_ticks>p.age_ticks))||(!p&&e.seq!==d.evicted+1))throw Error("event")}
  if(d.history==="current"&&!d.events.length&&d.evicted)throw Error("eviction");
  const r=d.ram_values;

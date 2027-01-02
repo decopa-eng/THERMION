@@ -1,5 +1,8 @@
 # THERMION — Software completion guide
 
+**2027-01-02 — Rev732 / S13 PF-06 PENDING_EXACT_CI.** Bind synthetic reset observation to current history session and capture age; refuse ambiguity, mismatch, future and expiration, preserve bounded events and original resource dispositional contract; SDK/Chromium closed schema v2 and exact static resource ledger. [Candidate](spec/review/CANDIDATE-PRODUCT-DIAGNOSTICS-HYGIENE-REV732.json), [scope](spec/PRODUCT-FIRMWARE-REV732.md). Rev731 remains last verified. Stop after verified Rev734; no physical/provider admission, write, product or independent acceptance.
+
+
 **2027-01-02 — Rev731 / S12 PF-10 VERIFIED_SCOPED.** Exact source `2bcf70c7bb02e0ee87b9256a8582d7e6713ad36f` / tree `bb68424e1960aee823dfa0d42dcf697270362bec`, 6/6 workflows and 8/8 exact checkout jobs. Native 5528/5528 each including S12 13/13; SDK S12 13/13; host safety inventory 6/6 and 1868/1868 each; 14/14 SAF trace, 5/5 trace test groups; board/sensor 33/33 each and SDK 33/33; SDK TLS 9/9, printer 57/57 and Chromium 70/70, Wi-Fi 25/25 and Chromium 34/34, API 68/68, maintenance 17/17, Chromium 26/26. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. [Verified receipt](spec/review/CANDIDATE-PRODUCT-LOCAL-SAFETY-REV731-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV731.md). PAUSED_BY_OWNER after verified Rev731 S12 / PF-10; next S13 / proposed Rev732 only on explicit resume. No actual qualified board, physical, device write, independent or product acceptance or release. All 14 SAF qualified obligations OPEN.
 
 

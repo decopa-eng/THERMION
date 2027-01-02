@@ -55,6 +55,32 @@ struct DiagnosticHistoryView {
     result.evaluated_at=now;
     return {S::current,result};
 }
+// Reset metadata is a generated fixture observation, tied to the exact
+// current history session. Contradictory, unbound or stale evidence is absent.
+struct FixtureResetEvidence {
+    FixtureReset reason{};
+    std::uint64_t session{};
+    Tick captured_at{};
+    bool ambiguous{};
+};
+struct FixtureResetView {
+    FixtureReset reason{};
+    std::optional<Tick> age{};
+};
+[[nodiscard]] constexpr FixtureResetView present_fixture_reset(
+    DiagnosticHistoryView const& history,std::optional<FixtureResetEvidence> const& evidence) noexcept {
+    if(history.state!=DiagnosticPresentationState::current||!history.snapshot.evaluated_at||
+       !evidence||evidence->ambiguous||!evidence->session||
+       evidence->session!=history.snapshot.session||evidence->captured_at>*history.snapshot.evaluated_at)
+        return {};
+    switch(evidence->reason){
+    case FixtureReset::power_on:case FixtureReset::software_reset:case FixtureReset::watchdog:break;
+    default:return {};
+    }
+    const auto age=*history.snapshot.evaluated_at-evidence->captured_at;
+    if(age>diagnostic_fixture_max_age)return {};
+    return {evidence->reason,age};
+}
 struct DiagnosticRamView {
     DiagnosticPresentationState state{};
     std::size_t free_bytes{},allocated_bytes{},largest_free_block{},minimum_free_bytes{};

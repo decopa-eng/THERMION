@@ -194,10 +194,11 @@ def main():
     print(diag.stderr,end="",file=sys.stderr)
     diagnostics=[json.loads(x.removeprefix("THERMION_PRODUCT_DIAGNOSTICS_STATE ")) for x in diag.stdout.splitlines()
                  if x.startswith("THERMION_PRODUCT_DIAGNOSTICS_STATE ")]
-    expected_diag=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart"]
+    expected_diag=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart","ambiguous_reset","foreign_reset","expired_reset"]
     if (diag.returncode or [x["case"] for x in diagnostics]!=expected_diag or
             any(x["device_measured"] or x["cpu"]!="unavailable" or x["rf"]!="unavailable" for x in diagnostics) or
-            "THERMION_PRODUCT_DIAGNOSTICS_JOURNEY 10/10 PASS" not in diag.stdout.splitlines()):
+            "THERMION_PRODUCT_DIAGNOSTICS_JOURNEY 10/10 PASS" not in diag.stdout.splitlines() or
+            diag.stdout.splitlines().count("THERMION_DIAGNOSTICS_RESET_HYGIENE 3/3 PASS")!=1):
         raise RuntimeError("SDK diagnostics owner journey failed")
     # Actual existing update request/config/lease/boot observation owners,
     # exclusively injected software evidence; never device or flash.

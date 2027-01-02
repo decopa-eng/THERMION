@@ -39,7 +39,7 @@ const expectedPrinterStates=[[null,"unselected"],...["bambu","klipper","prusa","
 assert.deepEqual(printerPayloads.map(x=>{const v=JSON.parse(x);return [v.provider,v.state]}),expectedPrinterStates,"SDK printer journeys");
 assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_PRINTER_JOURNEY 57/57 PASS").length,1);
 const diagnosticPayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_DIAGNOSTICS_STATE ")).map(x=>x.slice("THERMION_PRODUCT_DIAGNOSTICS_STATE ".length));
-const expectedDiagnostic=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart"];
+const expectedDiagnostic=["unavailable","current","overflow","rejected","stale","invalid","resource_invalid","resource_stale","clock_loss","restart","ambiguous_reset","foreign_reset","expired_reset"];
 assert.deepEqual(diagnosticPayloads.map(x=>JSON.parse(x).case),expectedDiagnostic);
 assert.equal(lines.filter(x=>x==="THERMION_PRODUCT_DIAGNOSTICS_JOURNEY 10/10 PASS").length,1);
 const maintenancePayloads=lines.filter(x=>x.startsWith("THERMION_PRODUCT_MAINTENANCE_STATE ")).map(x=>x.slice("THERMION_PRODUCT_MAINTENANCE_STATE ".length));
@@ -763,14 +763,17 @@ try {
     }
     console.log("THERMION_BROWSER_DIAGNOSTICS_CASE "+expected+" PASS");
   };
-  for(let i=0;i<diagnosticPayloads.length;i++)await diagnosticCheck(diagnosticPayloads[i],expectedDiagnostic[i]);
+  for(let i=0;i<10;i++)await diagnosticCheck(diagnosticPayloads[i],expectedDiagnostic[i]);
   const currentDiag=JSON.parse(diagnosticPayloads[1]),mut=p=>JSON.stringify({...currentDiag,...p});
-  for(const bad of [null,"{",mut({device_measured:true}),mut({events:[...currentDiag.events,{...currentDiag.events[1],seq:9}]}),mut({ram_values:{...currentDiag.ram_values,minimum_free_bytes:999999}}),mut({flash_values:{...currentDiag.flash_values,remaining_bytes:500}}),diagnosticPayloads[1].replace('"schema":1','"schema":2,"schema":1'),diagnosticPayloads[1]+" ".repeat(4096)])await diagnosticCheck(bad,"invalid_wire");
+  for(const bad of [null,"{",mut({device_measured:true}),mut({events:[...currentDiag.events,{...currentDiag.events[1],seq:9}]}),mut({ram_values:{...currentDiag.ram_values,minimum_free_bytes:999999}}),mut({flash_values:{...currentDiag.flash_values,remaining_bytes:500}}),diagnosticPayloads[1].replace('"schema":2','"schema":1,"schema":2'),diagnosticPayloads[1]+" ".repeat(4096)])await diagnosticCheck(bad,"invalid_wire");
   assert.equal(await evaluate('fetch("/diagnostics-fixture/state",{method:"POST",body:"test"}).then(r=>r.status)'),405);
   assert(requests.slice(diagnosticStart).every(r=>!r.cookie&&!r.auth&&["/diagnostics-fixture","/diagnostics-fixture/state","/favicon.ico"].includes(r.path)));
-  diagnosticEnabled=false;
   console.log("THERMION_BROWSER_DIAGNOSTICS 19/19 PASS");
-  console.log("THERMION_PRODUCT_DIAGNOSTICS_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_BOUNDED_DIAGNOSTIC_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:10,browser_cases:19,retained_max:8,resource_sample:"GENERATED_STRUCT_FIXTURE_ONLY",cpu_device_measured:false,rf_device_measured:false,installed_flash_observed:false,sdk_payload_sha256:diagnosticPayloads.map(x=>sha(Buffer.from(x)))}));
+  for(let i=10;i<diagnosticPayloads.length;i++)await diagnosticCheck(diagnosticPayloads[i],expectedDiagnostic[i]);
+  for(const bad of [mut({reset_age_ticks:101}),mut({history_session:null}),mut({reset:"unavailable"})])await diagnosticCheck(bad,"invalid_wire");
+  diagnosticEnabled=false;
+  console.log("THERMION_BROWSER_DIAGNOSTICS_HYGIENE 6/6 PASS");
+  console.log("THERMION_PRODUCT_DIAGNOSTICS_EVIDENCE "+JSON.stringify({scope:"ACTUAL_SDK_LINUX_BOUNDED_DIAGNOSTIC_OWNER_AND_CHROMIUM_FIXTURE",sdk_cases:13,browser_cases:25,retained_max:8,resource_sample:"GENERATED_STRUCT_FIXTURE_ONLY",cpu_device_measured:false,rf_device_measured:false,installed_flash_observed:false,sdk_payload_sha256:diagnosticPayloads.map(x=>sha(Buffer.from(x)))}));
   maintenanceEnabled=true;
   const maintStart=requests.length;
   await call("Page.navigate",{url:origin+"/maintenance-fixture"},session);
