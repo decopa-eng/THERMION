@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev730 / S11 PF-09 PENDING_EXACT_CI; offline receipt-bound partition/image, board, boot/security, local identity prerequisite correlation. Stop after verified Rev730; no physical/product admission.",
+    "priority": "Rev730 / S11 PF-09 VERIFIED_SCOPED: offline boot/recovery identity prerequisites. PAUSED_BY_OWNER after verified Rev730 S11 / PF-09; next S12 / proposed Rev731 only on explicit resume. Actual qualified board, sensor, calibration, boot/security, physical operation and independent/product acceptance remain open.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev730 / S11 PF-09 PENDING_EXACT_CI; offline receipt-bound partition/image, board, boot/security, local identity prerequisite correlation. Stop after verified Rev730; no physical/product admission.",
+    "next": "Rev730 / S11 PF-09 VERIFIED_SCOPED: offline boot/recovery identity prerequisites. PAUSED_BY_OWNER after verified Rev730 S11 / PF-09; next S12 / proposed Rev731 only on explicit resume. Actual qualified board, sensor, calibration, boot/security, physical operation and independent/product acceptance remain open.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
       "candidate_revision": 730,
       "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV730.json",
-      "latest_verified_revision": 729,
-      "latest_verified_commit": "8b555338afea117c891c04bf8f7433e81afb01db",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-BOARD-SENSOR-EVIDENCE-REV729-VERIFIED.json",
+      "latest_verified_revision": 730,
+      "latest_verified_commit": "599b6324e3d8b7ec72cedbeabb81a6ce8f01adf1",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV730-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev730 / S11 PF-09 PENDING_EXACT_CI; offline receipt-bound partition/image, board, boot/security, local identity prerequisite correlation. Stop after verified Rev730; no physical/product admission.",
+      "next_executable_action": "Rev730 / S11 PF-09 VERIFIED_SCOPED: offline boot/recovery identity prerequisites. PAUSED_BY_OWNER after verified Rev730 S11 / PF-09; next S12 / proposed Rev731 only on explicit resume. Actual qualified board, sensor, calibration, boot/security, physical operation and independent/product acceptance remain open.",
       "verified_ci": {
         "workflows": 6,
         "native_checks_per_profile": 5515,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 729,
-        "sdk_linux_evidence_commit": "8b555338afea117c891c04bf8f7433e81afb01db",
+        "sdk_linux_evidence_revision": 730,
+        "sdk_linux_evidence_commit": "599b6324e3d8b7ec72cedbeabb81a6ce8f01adf1",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-BOARD-SENSOR-EVIDENCE-REV729-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV730-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "599b6324e3d8b7ec72cedbeabb81a6ce8f01adf1",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -109431,7 +109431,7 @@
         "next_single_revision": null
       },
       "post_rev724_execution_progress": {
-        "status": "S11_PENDING_EXACT_CI",
+        "status": "S11_VERIFIED_SCOPED_PAUSED_BY_OWNER",
         "plan": "spec/POST-REV724-EXECUTION-PLAN.json",
         "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
         "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17",
@@ -109443,20 +109443,21 @@
           "S05",
           "S24"
         ],
-        "active_step": "S11",
+        "active_step": null,
         "verified_steps": [
           "S06",
           "S07",
           "S08",
           "S09",
-          "S10"
+          "S10",
+          "S11"
         ],
         "candidate_revision": 730,
-        "next_step": "STOP_AFTER_VERIFIED_S11",
+        "next_step": "S12_ON_EXPLICIT_RESUME",
         "actual_qualified_acceptance": false,
         "stop_after_revision": 730,
-        "verified_revision": 729,
-        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-BOARD-SENSOR-EVIDENCE-REV729-VERIFIED.json"
+        "verified_revision": 730,
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV730-VERIFIED.json"
       },
       "product_service_boundary_rev725": {
         "status": "VERIFIED_SCOPED",
@@ -110245,12 +110246,13 @@
         "next_step_on_explicit_resume": "S10 / proposed Rev729"
       },
       "owner_resume_rev729_rev730": {
-        "status": "IN_PROGRESS",
+        "status": "COMPLETED_PAUSED_BY_OWNER",
         "input_revision": 728,
         "verification_target": 730,
         "stop_after_verified": true,
         "completed": [
-          729
+          729,
+          730
         ],
         "physical_operation_authorized": false
       },
@@ -110262,14 +110264,36 @@
         "verified_receipt": "spec/review/CANDIDATE-PRODUCT-BOARD-SENSOR-EVIDENCE-REV729-VERIFIED.json",
         "source_commit": "8b555338afea117c891c04bf8f7433e81afb01db",
         "source_workflows": 6,
-        "source_jobs": 8
+        "source_jobs": 8,
+        "main_record_confirmation": {
+          "commit": "660086850643b5af6900c3297eec8d60a3a78eb6",
+          "workflows": 10,
+          "jobs": 12,
+          "exact_checkout_verified": true
+        }
       },
       "product_offline_recovery_rev730": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV730.json",
         "expected_tests": 4,
         "actual_qualified_admission": false,
-        "g_p0_05": "OPEN_NOT_AUTHORIZED"
+        "g_p0_05": "OPEN_NOT_AUTHORIZED",
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-OFFLINE-RECOVERY-REV730-VERIFIED.json",
+        "source_commit": "599b6324e3d8b7ec72cedbeabb81a6ce8f01adf1",
+        "source_workflows": 6,
+        "source_jobs": 8
+      },
+      "owner_pause_after_rev730": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 728,
+        "verification_target": 730,
+        "completed": [
+          729,
+          730
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null,
+        "next_step_on_explicit_resume": "S12 / proposed Rev731"
       }
     },
     "historical_integration_through_rev360": {
