@@ -1,6 +1,6 @@
 # THERMION — Rev734 / S15 PF-01 UI owner-outcome truth and accessible refusal regression
 
-**PENDING_EXACT_CI**. Input main `29c11c3fbf858583678b65b4d5087d6d829f9239`; previous scoped prerequisite verified. [Candidate receipt](review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734.json).
+**VERIFIED_SCOPED**. Input main `29c11c3fbf858583678b65b4d5087d6d829f9239`; previous scoped prerequisite verified. [Candidate receipt](review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734.json).
 
 ## Concrete gap and scope
 
@@ -11,3 +11,5 @@ Six isolated one-shot contradictory JSON replies exercise actual Chromium over l
 No new operational control, production preference route, actual write, device measurement, qualified acceptance or release.
 
 Formal product tasks 0/342 and optimization 8/16; all qualified gates remain OPEN. No actual device, actuation, tuning, flashing/write/OTA, USB Flasher, independent review, product acceptance or release. Stop after verified Rev734.
+
+**2027-01-02 — Rev734 / S15 PF-01 VERIFIED_SCOPED.** Exact source `be8e365d777b9f5292a511fa667f29804e49fb86` / tree `c2b54741d5f77c2cd8dcf5f4b4248632e07ed856`, 12/12 workflows and 15/15 exact checkout jobs. Native 5528/5528 each; SDK TLS 9/9; diagnostic SDK 13/13, Chromium 25/25; retained safety, printer, Wi-Fi, API, maintenance, preferences and Chromium floors. Selected C3 non-actuating link only 695216 B; 10/10 clean outputs equal. Six contradictory wire results refused in actual Chromium; each restored only by actual SDK owner read of unchanged generation/detail, with trusted keyboard recovery. All prior regressions and exact web asset bounds preserved. [Verified receipt](review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV734.md). PAUSED_BY_OWNER after verified Rev734 S15 / PF-01; next S16 / proposed Rev735 only on explicit resume. No actual qualified board, physical, device write, independent or product acceptance or release.

@@ -104,7 +104,7 @@
       "WF-19",
       "WF-20"
     ],
-    "priority": "Rev734 / S15 PF-01 PENDING_EXACT_CI; UI owner-outcome truth and accessible refusal regression. Stop after verified Rev734; no physical/product admission.",
+    "priority": "Rev734 / S15 PF-01 VERIFIED_SCOPED: UI owner-outcome truth and accessible refusal regression. PAUSED_BY_OWNER after verified Rev734 S15 / PF-01; next S16 / proposed Rev735 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
     "blocked": "Full product implementation admission and physical operation remain unapproved. Offline original development and non-actuating target links are authorized by active THM-POL-002; old staffing gate is not an active software blocker.",
     "source": "active_software_first.current_execution"
   },
@@ -85386,16 +85386,16 @@
     "active_p0_work_items": 4,
     "original_product_tasks": 342,
     "product_tasks_closed": 0,
-    "next": "Rev734 / S15 PF-01 PENDING_EXACT_CI; UI owner-outcome truth and accessible refusal regression. Stop after verified Rev734; no physical/product admission.",
+    "next": "Rev734 / S15 PF-01 VERIFIED_SCOPED: UI owner-outcome truth and accessible refusal regression. PAUSED_BY_OWNER after verified Rev734 S15 / PF-01; next S16 / proposed Rev735 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
     "scope": "Live original software-first execution index. Older WF and integration snapshots are historical; no deployment, physical operation or product admission.",
     "historical_overlay_revision": 360,
     "current_execution": {
       "as_of": "2027-01-02",
       "candidate_revision": 734,
       "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734.json",
-      "latest_verified_revision": 733,
-      "latest_verified_commit": "826695c20f37a7585949cdf3b193c30578575ca0",
-      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PERSISTENCE-COMPATIBILITY-REV733-VERIFIED.json",
+      "latest_verified_revision": 734,
+      "latest_verified_commit": "be8e365d777b9f5292a511fa667f29804e49fb86",
+      "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734-VERIFIED.json",
       "active_phases": [
         "WF-12",
         "WF-15",
@@ -85405,13 +85405,13 @@
         "WF-19",
         "WF-20"
       ],
-      "next_executable_action": "Rev734 / S15 PF-01 PENDING_EXACT_CI; UI owner-outcome truth and accessible refusal regression. Stop after verified Rev734; no physical/product admission.",
+      "next_executable_action": "Rev734 / S15 PF-01 VERIFIED_SCOPED: UI owner-outcome truth and accessible refusal regression. PAUSED_BY_OWNER after verified Rev734 S15 / PF-01; next S16 / proposed Rev735 only on explicit resume. Actual qualified gates and product/independent acceptance remain open.",
       "verified_ci": {
-        "workflows": 6,
+        "workflows": 12,
         "native_checks_per_profile": 5528,
         "sdk_linux_cases": 9,
-        "sdk_linux_evidence_revision": 733,
-        "sdk_linux_evidence_commit": "826695c20f37a7585949cdf3b193c30578575ca0",
+        "sdk_linux_evidence_revision": 734,
+        "sdk_linux_evidence_commit": "be8e365d777b9f5292a511fa667f29804e49fb86",
         "sdk_linux_status": "VERIFIED_EXACT_CI",
         "isolated_target_units": 87
       },
@@ -85424,7 +85424,7 @@
         "B": {
           "software_status": "IN_PROGRESS",
           "scope": "Non-actuating SDK/runtime/transport and complete selected integration",
-          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-PERSISTENCE-COMPATIBILITY-REV733-VERIFIED.json"
+          "latest_verified_receipt": "spec/review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734-VERIFIED.json"
         },
         "C": {
           "software_status": "VERIFIED_SCOPED",
@@ -85483,8 +85483,8 @@
       ],
       "status_basis": "Primary current execution index, not phase closure. Historical WF-04 snapshot, Rev360 integration receipts and earlier as_of_input retained separately. Scoped offline 25/25, optimization 8/16, formal product 0/342 unchanged; no invented total percentage.",
       "primary_phase": "WF-12",
-      "candidate_commit": null,
-      "candidate_status": "PENDING_EXACT_CI",
+      "candidate_commit": "be8e365d777b9f5292a511fa667f29804e49fb86",
+      "candidate_status": "VERIFIED_SCOPED",
       "continuity_audit": {
         "revision": 2,
         "receipt": "spec/review/PROJECT-CONTINUITY-AUDIT-REV02.json",
@@ -109431,7 +109431,7 @@
         "next_single_revision": null
       },
       "post_rev724_execution_progress": {
-        "status": "S15_PENDING_EXACT_CI",
+        "status": "S15_VERIFIED_SCOPED_PAUSED_BY_OWNER",
         "plan": "spec/POST-REV724-EXECUTION-PLAN.json",
         "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
         "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17",
@@ -109443,7 +109443,7 @@
           "S05",
           "S24"
         ],
-        "active_step": "S15",
+        "active_step": null,
         "verified_steps": [
           "S06",
           "S07",
@@ -109453,14 +109453,15 @@
           "S11",
           "S12",
           "S13",
-          "S14"
+          "S14",
+          "S15"
         ],
         "candidate_revision": 734,
-        "next_step": "S15_EXACT_CI",
+        "next_step": "S16_ON_EXPLICIT_RESUME",
         "actual_qualified_acceptance": false,
         "stop_after_revision": 734,
-        "verified_revision": 733,
-        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-PERSISTENCE-COMPATIBILITY-REV733-VERIFIED.json"
+        "verified_revision": 734,
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734-VERIFIED.json"
       },
       "product_service_boundary_rev725": {
         "status": "VERIFIED_SCOPED",
@@ -110336,7 +110337,7 @@
         "next_step_on_explicit_resume": "S13 / proposed Rev732"
       },
       "owner_resume_rev732_to_rev734": {
-        "status": "AUTHORIZED_EXPLICIT_THREE_REVISIONS",
+        "status": "COMPLETED_PAUSED_BY_OWNER",
         "input_revision": 731,
         "verification_target": 734,
         "stop_after_verified": true,
@@ -110344,7 +110345,8 @@
         "physical_operation_authorized": false,
         "completed": [
           732,
-          733
+          733,
+          734
         ],
         "count_failed_or_docs_only": false,
         "next_single_revision": null
@@ -110368,9 +110370,26 @@
         "source_jobs": 8
       },
       "product_ui_state_truth_rev734": {
-        "status": "PENDING_EXACT_CI",
+        "status": "VERIFIED_SCOPED",
         "candidate_receipt": "spec/review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734.json",
-        "actual_qualified_admission": false
+        "actual_qualified_admission": false,
+        "verified_receipt": "spec/review/CANDIDATE-PRODUCT-UI-STATE-TRUTH-REV734-VERIFIED.json",
+        "source_commit": "be8e365d777b9f5292a511fa667f29804e49fb86",
+        "source_workflows": 12,
+        "source_jobs": 15
+      },
+      "owner_pause_after_rev734": {
+        "status": "PAUSED_BY_OWNER",
+        "input_revision": 731,
+        "verification_target": 734,
+        "completed": [
+          732,
+          733,
+          734
+        ],
+        "count_failed_or_docs_only": false,
+        "next_single_revision": null,
+        "next_step_on_explicit_resume": "S16 / proposed Rev735"
       }
     },
     "historical_integration_through_rev360": {
