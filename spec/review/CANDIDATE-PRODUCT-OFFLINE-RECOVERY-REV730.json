@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "policy": "THM-POL-002",
+  "task": "INT-344-B",
+  "physical_operation_authorized": false,
+  "product_acceptance": false,
+  "independent_acceptance": false,
+  "release_authorized": false,
+  "artifact_uploaded": false,
+  "write_authorized": false,
+  "ota_admitted": false,
+  "execution_plan": "spec/POST-REV724-EXECUTION-PLAN.json",
+  "preflight_receipt": "spec/review/POST-REV724-S06-PREFLIGHT.json",
+  "preflight_sha256": "2b61e2339380ea58d882d5f2376d9625051ba11eb6fefe26fc11d9f5dac79e17",
+  "expected_product_api_loopback_cases": 68,
+  "expected_isolated_units": 87,
+  "expected_native_checks_per_profile": 5515,
+  "expected_printer_projection_cases": 22,
+  "expected_printer_sdk_cases": 57,
+  "expected_printer_browser_cases": 70,
+  "expected_browser_cases": 32,
+  "expected_preference_browser_cases": 20,
+  "expected_moon_trials": 3,
+  "expected_diagnostic_sdk_cases": 10,
+  "expected_diagnostic_browser_cases": 19,
+  "expected_maintenance_sdk_cases": 17,
+  "expected_maintenance_browser_cases": 26,
+  "expected_premium_layout_cases": 12,
+  "raw_asset_bound": 16384,
+  "gzip_asset_bound": 8192,
+  "expected_wifi_sdk_cases": 25,
+  "expected_wifi_browser_cases": 34,
+  "expected_new_journeys": [
+    "ambiguous_activity",
+    "inactive_progress",
+    "paused_report",
+    "reordered_refused"
+  ],
+  "expected_board_sensor_evidence_cases": 33,
+  "revision": 730,
+  "status": "PENDING_EXACT_CI",
+  "plan_step": "S11",
+  "roadmap_packet": "PF-09",
+  "input_commit": "660086850643b5af6900c3297eec8d60a3a78eb6",
+  "input_content_tree": "13d1817fef1b7bfb9402f68a57e736ff71ac8864",
+  "branch": "integration/rev730-offline-recovery",
+  "previous_verified": "spec/review/CANDIDATE-PRODUCT-BOARD-SENSOR-EVIDENCE-REV729-VERIFIED.json",
+  "previous_verified_commit": "8b555338afea117c891c04bf8f7433e81afb01db",
+  "owner_instruction": "Complete Rev729 and Rev730, verify and save to GitHub, then stop.",
+  "review": {
+    "classification": "TECHNICAL_SELF_REVIEW_NOT_INDEPENDENT",
+    "source_exposure": "Owner-authorized source-exposed original development; existing THERMION exact receipt and generated fixture identities only."
+  },
+  "requirements": [
+    "THM-NR-01-01",
+    "THM-NR-02-01",
+    "THM-NR-15-01",
+    "THM-NR-15-04"
+  ],
+  "task_ids": [
+    "THM-WP-P0-05",
+    "THM-WP-HAL-01",
+    "THM-WP-INT-01"
+  ],
+  "expected_offline_recovery_tests": 4,
+  "local_focused": {
+    "offline_recovery": "4/4 test groups; deterministic negative subcases and historical Rev728 exact receipt"
+  },
+  "change": "Receipt-linked exact image/partition clean build observation, board and boot/local identity correlation, required referenced security/recovery evidence, no inferred installed state.",
+  "failed_attempts": [],
+  "scope_limits": "Offline metadata only; no actual or authenticated device, board, boot/security state, independent acceptance, operations, writes, USB Flasher or release.",
+  "next_executable_action": "Exact source CI, verified Rev730 record and stop; no Rev731."
+}
