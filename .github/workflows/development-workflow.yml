@@ -42,6 +42,9 @@ on:
       - 'spec/review/WF05-EVIDENCE-INTAKE.json'
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - 'tools/check_optimization_intake.cjs'
+      - 'spec/ACCEPTANCE-INTAKE-REV737.json'
+      - 'tools/check_acceptance_intake.cjs'
+      - 'tools/test_acceptance_intake.cjs'
       - 'tools/test_optimization_intake.cjs'
       - 'tools/check_ram03_samples.cjs'
       - 'tools/test_ram03_samples.cjs'
@@ -98,6 +101,9 @@ on:
       - 'spec/review/WF05-EVIDENCE-INTAKE.json'
       - 'DEVELOPMENT-ROLE-POLICY.json'
       - 'tools/check_optimization_intake.cjs'
+      - 'spec/ACCEPTANCE-INTAKE-REV737.json'
+      - 'tools/check_acceptance_intake.cjs'
+      - 'tools/test_acceptance_intake.cjs'
       - 'tools/test_optimization_intake.cjs'
       - 'tools/check_ram03_samples.cjs'
       - 'tools/test_ram03_samples.cjs'
@@ -141,6 +147,10 @@ jobs:
           /tmp/thm-board-resource-model
       - name: Test paired optimization evidence intake (synthetic files only)
         run: node tools/test_optimization_intake.cjs
+      - name: Verify exact-scope acceptance routing and reject unqualified claims
+        run: |
+          node tools/check_acceptance_intake.cjs
+          node tools/test_acceptance_intake.cjs
       - name: Test FW-03 offline static artifact semantics (synthetic only)
         run: python3 -B tools/test_fw03_static.py -v
       - name: Test RAM-03 declared sample comparison (synthetic only)

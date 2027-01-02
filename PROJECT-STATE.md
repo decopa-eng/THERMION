@@ -1,5 +1,8 @@
 # THERMION — Current project state and continuity ledger
 
+**2027-01-02 — Rev737 / S18 PF-12 PENDING_EXACT_CI.** Prepare fail-closed exact-scope comparison and original-domain review routing without accepting any measured obligations or inventing limits. [Candidate](spec/review/CANDIDATE-PRODUCT-OPTIMIZATION-INTAKE-REV737.json), [scope](spec/PRODUCT-FIRMWARE-REV737.md). Rev736 remains last verified. Stop after verified Rev737. No actual qualified provider, physical/device writes, independent/product acceptance or release.
+
+
 **2027-01-02 — Rev736 / S17 PF-11 VERIFIED_SCOPED.** Exact source `00d13ffa5f27b1145a15ff204369feb8a5930e7e` / tree `dce5a4d88284dfe8aee60bc980f7892d3f0ea5b2`, 6/6 workflows and 8/8 exact checkout jobs. Native 5528/5528 each; SDK TLS 9/9, API 68/68, Chromium status 32/32 with retained preference, Wi-Fi, printer, diagnostic and maintenance floors. Selected C3 non-actuating link 695216 B (+0 B); 10/10 clean outputs equal. All 11 original journeys retain positive/negative criteria and distinct actual product OPEN; 24/24 workflow trace; five intake test groups pass; exact SDK, native and target witnesses. Continue Rev737. [Verified receipt](spec/review/CANDIDATE-PRODUCT-INTEGRATED-JOURNEYS-REV736-VERIFIED.json), [scope](spec/PRODUCT-FIRMWARE-REV736.md). No actual device, qualified/provider admission, physical/device write, independent/product acceptance, USB Flasher or release.
 
 
