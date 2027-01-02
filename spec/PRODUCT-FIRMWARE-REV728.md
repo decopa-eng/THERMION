@@ -1,6 +1,6 @@
 # THERMION — Rev728 / S09 PF-05 provider-neutral advisory readiness
 
-**PENDING_EXACT_CI**. Input main `4d13785a0f904ae357a1097ebdcabb4113ce81b6`; [Rev727 exact receipt](review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json). Prior main/record 40/40 workflows and 75/75 exact jobs; only S09 authorized.
+**VERIFIED_SCOPED; PAUSED_BY_OWNER**. Input main `4d13785a0f904ae357a1097ebdcabb4113ce81b6`; [Rev727 exact receipt](review/CANDIDATE-PRODUCT-SETUP-RECONNECT-REV727-VERIFIED.json). Prior main/record 40/40 workflows and 75/75 exact jobs; only S09 authorized.
 
 ## Findings and acceptance
 
@@ -19,6 +19,6 @@
 
 Model/firmware values are synthetic local profile references. External vendor chronology is not inferred from local operation order. Moonraker's selected dialect uses eventtime only within the fixture session. No live printer, real credentials or endpoint, actual model compatibility, control or thermal authority. Actual product selection and qualification remain open. The fixture-only projection and browser do not change the selected embedded firmware's admitted unavailable provider profile.
 
-Local strict C++ projection 22/22, ASan/UBSan 22/22 (local leak detection disabled under ptrace), actual original decoder parse checks 27/27, local JS decoder 10/10. Full SDK/Chromium and target source CI required; do not claim them before results. [Candidate receipt](review/CANDIDATE-PRODUCT-ADVISORY-READINESS-REV728.json).
+Local strict C++ projection 22/22, ASan/UBSan 22/22 (local leak detection disabled under ptrace), actual original decoder parse checks 27/27, local JS decoder 10/10. Exact source CI 6/6 workflows and 8/8 jobs on `d24007cbedb6a69e0911eb91fcc86f7e31d28cfa`; 22/22 actual SDK projection, 57/57 SDK printer and 70/70 Chromium, 57 payload hashes verified, native 5515/5515 on both profiles, C3 static link 695216 B. [Verified receipt](review/CANDIDATE-PRODUCT-ADVISORY-READINESS-REV728-VERIFIED.json). [Candidate receipt](review/CANDIDATE-PRODUCT-ADVISORY-READINESS-REV728.json).
 
 Stop at verified Rev728; S10 / proposed Rev729 board, sensor and identity evidence contract not started. Formal product acceptance remains 0/342.
